@@ -41,7 +41,7 @@
 
 分两个动作查手册：
 - **动作 A（数据手册 Port 复用表）**：确认引脚可复用为哪个 CAN 节点的 RX（图见第 3 节 `ch03-5`、`ch03-6`）——P15.1 → `CAN02_RXDA`，P22.5 → `CAN13_RXDC`。
-- **动作 B（用户手册 Table 356：MCMCAN I/O Control Selection and Setup）**：M_CAN 的 RXD 输入为**多路复用**，每个 CAN 节点有 RXDA~RXDH 多个候选通道，由寄存器 **NPCRx.RXSEL** 决定选择哪一路（图见第 3 节 `ch03-7`、`ch03-8`）。
+- **动作 B（用户手册 Table 356：MCMCAN I/O Control Selection and Setup）**：M_CAN 的 RXD 输入为**多路复用**，每个 CAN 节点有 RXDA～RXDH 多个候选通道，由寄存器 **NPCRx.RXSEL** 决定选择哪一路（图见第 3 节 `ch03-7`、`ch03-8`）。
 
 **第四步结论**（落到 DaVinci Can 模块的两个下拉框）：
 

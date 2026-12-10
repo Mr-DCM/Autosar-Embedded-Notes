@@ -63,7 +63,7 @@ FTA（Fault Tree Analysis，依据 IEC 61025 与 ISO 26262-9）的核心逻辑�
 
 ### 3. 定量概率与 PMHF 计算（FIT 与全寿命 $T_{\text{life}}$）
 
-在汽车硬件定量分析中，失效率单位为 **FIT**（Failures In Time，$1\text{ FIT} = 10^{-9}\text{ /h}$），整车寿命 $T_{\text{life}}$ 典型取 **8000 h**（约 15 年 × 533 h/年；部分商用车或高耐久项目取 5000 h ~ 15000 h）。
+在汽车硬件定量分析中，失效率单位为 **FIT**（Failures In Time，$1\text{ FIT} = 10^{-9}\text{ /h}$），整车寿命 $T_{\text{life}}$ 典型取 **8000 h**（约 15 年 × 533 h/年；部分商用车或高耐久项目取 5000 h ～ 15000 h）。
 
 当 $\lambda \cdot T \ll 1$ 时，基本事件在寿命内的失效概率 $Q(T) = 1 - e^{-\lambda T} \approx \lambda \cdot T$：
 

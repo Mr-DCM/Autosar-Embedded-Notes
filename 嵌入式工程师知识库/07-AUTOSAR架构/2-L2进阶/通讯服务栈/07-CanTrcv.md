@@ -59,7 +59,7 @@ TJA1145 是典型的"SPI 可控 + 唤醒管理"收发器（硬件细节见 [收�
 | `CanTrcvWakeupByBusUsed` / `CanTrcvPnEnabled` | 唤醒判定方式（总线/按 PNC 帧过滤） | 无 PN：by bus | PN 过滤表配错→该醒不醒或乱醒 |
 | CAN FD 支持 | 数据相位收发能力 | FD 网络选支持 | 不支持 FD 的收发器混入 FD 网络→数据段错误帧 |
 | CanTrcvDevErrorDetect | 开发错误追踪 | Debug 版 true | 量产忘关→CPU 开销 |
-| CanTrcvMainFunctionPeriod | 模式推进/SPI 轮询粒度 | 10~20ms | 太长→模式切换确认慢 |
+| CanTrcvMainFunctionPeriod | 模式推进/SPI 轮询粒度 | 10～20ms | 太长→模式切换确认慢 |
 | Sleep 进入前的 SPI 命令序列 | 芯片专用命令链 | 按芯片手册 | 序列不全→芯片没真睡，电流超标 |
 
 ![CanTrcvChannels总线唤醒与FD容忍配置](../../../12-项目实战/2-L2进阶/AUTOSAR-CP项目手册/assets/ch06-21.png)

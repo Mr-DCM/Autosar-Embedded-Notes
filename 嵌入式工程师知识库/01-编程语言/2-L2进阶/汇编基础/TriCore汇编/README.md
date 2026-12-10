@@ -13,7 +13,7 @@ TC1.6P 寄存器、寻址、常用指令、startup/trap 入口阅读。
 | [01-寄存器与寻址.md](01-寄存器与寻址.md) | 【L2】 | 认全 D/A/PC/PSW/PCXI 寄存器和 6 种寻址写法。 |
 | [02-常用指令集.md](02-常用指令集.md) | 【L2】 | startup/trap/调度高频指令按九类认：长什么样、何时遇到。 |
 | [03-读startup汇编.md](03-读startup汇编.md) | 【L2】 | 以"C 环境建立"为主线拆 startup：SP→CSA→.data→.bss→main。 |
-| [04-trap入口代码.md](04-trap入口代码.md) | 【L2→L3】 | BTV 向量、Class 0~7/TIN 分类、崩溃后顺 CSA 挖"死时 PC"。 |
+| [04-trap入口代码.md](04-trap入口代码.md) | 【L2→L3】 | BTV 向量、Class 0～7/TIN 分类、崩溃后顺 CSA 挖"死时 PC"。 |
 
 ---
 

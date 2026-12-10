@@ -35,13 +35,13 @@ RMS 是状态机里最"多余"也最关键的一站，进态后先周期发送 N
 
 | 字节 | 内容 | 说明 |
 |---|---|---|
-| Byte0 | Source Node ID | 节点身份（0x00~0xFF，OEM 分配） |
+| Byte0 | Source Node ID | 节点身份（0x00～0xFF，OEM 分配） |
 | Byte1 | CBV（控制位向量） | 见下表 |
-| Byte2~7 | User Data | 部分网络时放 PNC 位图，否则 OEM 自定义/0x00 |
+| Byte2～7 | User Data | 部分网络时放 PNC 位图，否则 OEM 自定义/0x00 |
 
-NM 报文 CAN ID = 基地址 + Source Node ID（如 0x400~0x4FF）， DLC 通常 8。
+NM 报文 CAN ID = 基地址 + Source Node ID（如 0x400～0x4FF）， DLC 通常 8。
 
-![NM PDU 布局：Byte0=SNI、Byte1=CBV、Byte2~n=User Data](../../../12-项目实战/2-L2进阶/AUTOSAR-CP项目手册/assets/ch05-1.png)
+![NM PDU 布局：Byte0=SNI、Byte1=CBV、Byte2～n=User Data](../../../12-项目实战/2-L2进阶/AUTOSAR-CP项目手册/assets/ch05-1.png)
 
 > 图：AUTOSAR NM PDU 三段字节布局，SNI 与 CBV 字节位置可配，其余字节为 User Data（来源：[《AutoSAR CP开发学习资料》第5章](../../../../AutoSAR%20CP开发学习资料_2026_12_04.html#第-5-章-网络管理)）
 
@@ -92,14 +92,14 @@ CanNm 配置是本目录的日常主业，超时四件套 + 报文三件套必�
 |---|---|---|---|
 | CanNmTimeoutTime | NM-Timeout 判定窗：仅 RSS 态收不到任何 NM 报文时进 PBSM（RMS/NOS 下仅重启定时器并报 DET） | 2000ms | 与 NM 周期不匹配（应 ≥ 数倍周期）；负载重时丢帧误超时 |
 | CanNmRepeatMessageTime | RMS 停留时长 | 1600ms | 配太小→唤醒同步不充分；配太大→唤醒后总线刷屏 |
-| CanNmWaitBusSleepTime | PBSM 停留时长 | 750ms（OEM 常见 500~2000ms） | 各 ECU 不一致→落睡顺序参差，尾电流超标 |
+| CanNmWaitBusSleepTime | PBSM 停留时长 | 750ms（OEM 常见 500～2000ms） | 各 ECU 不一致→落睡顺序参差，尾电流超标 |
 | CanNmMsgCycleTime | Network 态 NM 报文广播周期 | 100ms（OEM 常见 100/200/390ms） | 与 Timeout 比例失衡；跨 ECU 不一致→频闪 |
 | CanNmNodeId | 本节点 Source Node ID | OEM 分配唯一值 | 冲突即灾难：两个节点互认对方的报文 |
-| NM 报文 CAN ID（**归属 CanIf 配置**） | CanIf Tx/Rx PDU 的 CAN ID（非 SWS_CanNm 参数） | 0x400~0x4FF 等 | 与应用报文/诊断 ID 段冲突，或网关漏路由 |
+| NM 报文 CAN ID（**归属 CanIf 配置**） | CanIf Tx/Rx PDU 的 CAN ID（非 SWS_CanNm 参数） | 0x400～0x4FF 等 | 与应用报文/诊断 ID 段冲突，或网关漏路由 |
 | CanNmPassiveModeEnabled | 被动模式：只收不发 | FALSE（网关/特殊节点 TRUE） | 误开→该节点永不发 NM，全网等它等到超时前一刻 |
 | CanNmActiveWakeupBitEnabled | 主动唤醒时置 AWB 位 | TRUE | OEM 要求置位却没开→电气测试判主动唤醒失败 |
 | CanNmPnEnabled | 部分网络支持 | 按项目 | 详见 [04-部分网络](04-部分网络.md) |
-| CanNmMainFunctionPeriod | CanNm 主函数周期 | 10~20ms | 与超时参数粒度不匹配→实际超时偏差一个主函数周期 |
+| CanNmMainFunctionPeriod | CanNm 主函数周期 | 10～20ms | 与超时参数粒度不匹配→实际超时偏差一个主函数周期 |
 
 ## 易错点与陷阱
 

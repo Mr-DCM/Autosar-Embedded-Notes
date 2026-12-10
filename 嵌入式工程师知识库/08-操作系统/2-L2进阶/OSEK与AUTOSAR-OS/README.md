@@ -18,7 +18,7 @@ OSEK 内核本质、AUTOSAR OS 扩展、商业实现对比。本目录聚焦内�
 | 笔记 | 等级 | 一句话 |
 |---|---|---|
 | [01-OSEK内核.md](01-OSEK内核.md) | 【L2】 | 静态内核四要素+天花板协议——一切编译期定死，换可证明的实时性 |
-| [02-AUTOSAR-OS扩展.md](02-AUTOSAR-OS扩展.md) | 【L2】 | OSEK 超集四件套：ScheduleTable/分区/多核 SpinLock/多源 Counter，SC1~SC4 按需缩放 |
+| [02-AUTOSAR-OS扩展.md](02-AUTOSAR-OS扩展.md) | 【L2】 | OSEK 超集四件套：ScheduleTable/分区/多核 SpinLock/多源 Counter，SC1～SC4 按需缩放 |
 | [03-商业实现对比.md](03-商业实现对比.md) | 【L2】 | RTA-CAR/MICROSAR/EB tresos 一句定位+选型考量：语义跟标准走，体验跟工具链走 |
 
 > 项目实践见：[第15章 OS调度配置](../../../12-项目实战/2-L2进阶/AUTOSAR-CP项目手册/15-OS调度配置.md)

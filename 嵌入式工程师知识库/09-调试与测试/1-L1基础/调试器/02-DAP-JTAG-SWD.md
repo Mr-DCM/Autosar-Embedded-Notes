@@ -19,7 +19,7 @@
 |---|---|---|---|
 | 引脚 | TCK/TMS/TDI/TDO/TRST（5 根） | SWDIO/SWCLK（2 核心线） | 2 线（DAP0/DAP1）或 3 线（DAP0/1/2），与 4 线 JTAG 复用引脚但协议独立互斥 |
 | 状态机 | 16 态 TAP，TMS 走位 | 无 TAP，线性包格式（ACK/读/写） | 无 JTAG TAP，英飞凌专有高速包协议直达 OCDS/CBS |
-| 速率 | 高（数 MHz~数十 MHz） | 中（几 MHz 起步） | 极高（2 线 DAP2 常用数十 MHz 起步，取决于探针与走线） |
+| 速率 | 高（数 MHz～数十 MHz） | 中（几 MHz 起步） | 极高（2 线 DAP2 常用数十 MHz 起步，取决于探针与走线） |
 | 典型芯片 | 老平台/FPGA 边界扫描 | ARM Cortex-M（S32K） | AURIX TC2xx/TC3xx |
 | 特点 | 引脚多、状态机复杂、通用 | 省引脚、支持 SWO 单线 trace | 原厂 OCDS：断点/单步/挂起全靠它 |
 
@@ -82,7 +82,7 @@ SWD 每次操作 3 个包：请求（8bit：APnDP/RnW/A2A3 + 奇偶）、ACK（�
 ## 面试高频题
 
 **Q1：JTAG 和 SWD 的区别？**
-答：JTAG 用 4~5 根线（TCK/TMS/TDI/TDO/TRST），16 态 TAP 状态机，通用性强还能做边界扫描；SWD 只用 SWDIO/SWCLK 两根线，线性包格式，专用于 ARM 调试访问（DP/AP 两级）。功能等价（断点/内存访问），SWD 省引脚是最大优势，JTAG 生态更老更通用。
+答：JTAG 用 4～5 根线（TCK/TMS/TDI/TDO/TRST），16 态 TAP 状态机，通用性强还能做边界扫描；SWD 只用 SWDIO/SWCLK 两根线，线性包格式，专用于 ARM 调试访问（DP/AP 两级）。功能等价（断点/内存访问），SWD 省引脚是最大优势，JTAG 生态更老更通用。
 
 **Q2：JTAG 的 TAP 状态机在调试器读写寄存器时干什么用？**
 答：TMS 导航 16 态状态机：先走 IR 路径装指令（选中 IDCODE/BYPASS/自定义指令寄存器），再走 DR 路径在 Shift-DR 状态逐位移入/移出数据。状态机保证多器件链上数据同步移位、旁路器件只延迟 1 拍。

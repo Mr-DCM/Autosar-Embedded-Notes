@@ -20,7 +20,7 @@
 
 老版 FMEA 用 **RPN = S × O × D**（严重度 × 发生度 × 探测度，满分 1000）并拍一个阈值（如 RPN > 100 才整改），存在致命盲区：
 - **盲区案例**：故障 A 为 `S=9, O=2, D=2`（致命伤害，但偶尔发生且容易测出），`RPN = 36`；故障 B 为 `S=3, O=3, D=4`（轻微异响），`RPN = 36`。按旧 RPN 两者同级甚至都低于 100 被放行，导致**高严重度风险被低分掩盖**！
-- **AIAG-VDA 2019 7 步法**：规划准备 → 结构分析 → 功能分析 → 失效分析 → 风险分析 → 优化 → 结果文件化。改用 **AP（High / Medium / Low）查表逻辑**：**优先看 S，其次看 O，最后看 D**——只要 S 极高（9~10）且 O 不极低，即使 D 很低也可能直接标为 **AP = H（高优先级，必须采取措施或书面论证）**。
+- **AIAG-VDA 2019 7 步法**：规划准备 → 结构分析 → 功能分析 → 失效分析 → 风险分析 → 优化 → 结果文件化。改用 **AP（High / Medium / Low）查表逻辑**：**优先看 S，其次看 O，最后看 D**——只要 S 极高（9～10）且 O 不极低，即使 D 很低也可能直接标为 **AP = H（高优先级，必须采取措施或书面论证）**。
 
 ---
 
@@ -39,7 +39,7 @@ FMEDA 的核心工作，是把 ECU 中每个电子元件（MCU、内存、电源
    - 双点故障中，被第二检测机制（开机 BIST / 周期巡检，覆盖率 $\text{DC}_{\text{MPF}}$）暴露或被驾驶员感知的部分 → $\lambda_{\text{MPF,DP}}$；
    - 未被检出而静默潜伏等待第二故障的部分 → $\lambda_{\text{MPF,L}} = \lambda_{\text{DPF}} \cdot (1 - \text{DC}_{\text{MPF}})$。
 
-> **ISO 26262-5:2018 Annex C & Part 10 Clause 8 严谨口径说明**：在标准严格推导中，PMHF 双点项里的潜伏失效率 $\lambda_{\text{SM,lat}}$ **严格来自安全机制（Safety Mechanism）自身的潜伏失效率**（与被保护功能单元 $\lambda_{\text{IF}}$ 构成独立失效对，按 Part 10 Clause 8 Pattern 1~4 展开），而不是“功能单元失效率 × 自身 $\lambda_{\text{MPF,L}}$”。下文 5 模块单行教学表及 C11 核算骨架为便于快速手算，将每个模块所配套安全机制的潜伏失效率折叠计入该行的 $\lambda_{\text{MPF,L}}$ 作为简化工程近似；实际在 Medini/APIS/Isograph 做正式量产 FMEDA 时，须将功能单元（IF）与安全机制（SM）拆行独立建模并按 Pattern 1~4 配对计算。
+> **ISO 26262-5:2018 Annex C & Part 10 Clause 8 严谨口径说明**：在标准严格推导中，PMHF 双点项里的潜伏失效率 $\lambda_{\text{SM,lat}}$ **严格来自安全机制（Safety Mechanism）自身的潜伏失效率**（与被保护功能单元 $\lambda_{\text{IF}}$ 构成独立失效对，按 Part 10 Clause 8 Pattern 1～4 展开），而不是“功能单元失效率 × 自身 $\lambda_{\text{MPF,L}}$”。下文 5 模块单行教学表及 C11 核算骨架为便于快速手算，将每个模块所配套安全机制的潜伏失效率折叠计入该行的 $\lambda_{\text{MPF,L}}$ 作为简化工程近似；实际在 Medini/APIS/Isograph 做正式量产 FMEDA 时，须将功能单元（IF）与安全机制（SM）拆行独立建模并按 Pattern 1～4 配对计算。
 
 #### 三大核心公式与 ISO 26262-5:2018 ASIL B / C / D 目标值
 
@@ -96,7 +96,7 @@ $$\text{PMHF} \approx \sum \lambda_{\text{SPF}} + \sum \lambda_{\text{RF}} + \su
 
 ISO 26262-5 附录 D 将诊断覆盖率分为 **Low（60%）/ Medium（90%）/ High（99%）** 三档。写 FMEDA 或评审芯片安全手册时，必须核对所选机制能否撑起宣称的 DC：
 
-| 硬件子模块 | Low（~60%） | Medium（~90%） | High（~99%） |
+| 硬件子模块 | Low（～60%） | Medium（～90%） | High（～99%） |
 |---|---|---|---|
 | **CPU 核心运算** | 软件指令自检（简版） | 外部问答式看门狗 + 软件多样化计算 | **硬件双核锁步（Lockstep）+ 上下电 LBIST** |
 | **易失性内存（SRAM）** | 奇偶校验（Parity） | March 算法开机自检 / 软校验 | **硬件 ECC（SECDED）+ MBIST + 地址奇偶校验** |
@@ -232,7 +232,7 @@ FmedaSummary_t Fmeda_ComputeMetrics(const FmedaBlock_t *blocks,
 答：ASIL B：`SPFM ≥ 90%`、`LFM ≥ 60%`、`PMHF < 100 FIT`；ASIL C：`SPFM ≥ 97%`、`LFM ≥ 80%`、`PMHF < 100 FIT`；ASIL D：`SPFM ≥ 99%`、`LFM ≥ 90%`、`PMHF < 10 FIT`（$1\text{ FIT} = 10^{-9}\text{ /h}$）。SPFM 衡量抵御单点与残余故障的能力，LFM 衡量通过自检暴露双点潜伏故障的能力，PMHF 是整机随机硬件失效导致违背安全目标的平均每小时概率。
 
 **Q2：为什么一台 ECU 可能 PMHF 只有 2 FIT（远小于 10 FIT），但 ASIL D 还是过不了？**
-答：因为 ISO 26262-5 要求 **PMHF、SPFM、LFM 三项同时达标**。如果 ECU 总安全相关失效率本身较低（如 120 FIT），即便存在 1.5 FIT 的未保护单点/残余故障，PMHF 仍只有 ~1.5 FIT（远小于 10 FIT），但 SPFM = `1 - 1.5/120 = 98.75% < 99%`，单点故障度量不达标一样无法通过 ASIL D。
+答：因为 ISO 26262-5 要求 **PMHF、SPFM、LFM 三项同时达标**。如果 ECU 总安全相关失效率本身较低（如 120 FIT），即便存在 1.5 FIT 的未保护单点/残余故障，PMHF 仍只有 ～1.5 FIT（远小于 10 FIT），但 SPFM = `1 - 1.5/120 = 98.75% < 99%`，单点故障度量不达标一样无法通过 ASIL D。
 
 **Q3：AIAG-VDA 2019 版 FMEA 为什么要取消 RPN 改用 AP？**
 答：因为旧版 `RPN = S × O × D` 把三个维度线性相乘，会导致高严重度（如 S=9、致命）乘以低 O/D 后得分低于"低严重度高频次"故障，造成严重安全隐患被忽略；新版 AP（H/M/L）按 `S > O > D` 的分层优先级查表，强制优先处理高严重度风险。

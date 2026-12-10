@@ -50,7 +50,7 @@ SPI 硬件的自然节奏是"**一次片选周期 = 一段连续字节流**"，�
 
 | 配置项 | 层级 | 含义 | 典型值 | 易错点 |
 |---|---|---|---|---|
-| SpiDataWidth / SpiBufferLength | Channel | 单字位宽/缓冲长度 | 8bit / 1~N | 与上层实际报文长度不一致：多丢少补 Default |
+| SpiDataWidth / SpiBufferLength | Channel | 单字位宽/缓冲长度 | 8bit / 1～N | 与上层实际报文长度不一致：多丢少补 Default |
 | SpiDefaultData | Channel | 不足位/未初始化时填充 | 0xFF | 读器件时忘了它会被当 dummy 发出去 |
 | SpiBufferType | Channel | IB 或 EB | IB 起步 | EB 与异步组合最易踩生存期坑 |
 | SpiDeviceAssignment | Job | 绑定 Device（波特率/模式载体） | 每 CS 一个 Device | 两个从机共用 Device，时序参数互相覆盖 |

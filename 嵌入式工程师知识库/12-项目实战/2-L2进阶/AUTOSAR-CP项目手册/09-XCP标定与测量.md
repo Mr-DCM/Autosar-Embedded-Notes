@@ -33,7 +33,7 @@ XCP（eXtended Calibration Protocol）是 ASAM 定义的通用测量与标定协
 | 数据一致性 | 各值读取时刻散布在不同问答中，不保证同周期 | **同一计算周期结束的同一时刻采样**，数据时间相关 |
 | 时序特性 | 取决于主站轮询节奏 | 与 ECU 任务节拍绑定，抖动小 |
 
-Polling 仅适合临时点看单个变量；多变量高频场景必用 DAQ（50 变量 @10ms 的 polling 实测 ~57% 总线负载即触发 CANape offline）。
+Polling 仅适合临时点看单个变量；多变量高频场景必用 DAQ（50 变量 @10ms 的 polling 实测 ～57% 总线负载即触发 CANape offline）。
 
 #### 2. 层级结构与三类 DAQList
 
@@ -86,7 +86,7 @@ STIM（Stimulation）是 DAQ 的镜像——周期性向下发送激励/标定�
 
 | 寄存器 | 作用与关键位域 |
 | --- | --- |
-| `OTARx` | 目标基址——被重定向的 PFlash 地址区间起点（每核最多 32 块，32B~128KB 自然对齐） |
+| `OTARx` | 目标基址——被重定向的 PFlash 地址区间起点（每核最多 32 块，32B～128KB 自然对齐） |
 | `OMASKx` | 块大小掩码——决定 bit27..5 中参与比较与替换的地址位（即块大小） |
 | `RABRx` | 重定向基址——`OMEM` 选 Overlay memory（LMU/DSPR/PSPR…），`OBASE` 给块内基址，`OVEN` 使能本块 |
 | `OVCENABLE` / `OVCCON` / `OSEL` | `OVCENABLE` 按核使能；用 `OVCCON` 的 `OVSTRT`/`OVSTP` 按 `OSEL.SHOVEN` 批量启停并置 `DCINVAL` 失效数据缓存 |
@@ -114,7 +114,7 @@ A2L（ASAP2）是变量描述数据库，包含 `project/mod_common`、`MEASUREM
 2. **DBC 与邮箱**：DBC 中添加 XCP Cmd/Res 报文（不加诊断/应用专属 Attribute，仅名字含 `XCP`）；XCP 收发报文在 Can/CanIf 侧优先配为 **Full CAN** 专用邮箱；
 3. **RTM（Runtime Measurement）可选集成**：集成 RTM 静态代码 + DaVinci 添加 `Rtm` 模块 + 配置 `Rtm_InitMemory`，配合 XCP 可在 CANoe 实时监测 **CPU Load 与任务运行时间**。
 
-#### 2. CANape 新建工程与 Device 配置（九步，图见 `ch09-5`~`ch09-17`）
+#### 2. CANape 新建工程与 Device 配置（九步，图见 `ch09-5`～`ch09-17`）
 
 1. 准备工程目录（工程文件与 Config/A2L/ELF 分目录管理）；
 2. CANape 新建工程，配置文件保存至 `Config` 目录；
@@ -128,7 +128,7 @@ A2L（ASAP2）是变量描述数据库，包含 `project/mod_common`、`MEASUREM
 
 #### 3. Measurement Configuration 六步与 Polling 冒烟调试
 
-- **Measurement 六步（图见 `ch09-18`~`ch09-25`）**：① 打开 `Measurement Configuration` → ② 双击 Device 选择观测量与标定量 → ③ 将 **`Measurement mode` 改为事件通道**（如 `XcpEventChannel1ms`）→ ④ 在 `Symbol Explorer` 选择标定量（如 `gVariant`）添加 **Parameter** 与 **Data Window** → ⑤ 添加 **Trace Window** 观察曲线 → ⑥ 点击 **Start** 开始在线标定与测量。
+- **Measurement 六步（图见 `ch09-18`～`ch09-25`）**：① 打开 `Measurement Configuration` → ② 双击 Device 选择观测量与标定量 → ③ 将 **`Measurement mode` 改为事件通道**（如 `XcpEventChannel1ms`）→ ④ 在 `Symbol Explorer` 选择标定量（如 `gVariant`）添加 **Parameter** 与 **Data Window** → ⑤ 添加 **Trace Window** 观察曲线 → ⑥ 点击 **Start** 开始在线标定与测量。
 - **Polling 模式 CTO 三步冒烟**：集成初期先用三条 CTO 打通链路再上 DAQ——① `Connect`（`FF 00`）握手确认 Slave 信息 → ② `SHORT_UPLOAD`（`0xF4`）按地址读内存（应答 `0xFF` + 数据，受限于 `MAX_CTO - 1` 字节）→ ③ `MTA & Download` 写入标定量验证改值生效。
 
 ### 2.6 DAQ 生产消费架构、约束与关键代码速查
@@ -262,7 +262,7 @@ DAQ 采用**每核每通道 256B `SendQueue`** 解耦生产与消费（图见第
 ### 4.2 PID 0x80 过载丢帧（CAN FD 迁移修复）
 
 - **问题**：8 字节观测量（2 个 ODT）跑在 1ms DAQ 时为何周期性出现 `PID=0x80` 帧并丢失约 12% 采样点？
-- **现象**：2 ODT @1ms 正常时 PID `0x00`/`0x01` 交替、对内间隔 ~122µs；运行一段时间后出现 `80 AA AA ...`（载荷与 `0x00` 相同），且该帧前缺失一帧 `0x01`，统计每 50 帧出现约 6 次 `0x80`（约 12% 采样丢失）；10ms DAQ 与 1ms 单 ODT（≤7B）均无此现象。
+- **现象**：2 ODT @1ms 正常时 PID `0x00`/`0x01` 交替、对内间隔 ～122µs；运行一段时间后出现 `80 AA AA ...`（载荷与 `0x00` 相同），且该帧前缺失一帧 `0x01`，统计每 50 帧出现约 6 次 `0x80`（约 12% 采样丢失）；10ms DAQ 与 1ms 单 ODT（≤7B）均无此现象。
 - **根因**：停等信道吞吐预算被击穿，违背“持续生产速率 ≤ 持续消费速率”的速率约束。2 ODT @1ms 要求持续稳定发出 **2 帧/ms**，即“传输+确认”平均时间必须小于 500µs 且无抖动；当总线上 TX 确认偶尔迟到（实测 log 可见约 890µs ≈ 1 个 tick）时，该 tick 少发一帧，256B `SendQueue`（约 25 条容量）慢性填满；一旦入队满，`Xcp_Hlp_EventDaqEx` 置 `Xcp_OverloadFlag = XCP_DAQ_OVERLOAD_MSB (0x80)` 并**丢弃本 List 剩余 ODT**，下一帧成功入队的 DTO 携 `PID |= 0x80` 上报后清零标志。
 - **解决**：**将 XCP 迁移至 CAN FD 64 字节**——单帧载荷从 7B 提至 **63B**，8B 观测量只需 **1 帧/ms** 即可装下（需求减半），同时 FD 数据段波特率高、总线传输耗时大幅缩短，队列不再积压、`0x80` 彻底消失。迁移必须同步修改**六处配置**：① Can 控制器 FD 位时序（ISO CAN FD 在 TC3xx MCMCAN 中为 `DBTP`；早期 non-ISO M_CAN v3.0/3.1 称 `FBTP`）与数据段波特率；② XCP 所在 HO 的 CANFD 类型与 DLC；③ `CanIf TxPdu` 数据长度；④ `CanXcp` 通道 DLC；⑤ `XCP_MAX_DTO_MAX` 等 DTO 上限参数；⑥ CANape 侧 XCP-on-CAN-FD 通道配置。
 - **预防**：高密度 1ms DAQ 设计阶段先按 `需求帧率 vs 1/(总线传输时间 + 确认周转时间)` 做定量吞吐预算，256B 队列只抗瞬时抖动不补持续缺口；高频多量场景优先采用 CAN FD 或合并降频。
@@ -271,9 +271,9 @@ DAQ 采用**每核每通道 256B `SendQueue`** 解耦生产与消费（图见第
 
 - **问题**：CANape 使用 polling 模式高频采集 50 个变量 @10ms 时，为何几十秒后频繁掉线（offline）且 MCU 返回异常首字节？
 - **现象**：运行几十秒后 CANape 报 offline，抓包发现 MCU 返回异常 XCP 响应（首字节既非正响应 `0xFF` 也非负响应 `0xFE`，甚至出现 `0x00`）或完全不回。
-- **根因**：存在带宽与栈深两层叠加问题。① **带宽过载**：50 变量 × 100 次/s 一问一答产生 **10000 帧/s**，在 500kbps 经典 CAN（11-bit ID + 8B 数据帧无位填充 111 bits、含典型填充约 120~125 bits，物理上限仅约 4000~4500 帧/s）上需求带宽高达 **≥ 222%**（远超 100% 物理极限，实测因上位机停等与通信栈阻塞仅跑到 ~57% 总线负载即触发 CANape offline；改用 DAQ 打包仅 ~7 帧 × 100 = 700 帧/s，理论负载约 **15.5%~17.5%**，与实测 ~19% 吻合）；② **栈溢出**：XCP 任务 `Os Stack` 与 XCP 报文对应的 `Can ISR Stack` 深度不足，高并发中断下栈溢出破坏了响应缓冲区（导致首字节错乱为 `0x00`）。
+- **根因**：存在带宽与栈深两层叠加问题。① **带宽过载**：50 变量 × 100 次/s 一问一答产生 **10000 帧/s**，在 500kbps 经典 CAN（11-bit ID + 8B 数据帧无位填充 111 bits、含典型填充约 120～125 bits，物理上限仅约 4000～4500 帧/s）上需求带宽高达 **≥ 222%**（远超 100% 物理极限，实测因上位机停等与通信栈阻塞仅跑到 ～57% 总线负载即触发 CANape offline；改用 DAQ 打包仅 ～7 帧 × 100 = 700 帧/s，理论负载约 **15.5%～17.5%**，与实测 ～19% 吻合）；② **栈溢出**：XCP 任务 `Os Stack` 与 XCP 报文对应的 `Can ISR Stack` 深度不足，高并发中断下栈溢出破坏了响应缓冲区（导致首字节错乱为 `0x00`）。
 - **解决**：四项措施联合整改——① 增大 XCP 对应任务的 **Os Stack**；② 增大 XCP 报文对应 **Can ISR 的 Stack**；③ **将 XCP 收发报文改配为 Full CAN** 专用邮箱（避免混入 Basic CAN 队列排队加剧阻塞）；④ 确保 `CanXcp_MainFunction` 与 `XCPAppl` 同任务且先生产后消费，正式测量切回 DAQ 模式。
-- **预防**：严禁在超过 5~10 个变量或高频采样场景中使用 polling；项目标定通道交付前须对 XCP 任务及 CAN Rx/Tx ISR 做最坏栈深（Stack High Watermark）与 Full CAN 邮箱专项核查。
+- **预防**：严禁在超过 5～10 个变量或高频采样场景中使用 polling；项目标定通道交付前须对 XCP 任务及 CAN Rx/Tx ISR 做最坏栈深（Stack High Watermark）与 Full CAN 邮箱专项核查。
 
 ## 5. 踩坑清单 / 经验法则
 
@@ -281,7 +281,7 @@ DAQ 采用**每核每通道 256B `SendQueue`** 解耦生产与消费（图见第
 - [ ] **XCP 收发邮箱配 Full CAN 且 DBC 不混加属性**：DBC 中 XCP 报文不配诊断或应用属性（仅命名含 `XCP`/`CCP`），Can/CanIf 侧优先分配专用 Full CAN 邮箱。
 - [ ] **同任务保序（先生产后消费）**：`XCPAppl_*`（`Xcp_Event`）与 `CanXcp_MainFunction` 必须映射在同一周期任务且 runnable 在前，杜绝 1ms/5ms DAQ 成对双帧。
 - [ ] **定量核算 DAQ 停等吞吐上限**：256B `SendQueue` 只缓冲瞬时抖动；看到 `PID |= 0x80` 立即核查“1/(帧传输时间 + 确认周转时间)”是否被击穿，必要时迁至 CAN FD 64B（同步改齐六处配置）。
-- [ ] **多变量测量禁用 Polling**：50 变量 @10ms polling 会打爆通信栈并致 CANape offline，日常调试超过 5~10 个变量即切 DAQ，仅用 `Connect` / `SHORT_UPLOAD` / `Download` 做 CTO 冒烟。
+- [ ] **多变量测量禁用 Polling**：50 变量 @10ms polling 会打爆通信栈并致 CANape offline，日常调试超过 5～10 个变量即切 DAQ，仅用 `Connect` / `SHORT_UPLOAD` / `Download` 做 CTO 冒烟。
 - [ ] **TC3xx Overlay 严守三条硬件约束**：块目标区间不得重叠（防 DSE/DAE trap），只对 CPU 数据访问生效（调试器直接读 PFlash 看不到 RAM 副本），启停走 `OVCCON.OVSTRT/OVSTP` 并同步 `DSYNC` + `DCINVAL`。
 - [ ] **核查 XCP 任务与 CAN ISR 栈余量**：开启高频率标定测量或联调 RTM 时，预留充足的 Os Task Stack 与 Can ISR Stack，防止溢出踩坏响应帧。
 

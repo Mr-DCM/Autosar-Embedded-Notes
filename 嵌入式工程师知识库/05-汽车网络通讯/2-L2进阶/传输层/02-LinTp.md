@@ -21,7 +21,7 @@ LIN 诊断 PDU 固定 8 字节：SF/CF 布局为 **[NAD(1B)][PCI(1B)][数据(≤
 | FF 首帧 | Byte1=`0x10\|LEN_hi`，Byte2=`LEN_lo` | **5 字节**（Byte3..7） | 12bit 总长；比 CAN 的 6B 少 1 字节 |
 | CF 连续帧 | Byte1=`0x2N`（N=SN，首 CF 为 1，至 15 后回绕到 0，按 `1..15→0..15` 模 16 循环） | 6 字节（Byte2..7） | SN 语义同 ISO 15765-2 |
 
-分段阈值随之变化：**≤6 字节走 SF；7~4095 字节走 FF+CF**。方向注意：主→从的多帧请求全部走 `0x3C`（MRF）依次发 FF+CF；从→主的多帧响应全部走 `0x3D`（SRF）依次发 FF+CF。**LIN 传输层（LIN 2.1/2.2A Chapter 3 & ISO 17987-2）未定义 PCI=3 的 FC 流控帧**，发送节拍完全由主节点调度表控制。
+分段阈值随之变化：**≤6 字节走 SF；7～4095 字节走 FF+CF**。方向注意：主→从的多帧请求全部走 `0x3C`（MRF）依次发 FF+CF；从→主的多帧响应全部走 `0x3D`（SRF）依次发 FF+CF。**LIN 传输层（LIN 2.1/2.2A Chapter 3 & ISO 17987-2）未定义 PCI=3 的 FC 流控帧**，发送节拍完全由主节点调度表控制。
 
 ### 响应空间限制与节奏
 
@@ -36,7 +36,7 @@ CAN 上靠 FC 帧里的 BS/STmin 节流，LIN 上没有 FC 帧：**从节点每�
 
 ![LIN 诊断请求在 LinIf 中的分岔流程：休眠帧 / B 服务 / LinTp](../../../12-项目实战/2-L2进阶/AUTOSAR-CP项目手册/assets/ch07-25.svg)
 
-> 图：**Vector MICROSAR 实现示例**——内部函数 `LinIf_RxIndication_DiagRequest` 收到 0x3C 后先判 `NAD==0x00`（休眠帧），再经 `LinIf_NcRxIndication_Main` 优先拦截 B 服务（0xB0~0xB7，命中则关闭在途 TP 连接），其余请求才送入 `LinTp_SlaveRxIndication_Main` 走 UDS 分段重组（来源：[《AutoSAR CP开发学习资料》第7章](../../../../AutoSAR%20CP开发学习资料_2026_12_04.html#第-7-章-LIN-通信)）
+> 图：**Vector MICROSAR 实现示例**——内部函数 `LinIf_RxIndication_DiagRequest` 收到 0x3C 后先判 `NAD==0x00`（休眠帧），再经 `LinIf_NcRxIndication_Main` 优先拦截 B 服务（0xB0～0xB7，命中则关闭在途 TP 连接），其余请求才送入 `LinTp_SlaveRxIndication_Main` 走 UDS 分段重组（来源：[《AutoSAR CP开发学习资料》第7章](../../../../AutoSAR%20CP开发学习资料_2026_12_04.html#第-7-章-LIN-通信)）
 
 ### 与 CanTp 的参数差异表
 
@@ -59,10 +59,10 @@ LinTp 在 EB tresos 等工具里配在 LinIf 的 TP 容器下（LinTpRxNSdu/LinT
 
 | 配置项 | 所在 | 含义 | 典型值 | 易错点 |
 |---|---|---|---|---|
-| NAD | LinTp 收发 NSDU | 诊断目标地址 | 从节点 NAD（如 0x01~0x0F，0x7F 广播） | 与从节点配置不一致→消息石沉大海 |
-| P2 / 响应轮询超时 | LinTp | 主节点发完请求后轮询 SRF 的响应等待窗 | 按诊断需求（典型 50~500ms） | LIN 无 FC 帧，发完请求后若未及时排 0x3D 轮询会直接超时 |
+| NAD | LinTp 收发 NSDU | 诊断目标地址 | 从节点 NAD（如 0x01～0x0F，0x7F 广播） | 与从节点配置不一致→消息石沉大海 |
+| P2 / 响应轮询超时 | LinTp | 主节点发完请求后轮询 SRF 的响应等待窗 | 按诊断需求（典型 50～500ms） | LIN 无 FC 帧，发完请求后若未及时排 0x3D 轮询会直接超时 |
 | N_Cr / N_As / N_Cs 超时 | LinTp | 等下一个 CF / 发送确认超时 | 1s 量级（需大于单次 `0x3C/0x3D` 调度表轮询周期 + 余量，每收一帧 CF 即复位；整包总时长才是轮询周期 × 帧数） | 按 CAN 的 75ms 配→正常轮询都超时 |
-| 0x3C/0x3D 调度表表项 | LinIf 调度表 | 诊断帧轮询周期 | 10~50ms（会话期间持续保留） | 诊断表项与其他表切换时机错→传输腰斩 |
+| 0x3C/0x3D 调度表表项 | LinIf 调度表 | 诊断帧轮询周期 | 10～50ms（会话期间持续保留） | 诊断表项与其他表切换时机错→传输腰斩 |
 | LinTp 缓冲深度 | LinTp | 最大重组长度 | 按最大诊断响应 | FF 长度>缓冲→溢出丢弃 |
 | 诊断帧校验和类型 | 主/从 LinIf & 驱动 | 0x3C/0x3D 帧校验和算法 | **Classic Checksum（强制）** | LIN 2.1/2.2A §2.8.3 规定 0x3C/0x3D 即使在 LIN 2.x 网络中也强制用 Classic，误配 Enhanced 全盘校验错 |
 

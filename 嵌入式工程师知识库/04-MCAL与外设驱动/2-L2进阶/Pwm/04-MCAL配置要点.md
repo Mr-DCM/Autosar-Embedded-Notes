@@ -48,7 +48,7 @@ EB tresos 里 Pwm 模块的主容器叫 **PwmChannelConfigSet**——所有通�
 | PwmDutycycleDefault | 初始占空比 | 0（安全） | 非 0 初值，上电执行器瞬间动作 |
 | PwmIdleState | 空闲电平 | 执行器关断侧 | 与极性联动想清楚，两处都要审 |
 | PwmNotification | 通知类型+回调 | `PWM_RISING_EDGE` / `PWM_BOTH_EDGES` | 只配了回调没写 Enable 逻辑，通知静默（注意无 `PWM_PERIOD` 枚举） |
-| Pwm_SetDutyCycle（API） | 改占空比（0~0x8000） | 运行时 | 单位不是百分比；并发上下文调用要加锁策略 |
+| Pwm_SetDutyCycle（API） | 改占空比（0～0x8000） | 运行时 | 单位不是百分比；并发上下文调用要加锁策略 |
 | Pwm_SetPeriodAndDuty（API） | 改周期+占空比 | 仅 VARIABLE 类 | 对 FIXED 通道调用=配置错误（DEV_ERROR） |
 | Pwm_SetOutputToIdle（API） | 切空闲态 | 故障/停机路径 | 用"设 0 占空比"替代它——慢一步且不改变状态语义 |
 

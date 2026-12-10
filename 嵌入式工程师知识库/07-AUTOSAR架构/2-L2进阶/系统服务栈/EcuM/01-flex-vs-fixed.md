@@ -56,11 +56,11 @@ Fixed 的状态机把"什么时候 RUN、什么时候睡"焊死在 EcuM 里；�
 | 配置项 | 含义 | 典型值 | 易错点 |
 |---|---|---|---|
 | `EcuMFixedConfiguration` / `EcuMFlexConfiguration` | Fixed / Flexible 形态配置容器选择 | Flexible | 两套容器混配：Fixed 参数残留无效果还误导 |
-| EcuMWakeupSource（见 03 篇） | 唤醒源+校验超时 | CAN 唤醒超时 500ms~2s | Flexible 下超时只是给你用的建议值，得自己实现 |
+| EcuMWakeupSource（见 03 篇） | 唤醒源+校验超时 | CAN 唤醒超时 500ms～2s | Flexible 下超时只是给你用的建议值，得自己实现 |
 | EcuMSleepMode（Halt/Poll） | 睡眠档位定义 | MCU Halt + 唤醒源开 | 配了 Poll 却没周期任务跑，白耗电 |
 | EcuMComM / 与 ComM 联动 | 睡眠时通知总线状态机 | 关联 ComM 最小模式 | 忘联动：总线没睡 ECU 先睡，NM 假醒连环炸 |
 | BswM 模式请求端口 | EcuM→BswM 的 RUN/POST_RUN 指示 | 挂到 BswM 规则 | Flexible 下忘了把主导权交 BswM，两套逻辑打架 |
-| EcuMGeneral/EcuMMainFunctionPeriod | 主函数周期 | 10~20ms | 周期过长：唤醒校验/超时粒度变粗 |
+| EcuMGeneral/EcuMMainFunctionPeriod | 主函数周期 | 10～20ms | 周期过长：唤醒校验/超时粒度变粗 |
 
 ## 易错点与陷阱
 

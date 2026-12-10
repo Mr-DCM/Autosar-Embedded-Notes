@@ -7,7 +7,7 @@
 
 ### groupOfDTC：三种清法一个参数
 
-请求第 2~4 字节是 3 字节 groupOfDTC，按取值决定清除粒度：
+请求第 2～4 字节是 3 字节 groupOfDTC，按取值决定清除粒度：
 
 | groupOfDTC 取值 | 粒度 | 干什么 |
 |---|---|---|
@@ -44,7 +44,7 @@ Dcm 收到 14 → 调 **Dem_ClearDTC()**（按 group 匹配事件）→ Dem 逐�
 | 字节 | 值 | 含义 |
 |---|---|---|
 | 1 | 0x14 | SID：ClearDiagnosticInformation |
-| 2~4 | FF FF FF / 组号 / DTC | groupOfDTC（清除范围） |
+| 2～4 | FF FF FF / 组号 / DTC | groupOfDTC（清除范围） |
 
 注意 14 **没有子功能字节**——第 2 字节就是 group 高位，别和子功能搞混。
 

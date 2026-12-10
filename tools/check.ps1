@@ -17,6 +17,7 @@ $utf8  = New-Object System.Text.UTF8Encoding($false, $true)   # strict: throw on
 $deadLinks = New-Object System.Collections.Generic.List[string]
 $bomFiles  = New-Object System.Collections.Generic.List[string]
 $badUtf8   = New-Object System.Collections.Generic.List[string]
+$gfmTildes = New-Object System.Collections.Generic.List[string]
 $numbered = 0; $readmes = 0; $headerOk = 0; $totalLinks = 0; $skippedLocalHtml = 0
 
 foreach ($f in $files) {
@@ -40,6 +41,11 @@ foreach ($f in $files) {
         $line = $lines[$i]
         if ($line -match '^\s*`{3,}') { $inCode = -not $inCode; continue }
         if ($inCode) { continue }
+        # GFM 单波浪线误删线检查：同一行正文（排除反引号、链接目标、双波浪线 ~~）出现 >=2 个半角 ~ 在 GitHub 会渲染为删除线
+        $proseOnly = [regex]::Replace($line, '`[^`]*`|\]\([^)]*\)|~~[^~]+~~', '')
+        if (([regex]::Matches($proseOnly, '(?<!~)~(?!~)')).Count -ge 2) {
+            $gfmTildes.Add("$($f.FullName.Substring($Root.Length + 1)) :: line $($i + 1)")
+        }
         foreach ($m in [regex]::Matches($line, '\]\(([^)]+)\)')) {
             $link = $m.Groups[1].Value.Trim()
             if ($link.Length -eq 0) { continue }
@@ -62,6 +68,23 @@ foreach ($f in $files) {
     }
 }
 
+# 同步检查仓库根 README.md 是否存在 GFM 单波浪线误删线风险
+$repoReadme = Join-Path (Split-Path -Parent $Root) "README.md"
+if (Test-Path -LiteralPath $repoReadme) {
+    $rText = $utf8.GetString([System.IO.File]::ReadAllBytes($repoReadme))
+    $inCode = $false
+    $rLines = $rText -split "`r?`n"
+    for ($i = 0; $i -lt $rLines.Count; $i++) {
+        $line = $rLines[$i]
+        if ($line -match '^\s*`{3,}') { $inCode = -not $inCode; continue }
+        if ($inCode) { continue }
+        $proseOnly = [regex]::Replace($line, '`[^`]*`|\]\([^)]*\)|~~[^~]+~~', '')
+        if (([regex]::Matches($proseOnly, '(?<!~)~(?!~)')).Count -ge 2) {
+            $gfmTildes.Add("README.md :: line $($i + 1)")
+        }
+    }
+}
+
 Write-Output "===== 知识库体检 ($Root) ====="
 Write-Output ("md 文件总数      : " + $files.Count)
 Write-Output ("域笔记(序号开头) : " + $numbered + "  其中含头部等级行: " + $headerOk)
@@ -69,11 +92,13 @@ Write-Output ("README 数        : " + $readmes)
 Write-Output ("互链总数         : " + $totalLinks + "  死链: " + $deadLinks.Count + $(if ($skippedLocalHtml -gt 0) { "  (CI豁免本地HTML: $skippedLocalHtml)" } else { "" }))
 Write-Output ("UTF-8 BOM        : " + $bomFiles.Count)
 Write-Output ("非法 UTF-8 字节  : " + $badUtf8.Count)
+Write-Output ("GFM单~误删线风险 : " + $gfmTildes.Count)
 if ($deadLinks.Count) { Write-Output "--- 死链明细 ---"; $deadLinks | ForEach-Object { Write-Output $_ } }
 if ($bomFiles.Count)  { Write-Output "--- BOM 明细 ---";  $bomFiles  | ForEach-Object { Write-Output $_ } }
 if ($badUtf8.Count)   { Write-Output "--- 非法编码明细 ---"; $badUtf8 | ForEach-Object { Write-Output $_ } }
+if ($gfmTildes.Count) { Write-Output "--- GFM单~误删线明细 ---"; $gfmTildes | ForEach-Object { Write-Output $_ } }
 
-if ($deadLinks.Count -or $bomFiles.Count -or $badUtf8.Count) {
+if ($deadLinks.Count -or $bomFiles.Count -or $badUtf8.Count -or $gfmTildes.Count) {
     Write-Output "RESULT: FAIL"; exit 1
 }
 Write-Output "RESULT: PASS"; exit 0

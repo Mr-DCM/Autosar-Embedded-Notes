@@ -4,7 +4,7 @@
 
 ## 定位
 
-26262、E2E、SecOC、HSM/SHE 与 21434，按 L1~L3 分带组织——先用一个"概率性刹车助力失效"案例走通 ISO 26262 全流程（HARA→ASIL→安全目标→安全机制→验证），建立"失效可以发生，但不允许演变成伤害"的核心直觉；L1 带吃透标准名词，L2 带逐个拆解机制原理（E2E/WdgM/SecOC/21434），HSM/SHE 双平台硬件安全引擎作为跨界方向点到即止。本区写标准与方法论本质；模块配置与栈实现（WdgM 配置、SecOC 栈、加密栈）在 [07 区](../07-AUTOSAR架构/README.md)，两区互链不重复。
+26262、E2E、SecOC、HSM/SHE 与 21434，按 L1～L3 分带组织——先用一个"概率性刹车助力失效"案例走通 ISO 26262 全流程（HARA→ASIL→安全目标→安全机制→验证），建立"失效可以发生，但不允许演变成伤害"的核心直觉；L1 带吃透标准名词，L2 带逐个拆解机制原理（E2E/WdgM/SecOC/21434），HSM/SHE 双平台硬件安全引擎作为跨界方向点到即止。本区写标准与方法论本质；模块配置与栈实现（WdgM 配置、SecOC 栈、加密栈）在 [07 区](../07-AUTOSAR架构/README.md)，两区互链不重复。
 
 ## 四带结构
 
@@ -37,7 +37,7 @@
 
 | 目录 | 主等级 | 定位 |
 |---|---|---|
-| [E2E保护](2-L2进阶/E2E保护/README.md) | 【L2】 | Profile 01~22 选型、CRC 与 DataID、`E2E_SMCheck` 状态机与故障注入实操。 |
+| [E2E保护](2-L2进阶/E2E保护/README.md) | 【L2】 | Profile 01～22 选型、CRC 与 DataID、`E2E_SMCheck` 状态机与故障注入实操。 |
 | [看门狗与监控](2-L2进阶/看门狗与监控/README.md) | 【L2】 | WdgM 三类监督（Alive/Deadline/Logical）、窗口看门狗与 FTTI 排障。 |
 | [功能安全软件工程](2-L2进阶/功能安全软件工程/README.md) | 【L2】 | ASIL 分解独立性、空间/时间/通信 FFI 隔离（MPU/Timing/`ProtectionHook`）。 |
 | [MCU芯片安全机制](2-L2进阶/MCU芯片安全机制/README.md) | 【L2→L3】 | TC377 Lockstep/LBIST/MBIST/ECC、SMU 报警矩阵与 TLF35584 硬件安全状态闭环。 |

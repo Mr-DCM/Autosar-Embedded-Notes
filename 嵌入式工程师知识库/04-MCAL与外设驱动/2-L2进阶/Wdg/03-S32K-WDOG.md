@@ -62,7 +62,7 @@ S32K1xx WDOG32 解锁后必须在 **`128` 个总线时钟**内完成寄存器写
 | 配置项 | 含义 | 典型值 | 易错点 |
 |---|---|---|---|
 | WdgHwUnit | 选择硬件实例 | K1 唯一 `WDOG`；K3 按核选 `SWT_x` | 多路 `SWT` 喂错实例，复位照旧 |
-| WdgTimeoutPeriod | 超时周期换算 | 500~2000 ms | K1 误把 `LPO_CLK` 当 1 kHz 算，超时缩水 128 倍 |
+| WdgTimeoutPeriod | 超时周期换算 | 500～2000 ms | K1 误把 `LPO_CLK` 当 1 kHz 算，超时缩水 128 倍 |
 | WdgWindowPeriod | 窗口开窗阈值 | `WDOG->WIN` / `SWT->WN` | 开了 `WIN` 却没配 `WDOG->WIN` 值，或早于窗口喂狗 |
 | WdgClockReference | 时钟源 | K1 `LPO_CLK`(128 kHz)；K3 `SIRC`(32 kHz) | 重配 `WDOG->CS` 时意外把 `CLK` 清 0 切到 Bus Clock |
 | WdgDebuggerEnable | 调试挂起暂停 | 调试 1 / 量产 0 | 量产忘关，调试口挂起可旁路安全监控 |

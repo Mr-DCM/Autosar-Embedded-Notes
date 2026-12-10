@@ -16,7 +16,7 @@ TLF35584 的输出分两类，核心控制边界如下：
 | 类别 | 轨 | 控制方式 |
 | --- | --- | --- |
 | **主轨** | **VUC / LDO_μC**（MCU 供电） | **不受 DEVCTRL 寄存器任何开关位控制，只由设备状态机决定**——芯片停在 NORMAL 它就一直供电。DaVinci 的 `SbcEnableSupplyStandby` 永远关不掉 VUC |
-| 辅助轨 | TRK1/TRK2/LDO_Com/LDO_Stby/VoltRef | DEVCTRL 的 bit3~7（VREFEN/COMEN/TRK1EN/TRK2EN），可按 normal/standby 两套配置切换 |
+| 辅助轨 | TRK1/TRK2/LDO_Com/LDO_Stby/VoltRef | DEVCTRL 的 bit3～7（VREFEN/COMEN/TRK1EN/TRK2EN），可按 normal/standby 两套配置切换 |
 
 - **MCU 供电轨 = VUC / LDO_μC**：这就是"下电"的最终目标，关断它只能走设备状态机（见 2.6）。
 - **收发器先行**：CAN 收发器在休眠前先做自己的 `STANDBY → SLEEP`，保留总线唤醒路径。

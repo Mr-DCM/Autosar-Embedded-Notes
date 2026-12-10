@@ -53,7 +53,7 @@
 | WdgMMode | 监督模式集 | SLOW/NORMAL/FAST/… | 模式切换处 Wdg 侧超时没同步加长 |
 | WdgM_SetMode | EcuM 切模式 | `WdgM_SetMode(mode)` | 忘切=下电慢任务被咬（高频误报） |
 | Wdg_SetTriggerCondition | 延后到期（喂狗化身） | `Wdg_SetTriggerCondition(timeout)` | 参数是"还要多久"，不是绝对时刻 |
-| WdgM_MainFunction | 监督引擎心跳 | OS 任务周期 10~50ms | 周期≠参数假定的周期，全家算错 |
+| WdgM_MainFunction | 监督引擎心跳 | OS 任务周期 10～50ms | 周期≠参数假定的周期，全家算错 |
 
 ## 代码示例
 

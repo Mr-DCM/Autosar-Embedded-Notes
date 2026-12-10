@@ -4,7 +4,7 @@
 
 ## 定位
 
-主业深挖：UDS 每服务一档、Dcm/Dem 配置、XCP 标定与 Bootloader，按 L1~L3 分带组织——先用诊断仪的一次连接建全景地图，再在 L1 带打牢 UDS 协议地基，L2 带爬配置与设计主线，Bootloader 深水区点到即止。
+主业深挖：UDS 每服务一档、Dcm/Dem 配置、XCP 标定与 Bootloader，按 L1～L3 分带组织——先用诊断仪的一次连接建全景地图，再在 L1 带打牢 UDS 协议地基，L2 带爬配置与设计主线，Bootloader 深水区点到即止。
 
 ## 四带结构
 

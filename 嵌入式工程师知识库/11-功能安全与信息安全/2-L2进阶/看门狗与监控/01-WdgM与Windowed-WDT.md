@@ -76,7 +76,7 @@ AUTOSAR 通过 `WdgM_SetMode(Mode)` 联动底层 `WdgIf_SetMode(DeviceIndex, Wdg
 |---|---|---|---|
 | **`WDGIF_FAST_MODE`** | 正常行驶控制（RUN 模式） | `CW = 15 ms, OW = 25 ms`（喂狗周期 `20~30 ms`） | `WdgMTriggerConditionValue` 须略大于两次 `WdgM_MainFunction` 正常触发间隔（如 `Main=10 ms` 时配 `40~50 ms`），并小于硬件最大允许超时 `WdgMaxTimeout` |
 | **`WDGIF_SLOW_MODE`** | 上电初始化、下电 NvM 写盘、UDS 刷写擦除 PFlash | `CW = 50 ms, OW = 450 ms`（喂狗周期 `100~300 ms`） | 放宽 `TriggerConditionValue`（如 `500 ms`），防止慢速 Flash 擦写阻塞导致误复位 |
-| **`WDGIF_OFF_MODE`** | 仅限台架调试或允许关狗的非安全休眠前阶段 | 禁用看门狗 | **ASIL B~D 量产配置中须将 `WdgDisableAllowed = FALSE`**，防止跑飞程序调用 `SetMode(OFF)` 关闭看门狗！ |
+| **`WDGIF_OFF_MODE`** | 仅限台架调试或允许关狗的非安全休眠前阶段 | 禁用看门狗 | **ASIL B～D 量产配置中须将 `WdgDisableAllowed = FALSE`**，防止跑飞程序调用 `SetMode(OFF)` 关闭看门狗！ |
 
 ### 2. 外部监控式：SBC + MCU 互相看
 

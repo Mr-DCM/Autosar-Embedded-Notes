@@ -18,7 +18,7 @@
 1. **OEM 建模**：网络组在 PREEvision（或 Systemdesk/自研工具）里维护整网 System ARXML：网段、ECU、报文、信号、周期、PNC 归属、诊断路由全在内；
 2. **裁剪分发**：按 ECU 拆出 **EcuExtract**（每个 ECU 只看到自己涉及的收发子集），随 RFQ/开发任务下发给 Tier1；
 3. **导入生成**：EB tresos/DaVinci 导入 EcuExtract，自动生成 Com（Signal/IPdu/TxMode）、CanIf（TxPdu/RxPdu 映射）、PduR（路由）的大半配置——工程师只做校验与补齐（NvM 关联、超时监控、DEB）；
-4. **变更管理**：矩阵改版（信号挪位/新增报文）后重新走 2~3 步，工具 diff 出配置差异——**矩阵是唯一事实源（single source of truth）**，手改生成物是大忌。
+4. **变更管理**：矩阵改版（信号挪位/新增报文）后重新走 2～3 步，工具 diff 出配置差异——**矩阵是唯一事实源（single source of truth）**，手改生成物是大忌。
 
 ### ARXML 关键容器（看懂结构即可，不必背 schema）
 

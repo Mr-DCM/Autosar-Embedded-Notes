@@ -11,7 +11,7 @@ ASCLIN = **ASC/LIN/SPI 三合一串行接口**。英飞凌把三种串行协议�
 
 ### 与专用 QSPI 的关系（核心架构事实）
 
-- **TC377 内置 5 个专用 QSPI 模块（QSPI0~QSPI4）**，支持 Master/Slave、高速全双工、硬件片选矩阵（SLSO）以及与 DMA 的深度配合；
+- **TC377 内置 5 个专用 QSPI 模块（QSPI0～QSPI4）**，支持 Master/Slave、高速全双工、硬件片选矩阵（SLSO）以及与 DMA 的深度配合；
 - **英飞凌 TC3xx MCAL `Spi` 驱动运行在专用 QSPI 之上**，而非 ASCLIN；标准 AUTOSAR 工程中的 SPI 外设（SBC、EEPROM、外部 ADC、高边驱动等）首选 QSPI + MCAL `Spi`；
 - **ASCLIN 的 SPI 模式仅作轻量补充**：① **仅支持 Master 模式，不支持 Slave 模式**（需要 SPI Slave 时必须使用 QSPI）；② 通常通过 iLLD（`IfxAsclin_Spi`）或 CDD 驱动使用，用于 QSPI 资源已占满时的低中速主站扩展。
 
@@ -26,7 +26,7 @@ TC377 上**"引脚复用"和"输入信号选择"是两件事**：Port 模块把�
 
 ## 双平台硬件单元对照
 
-| 对照项 | TC377（ASCLIN-SPI，轻量补充） | TC377（QSPI0~4，MCAL Spi 主力） | S32K（LPSPI） |
+| 对照项 | TC377（ASCLIN-SPI，轻量补充） | TC377（QSPI0～4，MCAL Spi 主力） | S32K（LPSPI） |
 |---|---|---|---|
 | 模块定位 | ASC/LIN/SPI 三合一，模式互斥 | 5 个专用高速 SPI 外设 | 独立专用 SPI 外设 |
 | 主/从支持 | **仅支持 Master，不支持 Slave** | Master / Slave 全支持 | Master / Slave 全支持 |
@@ -39,7 +39,7 @@ TC377 上**"引脚复用"和"输入信号选择"是两件事**：Port 模块把�
 
 | 配置项 | 含义 | 典型值 / 落地方式 | 易错点 |
 |---|---|---|---|
-| 硬件外设选型 | 选 QSPI（MCAL Spi）还是 ASCLIN（CDD/iLLD） | 常规/Slave 必选 QSPI0~4；仅主站且缺口才用 ASCLIN | 误以为 TC377 没有 QSPI，或试图把 ASCLIN 配成 Slave |
+| 硬件外设选型 | 选 QSPI（MCAL Spi）还是 ASCLIN（CDD/iLLD） | 常规/Slave 必选 QSPI0～4；仅主站且缺口才用 ASCLIN | 误以为 TC377 没有 QSPI，或试图把 ASCLIN 配成 Slave |
 | ASCLIN 实例与模式 | 选哪个 ASCLIN、以 SPI Master 模式初始化 | `IfxAsclin_Spi` / CDD 独占实例 | 同实例被 ASC/LIN 配置重复占用，后初始化的覆盖前者 |
 | 输入源选择 | MISO 从哪个引脚进入模块 | 按 Port 分配核对 `IOCR.ALTI` | Port 配了复用却忘了选输入源：只发不收 |
 | 帧与时钟时序 | `BRG`/`BITCON` 波特率与 `FRAMECON` LEAD/IDLE/STOP | 按从机手册换算 | 沿用 ASC 串口参数，导致时钟极性/相位或片选建立时间不足 |
@@ -78,7 +78,7 @@ Std_ReturnType Spi_ReadFlashId(void)
 
 ## 易错点与陷阱
 
-1. **误把 ASCLIN 当 MCAL Spi 主力或用于 SPI Slave**：TC377 内置 5 个专用 QSPI 模块（QSPI0~4），MCAL `Spi` 跑在 QSPI 之上，而 ASCLIN-SPI 仅支持 Master；需要 Slave 或标准 MCAL Spi 应直接规划 QSPI。
+1. **误把 ASCLIN 当 MCAL Spi 主力或用于 SPI Slave**：TC377 内置 5 个专用 QSPI 模块（QSPI0～4），MCAL `Spi` 跑在 QSPI 之上，而 ASCLIN-SPI 仅支持 Master；需要 Slave 或标准 MCAL Spi 应直接规划 QSPI。
 2. **同一 ASCLIN 被三协议抢占**：现象是 LIN 突然收不到帧或 SPI 读数全 FF；原因是 ASC/LIN/SPI（如 MCAL Lin 与自定义 CDD）指向同一个 ASCLIN 实例；对策：维护全芯片 ASCLIN 实例分配表，一实例一协议。
 3. **只发不收**：示波器看 MOSI/SCLK 有波形、MISO 读回全 0 或全 FF；原因是 `IOCR.ALTI` 输入源选择没指向实际引脚（Port 复用≠输入接通）；对策：逐一核对数据手册的引脚输入映射表。
 4. **混淆 `Spi_SetAsyncMode` 枚举含义**：`Spi_SetAsyncMode` 的标准参数仅有 **`SPI_POLLING_MODE`** 与 **`SPI_INTERRUPT_MODE`**（`AUTOSAR_SWS_SPIHandlerDriver`），用于控制异步传输 `Spi_AsyncTransmit` 的完成机制，而非在同步/异步之间切换（且仅在 `SPI_LEVEL_DELIVERED == 2` 时提供）。
@@ -88,7 +88,7 @@ Std_ReturnType Spi_ReadFlashId(void)
 ## 面试高频题
 
 - **Q：TC377 上 QSPI 和 ASCLIN-SPI 怎么选？**
-  A：TC377 内置 5 个专用 QSPI（QSPI0~4），支持高速 Master/Slave 且是英飞凌 TC3xx MCAL `Spi` 的标准硬件底座，常规量产和所有 Slave 场景都用 QSPI；ASCLIN-SPI 仅支持 Master，只适合在 QSPI 通道紧张时通过 iLLD/CDD 充当低中速主站补充。
+  A：TC377 内置 5 个专用 QSPI（QSPI0～4），支持高速 Master/Slave 且是英飞凌 TC3xx MCAL `Spi` 的标准硬件底座，常规量产和所有 Slave 场景都用 QSPI；ASCLIN-SPI 仅支持 Master，只适合在 QSPI 通道紧张时通过 iLLD/CDD 充当低中速主站补充。
 - **Q：输入源选择（`IOCR.ALTI`）和 Port 引脚复用有什么区别？**
   A：Port 复用管"输出路由与引脚功能归属"，输入源选择管"芯片内部把哪根脚的信号接进外设 RX/MISO 输入端"——两步都配对数据通路才通；S32K1 上输入通常随引脚复用固定映射，所以跨平台移植到 TC377 时最容易漏配输入源选择。
 - **Q：ASCLIN 三合一的好处与代价？**

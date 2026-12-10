@@ -42,7 +42,7 @@ CanNm 自己不碰硬件：NM PDU 的收发全部经 CanIf（进而 CanDrv）；
 | 配置项 | 含义 | 典型值 | 易错点 |
 |---|---|---|---|
 | CanNmTimeoutTime | 各状态超时基值 | 2s | 必须大于 MsgCycleTime 的合理倍数，配小→全网反复进出 PrepareBusSleep |
-| CanNmMsgCycleTime | NM PDU 发送周期 | 250ms~1s（OEM 约定） | 与 OEM 规范不一致→被他节点判为异常节点 |
+| CanNmMsgCycleTime | NM PDU 发送周期 | 250ms～1s（OEM 约定） | 与 OEM 规范不一致→被他节点判为异常节点 |
 | CanNmRepeatMessageTime | RepeatMessage 状态驻留时长 | 1.6s | 过长→唤醒后占线；过短→慢节点错过同步窗口 |
 | CanNmImmediateNmTransmissions/CycleTime | 唤醒后立即发帧数与间隔 | 0（标准）或 3×10ms | 不按 OEM 约定配→唤醒风暴或唤醒延迟 |
 | CanNmNodeId | 本节点 NM 源地址 | 全网唯一 | 两节点配重→互相重置超时，全网不睡 |

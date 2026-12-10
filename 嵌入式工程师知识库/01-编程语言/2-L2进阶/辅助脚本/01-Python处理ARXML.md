@@ -238,7 +238,7 @@ if __name__ == "__main__":
 2. **参数类型只匹配 TEXTUAL**：同一参数可能是 NUMERICAL/BOOLEAN/TEXTUAL 三种 tag，按 `DEFINITION-REF` 尾段匹配、不要按参数元素的 tag 匹配。
 3. **SHORT-NAME 与 DEFINITION-REF 混淆**：前者是实例名（人起的，可重复于不同层级），后者尾段才是"类型名"；过滤容器用后者，导出展示用前者。
 4. **VALUE 都是字符串**：数值参数取出来是 `"64"` 或 `"0x40"`，用 `int(x, 0)` 转；比较大小前先转，别拿字符串比。
-5. **大文件内存**：整机导出的 arxml 可能几十上百 MB；一次性 `parse()` 够用（XML 解析后内存约为文件的 3~5 倍），真扛不住换 `ET.iterparse` 流式处理并及时清空已过元素。
+5. **大文件内存**：整机导出的 arxml 可能几十上百 MB；一次性 `parse()` 够用（XML 解析后内存约为文件的 3～5 倍），真扛不住换 `ET.iterparse` 流式处理并及时清空已过元素。
 6. **多个 arxml 分片**：DaVinci 常按模块分文件导出（每个模块一个 arxml）；脚本要支持多文件输入，跨模块引用（如 CanIf→Com 的 Pdu）可能需要两遍扫描先建索引。
 7. **参数名以工程为准**：不同 AUTOSAR 版本/供应商 xsd 的参数名有出入，别照抄本笔记的 `NvMSelectBlockForWriteAll`——先在工具里看一眼 DEFINITION-REF 抄准。
 

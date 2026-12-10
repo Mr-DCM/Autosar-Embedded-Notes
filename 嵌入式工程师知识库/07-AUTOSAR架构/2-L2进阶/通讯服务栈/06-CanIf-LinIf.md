@@ -11,7 +11,7 @@
 
 ![发送流 + Tx Confirmation 链（三段式）](../../_assets/svg/通讯服务栈-06-CanIf-LinIf-02.svg)
 
-接收流是镜像：CanDrv 收到帧（中断）→ `CanIf_RxIndication(Mailbox, PduInfoPtr)`（R4.0~R4.2 为 `(Hrh, CanId, CanDlc, CanSduPtr)`）→ CanIf 按 CanId 查 `CanIfRxPduCfg` 得 RxPduId → `PduR_CanIfRxIndication` → `Com_RxIndication`。
+接收流是镜像：CanDrv 收到帧（中断）→ `CanIf_RxIndication(Mailbox, PduInfoPtr)`（R4.0～R4.2 为 `(Hrh, CanId, CanDlc, CanSduPtr)`）→ CanIf 按 CanId 查 `CanIfRxPduCfg` 得 RxPduId → `PduR_CanIfRxIndication` → `Com_RxIndication`。
 
 ### HOH / Hth / Hrh：与 CanDrv 契约的衔接
 

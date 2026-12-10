@@ -98,7 +98,7 @@ AUTOSAR `SWS_WdgM` 将 Logical Supervision 分为两类图结构：
 
 ### 6. C11 工程骨架：10 ms ASIL D 控制任务"三监督合一"埋点示例
 
-下面给出一个完整的 C11 安全控制任务埋点骨架，在一个 10 ms ASIL D 扭矩控制任务中同时串联 **Alive（周期活性） + Deadline（执行窗口 0.3~5.0 ms） + Logical（初始节点 → 正常/降级双分支 → 汇聚终节点）**，并附带多核与中断抢占工程禁忌说明：
+下面给出一个完整的 C11 安全控制任务埋点骨架，在一个 10 ms ASIL D 扭矩控制任务中同时串联 **Alive（周期活性） + Deadline（执行窗口 0.3～5.0 ms） + Logical（初始节点 → 正常/降级双分支 → 汇聚终节点）**，并附带多核与中断抢占工程禁忌说明：
 
 ```c
 #include <stdbool.h>

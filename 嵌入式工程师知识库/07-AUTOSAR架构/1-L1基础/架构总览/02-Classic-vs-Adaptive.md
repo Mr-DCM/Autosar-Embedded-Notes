@@ -37,9 +37,9 @@ CP 假设的世界：一颗 MCU、硬实时、全部行为在编译期静态确�
 | 2 | 操作系统 | OSEK/RTOS（AUTOSAR OS，静态任务） | POSIX OS（Linux/QNX，AA 侧遵守 PSE51 单进程多线程约束，OS/EM 负责多进程隔离） |
 | 3 | 通信机制 | RTE 端口（S/R、C/S），编译期生成 | ara::com 服务（SOME/IP、DDS），服务发现可动态 |
 | 4 | 部署方式 | 编译期静态配置，烧死后不变 | Manifest 声明式，支持安装/更新（OTA 友好） |
-| 5 | 调度单位 | Task/Runnable，us~ms 级硬实时 | 进程/线程，软实时为主（也可配实时核） |
+| 5 | 调度单位 | Task/Runnable，us～ms 级硬实时 | 进程/线程，软实时为主（也可配实时核） |
 | 6 | 内存管理 | 静态分配为主，无 MMU 假设 | 虚拟内存、动态分配常态 |
-| 7 | 硬件目标 | MCU（TC377/S32K 级），KB~MB 内存 | SoC（A 核+GPU/NPU），GB 级内存 |
+| 7 | 硬件目标 | MCU（TC377/S32K 级），KB～MB 内存 | SoC（A 核+GPU/NPU），GB 级内存 |
 | 8 | 典型应用 | 车身/底盘/动力/网关 ECU | 智驾域控、座舱、区域控制器高层 |
 | 9 | 配置/描述语言 | ARXML（ECUC、系统描述） | ARXML（Manifest）+ CMake 等 |
 | 10 | 与硬件关系 | MCAL 直贴寄存器 | 经 POSIX 驱动/硬件抽象，不再有 MCAL 概念 |

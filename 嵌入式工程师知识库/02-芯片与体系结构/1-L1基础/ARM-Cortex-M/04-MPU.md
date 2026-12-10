@@ -15,7 +15,7 @@ Cortex-M 用 **PMSA（Protected Memory System Architecture）**，与 A 核的 *
 
 ### 2. 区域机制：编号、基址、2 的幂、子区域
 
-MPU 提供最多 16 个编号区域（region 0~15，实际区域数读 `MPU_TYPE.DREGION`；注意 **S32K1xx 未实现 ARM 核内 MPU（`DREGION=0`）**，而是采用总线交叉开关上的 **System MPU（SYSMPU）**，该硬件可约束 DMA 等所有总线主设备；S32K3xx 则实现 Cortex-M7 核内 MPU + XRDC）。每区域三要素：
+MPU 提供最多 16 个编号区域（region 0～15，实际区域数读 `MPU_TYPE.DREGION`；注意 **S32K1xx 未实现 ARM 核内 MPU（`DREGION=0`）**，而是采用总线交叉开关上的 **System MPU（SYSMPU）**，该硬件可约束 DMA 等所有总线主设备；S32K3xx 则实现 Cortex-M7 核内 MPU + XRDC）。每区域三要素：
 
 - **基址（RBAR.ADDR）**：必须对齐到区域大小（配 64KB 区域，基址就要 64KB 对齐）；
 - **大小（RASR.SIZE）**：**2 的幂**字节，最小 32B、最大 4GB，按 `大小=2^(SIZE+1)` 编码；
@@ -159,7 +159,7 @@ void MemManage_Handler(void)
 答：MMU 做虚实地址翻译（页表、TLB），MPU 只做访问权限检查、地址不经翻译。MCU 无需进程级地址隔离、追求确定性与低开销，PMSA 保护模型足够实现任务隔离与故障 containment。
 
 **Q2：MPU 区域的大小和基址有什么约束？SRD 是干什么的？**
-答：大小必须是 2 的幂（32B~4GB），基址必须对齐到区域大小。SRD（子区域禁用，8 位）把区域等分 8 段可单独禁用，用于在 2 的幂约束下拼出非 2 的幂的保护形状（如 56KB=64KB 禁 1/8）。
+答：大小必须是 2 的幂（32B～4GB），基址必须对齐到区域大小。SRD（子区域禁用，8 位）把区域等分 8 段可单独禁用，用于在 2 的幂约束下拼出非 2 的幂的保护形状（如 56KB=64KB 禁 1/8）。
 
 **Q3：PRIVDEFENA 背景区域是什么？**
 答：MPU_CTRL 的 bit2。置 1 时特权态访问"未命中任何区域"的地址按默认内存映射放行，非特权态则不兜底。等于给内核一个"默认可访问一切"的退路，只对任务做白名单。

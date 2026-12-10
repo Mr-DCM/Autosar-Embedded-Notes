@@ -35,7 +35,7 @@ CAN_BUSY **不是错误**，是背压信号：它告诉上层"发送资源暂时
 | 对照项 | TC377（`MCMCAN`） | S32K（`FlexCAN`） |
 |---|---|---|
 | 硬件对象形态 | 每个 Node 一组报文缓冲+列表 | 每个 Mailbox（MB）一个硬件对象 |
-| 节点/实例 | 多 Node 共享报文 RAM | 多实例（CAN0~CANn），每实例典型 32~64 个 8B MB（FD 按 64B 切分） |
+| 节点/实例 | 多 Node 共享报文 RAM | 多实例（CAN0～CANn），每实例典型 32～64 个 8B MB（FD 按 64B 切分） |
 | 发送队列 | 列表/专用 Basic/FullCAN 缓冲 | MB 逐个填，或 TX FIFO |
 | 接收 | 每列表滤波链 | RX FIFO + ID 过滤表 |
 | CAN FD | 原生支持 | FlexCAN FD 支持（数据长度到 64B） |

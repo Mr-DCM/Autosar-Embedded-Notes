@@ -51,7 +51,7 @@ CanDrv 检测到 BusOff → 经 `CanIf_ControllerBusOff` 上报 `CanSM_Controlle
 
 ## 实战走查
 
-- **现象**：冬季路试，车门域控每天早高峰偶发 1~2 次 busoff，DTC 显示 CAN2 网络丢失 200ms 后自恢复。
+- **现象**：冬季路试，车门域控每天早高峰偶发 1～2 次 busoff，DTC 显示 CAN2 网络丢失 200ms 后自恢复。
 - **走查**：
   1. CANoe 回放：busoff 瞬间总线上出现**连续 20+ 个 stuff 错误帧**，随后本节点 TEC 飙满——帧层先坏。
   2. 单节点复测：只有左后门节点同时掉线，范围锁定为两节点共因。

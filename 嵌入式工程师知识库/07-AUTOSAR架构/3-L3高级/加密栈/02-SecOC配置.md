@@ -25,8 +25,8 @@ SecOC（Secure Onboard Communication）的解法：**发送端算 MAC（消息�
 | 字段 | 作用 | 长度直觉 |
 |---|---|---|
 | Authentic I-PDU（数据本体） | 原有信号载荷 | 原样 |
-| Truncated Freshness Value（截断新鲜度） | 防重放的"流水号"（低若干位） | 4~8 bit 常见 |
-| Truncated MAC（截断认证码） | 防篡改"骑缝章" | 24~64 bit 常见 |
+| Truncated Freshness Value（截断新鲜度） | 防重放的"流水号"（低若干位） | 4～8 bit 常见 |
+| Truncated MAC（截断认证码） | 防篡改"骑缝章" | 24～64 bit 常见 |
 
 关键机制：**完整新鲜度值不直接传**（太占带宽），只传低位截断；收端用本地维护的完整值+算法恢复。MAC 输入 = 数据 + 新鲜度 + AuthDataInfo（含 Data ID 等协议常量），密钥来自 Csm KeyId——攻击者不知密钥，造不出合法 MAC。
 
@@ -82,7 +82,7 @@ MAC 与新鲜度都截短（省带宽），安全性靠"截断+高频变化"折�
 1. SecOC 解决哪两类攻击？分别靠什么机制？
    答：解决篡改与重放。篡改靠 MAC（消息认证码）：发送端以密钥对"数据+新鲜度+AuthDataInfo"算 MAC 随报文发，攻击者不知密钥造不出合法 MAC，改一个 bit 验证即失败；重放靠新鲜度值（流水号）参与 MAC 计算——重放的历史报文新鲜度值过期，收端比对拒绝。
 2. 画出受保护 I-PDU 的字段布局；新鲜度为什么截断传输？收端如何恢复？
-   答：I-PDU = Authentic 数据本体 + Truncated Freshness Value（4~8bit）+ Truncated MAC（24~64bit）。完整新鲜度值太占带宽，只传低位截断；收端用本地维护的完整期望值与截断值比对、在容差窗口内恢复对齐，长时间失步由 FvM（Freshness Value Manager）经诊断/专帧同步——FvM 管新鲜度派生与同步，SecOC 只管用。
+   答：I-PDU = Authentic 数据本体 + Truncated Freshness Value（4～8bit）+ Truncated MAC（24～64bit）。完整新鲜度值太占带宽，只传低位截断；收端用本地维护的完整期望值与截断值比对、在容差窗口内恢复对齐，长时间失步由 FvM（Freshness Value Manager）经诊断/专帧同步——FvM 管新鲜度派生与同步，SecOC 只管用。
 3. 描述一帧受保护报文从接收到数据放行的完整验证链。
    答：`CanIf → PduR` 把受保护 I-PDU 送到 `SecOC_RxIndication` → SecOC 恢复完整新鲜度（本地值+截断值比对）→ 经 `Csm_MacVerify` 提交 MAC 校验 Job（用 `KeyId` 对数据+新鲜度+AuthDataInfo 验 AES-CMAC，异步回调）→ 验证通过则经 `PduR_SecOCRxIndication → Com_RxIndication` 放行数据（Com 更新信号，SWC 无感）；不匹配或新鲜度过期则丢弃该 PDU，可选 Dem 上报/失败计数。发送方向对称（`Com → PduR → SecOC → Csm_MacGenerate → PduR → CanIf`）。
 4. SecOC 验证失败后系统应该做什么？与 BswM/Dem 如何联动？

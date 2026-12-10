@@ -31,7 +31,7 @@ TriCore 侧的 trap 入口汇编长什么样、寄存器怎么进栈，见 [04-t
 | 目标 | TC377 (TriCore) | S32K (Cortex-M) |
 |---|---|---|
 | 出事点 | Trap 返回地址 A11（BTV 派发的上下文） | 压栈的 PC（EXC_RETURN 帧） |
-| 类别号 | Trap Class 0~7 + TIN（查 BTV/寄存器） | HFSR.FORCED→看 CFSR 细分位 |
+| 类别号 | Trap Class 0～7 + TIN（查 BTV/寄存器） | HFSR.FORCED→看 CFSR 细分位 |
 | 访问地址 | Class 4 完整性错：`PIEAR`（指令）/ `DIEAR`（数据）；同步数据错：`DEADD` | MMFAR / BFAR |
 | 栈指针 | A10 / ISP | MSP / PSP（靠 EXC_RETURN 位2区分：bit2=0 返回后用 MSP，bit2=1 用 PSP） |
 | 上层调用者 | PCXI 链（CSA） | LR 及栈上回溯帧 |
@@ -73,7 +73,7 @@ TriCore 侧的 trap 入口汇编长什么样、寄存器怎么进栈，见 [04-t
 答：先看压栈帧拿 PC/LR（从 `EXC_RETURN` bit2 判断用 MSP 还是 PSP）；再看 `SCB->HFSR.FORCED` 确认是硬错误放大；接着看 `CFSR` 三段——**MemManage**（`MMFSR`+`MMFAR`，MPU 内存保护/非法区取指）、**BusFault**（`BFSR`+`BFAR`，总线错误，地址在外设区多半是外设时钟未开或寄存器访问错）、**UsageFault**（`UFSR`，含非对齐访问 `UFSR.UNALIGNED`/除零/非法指令）；最后用 `addr2line` 对 Map 定位源码行。一句话：**PC 定"谁"、CFSR 定"哪种错"、MMFAR/BFAR 定"错在哪"**。
 
 **Q：TC377 的 Trap 和 Cortex-M 的中断异常机制在定位上有什么差别？**
-答：TC377 是同步 Trap，硬件自动跳 BTV 向量表并带 Trap Class（0~7）+ TIN，返回地址在 A11、上层上下文在 PCXI 指向的 CSA 链里，回溯要解 CSA；Cortex-M 是异常模型，硬件自动压栈 8 个寄存器（可含 FPU 帧），栈上直接有 PC，回溯沿栈帧走。定位套路同构：都是"类别→出事点→调用链→Map"，差别只在**现场存放位置（CSA vs 栈）和类别读法（TIN vs CFSR）**。
+答：TC377 是同步 Trap，硬件自动跳 BTV 向量表并带 Trap Class（0～7）+ TIN，返回地址在 A11、上层上下文在 PCXI 指向的 CSA 链里，回溯要解 CSA；Cortex-M 是异常模型，硬件自动压栈 8 个寄存器（可含 FPU 帧），栈上直接有 PC，回溯沿栈帧走。定位套路同构：都是"类别→出事点→调用链→Map"，差别只在**现场存放位置（CSA vs 栈）和类别读法（TIN vs CFSR）**。
 
 **Q：为什么 Trap 现场要存 NoInit RAM，直接串口打印不行吗？**
 答：三个原因：一是死机现场可能连 UART 时钟都被改坏，打印函数本身不可靠；二是量产件/路试场景没有调试器，必须靠复位后回读；三是 NoInit RAM 复位不清零，与复位溯源链路（复位计数、时标）天然拼成一条证据链。打印只适合开发台架上的辅助手段，不能当证据保存机制。

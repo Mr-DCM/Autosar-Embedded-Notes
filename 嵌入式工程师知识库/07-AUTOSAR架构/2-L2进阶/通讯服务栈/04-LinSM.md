@@ -22,7 +22,7 @@
 
 1. **初始化与唤醒后默认为 `NULL_SCHEDULE`**：按 `[SWS_LinIf_00233]` / `[SWS_LinIf_00439]`，无论刚完成 `LinSM_Init` 还是刚从睡眠唤醒进入 `LINSM_FULL_COM`（`LINIF_CHANNEL_OPERATIONAL`），`LinIf` 必须处于 **`NULL_SCHEDULE`（索引 0，总线不发送任何帧头）**——绝不会自动起跑 LDF 里的第一张业务表！必须由 BswM 响应 `BswM_LinSM_CurrentState(LINSM_FULL_COM)` 后显式调用 `LinSM_ScheduleRequest(network, targetSchedule)` 才会开始轮询。
 2. **睡眠序列（无 `LinSM_GotoSleep` API）**：`ComM_RequestComMode(channel, COMM_NO_COMMUNICATION)` 调用 **`LinSM_RequestComMode(network, COMM_NO_COMMUNICATION)`**（或从机/总线空闲超时触发 `LinSM_GotoSleepIndication`），LinSM 在主态 `LINSM_FULL_COM` 下切入子状态 **`LINSM_GOTOSLEEP`** 并调用 `LinIf_GotoSleep()`。主机在总线上广播 **goto-sleep 命令帧**（PID `0x3C`，数据域 **8 字节**：`0x00 FF FF FF FF FF FF FF`，即 `0x00` + 7 个 `0xFF`），从机收到后各自休眠；主机随后停发帧头、LinDrv 进 SLEEP 模式。完成后 LinIf 回调 `LinSM_GotoSleepConfirmation(network, TRUE)`，LinSM 进入 **`LINSM_NO_COM`** 并通知 `ComM_BusSM_ModeIndication` 与 `BswM_LinSM_CurrentState`（依据：项目手册第7章，[来源](../../../../AutoSAR%20CP开发学习资料_2026_12_04.html#第-7-章-LIN-通信)）。
-3. **唤醒序列（无 `LinSM_WakeUp` API）**：`ComM_RequestComMode(channel, COMM_FULL_COMMUNICATION)` 调用 **`LinSM_RequestComMode(network, COMM_FULL_COMMUNICATION)`**，LinSM 调用 `LinIf_Wakeup()` 让 LinDrv 发唤醒脉冲（典型 250µs~5ms 显性电平），或总线上任一节点拉低总线触发被动唤醒；唤醒确认经 `LinSM_WakeupConfirmation(network, TRUE)` 返回后，LinSM 进入 **`LINSM_FULL_COM`**（子状态 `LINSM_RUN_COMMUNICATION`），再由 BswM 调度表请求接管。协议细节见 [主从与调度表](../../../05-汽车网络通讯/1-L1基础/LIN/协议原理/01-主从与调度表.md)。
+3. **唤醒序列（无 `LinSM_WakeUp` API）**：`ComM_RequestComMode(channel, COMM_FULL_COMMUNICATION)` 调用 **`LinSM_RequestComMode(network, COMM_FULL_COMMUNICATION)`**，LinSM 调用 `LinIf_Wakeup()` 让 LinDrv 发唤醒脉冲（典型 250µs～5ms 显性电平），或总线上任一节点拉低总线触发被动唤醒；唤醒确认经 `LinSM_WakeupConfirmation(network, TRUE)` 返回后，LinSM 进入 **`LINSM_FULL_COM`**（子状态 `LINSM_RUN_COMMUNICATION`），再由 BswM 调度表请求接管。协议细节见 [主从与调度表](../../../05-汽车网络通讯/1-L1基础/LIN/协议原理/01-主从与调度表.md)。
 
 ![LIN 休眠双触发源完整调用链](../../../12-项目实战/2-L2进阶/AUTOSAR-CP项目手册/assets/ch07-21.svg)
 
@@ -55,8 +55,8 @@
 |---|---|---|---|
 | `LinSMComMNetworkHandleRef` | `LinSMChannel` 绑到 `ComMChannel` | 每 LIN 通道一条 | 绑错网络→模式请求打到另一条 LIN |
 | `LinSMScheduleIndex` / `LinSMScheduleIndexRef` | 调度表索引及对应 `LinIfScheduleTable` 引用 | `0` 固定为 `NULL_SCHEDULE`，业务表从 `1` 起 | 增删表导致手动索引错位，应引用生成符号宏 |
-| `LinSMConfirmationTimeout` | Wakeup / GotoSleep / ScheduleRequest 等待 LinIf 确认的超时时间 | 100~1000ms（需大于最长调度槽/唤醒时序） | 配太小→未等 LinIf 切表/唤醒完成就超时判定失败 |
-| `LinSMModeRequestRepetitionMax` | 确认超时后 `LinSM` 重试次数 | 0~3 | 配 0 且偶发超时→直接回退或卡死 |
+| `LinSMConfirmationTimeout` | Wakeup / GotoSleep / ScheduleRequest 等待 LinIf 确认的超时时间 | 100～1000ms（需大于最长调度槽/唤醒时序） | 配太小→未等 LinIf 切表/唤醒完成就超时判定失败 |
+| `LinSMModeRequestRepetitionMax` | 确认超时后 `LinSM` 重试次数 | 0～3 | 配 0 且偶发超时→直接回退或卡死 |
 | `LinSMMainFunctionPeriod` | `LinSM_MainFunction` 调度周期（推进确认超时计数器） | 10ms | 太长→超时检测粒度变粗 |
 | `LinSMDevErrorDetect` | 开发错误追踪 | Debug 版 `true` | 量产忘关→DET 检查开销 |
 

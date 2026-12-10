@@ -50,7 +50,7 @@ MCAL 位于 AUTOSAR CP 最底层，只操作芯片寄存器与引脚，为上层
 
 #### 3）序列时长校核与关键寄存器速查表
 
-- **时序校核**：$f_{\text{ADC}} = 160\text{MHz}/(6+1) \approx 22.9\text{MHz}$（$t_{\text{ADCI}} \approx 43.75\text{ns}$）；采样相 `STC=10` → $t_S = (2+10)\times t_{\text{ADCI}} \approx 525\text{ns}$；单通道约 `27~28 tADCI ≈ 1.2µs`；13 通道总耗时约 `15~16µs ≪ 100µs`（占用 ~16%，余量 >6 倍）。
+- **时序校核**：$f_{\text{ADC}} = 160\text{MHz}/(6+1) \approx 22.9\text{MHz}$（$t_{\text{ADCI}} \approx 43.75\text{ns}$）；采样相 `STC=10` → $t_S = (2+10)\times t_{\text{ADCI}} \approx 525\text{ns}$；单通道约 `27~28 tADCI ≈ 1.2µs`；13 通道总耗时约 `15~16µs ≪ 100µs`（占用 ～16%，余量 >6 倍）。
 - **合理性评估与复核项**：时序余量充足、10kHz 采样与 1ms 读取匹配、CPU 零中断参与、`RROAT=1`+末寄存器触发保证一致性；工程复核需关注：G10 组半配置（`AdcBuff4` 恒 0 仍对外输出）、“孤儿”DMA 完成中断（每秒 2 万次无人处理的服务请求）、同轮通道间依次差 `1.2µs`（需同刻采样须开同步转换）、`MCU_SYSCLK_FREQ=20` 与实际 `fSRI≈100MHz` 不符。
 
 | 寄存器 / 参数 | 配置值 | 关键解码 | 作用 |

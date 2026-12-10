@@ -1,6 +1,6 @@
 # 04-Hook
 
-> 一句话定位：Hook 是 OS 留给集成者的"官方后门"——在 OSEK 五种标准 Hook（启动、停机、切入、切出、错误）基础上，AUTOSAR OS SC2~SC4 还引入了核心安全钩子 `ProtectionHook` 及 OS-Application 级钩子，它们都在受限 OS 上下文里跑，用错上下文就是自爆点。
+> 一句话定位：Hook 是 OS 留给集成者的"官方后门"——在 OSEK 五种标准 Hook（启动、停机、切入、切出、错误）基础上，AUTOSAR OS SC2～SC4 还引入了核心安全钩子 `ProtectionHook` 及 OS-Application 级钩子，它们都在受限 OS 上下文里跑，用错上下文就是自爆点。
 > 等级：L2 ｜ 前置：[01-任务与调度](01-任务与调度.md)
 
 ## 原理
@@ -16,7 +16,7 @@
 | `PreTaskHook` | OSEK / AUTOSAR | 每次切入任务**前** | 任务级上下文 | 切调试 GPIO、性能打点起点、任务进入 trace |
 | `PostTaskHook` | OSEK / AUTOSAR | 每次切出任务**后** | 任务级上下文 | 性能打点终点、任务退出 trace、CPU 占用统计 |
 | `ErrorHook` | OSEK / AUTOSAR（全局 + 可选 OS-Application 级） | 任一 OS 服务返回非 `E_OK` **时** | 与出错调用同一上下文 | 集中收口 OS 错误：取服务号/错误码、报 Det、计数 |
-| **`ProtectionHook`** | **AUTOSAR OS SC2~SC4 核心安全钩子** | 发生时间保护（执行预算/到达间隔/锁超时）、内存保护违例或非法异常时 | OS 保护异常上下文 | 按 `FatalError` 返回 `ProtectionReturnType` 裁决处置（杀 Task/ISR、杀/重启 OS-Application 或 `PRO_SHUTDOWN`） |
+| **`ProtectionHook`** | **AUTOSAR OS SC2～SC4 核心安全钩子** | 发生时间保护（执行预算/到达间隔/锁超时）、内存保护违例或非法异常时 | OS 保护异常上下文 | 按 `FatalError` 返回 `ProtectionReturnType` 裁决处置（杀 Task/ISR、杀/重启 OS-Application 或 `PRO_SHUTDOWN`） |
 
 > **OS-Application 级 Hook 补充（SC3/SC4 多分区）**：AUTOSAR OS 允许为每个 OS-Application 单独配置 `StartupHook_<App>`、`ShutdownHook_<App>` 与 `ErrorHook_<App>`，实现各分区故障与启停逻辑隔离；其中 `ProtectionHook` 始终为内核级全局安全钩子。
 
@@ -28,7 +28,7 @@ Hook 不是任务，**不是所有 OS 服务都合法**，非法调用返回 `E_
 - **`ShutdownHook`**：调度器已停，几乎只剩"无副作用"的查询与用户级停机收尾（如 `EcuM_Shutdown`），绝不可调任务/事件类 API；
 - **`PreTaskHook` / `PostTaskHook`**：任务级上下文，多数查询类 API（如 `GetTaskID`、`GetTaskState`）可用；**禁止** `TerminateTask` / `ChainTask` / `WaitEvent` 等改变当前任务状态的调度破坏类调用；它们在每次任务切换都执行，必须**短、确定、无业务逻辑**；
 - **`ErrorHook`**：与出错调用同上下文（可能是 ISR 级）——只做"取证"：`GetTaskID` / `OSErrorGetServiceId()` / `OSError_*` 宏，然后转发（Det/计数/置全局标志）。注：**OSEK OS 2.2.3 §11.1 与 AUTOSAR SWS_OS 明文禁止 OS 递归调用 `ErrorHook`**（即在 `ErrorHook` 执行期间若内部再次调 OS API 失败，内核会屏蔽二次进入 `ErrorHook`，不会因 `ErrorHook` 递归而爆栈）；但即便不会递归，在 `ErrorHook` 内重试出错调用或乱调受限 API 仍会静默吞掉二次错误并拖长关中断/错误上下文，绝不可取；
-- **`ProtectionHook`（SC2~SC4）**：输入 `StatusType FatalError`（如 `E_OS_PROTECTION_TIME` / `E_OS_PROTECTION_MEMORY` / `E_OS_PROTECTION_LOCKED` / `E_OS_PROTECTION_ARRIVAL` / `E_OS_PROTECTION_EXCEPTION`），必须返回合法 `ProtectionReturnType`（`PRO_IGNORE` / `PRO_TERMINATETASKISR` / `PRO_TERMINATEAPPL` / `PRO_TERMINATEAPPL_RESTART` / `PRO_SHUTDOWN`）交给内核执行故障隔离。
+- **`ProtectionHook`（SC2～SC4）**：输入 `StatusType FatalError`（如 `E_OS_PROTECTION_TIME` / `E_OS_PROTECTION_MEMORY` / `E_OS_PROTECTION_LOCKED` / `E_OS_PROTECTION_ARRIVAL` / `E_OS_PROTECTION_EXCEPTION`），必须返回合法 `ProtectionReturnType`（`PRO_IGNORE` / `PRO_TERMINATETASKISR` / `PRO_TERMINATEAPPL` / `PRO_TERMINATEAPPL_RESTART` / `PRO_SHUTDOWN`）交给内核执行故障隔离。
 
 ## 详解
 
@@ -74,7 +74,7 @@ OSErrorGetServiceId() 告诉你**哪个 API 出错**，参数级细节用 OSErro
 | `OsShutdownHook` | 启用 ShutdownHook | true | 里面调任务类 API 全部非法 |
 | `OsPreTaskHook` / `OsPostTaskHook` | 启用任务切换钩子 | 调试期 true / 量产 false | 忘裁剪：每秒数千次切换全多跑钩子 |
 | `OsErrorHook` | 启用错误钩子 | true | 钩子里重试出错调用（规范禁递归会静默吞掉二次错） |
-| `OsProtectionHook` | 启用安全保护钩子（SC2~SC4） | 功能安全项目 true | 返回值策略未与安全机制对齐（如全返回 `PRO_IGNORE` 等于放弃保护） |
+| `OsProtectionHook` | 启用安全保护钩子（SC2～SC4） | 功能安全项目 true | 返回值策略未与安全机制对齐（如全返回 `PRO_IGNORE` 等于放弃保护） |
 | OsErrorHook 裁剪开关 | 量产可整体去掉 | Det 关时一并关 | 上报通道（Det）已裁而 Hook 还在，白跑 |
 | profile 开关（工具链选项） | 生成打点代码 | 仅 DEBUG 配置开 | 发布版误开，时序变慢还查不出原因 |
 
@@ -90,7 +90,7 @@ OSErrorGetServiceId() 告诉你**哪个 API 出错**，参数级细节用 OSErro
 ## 面试高频题
 
 - **Q：AUTOSAR OS 有哪些核心 Hook？各自触发时机是什么？**
-  A：除 OSEK 五种标准 Hook——`StartupHook`（`StartOS` 后调度启动前一次，严禁调 `ActivateTask`）、`ShutdownHook`（`ShutdownOS` 调度停止后一次）、`Pre/PostTaskHook`（每次任务切入/切出）、`ErrorHook`（OS 服务返回非 `E_OK` 时，规范禁止递归调用）——外，AUTOSAR OS SC2~SC4 还提供全局安全钩子 **`ProtectionHook`**（时间/内存保护违例或硬件异常时触发，返回隔离或停机裁决）以及 SC3/SC4 的 OS-Application 级 `Startup/Shutdown/ErrorHook`。
+  A：除 OSEK 五种标准 Hook——`StartupHook`（`StartOS` 后调度启动前一次，严禁调 `ActivateTask`）、`ShutdownHook`（`ShutdownOS` 调度停止后一次）、`Pre/PostTaskHook`（每次任务切入/切出）、`ErrorHook`（OS 服务返回非 `E_OK` 时，规范禁止递归调用）——外，AUTOSAR OS SC2～SC4 还提供全局安全钩子 **`ProtectionHook`**（时间/内存保护违例或硬件异常时触发，返回隔离或停机裁决）以及 SC3/SC4 的 OS-Application 级 `Startup/Shutdown/ErrorHook`。
 - **Q：`StartupHook` 里能调用 `ActivateTask` 预热任务吗？**
   A：不能——按 OSEK OS 与 AUTOSAR SWS_OS 上下文表，`StartupHook` 调用 `ActivateTask()` 属非法上下文，会直接返回 `E_OS_CALLEVEL`；启动自运行任务必须通过静态配置 `OsTaskAutostart` 完成。
 - **Q：`ErrorHook` 里怎么知道是哪个 API、什么错误？在里面调出错 API 会递归爆栈吗？**

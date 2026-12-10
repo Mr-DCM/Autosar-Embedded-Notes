@@ -50,7 +50,7 @@ Dataset = 同一结构的多份数据集 + 一个运行期索引（通过 `NvM_S
 | NvMBlockManagementType | 块类型：NATIVE/REDUNDANT/DATASET | 关键数据 REDUNDANT | 选 DATASET 当容错用→无择优 |
 | NvMBlockUseCrc | 是否附 CRC | 关键块 true | 冗余块不开 CRC→择优依据缺失 |
 | NvMBlockCrcType | CRC 长度 | CRC8/16/32 按块大小 | 大块配 CRC8→漏检率不可接受 |
-| `NvMNvBlockNum` / `NvM_SetDataIndex` | Dataset/Redundant 份数与运行期索引 API | Redundant=2，Dataset 按需（1~255） | 索引未初始化→首读随机数据集 |
+| `NvMNvBlockNum` / `NvM_SetDataIndex` | Dataset/Redundant 份数与运行期索引 API | Redundant=2，Dataset 按需（1～255） | 索引未初始化→首读随机数据集 |
 | `NvMWriteVerification` | 写后回读比对（`ECUC_NvM_00534`） | 冗余关键块 `TRUE` | 高频块叠加冗余→磨损失控 |
 | Fee/Ea 块布局（主/副份物理隔离策略） | 冗余份的底层块号与扇区集群落位 | 按需隔离 | 共用单物理区→物理损坏同时失效 |
 | 恢复默认值钩子（块级 JobError 回调） | INTEGRITY_FAILED 处理入口 | 关键块必配 | 只报错不恢复→应用读到垃圾 |

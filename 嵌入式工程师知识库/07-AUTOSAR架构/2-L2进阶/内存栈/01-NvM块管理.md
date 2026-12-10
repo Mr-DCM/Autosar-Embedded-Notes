@@ -52,13 +52,13 @@
 | 配置项 | 含义 | 典型值 | 易错点 |
 |---|---|---|---|
 | NvMBlockUseCrc | 块是否附 CRC 校验 | 关键数据 true | 误以为不开 CRC 会影响触发；开启 `NvMCalcRamBlockCrc` 时可助 `WriteAll` 跳过未变更块 |
-| NvMMaxNumOfWriteRetries | 写失败重试次数 | 2~3 | 0→一次瞬时失败即报错；过大→下电序列拖长 |
-| NvMBlockPriority | 作业优先级 | 0（高）~255（低） | 全 0→队列退化成 FIFO，关键块被堵 |
+| NvMMaxNumOfWriteRetries | 写失败重试次数 | 2～3 | 0→一次瞬时失败即报错；过大→下电序列拖长 |
+| NvMBlockPriority | 作业优先级 | 0（高）～255（低） | 全 0→队列退化成 FIFO，关键块被堵 |
 | NvMSelectBlockForReadAll/WriteAll | 是否进批量通道 | 常用块 true | 下电写漏配→运行时写了但断电即丢 |
-| `NvMNvBlockNum` / `NvM_SetDataIndex` | Dataset 份数与运行期索引 API | 1~255（按需） | 索引越界→读到错误数据集 |
+| `NvMNvBlockNum` / `NvM_SetDataIndex` | Dataset 份数与运行期索引 API | 1～255（按需） | 索引越界→读到错误数据集 |
 | `NvMBlockUseSyncMechanism` | 显式/隐式同步开关（`TRUE`=显式 Mirror+回调，`FALSE`=隐式共享） | 并发修改块 `TRUE`，静默块 `FALSE` | 误以为开/关决定是否自动周期写 Flash |
 | RAM 镜像（`NvMRamBlockDataAddress`） | 永久 RAM 地址（显式下配 `NvMMirror` 与同步回调） | 显式配回调+Mirror，隐式给静态全局区 | 指针指向栈/临时区→异步写入时机踩空 |
-| NvMMainFunctionPeriod | 作业推进节拍 | 5~10ms | 太长→上电 ReadAll 拖慢 ECU 起动 |
+| NvMMainFunctionPeriod | 作业推进节拍 | 5～10ms | 太长→上电 ReadAll 拖慢 ECU 起动 |
 
 ## 易错点与陷阱
 

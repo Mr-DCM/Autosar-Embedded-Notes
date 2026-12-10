@@ -18,7 +18,7 @@ Cortex-M 复位后硬件自己完成两步（软件不参与）：
 |---|---|---|
 | 0 | MSP 初值 | 链接脚本给的栈顶（如 `__StackTop`），不是代码地址！ |
 | 1 | Reset_Handler | 复位入口 |
-| 2~15 | NMI / HardFault / MemManage / BusFault / UsageFault / x4 保留 / SVCall / DebugMon / 保留 / PendSV / SysTick | ARMv7-M 架构固定 |
+| 2～15 | NMI / HardFault / MemManage / BusFault / UsageFault / x4 保留 / SVCall / DebugMon / 保留 / PendSV / SysTick | ARMv7-M 架构固定 |
 | 16+ | 外设中断（LPUART/LPTMR/CAN/FTM…） | **顺序按芯片参考手册的中断向量映射表填**，IRQn 即下标-16 |
 
 ### 2. Reset_Handler 要做的事

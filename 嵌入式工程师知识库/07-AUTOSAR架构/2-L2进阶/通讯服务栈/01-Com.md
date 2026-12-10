@@ -19,7 +19,7 @@ Com 之上人人谈"信号"，Com 之下人人谈"I-PDU"——**Com 是这两套
 
 | 信号 | ComSignalType | 长度(bit) | ComSignalBitPosition | 落在哪个字节 | 字节序 |
 |---|---|---|---|---|---|
-| EngineSpeed | UINT16 | 16 | 0 | byte0~1（低位字节在前） | LITTLE |
+| EngineSpeed | UINT16 | 16 | 0 | byte0～1（低位字节在前） | LITTLE |
 | EngTemp | UINT8 | 8 | 16 | byte2 | 单字节无字节序 |
 | EngState | UINT8（`ComBitSize=4`） | 4 | 24 | byte3 低 4 位 | — |
 
@@ -80,15 +80,15 @@ Com_IpduGroupStart(group, initialize) / Com_IpduGroupStop(group)：BswM 规则�
 |---|---|---|---|
 | `EcuC PduLength`（`EcucPduCollection`） | I-PDU 长度（字节，由 Com 引用） | 8（经典 CAN）/64（FD） | 与矩阵/CanIf DLC 不一致→帧长错（长度定义在 EcuC，非 `ComIPduLength`） |
 | `ComTxModeMode` | 发送模式 | MIXED | DIRECT 下信号 Transfer Property 仍为 `PENDING`（忘配 `TRIGGERED`）→写信号不触发发送 |
-| `ComTxModeTimePeriod` | 周期/重复间隔（Com tick） | 10~1000ms | 非 MainFunctionTx 周期整数倍→漂移 |
-| `ComTxModeNumberOfRepetitions` | 事件触发额外重发次数（0=仅发 1 次不重发） | 0~3 | 误以为 0 不发，或设过大导致连续重发占总线 |
+| `ComTxModeTimePeriod` | 周期/重复间隔（Com tick） | 10～1000ms | 非 MainFunctionTx 周期整数倍→漂移 |
+| `ComTxModeNumberOfRepetitions` | 事件触发额外重发次数（0=仅发 1 次不重发） | 0～3 | 误以为 0 不发，或设过大导致连续重发占总线 |
 | `ComMinimumDelayTime` | 最小帧间隔闸门（属 `ComTxIPdu`） | =周期或略小 | 比 TimePeriod 还大会把周期拖慢 |
 | ComSignalBitPosition / Endianess | 位偏移 / 字节序 | 见打包表 | 直接抄 DBC 起始位→错位 |
 | ComSignalInitValue / DataInvalidValue | 初值 / 失效保留值 | 0 / 0xFF（按矩阵） | 初值没配→启动首帧全 0 |
-| ComFirstTimeout / ComTimeout | 首帧/周期接收超时 | 首超时 2~3×周期 | 事件型报文配了超时→频繁误报 |
+| ComFirstTimeout / ComTimeout | 首帧/周期接收超时 | 首超时 2～3×周期 | 事件型报文配了超时→频繁误报 |
 | ComTimeoutSubstitutionValue | 超时替代值 | 0xFF 或安全值 | 与 InvalidValue 混用语义 |
 | ComIPduGroup（Tx/Rx 分组） | 启停单位 | 按 RUN/诊断场景分组 | 应用包没进任何组→永不收发 |
-| ComMainFunctionRx/Tx 周期 | 调度粒度 | 5~10ms | 周期与超时粒度不匹配 |
+| ComMainFunctionRx/Tx 周期 | 调度粒度 | 5～10ms | 周期与超时粒度不匹配 |
 
 ![DaVinci Configurator 中配置 TxMode = DIRECT](../../../12-项目实战/2-L2进阶/AUTOSAR-CP项目手册/assets/ch04-19.png)
 

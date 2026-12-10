@@ -20,8 +20,8 @@
 | AURIX TC3xx | TriCore TC1.6.2P | 3 逻辑核+2 校验核（TC37x）；6 逻辑核+4 校验核（TC39x） | 锁步核 + SMU | HSM（独立核） | 动力/底盘/高安车身 | TASKING/GHS/HighTec + iLLD + MCAL |
 | S32K1xx | Cortex-M4F | 单核 | ECC 为主，无锁步 | CSEc（SHE 级） | 车身/座舱周边/三电入门 | S32DS + arm-none-eabi GCC + SDK/RTD |
 | S32K3xx | Cortex-M7 | 单核/双核锁步（按料号） | 锁步（按料号） | HSE（独立安全核） | 车身/底盘/三电 | S32DS + RTD + Real-Time Boot |
-| RH850 | V850E2M | 单核~多核，部分子族锁步 | 锁步（按子族） | ICU-M（按子族） | 车身/底盘/动力，日系大本营 | CS+/GHS/IAR + Renesas MCAL |
-| SPC5 | Power Arch e200 | 单核~三核（SPC58） | 锁步（按料号） | HSM（SPC58 部分） | 动力/车身，欧系存量 | SPC5 Studio（免费 Eclipse）+ GHS 体系 |
+| RH850 | V850E2M | 单核～多核，部分子族锁步 | 锁步（按子族） | ICU-M（按子族） | 车身/底盘/动力，日系大本营 | CS+/GHS/IAR + Renesas MCAL |
+| SPC5 | Power Arch e200 | 单核～三核（SPC58） | 锁步（按料号） | HSM（SPC58 部分） | 动力/车身，欧系存量 | SPC5 Studio（免费 Eclipse）+ GHS 体系 |
 | AM263x | Cortex-R5F | 双/四核，成对锁步 | 锁步对 + 诊断 | 加密加速器（非独立核形态） | 三电/工业/车身跨界 | CCS/TI ARM Clang + 第三方 AUTOSAR |
 
 > C2000（C28x DSP 内核）与 Hercules TMS570（R4F/R5F 锁步，按料号——LS/RM4x 系为 R4F，LC/RM57 为 R5F）是 TI 的另两条线：前者是电机控制专用"准 MCU"（见 [06 篇](06-AFE与专用传感器.md) 的三电链路），后者是安全 MCU 存量平台，新设计在向 AM263x 迁移。

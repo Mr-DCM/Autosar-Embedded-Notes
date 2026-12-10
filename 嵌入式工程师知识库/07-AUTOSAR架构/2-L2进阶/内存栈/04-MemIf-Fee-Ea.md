@@ -11,7 +11,7 @@
 
 > 图：全景呈现 SWC/Dem/DiagHdlr→NvM→MemIf(DeviceIndex 路由)→Fee/Ea→Fls/Eep 分层结构及 Fee 的虚拟页映射、磨损均衡与掉电恢复三大职责（来源：[《AutoSAR CP开发学习资料》第10章](../../../../AutoSAR%20CP开发学习资料_2026_12_04.html#第-10-章-存储管理)）
 
-MemIf 的存在意义：NvM 只发"设备 X 的块 Y 读写"，不关心下面是 Flash 模拟还是真 EEPROM——多个 Fee/Ea 实例经 MemIf 的设备号（0~15）统一寻址，NvM 与上层完全无感介质差异。
+MemIf 的存在意义：NvM 只发"设备 X 的块 Y 读写"，不关心下面是 Flash 模拟还是真 EEPROM——多个 Fee/Ea 实例经 MemIf 的设备号（0～15）统一寻址，NvM 与上层完全无感介质差异。
 
 ### Fee：在 Flash 上模拟 EEPROM（扇区交换直觉）
 
@@ -31,7 +31,7 @@ Ea（EEPROM Abstraction）对**真 EEPROM**（内部 EEP 或外挂）做与 Fee 
 
 **虚拟页（FeeVirtualPageSize）**：Fee 写入以虚拟页为最小单位（多个物理页/扇区行对齐），块大小与页边界的关系影响空间利用率；小碎块太多浪费页尾，合并相邻小数据进一个 NvM 块是常见优化。
 
-**交换时机是延迟炸弹**：扇区交换要"搬全部有效块+擦旧扇区"，一次可到百 ms~秒级；它会阻塞同扇区所有后续写作业。系统设计上：避免下电窗口撞交换（阈值留余量）、把高频块与关键块分扇区组，就是对付它。
+**交换时机是延迟炸弹**：扇区交换要"搬全部有效块+擦旧扇区"，一次可到百 ms～秒级；它会阻塞同扇区所有后续写作业。系统设计上：避免下电窗口撞交换（阈值留余量）、把高频块与关键块分扇区组，就是对付它。
 
 **与 04 区驱动的分工**：Fee 决定"写哪个逻辑位置、何时交换"，Fls 只管"把这段字节写进这个物理扇区、擦净它"——擦写时序、ECC、等待状态这些硬件方言在 [Fls 驱动](../../../04-MCAL与外设驱动/2-L2进阶/Fls与Fee/01-Fls驱动.md)。
 
@@ -39,14 +39,14 @@ Ea（EEPROM Abstraction）对**真 EEPROM**（内部 EEP 或外挂）做与 Fee 
 
 | 配置项 | 含义 | 典型值 | 易错点 |
 |---|---|---|---|
-| `MemIfNumberOfDevices`（设备数） | MemIf 挂的 Fee/Ea 实例数 | 1~2 | 加设备忘扩→DeviceIndex 越界 |
+| `MemIfNumberOfDevices`（设备数） | MemIf 挂的 Fee/Ea 实例数 | 1～2 | 加设备忘扩→DeviceIndex 越界 |
 | FeeNumberOfWriteCycles（块预期写次） | Fee 布局优化依据 | 按数据画像填 | 全填默认→高频块挤同扇区，交换风暴 |
 | FeeBlockNumber | Fee 逻辑块号（NvM 引用它） | 连续分配 | 与 NvM 引用错位→读写别家数据 |
 | FeeImmediateData | 快写通道 | 碰撞类 true | 滥用→磨损与延迟不可控 |
-| FeeVirtualPageSize | 虚拟页大小 | 按硬件 8~64 字节 | 与物理页不匹配→空间浪费或对齐错误 |
+| FeeVirtualPageSize | 虚拟页大小 | 按硬件 8～64 字节 | 与物理页不匹配→空间浪费或对齐错误 |
 | FlsSectorList（DFlash 扇区划分） | Fee 可用的物理扇区 | 2 个以上，留备用 | 只配 1 扇区→无法交换，写满即死 |
 | Ea 扇区归属（若用 Ea） | 每块落哪个 EEPROM 扇区 | 按容量分配 | 与 Eep 驱动扇区参数不一致→写越界 |
-| FeeMainFunctionPeriod | Fee 作业节拍 | 5~10ms | 太长→写延迟叠加 NvM 节拍恶化 |
+| FeeMainFunctionPeriod | Fee 作业节拍 | 5～10ms | 太长→写延迟叠加 NvM 节拍恶化 |
 
 典型配置走查（从上到下五步）：① NvM 块引用指向 MemIf 设备 0 的 Fee 块 17；② Fee 块 17 大小 = 数据+CRC，非 immediate；③ 块 17 归属扇区组"组 1"（高频组）；④ 扇区组 1 = Fls 扇区 4+5（DFlash）；⑤ Fls 扇区 4/5 物理地址与芯片手册核对。五步任一断链，静态评审就该拦下。
 
@@ -62,7 +62,7 @@ Ea（EEPROM Abstraction）对**真 EEPROM**（内部 EEP 或外挂）做与 Fee 
 ## 面试高频题
 
 - **Q：画出 NvM 到物理介质的四层并说明每层职责。**
-  A：NvM（块作业队列/镜像/CRC 冗余）→ MemIf（设备号 0~15 路由到 Fee/Ea 实例）→ Fee/Ea（模拟 EEPROM：块布局、追加写、扇区管理）→ Fls/Eep（物理擦写）。职责口诀：NvM 管语义、MemIf 管寻址、Fee 管布局、Fls 管字节。
+  A：NvM（块作业队列/镜像/CRC 冗余）→ MemIf（设备号 0～15 路由到 Fee/Ea 实例）→ Fee/Ea（模拟 EEPROM：块布局、追加写、扇区管理）→ Fls/Eep（物理擦写）。职责口诀：NvM 管语义、MemIf 管寻址、Fee 管布局、Fls 管字节。
 - **Q：Fee 为什么要扇区交换？过程是什么？**
   A：Flash 只能整扇区擦、写只能 1→0，改数据只能追加新版本；活动扇区写满前，把所有有效最新块搬入备用扇区，然后擦除旧扇区转为备用。交换顺带实现磨损均衡（两扇区轮流被擦），代价是搬+擦的长作业（百 ms 级）会阻塞写。
 - **Q：MemIf 设备号什么时候需要多个？**

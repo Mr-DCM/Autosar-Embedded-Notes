@@ -24,7 +24,7 @@ AURIX Development Studio（下称 ADS）本体是 Eclipse CDT + 一包英飞凌�
 ### 2. AURIX 特有的三件事：Core、编译器选项、MemMap
 
 - **Core 选择**：TC377 是三核（CPU0/1/2）。向导直接提供单核/多核模板；多核工程里"哪个核跑哪些代码"最终由链接段与启动配置决定——查证据永远看 map 文件里符号落在哪个核的地址空间。
-- **TriCore 编译器选项入口**：`Project > Properties > C/C++ Build > Settings`——TASKING 的 Compiler 页管优化等级（-O0~-O3）、宏定义、警告；Linker 页挂 lsl 脚本；MAP 页勾生成 map。**每个 GUI 选项背后都是命令行一个参数**，去 Console 视图看完整命令才算真懂。
+- **TriCore 编译器选项入口**：`Project > Properties > C/C++ Build > Settings`——TASKING 的 Compiler 页管优化等级（-O0～-O3）、宏定义、警告；Linker 页挂 lsl 脚本；MAP 页勾生成 map。**每个 GUI 选项背后都是命令行一个参数**，去 Console 视图看完整命令才算真懂。
 - **MemMap（内存映射）**：TriCore 的段机制——函数数据的 near/far、`#pragma section`、PSPR/DSPR/LMU/DFlash 这些内存区，都由 lsl 文件定义、编译器按声明归段；AUTOSAR 工程的 `MemMap.h` 段映射最终也要和 lsl 对得上。链接报 overflow，先开 map 看各段水位，再决定挪谁砍谁。
 
 ### 3. 与 TRACE32 的配合

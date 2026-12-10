@@ -12,7 +12,7 @@
 ### 2.1 LIN 协议基础（主从、帧结构、PID 与调度表）
 
 1. **单主多从架构**（图见第 3 节 `ch07-1`）：全网唯一 **Master** 按 **Schedule Table（调度表）** 轮询发送报文头（Header）；**Slave** 不主动说话，仅在收到相关 Header 时应答（Response）或接收数据。总线为单根线（12V 上拉，隐性高电平，典型 9600/19200 bps），无需终端电阻阵列，Slave 靠 Synch 场自同步可不带晶振，广泛用于水泵、风扇、雨刮、座椅电机等。
-2. **帧结构与 PID 计算**（图见第 3 节 `ch07-2`、`ch07-3`）：一帧 = 主节点 **Header**（Break：Master 发送 ≥13 位显性 + ≥1 位隐性 Break Delimiter，Slave 检测阈值 ≥11 位显性 + Synch 固定 `0x55` + PID）+ 发布者 **Response**（1~8 字节 Data + 8 位带进位累加取反校验和 Checksum，Classic 仅数据字节 / Enhanced 含 PID+数据）。**`PID ≠ Frame ID`**：`PID` 由 6 位 Frame ID 与 2 位奇偶校验位（`P0 = ID0^ID1^ID2^ID4`、`P1 = ~(ID1^ID3^ID4^ID5)`）组装而成。
+2. **帧结构与 PID 计算**（图见第 3 节 `ch07-2`、`ch07-3`）：一帧 = 主节点 **Header**（Break：Master 发送 ≥13 位显性 + ≥1 位隐性 Break Delimiter，Slave 检测阈值 ≥11 位显性 + Synch 固定 `0x55` + PID）+ 发布者 **Response**（1～8 字节 Data + 8 位带进位累加取反校验和 Checksum，Classic 仅数据字节 / Enhanced 含 PID+数据）。**`PID ≠ Frame ID`**：`PID` 由 6 位 Frame ID 与 2 位奇偶校验位（`P0 = ID0^ID1^ID2^ID4`、`P1 = ~(ID1^ID3^ID4^ID5)`）组装而成。
 3. **帧类型**：
 
 | 类型 | 特点 |
@@ -28,7 +28,7 @@
 
 **场景**：MCU 在多路 LIN BUS 上作为 Slave 接收整车侧水泵请求报文并转发至 Master 路下发，同时将 Master 路水泵状态报文路由回 Slave 路上报。因默认路径 `Lin Driver → LinIf → PduR → Com → Appl` 进 Com 后即止，无法直接转发到另一路 LIN，故引入 **CDD（SWC `LinRouteHdlr`）** 旁路转发（图见第 3 节 `ch07-4`、`ch07-15`）。
 
-**七步配置流程**（对应第 3 节 `ch07-5`~`ch07-14`）：
+**七步配置流程**（对应第 3 节 `ch07-5`～`ch07-14`）：
 1. **删除 LDF 中水泵相关报文和信号**：防止导入 LDF 时自动进入 Com 模块；
 2. **DaVinci Configurator 新增 CDD 模块**：勾选 `CddPduRUpperLayerContribution`（CDD 上挂 PduR 的贡献容器）；
 3. **EcuC 模块手动添加路由 PDU**：LDF 删除后需手建收发 PDU（各一，命名带 `Route/CDD` 后缀）；
@@ -43,7 +43,7 @@
 
 | 特性 | 方案 A：LIN Controller 检测 | 方案 B：LIN Transceiver 检测 |
 | --- | --- | --- |
-| 检测机制 | Sleep 态仅开唤醒中断（CYT2B98：`INTR_MASK = LIN_REG_INTR_MASK_RXWAKE_SET`，仅使能 `RX_WAKEUP_DONE`），总线 250µs~5ms 显性脉冲置 `RX_W_DONE` | 收发器（如 TLE7259）内部 Wake and Bus Comparator 切 Standby 并越过 Receiver 直接拉低 RxD / 拉高 TxD，软件轮询引脚电平 |
+| 检测机制 | Sleep 态仅开唤醒中断（CYT2B98：`INTR_MASK = LIN_REG_INTR_MASK_RXWAKE_SET`，仅使能 `RX_WAKEUP_DONE`），总线 250µs～5ms 显性脉冲置 `RX_W_DONE` | 收发器（如 TLE7259）内部 Wake and Bus Comparator 切 Standby 并越过 Receiver 直接拉低 RxD / 拉高 TxD，软件轮询引脚电平 |
 | 唤醒上报时机 | `Lin_Isr_TxRx_Internal` 中立刻上报 | 周期函数轮询发现后上报 |
 | 实时性 | 高（硬件中断触发，独立于协议引擎，无需配波特率） | 中等（取决于函数调度周期） |
 | 对收发器依赖 | 收发器需在 RxD 上产生下降沿 | 收发器需支持唤醒检测 |
@@ -53,10 +53,10 @@
 
 #### 2. 唤醒链与三处配套配置
 
-唤醒完整调用链（`Lin_Isr_TxRx_Internal` → `Lin_EcuMCheckWakeupWrapper` → `EcuM_CheckWakeup` → `LinIf_CheckWakeup` → `Lin_CheckWakeup` → `EcuM_SetWakeupEvent` → ComM/LinSM，图见第 3 节 `ch07-16`）需核对三处配置（图见第 3 节 `ch07-17`~`ch07-20`）：
+唤醒完整调用链（`Lin_Isr_TxRx_Internal` → `Lin_EcuMCheckWakeupWrapper` → `EcuM_CheckWakeup` → `LinIf_CheckWakeup` → `Lin_CheckWakeup` → `EcuM_SetWakeupEvent` → ComM/LinSM，图见第 3 节 `ch07-16`）需核对三处配置（图见第 3 节 `ch07-17`～`ch07-20`）：
 1. **`EcuMWakeupSources`**：LIN 唤醒源**只配 Check Wakeup Timeout，不配 Validation Timeout**（由 `Lin_CheckWakeup` 直接确认）；
 2. **`LinChannelWakeupSupport`**：逐通道开启唤醒支持；
-3. **`LinChannelEcuMWakeupSource`**：四路 LIN 掩码分别为 **`32 / 64 / 128 / 256`（bit5~bit8）**。若旧版工具生成器未放开界面，需手动修改这两个参数并核查生成代码是否被保留。
+3. **`LinChannelEcuMWakeupSource`**：四路 LIN 掩码分别为 **`32 / 64 / 128 / 256`（bit5～bit8）**。若旧版工具生成器未放开界面，需手动修改这两个参数并核查生成代码是否被保留。
 
 #### 3. 休眠链与回睡负向测试
 
@@ -97,16 +97,16 @@
 
 ### 2.5 LIN CANoe 工程与测试
 
-1. **错误注入验证容错**（图见第 3 节 `ch07-26`~`ch07-35`）：在 CANoe 建 **Test Module**，添加 **LIN Stress IG** 与 **LIN Disturbance Block**，对应验证从机错误处理路径 `Lin_ReportSlaveError_Internal`：
+1. **错误注入验证容错**（图见第 3 节 `ch07-26`～`ch07-35`）：在 CANoe 建 **Test Module**，添加 **LIN Stress IG** 与 **LIN Disturbance Block**，对应验证从机错误处理路径 `Lin_ReportSlaveError_Internal`：
    - 干扰 Response Checksum 字节 → **`CSError (Invalid checksum)`**；
    - 干扰 Response 数据字节 D1 → **`RcvError (Invalid response)`**；
    - 干扰 Header Sync 场 → **`SyncError (Invalid Sync Byte)`**；
    - Stress IG 注入 Header Error Frame（亦支持总线短路、休眠唤醒扰动）。
-2. **LDF 预定义命令与 Slave Node 仿真**（图见第 3 节 `ch07-36`~`ch07-39`）：利用 CANoe **Predefined Commands** 执行 `AssignNAD`、`Assign Frame-ID`；调试 ECU Master 路时在 Simulation Setup 挂接 LIN Slave 仿真节点并绑定 LDF 应答轮询。
+2. **LDF 预定义命令与 Slave Node 仿真**（图见第 3 节 `ch07-36`～`ch07-39`）：利用 CANoe **Predefined Commands** 执行 `AssignNAD`、`Assign Frame-ID`；调试 ECU Master 路时在 Simulation Setup 挂接 LIN Slave 仿真节点并绑定 LDF 应答轮询。
 
 ### 2.6 Slave 通信异常七步排查流程
 
-针对“CANoe 观察不到 Rx Response”的典型故障，按硬件→驱动→时钟→BSW→仿真环境顺序排查（图见第 3 节 `ch07-40`~`ch07-50`）：
+针对“CANoe 观察不到 Rx Response”的典型故障，按硬件→驱动→时钟→BSW→仿真环境顺序排查（图见第 3 节 `ch07-40`～`ch07-50`）：
 1. 示波器量 LIN 收发器 **EN 引脚**（低电平即未使能）；
 2. 通过 DIO 拉高 EN 后复测 TP 点（仍为低则排查 DIO/Port 配置）；
 3. 核查 EB Port 引脚驱动能力：`PortPinOutputDriver` 须配为 **`PORT_PIN_OUT_MODE_STRONG`**（强驱）；
@@ -181,7 +181,7 @@
 > 图：逐通道开启四路 LIN 的 `LinChannelWakeupSupport` 布尔使能开关。
 
 ![LinChannelEcuMWakeupSource（逐通道掩码）](assets/ch07-20.png)
-> 图：配置四路 LIN 对应的 EcuM 唤醒源掩码 `32 / 64 / 128 / 256`（对应 bit5~bit8）。
+> 图：配置四路 LIN 对应的 EcuM 唤醒源掩码 `32 / 64 / 128 / 256`（对应 bit5～bit8）。
 
 ![休眠完整调用链](assets/ch07-21.svg)
 > 图：展示休眠指令（`NAD=0` 帧）与 bus idle 4s 超时两条路径汇入 `LinSM_TriggerGotoSleep` → `Lin_GoToSleepInternal` 的完整序列。
@@ -292,7 +292,7 @@
 - **问题**：接入真实 ECU 作为 LIN Slave Node 调试时，为何 CANoe 上始终观察不到 Rx Response？
 - **现象**：CANoe 侧发出调度表 Header，但总线无从机应答、通信调不通。
 - **根因**：多因素叠加阻塞收发链路——① 收发器 EN 引脚未拉高，且 Port 输出驱动模式未配为强驱（`PORT_PIN_OUT_MODE_STRONG`）导致 DIO 拉高失败；② MCU 波特率（20000）与 CANoe（19231）不一致或 `CLK_LIN1` 时钟参考点偏差；③ BswM `WakeToRun` 未激活 LIN `IpduGroup`；④ CANoe Simulation Setup 仿真 Slave/Master 节点未设 `Inactive` 抢占总线。
-- **解决**：① 示波器核查 EN 引脚并调 DIO 拉高，在 EB 将 `PortPinOutputDriver` 配为 **`PORT_PIN_OUT_MODE_STRONG`**；② 统一 MCU 与 CANoe 波特率并核对 EB `McuClockReferencePoint`（`CLK_LIN1`）；③ 在 BswM `WakeToRun` ActionList 中激活 LIN BUS `IpduGroup`；④ 在 CANoe Simulation Setup 将仿真 Slave/Master 设为 **`Inactive`**（见 `ch07-40`~`ch07-50`）。
+- **解决**：① 示波器核查 EN 引脚并调 DIO 拉高，在 EB 将 `PortPinOutputDriver` 配为 **`PORT_PIN_OUT_MODE_STRONG`**；② 统一 MCU 与 CANoe 波特率并核对 EB `McuClockReferencePoint`（`CLK_LIN1`）；③ 在 BswM `WakeToRun` ActionList 中激活 LIN BUS `IpduGroup`；④ 在 CANoe Simulation Setup 将仿真 Slave/Master 设为 **`Inactive`**（见 `ch07-40`～`ch07-50`）。
 - **预防**：LIN 首轮台架调通前建立“EN 引脚强驱 + 波特率/`CLK_LIN1` 一致性 + BswM `IpduGroup` 激活 + CANoe 仿真节点退位”四项联调准入检查。
 
 ### 4.2 LIN 收到休眠指令后无法总线唤醒

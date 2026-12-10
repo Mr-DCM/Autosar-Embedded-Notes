@@ -1,6 +1,6 @@
 # TC377 Trap 分类与 TIN 机制
 
-> 一句话定位：trap 是 TriCore 的同步异常——出错指令精确入 trap，向量按 Class（0~7）分发、细节用 TIN 传递；拿到"Class + TIN + 出错 PC"三元组，就拿到了定位的第一现场。
+> 一句话定位：trap 是 TriCore 的同步异常——出错指令精确入 trap，向量按 Class（0～7）分发、细节用 TIN 传递；拿到"Class + TIN + 出错 PC"三元组，就拿到了定位的第一现场。
 > 等级：L3 ｜ 前置：[03-Trap与中断机制](../TriCore架构/03-Trap与中断机制.md)
 
 ## 太长不看
@@ -18,13 +18,13 @@ trap 入口汇编（BTV 寻址、上下文保存代码级细节）见 [TriCore�
 
 ### 分类分发的两级结构
 
-- **Class（Trap Class，0~7）**：决定"走哪个向量"。trap 向量表基址在 BTV 寄存器，向量按 Class 索引（偏移关系查 UM）；操作系统初始化时把各 Class 的处理函数挂到 BTV 表里。
+- **Class（Trap Class，0～7）**：决定"走哪个向量"。trap 向量表基址在 BTV 寄存器，向量按 Class 索引（偏移关系查 UM）；操作系统初始化时把各 Class 的处理函数挂到 BTV 表里。
 - **TIN（Trap Identification Number，Trap 识别号）**：同类内的细分编号，**trap 进入时由硬件放在 D15 传给处理函数**——所以 trap handler 第一件事往往就是读 D15。
 - trap 入口与中断一样自动保存 Upper Context（PCXI 链入 CSA），因此**出错现场 PC 就保存在 CSA 链上的栈帧里**，这是事后回溯的依据（CSA 机制见 [../TriCore架构/02-CSA上下文机制](../TriCore架构/02-CSA上下文机制.md)）。
 
 ![trap 两级分发：Class 决定向量，TIN 决定细节](../../_assets/svg/异常与Trap-01-TC377-Trap分类与TIN-01.svg)
 
-### Class 0~7 全景（TriCore TC1.6.2P 官方分类）
+### Class 0～7 全景（TriCore TC1.6.2P 官方分类）
 
 | Class | 名称 | 典型触发场景（高频源举例） |
 |---|---|---|
@@ -87,7 +87,7 @@ AUTOSAR OS 侧：trap 入口通常由 OS 提供（把三元组转交 hook，如 
 | 维度 | TC377（TriCore trap） | S32K（Cortex-M 异常） |
 |---|---|---|
 | 同步异常统称 | trap | Fault（MemManage/BusFault/UsageFault） |
-| 分发索引 | Class 0~7 → BTV 向量 | 异常号 → NVIC 向量表（HardFault 为固定号） |
+| 分发索引 | Class 0～7 → BTV 向量 | 异常号 → NVIC 向量表（HardFault 为固定号） |
 | 细分编号 | TIN（经 D15 传递） | CFSR 分组位域（MMFSR/BFSR/UFSR） |
 | 出错现场保存 | 自动存 Upper Context 到 CSA | 自动压栈 R0-R3/R12/LR/PC/xPSR |
 | 出错地址线索 | 现场寄存器（依触发类型） | MMFAR/BFAR 错误地址寄存器 |

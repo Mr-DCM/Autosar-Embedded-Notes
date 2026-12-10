@@ -63,7 +63,7 @@ Job 生命周期：`IDLE → (排队) QUEUED → ACTIVE → (成功) IDLE / (失
 ## 配置层/工程关联
 
 - 三段配置链：Csm 的 Channel/Queue/Job → Job 引用 KeyId 与算法 → CryIf 的 ChannelMapping 决定路由到哪个 Crypto 驱动实例——**断链（Job 没映射到驱动）在生成期报错，运行期表现为"Job 永远不完成"**；
-- MainFunction 挂载：`Csm_MainFunction`、`Crypto_MainFunction`（多驱动实例时含厂商前缀）要映射进周期 Task（映射方法见 [02-Runnable映射](../RTE/02-Runnable映射.md)）——周期决定排队延迟下限，SecOC 用途常配 5~10ms；
+- MainFunction 挂载：`Csm_MainFunction`、`Crypto_MainFunction`（多驱动实例时含厂商前缀）要映射进周期 Task（映射方法见 [02-Runnable映射](../RTE/02-Runnable映射.md)）——周期决定排队延迟下限，SecOC 用途常配 5～10ms；
 - 密钥注入流程要与产线工艺对齐：SOP 前的安全注入（含 KeyStore 格式、产线节拍）是项目交付件之一；
 - 多核注意：Crypto 硬件常绑定某核访问（如 HSM 与核0 的接口），跨核调用要走归属核的 Csm 通道——分核清单见 [01-主从核启动](../多核集成/01-主从核启动.md)。
 
@@ -85,7 +85,7 @@ Job 生命周期：`IDLE → (排队) QUEUED → ACTIVE → (成功) IDLE / (失
 3. 密钥在 AUTOSAR 加密栈里如何被保护？应用如何引用密钥？
    答：真实密钥存放在 SHE/HSM 硬件 KeyStore（或 Crypto 驱动管理的密钥区），永远不出信任锚、不落地明文；应用与各模块只拿 KeyId 句柄引用，Csm 不提供导出明文密钥的 API（设计如此）。产线经安全通道注入（如 SHE LOAD_KEY），更新/派生走专用 Job（KEY_SET/EXCHANGE/DERIVE）全程密文搬运。
 4. SecOC 的 MAC 计算如何用到 Csm？（衔接下篇）
-   答：SecOC 发送侧对 PDU 调 `Csm_MacGenerate` 算 CMAC、接收侧调 `Csm_MacVerify` 验 MAC，均通过绑定专用 Channel+KeyId 的 `CsmJob` 提交；Csm_MainFunction 周期（常配 5~10ms）决定认证延迟下限。工程要点：SecOC 高频 MAC 必须独占通道，避免与 Dcm 低频大计算共通道被堵；密钥存储在对应的 `CsmKey` 槽位中，经产线注入。
+   答：SecOC 发送侧对 PDU 调 `Csm_MacGenerate` 算 CMAC、接收侧调 `Csm_MacVerify` 验 MAC，均通过绑定专用 Channel+KeyId 的 `CsmJob` 提交；Csm_MainFunction 周期（常配 5～10ms）决定认证延迟下限。工程要点：SecOC 高频 MAC 必须独占通道，避免与 Dcm 低频大计算共通道被堵；密钥存储在对应的 `CsmKey` 槽位中，经产线注入。
 
 ## 延伸
 

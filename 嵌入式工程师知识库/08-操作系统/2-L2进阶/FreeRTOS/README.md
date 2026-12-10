@@ -24,7 +24,7 @@
 | [02-调度.md](02-调度.md) | 【L2】 | 三个 config 开关、四个调度点，顺带收编藏在守护任务里的软件定时器。 |
 | [03-同步与通信.md](03-同步与通信.md) | 【L2】 | 同步五件套+任务通知第六件，对照 OSEK Event/Resource/COM 选型；继承 vs 天花板。 |
 | [04-中断管理.md](04-中断管理.md) | 【L2】 | FromISR 双轨制、xHigherPriorityTaskWoken 惯例、BASEPRI 嵌套临界区——对照 Cat1/Cat2。 |
-| [05-内存管理heap方案对比.md](05-内存管理heap方案对比.md) | 【L2】 | heap_1~5 全对比、栈溢出检测两档、堆水位监控——对照 OSEK 零堆全静态。 |
+| [05-内存管理heap方案对比.md](05-内存管理heap方案对比.md) | 【L2】 | heap_1～5 全对比、栈溢出检测两档、堆水位监控——对照 OSEK 零堆全静态。 |
 | [06-源码分析.md](06-源码分析.md) | 【L2】 | tasks/queue/list 文件地图、PendSV 切换现场走读、就绪位图 O(1) 与启动流。 |
 
 ---

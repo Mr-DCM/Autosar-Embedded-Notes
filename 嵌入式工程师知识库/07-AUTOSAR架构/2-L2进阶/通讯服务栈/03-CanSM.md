@@ -46,10 +46,10 @@ AUTOSAR 侧 CanSM 的恢复序列：
 
 | 配置项 | 含义 | 典型值 | 易错点 |
 |---|---|---|---|
-| CanSMCanControllerId↔CanIf 控制器映射 | 通道绑定 | 0~n | 映射错→操作落到另一路 CAN |
+| CanSMCanControllerId↔CanIf 控制器映射 | 通道绑定 | 0～n | 映射错→操作落到另一路 CAN |
 | `CanSMTransceiverId`（绑定 CanIf 收发器索引） | 是否经 CanIf 控制 CanTrcv | 有 Trcv 芯片时必配 | 不配→Trcv 永远停在 Standby，发不出帧 |
-| CanSMBorTimeTxEnsured | BusOff 恢复确认观察窗（仅 `CanSMBorTxConfirmationPolling=FALSE` 生效） | 依 OEM 规范常取数百 ms~数 s（如某项目配 5000ms） | 过短→尚未充分验证正常发送便过早清恢复计数器，误判恢复成功（依据：项目手册第6章，[来源](../../../../AutoSAR%20CP开发学习资料_2026_12_04.html#第-6-章-休眠唤醒与下电时序)） |
-| CanSMBorTimeL1 / CanSMBorTimeL2 / CanSMBorCounterL1ToL2 | 快/慢恢复等待间隔与 L1→L2 切换次数阈值 | L1 数十~数百 ms、L2 秒级（如某项目 1000ms/3000ms），阈值 5~10 次 | 间隔配得过短→总线物理故障未消时高频重启并触发频繁报错 |
+| CanSMBorTimeTxEnsured | BusOff 恢复确认观察窗（仅 `CanSMBorTxConfirmationPolling=FALSE` 生效） | 依 OEM 规范常取数百 ms～数 s（如某项目配 5000ms） | 过短→尚未充分验证正常发送便过早清恢复计数器，误判恢复成功（依据：项目手册第6章，[来源](../../../../AutoSAR%20CP开发学习资料_2026_12_04.html#第-6-章-休眠唤醒与下电时序)） |
+| CanSMBorTimeL1 / CanSMBorTimeL2 / CanSMBorCounterL1ToL2 | 快/慢恢复等待间隔与 L1→L2 切换次数阈值 | L1 数十～数百 ms、L2 秒级（如某项目 1000ms/3000ms），阈值 5～10 次 | 间隔配得过短→总线物理故障未消时高频重启并触发频繁报错 |
 | `CanSMBorCounterL1ToL2` / 恢复计时 | 规范内建 BusOff 恢复机制（无关闭开关，仅配间隔与重试上限） | 按 OEM 整定 L1/L2 | 未联调策略层降级：持续 BusOff 时行为失控 |
 | CanSMDevErrorDetect | 开发错误追踪 | Debug 版 true | 量产忘关→CPU 开销 |
 | CanSMMainFunctionPeriod | 状态推进粒度 | 10ms | 太长→模式切换与计时都变粗 |

@@ -54,7 +54,7 @@ SPI 是**四线全双工同步串行总线**：SCK（时钟）、MOSI（主出�
 
 | 对照项 | TC377（`QSPI0~4` 主力 / `ASCLIN-SPI` 仅主站补充） | S32K（`LPSPI`） |
 |---|---|---|
-| 模块定位 | **QSPI0~4** 为专用高速 SPI（MCAL `Spi` 底座）；ASCLIN 为三合一复用（仅 Master） | 独立 LPSPI 外设（S32K14x 3 路，S32K3xx 4~6 路） |
+| 模块定位 | **QSPI0～4** 为专用高速 SPI（MCAL `Spi` 底座）；ASCLIN 为三合一复用（仅 Master） | 独立 LPSPI 外设（S32K14x 3 路，S32K3xx 4～6 路） |
 | 时钟模式 | 4 模式齐备（`CPOL`/`CPHA` 独立位） | 4 模式齐备（`TCR.CPOL`/`CPHA`） |
 | FIFO | QSPI：4×32bit TX/RX FIFO；ASCLIN：TX/RX 各 16B FIFO | TX/RX 各 4×32bit（S32K1/K3），带 Watermark |
 | 片选 | QSPI 硬件 SLSO 矩阵 + `BACON` 控制字；ASCLIN 硬件 SLSO 或 GPIO | `TCR.CIN`/`CONT`/`PCS` 位 + `CCR` 时序参数 |
@@ -69,7 +69,7 @@ SPI 是**四线全双工同步串行总线**：SCK（时钟）、MOSI（主出�
 |---|---|---|---|
 | SpiClockPolarity | CPOL：SCK 空闲电平 | LOW（模式0/1） | 与从机模式对不上时读数全错 |
 | SpiDataShiftEdge | CPHA：第几个沿采样 | LEADING（模式0/2） | 名字不叫 CPHA，新手常找不到 |
-| SpiBaudrate | SCK 频率（kbps） | 1000~10000 | 实际值受分频粒度限制，需回读验证 |
+| SpiBaudrate | SCK 频率（kbps） | 1000～10000 | 实际值受分频粒度限制，需回读验证 |
 | SpiShiftChar LSB/MSB | 先发高位还是低位 | MSB first | 反了数据呈镜像（0x80 变 0x01） |
 | SpiCsSelection | 片选形态 | 硬件/软件/GPIO | 选错导致从机状态机被截断 |
 | SpiCsPeriod | CS 相对 SCK 的建立/保持 | 按从机 t_CSS/t_CSH | 过快访问会踩从机内部转换时间 |

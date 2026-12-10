@@ -85,7 +85,7 @@ Signal_encoding_types { }                   /* ⑦ 物理值换算(可选) */
 | 诊断 | 不涉及 | NAD/诊断帧/超时内置 |
 | 信号排布 | Intel/Motorola 字节序可选 | 小端连续 bit 序（offset 跨字节累加） |
 
-两个必懂的语法细节：**offset 是从字节 0 的 bit0 起连续累加的 bit 序号**——`MotorPos, 0` 占 D0.0~D1.7，`MotorError, 16` 落在 D2.0；它与 DBC 的 Motorola 大端模型不可直译。**init_value 支持 scalar 或按字节数组**，多字节信号初值按数组写最不易错。
+两个必懂的语法细节：**offset 是从字节 0 的 bit0 起连续累加的 bit 序号**——`MotorPos, 0` 占 D0.0～D1.7，`MotorError, 16` 落在 D2.0；它与 DBC 的 Motorola 大端模型不可直译。**init_value 支持 scalar 或按字节数组**，多字节信号初值按数组写最不易错。
 
 **版本敏感**：LIN 1.3 / 2.0 / 2.1 / 2.2A 的 LDF 语法互有出入（2.0 起默认增强校验和、新增 node_attributes 大量字段）。混用版本的工具解析会静默丢字段——文件头版本声明要当真。
 
