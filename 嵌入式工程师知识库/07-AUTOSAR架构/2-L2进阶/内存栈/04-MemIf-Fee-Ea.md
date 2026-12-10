@@ -7,60 +7,15 @@
 
 ### 四层堆栈 component
 
-```plantuml
-@startuml
-title NvM 之下的内存抽象四层
-skinparam defaultFontName "Microsoft YaHei"
-[NvM\n(块管理/作业队列)] as NVM
-[MemIf\n(设备号路由 0~15)] as MIF
-[Fee\n(Flash模拟EEPROM)] as FEE
-[Ea\n(EEPROM抽象)] as EA
-[Fls\n(Flash驱动)] as FLS
-[Eep\n(EEPROM驱动)] as EEP
-[内部DFlash / 外部Flash] as HF
-[内部EEPROM / 外部EEPROM] as HE
-NVM --> MIF : MemIf_Read/Write/Erase\n(Job带 DeviceIndex)
-MIF --> FEE : DeviceIndex 0..n
-MIF --> EA : DeviceIndex n+1..15
-FEE --> FLS : Fls_Write/Erase/Read
-EA --> EEP : Eep_Read/Write/Erase
-FLS --> HF
-EEP --> HE
-@enduml
-```
+![AUTOSAR 存储栈分层与 Fee 职责](../../../12-项目实战/2-L2进阶/AUTOSAR-CP项目手册/assets/ch10-1.svg)
+
+> 图：全景呈现 SWC/Dem/DiagHdlr→NvM→MemIf(DeviceIndex 路由)→Fee/Ea→Fls/Eep 分层结构及 Fee 的虚拟页映射、磨损均衡与掉电恢复三大职责（来源：[《AutoSAR CP开发学习资料》第10章](../../../../AutoSAR%20CP开发学习资料_2026_12_04.html#第-10-章-存储管理)）
 
 MemIf 的存在意义：NvM 只发"设备 X 的块 Y 读写"，不关心下面是 Flash 模拟还是真 EEPROM——多个 Fee/Ea 实例经 MemIf 的设备号（0~15）统一寻址，NvM 与上层完全无感介质差异。
 
 ### Fee：在 Flash 上模拟 EEPROM（扇区交换直觉）
 
-```plantuml
-@startuml
-title Fee 双扇区追加写与交换（直觉图）
-skinparam defaultFontName "Microsoft YaHei"
-rectangle "扇区A（活动）" as A {
-  rectangle "blk3 #1" as a1
-  rectangle "blk7 #4" as a2
-  rectangle "blk3 #2(新)" as a3
-  rectangle "空闲尾部" as a4
-}
-rectangle "扇区B（备用/擦净）" as B {
-  rectangle "（空，已擦除）" as b1
-}
-a3 -[hidden]-> b1
-note bottom of A
-  每次写块=追加新记录
-  （块头:块号+长度+序号+CRC）
-  读同块号取"最新序号"
-  Flash 只能 1→0，不改原位
-end note
-note bottom of B
-  活动扇区将满时：
-  有效最新块搬入 B →
-  A 整扇区擦除变备用。
-  两扇区角色互换=磨损均衡
-end note
-@enduml
-```
+![Fee 双扇区追加写与交换（直觉图）](../../_assets/svg/内存栈-04-MemIf-Fee-Ea-01.svg)
 
 两条铁律推导出整套机制：**Flash 写只能把 1 清成 0、擦除只能整扇区**。所以"改数据"永远是追加新版本（旧版本作废），活动扇区写满就做**扇区交换**（有效数据搬去备用扇区，旧扇区擦净待命）——顺带获得了磨损均衡与"每次写都有完整块头 CRC"两个红利。块头管理、地址查找这些细节在 [Fee 模拟 EEPROM](../../../04-MCAL与外设驱动/2-L2进阶/Fls与Fee/02-Fee模拟EEPROM.md) 有展开。
 
@@ -84,7 +39,7 @@ Ea（EEPROM Abstraction）对**真 EEPROM**（内部 EEP 或外挂）做与 Fee 
 
 | 配置项 | 含义 | 典型值 | 易错点 |
 |---|---|---|---|
-| MemIf DeviceMax（设备数） | MemIf 挂的 Fee/Ea 实例数 | 1~2 | 加设备忘扩→DeviceIndex 越界 |
+| `MemIfNumberOfDevices`（设备数） | MemIf 挂的 Fee/Ea 实例数 | 1~2 | 加设备忘扩→DeviceIndex 越界 |
 | FeeNumberOfWriteCycles（块预期写次） | Fee 布局优化依据 | 按数据画像填 | 全填默认→高频块挤同扇区，交换风暴 |
 | FeeBlockNumber | Fee 逻辑块号（NvM 引用它） | 连续分配 | 与 NvM 引用错位→读写别家数据 |
 | FeeImmediateData | 快写通道 | 碰撞类 true | 滥用→磨损与延迟不可控 |

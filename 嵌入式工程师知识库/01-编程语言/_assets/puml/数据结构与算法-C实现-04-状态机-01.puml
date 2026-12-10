@@ -1,0 +1,21 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title UDS 0x27 安全访问简化状态机
+
+left to right direction
+
+state "Locked（未解锁）" as Locked <<blue>>
+state "Unlocked（已解锁）" as Unlocked <<green>>
+state "TimedOut（会话超时）" as TimedOut <<orange>>
+
+[*] --> Locked
+
+Locked --> Locked : RequestSeed / 生成 seed 返回\nVerifyKey [key 错误] / 回 NRC 0x35
+Locked --> Unlocked : VerifyKey [key 正确] /\n授权 + 启动 S3
+
+Unlocked --> Unlocked : RequestSeed / 返回处理\nVerifyKey / 刷新 S3
+Unlocked --> TimedOut : Timeout（S3 到期）/\n撤销授权
+
+TimedOut --> Locked : RequestSeed /\n重新请求 seed
+TimedOut --> TimedOut : VerifyKey /\n回 NRC 0x22
+@enduml

@@ -1,0 +1,31 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 一次 NvM_WriteBlock 的完整旅程（含逐层回调）
+autonumber
+
+participant "应用/RTE" as APP <<blue>>
+participant "NvM" as NVM <<purple>>
+participant "MemIf" as MIF <<purple>>
+participant "Fee" as FEE <<orange>>
+participant "Fls\n(MCAL)" as FLS <<orange>>
+participant "D-Flash" as HW <<green>>
+
+APP -> NVM : NvM_WriteBlock(BlockId, ramPtr)
+note right of NVM : 仅登记请求\n实际搬运在 MainFunction
+NVM -> NVM : NvM_MainFunction()
+NVM -> MIF : MemIf_Write\n(DeviceIdx, BlockId, ramPtr)
+MIF -> FEE : Fee_Write(BlockId, ramPtr)
+note right of FEE : 追加写：\n页满先触发 GC
+FEE -> FLS : Fls_Erase / Fls_Write\n（异步工单）
+FLS -> HW : 下发擦/写命令
+FLS --> FEE : E_OK（PENDING）
+FEE --> NVM : E_OK（PENDING）
+
+== 硬件完成（中断或 Fls_MainFunction 轮询） ==
+HW --> FLS : 擦/写完成
+FLS -> FEE : Fls_JobEndNotification()
+FEE -> FEE : Fee_MainFunction()\n推进/下发下张工单
+FEE -> NVM : Fee_JobEndNotification()
+NVM -> NVM : 置结果 NVM_REQ_OK
+NVM --> APP : GetErrorStatus 查到 OK
+@enduml

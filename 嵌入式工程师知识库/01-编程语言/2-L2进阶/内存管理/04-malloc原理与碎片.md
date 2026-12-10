@@ -22,22 +22,7 @@ typedef struct BlockHeader {
 
 堆初始化时是一整块空闲内存，块头登记它的大小，作为空闲链表唯一节点。`malloc(64)` 时遍历空闲链表找一块够大的，从前面切出"块头+64+对齐"的小块返回，剩余部分（若够大）分裂成新空闲块挂回链表。
 
-```plantuml
-@startuml
-title malloc/free 的空闲链表操作
-skinparam defaultFontName "Microsoft YaHei"
-package "堆内存（含块头）" {
-  rectangle "Header A\nfree=1 size=200" as A
-  rectangle "Header B\nfree=0 size=80" as B
-  rectangle "Header C\nfree=1 size=120" as C
-  A -[hidden]right-> B
-  B -[hidden]right-> C
-}
-note over A : 用户指针指向\nHeader 之后
-A --> C : 空闲链表（跳过 B）
-C --> A : prev
-@enduml
-```
+![malloc / free 的空闲链表与物理相邻块关系](../../_assets/svg/内存管理-04-malloc原理与碎片-01.svg)
 
 ### 2. malloc 时发生了什么
 
@@ -133,14 +118,13 @@ void CanMsgPool_Free(CanMsg *p)
     uint16 i;
     if (p != NULL_PTR)
     {
-        /* 计算所属块索引，校验指针确实落在池内 */
-        uint32 offset = (uint32)((uint8 *)p - (uint8 *)&g_MsgPool.msg[0]);
-        if ((offset % sizeof(CanMsg)) == 0u)
+        /* 逐元素用 == 校验指针确实指向池内元素（避免用指针相减对非同数组指针触发 C 未定义行为与 MISRA Rule 18.2） */
+        for (i = 0u; i < MSG_POOL_SIZE; i++)
         {
-            i = (uint16)(offset / sizeof(CanMsg));
-            if (i < MSG_POOL_SIZE)
+            if (p == &g_MsgPool.msg[i])
             {
                 g_MsgPool.inUse[i] = 0u;
+                break;
             }
         }
     }

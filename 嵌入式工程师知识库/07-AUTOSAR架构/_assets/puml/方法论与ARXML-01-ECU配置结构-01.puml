@@ -1,0 +1,26 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+skinparam nodesep 55
+skinparam ranksep 48
+title ECUC 模型：从模块定义到参数定义，配置值锚在定义上
+package "定义侧（BSWMD / .arxml，模块厂商交付）" {
+  rectangle "ModuleDef\n如 CanIfDef\n一个 BSW 模块的全部可配面" as MOD <<blue>>
+  rectangle "ContainerDef\n如 CanIfInitCfg\n可实例化的配置「抽屉」\n（支持嵌套子容器 0..*）" as CON <<green>>
+  rectangle "ParamDef\n如 CanIfTxPduCanId\n参数：类型 / 范围 / 默认值" as PAR <<orange>>
+  MOD *-down- CON : 1..*
+  CON *-down- PAR : 1..*
+}
+package "值侧（你的工程配置）" {
+  rectangle "ModuleConfiguration\nCanIf 配置实例" as MODC <<blue>>
+  rectangle "Container\nCanIfInitCfg 实例\n（SHORT-NAME / DEFINITION-REF）" as CONC <<green>>
+  rectangle "ParameterValue\nCanIfTxPduCanId = 291" as PARC <<orange>>
+  MODC *-down- CONC : 1..*
+  CONC *-down- PARC : 1..*
+}
+MODC .left.> MOD : DEFINITION-REF 锚定
+CONC .left.> CON : DEFINITION-REF 锚定
+PARC .left.> PAR : DEFINITION-REF 锚定
+legend bottom
+  校验规则（类型 / 范围 / 多值性）全部写在定义侧（BSWMD），值侧通过 DEFINITION-REF 锚定
+endlegend
+@enduml

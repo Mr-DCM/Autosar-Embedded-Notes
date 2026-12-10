@@ -7,28 +7,7 @@
 
 CANape 是 Vector 的测量标定上位机（XCP master）。它的工作模型一句话：**导入 A2L 认识 ECU → 配通道与 ID 连上去 → 把量拖进 DAQ/示波器开始测 → 把标定量写回 ECU 并固化**。连接建立的那一刻，背后就是 01 篇那张 CTO 时序图——CONNECT → GET_STATUS → （可能 GET_SEED/UNLOCK）→ DAQ 配置与启动。
 
-```plantuml
-@startuml
-title CANape 一次台架标定的完整操作链
-skinparam defaultFontName "Microsoft YaHei"
-start
-:新建工程，添加 Device;
-:导入 A2L（数据库）;
-:配置 Transport Layer\n(CAN 通道/波特率/XCP ID/seed&key DLL);
-:Connect —— CONNECT 命令发出;
-if (连接成功?) then (是)
-  :拖测量量进 DAQ 列表\n选事件通道与周期;
-  :Start Measurement\n(示波器/数值窗看波形);
-  :标定窗口改参数\n(DOWNLOAD 到 RAM page);
-  :台架验证 OK;
-  :Page Switcher 固化\n(RAM → Flash page，写 flash);
-  :数据记录 BLF/MDF，导出分析;
-else (否)
-  :按排查表逐项检查\n(ID/波特率/ECU 使能/地址/DLL);
-endif
-stop
-@enduml
-```
+![CANape 一次台架标定的完整操作链](../../_assets/svg/XCP与标定-03-CANape实操-01.svg)
 
 ## 详解
 
@@ -36,9 +15,17 @@ stop
 
 1. 新建工程（`.canape`），Add Device；
 2. Database 导入 A2L——此时变量树出现 MEASUREMENT/CHARACTERISTIC 分组；地址与换算全部生效（02 篇的产出在这里消费）；
-3. Device Configuration → Transport Layer：协议 XCP on CAN、硬件通道、**波特率与台架一致**、CTO/DTO 的 **ID 与 ECU 侧 Xcp 模块配置一致**（01 篇五类 ID）；
+3. Device Configuration → Transport Layer：协议 XCP on CAN、硬件通道、**波特率与台架一致**、`CAN ID MASTER` / `CAN ID SLAVE`（及可选 DAQ 专用 ID）**与 ECU 侧 CanIf/Xcp 模块配置一致**（见 01 篇）；
 4. Seed & Key：指定 DLL 路径（OEM/项目提供），解锁写权限与 PAG/DAQ 资源；
 5. 超时参数：默认即可，总线差时再调；保存工程。
+
+![CANape 基于 A2L 文件新建 Device 入口](../../../12-项目实战/2-L2进阶/AUTOSAR-CP项目手册/assets/ch09-10.png)
+
+> 图：CANape 菜单栏 `Devices → New From Database` 从 A2L 文件向导新建 ECU Device（来源：[《AutoSAR CP开发学习资料》第9章](../../../../AutoSAR%20CP开发学习资料_2026_12_04.html#第-9-章-XCP-标定与测量)）
+
+![CANape Transport Layer XCP ID 与波特率配置](../../../12-项目实战/2-L2进阶/AUTOSAR-CP项目手册/assets/ch09-14.png)
+
+> 图：Transport Layer 配置 `CAN ID MASTER`/`CAN ID SLAVE` 与 `Max DLC`，注意真实总线波特率需在 Network 节点设置（来源：[《AutoSAR CP开发学习资料》第9章](../../../../AutoSAR%20CP开发学习资料_2026_12_04.html#第-9-章-XCP-标定与测量)）
 
 ### 2. 连接与在线测量（DAQ 列表）
 
@@ -46,6 +33,14 @@ stop
 - 事件通道/周期来自 A2L 与 ECU DAQ 配置（01 篇配置层），可选周期是 ECU 支持的档位，不是任意值；
 - 超过列表容量就分组：快量放 10ms 列表、慢量放 100ms 列表——省总线也省 ODT 槽；
 - 点 Start Measurement：CANape 依次下发 FREE_DAQ/ALLOC/WRITE_DAQ/START_STOP（就是 01 篇 DAQ 命令组），波形进示波器/数值窗。
+
+![CANape Device Protocol Event List 事件通道配置](../../../12-项目实战/2-L2进阶/AUTOSAR-CP项目手册/assets/ch09-13.png)
+
+> 图：Device Protocol → Event List 中查看 ECU 支持的 DAQ 周期事件通道（`XcpEventChannel10ms` / `XcpEventChannel1ms`）（来源：[《AutoSAR CP开发学习资料》第9章](../../../../AutoSAR%20CP开发学习资料_2026_12_04.html#第-9-章-XCP-标定与测量)）
+
+![Measurement Configuration 绑定 1ms 事件通道](../../../12-项目实战/2-L2进阶/AUTOSAR-CP项目手册/assets/ch09-22.png)
+
+> 图：在 Measurement Configuration 中将变量 `gVariant` 的 `Measurement mode` 绑定至 `XcpEventChannel1ms`（来源：[《AutoSAR CP开发学习资料》第9章](../../../../AutoSAR%20CP开发学习资料_2026_12_04.html#第-9-章-XCP-标定与测量)）
 
 ### 3. 标定页切换：RAM page ↔ Flash page
 
@@ -55,7 +50,7 @@ stop
 |---|---|---|
 | 切到 RAM | GET/SET_CAL_PAGE | 在线标定的工作页，改了立即生效 |
 | 切到 Flash | GET/SET_CAL_PAGE | 查看/编辑 Flash 里的初始值（只读居多） |
-| 固化（download to flash） | DOWNLOAD + 页切换序列 | 把 RAM 里验证过的值写回 Flash page，重启仍生效 |
+| 固化（download to flash） | `COPY_CAL_PAGE` / `SET_REQUEST(STORE_CAL_REQ)` 或 `PROGRAM_*`（编程命令组） | 把 RAM 里验证过的值持久化到 Flash/NVM，重启仍生效（具体命令取决于 ECU 采用页拷贝、NvM 存储还是 XCP PGM 烧录方案） |
 
 日常节奏：**RAM 页改 → 台架验证 → 固化 Flash → 记录变更单**。改完不固化，一断电就回到老值——台架最常见的"昨天的标定怎么丢了"。
 
@@ -73,13 +68,13 @@ stop
 | 2 | 总线有错帧/完全无响应 | **波特率错**（台架 500k，工程填 250k 之类） | 对齐通道波特率与采样点 |
 | 3 | CONNECT 都发了但 ECU 不应 | **ECU 未使能 XCP**（Xcp 模块没起/条件不满足） | 确认 ECU 侧配置与使能条件（车速、会话） |
 | 4 | 连上了，读量报非法地址 | **A2L 地址错**（hex 与 A2L 版本不匹配） | 重新生成 A2L，核对 ECU_ADDRESS |
-| 5 | 能连能读，不能写 | **安全锁定**（DLL 路径错/算法版本不符，UNLOCK 失败） | 换正确 seed&key DLL，看 ERR 码 0x30/0x31 资源拒绝 |
+| 5 | 能连能读，不能写 | **安全锁定**（DLL 路径错/算法版本不符，UNLOCK 失败） | 换正确 seed&key DLL，看 ERR 码 `0x25`（`ERR_ACCESS_LOCKED`）/`0x24`（`ERR_ACCESS_DENIED`）（注：`0x30/0x31` 为内存溢出/通用错误） |
 
 ## 配置层/工程关联
 
-- ECU 侧对应物：CANape 每一项配置都在对 AUTOSAR Xcp 模块的表——ID 对 XcpGeneral、周期对 DAQ 事件通道、页切换对 XcpCalPage、DLL 对资源保护；
+- ECU 侧对应物：CANape 每一项配置都在对 AUTOSAR BSW 的表——CAN ID 对应 `CanIf` + `XcpConfig/XcpPdu`（`XcpRxPdu`/`XcpTxPdu`，非 `XcpGeneral`）、采样周期对应 `XcpEventChannel`、页切换能力由 `XcpGeneral` 功能开关与底层标定内存映射实现（标准 SWS_XCP 无 `XcpCalPage` 容器）、DLL 对应资源保护（Seed & Key）回调；
 - 与诊断并存：台架上诊断（CANdela/CANoe.DiVa）与 CANape 可同时挂总线，但**刷写时先停 DAQ**，避免 36 大块传输被 XCP 流量拖超时（CanTp 的 BS/STmin 会放大这个问题，见 [CanTp分段15765-2](../../../05-汽车网络通讯/2-L2进阶/传输层/01-CanTp分段15765-2.md)）；
-- 标定数据治理：变更的参数集要导出（.par/.vcd/mld）入版本库，与 A2L、hex 三件套一起归档——追溯靠它。
+- 标定数据治理：变更的参数集要导出（`.par`/`.dcm`/`.vcd`/`.cdfx`）入版本库，与 A2L、hex 三件套一起归档——追溯靠它。
 
 ## 易错点与陷阱
 
@@ -113,4 +108,4 @@ A：一 ID（抓包看方向）、二波特率、三 ECU 是否使能 XCP、四 
 
 ---
 
-维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图用 PlantUML 内嵌正文，规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。
+维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图统一以静态 SVG 存于本区 `_assets/svg/`（PlantUML 源码存 `_assets/puml/`），规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。

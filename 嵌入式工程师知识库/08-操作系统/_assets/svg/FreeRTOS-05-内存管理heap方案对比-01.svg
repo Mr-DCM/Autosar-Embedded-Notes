@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="540" viewBox="0 0 980 540">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5A6B84"/>
+    </marker>
+    <style>
+      .title { font-family: "Microsoft YaHei", sans-serif; font-size: 18px; font-weight: bold; fill: #1F3A5F; }
+      .pkg-title { font-family: "Microsoft YaHei", sans-serif; font-size: 13px; font-weight: bold; }
+      .box-title { font-family: "Microsoft YaHei", sans-serif; font-size: 13px; font-weight: bold; }
+      .box-sub { font-family: "Microsoft YaHei", sans-serif; font-size: 12px; }
+      .edge-label { font-family: "Microsoft YaHei", sans-serif; font-size: 12px; fill: #3D4E66; }
+      .note-txt { font-family: "Microsoft YaHei", sans-serif; font-size: 12px; fill: #3D4E66; }
+    </style>
+  </defs>
+
+  <rect width="980" height="540" fill="#FFFFFF"/>
+  <text x="490" y="34" text-anchor="middle" class="title">FreeRTOS 内存分区与 heap_4 堆管理视图</text>
+
+  <!-- Top Left: Static Region -->
+  <g id="elem_static">
+    <rect x="40" y="65" width="420" height="190" rx="14" ry="14" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+    <text x="250" y="92" text-anchor="middle" class="pkg-title" fill="#2F4B6E">静态区（.bss / .data，链接器分配）</text>
+
+    <g id="elem_s1">
+      <rect x="65" y="110" width="370" height="56" rx="12" ry="12" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.4"/>
+      <text x="250" y="135" text-anchor="middle" class="box-title" fill="#2F4B6E">xTaskCreateStatic 的栈数组 / StaticTask_t</text>
+      <text x="250" y="154" text-anchor="middle" class="box-sub" fill="#4A5A72">编译期确定地址，全静态车规首选</text>
+    </g>
+
+    <g id="elem_s2">
+      <rect x="65" y="180" width="370" height="56" rx="12" ry="12" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.4"/>
+      <text x="250" y="213" text-anchor="middle" class="box-sub" fill="#2F4B6E">全局变量、静态内核对象（StaticQueue_t 等）</text>
+    </g>
+  </g>
+
+  <!-- Top Right: Kernel Heap -->
+  <g id="elem_heap">
+    <rect x="520" y="65" width="420" height="260" rx="14" ry="14" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+    <text x="730" y="92" text-anchor="middle" class="pkg-title" fill="#B3541E">ucHeap[configTOTAL_HEAP_SIZE]</text>
+    <text x="730" y="110" text-anchor="middle" class="box-sub" fill="#B3541E">（pvPortMalloc 地盘，heap_4 视角）</text>
+
+    <g id="elem_b1">
+      <rect x="545" y="126" width="370" height="48" rx="12" ry="12" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.4"/>
+      <text x="730" y="155" text-anchor="middle" class="box-sub" fill="#B3541E">BlockLink_t 头（大小+分配位） | 数据区</text>
+    </g>
+
+    <g id="elem_b2">
+      <rect x="545" y="188" width="370" height="48" rx="12" ry="12" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.4"/>
+      <text x="730" y="217" text-anchor="middle" class="box-sub" fill="#B3541E">BlockLink_t 头（大小+分配位） | 数据区</text>
+    </g>
+
+    <g id="elem_b3">
+      <rect x="545" y="250" width="370" height="56" rx="12" ry="12" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+      <text x="730" y="275" text-anchor="middle" class="box-title" fill="#8A6100">空闲块链表（按地址序串联）</text>
+      <text x="730" y="294" text-anchor="middle" class="box-sub" fill="#8A6100">vPortFree 释放时向低/高相邻空闲块自动合并</text>
+    </g>
+  </g>
+
+  <!-- Bottom Center: Task Stack -->
+  <g id="elem_stk">
+    <rect x="260" y="385" width="460" height="68" rx="14" ry="14" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+    <text x="490" y="414" text-anchor="middle" class="box-title" fill="#3F6F35">任务栈（创建时整栈填充 0xA5 水位线）</text>
+    <text x="490" y="436" text-anchor="middle" class="box-sub" fill="#3F6F35">pxStack ... 0xA5A5A5A5 ... pxTopOfStack</text>
+  </g>
+
+  <!-- Dashed Arrows -->
+  <g id="link_static">
+    <polyline points="250,255 250,419 260,419" fill="none" stroke="#5A6B84" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#arrow)"/>
+    <text x="145" y="330" text-anchor="middle" class="edge-label">xTaskCreateStatic 静态路径</text>
+    <text x="145" y="348" text-anchor="middle" class="edge-label">（不经过内核堆）</text>
+  </g>
+
+  <g id="link_heap">
+    <polyline points="730,325 730,419 720,419" fill="none" stroke="#5A6B84" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#arrow)"/>
+    <text x="845" y="362" text-anchor="middle" class="edge-label">xTaskCreate 动态路径</text>
+  </g>
+
+  <!-- Bottom Note -->
+  <g id="elem_note">
+    <rect x="140" y="472" width="700" height="50" rx="12" ry="12" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.5"/>
+    <text x="490" y="494" text-anchor="middle" class="note-txt">公开监控 API：xPortGetFreeHeapSize()（heap_1 起提供）</text>
+    <text x="490" y="512" text-anchor="middle" class="note-txt">与 xPortGetMinimumEverFreeHeapSize()（heap_4/5 起提供，最坏情况证据）</text>
+  </g>
+</svg>

@@ -5,27 +5,9 @@
 
 ## 原理
 
-TRACE32 = PC 端 PowerView 软件 + Lauterbach 硬件探针（PowerDebug/Powertap）+ 目标板调试口。探针经 JTAG（传统）/DAP（AURIX 家族）把 PC 的命令翻译成对 MCU 的在线访问：**停核、读写寄存器/内存、设断点**。它看到的是"芯片此刻的真实状态"，不是软件仿真。
+TRACE32 = PC 端 PowerView 软件 + Lauterbach 硬件探针（PowerDebug / PowerTrace / µTrace）+ 目标板调试口。探针经 JTAG（传统）/DAP（AURIX 家族）把 PC 的命令翻译成对 MCU 的在线访问：**停核、读写寄存器/内存、设断点**。它看到的是"芯片此刻的真实状态"，不是软件仿真。
 
-```plantuml
-@startuml
-title TRACE32 一次典型调试会话的操作流
-skinparam defaultFontName "Microsoft YaHei"
-start
-:连探针与目标板\n(JTAG/DAP 线 + 供电检查);
-:加载 cmm 初始化脚本\n(时钟/DDR/外设 bring-up);
-:加载 ELF\n(symbol/源码关联生效);
-if (能停核吗?) then (能)
-  :设断点 / 观察点;
-  :Go 运行 → 断点命中停核;
-  :看变量/内存/寄存器/调用栈;
-  :单步 / 条件执行 → 收敛根因;
-else (不能)
-  :按"连不上排查表"逐项检查\n(驱动/线序/供电/复位脚);
-endif
-stop
-@enduml
-```
+![TRACE32 一次典型调试会话的操作流](../../_assets/svg/调试器-01-TRACE32-01.svg)
 
 ## 详解
 
@@ -33,11 +15,11 @@ stop
 
 | 操作 | 菜单/快捷键 | 干什么 |
 |---|---|---|
-| 断点 | Break.Set（双击源码行） | 停在指定行；软件断点改指令，硬件断点用 OCR/DSU 资源 |
-| 单步 | Step / StepOver | 逐行/逐函数执行，看分支走向 |
+| 断点 | Break.Set（双击源码行） | 停在指定行；软件断点改指令，硬件断点占用片上调试比较器资源（AURIX TC3xx 为 OCDS / CPU Trigger Unit；Cortex-M/S32K 为 FPB/DWT，数量有限） |
+| 单步 | Step / Step.Over | 逐行/逐函数执行，看分支走向 |
 | 看变量 | Var.View（鼠标悬停） | 查看/修改变量值，可加格式 `%x` `%d` |
 | 看内存 | Data.dump 地址 | 按字节/字 dump 一段内存，找内存踩踏 |
-| 看寄存器 | Register / Peripherals.cpu | 核心寄存器 + 外设寄存器 SFR 视图 |
+| 看寄存器 | Register / PER.view | 核心寄存器 + 外设寄存器 SFR 视图 |
 | 调用栈 | Var.Frame / 栈回溯窗口 | 看谁调进来的，跑飞后第一现场 |
 | 运行/停止 | Go / Break | 放核跑 / 手动停核 |
 
@@ -45,17 +27,17 @@ stop
 
 | 命令 | 用途 |
 |---|---|
-| `Break.Set 地址` | 设断点（加 `/ACCESS` 变读写观察点） |
+| `Break.Set 地址` | 设程序断点（加 `/Read`、`/Write` 或 `/ReadWrite` 变数据读写观察点） |
 | `Go` / `Break` | 运行 / 停核 |
-| `Step` / `StepOver` | 单步进入 / 单步跳过 |
+| `Step` / `Step.Over` | 单步进入 / 单步跳过 |
 | `Var.Watch 变量` | 变量加入观察窗口 |
 | `Var.Set 变量=值` | 强制改写变量（注入测试场景） |
 | `Data.dump 地址` | 查看内存；`Data.Set 地址 %L 值` 改写 |
-| `Data.LOAD.Elf xxx.elf` | 加载符号/源码关联 |
-| `Data.SAVE.Binary 文件 地址++长度` | 导出内存镜像（喂脚本后处理） |
-| `Map.Browse` | 看符号表/工程文件结构 |
+| `Data.LOAD.Elf xxx.elf /NoCODE` | 仅加载符号/源码关联（Attach 场景不写目标内存，避免破坏运行现场） |
+| `Data.SAVE.Binary 文件 地址++偏移` | 导出内存镜像（注意 `addr++offset` 为闭区间 `[addr, addr+offset]` 共 `offset+1` 字节，或用 `addr--end`） |
+| `sYmbol.Browse` | 看符号表/工程文件结构 |
 | `Sys.Mode Attach` | 附加到已运行目标（不复位） |
-| `Menu.print 文件.md` | 把窗口内容导出归档 |
+| `PRinTer.FILE 文件.txt` + `WinPrint.<命令>` | 把窗口内容导出归档（如 `WinPrint.Var.Watch`） |
 
 ### 3. 脚本化：*.cmm
 
@@ -67,7 +49,7 @@ stop
 
 ### 4. 多核调试一句
 
-TC377 是三核（CPU0/1/2）：命令栏 `SYStem.CPU` 或窗口顶部的 core 选择框切换当前核；`MULTIcore` 视图可同时看多核状态、同步停核（对查核间共享内存竞争很关键）。
+TC377 是三核（CPU0/1/2）：SMP 模式下命令栏用 `CORE.select <n>`（或 `CORE <n>`）或窗口顶部的 core 选择框切换当前核（注意 `SYStem.CPU` 用于选芯片型号且会断开当前连接）；`MULTIcore` 视图可同时看多核状态、同步停核（对查核间共享内存竞争很关键）。
 
 ### 5. TRACE32 vs IDE 自带调试器
 
@@ -101,9 +83,9 @@ TC377 是三核（CPU0/1/2）：命令栏 `SYStem.CPU` 或窗口顶部的 core �
 ## 易错点与陷阱
 
 1. **现象：变量值"明显不对"或地址飘。原因：ELF 与板上固件版本不匹配。对策：重新烧写+重载同一版本 ELF，map 文件核对地址。**
-2. **现象：断点设不上或运行就丢。原因：Flash 里只能设硬件断点（数量有限），软件断点不可用。对策：删旧断点省 OCR 资源，或用 `Break.Set` 查硬件断点占用。**
+2. **现象：断点设不上或运行就丢。原因：Flash 里只能设硬件断点（数量有限），软件断点不可用。对策：删旧断点释放片上调试比较器资源（OCDS Trigger / FPB），并用 `Break.List` 查当前断点占用。**
 3. **现象：停核后总线类问题反而"好了"。原因：停核改变了时序（报文超时、喂狗暂停）。对策：用观察点/条件断点代替频繁停核；跑飞类问题用 Trace 功能记录而非反复停。**
-4. **现象：脚本换台电脑跑不动。原因：cmm 里写死绝对路径/盘符。对策：路径用 `%P`（脚本目录）相对化。**
+4. **现象：脚本换台电脑跑不动。原因：cmm 里写死绝对路径/盘符。对策：路径用 `OS.PPD()`（获取当前 `.cmm` 脚本所在目录）或 `~~/`（TRACE32 安装目录）相对化。**
 5. **现象：多核下断点"不命中"。原因：断点设在 CPU0，代码跑在 CPU1。对策：先确认代码所在核（map/链接段），core 选择框切过去再设。**
 6. **现象：修改变量"没生效"。原因：编译器优化把变量放寄存器，改的是内存旧副本。对策：volatile 化被测变量，或直接改寄存器值。**
 
@@ -113,10 +95,10 @@ TC377 是三核（CPU0/1/2）：命令栏 `SYStem.CPU` 或窗口顶部的 core �
 A：看三个维度——侵入性（硬件断点/观察点能力）、现场保留（停核即现场，配合 Trap）、脚本化（cmm 自动化、产线复用）。开发迭代用 IDE，疑难/量产问题用 TRACE32。
 
 **Q2：软件断点和硬件断点的区别？**
-A：软件断点替换指令（RAM 代码可用，数量不限，Flash 不可写所以不可用）；硬件断点用 OCR/DSU 地址比较器（数量有限但不改代码）。Flash 里的代码只能硬件断点。
+A：软件断点替换指令（RAM 代码可用，数量不限，Flash 不可写所以不可用）；硬件断点占用片上调试比较器资源（AURIX TC3xx 为 OCDS / CPU Trigger Unit；Cortex-M/S32K 为 FPB/DWT，数量有限但不改代码）。Flash 里的代码只能硬件断点。
 
 **Q3：怎么用 TRACE32 抓偶发内存被改写？**
-A：`Break.Set 变量 /ACCESS WRITE` 设写观察点，谁写谁停核，调用栈直接给出凶手；高频场景配合 `Data.SAVE` 批量导内存 + 脚本 diff。
+A：`Break.Set 变量 /Write`（或 `/ReadWrite`）设数据写观察点，谁写谁停核，调用栈直接给出凶手；高频场景配合 `Data.SAVE` 批量导内存 + 脚本 diff。
 
 **Q4：连不上目标板，你的排查顺序？**
 A：一驱动（探针认不认）、二线序（JTAG/DAP 接对没）、三供电（目标板独立供电）、四复位脚（被拉住/策略）、五时钟与速率（降速连接）。由物理层往芯片层排。

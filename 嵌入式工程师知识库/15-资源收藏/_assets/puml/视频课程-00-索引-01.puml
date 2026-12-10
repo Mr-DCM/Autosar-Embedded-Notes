@@ -1,0 +1,20 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 选课漏斗：从发现到收藏的四步纪律
+
+left to right direction
+
+rectangle "① 发现\n平台搜索关键词\n（见 2.1 表）" as S1 <<blue>>
+rectangle "② 试听\n免费前几集\n看工程截图 / 工具版本" as S2 <<orange>>
+rectangle "③ 验证\n对照官方文档核一个\n具体结论" as S3 <<purple>>
+rectangle "④ 收藏\n记平台 + 讲师 + 关键词\n过时即弃" as S4 <<green>>
+
+rectangle "淘汰：标题党\n《三天精通》类" as X1 <<red>>
+rectangle "淘汰：版本过时\n基于 4.x / 老工具" as X2 <<red>>
+
+S1 -right-> S2
+S2 -right-> S3
+S3 -right-> S4
+S2 -down-> X1 : 筛除
+S3 -down-> X2 : 筛除
+@enduml

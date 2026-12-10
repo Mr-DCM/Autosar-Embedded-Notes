@@ -11,30 +11,7 @@
 
 ### 监督实体（SE）与 checkpoint
 
-```plantuml
-@startuml
-title WdgM 分层：打卡-判定-喂狗
-skinparam defaultFontName "Microsoft YaHei"
-package "被监督对象" {
-  [SE1：Task_10ms\nCP: INIT → RUN → END] as S1
-  [SE2：Task_Init\nCP: BOOT → VALID] as S2
-  [SE3：主循环\nCP: A → B → C（合法顺序图）] as S3
-}
-package "BSW 服务层" {
-  [WdgM 监督引擎\nWdgM_MainFunction 周期检查]
-}
-package "MCAL" {
-  [Wdg 驱动]
-}
-[硬件 WDT]
-S1 --> [WdgM 监督引擎] : WdgM_CheckpointReached(SE,CP)
-S2 --> [WdgM 监督引擎] : 打卡
-S3 --> [WdgM 监督引擎] : 打卡
-[WdgM 监督引擎] --> [Wdg 驱动] : 全体健康 → Wdg_SetTriggerCondition
-[Wdg 驱动] --> [硬件 WDT] : 喂狗
-note bottom of [WdgM 监督引擎] : 任一 SE 违规 → 本地状态 FAILED/EXPIRED\n→ 停止喂狗/触发失效反应（见 02 篇）
-end note
-```
+![WdgM 分层：打卡-判定-喂狗](../../../_assets/svg/系统服务栈-WdgM-01-监督实体与checkpoint-01.svg)
 
 - **监督实体（Supervised Entity, SE）**：一个被监督的执行流单元（一个任务、一个初始化流程、一个状态机）；
 - **checkpoint**：SE 内的打卡点，`WdgM_CheckpointReached(SE, CP)` 上报"我到了这里"；checkpoint 是三种监督共同的数据源——**没有打卡，一切监督都是空谈**。
@@ -49,27 +26,11 @@ end note
 
 **Logical 的合法顺序图**（用状态图表达 checkpoint 间的合法转移）：
 
-```plantuml
-@startuml
-title Logical 监督：合法 checkpoint 转移图（示例）
-skinparam defaultFontName "Microsoft YaHei"
-[*] --> CP_BOOT
-CP_BOOT --> CP_INIT
-CP_INIT --> CP_RUN_NORMAL
-CP_RUN_NORMAL --> CP_RUN_DIAG : 诊断请求
-CP_RUN_DIAG --> CP_RUN_NORMAL : 诊断退出
-CP_RUN_NORMAL --> CP_SHUTDOWN
-CP_RUN_DIAG --> CP_SHUTDOWN
-note right of CP_RUN_NORMAL
-  非法：CP_BOOT → CP_RUN_NORMAL（跳过 INIT）
-  非法：CP_SHUTDOWN → CP_RUN_NORMAL（回跳）
-end note
-@enduml
-```
+![Logical 监督：合法 checkpoint 转移图（示例）](../../../_assets/svg/系统服务栈-WdgM-01-监督实体与checkpoint-02.svg)
 
 ### 与 Wdg 驱动的分层
 
-WdgM 是**决策层**（判"值不值得续命"），Wdg（MCAL）是**执行层**（摸狗头）：WdgM_MainFunction 每轮汇总全部 SE 状态，全体健康才调 `Wdg_SetTriggerCondition`；任何 SE 进 EXPIRED 就停止喂，硬件狗到期复位。两层联动细节（含 EcuM 各阶段的模式切换）见 [04-WdgM联动](../../../../04-MCAL与外设驱动/2-L2进阶/Wdg/04-WdgM联动.md)，硬件狗本身见 [01-看门狗原理](../../../../04-MCAL与外设驱动/2-L2进阶/Wdg/01-看门狗原理.md)。
+WdgM 是**决策层**（判"值不值得续命"），Wdg（MCAL）是**执行层**（摸狗头）：`WdgM_MainFunction` 每轮汇总全部 SE 状态，全体健康才经 `WdgIf_SetTriggerCondition` 调 `Wdg_SetTriggerCondition`；任何 SE 进 EXPIRED 并在容忍周期后推升全局 `STOPPED` 就停止喂狗，硬件狗到期复位。两层联动细节（含 EcuM 各阶段的模式切换）见 [04-WdgM联动](../../../../04-MCAL与外设驱动/2-L2进阶/Wdg/04-WdgM联动.md)，硬件狗本身见 [01-看门狗原理](../../../../04-MCAL与外设驱动/2-L2进阶/Wdg/01-看门狗原理.md)。
 
 ## 详解
 
@@ -93,7 +54,7 @@ WdgM 是**决策层**（判"值不值得续命"），Wdg（MCAL）是**执行层
 | WdgMDeadlineSupervision | 起止 CP+时限 [min,max] | 初始化按最坏时长×2 | max 配太紧：首次冷启动即违规 |
 | WdgMLogicalSupervision | 合法 CP 转移图 | 状态机每入口一 CP | 漏画一条合法边：正常模式切换被误判 |
 | WdgMCheckpointReached | 打卡 API | 循环末/流程关键点 | 返回值不查：配置错（CP ID 不符）无感知 |
-| WdgMInitialMode/模式集 | 各阶段监督参数组 | SLOW/NORMAL/EXPIRED | 下电慢任务没切 SLOW：误咬 |
+| `WdgMInitialMode` / `WdgMMode` | 各阶段监督模式集 | `SLOW` / `FAST(NORMAL)` / `OFF` | 下电慢任务没切 `SLOW`：误咬 |
 
 ## 易错点与陷阱
 

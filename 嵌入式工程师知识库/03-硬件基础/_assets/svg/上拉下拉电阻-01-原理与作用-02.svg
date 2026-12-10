@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="430" viewBox="0 0 980 430">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 13px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 13px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 13px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="980" height="430" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="490" y="34" text-anchor="middle" class="title" font-size="18">上拉电阻阻值权衡三角：功耗/灌流 ↔ 速度（RC）↔ 电平精度</text>
+  <text x="490" y="54" text-anchor="middle" class="subtitle" font-size="12">不存在"全优阻值"：选大省电但边沿慢、抗扰弱；选小速度快但功耗大、吃灌电流裕量</text>
+
+  <!-- Main Panel -->
+  <rect x="24" y="70" width="932" height="338" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- Central Triangle -->
+  <polygon points="490,126 300,326 680,326" fill="#EDF3FA" stroke="#7A96BC" stroke-width="2.2"/>
+
+  <!-- Center Sweet Spot -->
+  <rect x="394" y="226" width="192" height="72" rx="12" ry="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.8"/>
+  <text x="490" y="249" text-anchor="middle" class="label-green" font-size="13">工程折中可行区</text>
+  <text x="490" y="268" text-anchor="middle" class="small" font-size="11">按键/复位：4.7k ~ 10 kΩ</text>
+  <text x="490" y="285" text-anchor="middle" class="small" font-size="11">I2C 400kHz：2.2k ~ 4.7 kΩ</text>
+
+  <!-- Vertex 1 (Top): Low Power / Weak Pull-up -->
+  <rect x="350" y="84" width="280" height="58" rx="10" ry="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="490" y="106" text-anchor="middle" class="label-yellow" font-size="13">① 功耗与灌电流（偏向弱上拉 R↑）</text>
+  <text x="490" y="126" text-anchor="middle" class="small" font-size="11">例 100 kΩ：拉低电流极小（33 μA），休眠省电</text>
+
+  <!-- Vertex 2 (Bottom Left): Edge Speed / Strong Pull-up -->
+  <rect x="44" y="304" width="278" height="84" rx="10" ry="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="183" y="328" text-anchor="middle" class="label-orange" font-size="13">② 边沿速度（偏向强上拉 R↓）</text>
+  <text x="183" y="348" text-anchor="middle" class="small" font-size="11">例 1 kΩ ~ 2.2 kΩ：RC 时间常数小，上升沿陡</text>
+  <text x="183" y="368" text-anchor="middle" class="small-muted" font-size="10.5">代价：拉低灌电流大（IOL 受限）、功耗 P=V²/R 升</text>
+
+  <!-- Vertex 3 (Bottom Right): Level Accuracy / Noise Immunity -->
+  <rect x="658" y="304" width="278" height="84" rx="10" ry="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <text x="797" y="328" text-anchor="middle" class="label-purple" font-size="13">③ 电平精度与抗扰（忌过弱 R↑↑）</text>
+  <text x="797" y="348" text-anchor="middle" class="small" font-size="11">输入泄漏 I_leak × R 压降小，节点阻抗低抗干扰</text>
+  <text x="797" y="368" text-anchor="middle" class="small-muted" font-size="10.5">若 R=1 MΩ：1 μA 泄漏即跌 1 V，逻辑裕量崩塌</text>
+
+  <!-- Edge Annotations (Left & Right side callouts) -->
+  <rect x="52" y="170" width="240" height="72" rx="10" ry="10" fill="#FFFFFF" stroke="#D9534F" stroke-width="1.3" stroke-dasharray="4,2"/>
+  <text x="172" y="192" text-anchor="middle" class="label-red" font-size="12">阻值过大（如 100 kΩ~1 MΩ）</text>
+  <text x="172" y="211" text-anchor="middle" class="small" font-size="11">• RC 上升沿圆缓，高速总线采样误码</text>
+  <text x="172" y="229" text-anchor="middle" class="small" font-size="11">• 电平"软"：极易耦合线束干扰翻转</text>
+
+  <rect x="688" y="170" width="240" height="72" rx="10" ry="10" fill="#FFFFFF" stroke="#D9534F" stroke-width="1.3" stroke-dasharray="4,2"/>
+  <text x="808" y="192" text-anchor="middle" class="label-red" font-size="12">阻值过小（如 &lt; 1 kΩ）</text>
+  <text x="808" y="211" text-anchor="middle" class="small" font-size="11">• 输出低电平时灌电流超 IOL 抬高 VOL</text>
+  <text x="808" y="229" text-anchor="middle" class="small" font-size="11">• 发热与静态功耗超标（12V 域尤甚）</text>
+</svg>

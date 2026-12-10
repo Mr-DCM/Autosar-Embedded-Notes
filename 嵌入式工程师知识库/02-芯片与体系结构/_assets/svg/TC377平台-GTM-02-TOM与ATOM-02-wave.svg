@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="894" height="362" viewBox="0 0 894 362" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+  <rect x="0" y="0" width="894" height="362" fill="#FFFFFF"/>
+  <text x="447.0" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#1F3A5F">互补输出与死区（每个切换沿前后插入双管关断窗口，严防直通）</text>
+  <line x1="140.0" y1="84.0" x2="140.0" y2="276.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="161.0" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">0</text>
+  <line x1="182.0" y1="84.0" x2="182.0" y2="276.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="203.0" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">1</text>
+  <line x1="224.0" y1="84.0" x2="224.0" y2="276.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="245.0" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">2</text>
+  <line x1="266.0" y1="84.0" x2="266.0" y2="276.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="287.0" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">3</text>
+  <line x1="308.0" y1="84.0" x2="308.0" y2="276.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="329.0" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">4</text>
+  <line x1="350.0" y1="84.0" x2="350.0" y2="276.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="371.0" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">5</text>
+  <line x1="392.0" y1="84.0" x2="392.0" y2="276.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="413.0" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">6</text>
+  <line x1="434.0" y1="84.0" x2="434.0" y2="276.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="455.0" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">7</text>
+  <line x1="476.0" y1="84.0" x2="476.0" y2="276.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="497.0" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">8</text>
+  <line x1="518.0" y1="84.0" x2="518.0" y2="276.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="539.0" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">9</text>
+  <line x1="560.0" y1="84.0" x2="560.0" y2="276.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="581.0" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">10</text>
+  <line x1="602.0" y1="84.0" x2="602.0" y2="276.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="623.0" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">11</text>
+  <line x1="644.0" y1="84.0" x2="644.0" y2="276.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="665.0" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">12</text>
+  <line x1="686.0" y1="84.0" x2="686.0" y2="276.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="707.0" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">13</text>
+  <line x1="728.0" y1="84.0" x2="728.0" y2="276.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="749.0" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">14</text>
+  <line x1="770.0" y1="84.0" x2="770.0" y2="276.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="791.0" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">15</text>
+  <line x1="812.0" y1="84.0" x2="812.0" y2="276.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="833.0" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">16</text>
+  <line x1="854.0" y1="84.0" x2="854.0" y2="276.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <rect x="16" y="92.0" width="862" height="50.0" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="126.0" y="122.0" text-anchor="end" font-size="13.5" font-weight="bold" fill="#2F4B6E">上管 Q1</text>
+  <line x1="140.0" y1="100.0" x2="266.0" y2="100.0" stroke="#2F4B6E" stroke-width="2"/>
+  <line x1="266.0" y1="100.0" x2="266.0" y2="134.0" stroke="#2F4B6E" stroke-width="2"/>
+  <line x1="266.0" y1="134.0" x2="686.0" y2="134.0" stroke="#2F4B6E" stroke-width="2"/>
+  <line x1="686.0" y1="134.0" x2="686.0" y2="100.0" stroke="#2F4B6E" stroke-width="2"/>
+  <line x1="686.0" y1="100.0" x2="812.0" y2="100.0" stroke="#2F4B6E" stroke-width="2"/>
+  <line x1="812.0" y1="100.0" x2="812.0" y2="134.0" stroke="#2F4B6E" stroke-width="2"/>
+  <line x1="812.0" y1="134.0" x2="854.0" y2="134.0" stroke="#2F4B6E" stroke-width="2"/>
+  <rect x="16" y="158.0" width="862" height="50.0" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="126.0" y="188.0" text-anchor="end" font-size="13.5" font-weight="bold" fill="#2F4B6E">下管 Q4</text>
+  <line x1="140.0" y1="200.0" x2="350.0" y2="200.0" stroke="#2F4B6E" stroke-width="2"/>
+  <line x1="350.0" y1="200.0" x2="350.0" y2="166.0" stroke="#2F4B6E" stroke-width="2"/>
+  <line x1="350.0" y1="166.0" x2="560.0" y2="166.0" stroke="#2F4B6E" stroke-width="2"/>
+  <line x1="560.0" y1="166.0" x2="560.0" y2="200.0" stroke="#2F4B6E" stroke-width="2"/>
+  <line x1="560.0" y1="200.0" x2="854.0" y2="200.0" stroke="#2F4B6E" stroke-width="2"/>
+  <rect x="16" y="224.0" width="862" height="50.0" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="126.0" y="254.0" text-anchor="end" font-size="13.5" font-weight="bold" fill="#2F4B6E">桥臂状态</text>
+  <polygon points="140.0,249.0 146.0,232.0 260.0,232.0 266.0,249.0 260.0,266.0 146.0,266.0" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="203.0" y="253.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#2F4B6E">Q1导通</text>
+  <polygon points="266.0,249.0 272.0,232.0 344.0,232.0 350.0,249.0 344.0,266.0 272.0,266.0" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.6"/>
+  <text x="308.0" y="253.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#A12F2B">死区</text>
+  <polygon points="350.0,249.0 356.0,232.0 554.0,232.0 560.0,249.0 554.0,266.0 356.0,266.0" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="455.0" y="253.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#3F6F35">Q4导通</text>
+  <polygon points="560.0,249.0 566.0,232.0 638.0,232.0 644.0,249.0 638.0,266.0 566.0,266.0" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.6"/>
+  <text x="602.0" y="253.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#A12F2B">死区</text>
+  <polygon points="644.0,249.0 650.0,232.0 764.0,232.0 770.0,249.0 764.0,266.0 650.0,266.0" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="707.0" y="253.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#2F4B6E">Q1导通</text>
+  <polygon points="770.0,249.0 776.0,232.0 848.0,232.0 854.0,249.0 848.0,266.0 776.0,266.0" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.6"/>
+  <text x="812.0" y="253.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#A12F2B">死区</text>
+  <rect x="24" y="296.0" width="846" height="38" rx="8" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <text x="447.0" y="320.0" text-anchor="middle" font-size="13" fill="#3D4E66">死区期间 Q1 与 Q4 均保持关断（0），待先关管完全关断后再开启对管</text>
+</svg>

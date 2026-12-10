@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="584" viewBox="0 0 1100 584">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .sec-title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 13px; font-weight: 700; }
+      .node-title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #5A6B84; }
+      .tag { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; font-weight: 700; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.2 L 9.2 5 L 1 8.8 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.2 L 9.2 5 L 1 8.8 z" fill="#5B9A4D"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1100" height="584" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="550" y="32" text-anchor="middle" class="title">内存破坏与越界问题定位决策树</text>
+  <text x="550" y="52" text-anchor="middle" class="subtitle">先看有无复位栈帧（PC / LR），再按受害对象与分配方式分流，最后用 Guard + 数据断点闭环确认</text>
+
+  <!-- Root Entry Box -->
+  <rect x="300" y="68" width="500" height="44" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="550" y="88" text-anchor="middle" class="sec-title" fill="#2F4B6E">入口现象：变量莫名被改 / 偶发复位 / 结构体损坏</text>
+  <text x="550" y="105" text-anchor="middle" class="muted">第 1 问：是否捕获到复位栈帧（PC / LR / Trap 现场）？</text>
+
+  <!-- Planar split bus from Root to Panel A (x=242) and Panel B (x=766) -->
+  <path d="M 550 112 L 550 132 L 242 132 L 242 152" fill="none" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arr)"/>
+  <path d="M 550 132 L 766 132 L 766 152" fill="none" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arr)"/>
+  <rect x="292" y="121" width="144" height="20" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.1"/>
+  <text x="364" y="135" text-anchor="middle" class="tag" fill="#2F4B6E">是：有复位栈帧 PC/LR</text>
+  <rect x="598" y="121" width="184" height="20" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.1"/>
+  <text x="690" y="135" text-anchor="middle" class="tag" fill="#5B3E96">否：无栈帧 / 复位前无 Trap</text>
+
+  <!-- LEFT PANEL A: Has Reset Stack Frame -->
+  <rect x="24" y="156" width="436" height="316" rx="14" fill="#F7F9FC" stroke="#7A96BC" stroke-width="1.4"/>
+  <rect x="40" y="168" width="244" height="24" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="162" y="184" text-anchor="middle" class="tag" fill="#2F4B6E">分支 A：有复位栈帧 → 用 .map 反查 PC</text>
+
+  <!-- Step A1 -->
+  <rect x="82" y="204" width="320" height="44" rx="9" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.4"/>
+  <text x="242" y="223" text-anchor="middle" class="node-title" fill="#2F4B6E">通过 .map / .elf 反查 PC 落点地址</text>
+  <text x="242" y="240" text-anchor="middle" class="muted">判断 PC 是否落在正常函数代码段内</text>
+
+  <!-- Split from A1 to A1-Yes (x=136) and A1-No (x=348) -->
+  <path d="M 242 248 L 242 270 L 136 270 L 136 292" fill="none" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr)"/>
+  <path d="M 242 270 L 348 270 L 348 292" fill="none" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr)"/>
+  <rect x="74" y="260" width="124" height="19" rx="9" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.0"/>
+  <text x="136" y="273" text-anchor="middle" class="tag" fill="#8A6100">是 · 落在函数体内</text>
+  <rect x="282" y="260" width="132" height="19" rx="9" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.0"/>
+  <text x="348" y="273" text-anchor="middle" class="tag" fill="#A12F2B">否 · 落在奇怪地址</text>
+
+  <!-- Card A-Left -->
+  <rect x="40" y="296" width="192" height="158" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+  <text x="136" y="320" text-anchor="middle" class="node-title" fill="#8A6100">疑似局部栈溢出</text>
+  <text x="136" y="346" text-anchor="middle" class="body">① 检查该函数局部数组</text>
+  <text x="136" y="366" text-anchor="middle" class="body">与调用链栈深度</text>
+  <text x="136" y="392" text-anchor="middle" class="body">② 排查 sprintf / memcpy</text>
+  <text x="136" y="412" text-anchor="middle" class="body">长度越界或大结构体传值</text>
+  <text x="136" y="438" text-anchor="middle" class="muted">核对函数静态栈分析报告</text>
+
+  <!-- Card A-Right -->
+  <rect x="252" y="296" width="192" height="158" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.5"/>
+  <text x="348" y="320" text-anchor="middle" class="node-title" fill="#A12F2B">返回地址被踩（强嫌疑）</text>
+  <text x="348" y="346" text-anchor="middle" class="body">LR / 栈帧返回地址遭覆盖</text>
+  <text x="348" y="366" text-anchor="middle" class="body">导致函数返回时跑飞</text>
+  <rect x="266" y="384" width="164" height="54" rx="7" fill="#FFFFFF" stroke="#D9534F" stroke-width="1.1"/>
+  <text x="348" y="406" text-anchor="middle" class="tag" fill="#A12F2B">优先动作：查栈高水位</text>
+  <text x="348" y="426" text-anchor="middle" class="muted">确认是否冲破栈底警戒线</text>
+
+  <!-- RIGHT PANEL B: No Reset Stack Frame -->
+  <rect x="480" y="156" width="596" height="316" rx="14" fill="#F7F9FC" stroke="#7B5FB5" stroke-width="1.4"/>
+  <rect x="496" y="168" width="332" height="24" rx="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.2"/>
+  <text x="662" y="184" text-anchor="middle" class="tag" fill="#5B3E96">分支 B：无栈帧 / 静默损坏 → 按症状与内存区三路分流</text>
+
+  <!-- Step B0 router bar -->
+  <rect x="536" y="204" width="484" height="44" rx="9" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.4"/>
+  <text x="778" y="223" text-anchor="middle" class="node-title" fill="#5B3E96">按现场特征分诊：相邻全局被改？用了动态堆？还是纯静态/ISR？</text>
+  <text x="778" y="240" text-anchor="middle" class="muted">三类场景互不重叠，对应不同定位工具与防护手段</text>
+
+  <!-- Planar 3-way split from B0 (x=778) to B1 (586), B2 (778), B3 (970) -->
+  <path d="M 778 248 L 778 292" fill="none" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr)"/>
+  <path d="M 778 268 L 586 268 L 586 292" fill="none" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr)"/>
+  <path d="M 778 268 L 970 268 L 970 292" fill="none" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- Card B1: Adjacent Globals -->
+  <rect x="496" y="296" width="180" height="158" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+  <text x="586" y="319" text-anchor="middle" class="node-title" fill="#B3541E">① 相邻全局变量被改</text>
+  <text x="586" y="340" text-anchor="middle" class="muted">典型：全局数组写穿邻近变量</text>
+  <rect x="508" y="352" width="156" height="42" rx="6" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.1"/>
+  <text x="586" y="370" text-anchor="middle" class="body">怀疑数组前后插 Sentinel</text>
+  <text x="586" y="386" text-anchor="middle" class="muted">哨兵值被改即锁定越界源</text>
+  <rect x="508" y="402" width="156" height="42" rx="6" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.1"/>
+  <text x="586" y="420" text-anchor="middle" class="body">TRACE32 设数据写断点</text>
+  <text x="586" y="436" text-anchor="middle" class="muted">在受害变量地址实时停机</text>
+
+  <!-- Card B2: Dynamic Heap -->
+  <rect x="688" y="296" width="180" height="158" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+  <text x="778" y="319" text-anchor="middle" class="node-title" fill="#8A6100">② 用了 malloc 动态堆</text>
+  <text x="778" y="340" text-anchor="middle" class="muted">堆越界 / 元数据损坏强嫌疑</text>
+  <rect x="700" y="352" width="156" height="42" rx="6" fill="#FFFFFF" stroke="#BF9000" stroke-width="1.1"/>
+  <text x="778" y="370" text-anchor="middle" class="body">典型特征：free 或下次</text>
+  <text x="778" y="386" text-anchor="middle" class="body">alloc 时触发异常崩溃</text>
+  <rect x="700" y="402" width="156" height="42" rx="6" fill="#FFFFFF" stroke="#BF9000" stroke-width="1.1"/>
+  <text x="778" y="420" text-anchor="middle" class="body">换定长内存池（固定块）</text>
+  <text x="778" y="436" text-anchor="middle" class="muted">或为块头/尾加 Magic 校验</text>
+
+  <!-- Card B3: ISR & Stack Watermark -->
+  <rect x="880" y="296" width="180" height="158" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+  <text x="970" y="319" text-anchor="middle" class="node-title" fill="#5B3E96">③ 无动态堆（ISR/栈）</text>
+  <text x="970" y="340" text-anchor="middle" class="muted">典型：中断叠加撑爆栈空间</text>
+  <rect x="892" y="352" width="156" height="42" rx="6" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.1"/>
+  <text x="970" y="370" text-anchor="middle" class="body">查 ISR 内大局部数组</text>
+  <text x="970" y="386" text-anchor="middle" class="muted">与最坏中断嵌套深度</text>
+  <rect x="892" y="402" width="156" height="42" rx="6" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.1"/>
+  <text x="970" y="420" text-anchor="middle" class="body">栈底埋 Magic + 高水位法</text>
+  <text x="970" y="436" text-anchor="middle" class="muted">巡检栈余量是否逼近 0</text>
+
+  <!-- Planar convergence rail into Final Confirmation Box -->
+  <line x1="242" y1="472" x2="242" y2="494" stroke="#5B9A4D" stroke-width="1.7"/>
+  <line x1="778" y1="472" x2="778" y2="494" stroke="#5B9A4D" stroke-width="1.7"/>
+  <line x1="242" y1="494" x2="778" y2="494" stroke="#5B9A4D" stroke-width="1.7"/>
+  <line x1="550" y1="494" x2="550" y2="512" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+
+  <!-- Final Closure Box -->
+  <rect x="136" y="516" width="828" height="50" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.7"/>
+  <text x="550" y="537" text-anchor="middle" class="sec-title" fill="#3F6F35">收口闭环：锁定凶手后，加 Guard 保护区 + 硬件数据断点（Data Watchpoint）复现确认</text>
+  <text x="550" y="555" text-anchor="middle" class="body">杜绝“改完碰巧不复现”的假修复：必须亲眼命中越界写入指令并验证修复后高水位与哨兵稳定</text>
+</svg>

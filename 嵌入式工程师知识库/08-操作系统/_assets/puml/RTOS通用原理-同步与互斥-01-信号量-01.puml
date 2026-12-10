@@ -1,0 +1,17 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+
+title 二值信号量：ISR → 任务 的标准握手
+autonumber
+
+participant "CAN 接收 ISR\n(顶半)" as ISR <<orange>>
+participant "二值信号量" as SEM <<purple>>
+participant "Task_CanRx\n(阻塞中)" as T <<blue>>
+
+T -> SEM : Take(永久等待)：计数=0 → 挂入等待队列
+ISR -> SEM : GiveFromISR()：队列有人 → 直接唤醒 T
+note over SEM : 不经过"计数+1 再被取走"的两步\n而是一次无丢失窗口的交接
+SEM -> T : T 变 Ready（优先级高于当前则退出即切换）
+ISR -> ISR : portYIELD_FROM_ISR()：中断退出即换人
+T -> T : 读环形缓冲处理报文，处理完再 Take 继续睡
+@enduml

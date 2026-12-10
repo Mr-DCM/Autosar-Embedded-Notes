@@ -1,0 +1,19 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title Csm Job 异步模型：请求 → 排队 → MainFunction → 回调
+participant "应用\n（SecOC / Dcm / SWC）" as APP <<blue>>
+participant "Csm\n（通道队列）" as CSM <<green>>
+participant "CryIf → Crypto\n（HSM / 软件）" as CRY <<purple>>
+APP -> CSM : Csm_MacGenerate(jobId, ...)\n（或 Hash / Encrypt 等具体服务 API）
+CSM -> CSM : Job 入队（异步）\n返回 E_OK（队列满才返 CRYPTO_E_BUSY）
+== 时间流逝：Csm 的宿主 Task 到点 ==
+CSM -> CSM : Csm_MainFunction()\n取队首 Job，状态转 ACTIVE
+CSM -> CRY : CryIf_ProcessJob → Crypto_ProcessJob\n（HSM 启动异步运算 / 软件同步算）
+CRY --> CSM : Csm_CallbackNotification(job, result)
+CSM -> APP : 调用应用回调 CsmCallback\n（通知 E_OK 或失败码）
+note over APP,CRY
+  硬件异步：启动后由 Crypto_MainFunction 或中断推进并回调 Csm_CallbackNotification
+  软件实现：一次 ProcessJob 内算完即触发回调
+  应用视角统一：提交 → 等回调，绝不阻塞死等
+end note
+@enduml

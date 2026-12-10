@@ -1,0 +1,24 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 数据冒险处理决策（转发优先，气泡兜底）
+
+start
+:检测到后继指令依赖前序结果;
+if (结果已在寄存器堆?) then (是)
+  :直接读, 零开销;
+  stop
+else (否)
+  if (可从流水级间转发?) then (是)
+    :启用旁路通路;
+    if (是 load-use?) then (是)
+      :罚 1 拍气泡;
+    else (否)
+      :零额外开销;
+    endif
+  else (否)
+    :插入气泡等待写回;
+  endif
+  :继续执行;
+  stop
+endif
+@enduml

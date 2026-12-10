@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2100" height="900" viewBox="0 0 2100 900" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444444"/></marker></defs>
+<rect x="0" y="0" width="2100" height="900" fill="#FFFFFF"/>
+<text x="1050" y="32" text-anchor="middle" font-size="33.6" font-weight="bold" fill="#1F3A5F">无正确终端电阻导致 Bus Off 的根因链</text>
+<text x="1050" y="68" text-anchor="middle" font-size="22.4" fill="#666666">物理层缺陷 → 波形畸变 → 位错误 → TEC 累积 → Bus Off</text>
+<rect x="35" y="170" width="260" height="280" rx="9" fill="#F2F2F2" stroke="#999999" stroke-width="1.4"/>
+<rect x="51" y="186" width="42" height="42" rx="21" fill="#999999" stroke="#999999" stroke-width="1.4"/>
+<text x="72" y="215" text-anchor="middle" font-size="22.4" fill="#FFFFFF" font-weight="bold">1</text>
+<text x="107" y="213" text-anchor="start" font-size="22.4" fill="#4D4D4D" font-weight="bold">终端缺失</text>
+<text x="55" y="252" text-anchor="start" font-size="22.4" fill="#4D4D4D">未按总线两端</text>
+<text x="55" y="276" text-anchor="start" font-size="22.4" fill="#4D4D4D">各接 120Ω</text>
+<line x1="295" y1="310" x2="327" y2="310" fill="none" stroke="#666666" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="327" y="170" width="260" height="280" rx="9" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<rect x="343" y="186" width="42" height="42" rx="21" fill="#7A96BC" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="364" y="215" text-anchor="middle" font-size="22.4" fill="#FFFFFF" font-weight="bold">2</text>
+<text x="399" y="213" text-anchor="start" font-size="22.4" fill="#2F4B6E" font-weight="bold">阻抗失配</text>
+<text x="347" y="252" text-anchor="start" font-size="22.4" fill="#2F4B6E">端点产生反射</text>
+<text x="347" y="276" text-anchor="start" font-size="22.4" fill="#2F4B6E">与入射波叠加</text>
+<line x1="587" y1="310" x2="619" y2="310" fill="none" stroke="#666666" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="619" y="170" width="260" height="280" rx="9" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<rect x="635" y="186" width="42" height="42" rx="21" fill="#E07B39" stroke="#E07B39" stroke-width="1.4"/>
+<text x="656" y="215" text-anchor="middle" font-size="22.4" fill="#FFFFFF" font-weight="bold">3</text>
+<text x="691" y="213" text-anchor="start" font-size="22.4" fill="#B3541E" font-weight="bold">波形畸变</text>
+<text x="639" y="252" text-anchor="start" font-size="22.4" fill="#B3541E">振铃 / 边沿变缓</text>
+<text x="639" y="276" text-anchor="start" font-size="22.4" fill="#B3541E">电平偏移</text>
+<line x1="879" y1="310" x2="911" y2="310" fill="none" stroke="#666666" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="911" y="170" width="260" height="280" rx="9" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+<rect x="927" y="186" width="42" height="42" rx="21" fill="#7B5FB5" stroke="#7B5FB5" stroke-width="1.4"/>
+<text x="948" y="215" text-anchor="middle" font-size="22.4" fill="#FFFFFF" font-weight="bold">4</text>
+<text x="983" y="213" text-anchor="start" font-size="22.4" fill="#5B3E96" font-weight="bold">回读不一致</text>
+<text x="931" y="252" text-anchor="start" font-size="22.4" fill="#5B3E96">RXD 与 TXD</text>
+<text x="931" y="276" text-anchor="start" font-size="22.4" fill="#5B3E96">采样点不符</text>
+<line x1="1171" y1="310" x2="1203" y2="310" fill="none" stroke="#666666" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="1203" y="170" width="260" height="280" rx="9" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.4"/>
+<rect x="1219" y="186" width="42" height="42" rx="21" fill="#D9534F" stroke="#D9534F" stroke-width="1.4"/>
+<text x="1240" y="215" text-anchor="middle" font-size="22.4" fill="#FFFFFF" font-weight="bold">5</text>
+<text x="1275" y="213" text-anchor="start" font-size="22.4" fill="#A12F2B" font-weight="bold">位错误</text>
+<text x="1223" y="252" text-anchor="start" font-size="22.4" fill="#A12F2B">一帧内可能</text>
+<text x="1223" y="276" text-anchor="start" font-size="22.4" fill="#A12F2B">连续多次</text>
+<line x1="1463" y1="310" x2="1495" y2="310" fill="none" stroke="#666666" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="1495" y="170" width="260" height="280" rx="9" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+<rect x="1511" y="186" width="42" height="42" rx="21" fill="#BF9000" stroke="#BF9000" stroke-width="1.4"/>
+<text x="1532" y="215" text-anchor="middle" font-size="22.4" fill="#FFFFFF" font-weight="bold">6</text>
+<text x="1567" y="213" text-anchor="start" font-size="22.4" fill="#8A6100" font-weight="bold">TEC 累积</text>
+<text x="1515" y="252" text-anchor="start" font-size="22.4" fill="#8A6100">每次发送错误</text>
+<text x="1515" y="276" text-anchor="start" font-size="22.4" fill="#8A6100">TEC +8</text>
+<line x1="1755" y1="310" x2="1787" y2="310" fill="none" stroke="#666666" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="1787" y="170" width="260" height="280" rx="9" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.4"/>
+<rect x="1803" y="186" width="42" height="42" rx="21" fill="#D9534F" stroke="#D9534F" stroke-width="1.4"/>
+<text x="1824" y="215" text-anchor="middle" font-size="22.4" fill="#FFFFFF" font-weight="bold">7</text>
+<text x="1859" y="213" text-anchor="start" font-size="22.4" fill="#A12F2B" font-weight="bold">Bus Off</text>
+<text x="1807" y="252" text-anchor="start" font-size="22.4" fill="#A12F2B">TEC ≥ 256</text>
+<text x="1807" y="276" text-anchor="start" font-size="22.4" fill="#A12F2B">控制器停止收发</text>
+<rect x="70" y="520" width="620" height="220" rx="9" fill="#E6F7F7" stroke="#4FB3B3" stroke-width="1.4"/>
+<text x="380" y="593" text-anchor="middle" font-size="25.2" fill="#267575" font-weight="bold">ACK 错误：每帧最多一次</text>
+<text x="380" y="622" text-anchor="middle" font-size="22.4" fill="#267575">只发生在 ACK Slot。</text>
+<text x="380" y="649" text-anchor="middle" font-size="22.4" fill="#267575">没人应答时，发送方 TEC +8。</text>
+<text x="380" y="676" text-anchor="middle" font-size="22.4" fill="#267575">listen-only 台架也可能因此进入 Passive。</text>
+<rect x="740" y="520" width="620" height="220" rx="9" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.4"/>
+<text x="1050" y="593" text-anchor="middle" font-size="25.2" fill="#A12F2B" font-weight="bold">位错误：一帧内可多次</text>
+<text x="1050" y="622" text-anchor="middle" font-size="22.4" fill="#A12F2B">发生在严格回读比对位。</text>
+<text x="1050" y="649" text-anchor="middle" font-size="22.4" fill="#A12F2B">RXD 与 TXD 不一致即可触发。</text>
+<text x="1050" y="676" text-anchor="middle" font-size="22.4" fill="#A12F2B">物理层异常时往往先于 ACK 错误。</text>
+<rect x="1410" y="520" width="620" height="220" rx="9" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="1720" y="593" text-anchor="middle" font-size="25.2" fill="#3F6F35" font-weight="bold">修复与验证</text>
+<text x="1720" y="622" text-anchor="middle" font-size="22.4" fill="#3F6F35">两端各 120Ω；断电测量约 60Ω。</text>
+<text x="1720" y="649" text-anchor="middle" font-size="22.4" fill="#3F6F35">示波器复查振铃、边沿与差分幅度。</text>
+<text x="1720" y="676" text-anchor="middle" font-size="22.4" fill="#3F6F35">TEC/REC 不再增长，BusOff 不再复发。</text>
+<text x="1050" y="820" text-anchor="middle" font-size="22.4" fill="#4D4D4D">接 CANoe 后：启用终端可消除反射；正常 ACK 还能消除 ACK 错误；listen-only 则只解决终端问题。</text>
+</svg>

@@ -17,26 +17,7 @@ VxWorks 是 Wind River（1981 年创立的老牌实时系统公司）的旗舰�
 - **AUTOSAR OS**：静态哲学，一切编译期定死，换取可证明的实时性与可认证性；
 - **VxWorks**：**动态+完整**哲学——运行时创建任务、完整 POSIX（pthreads/信号/定时器）、RTP 实时进程隔离、C++/网络/文件系统全家桶，代价是体积、内存占用与商业授权费。
 
-```plantuml
-@startuml
-title VxWorks 形态：像一个小 Unix 跑在裸机上
-skinparam defaultFontName "Microsoft YaHei"
-package "用户态 RTP（实时进程，地址隔离）" {
-  [POSIX 应用\npthreads / mqueue / socket]
-}
-package "内核态" {
-  [Wind 内核\n任务 / 调度 / IPC] as WK
-  [VxWorks 服务\n文件系统 / 网络栈 / C++ 运行时] as Svc
-}
-[BSP（板级支持包）] as Bsp
-[PowerPC / ARM / RISC-V 硬件] as Hw
-POSIX 应用 ..> WK
-POSIX 应用 ..> Svc
-WK --> Bsp
-Svc --> Bsp
-Bsp --> Hw
-@enduml
-```
+![VxWorks 形态：像一个小 Unix 跑在裸机上](../../_assets/svg/VxWorks-01-VxWorks概览-01.svg)
 
 ## 详解
 

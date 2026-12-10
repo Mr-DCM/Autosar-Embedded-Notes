@@ -1,0 +1,30 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 19 02 / 14 的完整调用链（读故障 → 清故障）
+autonumber
+participant "诊断仪" as T <<blue>>
+participant "Dcm\nDSD 查表" as DSD <<orange>>
+participant "Dcm\nDSP(19/14)" as DSP <<green>>
+participant "Dem" as DEM <<purple>>
+database "事件存储器\n(Primary)" as MEM <<yellow>>
+
+T -> DSD : 19 02 08（按 confirmedDTC 掩码）
+DSD -> DSP : 子服务 0x02 分发
+DSP -> DEM : Dem_SetDTCFilter(0x08)\n+ Dem_GetNextFilteredDTC
+DEM -> MEM : 按掩码过滤事件
+MEM --> DEM : DTC+状态 列表
+DEM --> DSP : 匹配条目计数+数据
+DSP --> T : 59 02 + mask + (DTC+status)*
+
+T -> DSD : 14 FF FF FF（清全部）
+DSD -> DSP : SID 14 分发
+DSP -> DEM : Dem_SelectDTC\n+ Dem_ClearDTC(0xFFFFFF)
+MEM -> MEM : 删记录/清状态位\n重置 aging·occurrence
+DEM --> DSP : E_OK（清除结果）
+note right of MEM
+  清除结果按 SWS 有三种：
+  OK / 不支持该组 / 繁忙
+  繁忙时 Dcm 回 0x22
+end note
+DSP --> T : 54（正响应）
+@enduml

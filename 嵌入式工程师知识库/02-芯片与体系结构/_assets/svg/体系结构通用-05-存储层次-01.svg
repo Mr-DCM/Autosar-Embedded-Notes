@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="504" viewBox="0 0 1080 504">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .tier-title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 13px; font-weight: 700; }
+      .tier-sub { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #4A5A72; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+      .badge { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; font-weight: 700; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.2 L 9.2 5 L 1 8.8 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-up" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.2 L 9.2 5 L 1 8.8 z" fill="#D9534F"/>
+    </marker>
+    <marker id="arr-down" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.2 L 9.2 5 L 1 8.8 z" fill="#E07B39"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1080" height="504" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="540" y="34" text-anchor="middle" class="title">MCU 存储层次金字塔与 TC377 / Cortex-M7 双平台落位</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle">从核内寄存器到片上 Flash：越靠近内核，速度越快、延迟越确定、容量越稀缺</text>
+
+  <!-- Left Axis: Speed/Determinism Up, Capacity Down -->
+  <rect x="20" y="76" width="440" height="352" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.3"/>
+  <rect x="36" y="88" width="194" height="22" rx="11" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.1"/>
+  <text x="133" y="103" text-anchor="middle" class="badge" fill="#2F4B6E">存储金字塔（L0 → L3 逐层扩展）</text>
+
+  <!-- Subtle vertical trend arrow on left inside pyramid panel -->
+  <line x1="38" y1="252" x2="38" y2="128" stroke="#D9534F" stroke-width="1.8" marker-end="url(#arr-up)"/>
+  <line x1="38" y1="264" x2="38" y2="398" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-down)"/>
+  <text x="50" y="144" class="badge" fill="#A12F2B">速度最快</text>
+  <text x="50" y="159" class="muted">0 等待</text>
+  <text x="50" y="380" class="badge" fill="#B3541E">容量最大</text>
+  <text x="50" y="395" class="muted">MB 级</text>
+
+  <!-- 4 Stepped Pyramid Bars (centered around x=286, clear of left trend axis) -->
+  <!-- L0: Register -->
+  <rect x="204" y="122" width="164" height="64" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.6"/>
+  <text x="286" y="149" text-anchor="middle" class="tier-title" fill="#A12F2B">第 0 层：寄存器</text>
+  <text x="286" y="170" text-anchor="middle" class="tier-sub">核同频 · 几十字节</text>
+
+  <!-- L1: TCM -->
+  <rect x="176" y="198" width="220" height="64" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="286" y="225" text-anchor="middle" class="tier-title" fill="#3F6F35">第 1 层：紧耦合内存 TCM</text>
+  <text x="286" y="246" text-anchor="middle" class="tier-sub">单周期直达 · 每核私有</text>
+
+  <!-- L2: On-chip SRAM -->
+  <rect x="148" y="274" width="276" height="64" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="286" y="301" text-anchor="middle" class="tier-title" fill="#2F4B6E">第 2 层：片上共享 SRAM</text>
+  <text x="286" y="322" text-anchor="middle" class="tier-sub">经系统总线/互联 · KB~MB 级</text>
+
+  <!-- L3: On-chip Flash -->
+  <rect x="120" y="350" width="332" height="64" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="286" y="377" text-anchor="middle" class="tier-title" fill="#B3541E">第 3 层：片上非易失 Flash</text>
+  <text x="286" y="398" text-anchor="middle" class="tier-sub">需等待状态与预取 / Cache · MB 级</text>
+
+  <!-- Right Panel: Dual-Platform Mapping & Typical Usage -->
+  <rect x="492" y="76" width="568" height="352" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.3"/>
+  <rect x="508" y="88" width="286" height="22" rx="11" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.1"/>
+  <text x="651" y="103" text-anchor="middle" class="badge" fill="#5B3E96">TC377（TriCore）与 Cortex-M7 双平台落位</text>
+
+  <!-- Planar horizontal pointers from Pyramid to Detail Cards (ZERO crossings) -->
+  <line x1="368" y1="154" x2="504" y2="154" stroke="#D9534F" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+  <line x1="396" y1="230" x2="504" y2="230" stroke="#5B9A4D" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+  <line x1="424" y1="306" x2="504" y2="306" stroke="#7A96BC" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+  <line x1="452" y1="382" x2="504" y2="382" stroke="#E07B39" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+
+  <!-- Detail Card L0 -->
+  <rect x="508" y="122" width="536" height="64" rx="10" fill="#FFFFFF" stroke="#D9534F" stroke-width="1.4"/>
+  <text x="524" y="145" class="tier-title" fill="#A12F2B">GPR / SPR（通用与特殊功能寄存器）</text>
+  <text x="524" y="164" class="body">TriCore：D0~D15 / A0~A15 / PSW / PCXI  ｜  Cortex-M：R0~R12 / SP / LR / PC</text>
+  <text x="524" y="179" class="muted">定位：算术与指针运算主战场，编译期寄存器分配，无访存等待</text>
+
+  <!-- Detail Card L1 -->
+  <rect x="508" y="198" width="536" height="64" rx="10" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.4"/>
+  <text x="524" y="221" class="tier-title" fill="#3F6F35">软件显式管理的紧耦合暂存区（Scratchpad / TCM）</text>
+  <text x="524" y="240" class="body">TriCore：DSPR（数据）/ PSPR（程序）  ｜  Cortex-M7：DTCM / ITCM</text>
+  <text x="524" y="255" class="muted">定位：放本核栈、CSA 池、高频控制环与热点 ISR，链接脚本显式映射保确定性</text>
+
+  <!-- Detail Card L2 -->
+  <rect x="508" y="274" width="536" height="64" rx="10" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.4"/>
+  <text x="524" y="297" class="tier-title" fill="#2F4B6E">片上共享 SRAM（系统互联可达）</text>
+  <text x="524" y="316" class="body">TC377：DLMU0/1/2 + DAM0（共享 RAM）  ｜  S32K / M7：系统 SRAM</text>
+  <text x="524" y="331" class="muted">定位：跨核通信、DMA 缓冲区与普通全局变量；需注意 D-Cache 一致性</text>
+
+  <!-- Detail Card L3 -->
+  <rect x="508" y="350" width="536" height="64" rx="10" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.4"/>
+  <text x="524" y="373" class="tier-title" fill="#B3541E">片上非易失 Flash（PFlash + DFlash）</text>
+  <text x="524" y="392" class="body">PFlash：主程序代码与只读常量  ｜  DFlash：EEPROM 仿真 / 标定 / 故障码</text>
+  <text x="524" y="407" class="muted">定位：靠预取缓冲 + P-Cache / I-Cache 摊平等待状态，掉电不丢失</text>
+
+  <!-- Bottom Engineering Rule Bar -->
+  <rect x="20" y="444" width="1040" height="44" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+  <text x="540" y="463" text-anchor="middle" class="tier-title" fill="#8A6100">工程黄金分配原则：先靠 PFlash + Cache 跑通 → 对抖动敏感的栈/热点数据放 DSPR/DTCM → 跨核/DMA 数据放共享 SRAM</text>
+  <text x="540" y="480" text-anchor="middle" class="muted">注：Cache 位于核与 L2/L3 之间（硬件透明加速）；TCM 属于显式编址的 L1 私有内存，二者互补而非替代</text>
+</svg>

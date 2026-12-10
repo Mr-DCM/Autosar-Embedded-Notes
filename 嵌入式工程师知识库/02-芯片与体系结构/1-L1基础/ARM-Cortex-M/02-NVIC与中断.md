@@ -16,35 +16,7 @@ NVIC 对每个外设中断（IRQn，架构上最多 240 个，实际数目实现
 
 触发到执行的链路：
 
-```plantuml
-@startuml
-title 外设中断从触发到执行（含向量直取优化）
-skinparam defaultFontName "Microsoft YaHei"
-start
-:外设拉高中断请求线;
-if (NVIC_ISER 使能?) then (是)
-else (否)
-  :状态只停在挂起（NVIC_ISPR 可见）;
-  stop
-endif
-:NVIC 仲裁：与当前活跃优先级 / BASEPRI 比较;
-if (优先级数值 < 当前?) then (是，可抢占)
-  :硬件压栈 8 字帧（见 01-编程模型）;
-  :取向量表（VTOR）第 16+IRQn 项 \n 直取入口地址，免跳转链条;
-  if (压栈期间来了更高优先级?) then (是：迟到中断 late-arriving)
-    :改取新向量，直接服务更高优先级\n先前的压栈不作废;
-  endif
-  :执行 ISR;
-  if (返回时挂起位又置了?) then (是：尾链 tail-chaining)
-    :跳过出栈+再压栈（12→约 6 周期）\n直接装入下一个 ISR;
-  endif
-  :bx lr 出栈返回被打断处;
-else (否，仅排队)
-  :保持挂起，当前 ISR 结束后再仲裁;
-endif
-stop
-@enduml
-```
+![外设中断从触发到执行（含向量直取优化）](../../_assets/svg/ARM-Cortex-M-02-NVIC与中断-01.svg)
 
 ### 2. 优先级分组：抢占优先级 vs 子优先级
 
@@ -95,7 +67,7 @@ SCB 侧相关：
 | SCB_AIRCR[10:8] PRIGROUP | 抢占/子优先级分界（写时必须带 VECTKEY=0x5FA） |
 | SCB_AIRCR[2] SYSRESETREQ | 请求系统复位 |
 | SCB_ICSR[8:0] VECTACTIVE | 当前活跃异常号（与 IPSR 一致） |
-| SCB_ICR PENDSTSET/PENDSVSET | 软件挂起 SysTick/PendSV（RTOS 调度器核心动作） |
+| SCB_ICSR[26]/[28] PENDSTSET/PENDSVSET | 软件挂起 SysTick/PendSV（RTOS 调度器核心动作） |
 | SCB_VTOR | 向量表基址（详见 [03-向量表与复位](03-向量表与复位.md)） |
 
 ## 双平台对照：NVIC vs TriCore SRC
@@ -106,7 +78,7 @@ SCB 侧相关：
 | 单源字段 | 使能/挂起/优先级分散在多组位图里 | 一个 SRC 内集中：SRE（使能）、SRR（挂起）、SRPN（优先级）、TOS（路由到哪个 CPU/DMA） |
 | 优先级方向 | 数值越小越高 | **SRPN 数值越大越高**（且 0 表示不请求），方向相反 |
 | 优先级位宽 | 8 位字段、实现 3~8 位 | SRPN 0~255 |
-| 全局开关 | PRIMASK/FAULTMASK/BASEPRI | PSW.IE（总使能）+ ICR.CCPN（当前 CPU 优先级，低于它的进不来） |
+| 全局开关 | PRIMASK/FAULTMASK/BASEPRI | ICR.IE（bit15 总使能）+ ICR.CCPN（当前 CPU 优先级，低于它的进不来） |
 | 向量来源 | VTOR 表按 IRQn 索引（偏移=16+IRQn） | BIV 基址按**优先级**索引（优先级×向量间隔） |
 | 路由 | 单核直接仲裁 | TOS 字段把请求路由到不同核/服务提供者 |
 | 硬件上下文保存 | 自动压 8 字栈帧 | 硬件经 CSA（上下文保存区）保存 upper context 链表 |
@@ -139,7 +111,7 @@ taskEXIT_CRITICAL();     /* __set_BASEPRI(0) 恢复 */
 2. **把 W1C 寄存器当普通寄存器读改写**：`NVIC->ICER[0] |= mask` 会把"读到为 1"的其它位一起清掉——ICER/ICPR 必须直写，不读改写。
 3. **BASEPRI=0 的语义**：不屏蔽。想全屏蔽用 PRIMASK（`cpsid i`）。
 4. **子优先级不能抢占**：把关键中断只给了"子优先级更高"以为能抢占，实际同抢占级仍要等当前 ISR 结束。
-5. **优先级左对齐**：实现 4 位时写 5 与写 0x50 等效（低位不实现），跨芯片移植直接搬数值会颠倒相对关系。
+5. **优先级左对齐（高有效位截断陷阱）**：ARMv7-M `NVIC_IPR` 高位有效、未实现低位为 RAZ/WI（读 0 写忽略）。当芯片仅实现 4 位优先级（`__NVIC_PRIO_BITS == 4`）时，**直接向寄存器写 `0x05` 会被截断成 `0x00`（最高优先级）**，绝不等效于 `0x50`！直接写寄存器必须左移写 `0x50`；工程上应统一调用 CMSIS `NVIC_SetPriority(irq, 5u)`（内部自动做 `5u << 4 = 0x50`），跨芯片移植切忌直接搬原始寄存器值。
 6. **IRQn 与异常号差 16**：向量表下标 = IRQn+16；手填表/算 VTOR 偏移时忘了 +16 是经典 bug（详见 [03-向量表与复位](03-向量表与复位.md)）。
 7. **M7 上忽视 Cache 影响**：ISR 首次执行 I-Cache miss 时延迟超 12 周期，硬实时中断放 ITCM 并实测。
 8. **清挂起清不掉"还在拉高的线"**：外设请求信号未清就写 NVIC_ICPR，硬件立刻重新置挂起——先清外设标志位，再清 NVIC。

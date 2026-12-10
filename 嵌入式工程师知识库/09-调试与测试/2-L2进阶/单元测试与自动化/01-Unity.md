@@ -5,26 +5,7 @@
 
 ## 原理/套路
 
-```plantuml
-@startuml
-skinparam activityShape octagon
-start
-:拿到一个要测的 C 模块\n(CDD 逻辑/BSW 包装层/算法函数);
-if (逻辑与硬件可分离?) then (是)
-  :宿主机测试(Host PC)\n用 Unity + stub 替身;
-  if (依赖都是函数级调用?) then (是)
-    :链接期打桩:\n测试目录提供同名 stub 覆盖真实驱动;
-  else (直接摸寄存器/寄存器宏)
-    :先做硬件抽象改造:\n寄存器访问收进 IoHwAb/Port 层\n再测上层;
-  endif
-  :写用例 → 跑 → 红/绿\n结果落 CI;
-else (强硬件绑定)
-  :目标机测试\n(Unity 也能跑在目标板上,\n串口/RTT 出结果);
-endif
-:边界值/等价类用例补齐;
-stop
-@enduml
-```
+![Unity 嵌入式 C 单元测试决策与执行流](../../_assets/svg/单元测试与自动化-01-Unity-01.svg)
 
 宿主机测试 vs 目标机测试的选型是 AUTOSAR 项目第一决策：
 
@@ -47,20 +28,22 @@ stop
 void setUp(void)    { CddFan_Init(); }          /* 每个用例前 */
 void tearDown(void) { /* 每个用例后：清理 */ }
 
-void test_温度超阈值应进入降档(void) {
-    CddFan_SetTemp(105);
-    TEST_ASSERT_EQUAL_INT(FAN_LVL_2, CddFan_GetLevel());
+/* 正常区间用例：温度未达阈值 105°C，保持正常档 */
+void test_CddFan_BelowThresholdKeepsNormalLevel(void) {
+    CddFan_SetTemp(104);
+    TEST_ASSERT_EQUAL_INT(FAN_LVL_1, CddFan_GetLevel());
 }
 
-void test_临界值105属于降档区间(void) {
+/* 临界边界用例：温度恰好达到阈值 105°C，进入降档区间 */
+void test_CddFan_AtThresholdEntersDeratingLevel(void) {
     CddFan_SetTemp(105);
     TEST_ASSERT_EQUAL_INT(FAN_LVL_2, CddFan_GetLevel());
 }
 
 int main(void) {
     UNITY_BEGIN();
-    RUN_TEST(test_温度超阈值应进入降档);
-    RUN_TEST(test_临界值105属于降档区间);
+    RUN_TEST(test_CddFan_BelowThresholdKeepsNormalLevel);
+    RUN_TEST(test_CddFan_AtThresholdEntersDeratingLevel);
     return UNITY_END();
 }
 ```
@@ -79,15 +62,7 @@ AUTOSAR 代码测逻辑必然要桩，三种做法从轻到重：
 
 ### 3. CDD 视角的落地目录
 
-```
-cdd_fan/
-├── src/CddFan_Ctrl.c        # 逻辑（可测）
-├── src/CddFan_Hw.c          # 寄存器（目标机测）
-└── test/
-    ├── test_CddFan_Ctrl.c   # Unity 用例
-    ├── support/stub_CanIf.c # 桩
-    └── Makefile             # gcc -I.. unity/src
-```
+![CDD 模块 Unity 宿主机单元测试落地目录与逻辑硬件分层架构](../../_assets/svg/单元测试与自动化-01-Unity-02.svg)
 
 逻辑与硬件分层的依据见 [01-CDD定位与边界](../../../04-MCAL与外设驱动/2-L2进阶/CDD设计方法论/01-CDD定位与边界.md)。经典练手对象：环形缓冲（输入输出纯内存），见 [01-环形缓冲区](../../../01-编程语言/2-L2进阶/数据结构与算法-C实现/01-环形缓冲区.md)。
 

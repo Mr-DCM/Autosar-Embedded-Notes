@@ -1,0 +1,29 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title Dcm 三层架构（DSL / DSD / DSP）与配置表关系
+top to bottom direction
+
+rectangle "诊断仪" as TESTER <<blue>>
+rectangle "Can / CanTp" as CANTP <<blue>>
+package "Dcm" {
+  rectangle "DSL（诊断会话层）\n协议鉴定 / Rx·Tx 缓冲\nS3·P2/P2* 定时 / 0x78 RCRRP / 安全延时" as DSL <<green>>
+  rectangle "DSD（服务分发层）\nSID 与子功能门禁查表\n(0x11/0x7F/0x12/0x7E/SID级0x33)" as DSD <<orange>>
+  rectangle "DSP（服务处理层）\n22/2E/31/19/14/10/27 业务\nDID/RID 级查表(0x31/0x33/0x22)" as DSP <<purple>>
+  database "协议表\nDcmDslProtocolRow" as PTAB <<yellow>>
+  database "服务表\nDcmDsdServiceTable" as STAB <<yellow>>
+  database "会话/安全表\nDcmDspSessionRow / SecurityRow" as SEC <<yellow>>
+}
+rectangle "应用 SWC / RTE" as APP <<blue>>
+rectangle "Dem / NvM" as DEM <<blue>>
+
+TESTER --> CANTP
+CANTP --> DSL : Dcm_StartOfReception\nDcm_CopyRxData
+DSL --> DSD : 请求完整后上交
+DSD --> DSP : 按 SID 分发
+DSP --> APP : ReadData/WriteData(RTE端口)
+DSP --> DEM : Dem_SetDTCFilter / Dem_ClearDTC 等
+DSL ..> PTAB
+DSD ..> STAB
+DSP ..> SEC
+DSL --> CANTP : PduR_DcmTransmit / Dcm_CopyTxData
+@enduml

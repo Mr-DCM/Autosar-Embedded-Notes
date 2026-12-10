@@ -1,0 +1,21 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title EVADC 结果通路与两种读取姿势
+autonumber
+
+participant "SAR 转换器" as CONV <<green>>
+participant "结果寄存器/GxRESn\n(可配 FIFO 深度)" as RES <<orange>>
+participant "中断路径\n(SRC)" as IRQ <<purple>>
+participant "应用软件" as SW <<blue>>
+
+CONV -> RES : 转完自动写入对应 GxRESn
+alt 中断式（推荐，延迟确定）
+  RES -> IRQ : 组/通道完成事件 → SRC → CPU
+  IRQ -> SW : Adc 组通知回调
+  SW -> RES : Adc_ReadGroup 取整组
+else 轮询式（无中断场景）
+  SW -> RES : 周期查询有效标志/状态
+  SW -> RES : 读 RESn（注意已被下一轮覆盖的风险）
+end
+note over RES, SW : 结果寄存器是"最新值"语义：\n转一次覆盖一次；要历史序列→配 FIFO 或流式缓冲(见04篇)
+@enduml

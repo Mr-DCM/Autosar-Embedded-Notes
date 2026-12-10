@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="430" viewBox="0 0 1060 430">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4A78B8"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1060" height="430" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="530" y="34" text-anchor="middle" class="title">AUTOSAR OS ScheduleTable（调度表）时间轴与多周期相位排布</text>
+  <text x="530" y="54" text-anchor="middle" class="subtitle">示例：SchTbl_10ms（Duration = 10 ms，REPEATING 重复模式，由主频硬件 Counter 驱动）</text>
+
+  <!-- Main Timeline Panel -->
+  <rect x="24" y="70" width="1012" height="284" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- Top Badges -->
+  <rect x="44" y="84" width="290" height="24" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="189" y="100" text-anchor="middle" class="label-blue">SchTbl_10ms · REPEATING 重复表</text>
+
+  <rect x="698" y="84" width="318" height="24" rx="12" ry="12" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
+  <text x="857" y="100" text-anchor="middle" class="label-yellow">表长 Duration = 多周期最小公倍数（10 ms）</text>
+
+  <!-- Duration Span Arrow (x=104 to x=956 => 852px for 10ms => 85.2px/ms) -->
+  <!-- 0ms = 104, 1ms = 189, 5ms = 530, 10ms = 956 -->
+  <line x1="108" y1="128" x2="952" y2="128" stroke="#4A78B8" stroke-width="2.0" marker-start="url(#arr-blue)" marker-end="url(#arr-blue)"/>
+  <rect x="430" y="117" width="200" height="22" rx="6" ry="6" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.0"/>
+  <text x="530" y="132" text-anchor="middle" class="label-blue">周期 Duration = 10 ms</text>
+
+  <!-- Main Axis Bar -->
+  <line x1="104" y1="176" x2="956" y2="176" stroke="#2F4B6E" stroke-width="3.6" stroke-linecap="round"/>
+
+  <!-- Ticks at 0ms, 1ms, 5ms, 10ms -->
+  <!-- 0ms (x=104) -->
+  <line x1="104" y1="164" x2="104" y2="216" stroke="#5B9A4D" stroke-width="2.2"/>
+  <circle cx="104" cy="176" r="6" fill="#5B9A4D"/>
+  <text x="104" y="156" text-anchor="middle" class="label-green">0 ms</text>
+
+  <!-- 1ms (x=274 spaced visually clean for card clarity; labeled 1ms) -->
+  <!-- Let's place 0ms=116, 1ms=352, 5ms=636, 10ms=920 so cards never crowd! -->
+  <!-- Wait: redrawing clean proportional-ish visual ticks at x=104 (0ms), x=330 (1ms), x=636 (5ms), x=956 (10ms) -->
+  <line x1="330" y1="164" x2="330" y2="216" stroke="#E07B39" stroke-width="2.2"/>
+  <circle cx="330" cy="176" r="6" fill="#E07B39"/>
+  <text x="330" y="156" text-anchor="middle" class="label-orange">1 ms（偏移 +1 ms）</text>
+
+  <line x1="636" y1="164" x2="636" y2="216" stroke="#5B9A4D" stroke-width="2.2"/>
+  <circle cx="636" cy="176" r="6" fill="#5B9A4D"/>
+  <text x="636" y="156" text-anchor="middle" class="label-green">5 ms（偏移 +5 ms）</text>
+
+  <line x1="956" y1="164" x2="956" y2="216" stroke="#7B5FB5" stroke-width="2.2"/>
+  <circle cx="956" cy="176" r="6" fill="#7B5FB5"/>
+  <text x="920" y="156" text-anchor="middle" class="label-purple">10 ms（周期终点）</text>
+
+  <!-- Wrap-around dashed return arc neatly to the right -->
+  <path d="M 964 176 C 1004 176, 1004 128, 966 128" fill="none" stroke="#7B5FB5" stroke-width="1.6" stroke-dasharray="4,3"/>
+  <text x="942" y="140" text-anchor="end" class="small-muted" style="font-size:10px;">绕回下周期 0 ms</text>
+
+  <!-- Expiry Point Cards -->
+  <!-- Card 1: StartPoint (0ms) -->
+  <rect x="44" y="218" width="198" height="118" rx="10" ry="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+  <text x="143" y="240" text-anchor="middle" class="label-green">StartPoint（0 ms）</text>
+  <rect x="58" y="250" width="170" height="24" rx="6" ry="6" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.0"/>
+  <text x="143" y="266" text-anchor="middle" class="label-blue">ActivateTask</text>
+  <text x="143" y="294" text-anchor="middle" class="small">目标：TaskEt_5ms</text>
+  <text x="143" y="314" text-anchor="middle" class="small-muted">5 ms 任务第 1 次触发</text>
+
+  <!-- Card 2: ExpPt_A (1ms) -->
+  <rect x="260" y="218" width="218" height="118" rx="10" ry="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+  <text x="369" y="240" text-anchor="middle" class="label-orange">ExpPt_A（1 ms）</text>
+  <rect x="274" y="250" width="190" height="24" rx="6" ry="6" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.0"/>
+  <text x="369" y="266" text-anchor="middle" class="label-blue">SetEvent(Ev_10ms)</text>
+  <text x="369" y="294" text-anchor="middle" class="small">目标：TaskEt_10ms</text>
+  <text x="369" y="314" text-anchor="middle" class="small-muted">错峰 1 ms 避开 0 ms 风暴</text>
+
+  <!-- Card 3: ExpPt_B (5ms) -->
+  <rect x="530" y="218" width="218" height="118" rx="10" ry="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+  <text x="639" y="240" text-anchor="middle" class="label-green">ExpPt_B（5 ms）</text>
+  <rect x="544" y="250" width="190" height="24" rx="6" ry="6" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.0"/>
+  <text x="639" y="266" text-anchor="middle" class="label-blue">SetEvent(Ev_5ms)</text>
+  <text x="639" y="294" text-anchor="middle" class="small">目标：TaskEt_5ms</text>
+  <text x="639" y="314" text-anchor="middle" class="small-muted">5 ms 任务第 2 次触发</text>
+
+  <!-- Card 4: Wrap-around (10ms) -->
+  <rect x="802" y="218" width="214" height="118" rx="10" ry="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+  <text x="909" y="240" text-anchor="middle" class="label-purple">绕回点（10 ms ≡ 0 ms）</text>
+  <text x="909" y="268" text-anchor="middle" class="small">REPEATING 模式自动归零</text>
+  <text x="909" y="290" text-anchor="middle" class="small">进入下一 10 ms 循环节拍</text>
+  <text x="909" y="314" text-anchor="middle" class="small-muted">0 ms 与 10 ms 勿放冲突点</text>
+
+  <!-- Bottom Rule Bar -->
+  <rect x="24" y="370" width="1012" height="44" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="530" y="389" text-anchor="middle" class="label-blue">读图核心：单张调度表同时承载多周期任务（5 ms 点出现 2 次、10 ms 点出现 1 次），相位错峰由偏移量精确写死</text>
+  <text x="530" y="405" text-anchor="middle" class="small-muted">AUTOSAR OS 规范：Expiry Point 仅支持 ActivateTask 与 SetEvent 两类动作（不支持 AlarmCallback / IncrementCounter）</text>
+</svg>

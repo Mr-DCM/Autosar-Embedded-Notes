@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1368" height="760" viewBox="0 0 1368 760" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444444"/></marker></defs>
+<rect x="0" y="0" width="1368" height="760" fill="#FFFFFF"/>
+<text x="519" y="30" text-anchor="middle" font-size="21.9" fill="#1F3A5F" font-weight="bold">下电卡死标准四步法</text>
+<text x="519" y="59" text-anchor="middle" font-size="16.4" fill="#666666">偶发、压测才出现、调试器一挂就不复现：先保现场，再沿证据链定位</text>
+<rect x="30" y="110" width="304" height="406" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="182" y="244" text-anchor="middle" font-size="16.4" fill="#2F4B6E" font-weight="bold">1. 现象分类</text>
+<text x="182" y="266" text-anchor="middle" font-size="14.6" fill="#2F4B6E">先判断卡死类型：</text>
+<text x="182" y="287" text-anchor="middle" font-size="14.6" fill="#2F4B6E">完全不响应 / 偶发 / 周期 / 数据错</text>
+<text x="182" y="307" text-anchor="middle" font-size="14.6" fill="#2F4B6E"></text>
+<text x="182" y="328" text-anchor="middle" font-size="14.6" fill="#2F4B6E">记录复现条件与时间窗</text>
+<text x="182" y="348" text-anchor="middle" font-size="14.6" fill="#2F4B6E">查看 EcuM_ModuleState</text>
+<text x="182" y="369" text-anchor="middle" font-size="14.6" fill="#2F4B6E">Pending Wakeups</text>
+<text x="182" y="389" text-anchor="middle" font-size="14.6" fill="#2F4B6E">CurrentShutdownTarget</text>
+<rect x="364" y="110" width="304" height="406" rx="6" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+<text x="516" y="244" text-anchor="middle" font-size="16.4" fill="#5B3E96" font-weight="bold">2. 现场保全</text>
+<text x="516" y="266" text-anchor="middle" font-size="14.6" fill="#5B3E96">保存 CFSR / XPSR</text>
+<text x="516" y="287" text-anchor="middle" font-size="14.6" fill="#5B3E96">PC / LR、栈与关键变量</text>
+<text x="516" y="307" text-anchor="middle" font-size="14.6" fill="#5B3E96">LastShutdownTarget / Mode</text>
+<text x="516" y="328" text-anchor="middle" font-size="14.6" fill="#5B3E96"></text>
+<text x="516" y="348" text-anchor="middle" font-size="14.6" fill="#5B3E96">使用 no-init 黑匣子</text>
+<text x="516" y="369" text-anchor="middle" font-size="14.6" fill="#5B3E96">不信 attach 后的栈视图</text>
+<text x="516" y="389" text-anchor="middle" font-size="14.6" fill="#5B3E96">原始内存先落盘</text>
+<rect x="699" y="110" width="304" height="406" rx="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<text x="851" y="244" text-anchor="middle" font-size="16.4" fill="#B3541E" font-weight="bold">3. 寄存器级取证</text>
+<text x="851" y="266" text-anchor="middle" font-size="14.6" fill="#B3541E">沿下电链找第一个异常值</text>
+<text x="851" y="287" text-anchor="middle" font-size="14.6" fill="#B3541E">唤醒源是否仍 PENDING</text>
+<text x="851" y="307" text-anchor="middle" font-size="14.6" fill="#B3541E">目标是否被翻转为 RESET</text>
+<text x="851" y="328" text-anchor="middle" font-size="14.6" fill="#B3541E">AL_Reset 是否真的执行</text>
+<text x="851" y="348" text-anchor="middle" font-size="14.6" fill="#B3541E"></text>
+<text x="851" y="369" text-anchor="middle" font-size="14.6" fill="#B3541E">对照 map 中符号尺寸</text>
+<text x="851" y="389" text-anchor="middle" font-size="14.6" fill="#B3541E">反汇编识别空桩</text>
+<rect x="1033" y="110" width="304" height="406" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="1185" y="244" text-anchor="middle" font-size="16.4" fill="#3F6F35" font-weight="bold">4. map 符号化与闭环</text>
+<text x="1185" y="266" text-anchor="middle" font-size="14.6" fill="#3F6F35">PC / LR / 栈地址 → 函数名</text>
+<text x="1185" y="287" text-anchor="middle" font-size="14.6" fill="#3F6F35">重建卡死时的调用链</text>
+<text x="1185" y="307" text-anchor="middle" font-size="14.6" fill="#3F6F35">确认根因与触发条件</text>
+<text x="1185" y="328" text-anchor="middle" font-size="14.6" fill="#3F6F35"></text>
+<text x="1185" y="348" text-anchor="middle" font-size="14.6" fill="#3F6F35">修复后做随机唤醒压测</text>
+<text x="1185" y="369" text-anchor="middle" font-size="14.6" fill="#3F6F35">留档证据与未闭环项</text>
+<text x="1185" y="389" text-anchor="middle" font-size="14.6" fill="#3F6F35">workaround ≠ root cause</text>
+<line x1="334" y1="313" x2="364" y2="313" fill="none" stroke="#444444" stroke-width="2.8" marker-end="url(#arrow)"/>
+<line x1="668" y1="313" x2="699" y2="313" fill="none" stroke="#444444" stroke-width="2.8" marker-end="url(#arrow)"/>
+<line x1="1003" y1="313" x2="1033" y2="313" fill="none" stroke="#444444" stroke-width="2.8" marker-end="url(#arrow)"/>
+<rect x="45" y="566" width="1276" height="76" rx="6" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+<text x="684" y="595" text-anchor="middle" font-size="16.4" fill="#8A6100" font-weight="bold">闭环判据</text>
+<text x="684" y="623" text-anchor="middle" font-size="14.6" fill="#8A6100">同类问题不再复现；Callout 无非返回路径违约；现场证据能解释完整因果链。</text>
+<text x="684" y="687" text-anchor="middle" font-size="21.0" fill="#2F4B6E" font-weight="bold">分类 → 保现场 → 找第一个错误值 → 符号化还原 → 修复验证与回归</text>
+<text x="684" y="718" text-anchor="middle" font-size="16.4" fill="#666666">适用于一切“偶发 + 调试器干扰 + 时序敏感”的问题。</text>
+</svg>

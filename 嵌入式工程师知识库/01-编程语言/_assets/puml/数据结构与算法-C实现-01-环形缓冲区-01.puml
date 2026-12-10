@@ -1,0 +1,26 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title CAN 接收环形缓冲：ISR 投递到任务消费时序
+
+participant "CAN 硬件" as CAN <<orange>>
+participant "Rx ISR\n（生产者）" as ISR <<red>>
+participant "环形缓冲\nhead / tail" as BUF <<green>>
+participant "消费任务\n（2 ms 周期）" as TASK <<blue>>
+
+CAN -> ISR : 收到一帧 -> 触发 Rx ISR
+activate ISR
+ISR -> BUF : Put(frame)
+BUF --> ISR : 写 ring[head]，再推进 head
+deactivate ISR
+
+== 任务周期到来 ==
+TASK -> BUF : Get(&frame)
+BUF --> TASK : 读 ring[tail]，再推进 tail
+TASK -> TASK : Dispatch(frame) 按 ID 路由处理
+
+loop 缓冲未空
+  TASK -> BUF : Get(&frame)
+  BUF --> TASK : 返回下一帧
+end
+note over TASK : 一次调度把积压帧消费完，避免缓冲溢出
+@enduml

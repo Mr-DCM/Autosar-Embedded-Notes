@@ -1,0 +1,15 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 模板实例化：编译期生成，运行时与手写 C 等价
+
+participant "源码" as Src <<blue>>
+participant "编译器（编译期）" as Cc <<purple>>
+participant "目标码（Flash）" as Obj <<green>>
+
+Src -> Cc : RingBuffer<uint8_t, 64>
+Src -> Cc : RingBuffer<uint16_t, 32>
+Cc -> Obj : 生成 Push/Pop（uint8_t, 64 专用版）
+Cc -> Obj : 生成 Push/Pop（uint16_t, 32 专用版）
+note over Cc : N 被折叠成立即数，\n类型布局完全确定，\n无任何运行时“通用化”开销
+Cc -> Obj : constexpr CRC 表 -> 256 项 const 数组
+@enduml

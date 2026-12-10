@@ -1,0 +1,29 @@
+{
+  "signal": [
+    {
+      "name": "总线电平",
+      "wave": "0....1...."
+    },
+    {
+      "name": "位内四段",
+      "wave": "345.6345.6",
+      "data": [
+        "SYNC",
+        "PROP",
+        "PHASE1",
+        "PHASE2",
+        "SYNC",
+        "PROP",
+        "PHASE1",
+        "PHASE2"
+      ]
+    }
+  ],
+  "head": {
+    "text": "CAN 位时间四段划分（采样点位于 PHASE1 末尾 / PHASE2 起点）",
+    "tick": 0
+  },
+  "foot": {
+    "text": "左半部分为显性位(0)，右半部分为隐性位(1)；每比特均从 SYNC_SEG (1 Tq) 起始"
+  }
+}

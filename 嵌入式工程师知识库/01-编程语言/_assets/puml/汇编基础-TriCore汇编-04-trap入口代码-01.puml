@@ -1,0 +1,21 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title TriCore trap 从发生到返回的全流程（骨架）
+
+start
+:某条指令触发 trap（MPU/指令/上下文/总线/syscall/NMI…）;
+:硬件自动响应\n• Upper Context 存入 CSA，PCXI 记录其位置\n• TIN 写入 D15，PC ← BTV + Class × 32;
+:trap 入口：第一时间把 D15（TIN）存走;
+if (需要完整寄存器现场?) then (是)
+  :svlcx 把 Lower Context 也存入 CSA;
+else (否)
+  :保留现有 Upper Context，不额外压 Lower;
+endif
+:mfcr 读 PCXI → 沿 CSA 链取被中断的 A11 / PSW\n按 Class（0..7）/ TIN 分类：记录 / 上报 / 复位;
+if (可恢复继续?) then (是)
+  #EAF4E4:rfe：从 CSA 恢复现场，回到被中断处;
+else (致命错误)
+  #FCEAEA:记录崩溃现场后复位（EcuM / Os 上报）;
+endif
+stop
+@enduml

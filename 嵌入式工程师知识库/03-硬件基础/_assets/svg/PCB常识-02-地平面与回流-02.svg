@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="475" viewBox="0 0 1080 475">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1080" height="475" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="540" y="34" text-anchor="middle" class="title">数字地、模拟地与功率地分区策略：完整地物理分区优先 vs 单点桥接</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle">车规 EMC 首选统一完整地平面 + 严格物理分区 · 确需分割大功率地时必须单点汇接，严禁多点乱连或高速跨槽</text>
+
+  <!-- ==================== LEFT PANEL: RECOMMENDED UNIFIED GROUND + PARTITIONING ==================== -->
+  <rect x="24" y="72" width="500" height="328" rx="14" ry="14" fill="#F7F9FC" stroke="#5B9A4D" stroke-width="1.5"/>
+  <rect x="40" y="86" width="352" height="24" rx="12" ry="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="216" y="102" text-anchor="middle" class="label-green">✓ ① 车规首选：完整统一地平面 + 物理分区布局</text>
+
+  <rect x="40" y="120" width="468" height="214" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- One Solid Unified Ground Copper Sheet -->
+  <rect x="56" y="136" width="436" height="156" rx="10" ry="10" fill="#EAF4E4" fill-opacity="0.45" stroke="#5B9A4D" stroke-width="1.8"/>
+  <text x="274" y="280" text-anchor="middle" class="label-green" style="font-size:11px;">整块无割缝完整参考地平面（高频回流自然分区不串扰）</text>
+
+  <!-- 3 Physically Partitioned Functional Zones Sitting on Unified Ground -->
+  <rect x="70" y="152" width="126" height="106" rx="8" ry="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+  <text x="133" y="176" text-anchor="middle" class="label-blue">数字区</text>
+  <text x="133" y="196" text-anchor="middle" class="small">MCU / CAN</text>
+  <text x="133" y="214" text-anchor="middle" class="small">高速 SPI</text>
+  <text x="133" y="242" text-anchor="middle" class="small-muted">数字回流就地闭环</text>
+
+  <rect x="210" y="152" width="128" height="106" rx="8" ry="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+  <text x="274" y="176" text-anchor="middle" class="label-green">模拟区</text>
+  <text x="274" y="196" text-anchor="middle" class="small">ADC / Vref</text>
+  <text x="274" y="214" text-anchor="middle" class="small">运放调理</text>
+  <text x="274" y="242" text-anchor="middle" class="small-muted">远离功率回流通道</text>
+
+  <rect x="352" y="152" width="126" height="106" rx="8" ry="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+  <text x="415" y="176" text-anchor="middle" class="label-orange">功率区</text>
+  <text x="415" y="196" text-anchor="middle" class="small">DCDC / HSD</text>
+  <text x="415" y="214" text-anchor="middle" class="small">继电器驱动</text>
+  <text x="415" y="242" text-anchor="middle" class="small-muted">大电流直入板边地</text>
+
+  <!-- Summary note inside Left Panel -->
+  <rect x="40" y="344" width="468" height="44" rx="8" ry="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="274" y="363" text-anchor="middle" class="label-green" style="font-size:11px;">优势：彻底杜绝跨分割天线隐患，混合信号 IC（MCU）下方零地电位差</text>
+  <text x="274" y="379" text-anchor="middle" class="small-muted">只要器件与走线物理分区不重叠，高频回流紧贴各自走线下方，天然互不窜扰</text>
+
+  <!-- ==================== RIGHT PANEL: SINGLE-POINT STAR / BRIDGE GROUNDING ==================== -->
+  <rect x="542" y="72" width="514" height="328" rx="14" ry="14" fill="#F7F9FC" stroke="#7A96BC" stroke-width="1.5"/>
+  <rect x="558" y="86" width="376" height="24" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="746" y="102" text-anchor="middle" class="label-blue">② 确需局部开槽隔离时：单点桥接星形汇流拓扑</text>
+
+  <rect x="558" y="120" width="482" height="214" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- GND_D Box -->
+  <rect x="578" y="136" width="176" height="66" rx="8" ry="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <text x="666" y="158" text-anchor="middle" class="label-blue">数字地 GND_D</text>
+  <text x="666" y="176" text-anchor="middle" class="small">MCU · CAN · 数字逻辑</text>
+  <text x="666" y="192" text-anchor="middle" class="small-muted">高速信号仅在本域走线</text>
+
+  <!-- GND_A Box -->
+  <rect x="844" y="136" width="176" height="66" rx="8" ry="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+  <text x="932" y="158" text-anchor="middle" class="label-green">模拟地 GND_A</text>
+  <text x="932" y="176" text-anchor="middle" class="small">ADC · Vref · 精密前端</text>
+  <text x="932" y="192" text-anchor="middle" class="small-muted">低噪敏感小信号</text>
+
+  <!-- Single-Point Bridge Between GND_D and GND_A -->
+  <line x1="754" y1="169" x2="770" y2="169" stroke="#BF9000" stroke-width="2.4"/>
+  <rect x="770" y="155" width="58" height="28" rx="6" ry="6" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.7"/>
+  <text x="799" y="173" text-anchor="middle" class="label-yellow" style="font-size:10.5px;">0Ω/铜桥</text>
+  <line x1="828" y1="169" x2="844" y2="169" stroke="#BF9000" stroke-width="2.4"/>
+  <text x="799" y="146" text-anchor="middle" class="label-red" style="font-size:9.5px;">慎用磁珠!</text>
+
+  <!-- Vertical Converge to Star Point -->
+  <line x1="666" y1="202" x2="666" y2="236" stroke="#7A96BC" stroke-width="2.2"/>
+  <line x1="932" y1="202" x2="932" y2="236" stroke="#5B9A4D" stroke-width="2.2"/>
+  <line x1="666" y1="236" x2="932" y2="236" stroke="#5A6B84" stroke-width="2.2"/>
+  <circle cx="799" cy="236" r="5" fill="#1F3A5F"/>
+
+  <!-- GND_P Box (Power Ground) -->
+  <line x1="799" y1="236" x2="799" y2="250" stroke="#5A6B84" stroke-width="2.2"/>
+  <rect x="706" y="252" width="186" height="44" rx="8" ry="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="799" y="271" text-anchor="middle" class="label-orange">功率地 GND_P（大电流源）</text>
+  <text x="799" y="287" text-anchor="middle" class="small-muted">DCDC / 驱动大电流就近回电源</text>
+
+  <!-- Star Point Exit to Chassis / Vehicle GND -->
+  <line x1="799" y1="296" x2="799" y2="318" stroke="#1F3A5F" stroke-width="2.4" marker-end="url(#arr-slate)"/>
+  <text x="808" y="316" text-anchor="start" class="label-blue" style="font-size:10.5px;">板边单点汇至 KL31 / 整车地</text>
+
+  <!-- Warning Box inside Right Panel -->
+  <rect x="558" y="344" width="482" height="44" rx="8" ry="8" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.2"/>
+  <text x="799" y="363" text-anchor="middle" class="label-red" style="font-size:11px;">两大禁忌：① 严禁多点乱连（等于没分，噪声互窜）② 严禁高速线跨分割缝</text>
+  <text x="799" y="379" text-anchor="middle" class="small-muted">高频段磁珠呈高阻，跨缝电流会在磁珠两端激起高频地电位差，把 PCB 变成偶极子辐射天线</text>
+
+  <!-- Bottom Safety Warning Strip -->
+  <rect x="24" y="414" width="1032" height="44" rx="10" ry="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+  <text x="540" y="433" text-anchor="middle" class="label-red">⚠️ 实操红线（示波器地线夹烧板警告）：普通示波器探头地线夹直连市电大地！</text>
+  <text x="540" y="449" text-anchor="middle" class="small">夹接台架/整车 ECU 前必用万用表验明电位关系；两系统不共地时须先可靠共地，或改用隔离示波器/高压差分探头</text>
+</svg>

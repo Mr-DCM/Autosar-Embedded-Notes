@@ -1,0 +1,21 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 100BASE-T1 链路：MCU 内 MAC + 外挂 PHY + 单对线
+
+package "MCU (TC377 / S32K3 等)" {
+  rectangle "以太网 MAC\n(帧级逻辑)" as MAC <<blue>>
+}
+
+rectangle "100BASE-T1 PHY\n(TJA1103 / DP83TC8xx / LAN8770 类)\nPAM3 编解码 · 回声消除 · 主从同步" as PHY <<green>>
+rectangle "MDIO 管理接口" as MDIO <<orange>>
+rectangle "单对双绞线 (≤15m)\n全双工 100M" as TWIST <<purple>>
+
+MAC ..> PHY : xMII (MII/RMII/RGMII/SGMII)\n发送 / 接收数据与时钟
+MDIO ..> PHY : 寄存器读写\n(链路状态 / TC10 休眠控制)
+PHY -- TWIST : MDI 电气接口
+note bottom of TWIST
+  对端是另一颗 PHY：
+  交换机端口 / 对端 ECU
+  (点对点拓扑，靠交换机组网)
+end note
+@enduml

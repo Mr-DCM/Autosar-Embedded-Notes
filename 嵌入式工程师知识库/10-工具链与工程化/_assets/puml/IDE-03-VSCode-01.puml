@@ -1,0 +1,14 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 无 IDE 工作流：VSCode 当驾驶舱，命令行当发动机
+start
+:VSCode 改代码\n(IntelliSense 靠 compile_commands.json);
+:Ctrl+Shift+B 触发 tasks.json\n调 make/cmake 命令行构建;
+if (编译链接通过?) then (是)
+  :再跑烧录任务\n(J-Link Commander / 自研脚本);
+  :串口/CAN 日志验证;
+else (否)
+  :Problems 面板看报错\n回第一步;
+endif
+stop
+@enduml

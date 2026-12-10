@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="495" viewBox="0 0 1080 495">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1080" height="495" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="540" y="34" text-anchor="middle" class="title">参考电压 Vref 决定 ADC 刻度尺：台阶缩放与系统性误差传导</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle">code = round(Vin / Vref × 2^N) · Vref 的初始误差、温漂与纹波按比例原样注入全部通道读数</text>
+
+  <!-- ==================== LEFT PANEL: 3-BIT QUANTIZATION RULER ==================== -->
+  <rect x="24" y="72" width="548" height="346" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="86" width="336" height="24" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="208" y="102" text-anchor="middle" class="label-blue">① 3-bit 量化刻度尺示意（1 LSB = Vref / 8）</text>
+
+  <rect x="40" y="120" width="516" height="282" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- Ruler 1: Standard Vref (Blue, x=116, y=156..348, height=192 -> 8 steps of 24px each) -->
+  <text x="148" y="144" text-anchor="middle" class="label-blue">标准 Vref（基准）</text>
+  <rect x="116" y="156" width="64" height="192" rx="4" ry="4" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <!-- 8 Divisions (y=180,204,228,252,276,300,324) -->
+  <g stroke="#7A96BC" stroke-width="1.0">
+    <line x1="116" y1="180" x2="180" y2="180"/>
+    <line x1="116" y1="204" x2="180" y2="204"/>
+    <line x1="116" y1="228" x2="180" y2="228"/>
+    <line x1="116" y1="252" x2="180" y2="252"/>
+    <line x1="116" y1="276" x2="180" y2="276"/>
+    <line x1="116" y1="300" x2="180" y2="300"/>
+    <line x1="116" y1="324" x2="180" y2="324"/>
+  </g>
+  <!-- Code labels inside Ruler 1 -->
+  <text x="148" y="172" text-anchor="middle" class="small">111 (7)</text>
+  <text x="148" y="196" text-anchor="middle" class="small">110 (6)</text>
+  <text x="148" y="220" text-anchor="middle" class="small">101 (5)</text>
+  <text x="148" y="241" text-anchor="middle" class="label-blue" style="font-size:11px;">100 (4)</text>
+  <text x="148" y="268" text-anchor="middle" class="small">011 (3)</text>
+  <text x="148" y="292" text-anchor="middle" class="small">010 (2)</text>
+  <text x="148" y="316" text-anchor="middle" class="small">001 (1)</text>
+  <text x="148" y="340" text-anchor="middle" class="small">000 (0)</text>
+  <!-- Left axis Vref / 0 -->
+  <text x="108" y="160" text-anchor="end" class="label-blue" style="font-size:11px;">Vref</text>
+  <text x="108" y="352" text-anchor="end" class="small-muted">0 V</text>
+  <!-- 1LSB callout -->
+  <line x1="100" y1="276" x2="100" y2="300" stroke="#4A78B8" stroke-width="1.6"/>
+  <text x="94" y="292" text-anchor="end" class="label-blue" style="font-size:10px;">1 LSB</text>
+
+  <!-- Ruler 2: Vref Larger (Orange, stretched taller -> y=144..348, height=204 -> 8 steps of 25.5px each) -->
+  <text x="304" y="136" text-anchor="middle" class="label-orange" style="font-size:11px;">Vref 偏高 → 台阶变宽</text>
+  <rect x="272" y="144" width="64" height="204" rx="4" ry="4" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+  <g stroke="#E07B39" stroke-width="1.0">
+    <line x1="272" y1="169.5" x2="336" y2="169.5"/>
+    <line x1="272" y1="195" x2="336" y2="195"/>
+    <line x1="272" y1="220.5" x2="336" y2="220.5"/>
+    <line x1="272" y1="246" x2="336" y2="246"/>
+    <line x1="272" y1="271.5" x2="336" y2="271.5"/>
+    <line x1="272" y1="297" x2="336" y2="297"/>
+    <line x1="272" y1="322.5" x2="336" y2="322.5"/>
+  </g>
+  <text x="304" y="161" text-anchor="middle" class="small">111 (7)</text>
+  <text x="304" y="186" text-anchor="middle" class="small">110 (6)</text>
+  <text x="304" y="212" text-anchor="middle" class="small">101 (5)</text>
+  <text x="304" y="237" text-anchor="middle" class="small">100 (4)</text>
+  <text x="304" y="266" text-anchor="middle" class="label-orange" style="font-size:11px;">011 (3)</text>
+  <text x="304" y="288" text-anchor="middle" class="small">010 (2)</text>
+  <text x="304" y="314" text-anchor="middle" class="small">001 (1)</text>
+  <text x="304" y="339" text-anchor="middle" class="small">000 (0)</text>
+
+  <!-- Ruler 3: Vref Smaller (Green, compressed shorter -> y=180..348, height=168 -> 8 steps of 21px each) -->
+  <text x="458" y="168" text-anchor="middle" class="label-green" style="font-size:11px;">Vref 偏低 → 台阶变窄</text>
+  <rect x="426" y="180" width="64" height="168" rx="4" ry="4" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+  <g stroke="#5B9A4D" stroke-width="1.0">
+    <line x1="426" y1="201" x2="490" y2="201"/>
+    <line x1="426" y1="222" x2="490" y2="222"/>
+    <line x1="426" y1="243" x2="490" y2="243"/>
+    <line x1="426" y1="264" x2="490" y2="264"/>
+    <line x1="426" y1="285" x2="490" y2="285"/>
+    <line x1="426" y1="306" x2="490" y2="306"/>
+    <line x1="426" y1="327" x2="490" y2="327"/>
+  </g>
+  <text x="458" y="194" text-anchor="middle" class="small">111 (7)</text>
+  <text x="458" y="215" text-anchor="middle" class="small">110 (6)</text>
+  <text x="458" y="236" text-anchor="middle" class="label-green" style="font-size:11px;">101 (5)</text>
+  <text x="458" y="259" text-anchor="middle" class="small">100 (4)</text>
+  <text x="458" y="278" text-anchor="middle" class="small">011 (3)</text>
+  <text x="458" y="299" text-anchor="middle" class="small">010 (2)</text>
+  <text x="458" y="320" text-anchor="middle" class="small">001 (1)</text>
+  <text x="458" y="341" text-anchor="middle" class="small">000 (0)</text>
+
+  <!-- Common Vin Horizontal Reference Line (y=248: lands cleanly inside 100(4) on Std, 011(3) on High Vref, 101(5) on Low Vref!) -->
+  <line x1="56" y1="248" x2="538" y2="248" stroke="#D9534F" stroke-width="1.8" stroke-dasharray="6,3"/>
+  <rect x="46" y="236" width="60" height="22" rx="5" ry="5" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.2"/>
+  <text x="76" y="251" text-anchor="middle" class="label-red" style="font-size:10.5px;">同一 Vin</text>
+  <!-- Highlight dots on each ruler edge at y=248 -->
+  <circle cx="116" cy="248" r="3.8" fill="#D9534F"/>
+  <circle cx="272" cy="248" r="3.8" fill="#D9534F"/>
+  <circle cx="426" cy="248" r="3.8" fill="#D9534F"/>
+
+  <!-- Bottom Caption inside Left Panel -->
+  <text x="148" y="370" text-anchor="middle" class="label-blue" style="font-size:11px;">落入档 4（准）</text>
+  <text x="304" y="370" text-anchor="middle" class="label-orange" style="font-size:11px;">落入档 3（偏低！）</text>
+  <text x="458" y="370" text-anchor="middle" class="label-green" style="font-size:11px;">落入档 5（偏高！）</text>
+  <text x="298" y="391" text-anchor="middle" class="small-muted">同一物理输入电压 Vin，尺子拉长 → 读码变小；尺子缩短 → 读码变大</text>
+
+  <!-- ==================== RIGHT PANEL: 12-BIT NUMERICAL IMPACT & NOISE ==================== -->
+  <rect x="590" y="72" width="466" height="346" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="606" y="86" width="320" height="24" rx="12" ry="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.2"/>
+  <text x="766" y="102" text-anchor="middle" class="label-orange">② 12-bit 量化偏置实例（Vin = 1.650 V）</text>
+
+  <!-- Card A: Nominal vs +2% LDO -->
+  <rect x="606" y="122" width="434" height="122" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="620" y="134" width="194" height="62" rx="8" ry="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.3"/>
+  <text x="717" y="154" text-anchor="middle" class="label-green">理想 Vref = 3.300 V</text>
+  <text x="717" y="172" text-anchor="middle" class="small">code = 1.65 / 3.30 × 4096</text>
+  <text x="717" y="188" text-anchor="middle" class="label-green" style="font-size:13px;">= 2048 码</text>
+
+  <rect x="832" y="134" width="194" height="62" rx="8" ry="8" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.3"/>
+  <text x="929" y="154" text-anchor="middle" class="label-red">LDO +2% = 3.366 V</text>
+  <text x="929" y="172" text-anchor="middle" class="small">code = 1.65 / 3.366 × 4096</text>
+  <text x="929" y="188" text-anchor="middle" class="label-red" style="font-size:13px;">≈ 2008 码（偏低 40 码）</text>
+
+  <line x1="814" y1="165" x2="828" y2="165" stroke="#D9534F" stroke-width="2.0" marker-end="url(#arr-red)"/>
+  <text x="823" y="216" text-anchor="middle" class="label-red" style="font-size:11px;">结论：满量程 ±2% LDO 等效 82 LSB 增益误差 → 绝对精度仅剩 ≈ 5.6 bit！</text>
+  <text x="823" y="233" text-anchor="middle" class="small-muted">此类系统性偏移，软件做 1000 次均值滤波也救不回，只能换基准或两点校准</text>
+
+  <!-- Card B: Vref Noise -> Multi-Channel Coherent Jitter -->
+  <rect x="606" y="256" width="434" height="146" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="620" y="268" width="290" height="22" rx="11" ry="11" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.2"/>
+  <text x="765" y="283" text-anchor="middle" class="label-purple" style="font-size:11px;">③ Vref 纹波/地弹 → 全通道同步抖动传导链</text>
+
+  <rect x="620" y="302" width="114" height="54" rx="8" ry="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
+  <text x="677" y="323" text-anchor="middle" class="label-yellow" style="font-size:11px;">Vref 抖动 1 mV</text>
+  <text x="677" y="341" text-anchor="middle" class="small">刻度波动 0.03%</text>
+
+  <line x1="734" y1="329" x2="754" y2="329" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <rect x="760" y="302" width="124" height="54" rx="8" ry="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.2"/>
+  <text x="822" y="323" text-anchor="middle" class="label-purple" style="font-size:11px;">12-bit 满量程</text>
+  <text x="822" y="341" text-anchor="middle" class="small">≈ ±1.2 LSB 调制</text>
+
+  <line x1="884" y1="329" x2="904" y2="329" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <rect x="910" y="302" width="116" height="54" rx="8" ry="8" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.2"/>
+  <text x="968" y="323" text-anchor="middle" class="label-red" style="font-size:11px;">多通道同相抖动</text>
+  <text x="968" y="341" text-anchor="middle" class="small">先查 Vref/VDDA</text>
+
+  <text x="823" y="384" text-anchor="middle" class="small">排障速判：不相关多通道一起抖 → 查 Vref/地；仅单通道抖 → 查该路源阻抗与走线</text>
+
+  <!-- Bottom Action Strip -->
+  <rect x="24" y="432" width="1032" height="44" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.3"/>
+  <text x="540" y="451" text-anchor="middle" class="label-blue">精度治理分工：随机白噪声 → 均值/过采样（+1 bit 需 4× 样本）；Offset + Gain 误差 → 产线两点校准（10%~90% 量程）</text>
+  <text x="540" y="467" text-anchor="middle" class="small">硬件必配：Vref 引脚就近 1 µF + 100 nF 去耦，高精度通道配独立外部基准（±0.05%~0.5%）+ 上电 Vrefint 在线自检</text>
+</svg>

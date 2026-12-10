@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="330" viewBox="0 0 880 330" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+  <defs>
+    <marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 z" fill="#5A6B84"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="330" fill="#FFFFFF"/>
+  <text x="440" y="36" text-anchor="middle" font-size="18" font-weight="bold" fill="#1F3A5F">窗口看门狗（Windowed WDT）：早、晚与合法窗口</text>
+
+  <!-- Three time windows -->
+  <rect x="70" y="72" width="250" height="72" rx="8" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.6"/>
+  <text x="195" y="101" text-anchor="middle" font-size="14" font-weight="bold" fill="#A12F2B">禁喂窗口（关窗期）</text>
+  <text x="195" y="125" text-anchor="middle" font-size="12" fill="#A12F2B">早于 T_open 喂狗 → 判跑飞，立即复位</text>
+
+  <rect x="330" y="72" width="260" height="72" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="460" y="101" text-anchor="middle" font-size="14" font-weight="bold" fill="#3F6F35">合法开窗期 [T_open, T_close]</text>
+  <text x="460" y="125" text-anchor="middle" font-size="12" fill="#3F6F35">窗口内喂狗 → 正常续命，重开下一周期</text>
+
+  <rect x="600" y="72" width="228" height="72" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="714" y="101" text-anchor="middle" font-size="14" font-weight="bold" fill="#B3541E">超时区（&gt; T_close）</text>
+  <text x="714" y="125" text-anchor="middle" font-size="12" fill="#B3541E">超时未喂 → 判卡死复位</text>
+
+  <!-- Timeline axis -->
+  <line x1="60" y1="166" x2="825" y2="166" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+  <line x1="70" y1="156" x2="70" y2="176" stroke="#5A6B84" stroke-width="1.8"/>
+  <line x1="325" y1="156" x2="325" y2="176" stroke="#5A6B84" stroke-width="1.8"/>
+  <line x1="595" y1="156" x2="595" y2="176" stroke="#5A6B84" stroke-width="1.8"/>
+
+  <text x="70" y="196" text-anchor="middle" font-size="12" font-weight="bold" fill="#3D4E66">0（上次喂狗）</text>
+  <text x="325" y="196" text-anchor="middle" font-size="12" font-weight="bold" fill="#3D4E66">T_open（开窗）</text>
+  <text x="595" y="196" text-anchor="middle" font-size="12" font-weight="bold" fill="#3D4E66">T_close（关窗/复位）</text>
+
+  <!-- Note panel -->
+  <rect x="70" y="218" width="740" height="90" rx="8" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.5"/>
+  <text x="90" y="244" font-size="14" font-weight="bold" fill="#4A5A72">工程设计要点</text>
+  <text x="90" y="269" font-size="13" fill="#3D4E66">• T_open 不可紧贴理想周期：必须为 OS 调度抖动留足下限裕量，避免高负载时误判"喂早"</text>
+  <text x="90" y="292" font-size="13" fill="#3D4E66">• T_close 受 FTTI 约束：超时 + 安全反应总时长 &lt; FTTI；喂狗执行统一收口至 WdgM 主循环</text>
+</svg>

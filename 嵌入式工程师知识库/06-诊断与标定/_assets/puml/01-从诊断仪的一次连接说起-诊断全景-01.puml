@@ -1,0 +1,35 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 诊断仪接入 ECU 的典型开场三连
+autonumber
+participant "诊断仪\n(CANdela/CANoe)" as TESTER <<blue>>
+participant "Dcm\n(诊断服务管理)" as DCM <<green>>
+participant "应用 / Dem\n(内容提供者)" as APP <<purple>>
+
+TESTER -> DCM : 10 03（进入扩展会话）
+note right of DCM
+  默认会话很多服务被禁用，
+  先切换会话解锁"权限档位"
+end note
+DCM --> TESTER : 50 03（正响应，略去 4B sessionParameterRecord）
+TESTER -> DCM : 27 01（请求种子 seed）
+note right of DCM
+  安全访问两步走：
+  先要随机数，再交"钥匙"
+end note
+DCM --> TESTER : 67 01 + seed（种子）
+TESTER -> DCM : 27 02 + key（算法算出的钥匙）
+DCM --> TESTER : 67 02（正响应，解锁成功）
+note right of DCM
+  密码对不上就回负响应，
+  连续错几次还会进延时惩罚
+end note
+TESTER -> DCM : 22 F1 89（读 DID F189：软件版本号）
+note right of DCM
+  Dcm 查 DID 路由表，
+  把请求转给"内容提供者"
+end note
+DCM -> APP : 读 F189
+APP --> DCM : "SW_V1.2.3_20250612"
+DCM --> TESTER : 62 F1 89 + 数据（版本号上屏）
+@enduml

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1634" height="903" viewBox="0 0 1634 903" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444444"/></marker></defs>
+<rect x="0" y="0" width="1634" height="903" fill="#FFFFFF"/>
+<text x="702" y="34" text-anchor="middle" font-size="26.1" fill="#1F3A5F" font-weight="bold">台架 FOTA 完整流程（总线级）</text>
+<text x="702" y="67" text-anchor="middle" font-size="19.6" fill="#666666">TC367 双核 / PFlash 2MB×2 Swap Bank / CAN FD 诊断 / FOTA 会话 0x42 / P2=50ms / P2*=5s</text>
+<rect x="86" y="103" width="516" height="103" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="344" y="146" text-anchor="middle" font-size="19.6" fill="#2F4B6E" font-weight="bold">10 42</text>
+<text x="344" y="171" text-anchor="middle" font-size="17.4" fill="#2F4B6E">进入 FOTA 会话</text>
+<text x="653" y="159" text-anchor="middle" font-size="28.3" fill="#444444" font-weight="bold">→</text>
+<rect x="713" y="103" width="842" height="103" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="1135" y="146" text-anchor="middle" font-size="19.6" fill="#2F4B6E" font-weight="bold">总线响应</text>
+<text x="1135" y="171" text-anchor="middle" font-size="17.4" fill="#2F4B6E">50 42 00 32 ...</text>
+<rect x="86" y="233" width="516" height="103" rx="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<text x="344" y="277" text-anchor="middle" font-size="19.6" fill="#B3541E" font-weight="bold">34 00 44 &lt;addr&gt; &lt;size&gt;</text>
+<text x="344" y="302" text-anchor="middle" font-size="17.4" fill="#B3541E">请求下载（APP 整槽）</text>
+<text x="653" y="290" text-anchor="middle" font-size="28.3" fill="#444444" font-weight="bold">→</text>
+<rect x="713" y="233" width="842" height="103" rx="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<text x="1135" y="277" text-anchor="middle" font-size="19.6" fill="#B3541E" font-weight="bold">总线响应</text>
+<text x="1135" y="302" text-anchor="middle" font-size="17.4" fill="#B3541E">7F 34 78 ×5（每 ~400ms，擦除 1.7s）→ 74 40 00 00 08 02（maxBlock=2050）</text>
+<rect x="86" y="364" width="516" height="103" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="344" y="408" text-anchor="middle" font-size="19.6" fill="#3F6F35" font-weight="bold">36 01 &lt;2048B&gt; ×944 块</text>
+<text x="344" y="433" text-anchor="middle" font-size="17.4" fill="#3F6F35">传输数据（或变长块）</text>
+<text x="653" y="421" text-anchor="middle" font-size="28.3" fill="#444444" font-weight="bold">→</text>
+<rect x="713" y="364" width="842" height="103" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="1135" y="408" text-anchor="middle" font-size="19.6" fill="#3F6F35" font-weight="bold">总线响应</text>
+<text x="1135" y="433" text-anchor="middle" font-size="17.4" fill="#3F6F35">76 &lt;SN&gt; 逐块确认</text>
+<rect x="86" y="495" width="516" height="103" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="344" y="538" text-anchor="middle" font-size="19.6" fill="#3F6F35" font-weight="bold">37</text>
+<text x="344" y="563" text-anchor="middle" font-size="17.4" fill="#3F6F35">传输结束</text>
+<text x="653" y="552" text-anchor="middle" font-size="28.3" fill="#444444" font-weight="bold">→</text>
+<rect x="713" y="495" width="842" height="103" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="1135" y="538" text-anchor="middle" font-size="19.6" fill="#3F6F35" font-weight="bold">总线响应</text>
+<text x="1135" y="563" text-anchor="middle" font-size="17.4" fill="#3F6F35">77（变长模式：先 78 后 77）</text>
+<rect x="86" y="626" width="516" height="103" rx="6" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+<text x="344" y="669" text-anchor="middle" font-size="19.6" fill="#5B3E96" font-weight="bold">31 01 10 39 02</text>
+<text x="344" y="694" text-anchor="middle" font-size="17.4" fill="#5B3E96">切 Bank（台架 RID；正式 02A2）</text>
+<text x="653" y="682" text-anchor="middle" font-size="28.3" fill="#444444" font-weight="bold">→</text>
+<rect x="713" y="626" width="842" height="103" rx="6" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+<text x="1135" y="669" text-anchor="middle" font-size="19.6" fill="#5B3E96" font-weight="bold">总线响应</text>
+<text x="1135" y="694" text-anchor="middle" font-size="17.4" fill="#5B3E96">7F 31 78 ... → 71 01 10 39 00 00（UCB 编程期间 pending）</text>
+<rect x="86" y="756" width="516" height="103" rx="6" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.4"/>
+<text x="344" y="800" text-anchor="middle" font-size="19.6" fill="#A12F2B" font-weight="bold">11 01</text>
+<text x="344" y="825" text-anchor="middle" font-size="17.4" fill="#A12F2B">复位 → 切换生效</text>
+<text x="653" y="813" text-anchor="middle" font-size="28.3" fill="#444444" font-weight="bold">→</text>
+<rect x="713" y="756" width="842" height="103" rx="6" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.4"/>
+<text x="1135" y="800" text-anchor="middle" font-size="19.6" fill="#A12F2B" font-weight="bold">总线响应</text>
+<text x="1135" y="825" text-anchor="middle" font-size="17.4" fill="#A12F2B">51 01 → 新 Bank 启动</text>
+<line x1="344" y1="206" x2="344" y2="233" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="344" y1="337" x2="344" y2="364" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="344" y1="467" x2="344" y2="495" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="344" y1="598" x2="344" y2="626" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="344" y1="729" x2="344" y2="756" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+</svg>

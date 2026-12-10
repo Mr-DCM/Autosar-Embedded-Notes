@@ -1,0 +1,15 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title LinSM 通道状态机（AUTOSAR SWS_LinSM 标准口径）
+[*] --> LINSM_UNINIT
+LINSM_UNINIT --> LINSM_NO_COM : LinSM_Init()\n(LinIf 默认处于 NULL_SCHEDULE)
+LINSM_NO_COM --> LINSM_FULL_COM : LinSM_RequestComMode(COMM_FULL_COMMUNICATION)\n-> LinIf_Wakeup() -> WakeupConfirmation(TRUE)\n(随后 BswM 调 LinSM_ScheduleRequest 起表)
+state LINSM_FULL_COM <<blue>> {
+  [*] --> LINSM_RUN_COMMUNICATION
+  state LINSM_RUN_COMMUNICATION <<green>>
+  state LINSM_GOTOSLEEP <<yellow>>
+  LINSM_RUN_COMMUNICATION --> LINSM_GOTOSLEEP : ComM 请求 NOCOM 或\nLinSM_GotoSleepIndication()\n-> LinIf_GotoSleep() 发 0x3C 休眠帧
+}
+LINSM_GOTOSLEEP --> LINSM_NO_COM : LinSM_GotoSleepConfirmation(TRUE)\n-> 通知 ComM_BusSM / BswM
+LINSM_GOTOSLEEP --> LINSM_RUN_COMMUNICATION : 确认超时或唤醒打断\n(按 SWS 重试或恢复通讯)
+@enduml

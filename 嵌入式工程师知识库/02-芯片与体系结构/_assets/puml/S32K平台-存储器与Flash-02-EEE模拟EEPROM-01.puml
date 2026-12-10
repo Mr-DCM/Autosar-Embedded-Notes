@@ -1,0 +1,16 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title EEE 写入路径（概念时序）
+
+participant "应用/Fee" as APP <<blue>>
+participant "FlexRAM\n(前台镜像)" as FRAM <<green>>
+participant "FTFC 后台进程" as HW <<orange>>
+participant "FlexNVM\n(备份区)" as DFL <<purple>>
+
+APP -> FRAM : 直接写目标地址（记录更新）
+note over APP,FRAM : 写 RAM 即返回，速度快
+HW -> DFL : 把脏记录搬入备份区（组合写，摊薄擦写）
+HW -> DFL : 备份区写满 → 擦旧块搬有效记录（硬件磨损均衡）
+note over HW,DFL : 全程对应用透明
+APP -> FRAM : 读 = 直接读 RAM（最新值）
+@enduml

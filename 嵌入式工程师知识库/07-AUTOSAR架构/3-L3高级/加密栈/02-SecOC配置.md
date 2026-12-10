@@ -38,29 +38,9 @@ SecOC（Secure Onboard Communication）的解法：**发送端算 MAC（消息�
 
 ### 接收验证链
 
-```plantuml
-@startuml
-title SecOC 接收验证链：收到→验 MAC→放行或丢弃
-skinparam defaultFontName "Microsoft YaHei"
-participant "CanIf/Com" as RX
-participant "SecOC" as SEC
-participant "Csm\n(加密栈)" as CSM
-participant "应用 SWC" as APP
-RX -> SEC : 收到受保护 I-PDU\n(数据+截断新鲜度+截断MAC)
-SEC -> SEC : 恢复完整新鲜度值\n(本地值+截断值比对)
-SEC -> CSM : Csm_ProcessJob\n"用 KeyId 对 数据+新鲜度+AuthInfo 算 MAC"
-CSM --> SEC : 计算结果（异步回调）
-SEC -> SEC : 本地算的 MAC 与收到截断 MAC 比对
-alt 匹配
-  SEC -> APP : 数据放行（Com 信号更新）
-else 不匹配/新鲜度过期
-  SEC -> SEC : 丢弃该 PDU
-  SEC -> APP : 可选：Dem 上报/计数器\n（认证失败统计）
-end
-@enduml
-```
+![SecOC 接收验证链：收到→验 MAC→放行或丢弃](../../_assets/svg/加密栈-02-SecOC配置-01.svg)
 
-发送方向对称：SecOC 取新鲜度→经 Csm 算 MAC→拼 PDU→交 Com/PduR 发出。**收发共用同一套 Csm Job 与密钥体系**（见 [01-Csm-CryIf-Crypto](01-Csm-CryIf-Crypto.md)）。
+发送方向对称：Com → PduR → SecOC（取新鲜度→调 `Csm_MacGenerate()` 算 MAC→拼 PDU）→ PduR → CanIf 发出。**收发共用同一套 Csm Job 与密钥体系**（见 [01-Csm-CryIf-Crypto](01-Csm-CryIf-Crypto.md)）。
 
 ## 详解
 
@@ -82,8 +62,8 @@ MAC 与新鲜度都截短（省带宽），安全性靠"截断+高频变化"折�
 
 ## 配置层/工程关联
 
-- **配置链一（发送）**：SecOC Freshness Value 派生配置（或 FvM 引用）→ SecOCTxPdu（拼装布局：数据/新鲜度/MAC 偏移与长度）→ 引用 Csm Job（MAC 计算）→ 上层 PduR 路由到 Com；
-- **配置链二（接收）**：SecOCRxPdu（含截断参数、验证失败策略）→ 同样引用 Csm Job → 验证通过的数据 PduR 转发给 Com（信号层无感）；
+- **配置链一（发送）**：SecOC Freshness Value 派生配置（或 FvM 引用）→ `SecOCTxPduProcessing`（拼装布局：数据/新鲜度/MAC 偏移与长度）→ 引用 `CsmJob`（`Csm_MacGenerate`）→ PduR 路由：`Com → PduR → SecOC → PduR → CanIf`；
+- **配置链二（接收）**：`SecOCRxPduProcessing`（含截断参数、验证失败策略）→ 同样引用 `CsmJob`（`Csm_MacVerify`）→ PduR 路由：`CanIf → PduR → SecOC → PduR → Com`（验证通过的数据交 Com 拆信号，应用无感）；
 - **Csm Job 对应**：每条受保护 Pdu 关联一个 MAC 计算 Job（通道/KeyId/算法 AES-CMAC 主流）——Job 排队延迟直接决定验证时延，通道分配见上篇；
 - **工具操作直觉**：tresos/DaVinci 里 SecOC 配置挂在 Com/PduR 附近（SecOC 是通讯服务栈成员，栈概览见 [通讯服务栈](../../2-L2进阶/通讯服务栈/01-Com.md)），按 Pdu 逐条配布局与 Job 引用；
 - 多核部署：SecOC+Com 常在通讯核（核0），密钥计算走本核 Csm 通道（分核见 [01-主从核启动](../多核集成/01-主从核启动.md)）。
@@ -104,7 +84,7 @@ MAC 与新鲜度都截短（省带宽），安全性靠"截断+高频变化"折�
 2. 画出受保护 I-PDU 的字段布局；新鲜度为什么截断传输？收端如何恢复？
    答：I-PDU = Authentic 数据本体 + Truncated Freshness Value（4~8bit）+ Truncated MAC（24~64bit）。完整新鲜度值太占带宽，只传低位截断；收端用本地维护的完整期望值与截断值比对、在容差窗口内恢复对齐，长时间失步由 FvM（Freshness Value Manager）经诊断/专帧同步——FvM 管新鲜度派生与同步，SecOC 只管用。
 3. 描述一帧受保护报文从接收到数据放行的完整验证链。
-   答：CanIf/Com 收到受保护 I-PDU → SecOC 恢复完整新鲜度（本地值+截断值比对）→ 经 Csm_ProcessJob 提交 MAC 计算 Job（KeyId 对 数据+新鲜度+AuthInfo 算 AES-CMAC，异步回调）→ SecOC 把本地算得的 MAC 与收到的截断 MAC 比对 → 匹配则数据放行（Com 信号更新，应用无感）；不匹配或新鲜度过期则丢弃该 PDU，可选 Dem 上报/失败计数。发送方向对称。
+   答：`CanIf → PduR` 把受保护 I-PDU 送到 `SecOC_RxIndication` → SecOC 恢复完整新鲜度（本地值+截断值比对）→ 经 `Csm_MacVerify` 提交 MAC 校验 Job（用 `KeyId` 对数据+新鲜度+AuthDataInfo 验 AES-CMAC，异步回调）→ 验证通过则经 `PduR_SecOCRxIndication → Com_RxIndication` 放行数据（Com 更新信号，SWC 无感）；不匹配或新鲜度过期则丢弃该 PDU，可选 Dem 上报/失败计数。发送方向对称（`Com → PduR → SecOC → Csm_MacGenerate → PduR → CanIf`）。
 4. SecOC 验证失败后系统应该做什么？与 BswM/Dem 如何联动？
    答：丢帧只是底线，完整设计答三问：①失败可观测——失败计数器+Dem 故障上报（最小可观测集，否则"功能偶发失灵"无从定位）；②连续失败响应——进入受限模式/触发 BswM 规则动作（模式级降级或熔断）；③应用层数据策略——信号保持旧值还是失效处理，与 Com 超时策略联合设计。三问没答完=集成没做完。
 

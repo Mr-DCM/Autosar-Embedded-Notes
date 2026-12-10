@@ -11,55 +11,23 @@
 |---|---|---|
 | FlexRAM（4 KB 量级，查 DS） | EEE 数据的前台镜像 | EEE 使能后，应用对它的读写就是"读写 EEPROM" |
 | FlexNVM 备份区 | 真正的持久化介质 | 分区命令把 FlexNVM 的部分/全部扇区划为 EEE 备份（分区大小档位查 RM） |
-| EEE 记录（EEPROM Record） | FlexRAM 8 字节对齐单元的备份单位 | 写 FlexRAM 某单元即生成/更新对应记录（格式与大小约束查 RM） |
+| EEE 记录（EEPROM Record） | 最多 32 位（4 字节）对齐数据 + 元数据（FlexNVM 中占 72 位/9 字节，含逻辑地址/状态/ECC） | 写 FlexRAM 即生成/更新对应记录（格式与对齐约束查 RM/AN11983） |
 
 使用前提是**一次性分区操作**：出厂芯片 FlexNVM 未分区，首次使用前要执行分区命令（设定"多少 FlexNVM 做 EEE 备份、多少留作普通 Data Flash"），分区会触发擦除并丢失原有数据，且一经设定不能改回（除非整个重来）——量产上把它固定在 EOL 烧录环节。
 
 ### 写入路径：RAM 命中 → 后台搬运
 
-```plantuml
-@startuml
-title EEE 写入路径（概念时序）
-skinparam defaultFontName "Microsoft YaHei"
-participant "应用/Fee" as APP
-participant "FlexRAM\n(前台镜像)" as FRAM
-participant "FTFC 后台进程" as HW
-participant "FlexNVM\n(备份区)" as DFL
-APP -> FRAM : 直接写目标地址(记录更新)
-note over APP,FRAM : 写 RAM 即返回，速度快
-HW -> DFL : 把脏记录搬入备份区\n(组合写,摊薄擦写)
-HW -> DFL : 备份区写满→擦旧块搬有效记录\n(硬件磨损均衡 Wear Leveling)
-note over HW,DFL : 全程对应用透明
-APP -> FRAM : 读=直接读 RAM(最新值)
-@enduml
-```
+![EEE 写入路径（概念时序）](../../../_assets/svg/S32K平台-存储器与Flash-02-EEE模拟EEPROM-01.svg)
 
 要点：
 
 - **写时延两段式**：写 FlexRAM 立即完成；后台搬运由 FTFC 自动做，不占软件调度。但备份区正在擦写时，新的记录更新可能被阻塞（等 CCIF 类机制，行为查 RM）——所以周期性快速写也要给硬件留搬运窗口；
 - **磨损均衡（Wear Leveling）由硬件做**：备份区按块轮转使用，有效记录在块间搬移摊平擦写次数； endurance（寿命次数）指标与"EEE 备份区大小"正相关——备份区划得越大，同样写频下每块分摊的擦写越少（量化指标查 DS 的 EEE endurance 表）；
-- **记录管理最小单位是 8 字节**：改 1 字节也会产生整条记录更新，碎数据应聚合成记录块写，否则 endurance 被放大消耗。
+- **推荐 16/32 位对齐写**：FlexRAM 支持 8/16/32 位写入，但备份区每条记录承载最多 32 位（4 字节）用户数据+元数据；按 1 字节零散写入会把备份记录数与寿命消耗放大最多 **4 倍**，碎数据应聚合成 32 位对齐块写。
 
 ### 冷启动恢复流程
 
-```plantuml
-@startuml
-title 复位后 EEE 恢复（概念流程）
-skinparam defaultFontName "Microsoft YaHei"
-start
-:芯片复位，EEE 已分区且曾使能;
-:FTFC 扫描 FlexNVM 备份区;
-:按记录标识重建"每个逻辑单元的最新值";
-:把有效记录装回 FlexRAM;
-if (备份区处于擦写中途断电?) then (是)
-  :按记录链状态回退到上一致点\n(半写记录作废)
-else (否)
-endif
-:EEE 就绪标志置位(查 RM 状态位);
-:应用可正常读写 FlexRAM;
-stop
-@enduml
-```
+![复位后 EEE 恢复（概念流程）](../../../_assets/svg/S32K平台-存储器与Flash-02-EEE模拟EEPROM-02.svg)
 
 关键认知：**上电后 EEE 恢复需要时间**——FlexRAM 里的数据不是"复位即就绪"。软件必须在首次访问前确认 EEE 就绪（状态位查 RM FTFC 章节），否则读到的可能是未恢复完的数据。
 
@@ -89,7 +57,7 @@ stop
 | FlexRAM 模式控制 | FlexRAM 作普通 RAM / EEE 数据区切换 | EEE 使能命令写入 | RM FTFC 章节 |
 | EEE 分区命令 | 设定 FlexNVM 的 EEE 备份大小档位 | 一次性、触发擦除、量产 EOL 执行 | RM FTFC 章节 |
 | EEE 就绪状态 | 恢复完成/可访问标志 | 首次访问前必须确认 | RM FTFC 章节 |
-| EEE 记录格式 | 记录头/数据组织约束 | 8 字节对齐，大小查 RM | RM FTFC 章节 |
+| EEE 记录格式 | 记录头/数据组织约束 | 推荐 32 位（4 字节）对齐写入，减少记录消耗，查 RM | RM FTFC 章节 |
 | EEE endurance 参数 | 备份区大小 vs 写次数指标 | 选型/容量规划依据 | DS 可靠性章节 |
 
 ## 双平台对照（S32K vs TC377）
@@ -115,7 +83,7 @@ stop
 1. **跳过"EEE 就绪"直接读 FlexRAM**：上电恢复未完成，读到旧/空数据，偶发且难复现；
 2. **分区当日常初始化做**：分区会擦掉整个 FlexNVM 且不能随意改档位，只能放 EOL 一次性流程；
 3. **把 FlexRAM 当普通 RAM 又想要 EEE**：FlexRAM 模式切换会丢内容，模式要在初始化早期定死；
-4. **1 字节一写**：记录最小 8 字节，碎写把 endurance 消耗放大 8 倍，要聚合写；
+4. **1 字节一写**：每条备份记录可承载 4 字节数据，按字节碎写会把记录与 endurance 消耗放大最多 4 倍，建议按 16/32 位对齐聚合写；
 5. **不看寿命预算**：EEPROM 区写频 × 记录数 × 项目年限超 DS endurance 表，量产后期批量失效；
 6. **写后立刻断电**：后台还没搬完，最后一次写丢失；关键数据写后留搬运窗口或查完成状态；
 7. **K3 上找 EEE**：K3 无硬件 EEE，方案要换成 Fee on Data Flash（见 [01-内核与资源对比](../S32K1与S32K3对比/01-内核与资源对比.md)）；

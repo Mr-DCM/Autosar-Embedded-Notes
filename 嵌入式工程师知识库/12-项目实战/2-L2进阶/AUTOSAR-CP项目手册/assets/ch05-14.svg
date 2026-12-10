@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1220" viewBox="0 0 1700 1220" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444444"/></marker></defs>
+<rect x="0" y="0" width="1700" height="1220" fill="#FFFFFF"/>
+<text x="850" y="40" text-anchor="middle" font-size="27.2" fill="#1F3A5F" font-weight="bold">UDS 0x28 服务通信控制原理</text>
+<text x="850" y="78" text-anchor="middle" font-size="20.4" fill="#666666">Tester → Dcm 校验 → BswM 按静态规则分发：应用报文走 COM 支路、NM 报文走 NM 支路（3×4=12 种模式）</text>
+<rect x="60" y="150" width="620" height="130" rx="8" fill="#F2F2F2" stroke="#999999" stroke-width="1.4"/>
+<text x="370" y="178" text-anchor="middle" font-size="20.4" fill="#4D4D4D" font-weight="bold">Tester（诊断仪）</text>
+<text x="370" y="207" text-anchor="middle" font-size="18.1" fill="#4D4D4D">28 CommunicationControl 请求</text>
+<text x="370" y="234" text-anchor="middle" font-size="18.1" fill="#4D4D4D">控制类型：使能 / 禁用 收发组合</text>
+<text x="370" y="261" text-anchor="middle" font-size="18.1" fill="#4D4D4D">通信类型：应用 / NM / 两者</text>
+<line x1="370" y1="280" x2="370" y2="335" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<text x="520" y="291" text-anchor="middle" font-size="17.0" fill="#4D4D4D">28 服务请求</text>
+<text x="520" y="308" text-anchor="middle" font-size="17.0" fill="#4D4D4D">（communicationType + controlType）</text>
+<rect x="60" y="335" width="620" height="120" rx="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+<text x="370" y="372" text-anchor="middle" font-size="20.4" fill="#8A6100" font-weight="bold">DCM 模块</text>
+<text x="370" y="401" text-anchor="middle" font-size="18.1" fill="#8A6100">解析诊断请求 · 输入参数基本校验</text>
+<text x="370" y="428" text-anchor="middle" font-size="18.1" fill="#8A6100">校验通过后将控制模式请求传递给 BswM</text>
+<line x1="370" y1="455" x2="370" y2="505" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<text x="540" y="480" text-anchor="middle" font-size="17.0" fill="#4D4D4D">控制模式请求</text>
+<rect x="60" y="505" width="620" height="120" rx="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+<text x="370" y="542" text-anchor="middle" font-size="20.4" fill="#5B3E96" font-weight="bold">BswM 模块</text>
+<text x="370" y="571" text-anchor="middle" font-size="18.1" fill="#5B3E96">按静态配置的规则（Expression）分发</text>
+<text x="370" y="598" text-anchor="middle" font-size="18.1" fill="#5B3E96">应用报文走 COM 支路 · NM 报文走 NM 支路</text>
+<text x="1230" y="185" text-anchor="middle" font-size="20.4" fill="#1F3A5F" font-weight="bold">常见 12 种通信控制模式 = 通信类型 × 控制类型</text>
+<rect x="820" y="215" width="230" height="346" rx="0" fill="#EDF2FA" stroke="#7A96BC" stroke-width="1.4"/>
+<rect x="1050" y="215" width="150" height="346" rx="0" fill="#F7F9FC" stroke="#7A96BC" stroke-width="1.4"/>
+<rect x="1200" y="215" width="150" height="346" rx="0" fill="#F7F9FC" stroke="#7A96BC" stroke-width="1.4"/>
+<rect x="1350" y="215" width="150" height="346" rx="0" fill="#F7F9FC" stroke="#7A96BC" stroke-width="1.4"/>
+<rect x="1500" y="215" width="150" height="346" rx="0" fill="#F7F9FC" stroke="#7A96BC" stroke-width="1.4"/>
+<line x1="820" y1="215" x2="1650" y2="215" fill="none" stroke="#7A96BC" stroke-width="1.2"/>
+<line x1="820" y1="285" x2="1650" y2="285" fill="none" stroke="#7A96BC" stroke-width="1.2"/>
+<line x1="820" y1="377" x2="1650" y2="377" fill="none" stroke="#7A96BC" stroke-width="1.2"/>
+<line x1="820" y1="469" x2="1650" y2="469" fill="none" stroke="#7A96BC" stroke-width="1.2"/>
+<line x1="820" y1="215" x2="820" y2="561" fill="none" stroke="#7A96BC" stroke-width="1.2"/>
+<line x1="1050" y1="215" x2="1050" y2="561" fill="none" stroke="#7A96BC" stroke-width="1.2"/>
+<line x1="1200" y1="215" x2="1200" y2="561" fill="none" stroke="#7A96BC" stroke-width="1.2"/>
+<line x1="1350" y1="215" x2="1350" y2="561" fill="none" stroke="#7A96BC" stroke-width="1.2"/>
+<line x1="1500" y1="215" x2="1500" y2="561" fill="none" stroke="#7A96BC" stroke-width="1.2"/>
+<line x1="1650" y1="215" x2="1650" y2="561" fill="none" stroke="#7A96BC" stroke-width="1.2"/>
+<text x="935" y="245" text-anchor="middle" font-size="17.0" fill="#2F4B6E" font-weight="bold">通信类型 ＼ 控制类型</text>
+<text x="935" y="270" text-anchor="middle" font-size="15.9" fill="#4D4D4D">（请求字节 2 / 字节 3）</text>
+<text x="1125" y="245" text-anchor="middle" font-size="18.1" fill="#2F4B6E" font-weight="bold">00</text>
+<text x="1125" y="270" text-anchor="middle" font-size="15.9" fill="#4D4D4D">使能收+发</text>
+<text x="1275" y="245" text-anchor="middle" font-size="18.1" fill="#2F4B6E" font-weight="bold">01</text>
+<text x="1275" y="270" text-anchor="middle" font-size="15.9" fill="#4D4D4D">使能收·禁发</text>
+<text x="1425" y="245" text-anchor="middle" font-size="18.1" fill="#2F4B6E" font-weight="bold">02</text>
+<text x="1425" y="270" text-anchor="middle" font-size="15.9" fill="#4D4D4D">禁收·使能发</text>
+<text x="1575" y="245" text-anchor="middle" font-size="18.1" fill="#2F4B6E" font-weight="bold">03</text>
+<text x="1575" y="270" text-anchor="middle" font-size="15.9" fill="#4D4D4D">禁收+禁发</text>
+<text x="935" y="337" text-anchor="middle" font-size="18.1" fill="#2F4B6E" font-weight="bold">01 应用报文</text>
+<text x="1125" y="337" text-anchor="middle" font-size="17.0" fill="#333333">COM 支路</text>
+<text x="1275" y="337" text-anchor="middle" font-size="17.0" fill="#333333">COM 支路</text>
+<text x="1425" y="337" text-anchor="middle" font-size="17.0" fill="#333333">COM 支路</text>
+<text x="1575" y="337" text-anchor="middle" font-size="17.0" fill="#333333">COM 支路</text>
+<text x="935" y="429" text-anchor="middle" font-size="18.1" fill="#2F4B6E" font-weight="bold">02 NM 报文</text>
+<text x="1125" y="429" text-anchor="middle" font-size="17.0" fill="#333333">NM 支路</text>
+<text x="1275" y="429" text-anchor="middle" font-size="17.0" fill="#333333">NM 支路</text>
+<text x="1425" y="429" text-anchor="middle" font-size="17.0" fill="#333333">NM 支路</text>
+<text x="1575" y="429" text-anchor="middle" font-size="17.0" fill="#333333">NM 支路</text>
+<text x="935" y="521" text-anchor="middle" font-size="18.1" fill="#2F4B6E" font-weight="bold">03 应用 + NM</text>
+<text x="1125" y="511" text-anchor="middle" font-size="17.0" fill="#333333">COM + NM</text>
+<text x="1125" y="535" text-anchor="middle" font-size="17.0" fill="#333333">双支路</text>
+<text x="1275" y="511" text-anchor="middle" font-size="17.0" fill="#333333">COM + NM</text>
+<text x="1275" y="535" text-anchor="middle" font-size="17.0" fill="#333333">双支路</text>
+<text x="1425" y="511" text-anchor="middle" font-size="17.0" fill="#333333">COM + NM</text>
+<text x="1425" y="535" text-anchor="middle" font-size="17.0" fill="#333333">双支路</text>
+<text x="1575" y="511" text-anchor="middle" font-size="17.0" fill="#333333">COM + NM</text>
+<text x="1575" y="535" text-anchor="middle" font-size="17.0" fill="#333333">双支路</text>
+<rect x="1498" y="467" width="154" height="96" rx="0" fill="none" stroke="#B3541E" stroke-width="3.2"/>
+<rect x="1048" y="283" width="154" height="96" rx="0" fill="none" stroke="#3F6F35" stroke-width="3.2"/>
+<text x="1230" y="631" text-anchor="middle" font-size="17.0" fill="#4D4D4D">本案相关：28 03 03（橙框）＝禁收禁发·应用+NM → 双支路全关；</text>
+<text x="1230" y="648" text-anchor="middle" font-size="17.0" fill="#4D4D4D">28 00 01（绿框）＝使能收发·仅应用 → 只应走 COM 支路</text>
+<line x1="370" y1="625" x2="370" y2="780" fill="none" stroke="#3F6F35" stroke-width="2.8" marker-end="url(#arrow)"/>
+<text x="220" y="705" text-anchor="middle" font-size="17.0" fill="#3F6F35" font-weight="bold">normal（应用报文）</text>
+<polyline points="680,565 1240,565 1240,780" fill="none" stroke="#2F4B6E" stroke-width="2.8" marker-end="url(#arrow)"/>
+<text x="950" y="590" text-anchor="middle" font-size="17.0" fill="#2F4B6E" font-weight="bold">NM（网络管理报文）</text>
+<rect x="100" y="780" width="560" height="150" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="380" y="818" text-anchor="middle" font-size="20.4" fill="#3F6F35" font-weight="bold">COM（应用报文支路）</text>
+<text x="380" y="847" text-anchor="middle" font-size="18.1" fill="#3F6F35">Com_SetIpduGroup</text>
+<text x="380" y="874" text-anchor="middle" font-size="18.1" fill="#3F6F35">启停应用 I-PDU Group 的收发</text>
+<text x="380" y="901" text-anchor="middle" font-size="18.1" fill="#3F6F35">（TX_Norm / RX_Norm）</text>
+<rect x="960" y="780" width="560" height="150" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="1240" y="818" text-anchor="middle" font-size="20.4" fill="#2F4B6E" font-weight="bold">NM（网络管理报文支路）</text>
+<text x="1240" y="847" text-anchor="middle" font-size="18.1" fill="#2F4B6E">Nm_DisableCommunication</text>
+<text x="1240" y="874" text-anchor="middle" font-size="18.1" fill="#2F4B6E">Nm_EnableCommunication</text>
+<text x="1240" y="901" text-anchor="middle" font-size="18.1" fill="#2F4B6E">（TX_Nm / RX_Nm）</text>
+<line x1="300" y1="930" x2="300" y2="990" fill="none" stroke="#3F6F35" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="460" y1="990" x2="460" y2="930" fill="none" stroke="#3F6F35" stroke-width="2.4" marker-end="url(#arrow)"/>
+<text x="300" y="1011" text-anchor="middle" font-size="17.0" fill="#3F6F35">TX_Norm</text>
+<text x="300" y="1028" text-anchor="middle" font-size="17.0" fill="#3F6F35">应用发送</text>
+<text x="460" y="1011" text-anchor="middle" font-size="17.0" fill="#3F6F35">RX_Norm</text>
+<text x="460" y="1028" text-anchor="middle" font-size="17.0" fill="#3F6F35">应用接收</text>
+<line x1="1160" y1="930" x2="1160" y2="990" fill="none" stroke="#2F4B6E" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="1320" y1="990" x2="1320" y2="930" fill="none" stroke="#2F4B6E" stroke-width="2.4" marker-end="url(#arrow)"/>
+<text x="1160" y="1011" text-anchor="middle" font-size="17.0" fill="#2F4B6E">TX_Nm</text>
+<text x="1160" y="1028" text-anchor="middle" font-size="17.0" fill="#2F4B6E">NM 发送</text>
+<text x="1320" y="1011" text-anchor="middle" font-size="17.0" fill="#2F4B6E">RX_Nm</text>
+<text x="1320" y="1028" text-anchor="middle" font-size="17.0" fill="#2F4B6E">NM 接收</text>
+<rect x="60" y="1080" width="1580" height="100" rx="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+<text x="850" y="1118" text-anchor="middle" font-size="18.1" fill="#8A6100" font-weight="bold">28 00 01（仅使能应用报文）本应只走 COM 支路——若 BswM 规则配置不当，</text>
+<text x="850" y="1150" text-anchor="middle" font-size="18.1" fill="#8A6100">NM 支路也会被误触发，导致 NM 报文收发被异常使能（见下文 BswM 规则排查）。</text>
+</svg>

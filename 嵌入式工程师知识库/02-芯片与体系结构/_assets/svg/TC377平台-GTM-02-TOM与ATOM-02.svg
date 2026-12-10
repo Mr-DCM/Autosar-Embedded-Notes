@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="430" viewBox="0 0 1040 430">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1040" height="430" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="520" y="34" text-anchor="middle" class="title">GTM TOM 通道 PWM 生成原理：CN0 锯齿计数与 CM0 / CM1 双比较匹配</text>
+  <text x="520" y="54" text-anchor="middle" class="subtitle">CM0 决定周期（CN0 == CM0 复位清零） · CM1 决定占空比翻转点 · 影子寄存器 SR0/SR1 在周期边界无毛刺生效</text>
+
+  <!-- Main Waveform Panel -->
+  <rect x="24" y="70" width="992" height="284" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- Left Track Labels -->
+  <rect x="40" y="102" width="110" height="48" rx="8" ry="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+  <text x="95" y="122" text-anchor="middle" class="label-blue">通道计数器</text>
+  <text x="95" y="140" text-anchor="middle" class="small">CN0（锯齿波）</text>
+
+  <rect x="40" y="242" width="110" height="48" rx="8" ry="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+  <text x="95" y="262" text-anchor="middle" class="label-green">PWM 输出</text>
+  <text x="95" y="280" text-anchor="middle" class="small">高电平起始示意</text>
+
+  <!-- Plot Area Background -->
+  <rect x="166" y="88" width="664" height="248" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- Axes for Sawtooth (y=198 is 0, y=108 is CM0, y=156 is CM1) -->
+  <line x1="186" y1="198" x2="808" y2="198" stroke="#5A6B84" stroke-width="1.4" marker-end="url(#arr-slate)"/>
+  <line x1="186" y1="202" x2="186" y2="98" stroke="#5A6B84" stroke-width="1.4"/>
+
+  <!-- Horizontal Dashed Lines: CM0 & CM1 -->
+  <line x1="186" y1="108" x2="796" y2="108" stroke="#E07B39" stroke-width="1.4" stroke-dasharray="6,4"/>
+  <text x="716" y="102" text-anchor="end" class="label-orange" style="font-size:11px;">CM0（周期上限，匹配清零）</text>
+
+  <line x1="186" y1="156" x2="796" y2="156" stroke="#7B5FB5" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <text x="466" y="150" text-anchor="start" class="label-purple" style="font-size:11px;">CM1（占空比翻转点）</text>
+  <text x="180" y="202" text-anchor="end" class="small-muted">0</text>
+
+  <!-- Vertical Alignment Guidelines -->
+  <!-- Cycle 1: x=186 to x=456 (width=270), CM1 hit at x=312 (46.7% duty) -->
+  <!-- Cycle 2: x=456 to x=726 (width=270), CM1 hit at x=582 -->
+  <g stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4,3">
+    <line x1="312" y1="156" x2="312" y2="296"/>
+    <line x1="456" y1="108" x2="456" y2="296"/>
+    <line x1="582" y1="156" x2="582" y2="296"/>
+    <line x1="726" y1="108" x2="726" y2="296"/>
+  </g>
+
+  <!-- Sawtooth Polyline -->
+  <polyline points="186,198 456,108 456,198 726,108 726,198 796,174" fill="none" stroke="#4A78B8" stroke-width="2.8" stroke-linejoin="round"/>
+
+  <!-- Key Match Dots -->
+  <circle cx="312" cy="156" r="5" fill="#7B5FB5"/>
+  <circle cx="456" cy="108" r="5" fill="#E07B39"/>
+  <circle cx="582" cy="156" r="5" fill="#7B5FB5"/>
+  <circle cx="726" cy="108" r="5" fill="#E07B39"/>
+
+  <!-- Match Callout Badges -->
+  <rect x="260" y="124" width="104" height="20" rx="5" ry="5" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.0"/>
+  <text x="312" y="138" text-anchor="middle" class="label-purple" style="font-size:10.5px;">CN0 == CM1</text>
+
+  <rect x="404" y="204" width="104" height="20" rx="5" ry="5" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.0"/>
+  <text x="456" y="218" text-anchor="middle" class="label-orange" style="font-size:10.5px;">CN0==CM0 清零</text>
+
+  <!-- PWM Output Track (y=244 High, y=288 Low) -->
+  <line x1="186" y1="288" x2="808" y2="288" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="180" y="248" text-anchor="end" class="label-green" style="font-size:10.5px;">高</text>
+  <text x="180" y="291" text-anchor="end" class="small-muted" style="font-size:10.5px;">低</text>
+
+  <!-- Highlight High Regions -->
+  <rect x="186" y="244" width="126" height="44" fill="#EAF4E4" opacity="0.65"/>
+  <rect x="456" y="244" width="126" height="44" fill="#EAF4E4" opacity="0.65"/>
+  <rect x="726" y="244" width="70" height="44" fill="#EAF4E4" opacity="0.65"/>
+
+  <!-- PWM Square Wave -->
+  <polyline points="186,288 186,244 312,244 312,288 456,288 456,244 582,244 582,288 726,288 726,244 796,244" fill="none" stroke="#5B9A4D" stroke-width="3.0" stroke-linejoin="miter"/>
+
+  <!-- High/Low Duration Arrows -->
+  <line x1="190" y1="266" x2="308" y2="266" stroke="#3F6F35" stroke-width="1.4" marker-start="url(#arr-slate)" marker-end="url(#arr-slate)"/>
+  <text x="249" y="261" text-anchor="middle" class="label-green" style="font-size:10.5px;">t_high (CM1)</text>
+
+  <line x1="190" y1="312" x2="452" y2="312" stroke="#5A6B84" stroke-width="1.4" marker-start="url(#arr-slate)" marker-end="url(#arr-slate)"/>
+  <text x="321" y="328" text-anchor="middle" class="label-blue" style="font-size:11px;">PWM 周期 T（由 CM0 与 CMU 时钟决定）</text>
+
+  <!-- Right Side Info Cards -->
+  <rect x="844" y="88" width="156" height="76" rx="10" ry="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+  <text x="922" y="109" text-anchor="middle" class="label-yellow">占空比计算公式</text>
+  <text x="922" y="131" text-anchor="middle" class="label-blue">Duty ≈ CM1 / CM0</text>
+  <text x="922" y="151" text-anchor="middle" class="small-muted">极性方向以 UM 配置为准</text>
+
+  <rect x="844" y="176" width="156" height="76" rx="10" ry="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+  <text x="922" y="197" text-anchor="middle" class="label-purple">影子寄存器机制</text>
+  <text x="922" y="216" text-anchor="middle" class="small">SR0 / SR1 → CM0 / CM1</text>
+  <text x="922" y="235" text-anchor="middle" class="small-muted">仅在 CN0==CM0 边界更新</text>
+
+  <rect x="844" y="264" width="156" height="72" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+  <text x="922" y="285" text-anchor="middle" class="label-blue">TRIG 级联同步</text>
+  <text x="922" y="304" text-anchor="middle" class="small">CH0 匹配触发清零从通道</text>
+  <text x="922" y="322" text-anchor="middle" class="small-muted">多路天然同频可控相</text>
+
+  <!-- Bottom Rule Bar -->
+  <rect x="24" y="368" width="992" height="44" rx="10" ry="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="520" y="387" text-anchor="middle" class="label-green">工程防呆：运行中动态调占空比务必写入 SR0/SR1 走边界更新，直接改生效寄存器 CM1 会产生毛刺或窄脉冲</text>
+  <text x="520" y="403" text-anchor="middle" class="small-muted">配置期同时校验边界条件（CM0 &gt; 0 且 0 ≤ CM1 &lt; CM0），并确认 TGC 通道使能与输出使能（OUTEN）均已开启</text>
+</svg>

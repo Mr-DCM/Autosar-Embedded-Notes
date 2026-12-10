@@ -1,6 +1,6 @@
 # GTM 架构概览
 
-> 一句话：GTM（Generic Timer Module，通用定时器模块）是 TC377 内部的"定时器矩阵"IP，把时钟生成、时间基准、PWM 输出、输入捕获、数据路由做成一组可自由拼接的积木——在 EB tresos 里配的每一个 MCAL Pwm 通道，硬件本体最终都落在这里。
+> 一句话定位：GTM（Generic Timer Module，通用定时器模块）是 TC377 内部的"定时器矩阵"IP，把时钟生成、时间基准、PWM 输出、输入捕获、数据路由做成一组可自由拼接的积木——在 EB tresos 里配的每一个 MCAL Pwm 通道，硬件本体最终都落在这里。
 > 等级：L3 ｜ 前置：[01-CCU与时钟树](../时钟系统/01-CCU与时钟树.md)
 
 ## 太长不看
@@ -34,43 +34,13 @@ GTM 的答案是：把"定时器"拆成解耦的子模块矩阵，用**路由**�
 3. **输出映射（MAP）**：把某个子模块通道的输出接到指定的 GTM 输出引脚——通道与引脚不是一一固定的，映射关系查 UM 与 datasheet；
 4. **引脚**：经 Port 复用，波形最终出现在物理引脚上。
 
-输入侧的 **TIM（Timer Input Module，定时器输入模块）** 负责捕获/测量（周期、占空比、时间戳），测量结果送入 **ARU（Advanced Routing Unit，高级路由单元）**——GTM 内部子模块之间的数据交换总线。有了 ARU，"TIM 测曲轴 → DPLL（Digital Phase Locked Loop，数字锁相环）算相位 → ATOM 改输出"才能闭成环，全程不经过 CPU。
+输入侧的 **TIM（Timer Input Module，定时器输入模块）** 负责捕获/测量（周期、占空比、时间戳），测量结果送入 **ARU（Advanced Routing Unit，高级路由单元）**——GTM 内部子模块之间的数据交换总线。有了 ARU，"TIM 测曲轴 → DPLL（Digital Phase Locked Loop，数字锁相环）算相位 → **MCS（Multi Channel Sequencer，多通道定序器）** 处理 → ATOM 改输出"才能闭成环，全程不经过 CPU。此外，**DTM（Dead Time Module，死区模块）** 可为 TOM/ATOM 通道直接插入硬件互补死区，**SPE（Sensor Pattern Evaluation）** 负责 BLDC 霍尔信号模式评估与换相。
 
-```plantuml
-@startuml
-title GTM 顶层结构与一次 PWM 输出的数据通路（概念图）
-skinparam defaultFontName "Microsoft YaHei"
-package "GTM（Generic Timer Module）" {
-  [CMU\n时钟管理单元\n分频产生通道时钟] as CMU
-  [TBU\n时间基准单元] as TBU
-  package "输出类子模块" {
-    [TOM\n基础 PWM] as TOM
-    [ATOM\n高级 PWM] as ATOM
-  }
-  [TIM\n输入捕获/测量] as TIM
-  [ARU\n高级路由单元\n子模块间数据交换] as ARU
-  [DPLL\n数字锁相环\n曲轴/凸轮轴相位处理] as DPLL
-  [FADC\n快速 ADC 数据接入] as FADC
-  [SPE\n片上小型可编程处理器] as SPE
-  [MAP\n输出映射：通道输出 → 物理引脚] as MAP
-}
-[物理引脚] as PIN
-CMU --> TOM : 通道时钟
-CMU --> ATOM : 通道时钟
-TOM --> MAP : 通道输出
-ATOM --> MAP : 通道输出
-MAP --> PIN : Port 复用后输出
-TIM --> ARU : 时间戳/测量值
-ARU --> DPLL
-DPLL --> ARU : 相位/位置信息
-FADC --> ARU
-SPE <--> ARU
-@enduml
-```
+![GTM 顶层结构与一次 PWM 输出的数据通路](../../../_assets/svg/TC377平台-GTM-01-GTM架构概览-01.svg)
 
 ### ARU 是什么概念
 
-ARU 可以理解为 GTM 内部的"片上高速数据总线"：每个参与路由的子模块占用若干读/写端口，按地址流式收发数据（时间戳、比较值、状态字）。它解释了 GTM 为什么叫"矩阵"：TIM、DPLL、FADC、SPE、ATOM 之间不是点对点连线，而是都挂在 ARU 上按需取数。**端口数量、带宽、地址分配查 UM GTM 章节**，应用层记"ARU = 子模块间数据交换总线"即可。
+ARU 可以理解为 GTM 内部的"片上高速数据总线"：每个参与路由的子模块占用若干读/写端口，按地址流式收发数据（时间戳、比较值、状态字）。它解释了 GTM 为什么叫"矩阵"：TIM、DPLL、MCS、ATOM 之间不是点对点连线，而是都挂在 ARU 上按需取数。**端口数量、带宽、地址分配查 UM GTM 章节**，应用层记"ARU = 子模块间数据交换总线"即可。
 
 ### 配置一个 PWM 的心智模型
 
@@ -86,6 +56,12 @@ ARU 可以理解为 GTM 内部的"片上高速数据总线"：每个参与路由
 
 MCAL Pwm 配置界面里的"通道选择"，本质就是在替你回答第 1、2 步；第 3~5 步藏在驱动内部，但排查问题时必须自己走一遍。
 
+以量产工程中"GTM ATOM1_4 内部产生 100µs 触发周期"为例，第 3 步时钟源的完整分频计算链如下（`fOSC 20MHz → PLL 150MHz → CCUCON0.GTMDIV=1(÷1.5) → fGTM 100MHz → CMU_CLK0(÷1) → ATOM1_4`）：
+
+![GTM 到 ATOM 时钟树与 100us 触发周期计算链](../../../../12-项目实战/2-L2进阶/AUTOSAR-CP项目手册/assets/ch12-2.svg)
+
+> 图：20MHz 晶振经 PLL/CCUCON0/CMU 分频至 ATOM1_4 输出 100µs（10kHz）触发周期的完整时钟链（来源：[《AutoSAR CP开发学习资料》第12章](../../../../../AutoSAR%20CP开发学习资料_2026_12_04.html#第-12-章-MCAL-驱动开发)）
+
 ## 寄存器与位表
 
 GTM 是数一数二大的外设，寄存器数量以千计，**具体位号/通道数/参数一律查 UM 的 GTM 章节**。先建立子模块速览表：
@@ -94,13 +70,14 @@ GTM 是数一数二大的外设，寄存器数量以千计，**具体位号/通�
 |---|---|---|
 | CMU | Clock Management Unit | 分频产生固定/全局通道时钟 |
 | TBU | Time Base Unit | 提供全局时间基准（供 TIM/DPLL 等打时间戳） |
-| TOM | Timer Output Module | 基础 PWM 输出通道组 |
-| ATOM | Advanced Timer Output Module | 增强型输出（影子更新更灵活、可接 ARU） |
+| TOM | Timer Output Module | 基础 PWM 输出通道组（16 位，每模块 16 通道） |
+| ATOM | Advanced Timer Output Module | 增强型输出（24 位，每模块 8 通道，影子更新更灵活、可接 ARU） |
 | TIM | Timer Input Module | 输入捕获：测周期/占空比/脉冲/时间戳 |
 | ARU | Advanced Routing Unit | 子模块间数据交换总线 |
 | DPLL | Digital Phase Locked Loop | 对输入信号锁相/倍频，算相位与位置 |
-| FADC | Fast Analog-to-Digital Converter 接口 | 快速接入 ADC 数据进 GTM 处理链 |
-| SPE | Scalar Processor Engine | GTM 内部小型可编程处理器 |
+| MCS | Multi Channel Sequencer | GTM 内部可编程多通道定序处理器（可读写 ARU） |
+| SPE | Sensor Pattern Evaluation | 传感器模式评估（BLDC 霍尔换相辅助） |
+| DTM | Dead Time Module | 硬件互补输出与死区插入模块（配合 TOM/ATOM） |
 | MAP | （输出映射） | 子模块通道输出 → GTM 输出引脚的路由 |
 | MON | （监控子模块） | 对输出/死区等做监控（安全相关） |
 | BRC | Broadcast | 向多个目的地广播数据（挂 ARU） |
@@ -172,7 +149,7 @@ IfxGtm_Tom_Pwm_setDutyCycle(&chDriver, duty);  /* 运行中改占空比 */
 2. **配置一路 GTM PWM 要经过哪几步？**
    答：选通道 → 选子模块与时钟源（CMU/全局计数器）→ 输出映射 → 引脚复用；外加总开关与各级使能。
 3. **ARU 的作用？**
-   答：GTM 内部子模块间的数据交换总线，TIM/DPLL/FADC/SPE/ATOM 之间通过它流动时间戳与比较值，形成不经 CPU 的闭环。
+   答：GTM 内部子模块间的数据交换总线，TIM/DPLL/MCS/ATOM 之间通过它流动时间戳与比较值，形成不经 CPU 的闭环。
 4. **TOM 和 ATOM 的区别？（一句话版）**
    答：TOM 是基础 PWM 通道；ATOM 是增强版，影子更新更灵活、可接 ARU 数据流，适合复杂波形（详见本目录 02 篇）。
 5. **GTM 与 FTM 类定时器的本质区别？**

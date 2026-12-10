@@ -1,0 +1,23 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 长操作 0x78 RCRRP 挂起时序（31 例程擦 Flash 为例）
+autonumber
+participant "诊断仪" as T <<blue>>
+participant "Dcm" as DCM <<green>>
+participant "应用 / Bootloader\n(擦除任务)" as APP <<orange>>
+
+T -> DCM : 31 01 FF 00（擦除例程）
+DCM -> APP : 启动异步例程
+APP --> DCM : DCM_E_PENDING（进行中）
+note right of DCM : DSL 监测 P2Server(50ms) 将到
+DCM --> T : 7F 31 78（RCRRP 挂起）
+note right of DCM : 进入 P2* 节奏(5000ms 窗)
+...擦除进行中，P2* 窗将到仍未完成...
+DCM --> T : 7F 31 78（再挂一次）
+APP --> DCM : 例程完成，结果 E_OK
+DCM --> T : 71 01 FF 00 + 结果
+note over T,DCM
+  请求接收至最终响应发出期间 S3Server 暂停计时，
+  响应发送完成后才重新启动，不会误踢会话
+end note
+@enduml

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="656" viewBox="0 0 1520 656" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444444"/></marker></defs>
+<rect x="0" y="0" width="1520" height="656" fill="#FFFFFF"/>
+<text x="608" y="32" text-anchor="middle" font-size="24.3" fill="#1F3A5F" font-weight="bold">Boot 有效性两级校验：verify code 优先，Checksum 兜底</text>
+<text x="608" y="62" text-anchor="middle" font-size="18.2" fill="#666666">调试烧录的程序走 verify code 直接过；OTA 升级包靠整程序 CRC 比对</text>
+<rect x="96" y="104" width="624" height="120" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="408" y="145" text-anchor="middle" font-size="18.2" fill="#3F6F35" font-weight="bold">① Info Block 的 verify code 比对</text>
+<text x="408" y="168" text-anchor="middle" font-size="16.2" fill="#3F6F35">memcmp（BOOT1_VERIFY_CODE_ADDR, 参考值）</text>
+<text x="408" y="190" text-anchor="middle" font-size="16.2" fill="#3F6F35">一致 → 有效（调试器烧录的程序带 verify code）</text>
+<rect x="96" y="280" width="624" height="120" rx="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<text x="408" y="321" text-anchor="middle" font-size="18.2" fill="#B3541E" font-weight="bold">② verify code 无效（OTA 升级包）</text>
+<text x="408" y="344" text-anchor="middle" font-size="16.2" fill="#B3541E">制作工具在 Info Block 写"程序大小 + Checksum"</text>
+<text x="408" y="366" text-anchor="middle" font-size="16.2" fill="#B3541E">→ 回读全程序算 CRC 比对（Safeboot_StartCrcDmaSync）</text>
+<rect x="96" y="456" width="624" height="120" rx="6" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.4"/>
+<text x="408" y="497" text-anchor="middle" font-size="18.2" fill="#A12F2B" font-weight="bold">CRC 硬件配置（逐字段核对）</text>
+<text x="408" y="520" text-anchor="middle" font-size="16.2" fill="#A12F2B">32bit / seed 0xFFFFFFFF / 多项式 0x04C11DB7</text>
+<text x="408" y="542" text-anchor="middle" font-size="16.2" fill="#A12F2B">位字节双转置 / 取反——配错一位，比对永远失败</text>
+<polyline points="408,224 408,276" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<text x="430" y="257" text-anchor="start" font-size="18.2" fill="#444444">失败</text>
+<rect x="768" y="280" width="656" height="192" rx="7" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+<text x="1096" y="336" text-anchor="middle" font-size="18.2" fill="#8A6100" font-weight="bold">关键区别</text>
+<text x="1096" y="359" text-anchor="middle" font-size="16.2" fill="#8A6100">OTA 升级包的 verify code 是无效的（占位）</text>
+<text x="1096" y="380" text-anchor="middle" font-size="16.2" fill="#8A6100">两条路径分别覆盖两类场景：</text>
+<text x="1096" y="402" text-anchor="middle" font-size="16.2" fill="#8A6100">· 调试 / 量产程序 → verify code 命中即过</text>
+<text x="1096" y="424" text-anchor="middle" font-size="16.2" fill="#8A6100">· OTA 升级包 → 整程序 CRC 比对兜底</text>
+</svg>

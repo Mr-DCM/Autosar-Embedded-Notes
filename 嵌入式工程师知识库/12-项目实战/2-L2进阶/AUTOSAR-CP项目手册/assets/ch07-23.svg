@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1634" height="1118" viewBox="0 0 1634 1118" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444444"/></marker></defs>
+<rect x="0" y="0" width="1634" height="1118" fill="#FFFFFF"/>
+<text x="702" y="34" text-anchor="middle" font-size="26.1" fill="#1F3A5F" font-weight="bold">Slave 发送调用链：Header 触发 → TriggerTransmit 现取 → 硬件发送</text>
+<text x="702" y="67" text-anchor="middle" font-size="19.6" fill="#666666">LIN Slave 的发送是被动的、瞬时的——Master 的 Header 到了那一刻，缓冲里有什么就发什么</text>
+<rect x="550" y="103" width="533" height="129" rx="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<text x="817" y="147" text-anchor="middle" font-size="19.6" fill="#B3541E" font-weight="bold">LinIf_HeaderIndication</text>
+<text x="817" y="172" text-anchor="middle" font-size="17.4" fill="#B3541E">Header 到达，判定本帧该发：Drc = TX</text>
+<text x="817" y="196" text-anchor="middle" font-size="17.4" fill="#B3541E">（本节点发 Response）</text>
+<polyline points="817,232 817,266 412,266 412,309" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<polyline points="817,232 817,266 1221,266 1221,309" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<rect x="154" y="309" width="516" height="120" rx="6" fill="#E6F7F7" stroke="#4FB3B3" stroke-width="1.4"/>
+<text x="412" y="361" text-anchor="middle" font-size="19.6" fill="#267575" font-weight="bold">LinIf_HeaderIndication_DiagTx</text>
+<text x="412" y="386" text-anchor="middle" font-size="17.4" fill="#267575">诊断响应（PID 0x7D / Frame ID 0x3D）入口</text>
+<rect x="154" y="481" width="516" height="120" rx="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<text x="412" y="533" text-anchor="middle" font-size="19.6" fill="#B3541E" font-weight="bold">sendResponseFlag == 1 ?</text>
+<text x="412" y="558" text-anchor="middle" font-size="17.4" fill="#B3541E">诊断响应是否已准备好</text>
+<line x1="412" y1="430" x2="412" y2="481" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<rect x="154" y="670" width="516" height="137" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="412" y="719" text-anchor="middle" font-size="19.6" fill="#3F6F35" font-weight="bold">是：置 TX 命令回诊断数据</text>
+<text x="412" y="744" text-anchor="middle" font-size="17.4" fill="#3F6F35">CMD = TX_RES</text>
+<text x="412" y="767" text-anchor="middle" font-size="17.4" fill="#3F6F35">DATA0/DATA1 ← 诊断响应缓冲</text>
+<line x1="412" y1="602" x2="412" y2="670" fill="none" stroke="#3F6F35" stroke-width="2.6" marker-end="url(#arrow)"/>
+<text x="438" y="643" text-anchor="middle" font-size="19.6" fill="#3F6F35" font-weight="bold">是</text>
+<rect x="713" y="481" width="258" height="120" rx="6" fill="#F2F2F2" stroke="#999999" stroke-width="1.4"/>
+<text x="842" y="522" text-anchor="middle" font-size="19.6" fill="#4D4D4D" font-weight="bold">否：flag = 0 不发</text>
+<text x="842" y="546" text-anchor="middle" font-size="17.4" fill="#4D4D4D">宁可等下一轮调度</text>
+<text x="842" y="570" text-anchor="middle" font-size="17.4" fill="#4D4D4D">也不发半成品</text>
+<polyline points="670,541 713,541" fill="none" stroke="#4D4D4D" stroke-width="2.4" marker-end="url(#arrow)"/>
+<text x="688" y="524" text-anchor="middle" font-size="19.6" fill="#4D4D4D" font-weight="bold">否</text>
+<rect x="1014" y="309" width="516" height="120" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="1272" y="361" text-anchor="middle" font-size="19.6" fill="#3F6F35" font-weight="bold">LinIf_HeaderIndication_Unconditional</text>
+<text x="1272" y="386" text-anchor="middle" font-size="17.4" fill="#3F6F35">无条件帧发送入口</text>
+<rect x="1014" y="481" width="516" height="120" rx="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<text x="1272" y="533" text-anchor="middle" font-size="19.6" fill="#B3541E" font-weight="bold">PduR_LinIfTriggerTransmit</text>
+<text x="1272" y="558" text-anchor="middle" font-size="17.4" fill="#B3541E">向上层现取本帧数据</text>
+<line x1="1221" y1="430" x2="1221" y2="481" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<rect x="1014" y="670" width="249" height="146" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="1139" y="724" text-anchor="middle" font-size="19.6" fill="#2F4B6E" font-weight="bold">Com_TriggerTransmit</text>
+<text x="1139" y="749" text-anchor="middle" font-size="16.3" fill="#2F4B6E">应用报文：</text>
+<text x="1139" y="771" text-anchor="middle" font-size="16.3" fill="#2F4B6E">从 Com 的 Tx 缓冲现取</text>
+<rect x="1281" y="670" width="249" height="146" rx="6" fill="#E6F7F7" stroke="#4FB3B3" stroke-width="1.4"/>
+<text x="1406" y="724" text-anchor="middle" font-size="19.6" fill="#267575" font-weight="bold">Cdd_TriggerTransmit</text>
+<text x="1406" y="749" text-anchor="middle" font-size="16.3" fill="#267575">路由报文：</text>
+<text x="1406" y="771" text-anchor="middle" font-size="16.3" fill="#267575">从 CDD 缓冲现取</text>
+<polyline points="1221,602 1221,632 1139,632 1139,670" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+<polyline points="1221,602 1221,632 1406,632 1406,670" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="154" y="903" width="1376" height="137" rx="6" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+<text x="842" y="952" text-anchor="middle" font-size="19.6" fill="#5B3E96" font-weight="bold">Response 发送与确认</text>
+<text x="842" y="976" text-anchor="middle" font-size="17.4" fill="#5B3E96">置 TX 命令 → Response 开始发送 → INTR.TX_R_DONE</text>
+<text x="842" y="1000" text-anchor="middle" font-size="17.4" fill="#5B3E96">→ Lin_LinIfTxConfirmationWrapper → LinIf_TxConfirmation → PduR_TxConfirmation</text>
+<line x1="412" y1="808" x2="412" y2="903" fill="none" stroke="#5B3E96" stroke-width="2.6" marker-end="url(#arrow)"/>
+<line x1="1139" y1="817" x2="1139" y2="903" fill="none" stroke="#5B3E96" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="1406" y1="817" x2="1406" y2="903" fill="none" stroke="#5B3E96" stroke-width="2.4" marker-end="url(#arrow)"/>
+</svg>

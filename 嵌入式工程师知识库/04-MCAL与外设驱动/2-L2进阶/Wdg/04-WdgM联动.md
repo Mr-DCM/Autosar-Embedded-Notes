@@ -9,31 +9,7 @@
 
 直接让每个任务各自喂硬件狗等于没狗（谁都能喂，卡死的照样被别人代喂）。AUTOSAR 的解法是插进一个**决策层**：
 
-```plantuml
-@startuml
-title 两层看门狗分工：WdgM 判"该不该喂"，Wdg 才碰硬件
-skinparam defaultFontName "Microsoft YaHei"
-package "被监督方" {
-  [SE1：任务A\n(checkpoint 报活)] 
-  [SE2：任务B\n(checkpoint 报活)]
-  [SE3：EcuM\n(启动/关闭 checkpoint)]
-}
-package "BSW 服务层" {
-  [WdgM 监督引擎]
-  note bottom of [WdgM 监督引擎] : Alive：活没活够次数\nDeadline：两检查点间隔对不对\nLogical：走的路径对不对
-}
-package "MCAL" {
-  [Wdg（喂狗执行器）]
-}
-[硬件 WDT] as WDT
-[SE1：任务A\n(checkpoint 报活)] --> [WdgM 监督引擎] : WdgM_CheckpointReached
-[SE2：任务B\n(checkpoint 报活)] --> [WdgM 监督引擎] : WdgM_CheckpointReached
-[SE3：EcuM\n(启动/关闭 checkpoint)] --> [WdgM 监督引擎] : 状态切换 WdgM_SetMode
-[WdgM 监督引擎] --> [Wdg] : 全体 SE 健康→Wdg_SetTriggerCondition
-[Wdg] --> WDT : 喂硬件狗序列
-note right of [Wdg] : 任一 SE 违规：WdgM 停止喂/缩短触发\n→硬件狗到期→复位
-@enduml
-```
+![两层看门狗分工：WdgM 判"该不该喂"，Wdg 才碰硬件](../../_assets/svg/Wdg-04-WdgM联动-01.svg)
 
 一句话：**WdgM 只回答"系统是否值得续命"，Wdg 负责按答案去摸狗头**。硬件狗永远存在，WdgM 卡死时它照咬不误——这叫监督者也须被监督。
 
@@ -53,39 +29,18 @@ note right of [Wdg] : 任一 SE 违规：WdgM 停止喂/缩短触发\n→硬件�
 
 ### 与 EcuM 的启动关闭时序
 
-```plantuml
-@startuml
-title EcuM 生命周期中 WdgM/Wdg 的模式切换（骨架）
-skinparam defaultFontName "Microsoft YaHei"
-participant EcuM
-participant WdgM
-participant "Wdg(MCAL)" as WDG
-participant "硬件WDT" as HW
-EcuM -> WDG : 启动早期 Wdg_Init（先开狗！）
-EcuM -> WdgM : Startup II：WdgM_Init（初始模式=SLOW）
-note right of WdgM : 启动任务稀疏，先按宽松节奏喂
-EcuM -> WdgM : 进 RUN：WdgM_SetMode(NORMAL)
-WdgM -> WDG : Wdg_SetMode(FAST/NORMAL 对应模式)
-loop RUN 期间
-  WdgM -> WdgM : WdgM_MainFunction 检查全部 SE
-  WdgM -> WDG : 健康→Wdg_SetTriggerCondition(剩余时间)
-  WDG -> HW : 喂狗
-end
-EcuM -> WdgM : 下电：WdgM_SetMode(SLOW/DEACTIVE)
-note right of WdgM : 慢任务放行；或最终停止喂狗\n让硬件狗到期复位兜底
-@enduml
-```
+![EcuM 生命周期中 WdgM / Wdg 的模式切换](../../_assets/svg/Wdg-04-WdgM联动-02.svg)
 
 关键顺序：**狗要在生命周期最早期就开**（裸奔窗口最短），WdgM 再接管喂狗节奏——顺序反了等于启动期没人管狗。
 
 ## 双平台硬件单元对照
 
-| 对照项 | TC377 方案 | S32K 方案 |
+| 对照项 | TC377 方案 | S32K1xx (`WDOG`) / S32K3xx (`SWT`) 方案 |
 |---|---|---|
-| 喂的哪条狗 | CPU WDT（SMU 裁决出口） | WDOG/WWDT（直接复位出口） |
-| 模式载体 | WdgSettingsFast/Normal/Slow 映射 WDT 窗口 | 映射 TOVAL/窗口位 |
-| Safety WDT | SafeTlib 独立喂，WdgM 不碰 | 无对应（S32K3 按域另配） |
-| 咬后行为 | SMU 按安全概念动作 | 复位（S32K3 可预警中断） |
+| 喂的哪条狗 | `WDTCPU0..2`（SMU 裁决出口） | S32K1 `WDOG` / S32K3 `SWT` |
+| 模式载体 | WdgSettingsFast/Normal/Slow 映射 `CON0.REL` / `CON1.IRx` | K1 映射 `TOVAL`/`WIN`；K3 映射 `SWT_TO`/`SWT_WN` |
+| Safety WDT | **STL（Safety Test Library）** 独立喂 `WDTS`，WdgM 不碰 | 无对应（S32K3 按核/域独立配 `SWT`） |
+| 咬后行为 | SMU 按运行期 `SMU_AGxCF` 动作 | K1 复位（`INT=1` 延迟 128 拍）；K3 `ITR` 首超时中断+二次超时复位 |
 | WdgM 实现来源 | Vector/EB 等 BSW 栈，平台无关 | 同左（BSW 与芯片解耦） |
 
 ## MCAL 配置要点 / 接口契约
@@ -114,7 +69,7 @@ TASK(Task_20ms)
 /* 周期任务里驱动 WdgM 引擎（OS 调度） */
 TASK(Task_WdgM)
 {
-    (void)WdgM_MainFunction();   /* 检查全部 SE；全体健康时内部调用
+    WdgM_MainFunction();         /* 检查全部 SE；全体健康时内部调用
                                     Wdg_SetTriggerCondition 完成间接喂狗 */
     TerminateTask();
 }
@@ -155,4 +110,4 @@ void EcuM_ShutdownHook(void)
 
 ---
 
-维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图用 PlantUML 内嵌正文，规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。
+维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图统一以静态 SVG 存于本区 `_assets/svg/`（PlantUML 源码存 `_assets/puml/`），规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。

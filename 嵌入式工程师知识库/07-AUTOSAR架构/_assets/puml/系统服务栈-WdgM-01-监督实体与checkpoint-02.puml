@@ -1,0 +1,21 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title Logical 监督：合法 checkpoint 转移图（示例）
+[*] --> CP_BOOT
+state CP_BOOT <<blue>>
+state CP_INIT <<blue>>
+state CP_RUN_NORMAL <<green>>
+state CP_RUN_DIAG <<yellow>>
+state CP_SHUTDOWN <<purple>>
+
+CP_BOOT --> CP_INIT
+CP_INIT --> CP_RUN_NORMAL
+CP_RUN_NORMAL --> CP_RUN_DIAG : 诊断请求
+CP_RUN_DIAG --> CP_RUN_NORMAL : 诊断退出
+CP_RUN_NORMAL --> CP_SHUTDOWN
+CP_RUN_DIAG --> CP_SHUTDOWN
+note right of CP_RUN_NORMAL
+  非法：CP_BOOT → CP_RUN_NORMAL（跳过 INIT）
+  非法：CP_SHUTDOWN → CP_RUN_NORMAL（回跳）
+end note
+@enduml

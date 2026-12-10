@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="530" viewBox="0 0 1040 530">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#5A6B84"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1040" height="530" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="520" y="34" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="18" font-weight="bold" fill="#1F3A5F">SecOC 在 AUTOSAR 通信栈与加密服务栈中的标准调用链</text>
+
+  <!-- Container 1: 通信栈 (y=58..304) -->
+  <rect x="30" y="58" width="710" height="246" rx="12" fill="#F7F9FC" stroke="#7A96BC" stroke-width="1.5"/>
+  <rect x="44" y="68" width="96" height="26" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="92" y="86" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" font-weight="bold" fill="#1F3A5F">通信栈</text>
+
+  <!-- Com -> PduR -> CanIf/Can -->
+  <rect x="52" y="114" width="144" height="56" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="124" y="147" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#2F4B6E">Com 信号层</text>
+
+  <line x1="196" y1="142" x2="310" y2="142" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <text x="253" y="133" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" fill="#3D4E66">Authentic I-PDU</text>
+
+  <rect x="312" y="114" width="146" height="56" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="385" y="147" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#2F4B6E">PduR 路由</text>
+
+  <line x1="458" y1="142" x2="572" y2="142" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <text x="515" y="133" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" fill="#3D4E66">发送 / 接收帧</text>
+
+  <rect x="574" y="114" width="146" height="56" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="647" y="147" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#2F4B6E">CanIf / Can</text>
+
+  <!-- Bidirectional arrows between PduR and SecOC -->
+  <line x1="352" y1="170" x2="352" y2="226" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <text x="342" y="196" text-anchor="end" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" fill="#3D4E66">路由至 SecOC</text>
+  <text x="342" y="212" text-anchor="end" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#4A5A72">(加/验 MAC 与 FV)</text>
+
+  <line x1="418" y1="228" x2="418" y2="172" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <text x="428" y="203" text-anchor="start" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" fill="#3D4E66">Secured I-PDU</text>
+
+  <!-- SecOC Box -->
+  <rect x="282" y="228" width="206" height="60" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.8"/>
+  <text x="385" y="253" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13.5" font-weight="bold" fill="#B3541E">SecOC</text>
+  <text x="385" y="274" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#B3541E">认证 / 校验插入点</text>
+
+  <!-- FvM Note Box on the Right (cleanly aligned with SecOC, zero crossing!) -->
+  <line x1="488" y1="258" x2="774" y2="258" stroke="#E07B39" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <rect x="774" y="180" width="236" height="124" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+  <text x="892" y="206" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#8A6100">FvM（新鲜度值管理）</text>
+  <text x="790" y="232" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#6E4E00">挂在 SecOC 旁边协同工作：</text>
+  <text x="790" y="255" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#6E4E00">· 发端供给完整 FV</text>
+  <text x="790" y="278" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#6E4E00">· 收端推算 + 严格向前步进重试</text>
+
+  <!-- Container 2: 加密服务栈（07 区） with Left Sidebar Header (ZERO header slicing!) -->
+  <rect x="30" y="376" width="710" height="126" rx="12" fill="#F7F9FC" stroke="#5B9A4D" stroke-width="1.5"/>
+  <rect x="30" y="376" width="146" height="126" rx="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+  <rect x="162" y="377" width="14" height="124" fill="#EAF4E4"/>
+  <line x1="176" y1="376" x2="176" y2="502" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="103" y="434" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13.5" font-weight="bold" fill="#3F6F35">加密服务栈</text>
+  <text x="103" y="456" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" font-weight="bold" fill="#3F6F35">（07 区）</text>
+
+  <!-- Vertical arrow from SecOC straight down into Csm (completely clear of sidebar header!) -->
+  <path d="M 385,288 L 385,342 L 268,342 L 268,408" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="398" y="330" text-anchor="start" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" font-weight="bold" fill="#3D4E66">CMAC 作业请求</text>
+  <text x="398" y="349" text-anchor="start" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" fill="#4A5A72">(KeySlot, DataID, Data, FV)</text>
+
+  <!-- Csm -> CryIf -> Crypto inside Container 2 -->
+  <rect x="200" y="410" width="136" height="58" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="268" y="444" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#3F6F35">Csm 服务管理</text>
+
+  <line x1="336" y1="439" x2="386" y2="439" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+
+  <rect x="388" y="410" width="136" height="58" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="456" y="444" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#3F6F35">CryIf 抽象</text>
+
+  <line x1="524" y1="439" x2="574" y2="439" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+
+  <rect x="576" y="410" width="142" height="58" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="647" y="444" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#3F6F35">Crypto 驱动</text>
+
+  <!-- Crypto -> HSM / SHE -->
+  <line x1="718" y1="439" x2="772" y2="439" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <rect x="774" y="404" width="236" height="70" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.8"/>
+  <text x="892" y="434" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13.5" font-weight="bold" fill="#5B3E96">HSM / SHE</text>
+  <text x="892" y="456" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#5B3E96">硬件密钥堡垒与 AES 引擎</text>
+</svg>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1691" height="1593" viewBox="0 0 1691 1593" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444444"/></marker></defs>
+<rect x="0" y="0" width="1691" height="1593" fill="#FFFFFF"/>
+<text x="752" y="35" text-anchor="middle" font-size="27.1" fill="#1F3A5F" font-weight="bold">LIN 唤醒侧完整调用链</text>
+<text x="752" y="69" text-anchor="middle" font-size="20.3" fill="#666666">中断层立刻上报置标志；ComM/LinSM 周期任务接力切状态</text>
+<rect x="53" y="106" width="756" height="133" rx="7" fill="#F2F2F2" stroke="#999999" stroke-width="1.4"/>
+<text x="431" y="165" text-anchor="middle" font-size="20.3" fill="#4D4D4D" font-weight="bold">① Lin_Isr_TxRx_Internal</text>
+<text x="431" y="190" text-anchor="middle" font-size="18.0" fill="#4D4D4D">Lin_Irq.c 注册的 OS ISR</text>
+<rect x="53" y="272" width="756" height="169" rx="7" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="431" y="336" text-anchor="middle" font-size="20.3" fill="#2F4B6E" font-weight="bold">② INTR_MASKED &amp; RX_W_DONE</text>
+<text x="431" y="362" text-anchor="middle" font-size="18.0" fill="#2F4B6E">命中唤醒标志</text>
+<text x="431" y="386" text-anchor="middle" font-size="18.0" fill="#2F4B6E">stimulation = WAKEUP_BY_LINBUSSLAVE</text>
+<rect x="53" y="473" width="756" height="169" rx="7" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="431" y="537" text-anchor="middle" font-size="20.3" fill="#2F4B6E" font-weight="bold">③ Lin_EcuMCheckWakeupWrapper</text>
+<text x="431" y="563" text-anchor="middle" font-size="18.0" fill="#2F4B6E">门控：LinChannelWakeupSupport</text>
+<text x="431" y="587" text-anchor="middle" font-size="18.0" fill="#2F4B6E">== TRUE 才上报</text>
+<rect x="53" y="674" width="756" height="133" rx="7" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<text x="431" y="732" text-anchor="middle" font-size="20.3" fill="#B3541E" font-weight="bold">④ EcuM_CheckWakeup</text>
+<text x="431" y="758" text-anchor="middle" font-size="18.0" fill="#B3541E">Callout（01_Callouts）</text>
+<rect x="53" y="840" width="756" height="133" rx="7" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<text x="431" y="898" text-anchor="middle" font-size="20.3" fill="#B3541E" font-weight="bold">⑤ LinIf_CheckWakeup</text>
+<text x="431" y="924" text-anchor="middle" font-size="18.0" fill="#B3541E">按宏选择 Controller / Trcv 分支</text>
+<rect x="53" y="1005" width="756" height="133" rx="7" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<text x="431" y="1051" text-anchor="middle" font-size="20.3" fill="#B3541E" font-weight="bold">⑥ Lin_CheckWakeup</text>
+<text x="431" y="1077" text-anchor="middle" font-size="18.0" fill="#B3541E">确认 stimulation 为</text>
+<text x="431" y="1101" text-anchor="middle" font-size="18.0" fill="#B3541E">LINBUSSLAVE 唤醒</text>
+<rect x="53" y="1171" width="756" height="169" rx="7" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="431" y="1223" text-anchor="middle" font-size="20.3" fill="#3F6F35" font-weight="bold">⑦ EcuM_SetWakeupEvent</text>
+<text x="431" y="1249" text-anchor="middle" font-size="18.0" fill="#3F6F35">Lin_EcuMSetWakeupEventWrapper 调用（无 Validation Timeout）</text>
+<text x="431" y="1273" text-anchor="middle" font-size="18.0" fill="#3F6F35">直接 Validate → ComM_EcuM_WakeUpIndication</text>
+<text x="431" y="1297" text-anchor="middle" font-size="18.0" fill="#3F6F35">（ComM_BusComModeReq = FULL_COM 请求）</text>
+<rect x="53" y="1372" width="756" height="169" rx="7" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="431" y="1436" text-anchor="middle" font-size="20.3" fill="#3F6F35" font-weight="bold">⑧ LinIf_WakeupConfirmation</text>
+<text x="431" y="1462" text-anchor="middle" font-size="18.0" fill="#3F6F35">Lin_LinIfWakeupConfirmationWrapper 调用</text>
+<text x="431" y="1486" text-anchor="middle" font-size="18.0" fill="#3F6F35">LinIf_WakeupFlag = 1（标记"外部唤醒"）</text>
+<line x1="431" y1="240" x2="431" y2="272" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<line x1="431" y1="441" x2="431" y2="473" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<line x1="431" y1="642" x2="431" y2="674" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<line x1="431" y1="808" x2="431" y2="840" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<line x1="431" y1="973" x2="431" y2="1005" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<line x1="431" y1="1139" x2="431" y2="1171" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<line x1="431" y1="1340" x2="431" y2="1372" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<rect x="881" y="106" width="756" height="169" rx="7" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+<text x="1259" y="170" text-anchor="middle" font-size="20.3" fill="#5B3E96" font-weight="bold">⑨ ComM_MainFunction</text>
+<text x="1259" y="196" text-anchor="middle" font-size="18.0" fill="#5B3E96">ChannelStateTransition</text>
+<text x="1259" y="220" text-anchor="middle" font-size="18.0" fill="#5B3E96">→ LinSM_RequestComMode</text>
+<rect x="881" y="307" width="756" height="133" rx="7" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+<text x="1259" y="354" text-anchor="middle" font-size="20.3" fill="#5B3E96" font-weight="bold">⑩ LinSM_RequestComMode</text>
+<text x="1259" y="380" text-anchor="middle" font-size="18.0" fill="#5B3E96">LinSM_TriggerFullCom</text>
+<text x="1259" y="404" text-anchor="middle" font-size="18.0" fill="#5B3E96">→ LinIf_Wakeup</text>
+<rect x="881" y="473" width="756" height="133" rx="7" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+<text x="1259" y="519" text-anchor="middle" font-size="20.3" fill="#5B3E96" font-weight="bold">⑪ LinIf_SlaveWakeup</text>
+<text x="1259" y="545" text-anchor="middle" font-size="18.0" fill="#5B3E96">WakeupFlag==1（⑧置位）</text>
+<text x="1259" y="569" text-anchor="middle" font-size="18.0" fill="#5B3E96">→ 走"被动分支"</text>
+<rect x="881" y="639" width="756" height="169" rx="7" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+<text x="1259" y="691" text-anchor="middle" font-size="20.3" fill="#5B3E96" font-weight="bold">⑫ Lin_WakeupInternal</text>
+<text x="1259" y="716" text-anchor="middle" font-size="18.0" fill="#5B3E96">不产生 wakeup pulse，只切状态</text>
+<text x="1259" y="740" text-anchor="middle" font-size="18.0" fill="#5B3E96">PrepareSlaveForHeaderRx：INTR_MASK</text>
+<text x="1259" y="764" text-anchor="middle" font-size="18.0" fill="#5B3E96">换回 SLAVE_RX、CMD=RX_HEAD_RES</text>
+<rect x="881" y="840" width="756" height="133" rx="7" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+<text x="1259" y="886" text-anchor="middle" font-size="20.3" fill="#5B3E96" font-weight="bold">⑬ LinIf_ChannelState
+= OPERATIONAL</text>
+<text x="1259" y="912" text-anchor="middle" font-size="18.0" fill="#5B3E96">BusIdleTimer 重载</text>
+<text x="1259" y="936" text-anchor="middle" font-size="18.0" fill="#5B3E96">WakeupFlag 清零</text>
+<rect x="881" y="1005" width="756" height="133" rx="7" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+<text x="1259" y="1064" text-anchor="middle" font-size="20.3" fill="#5B3E96" font-weight="bold">⑭ LinSM_WakeupConfirmation</text>
+<text x="1259" y="1089" text-anchor="middle" font-size="18.0" fill="#5B3E96">BswM / LinSM 状态切换</text>
+<line x1="1259" y1="275" x2="1259" y2="307" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<line x1="1259" y1="441" x2="1259" y2="473" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<line x1="1259" y1="606" x2="1259" y2="639" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<line x1="1259" y1="808" x2="1259" y2="840" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<line x1="1259" y1="973" x2="1259" y2="1005" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<polyline points="809,1456 836,1456 836,115 881,115" fill="none" stroke="#5B3E96" stroke-width="2.6" marker-end="url(#arrow)"/>
+<text x="845" y="93" text-anchor="middle" font-size="20.3" fill="#5B3E96" font-weight="bold">周期任务接力</text>
+</svg>

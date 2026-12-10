@@ -1,0 +1,21 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title DID 路由三通道（DSP 层 DcmDspDid → 数据源）
+top to bottom direction
+
+rectangle "22/2E 请求\n(DSD SID 门禁通过)" as REQ <<blue>>
+database "DSP 查 DcmDspDid 路由表\nF190/F189/F187/…\nDidId + InfoRef + 会话/安全 Ref" as TAB <<yellow>>
+rectangle "通道① 应用 SWC\n经 RTE 端口\n(实时状态、计算值)" as APP <<green>>
+rectangle "通道② Dem\n(事件状态、环境数据\nDTC 相关 DID)" as DEM <<purple>>
+rectangle "通道③ NvM 直读\n(配置块绑定\n标定值/计数器)" as NVM <<orange>>
+
+REQ --> TAB : 按 DidId 查找
+TAB --> APP : ReadData 回调 / RTE S/R
+TAB --> DEM : Dem_GetEventStatus 等
+TAB --> NVM : DcmDspData 绑定 NvM 块
+note bottom of TAB
+  条目查不到或 DID 会话不符 → NRC 0x31
+  安全不过 → 0x33；条件不符 → 0x22
+  （22/2E 无子功能，永不回 0x7E）
+end note
+@enduml

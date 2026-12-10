@@ -1,0 +1,27 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 唤醒校验：真醒与假醒的分岔（SWS EcuM 标准链）
+autonumber
+participant "硬件/外设" as HW <<orange>>
+participant "CanIf/CanTrcv" as TRCV <<green>>
+participant "EcuM" as EM <<blue>>
+
+HW -> TRCV : 唤醒事件（CAN 显性沿/引脚沿）
+EM -> TRCV : EcuM_CheckWakeup -> CanIf_CheckWakeup
+TRCV -> EM : 确认唤醒源 -> EcuM_SetWakeupEvent(source)
+EM -> EM : 离开 Halt，恢复时钟\nEcuM_StartWakeupSources(启动验证定时器)
+note over EM
+  为什么必须有校验：
+  CAN 总线上的毛刺/非 NM 报文也会产生显性位，
+  不校验就会"整网被一帧噪声叫醒"
+end note
+alt 验证窗口内收到有效 NM 报文
+  EM -> TRCV : EcuM_CheckValidation -> CanIf_CheckValidation
+  TRCV -> EM : 校验通过：EcuM_ValidateWakeupEvent(source)
+  EM -> EM : 按"有效唤醒"走启动序列\n（NM 起网→BswM 裁决→RUN）
+else 窗口超时仍无有效报文
+  EM -> EM : 判定假醒（EcuMValidationTimeout 到期）
+  EM -> TRCV : EcuM_StopWakeupSources（关闭唤醒源与总线）
+  EM -> EM : 清理标志，调 EcuM_GoHalt() / EcuM_GoDownHaltPoll() 回睡
+end
+@enduml

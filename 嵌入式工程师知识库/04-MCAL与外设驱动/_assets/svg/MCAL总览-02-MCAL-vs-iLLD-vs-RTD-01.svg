@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="524" viewBox="0 0 1060 524" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+  <defs>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#E07B39"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1060" height="524" fill="#FFFFFF"/>
+  <text x="530" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#1F3A5F">地基与门面：厂商库在下、MCAL 在上（CDD 可旁路直取地基）</text>
+
+  <!-- Row 1: App / RTE / BSW Services -->
+  <rect x="24" y="60" width="712" height="68" rx="12" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.5"/>
+  <rect x="24" y="60" width="166" height="68" rx="12" fill="#E8EEF6" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="178" y="60" width="12" height="68" fill="#E8EEF6"/>
+  <line x1="190" y1="60" x2="190" y2="128" stroke="#AAB8CC" stroke-width="1.2"/>
+  <text x="107" y="90" text-anchor="middle" font-size="13" font-weight="bold" fill="#1F3A5F">应用 / RTE /</text>
+  <text x="107" y="110" text-anchor="middle" font-size="13" font-weight="bold" fill="#1F3A5F">BSW 服务层</text>
+
+  <rect x="210" y="70" width="508" height="48" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.8"/>
+  <text x="464" y="99" text-anchor="middle" font-size="14" font-weight="bold" fill="#5B3E96">SWC 与上层 BSW（只认 AUTOSAR 标准接口）</text>
+
+  <!-- Row 2: MCAL (Left) & CDD (Right) -->
+  <!-- MCAL Container -->
+  <rect x="24" y="164" width="388" height="96" rx="12" fill="#F4FBF2" stroke="#5B9A4D" stroke-width="1.6"/>
+  <rect x="24" y="164" width="166" height="96" rx="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+  <rect x="178" y="164" width="12" height="96" fill="#EAF4E4"/>
+  <line x1="190" y1="164" x2="190" y2="260" stroke="#5B9A4D" stroke-width="1.3"/>
+  <text x="107" y="206" text-anchor="middle" font-size="14" font-weight="bold" fill="#3F6F35">MCAL</text>
+  <text x="107" y="228" text-anchor="middle" font-size="12" fill="#3F6F35">标准门面层</text>
+
+  <rect x="206" y="176" width="192" height="72" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.7"/>
+  <text x="302" y="202" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#3F6F35">Port / Dio / Adc / Pwm / Spi</text>
+  <text x="302" y="224" text-anchor="middle" font-size="11.5" fill="#3F6F35">EB tresos 配置 + 厂商实现</text>
+
+  <!-- CDD Container -->
+  <rect x="434" y="164" width="302" height="96" rx="12" fill="#FFF9F2" stroke="#E07B39" stroke-width="1.6"/>
+  <rect x="434" y="164" width="106" height="96" rx="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+  <rect x="528" y="164" width="12" height="96" fill="#FDF0E3"/>
+  <line x1="540" y1="164" x2="540" y2="260" stroke="#E07B39" stroke-width="1.3"/>
+  <text x="487" y="206" text-anchor="middle" font-size="14" font-weight="bold" fill="#B3541E">CDD</text>
+  <text x="487" y="228" text-anchor="middle" font-size="12" fill="#B3541E">扩展点</text>
+
+  <rect x="554" y="176" width="168" height="72" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.7"/>
+  <text x="638" y="204" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#B3541E">复杂设备驱动</text>
+  <text x="638" y="226" text-anchor="middle" font-size="11.5" fill="#B3541E">标准未覆盖的功能</text>
+
+  <!-- Row 3: Vendor Toolbox (Foundation, on Right side under CDD) -->
+  <rect x="356" y="302" width="380" height="82" rx="12" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.5"/>
+  <rect x="356" y="302" width="116" height="82" rx="12" fill="#E8EEF6" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="460" y="302" width="12" height="82" fill="#E8EEF6"/>
+  <line x1="472" y1="302" x2="472" y2="384" stroke="#AAB8CC" stroke-width="1.2"/>
+  <text x="414" y="338" text-anchor="middle" font-size="13" font-weight="bold" fill="#1F3A5F">厂商工具箱</text>
+  <text x="414" y="359" text-anchor="middle" font-size="12" fill="#4A5A72">（地基）</text>
+
+  <rect x="486" y="316" width="110" height="54" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.7"/>
+  <text x="541" y="340" text-anchor="middle" font-size="13" font-weight="bold" fill="#2F4B6E">iLLD</text>
+  <text x="541" y="360" text-anchor="middle" font-size="11.5" fill="#2F4B6E">(TC377)</text>
+
+  <rect x="610" y="316" width="112" height="54" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.7"/>
+  <text x="666" y="340" text-anchor="middle" font-size="13" font-weight="bold" fill="#2F4B6E">RTD / SDK</text>
+  <text x="666" y="360" text-anchor="middle" font-size="11.5" fill="#2F4B6E">(S32K)</text>
+
+  <!-- Row 4: Hardware Registers -->
+  <rect x="24" y="432" width="712" height="60" rx="12" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.8"/>
+  <text x="380" y="468" text-anchor="middle" font-size="15" font-weight="bold" fill="#8A6100">芯片外设寄存器（TC377 / S32K 片上外设硬件）</text>
+
+  <!-- === CLEAN NON-CROSSING ARROWS === -->
+  <!-- UP -> MCAL -->
+  <line x1="302" y1="118" x2="302" y2="172" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text x="292" y="150" text-anchor="end" font-size="11.5" font-weight="bold" fill="#2F4B6E">调用标准 API</text>
+
+  <!-- CDD ..> UP (dashed upward) -->
+  <line x1="638" y1="176" x2="638" y2="122" stroke="#E07B39" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arr-orange)"/>
+  <text x="648" y="150" text-anchor="start" font-size="11.5" font-weight="bold" fill="#B3541E">经 RTE 提供接口</text>
+
+  <!-- MCAL -> HW (straight down on left clear lane x=302!) -->
+  <line x1="302" y1="248" x2="302" y2="428" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text x="292" y="346" text-anchor="end" font-size="11.5" font-weight="bold" fill="#3F6F35">操作寄存器 /</text>
+  <text x="292" y="364" text-anchor="end" font-size="11.5" font-weight="bold" fill="#3F6F35">封装底层驱动</text>
+
+  <!-- CDD -> iLLD & RTD -->
+  <polyline points="604,248 604,278 541,278 541,312" fill="none" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+  <polyline points="666,248 666,312" fill="none" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+
+  <!-- iLLD -> HW & RTD -> HW -->
+  <line x1="541" y1="370" x2="541" y2="428" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+  <line x1="666" y1="370" x2="666" y2="428" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+
+  <!-- Right-side Note Card -->
+  <rect x="760" y="60" width="276" height="432" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.5"/>
+  <rect x="760" y="60" width="276" height="40" rx="14" fill="#E8EEF6" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="760" y="88" width="276" height="12" fill="#E8EEF6"/>
+  <line x1="760" y1="100" x2="1036" y2="100" stroke="#AAB8CC" stroke-width="1.2"/>
+  <text x="898" y="86" text-anchor="middle" font-size="14" font-weight="bold" fill="#1F3A5F">平台依赖关系差异</text>
+
+  <rect x="778" y="122" width="240" height="106" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+  <text x="898" y="148" text-anchor="middle" font-size="13" font-weight="bold" fill="#2F4B6E">NXP S32K3 平台</text>
+  <text x="898" y="172" text-anchor="middle" font-size="12" fill="#3D4E66">MCAL 构建于 RTD 底层 IP</text>
+  <text x="898" y="192" text-anchor="middle" font-size="12" fill="#3D4E66">驱动之上（高阶 API 封装）</text>
+  <text x="898" y="212" text-anchor="middle" font-size="11.5" fill="#4A5A72">同一套 RTD 可配 AUTOSAR / 非 AUTOSAR</text>
+
+  <rect x="778" y="246" width="240" height="106" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+  <text x="898" y="272" text-anchor="middle" font-size="13" font-weight="bold" fill="#3F6F35">Infineon TC377 平台</text>
+  <text x="898" y="296" text-anchor="middle" font-size="12" fill="#3D4E66">英飞凌 MCAL 与 iLLD 同厂</text>
+  <text x="898" y="316" text-anchor="middle" font-size="12" fill="#3D4E66">同设计思路，但实现相互独立</text>
+  <text x="898" y="336" text-anchor="middle" font-size="11.5" fill="#4A5A72">MCAL 独立认证，不直接依赖 iLLD</text>
+
+  <rect x="778" y="370" width="240" height="102" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+  <text x="898" y="396" text-anchor="middle" font-size="13" font-weight="bold" fill="#B3541E">工程选型红线</text>
+  <text x="898" y="420" text-anchor="middle" font-size="12" fill="#3D4E66">标准外设优先走 MCAL 门面；</text>
+  <text x="898" y="440" text-anchor="middle" font-size="12" fill="#3D4E66">仅特殊外设或极低延迟路径，</text>
+  <text x="898" y="460" text-anchor="middle" font-size="12" fill="#B3541E">才由 CDD 旁路调用 iLLD/RTD</text>
+</svg>

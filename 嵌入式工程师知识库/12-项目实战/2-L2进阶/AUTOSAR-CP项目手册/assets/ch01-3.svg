@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="800" viewBox="0 0 1500 800" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#5A6B84"/></marker></defs>
+<rect x="0" y="0" width="1500" height="800" fill="#FFFFFF"/>
+<text x="750" y="28" text-anchor="middle" font-size="24" font-weight="bold" fill="#1F3A5F">开发工具链全景图</text>
+<rect x="60" y="70" width="310" height="430" rx="10" fill="#F5F8FC" stroke="#B9C6DA" stroke-width="1.5"/>
+<text x="76" y="96" font-size="18" font-weight="bold" fill="#2F4B6E">【输入文件】</text>
+<rect x="80" y="120" width="270" height="90" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+<text x="215" y="142" text-anchor="middle" font-size="18" font-weight="bold" fill="#2F4B6E">CANdb++</text>
+<text x="215" y="171" text-anchor="middle" font-size="16" fill="#41546E">编辑 / 检查 DBC</text>
+<text x="215" y="198" text-anchor="middle" font-size="16" fill="#41546E">（通信矩阵数据库）</text>
+<rect x="80" y="232" width="270" height="90" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+<text x="215" y="254" text-anchor="middle" font-size="18" font-weight="bold" fill="#2F4B6E">CANdelaStudio</text>
+<text x="215" y="283" text-anchor="middle" font-size="16" fill="#41546E">编辑 CDD</text>
+<text x="215" y="310" text-anchor="middle" font-size="16" fill="#41546E">（DID / DTC / 服务定义）</text>
+<rect x="80" y="344" width="270" height="90" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+<text x="215" y="380" text-anchor="middle" font-size="18" font-weight="bold" fill="#2F4B6E">ARXML 文件</text>
+<text x="215" y="409" text-anchor="middle" font-size="16" fill="#41546E">系统描述 / 端口接口定义</text>
+<rect x="60" y="530" width="310" height="210" rx="10" fill="#F5F8FC" stroke="#B9C6DA" stroke-width="1.5"/>
+<text x="76" y="556" font-size="18" font-weight="bold" fill="#2F4B6E">【基础软件包】</text>
+<rect x="80" y="578" width="270" height="72" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+<text x="215" y="605" text-anchor="middle" font-size="18" font-weight="bold" fill="#2F4B6E">Vector SIP</text>
+<text x="215" y="634" text-anchor="middle" font-size="16" fill="#41546E">MICROSAR 静态代码</text>
+<rect x="80" y="664" width="270" height="60" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+<text x="215" y="685" text-anchor="middle" font-size="18" font-weight="bold" fill="#2F4B6E">Infineon MCAL 包</text>
+<text x="215" y="714" text-anchor="middle" font-size="16" fill="#41546E">Adc / Port / Spi / Can…</text>
+<rect x="460" y="70" width="380" height="670" rx="10" fill="#F5F8FC" stroke="#B9C6DA" stroke-width="1.5"/>
+<text x="476" y="96" font-size="18" font-weight="bold" fill="#2F4B6E">【配置生成】</text>
+<rect x="480" y="120" width="340" height="100" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+<text x="650" y="147" text-anchor="middle" font-size="18" font-weight="bold" fill="#B3541E">DaVinci Configurator</text>
+<text x="650" y="176" text-anchor="middle" font-size="16" fill="#7A4A22">配置全部 BSW 模块参数</text>
+<text x="650" y="203" text-anchor="middle" font-size="16" fill="#7A4A22">生成 BSW 配置代码</text>
+<rect x="480" y="250" width="340" height="100" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+<text x="650" y="277" text-anchor="middle" font-size="18" font-weight="bold" fill="#B3541E">DaVinci Developer</text>
+<text x="650" y="306" text-anchor="middle" font-size="16" fill="#7A4A22">设计 SWC 端口 / 接口</text>
+<text x="650" y="333" text-anchor="middle" font-size="16" fill="#7A4A22">Runnable→Task 映射</text>
+<rect x="480" y="380" width="340" height="92" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+<text x="650" y="403" text-anchor="middle" font-size="18" font-weight="bold" fill="#B3541E">EB tresos</text>
+<text x="650" y="432" text-anchor="middle" font-size="16" fill="#7A4A22">配置英飞凌 MCAL</text>
+<text x="650" y="459" text-anchor="middle" font-size="16" fill="#7A4A22">生成 MCAL 代码</text>
+<rect x="920" y="70" width="520" height="470" rx="10" fill="#F5F8FC" stroke="#B9C6DA" stroke-width="1.5"/>
+<text x="936" y="96" font-size="18" font-weight="bold" fill="#2F4B6E">【编译 / 调试】</text>
+<rect x="940" y="118" width="480" height="76" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+<text x="1180" y="147" text-anchor="middle" font-size="18" font-weight="bold" fill="#3F6F35">HighTec 编译器</text>
+<text x="1180" y="176" text-anchor="middle" font-size="16" fill="#4A6B3F">自写编译脚本调用，生成 Hex / ELF</text>
+<rect x="940" y="208" width="480" height="76" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+<text x="1180" y="237" text-anchor="middle" font-size="18" font-weight="bold" fill="#3F6F35">Lauterbach Trace32</text>
+<text x="1180" y="266" text-anchor="middle" font-size="16" fill="#4A6B3F">JTAG 硬件调试：内存 / 断点 / BMHD 改写</text>
+<rect x="940" y="298" width="480" height="76" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+<text x="1180" y="327" text-anchor="middle" font-size="18" font-weight="bold" fill="#3F6F35">UDE Debugger</text>
+<text x="1180" y="356" text-anchor="middle" font-size="16" fill="#4A6B3F">JTAG 调试器（与 Trace32 同类，二选一）</text>
+<rect x="940" y="388" width="480" height="76" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+<text x="1180" y="417" text-anchor="middle" font-size="18" font-weight="bold" fill="#3F6F35">CANoe</text>
+<text x="1180" y="446" text-anchor="middle" font-size="16" fill="#4A6B3F">总线仿真与测试：剩余总线仿真 · 诊断控制台</text>
+<rect x="920" y="570" width="520" height="170" rx="10" fill="#F5F8FC" stroke="#B9C6DA" stroke-width="1.5"/>
+<text x="936" y="596" font-size="18" font-weight="bold" fill="#2F4B6E">【标定测量】</text>
+<rect x="940" y="622" width="480" height="90" rx="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+<text x="1180" y="644" text-anchor="middle" font-size="18" font-weight="bold" fill="#5B3E96">CANape</text>
+<text x="1180" y="673" text-anchor="middle" font-size="16" fill="#52416E">XCP 标定 / DAQ 测量</text>
+<text x="1180" y="700" text-anchor="middle" font-size="16" fill="#52416E">地址文件：A2L + ELF</text>
+<polyline points="350,165 480,165" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="368" y="156" text-anchor="start" font-size="16" fill="#3D4E66">DBC</text>
+<polyline points="350,277 415,277 415,170 480,170" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="368" y="268" text-anchor="start" font-size="16" fill="#3D4E66">CDD</text>
+<polyline points="350,389 415,389 415,300 480,300" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="368" y="380" text-anchor="start" font-size="16" fill="#3D4E66">ARXML</text>
+<polyline points="350,694 448,694 448,426 480,426" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="364" y="684" text-anchor="start" font-size="16" fill="#3D4E66">MCAL 包</text>
+<polyline points="840,140 940,140" fill="none" stroke="#C46A1B" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="848" y="130" text-anchor="start" font-size="16" fill="#B3541E">配置代码</text>
+<polyline points="370,635 430,635 430,772 890,772 890,172 940,172" fill="none" stroke="#2F4B6E" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="450" y="760" text-anchor="start" font-size="16" fill="#2F4B6E">SIP 静态代码和 MCAL 静态代码</text>
+</svg>

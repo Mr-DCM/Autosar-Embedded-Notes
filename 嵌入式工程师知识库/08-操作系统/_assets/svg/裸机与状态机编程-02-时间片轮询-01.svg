@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="560" viewBox="0 0 1060 560" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5B9A4D"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1060" height="560" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="530" y="36" text-anchor="middle" font-size="18" font-weight="bold" fill="#1F3A5F">时间片轮询：中断打拍、表格记账、主循环异步消费</text>
+  <text x="530" y="58" text-anchor="middle" font-size="12.5" fill="#4A5A72">两个完全独立的执行上下文（前台硬件中断 vs 后台主循环），仅通过共享软定时器表的 volatile 标志位解耦通信</text>
+
+  <!-- LEFT CONTEXT: 定时器 ISR -->
+  <rect x="26" y="78" width="356" height="412" rx="14" fill="#F7F9FC" stroke="#E07B39" stroke-width="1.8"/>
+  <rect x="26" y="78" width="356" height="44" rx="14" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.8"/>
+  <rect x="26" y="108" width="356" height="14" fill="#FDF0E3"/>
+  <line x1="26" y1="122" x2="382" y2="122" stroke="#E07B39" stroke-width="1.4"/>
+  <text x="204" y="105" text-anchor="middle" font-size="14" font-weight="bold" fill="#B3541E">前台：定时器 ISR（每 1ms 硬件抢占）</text>
+
+  <!-- ISR Step 1 -->
+  <rect x="54" y="140" width="300" height="46" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+  <text x="204" y="160" text-anchor="middle" font-size="13" font-weight="bold" fill="#B3541E">硬件定时中断触发（SysTick / TIM）</text>
+  <text x="204" y="177" text-anchor="middle" font-size="11" fill="#4A5A72">遍历软定时器表 TimerTable[0..N-1]</text>
+
+  <line x1="204" y1="186" x2="204" y2="206" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- ISR Diamond Decision -->
+  <polygon points="204,210 342,250 204,290 66,250" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="204" y="246" text-anchor="middle" font-size="12" font-weight="bold" fill="#8A6100">该项启用 且</text>
+  <text x="204" y="263" text-anchor="middle" font-size="12" font-weight="bold" fill="#8A6100">--cnt == 0 ?</text>
+
+  <!-- Yes branch (right/down) -->
+  <path d="M 272 270 L 272 324" fill="none" stroke="#E07B39" stroke-width="1.6" marker-end="url(#arr-orange)"/>
+  <text x="286" y="302" font-size="11.5" font-weight="bold" fill="#B3541E">是</text>
+
+  <rect x="204" y="328" width="160" height="62" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+  <text x="284" y="352" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#B3541E">置标志 flag = 1</text>
+  <text x="284" y="372" text-anchor="middle" font-size="11" fill="#3D4E66">cnt 重载为 period</text>
+
+  <!-- No branch (left/down) -->
+  <path d="M 136 270 L 116 270 L 116 324" fill="none" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="102" y="302" font-size="11.5" font-weight="bold" fill="#4A5A72">否</text>
+
+  <rect x="44" y="328" width="144" height="62" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+  <text x="116" y="356" text-anchor="middle" font-size="12" font-weight="bold" fill="#2F4B6E">跳过当前项</text>
+  <text x="116" y="374" text-anchor="middle" font-size="11" fill="#4A5A72">继续下一条目</text>
+
+  <!-- Merge to ISR Exit -->
+  <path d="M 116 390 L 116 410 L 204 410 L 204 426" fill="none" stroke="#5A6B84" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M 284 390 L 284 410 L 204 410" fill="none" stroke="#5A6B84" stroke-width="1.5"/>
+
+  <rect x="74" y="430" width="260" height="44" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+  <text x="204" y="451" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#5B3E96">快速退出中断（IRET）</text>
+  <text x="204" y="467" text-anchor="middle" font-size="10.8" fill="#5B3E96">绝不在 ISR 内执行耗时任务体！</text>
+
+  <!-- CENTER BRIDGE: 共享软定时器表 -->
+  <rect x="426" y="152" width="208" height="262" rx="14" fill="#FFF2CC" stroke="#BF9000" stroke-width="2"/>
+  <text x="530" y="182" text-anchor="middle" font-size="14" font-weight="bold" fill="#8A6100">共享软定时器表</text>
+  <text x="530" y="201" text-anchor="middle" font-size="11.5" fill="#8A6100">TimerTable[] (RAM)</text>
+
+  <!-- Table preview rows -->
+  <rect x="438" y="216" width="184" height="36" rx="6" fill="#FFFFFF" stroke="#BF9000" stroke-width="1.1"/>
+  <text x="530" y="232" text-anchor="middle" font-size="11.2" font-weight="bold" fill="#2F4B6E">Task_10ms : period=10</text>
+  <text x="530" y="246" text-anchor="middle" font-size="10.5" fill="#4A5A72">cnt | volatile flag | fn()</text>
+
+  <rect x="438" y="260" width="184" height="36" rx="6" fill="#FFFFFF" stroke="#BF9000" stroke-width="1.1"/>
+  <text x="530" y="276" text-anchor="middle" font-size="11.2" font-weight="bold" fill="#2F4B6E">Task_50ms : period=50</text>
+  <text x="530" y="290" text-anchor="middle" font-size="10.5" fill="#4A5A72">cnt | volatile flag | fn()</text>
+
+  <rect x="438" y="304" width="184" height="36" rx="6" fill="#FFFFFF" stroke="#BF9000" stroke-width="1.1"/>
+  <text x="530" y="320" text-anchor="middle" font-size="11.2" font-weight="bold" fill="#2F4B6E">Task_100ms : period=100</text>
+  <text x="530" y="334" text-anchor="middle" font-size="10.5" fill="#4A5A72">cnt | volatile flag | fn()</text>
+
+  <rect x="438" y="352" width="184" height="46" rx="8" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.2"/>
+  <text x="530" y="372" text-anchor="middle" font-size="11.2" font-weight="bold" fill="#A12F2B">flag 必加 volatile 修饰</text>
+  <text x="530" y="389" text-anchor="middle" font-size="10.2" fill="#A12F2B">防止编译器优化缓存到寄存器</text>
+
+  <!-- Data flow arrows connecting ISR -> Table -> Main Loop -->
+  <path d="M 364 359 L 422 359" fill="none" stroke="#E07B39" stroke-width="2.2" marker-end="url(#arr-orange)"/>
+  <rect x="366" y="336" width="54" height="17" rx="4" fill="#FFFFFF"/>
+  <text x="393" y="348" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#B3541E">写 flag=1</text>
+
+  <path d="M 634 250 L 674 250" fill="none" stroke="#5B9A4D" stroke-width="2.2" marker-end="url(#arr-green)"/>
+  <text x="654" y="238" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#3F6F35">读/清</text>
+
+  <!-- RIGHT CONTEXT: 主循环 while(1) -->
+  <rect x="678" y="78" width="356" height="412" rx="14" fill="#F7F9FC" stroke="#5B9A4D" stroke-width="1.8"/>
+  <rect x="678" y="78" width="356" height="44" rx="14" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.8"/>
+  <rect x="678" y="108" width="356" height="14" fill="#EAF4E4"/>
+  <line x1="678" y1="122" x2="1034" y2="122" stroke="#5B9A4D" stroke-width="1.4"/>
+  <text x="856" y="105" text-anchor="middle" font-size="14" font-weight="bold" fill="#3F6F35">后台：主循环 while(1)（持续轮询）</text>
+
+  <!-- Main Step 1 -->
+  <rect x="706" y="140" width="300" height="46" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+  <text x="856" y="160" text-anchor="middle" font-size="13" font-weight="bold" fill="#3F6F35">依次扫描软定时器表</text>
+  <text x="856" y="177" text-anchor="middle" font-size="11" fill="#4A5A72">查询每行任务的就绪标志 flag</text>
+
+  <line x1="856" y1="186" x2="856" y2="206" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- Main Diamond Decision -->
+  <polygon points="856,210 992,250 856,290 720,250" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="856" y="246" text-anchor="middle" font-size="12" font-weight="bold" fill="#8A6100">某行任务</text>
+  <text x="856" y="263" text-anchor="middle" font-size="12" font-weight="bold" fill="#8A6100">flag == 1 ?</text>
+
+  <!-- Yes branch (left/down) -->
+  <path d="M 786 270 L 772 270 L 772 324" fill="none" stroke="#5B9A4D" stroke-width="1.6" marker-end="url(#arr-green)"/>
+  <text x="758" y="302" font-size="11.5" font-weight="bold" fill="#3F6F35">是</text>
+
+  <rect x="694" y="328" width="156" height="62" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+  <text x="772" y="352" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#3F6F35">清标志 flag = 0</text>
+  <text x="772" y="372" text-anchor="middle" font-size="11" fill="#3D4E66">调用该行任务体 fn()</text>
+
+  <!-- No branch (right/down) -->
+  <path d="M 926 270 L 942 270 L 942 324" fill="none" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="954" y="302" font-size="11.5" font-weight="bold" fill="#4A5A72">否</text>
+
+  <rect x="862" y="328" width="156" height="62" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+  <text x="940" y="352" text-anchor="middle" font-size="12" font-weight="bold" fill="#2F4B6E">处理非周期杂活</text>
+  <text x="940" y="372" text-anchor="middle" font-size="11" fill="#4A5A72">按键扫描 / 喂狗 / 低功耗</text>
+
+  <!-- Loop back inside while(1) -->
+  <path d="M 772 390 L 772 414 L 856 414 L 856 432" fill="none" stroke="#5A6B84" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M 940 390 L 940 414 L 856 414" fill="none" stroke="#5A6B84" stroke-width="1.5"/>
+
+  <rect x="726" y="436" width="260" height="38" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <text x="856" y="460" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#2F4B6E">回到 while(1) 顶部，永不退出</text>
+
+  <!-- Curved loop-back arrow along right edge of while(1) -->
+  <path d="M 986 455 L 1022 455 L 1022 163 L 1009 163" fill="none" stroke="#5B9A4D" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arr-green)"/>
+
+  <!-- Footer Summary -->
+  <rect x="26" y="506" width="1008" height="40" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.3"/>
+  <text x="530" y="531" text-anchor="middle" font-size="12.5" fill="#2F4B6E">
+    设计约束：所有任务体在主循环中“顺序非抢占”执行，因此任意单个任务体耗时必须远小于最小时间片周期，避免阻塞后续任务准点响应
+  </text>
+</svg>

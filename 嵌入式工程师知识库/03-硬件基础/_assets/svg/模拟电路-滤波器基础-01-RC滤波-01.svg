@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="525" viewBox="0 0 1080 525">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4A78B8"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1080" height="525" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="540" y="34" text-anchor="middle" class="title">一阶 RC 滤波器：低通/高通电路拓扑、−20 dB/dec 频域滚降与时域阶跃响应</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle">截止频率 fc = 1/(2πRC) 与时间常数 τ = RC 互为倒数关系（fc = 1/(2πτ)）· 滤波越狠，阶跃越慢</text>
+
+  <!-- ==================== TOP LEFT: CIRCUIT TOPOLOGIES ==================== -->
+  <rect x="24" y="72" width="494" height="232" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="84" width="268" height="24" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="174" y="100" text-anchor="middle" class="label-blue">① 一阶 RC 低通（LPF）vs 高通（HPF）</text>
+
+  <!-- Sub-card 1: LPF -->
+  <rect x="40" y="118" width="234" height="172" rx="10" ry="10" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.3"/>
+  <text x="157" y="138" text-anchor="middle" class="label-blue">低通 LPF（通低频、阻高频）</text>
+  <!-- Vin -> R -> Vout -->
+  <text x="64" y="176" text-anchor="middle" class="label-orange" style="font-size:11px;">Vin</text>
+  <line x1="78" y1="172" x2="100" y2="172" stroke="#E07B39" stroke-width="2.2"/>
+  <rect x="100" y="161" width="52" height="22" rx="4" ry="4" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="126" y="176" text-anchor="middle" class="label-yellow" style="font-size:11px;">R</text>
+  <line x1="152" y1="172" x2="216" y2="172" stroke="#4A78B8" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <text x="244" y="176" text-anchor="middle" class="label-blue" style="font-size:11px;">Vout</text>
+  <!-- C to GND -->
+  <circle cx="182" cy="172" r="3.8" fill="#7B5FB5"/>
+  <line x1="182" y1="172" x2="182" y2="202" stroke="#7B5FB5" stroke-width="2.0"/>
+  <line x1="168" y1="202" x2="196" y2="202" stroke="#7B5FB5" stroke-width="2.4"/>
+  <line x1="168" y1="210" x2="196" y2="210" stroke="#7B5FB5" stroke-width="2.4"/>
+  <line x1="182" y1="210" x2="182" y2="234" stroke="#5A6B84" stroke-width="1.8"/>
+  <line x1="170" y1="234" x2="194" y2="234" stroke="#5A6B84" stroke-width="1.8"/>
+  <line x1="174" y1="239" x2="190" y2="239" stroke="#5A6B84" stroke-width="1.5"/>
+  <line x1="178" y1="244" x2="186" y2="244" stroke="#5A6B84" stroke-width="1.2"/>
+  <text x="204" y="210" text-anchor="start" class="label-purple" style="font-size:11px;">C</text>
+  <text x="157" y="268" text-anchor="middle" class="small">高频经 C 对地旁路</text>
+  <text x="157" y="282" text-anchor="middle" class="small-muted">抗混叠 / 去耦 / 毛刺滤波</text>
+
+  <!-- Sub-card 2: HPF -->
+  <rect x="284" y="118" width="218" height="172" rx="10" ry="10" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.3"/>
+  <text x="393" y="138" text-anchor="middle" class="label-green">高通 HPF（隔直流、通交流）</text>
+  <!-- Vin -> C -> Vout -->
+  <text x="308" y="176" text-anchor="middle" class="label-orange" style="font-size:11px;">Vin</text>
+  <line x1="322" y1="172" x2="352" y2="172" stroke="#E07B39" stroke-width="2.2"/>
+  <line x1="352" y1="158" x2="352" y2="186" stroke="#7B5FB5" stroke-width="2.4"/>
+  <line x1="360" y1="158" x2="360" y2="186" stroke="#7B5FB5" stroke-width="2.4"/>
+  <text x="356" y="153" text-anchor="middle" class="label-purple" style="font-size:10.5px;">C</text>
+  <line x1="360" y1="172" x2="444" y2="172" stroke="#4A78B8" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <text x="472" y="176" text-anchor="middle" class="label-blue" style="font-size:11px;">Vout</text>
+  <!-- R to GND -->
+  <circle cx="404" cy="172" r="3.8" fill="#BF9000"/>
+  <line x1="404" y1="172" x2="404" y2="190" stroke="#BF9000" stroke-width="2.0"/>
+  <rect x="392" y="190" width="24" height="36" rx="4" ry="4" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="404" y="212" text-anchor="middle" class="label-yellow" style="font-size:11px;">R</text>
+  <line x1="404" y1="226" x2="404" y2="238" stroke="#5A6B84" stroke-width="1.8"/>
+  <line x1="392" y1="238" x2="416" y2="238" stroke="#5A6B84" stroke-width="1.8"/>
+  <line x1="396" y1="243" x2="412" y2="243" stroke="#5A6B84" stroke-width="1.5"/>
+  <line x1="400" y1="248" x2="408" y2="248" stroke="#5A6B84" stroke-width="1.2"/>
+  <text x="393" y="268" text-anchor="middle" class="small">R、C 对调 · fc 公式相同</text>
+  <text x="393" y="282" text-anchor="middle" class="small-muted">去直流偏置 / 交流耦合</text>
+
+  <!-- ==================== TOP RIGHT: BODE MAGNITUDE PLOT ==================== -->
+  <rect x="534" y="72" width="522" height="232" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="550" y="84" width="332" height="24" rx="12" ry="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.2"/>
+  <text x="716" y="100" text-anchor="middle" class="label-purple">② 频域幅频响应（|H(f)| = 1/√(1+(f/fc)²)）</text>
+
+  <rect x="550" y="118" width="490" height="172" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- Bode Axes: x=612..1000 (4 decades: 0.1fc=612, fc=712, 10fc=812, 100fc=912, 1000fc=992), y: 0dB=146, -20dB=192, -40dB=238 -->
+  <line x1="612" y1="254" x2="1008" y2="254" stroke="#5A6B84" stroke-width="1.5"/>
+  <line x1="612" y1="254" x2="612" y2="132" stroke="#5A6B84" stroke-width="1.5"/>
+  <!-- Gridlines -->
+  <g stroke="#E2E8F0" stroke-width="1.0" stroke-dasharray="3,2">
+    <line x1="612" y1="146" x2="1000" y2="146"/>
+    <line x1="612" y1="192" x2="1000" y2="192"/>
+    <line x1="612" y1="238" x2="1000" y2="238"/>
+    <line x1="712" y1="138" x2="712" y2="254"/>
+    <line x1="812" y1="138" x2="812" y2="254"/>
+    <line x1="912" y1="138" x2="912" y2="254"/>
+  </g>
+  <!-- Y Labels -->
+  <text x="606" y="150" text-anchor="end" class="small">0 dB</text>
+  <text x="606" y="196" text-anchor="end" class="small">−20 dB</text>
+  <text x="606" y="242" text-anchor="end" class="small">−40 dB</text>
+  <!-- X Labels -->
+  <text x="612" y="269" text-anchor="middle" class="small-muted">0.1 fc</text>
+  <text x="712" y="269" text-anchor="middle" class="label-purple" style="font-size:11px;">fc</text>
+  <text x="812" y="269" text-anchor="middle" class="small">10 fc</text>
+  <text x="912" y="269" text-anchor="middle" class="small">100 fc</text>
+  <text x="996" y="269" text-anchor="end" class="small-muted">log f</text>
+
+  <!-- Asymptote Dashed -->
+  <polyline points="612,146 712,146 912,238 946,254" fill="none" stroke="#AAB8CC" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <!-- Smooth Actual 1st-Order Curve: at fc (712), -3.01dB -> y = 146 + 3.01/20*46 = 152.9 -->
+  <path d="M 612 146.2 C 662 146.5, 690 148.5, 712 153 C 742 160, 775 175, 812 192.2 L 912 238 L 946 254" fill="none" stroke="#7B5FB5" stroke-width="2.8"/>
+
+  <!-- -3dB Point -->
+  <circle cx="712" cy="153" r="4.5" fill="#D9534F"/>
+  <rect x="722" y="128" width="152" height="24" rx="6" ry="6" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.1"/>
+  <text x="798" y="144" text-anchor="middle" class="label-red" style="font-size:10.5px;">−3 dB 点（幅度 0.707）</text>
+
+  <!-- 10fc & 100fc Points -->
+  <circle cx="812" cy="192" r="4" fill="#7B5FB5"/>
+  <text x="822" y="186" text-anchor="start" class="label-purple" style="font-size:10.5px;">−20 dB/dec（幅度 ×1/10）</text>
+  <circle cx="912" cy="238" r="4" fill="#7B5FB5"/>
+  <text x="920" y="232" text-anchor="start" class="small">−40 dB（×1/100）</text>
+
+  <!-- Passband annotation -->
+  <text x="662" y="176" text-anchor="middle" class="label-green" style="font-size:10.5px;">通带</text>
+  <text x="662" y="190" text-anchor="middle" class="small-muted">0.1fc 衰减&lt;0.5%</text>
+
+  <!-- ==================== BOTTOM PANEL: STEP RESPONSE & HW vs SW ==================== -->
+  <rect x="24" y="320" width="1032" height="186" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="332" width="406" height="24" rx="12" ry="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="243" y="348" text-anchor="middle" class="label-green">③ 时域阶跃响应（τ = RC，例 1 kΩ + 100 nF → τ = 100 µs）</text>
+
+  <!-- Left: Step Curve -->
+  <rect x="40" y="366" width="510" height="126" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <!-- Axes: x=92..502 (0..5τ -> 82px per τ), y: 0%=464, 100%=384 (height=80) -->
+  <line x1="92" y1="464" x2="520" y2="464" stroke="#5A6B84" stroke-width="1.5"/>
+  <line x1="92" y1="464" x2="92" y2="376" stroke="#5A6B84" stroke-width="1.5"/>
+  <line x1="92" y1="384" x2="516" y2="384" stroke="#5B9A4D" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="86" y="388" text-anchor="end" class="small">100%</text>
+  <text x="86" y="428" text-anchor="end" class="small-muted">50%</text>
+  <text x="86" y="468" text-anchor="end" class="small-muted">0</text>
+  <!-- Exact Curve 1-exp(-t/τ): 0:(92,464), 0.69:(148.6,424), 1:(174,413.4), 2.2:(272.4,392), 4.6:(469.2,384.8), 5:(502,384.5) -->
+  <path d="M 92 464 C 118 442, 134 431, 149 424 C 160 419, 166 416, 174 413 C 210 400, 240 394, 272 392 C 340 387, 410 385, 469 384.8 L 512 384.5" fill="none" stroke="#5B9A4D" stroke-width="2.6"/>
+
+  <!-- 0.69τ (50%) -->
+  <line x1="149" y1="424" x2="149" y2="464" stroke="#E07B39" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <circle cx="149" cy="424" r="3.8" fill="#E07B39"/>
+  <text x="149" y="479" text-anchor="middle" class="label-orange" style="font-size:10px;">0.69τ</text>
+  <text x="155" y="438" text-anchor="start" class="label-orange" style="font-size:10px;">50% 阈值延迟</text>
+
+  <!-- 2.2τ (10%->90%) -->
+  <line x1="272" y1="392" x2="272" y2="464" stroke="#4A78B8" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <circle cx="272" cy="392" r="3.8" fill="#4A78B8"/>
+  <text x="272" y="479" text-anchor="middle" class="label-blue" style="font-size:10px;">2.2τ</text>
+  <text x="278" y="410" text-anchor="start" class="label-blue" style="font-size:10px;">10%→90% 上升 tr</text>
+
+  <!-- 4.6τ (99%) -->
+  <line x1="469" y1="385" x2="469" y2="464" stroke="#5B9A4D" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <circle cx="469" cy="385" r="3.8" fill="#5B9A4D"/>
+  <text x="469" y="479" text-anchor="middle" class="label-green" style="font-size:10px;">4.6τ (99%)</text>
+
+  <!-- Right: HW RC vs SW Filter Golden Division -->
+  <rect x="568" y="366" width="472" height="126" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="584" y="388" class="label-blue">硬件 RC vs 软件滤波分工口诀</text>
+  <rect x="584" y="398" width="440" height="38" rx="8" ry="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.2"/>
+  <text x="598" y="415" class="label-orange" style="font-size:11px;">ADC 之前交硬件 RC（防不可逆混叠、滤 EMI/毛刺、防 ADC 削顶）</text>
+  <text x="598" y="430" class="small-muted">混叠发生在采样瞬间，进入数字域后任何软件算法均无法还原</text>
+
+  <rect x="584" y="444" width="440" height="38" rx="8" ry="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="598" y="461" class="label-blue" style="font-size:11px;">ADC 之后交软件滤波（均值 / Q4 定点 IIR 压量化抖动与坏点）</text>
+  <text x="598" y="476" class="small-muted">参数可 OTA 调整，但须先做原始值饱和诊断再进滤波窗口</text>
+</svg>

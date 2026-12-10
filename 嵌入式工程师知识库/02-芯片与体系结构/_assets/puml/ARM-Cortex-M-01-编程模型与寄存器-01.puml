@@ -1,0 +1,13 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title Cortex-M 异常进入/返回时 MSP/PSP 的选择规则
+
+start
+:Thread 模式运行，SP 由 CONTROL.SPSEL 选\n(0=MSP 裸机默认 / 1=PSP RTOS 任务);
+:异常触发，硬件先向当前活跃栈（MSP 或 PSP）\n压入 8 字基本帧（若用 FPU 则压扩展帧）;
+:硬件进入 Handler 模式，切换 SP 为 MSP\n并置 LR ← EXC_RETURN（bit2 记录来源栈）;
+:执行 ISR，全程使用 MSP;
+:bx lr（EXC_RETURN 在 LR）;
+:硬件按 bit3 选模式、bit2 选栈、bit4 选帧长出栈;
+stop
+@enduml

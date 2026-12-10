@@ -1,0 +1,19 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title Unity 嵌入式 C 单元测试决策与执行流
+start
+:拿到一个要测的 C 模块\n（CDD 逻辑 / BSW 包装层 / 算法函数）;
+if (逻辑与硬件可分离？) then (是)
+  :宿主机测试（Host PC）\n用 Unity + stub 替身;
+  if (依赖都是函数级调用？) then (是)
+    :链接期打桩：\n测试目录提供同名 stub 覆盖真实驱动;
+  else (直接摸寄存器 / 寄存器宏)
+    :先做硬件抽象改造：\n寄存器访问收进 IoHwAb / Port 层再测上层;
+  endif
+  :写用例 → 跑 → 红 / 绿\n结果落 CI;
+else (强硬件绑定)
+  :目标机测试\n（Unity 跑在目标板上，串口 / RTT 出结果）;
+endif
+:边界值 / 等价类用例补齐;
+stop
+@enduml

@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="450" viewBox="0 0 1100 450">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+      .pill { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; font-weight: 700; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1100" height="450" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="550" y="34" text-anchor="middle" class="title">TASKING 编译流水线：一个 cctc 驱动串起编译与链接</text>
+  <text x="550" y="54" text-anchor="middle" class="subtitle">从 .c 源码到 .elf / .map / .hex 的全流程数据流，.lsl 链接脚本与运行库在链接期完成内存拼装</text>
+
+  <!-- Main Workspace Frame -->
+  <rect x="24" y="72" width="1052" height="292" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- Stage 1: C Source Files -->
+  <rect x="40" y="102" width="142" height="114" rx="11" ry="11" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <text x="111" y="134" text-anchor="middle" class="label-blue">a.c / b.c</text>
+  <text x="111" y="158" text-anchor="middle" class="body">应用与 BSW 源码</text>
+  <text x="111" y="180" text-anchor="middle" class="muted">（含生成配置代码）</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="182" y1="159" x2="228" y2="159" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text x="205" y="147" text-anchor="middle" class="pill" fill="#2F4B6E">按依赖</text>
+  <text x="205" y="176" text-anchor="middle" class="muted">逐个编译</text>
+
+  <!-- Stage 2: cctc Compiler Driver -->
+  <rect x="236" y="102" width="166" height="114" rx="11" ry="11" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <text x="319" y="130" text-anchor="middle" class="label-purple">cctc 编译器驱动</text>
+  <text x="319" y="154" text-anchor="middle" class="body">语法检查 + 优化 + 诊断</text>
+  <text x="319" y="176" text-anchor="middle" class="muted">内部串行 .c → .src → .o</text>
+  <text x="319" y="196" text-anchor="middle" class="muted">支持 TriCore 多核优化</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="402" y1="159" x2="430" y2="159" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- Stage 3: Object Files -->
+  <rect x="438" y="102" width="120" height="114" rx="11" ry="11" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <text x="498" y="134" text-anchor="middle" class="label-blue">a.o / b.o</text>
+  <text x="498" y="158" text-anchor="middle" class="body">ELF 目标文件</text>
+  <text x="498" y="180" text-anchor="middle" class="muted">尚未确定绝对地址</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="558" y1="159" x2="606" y2="159" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text x="582" y="147" text-anchor="middle" class="pill" fill="#B3541E">汇总装配</text>
+
+  <!-- Stage 4: Linker (ltc) -->
+  <rect x="614" y="102" width="144" height="114" rx="11" ry="11" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="686" y="132" text-anchor="middle" class="label-orange">链接器（ltc）</text>
+  <text x="686" y="156" text-anchor="middle" class="body">读 .lsl 链接脚本</text>
+  <text x="686" y="178" text-anchor="middle" class="muted">解析符号并分配</text>
+  <text x="686" y="196" text-anchor="middle" class="muted">PFlash / DSPR / LMU</text>
+
+  <!-- Auxiliary Bottom Inputs to Linker (Zero Crossings) -->
+  <rect x="438" y="262" width="166" height="82" rx="10" ry="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+  <text x="521" y="288" text-anchor="middle" class="label-yellow">.lsl 链接脚本</text>
+  <text x="521" y="310" text-anchor="middle" class="body">定义内存分区与段定位</text>
+  <text x="521" y="328" text-anchor="middle" class="muted">（Linker Script Language）</text>
+  <path d="M 521 262 L 521 240 L 656 240 L 656 224" fill="none" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+
+  <rect x="618" y="262" width="160" height="82" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+  <text x="698" y="288" text-anchor="middle" class="label-blue">运行库 + 启动代码</text>
+  <text x="698" y="310" text-anchor="middle" class="body">Startup / C Runtime</text>
+  <text x="698" y="328" text-anchor="middle" class="muted">与目标文件一同拼装</text>
+  <line x1="712" y1="262" x2="712" y2="224" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+
+  <!-- Clean Fork from Linker -> .elf (top) & .map (bottom) -->
+  <line x1="758" y1="159" x2="786" y2="159" stroke="#5A6B84" stroke-width="1.8"/>
+  <path d="M 786 144 L 786 294" fill="none" stroke="#5A6B84" stroke-width="1.8"/>
+  <line x1="786" y1="144" x2="812" y2="144" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <line x1="786" y1="294" x2="812" y2="294" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- Output 1: .elf -->
+  <rect x="820" y="96" width="106" height="96" rx="11" ry="11" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="873" y="128" text-anchor="middle" class="label-green">.elf</text>
+  <text x="873" y="152" text-anchor="middle" class="body">可执行映像</text>
+  <text x="873" y="172" text-anchor="middle" class="muted">供调试器加载</text>
+
+  <!-- Arrow .elf -> .hex/.srecord -->
+  <line x1="926" y1="144" x2="958" y2="144" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text x="942" y="128" text-anchor="middle" class="pill" fill="#3F6F35" style="font-size:10px;">格式</text>
+  <text x="942" y="160" text-anchor="middle" class="pill" fill="#3F6F35" style="font-size:10px;">转换</text>
+
+  <!-- Output 2: .hex / .srecord -->
+  <rect x="966" y="96" width="96" height="96" rx="11" ry="11" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="1014" y="128" text-anchor="middle" class="label-green">.hex / .srec</text>
+  <text x="1014" y="152" text-anchor="middle" class="body">烧录格式</text>
+  <text x="1014" y="172" text-anchor="middle" class="muted">刷写产线用</text>
+
+  <!-- Output 3: .map -->
+  <rect x="820" y="246" width="242" height="96" rx="11" ry="11" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="941" y="276" text-anchor="middle" class="label-yellow">.map 文件（内存“装箱单”）</text>
+  <text x="941" y="300" text-anchor="middle" class="body">完整记录每个段、函数与全局变量的</text>
+  <text x="941" y="320" text-anchor="middle" class="body">精确物理地址、尺寸与剩余空间</text>
+
+  <!-- Bottom Note Bar -->
+  <rect x="24" y="382" width="1052" height="50" rx="11" ry="11" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+  <text x="550" y="412" text-anchor="middle" class="label-blue">实战要点：cctc 作为统一总控驱动可按参数一步完成“编译 + 汇编 + 链接”；排障内存溢出时先看 .map 再调 .lsl</text>
+</svg>

@@ -1,0 +1,16 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+left to right direction
+skinparam nodesep 32
+skinparam ranksep 30
+title 一例走查：应用读冷却液温度
+rectangle "应用 SWC\nTempMonitor" as SWC <<blue>>
+rectangle "RTE" as RTE <<green>>
+rectangle "IoHwAb\nTempSensor_Ch\n（物理值换算：\n码值→电压→℃）" as IOH <<orange>>
+rectangle "Adc\n（MCAL）" as ADC <<purple>>
+rectangle "EVADC /\nGPIO 分压" as HW <<yellow>>
+SWC --> RTE : Rte_Read_\nrpCoolantTemp()
+RTE --> IOH : 调 IoHwAb\n通道接口
+IOH --> ADC : Adc_ReadGroup()\n（读缓冲组）
+ADC --> HW : 通道\n硬件采样
+@enduml

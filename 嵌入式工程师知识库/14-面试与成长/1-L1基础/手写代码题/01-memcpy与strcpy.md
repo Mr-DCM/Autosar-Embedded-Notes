@@ -21,11 +21,16 @@ char *my_strcpy(char *dest, const char *src)
 {
     char *ret = dest;                 /* 先留底：返回值必须是原始 dest */
 
+    if ((NULL == dest) || (NULL == src))
+    {
+        return NULL;                   /* 防御：空指针直接退出 */
+    }
+
     while ((*dest++ = *src++) != '\0') /* 拷一个字符，判断它是不是 '\0' */
     {
         ;                              /* 经典写法：赋值表达式本身产出判断值 */
     }
-    return ret;                        /* 支持链式调用 strcpy(a, strcpy(b, c)) */
+    return ret;                        /* 支持链式调用 */
 }
 
 /* 题 B：memcpy —— n 是字节数，与 '\0' 无关 */
@@ -51,6 +56,11 @@ void *my_memmove(void *dest, const void *src, size_t n)
 {
     unsigned char       *d = (unsigned char *)dest;
     const unsigned char *s = (const unsigned char *)src;
+
+    if ((NULL == dest) || (NULL == src))
+    {
+        return NULL;                   /* 防御：与 my_memcpy 保持一致的空指针保护 */
+    }
 
     if (d < s)                         /* 目标在前：从低到高正向拷，安全 */
     {
@@ -101,7 +111,7 @@ void *my_memmove(void *dest, const void *src, size_t n)
 - **Q：restrict 关键字知道吗？**——C99 起标准库签名是 `void *memcpy(void * restrict s1, const void * restrict s2, size_t n);`，restrict 是编译器承诺"这两块不重叠"，是"重叠即 UB"的形式化表达；
 - **Q：怎么写一个更快的 memcpy？**——按字长拷贝：先按字节对齐到 4/8 字节边界，再整字（uint32_t/uint64_t）搬运，尾部剩余字节单拷；更深的答案涉及 DMA（[04 区 DMA 专题](../../../04-MCAL与外设驱动/3-L3高级/DMA专题/01-DMA原理.md)）；
 - **Q：dest 和 src 部分重叠，my_memcpy 哪步出错？**——正向逐字节拷时，若 dest 落在 src+n 范围内，前面的写入会污染尚未读取的源数据——所以 memmove 倒着拷；
-- **Q：MISRA C 怎么看这几段代码？**——隐式指针转换、`!= '\0'` 建议显式写 `(char)` 比较、函数出口单一化；工程版要加 NULL 检查与圈复杂度控制（[01 区 MISRA 高频违规条目](../../../01-编程语言/2-L2进阶/代码规范与MISRA-C/03-高频违规条目解析.md)）。
+- **Q：MISRA C 怎么看这几段代码？**——`my_strcpy` 中 `while ((*dest++ = *src++) != '\0')` 直接违反 **MISRA-C:2012 Rule 13.4**（赋值表达式结果不得被使用），`my_memmove` 中不同数组/对象指针的 `d < s` 比较在 C99 §6.5.8 下属未定义行为且违反 **Rule 18.3**（标准库实现通常转成 `uintptr_t` 再比较或用平台内建原语）；此外工程版还应满足函数单一出口、显式字符比较与圈复杂度控制（[01 区 MISRA 高频违规条目](../../../01-编程语言/2-L2进阶/代码规范与MISRA-C/03-高频违规条目解析.md)）。
 
 ## 延伸
 
@@ -112,4 +122,4 @@ void *my_memmove(void *dest, const void *src, size_t n)
 
 ---
 
-维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图用 PlantUML 内嵌正文，规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。
+维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图统一以静态 SVG 存于本区 `_assets/svg/`（PlantUML 源码存 `_assets/puml/`），规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。

@@ -1,0 +1,8 @@
+{
+  "signal": [
+    {"name": "SCL", "wave": "1.ppppppppp1.."},
+    {"name": "SDA", "wave": "104.......0.1.", "data": ["D7..D0 (8bit)"]},
+    {"name": "阶段", "wave": "234.......56.2", "data": ["空闲", "START", "数据位", "ACK(0)", "STOP", "空闲"]}
+  ],
+  "head": {"text": "I2C START/STOP 与数据位：SCL 高时 SDA 下跳=START、上跳=STOP", "tick": 0}
+}

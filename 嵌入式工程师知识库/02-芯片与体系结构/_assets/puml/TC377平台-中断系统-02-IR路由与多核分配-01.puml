@@ -1,0 +1,34 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 多核中断分配视图：源归属决定去向
+
+package "按归属核分组的中断源（示例）" {
+  package "核0 外设（如主通信）" {
+    rectangle "SRC_A" as SA <<blue>>
+    rectangle "SRC_B" as SB <<blue>>
+  }
+  package "核1 外设（如电机控制）" {
+    rectangle "SRC_C" as SC <<orange>>
+    rectangle "SRC_D" as SD <<orange>>
+  }
+  package "GTM 多源（跨核拆分）" {
+    rectangle "GTM 组1 → 核0" as G1 <<yellow>>
+    rectangle "GTM 组2 → 核1" as G2 <<yellow>>
+  }
+}
+rectangle "IR 中断路由器" as IR <<purple>>
+rectangle "CPU0（通信/诊断）" as C0 <<green>>
+rectangle "CPU1（控制）" as C1 <<green>>
+rectangle "CPU2（监控）" as C2 <<green>>
+
+SA --> IR
+SB --> IR
+SC --> IR
+SD --> IR
+G1 --> IR
+G2 --> IR
+IR --> C0
+IR --> C1
+IR --> C2
+note bottom of IR : 每源 TOS 定去向\n同核多源按 SRPN 仲裁
+@enduml

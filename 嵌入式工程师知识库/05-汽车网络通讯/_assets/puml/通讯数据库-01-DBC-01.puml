@@ -1,0 +1,15 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title DBC 在工具链中的位置：从字节流到信号
+
+rectangle "CANdb++\n(编辑 / 浏览)" as CDB <<orange>>
+rectangle "DBC 文件\n(BU_ / BO_ / SG_ / BA_)" as DBC <<green>>
+rectangle "CANoe / CANalyzer\n(仿真 / 录制 / 解析)" as CANOE <<blue>>
+rectangle "配置生成工具\n(AUTOSAR / 脚本)" as GEN <<purple>>
+rectangle "应用 / 测试脚本\n(CAPL / Python)" as APP <<yellow>>
+
+CDB --> DBC : 编辑导出
+DBC --> CANOE : 载入数据库
+CANOE --> APP : Trace / Graphic 显示物理值
+DBC --> GEN : 导出 Com / CanIf 配置清单
+@enduml

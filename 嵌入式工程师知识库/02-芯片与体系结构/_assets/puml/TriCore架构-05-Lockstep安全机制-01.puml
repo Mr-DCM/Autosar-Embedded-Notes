@@ -1,0 +1,23 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 延迟锁步：错拍运行 + 持续比对（概念图）
+
+rectangle "主核\n（提前执行）" as M <<blue>>
+rectangle "延迟单元\n(错开数拍，抗共模失效)" as D <<yellow>>
+rectangle "冗余校验核 *_cs\n（延迟数拍执行同一流）" as R <<purple>>
+rectangle "比对器" as CMP <<orange>>
+rectangle "SMU\n安全管理单元" as SMU <<red>>
+rectangle "安全状态\n(关激励输出 / 受控复位)" as SAFE <<red>>
+
+M -> D : 状态/输出经延迟线
+D -> R : 冗余核"追着"主核执行
+M --> CMP : 主核输出
+R --> CMP : 冗余核输出
+CMP -> SMU : 失配报警
+SMU -> SAFE : 故障处置
+note bottom of D
+  两核处于不同指令阶段：
+  同一瞬间的共模扰动（电源毛刺/粒子）
+  不会同时打中两核同一拍
+end note
+@enduml

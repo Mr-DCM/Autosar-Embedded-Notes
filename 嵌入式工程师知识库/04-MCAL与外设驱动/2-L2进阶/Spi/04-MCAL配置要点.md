@@ -17,35 +17,11 @@ SPI 硬件的自然节奏是"**一次片选周期 = 一段连续字节流**"，�
 
 例：读 NorFlash 一页 = Sequence{ Job1(CS 保持：发读命令+地址), Job2(同 CS：收数据) }——**Job2 必须共享 Job1 的 CS 周期或配置 CS 连续**，这正是"读命令被截断"问题在配置层的解法。
 
-```plantuml
-@startuml
-title Spi_AsyncTransmit 一次调度：Sequence 逐 Job、Job 逐 Channel
-skinparam defaultFontName "Microsoft YaHei"
-start
-:上层调用 Spi_AsyncTransmit(Seq);
-if (HW Unit 空闲?) then (是)
-else (否)
-  :返回 E_NOT_OK（序列忙）;
-  stop
-endif
-:Sequence 置 BUSY，取第一个 Job;
-repeat
-  :Job 开始：拉 CS（按 CsSelection 形态）;
-  repeat
-    :Channel：装数据（IB 拷贝/EB 直引）\n按 DataWidth 送 FIFO;
-  repeat while (还有 Channel?) is (是)
-  :等硬件完成（TCF/组传输完）\n收方向数据回填缓冲;
-  :释放 CS（若本 Job 是序列最后一个）;
-repeat while (还有 Job?) is (是)
-:Sequence 置 OK;
-:回调 Spi_EndFunctionalCall()（中断上下文）;
-stop
-@enduml
-```
+![Spi_AsyncTransmit 一次调度：Sequence 逐 Job、Job 逐 Channel](../../_assets/svg/Spi-04-MCAL配置要点-01.svg)
 
 ### 同步 vs 异步
 
-- **异步**：`Spi_AsyncTransmit(Seq)` 立即返回，数据靠水线中断/DMA 搬运，完成时回调 `Spi_EndFunctionalCall`——运行期主力；
+- **异步**：`Spi_AsyncTransmit(Seq)` 立即返回，数据靠水线中断/DMA 搬运，完成时触发序列配置项 `SpiSeqEndNotification` 指定的回调（下文以 `Spi_EndFunctionalCall` 示意）——运行期主力；
 - **同步**：`Spi_SyncTransmit(Seq)` 阻塞到传完（轮询硬件），**不依赖中断**——启动早期（OS/中断未就绪）读器件 ID、标定一次性刷写的首选。
 
 ### IB 与 EB 缓冲
@@ -61,12 +37,12 @@ stop
 
 ## 双平台硬件单元对照
 
-| 对照项 | TC377（ASCLIN-SPI 实现） | S32K（LPSPI 实现） |
+| 对照项 | TC377（MCAL `Spi` 跑在 `QSPI0~4`） | S32K（`LPSPI`） |
 |---|---|---|
-| Job 承载 | ASCLIN 组 FIFO，组挂起/恢复切片 | LPSPI 命令字序列 |
-| Channel 切换 | 组边界自动换源 | 按命令字/中断逐段喂数 |
-| 完成判定 | 组传完+模块标志 | TCF+FIFO 空 |
-| CS 保持实现 | 软件 CS 形态为主 | 命令字 CONT 位/软件形态 |
+| Job 承载 | `QSPI` `BACON` 控制字 + 发送队列 | `LPSPI` 命令字序列 |
+| Channel 切换 | 队列/DMA 边界自动衔接 | 按命令字/中断逐段喂数 |
+| 完成判定 | `QSPI` 传输完成/相位标志 | `TCF` + FIFO 空 |
+| CS 保持实现 | `BACON.LAST` / 软件 CS 形态 | 命令字 `CONT` 位 / 软件形态 |
 | 搬运方式 | 水线中断/DMA | 水线中断/DMA |
 | 配置载体 | EB tresos + MCAL 描述文件 | EB tresos + S32K MCAL 描述文件 |
 
@@ -86,22 +62,30 @@ stop
 ## 代码示例
 
 ```c
-/* IB：初始化期读 ID（同步，不依赖中断） */
+/* IB（Internal Buffer）：初始化期读 ID（同步，不依赖中断） */
+static uint8 au8IdCmd[1] = {0x9Fu};
+static uint8 au8IdRx[3];
+
 void FlashInit_ReadId(void)
 {
-    (void)Spi_SetupEB(SpiConf_SpiChannel_Chan_Tx, au8Cmd, NULL_PTR, 1u);
-    (void)Spi_SyncTransmit(SpiConf_SpiSequence_Seq_Id);
+    (void)Spi_WriteIB(SpiConf_SpiChannel_Chan_Tx, au8IdCmd);
+    if (E_OK == Spi_SyncTransmit(SpiConf_SpiSequence_Seq_Id))
+    {
+        (void)Spi_ReadIB(SpiConf_SpiChannel_Chan_Rx, au8IdRx);
+    }
 }
 
-/* EB：运行期整页写（异步零拷贝，注意缓冲生存期） */
-static uint8 au8Page[256];                 /* 必须是静态/堆缓冲，不能是栈上临时量 */
+/* EB（External Buffer）：运行期整页写（异步零拷贝，缓冲必须静态有效） */
+static uint8 au8Page[256];                 /* 静态缓冲：保证异步传输结束前不被释放 */
 Std_ReturnType FlashWritePage(const uint8 *pu8Src)
 {
-    (void)Spi_SetupEB(SpiConf_SpiChannel_Chan_DataTx, pu8Src, NULL_PTR, 256u);
+    uint16 i;
+    for (i = 0u; i < 256u; i++) { au8Page[i] = pu8Src[i]; }
+    (void)Spi_SetupEB(SpiConf_SpiChannel_Chan_DataTx, au8Page, NULL_PTR, 256u);
     return Spi_AsyncTransmit(SpiConf_SpiSequence_Seq_PageWrite); /* 立即返回 */
 }
 
-/* 完成回调：中断上下文，只做轻量动作 */
+/* 完成回调（配置项 SpiSeqEndNotification 指向的函数）：中断上下文，只做轻量动作 */
 volatile boolean bSeqDone = FALSE;
 void Spi_EndFunctionalCall(void)
 {
@@ -138,4 +122,4 @@ void Spi_EndFunctionalCall(void)
 
 ---
 
-维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图用 PlantUML 内嵌正文，规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。
+维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图统一以静态 SVG 存于本区 `_assets/svg/`（PlantUML 源码存 `_assets/puml/`），规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。

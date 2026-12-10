@@ -1,0 +1,26 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title "点一盏灯"全链路：从 C 语句到 LED 发光
+
+rectangle "你的 C 代码\nP1_0_Set() / PTA->PSOR" as SW <<blue>>
+rectangle "GPIO 外设寄存器\n输出置位/数据寄存器某位 = 1" as REG <<orange>>
+rectangle "端口驱动器\n锁存电平、提供驱动能力" as DRV <<green>>
+rectangle "芯片引脚 P1_0\n物理电平变为高" as PIN <<green>>
+rectangle "LED + 限流电阻 + 电源" as LED <<yellow>>
+
+SW --> REG : 经总线写寄存器地址 (store)
+REG --> DRV : 寄存器位映射到端口
+DRV --> PIN : 驱动器输出高电平
+PIN --> LED : 引脚高电平 → 电流流过 LED
+
+note bottom of SW
+  写寄存器 = 向一个"特殊地址"写数据
+  这个地址在芯片地址空间里唯一
+  （存储器映射概念见下一篇导读）
+end note
+
+note right of DRV
+  驱动电流能力有限（DS 电气参数表）
+  所以 LED 要串限流电阻
+end note
+@enduml

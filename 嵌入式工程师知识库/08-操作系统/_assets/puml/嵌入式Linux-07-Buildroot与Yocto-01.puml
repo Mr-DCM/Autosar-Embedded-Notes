@@ -1,0 +1,26 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 构建系统全景：输入到镜像（对照 MCU 工具链）
+package "输入（你写的部分）" {
+  rectangle "defconfig\n板级选择与包开关" as CFG <<blue>>
+  rectangle "board overlay /\n设备树、内核补丁、配置文件" as OVL <<blue>>
+}
+package "Buildroot 或 Yocto" {
+  rectangle "交叉工具链\n（可自产或外部）" as TC <<yellow>>
+  rectangle "源码包\n（下载 / 本地 git）" as SRC <<yellow>>
+  rectangle "按依赖拓扑\n逐包编译 + 安装到 staging" as BUILD <<purple>>
+  rectangle "打包 rootfs\n+ 生成镜像 / SDK" as IMG <<orange>>
+}
+rectangle "产物：\nboot.img + rootfs.img\n+ 可分发 SDK" as OUT <<green>>
+CFG --> BUILD
+OVL --> IMG
+TC --> BUILD
+SRC --> BUILD
+BUILD --> IMG
+IMG --> OUT
+note bottom of BUILD
+  MCU 对照：配置工具生成配置 +
+  IDE 全量编译 + 产线镜像打包
+  ——这里全部自动化且全源码可溯
+end note
+@enduml

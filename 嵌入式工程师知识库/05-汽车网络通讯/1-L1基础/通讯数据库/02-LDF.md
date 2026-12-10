@@ -7,20 +7,7 @@
 
 DBC 与 LDF 最本质的分野来自总线机制：CAN 是事件驱动的自由竞争（谁先仲裁谁上），所以 DBC 只需要描述"内容"；LIN 是主从调度的时间触发（主节点按调度表轮询，从节点被点名才说话），所以 LDF 除了内容还要描述"**时间**"——调度表（Schedule Table）是 LDF 独有的灵魂节区。
 
-```plantuml
-@startuml
-title LDF 双核心：帧定义（内容）+ 调度表（时间）共同决定总线行为
-skinparam defaultFontName "Microsoft YaHei"
-package "LDF" {
-  [节点/信号/帧定义\n(LIN protocol/speed/nodes/\nsignals/frames)] as CONTENT
-  [调度表\n(schedules: 按序执行的表项\n+ 每项延时)] as SCHED
-}
-CONTENT --> SCHED : 表项引用帧 ID
-SCHED --> "LIN 主节点软件\n(何时发帧头)" as MASTER
-CONTENT --> "LIN 从节点配置\n(哪个 ID 该我应答、怎么排信号)" as SLAVE
-MASTER --> SLAVE : 调度表轮询驱动全部通信
-@enduml
-```
+![LDF 双核心：帧定义（内容）+ 调度表（时间）共同决定总线行为](../../_assets/svg/通讯数据库-02-LDF-01.svg)
 
 ## 详解
 
@@ -33,22 +20,25 @@ LIN_language_version = "2.2";
 LIN_speed = 19.2 kbps;                 // 波特率（kbps）
 
 Nodes {                                // 节点：主节点 + 从节点
-  Master: CtlMaster, 0.01, 10 ;        // 名字, 时基(ms), 抖动容限(ms)
+  Master: CtlMaster, 5 ms, 0.1 ms ;    // 名字, 时基(ms), 抖动容限(ms)
   Slaves: WindowCtrl, RainSensor, MirrorUnit ;
 }
 
-Signals {                              // 信号：位数与初值
-  WindowPos: 8, 0;                     // 名字: 长度(bit), 发布值(初值)
-  RainLevel: 4, 0;
+Signals {                              // 信号：位宽、初值、发布者、订阅者
+  WindowCmd: 8, 0, CtlMaster, WindowCtrl ;
+  WindowPos: 8, 0, WindowCtrl, CtlMaster ;
+  RainLevel: 4, 0, RainSensor, CtlMaster ;
 }
 
-Frames {                               // 帧：谁发布、帧 ID、长度、信号排布
-  WindowState: 0x10, CtlMaster, 2 {    // 帧名: 帧ID, 发布者, 字节数
-    MasterReq, 0..7;                   // (示意)信号名, 起始位
-    WindowPos, 8..15;
+Frames {                               // 帧：帧ID、发布者、字节数、信号起始位(offset)
+  WindowCmdFrame: 0x10, CtlMaster, 1 {
+    WindowCmd, 0 ;
   }
-  SensorData: 0x11, RainSensor, 1 {
-    RainLevel, 0..3;
+  WindowState: 0x11, WindowCtrl, 1 {
+    WindowPos, 0 ;
+  }
+  SensorData: 0x12, RainSensor, 1 {
+    RainLevel, 0 ;
   }
 }
 
@@ -62,7 +52,8 @@ Node_attributes {                      // 从节点属性（时间容差等）
 
 Schedule_tables {                      // 调度表：通信的时间剧本
   NormalPolling {                      // 表名
-    WindowState delay 20 ms;           // 轮询帧 WindowState，槽宽 20ms
+    WindowCmdFrame delay 20 ms;        // 轮询帧 WindowCmdFrame，槽宽 20ms
+    WindowState delay 20 ms;
     SensorData delay 20 ms;
   }
   DiagMasterReq { MasterReq delay 10 ms; }
@@ -91,7 +82,7 @@ Schedule_tables {                      // 调度表：通信的时间剧本
 
 ### 与 LIN 配置工具链的关联
 
-- **Vector 链**：CANoe.LIN 载入 LDF 直接仿真主节点/从节点（没硬件也能跑全網逻辑）；LINconde/Davinci 类工具从 LDF 生成主节点调度代码；
+- **Vector 链**：CANoe.LIN 载入 LDF 直接仿真主节点/从节点（没硬件也能跑全网逻辑）；LDF Explorer / DaVinci 类工具从 LDF 生成主节点调度代码；
 - **AUTOSAR 链**：EB tresos 等以 LDF 为输入生成 LinIf（含调度表状态机）与 LinDrv 配置——LDF 的 `Schedule_tables` 直接映射为 LinIf 的调度表容器，`Node_attributes` 映射从节点参数；
 - **从节点小 MCU**：常由供应商工具从 LDF（或 NCF）生成帧/信号解析表，配合 LinTp/Dcm（见 [02-LinTp](../../2-L2进阶/传输层/02-LinTp.md)）。
 
@@ -136,4 +127,4 @@ Schedule_tables {                      // 调度表：通信的时间剧本
 
 ---
 
-维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图用 PlantUML 内嵌正文，规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。
+维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图统一以静态 SVG 存于本区 `_assets/svg/`（PlantUML 源码存 `_assets/puml/`），规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。

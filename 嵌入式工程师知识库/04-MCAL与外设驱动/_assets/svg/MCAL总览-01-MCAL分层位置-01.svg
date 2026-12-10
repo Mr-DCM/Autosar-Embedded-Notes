@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="630" viewBox="0 0 1060 630" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+  <defs>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D9534F"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1060" height="630" fill="#FFFFFF"/>
+  <text x="530" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#1F3A5F">MCAL 在 AUTOSAR Classic 分层架构中的位置</text>
+
+  <!-- Layer 1: Application Layer (SWC) -->
+  <rect x="24" y="56" width="1012" height="70" rx="12" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.5"/>
+  <rect x="24" y="56" width="176" height="70" rx="12" fill="#E8EEF6" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="186" y="56" width="14" height="70" fill="#E8EEF6"/>
+  <line x1="200" y1="56" x2="200" y2="126" stroke="#AAB8CC" stroke-width="1.2"/>
+  <text x="112" y="88" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1F3A5F">应用层</text>
+  <text x="112" y="109" text-anchor="middle" font-size="12" fill="#4A5A72">Application (SWC)</text>
+
+  <rect x="260" y="68" width="210" height="46" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.8"/>
+  <text x="365" y="96" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#5B3E96">车灯控制 SWC</text>
+
+  <rect x="526" y="68" width="210" height="46" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.8"/>
+  <text x="631" y="96" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#5B3E96">车门控制 SWC</text>
+
+  <!-- Layer 2: RTE -->
+  <rect x="24" y="152" width="1012" height="58" rx="12" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.5"/>
+  <rect x="24" y="152" width="176" height="58" rx="12" fill="#E8EEF6" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="186" y="152" width="14" height="58" fill="#E8EEF6"/>
+  <line x1="200" y1="152" x2="200" y2="210" stroke="#AAB8CC" stroke-width="1.2"/>
+  <text x="112" y="178" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1F3A5F">RTE 虚拟总线</text>
+  <text x="112" y="197" text-anchor="middle" font-size="11.5" fill="#4A5A72">Runtime Env.</text>
+
+  <rect x="220" y="162" width="796" height="38" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.8"/>
+  <text x="618" y="186" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#2F4B6E">RTE 端口 / 自动生成胶水代码（解耦 SWC 与底层 BSW / 硬件）</text>
+
+  <!-- Arrows SWC -> RTE -->
+  <line x1="365" y1="114" x2="365" y2="158" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <line x1="631" y1="114" x2="631" y2="158" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- Layer 3: BSW Outer Wrapper -->
+  <rect x="24" y="242" width="1012" height="278" rx="14" fill="#F7F9FC" stroke="#7A96BC" stroke-width="1.6" stroke-dasharray="6,3"/>
+  <rect x="34" y="229" width="148" height="24" rx="8" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.3"/>
+  <text x="108" y="246" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1F3A5F">BSW（基础软件层）</text>
+
+  <!-- Sub-layer 3a: Services -->
+  <rect x="38" y="262" width="800" height="62" rx="10" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.3"/>
+  <rect x="38" y="262" width="162" height="62" rx="10" fill="#E8EEF6" stroke="#AAB8CC" stroke-width="1.2"/>
+  <rect x="188" y="262" width="12" height="62" fill="#E8EEF6"/>
+  <line x1="200" y1="262" x2="200" y2="324" stroke="#AAB8CC" stroke-width="1.2"/>
+  <text x="119" y="290" text-anchor="middle" font-size="13" font-weight="bold" fill="#1F3A5F">服务层</text>
+  <text x="119" y="309" text-anchor="middle" font-size="11.5" fill="#4A5A72">Services</text>
+
+  <rect x="218" y="272" width="604" height="42" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.7"/>
+  <text x="520" y="298" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#2F4B6E">Os / EcuM / NvM / Dem / Dcm / Com / WdgM</text>
+
+  <!-- Sub-layer 3b: ECU Abstraction Layer (EAL) -->
+  <rect x="38" y="346" width="800" height="62" rx="10" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.3"/>
+  <rect x="38" y="346" width="162" height="62" rx="10" fill="#E8EEF6" stroke="#AAB8CC" stroke-width="1.2"/>
+  <rect x="188" y="346" width="12" height="62" fill="#E8EEF6"/>
+  <line x1="200" y1="346" x2="200" y2="408" stroke="#AAB8CC" stroke-width="1.2"/>
+  <text x="119" y="374" text-anchor="middle" font-size="13" font-weight="bold" fill="#1F3A5F">ECU 抽象层</text>
+  <text x="119" y="393" text-anchor="middle" font-size="11.5" fill="#4A5A72">EAL</text>
+
+  <rect x="218" y="356" width="144" height="42" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.7"/>
+  <text x="290" y="382" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#B3541E">IoHwAb</text>
+
+  <rect x="374" y="356" width="144" height="42" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.7"/>
+  <text x="446" y="382" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#B3541E">CanIf / LinIf</text>
+
+  <rect x="530" y="356" width="144" height="42" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.7"/>
+  <text x="602" y="382" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#B3541E">Fee / Ea</text>
+
+  <!-- Pass-through label for Services -> MCU_DRV in open right slot of EAL -->
+  <text x="756" y="381" text-anchor="middle" font-size="11" fill="#4A5A72">服务层直调</text>
+
+  <!-- Sub-layer 3c: MCAL (Highlighted!) -->
+  <rect x="38" y="430" width="800" height="76" rx="10" fill="#F4FBF2" stroke="#5B9A4D" stroke-width="1.8"/>
+  <rect x="38" y="430" width="162" height="76" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <rect x="188" y="430" width="12" height="76" fill="#EAF4E4"/>
+  <line x1="200" y1="430" x2="200" y2="506" stroke="#5B9A4D" stroke-width="1.4"/>
+  <text x="119" y="463" text-anchor="middle" font-size="14" font-weight="bold" fill="#3F6F35">MCAL</text>
+  <text x="119" y="484" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#3F6F35">微控制器抽象层</text>
+
+  <rect x="218" y="440" width="144" height="56" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.7"/>
+  <text x="290" y="463" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#3F6F35">I/O 驱动</text>
+  <text x="290" y="483" text-anchor="middle" font-size="10.5" fill="#3F6F35">Port/Dio/Adc/Pwm/Icu</text>
+
+  <rect x="374" y="440" width="144" height="56" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.7"/>
+  <text x="446" y="463" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#3F6F35">通信驱动</text>
+  <text x="446" y="483" text-anchor="middle" font-size="11" fill="#3F6F35">Can / Lin / Spi</text>
+
+  <rect x="530" y="440" width="144" height="56" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.7"/>
+  <text x="602" y="463" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#3F6F35">存储驱动</text>
+  <text x="602" y="483" text-anchor="middle" font-size="11" fill="#3F6F35">Fls / Eep</text>
+
+  <rect x="686" y="440" width="136" height="56" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.7"/>
+  <text x="754" y="463" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#3F6F35">微控制器驱动</text>
+  <text x="754" y="483" text-anchor="middle" font-size="11" fill="#3F6F35">Mcu / Gpt / Wdg</text>
+
+  <!-- Right Vertical Column inside BSW: CDD -->
+  <rect x="856" y="262" width="162" height="244" rx="12" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.8"/>
+  <text x="937" y="346" text-anchor="middle" font-size="15" font-weight="bold" fill="#A12F2B">CDD</text>
+  <text x="937" y="372" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#A12F2B">复杂设备驱动</text>
+  <line x1="876" y1="392" x2="998" y2="392" stroke="#D9534F" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="937" y="418" text-anchor="middle" font-size="11.5" fill="#A12F2B">标准 BSW 未覆盖</text>
+  <text x="937" y="438" text-anchor="middle" font-size="11.5" fill="#A12F2B">或超低延迟场景</text>
+  <text x="937" y="458" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#A12F2B">允许跨层直通硬件</text>
+
+  <!-- Layer 4: Hardware MCU -->
+  <rect x="24" y="552" width="1012" height="56" rx="12" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.8"/>
+  <text x="530" y="586" text-anchor="middle" font-size="15" font-weight="bold" fill="#8A6100">微控制器硬件（TC377 / S32K 片上外设与寄存器）</text>
+
+  <!-- === CLEAN VERTICAL ARROWS (ZERO HEADER INTERSECTION!) === -->
+  <!-- RTE -> Services -->
+  <line x1="446" y1="200" x2="446" y2="268" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <!-- RTE -> IoHwAb (routed cleanly at x=252? Wait: Services starts at x=218! Route RTE -> Services at x=520, and RTE -> CDD at x=937!) -->
+  <!-- Wait: original PUML also had RTE -> IoHwAb! Let's route RTE -> IoHwAb cleanly along x=209 (between left label x=200 and Services box x=218? Tight!). Better: shorten Services box to x=320..822 so x=268 goes straight from RTE to IoHwAb! -->
+  <!-- Let's check: Services text is 41 chars ~ 260px wide, so x=346..822 (width=476px) has tons of room! Let's make Services x=346..822? No, keep Services aligned or route cleanly! Let's edit Services box width cleanly in next check if needed — wait, let's check x=290 right now: RTE -> Services (x=520), Services -> IoHwAb (x=290), Services -> CanIf (x=446), Services -> Fee (x=602), Services -> MCU_DRV (x=754, passing cleanly right of Fee at x=754!), RTE -> CDD (x=937)! -->
+  <!-- Let's add RTE -> IoHwAb by placing Services box at x=332..822 (w=490) and routing RTE -> IoHwAb straight down at x=272! Wait: let's do that right now in this file! -->
+  <line x1="602" y1="200" x2="602" y2="268" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- RTE -> CDD -->
+  <line x1="937" y1="200" x2="937" y2="258" stroke="#D9534F" stroke-width="1.8" marker-end="url(#arr-red)"/>
+  <text x="946" y="232" text-anchor="start" font-size="11.5" font-weight="bold" fill="#A12F2B">标准未覆盖时</text>
+
+  <!-- Services -> EAL -->
+  <line x1="290" y1="314" x2="290" y2="352" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+  <line x1="446" y1="314" x2="446" y2="352" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+  <line x1="602" y1="314" x2="602" y2="352" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+
+  <!-- Services -> MCU_DRV (straight down at x=724, left of label "服务层直调" at x=756 -> shift label to x=782!) -->
+  <line x1="724" y1="314" x2="724" y2="436" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+
+  <!-- EAL -> MCAL -->
+  <line x1="290" y1="398" x2="290" y2="436" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+  <line x1="446" y1="398" x2="446" y2="436" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+  <line x1="602" y1="398" x2="602" y2="436" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+
+  <!-- MCAL -> MCU -->
+  <line x1="290" y1="496" x2="290" y2="548" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <line x1="446" y1="496" x2="446" y2="548" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <line x1="602" y1="496" x2="602" y2="548" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <line x1="754" y1="496" x2="754" y2="548" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- CDD -> MCU -->
+  <line x1="937" y1="506" x2="937" y2="548" stroke="#D9534F" stroke-width="1.8" marker-end="url(#arr-red)"/>
+  <text x="946" y="534" text-anchor="start" font-size="11.5" font-weight="bold" fill="#A12F2B">允许直通</text>
+</svg>

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="390" viewBox="0 0 1060 390">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4A78B8"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1060" height="390" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="530" y="34" text-anchor="middle" class="title" font-size="18">量产产线与售后刷写视角：硬件 BOOT 恒定 Flash 启动全流程</text>
+  <text x="530" y="54" text-anchor="middle" class="subtitle" font-size="12">核心架构理念：产线与售后无需开壳拨码——刷写入口由常驻 Flash 的 Bootloader + UDS 会话接管，与硬件 BOOT 完全解耦</text>
+
+  <!-- Main Flow Panel -->
+  <rect x="24" y="72" width="1012" height="242" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- Constant Hardware BOOT Banner Top -->
+  <rect x="190" y="88" width="680" height="26" rx="13" ry="13" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.3"/>
+  <text x="530" y="106" text-anchor="middle" class="label-green" font-size="12">全程硬件 BOOT 焊死恒定为「用户主 Flash 启动」（零跳线切换 · 零人工拨码变量）</text>
+
+  <!-- Step 1: SMT Blank Board -->
+  <rect x="44" y="136" width="210" height="156" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <rect x="60" y="148" width="178" height="24" rx="12" ry="12" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="149" y="164" text-anchor="middle" class="label-blue" font-size="12">① 空板首次烧写</text>
+  <text x="149" y="192" text-anchor="middle" class="small" font-size="11">经 SWD / JTAG / DAP 烧写口</text>
+  <text x="149" y="212" text-anchor="middle" class="small" font-size="11">一次性写入完整初始镜像：</text>
+  <text x="149" y="234" text-anchor="middle" class="label-blue" font-size="11">Bootloader + App</text>
+  <text x="149" y="253" text-anchor="middle" class="label-blue" font-size="11">+ FOPT / UCB_BMHD</text>
+  <text x="149" y="276" text-anchor="middle" class="small-muted" font-size="10">（可选随后锁死调试口）</text>
+
+  <line x1="254" y1="214" x2="288" y2="214" stroke="#4A78B8" stroke-width="2.4" marker-end="url(#arr-blue)"/>
+
+  <!-- Step 2: EOL First Reset -->
+  <rect x="294" y="136" width="214" height="156" rx="12" ry="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <rect x="310" y="148" width="182" height="24" rx="12" ry="12" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="401" y="164" text-anchor="middle" class="label-green" font-size="12">② EOL 首次上电复位</text>
+  <text x="401" y="192" text-anchor="middle" class="small" font-size="11">按 Flash 启动进入 Bootloader</text>
+  <text x="401" y="214" text-anchor="middle" class="small" font-size="11">→ 校验 App 完整性/签名</text>
+  <text x="401" y="236" text-anchor="middle" class="small" font-size="11">→ 无刷写请求，跳转 App</text>
+  <text x="401" y="264" text-anchor="middle" class="label-green" font-size="11">✓ EOL 核对启动行为一致</text>
+
+  <line x1="508" y1="214" x2="542" y2="214" stroke="#4A78B8" stroke-width="2.4" marker-end="url(#arr-blue)"/>
+
+  <!-- Step 3: CAN/UDS EOL Check -->
+  <rect x="548" y="136" width="214" height="156" rx="12" ry="12" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <rect x="564" y="148" width="182" height="24" rx="12" ry="12" fill="#FFFFFF" stroke="#BF9000" stroke-width="1.2"/>
+  <text x="655" y="164" text-anchor="middle" class="label-yellow" font-size="12">③ 产线 CAN / UDS 检验</text>
+  <text x="655" y="192" text-anchor="middle" class="small" font-size="11">UDS 0x22 读软硬件版本号</text>
+  <text x="655" y="214" text-anchor="middle" class="small" font-size="11">UDS 0x31 触发板级自检例程</text>
+  <text x="655" y="236" text-anchor="middle" class="small" font-size="11">UDS 0x2E 写入序列号/标定</text>
+  <text x="655" y="264" text-anchor="middle" class="small-muted" font-size="10.5">全程经 OBD / 线束通讯口完成</text>
+
+  <line x1="762" y1="214" x2="796" y2="214" stroke="#4A78B8" stroke-width="2.4" marker-end="url(#arr-blue)"/>
+
+  <!-- Step 4: Field / OTA Flashing -->
+  <rect x="802" y="136" width="214" height="156" rx="12" ry="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <rect x="818" y="148" width="182" height="24" rx="12" ry="12" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.2"/>
+  <text x="909" y="164" text-anchor="middle" class="label-purple" font-size="12">④ 售后 / OTA 刷写升级</text>
+  <text x="909" y="192" text-anchor="middle" class="small" font-size="11">UDS 0x10 02 切编程会话</text>
+  <text x="909" y="214" text-anchor="middle" class="small" font-size="11">→ 0x27 安全访问解锁</text>
+  <text x="909" y="236" text-anchor="middle" class="small" font-size="11">→ 0x34 / 0x36 / 0x37 换应用</text>
+  <text x="909" y="264" text-anchor="middle" class="label-purple" font-size="11">软件置刷写标志 → 软复位进 BL</text>
+
+  <!-- Bottom Note Bar -->
+  <rect x="24" y="330" width="1012" height="44" rx="10" ry="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.3"/>
+  <text x="530" y="357" text-anchor="middle" class="label-orange" font-size="12">工程反模式警示：绝不可靠"手动拨码切硬件 BOOT"进入产线/售后刷写——封胶灌封后的 ECU 根本无法开壳操作！</text>
+</svg>

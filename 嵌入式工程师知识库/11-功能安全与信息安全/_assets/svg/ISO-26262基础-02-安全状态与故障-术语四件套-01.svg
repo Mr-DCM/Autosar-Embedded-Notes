@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="580" viewBox="0 0 1100 580">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#D9534F"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1100" height="580" fill="#FFFFFF"/>
+
+  <!-- Main Title -->
+  <text x="550" y="34" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="18" font-weight="bold" fill="#1F3A5F">故障演化链与 FTTI / FHTI / MPFDI 量化时间预算（50 ms EPS/AEB 实例）</text>
+
+  <!-- ==================== SECTION 1: Fault -> Error -> Failure -> Hazard ==================== -->
+  <rect x="24" y="52" width="1052" height="196" rx="10" fill="#F7F9FC" stroke="#CBD5E1" stroke-width="1.3"/>
+  <rect x="38" y="62" width="248" height="24" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="162" y="79" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" font-weight="bold" fill="#2F4B6E">① 因果演化链（安全机制在 Error 层拦截）</text>
+
+  <!-- Node 1: Fault -->
+  <rect x="40" y="100" width="210" height="68" rx="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="145" y="126" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13.5" font-weight="bold" fill="#8A6100">故障 Fault（病因）</text>
+  <text x="145" y="149" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" fill="#8A6100">SRAM 位翻转 / 线束断路</text>
+
+  <line x1="250" y1="134" x2="294" y2="134" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Node 2: Error -->
+  <rect x="296" y="100" width="216" height="68" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="404" y="126" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13.5" font-weight="bold" fill="#B3541E">错误 Error（病理态）</text>
+  <text x="404" y="149" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" fill="#B3541E">扭矩寄存器异常 / 计数错乱</text>
+
+  <line x1="512" y1="134" x2="574" y2="134" stroke="#D9534F" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arrow-red)"/>
+  <text x="543" y="124" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#A12F2B">未拦截</text>
+
+  <!-- Node 3: Failure -->
+  <rect x="576" y="100" width="214" height="68" rx="8" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.6"/>
+  <text x="683" y="126" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13.5" font-weight="bold" fill="#A12F2B">失效 Failure（症状）</text>
+  <text x="683" y="149" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" fill="#A12F2B">助力反向 / 制动力丢失</text>
+
+  <line x1="790" y1="134" x2="844" y2="134" stroke="#D9534F" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arrow-red)"/>
+  <text x="817" y="124" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#A12F2B">超 FTTI</text>
+
+  <!-- Node 4: Hazard -->
+  <rect x="846" y="100" width="214" height="68" rx="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <text x="953" y="126" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13.5" font-weight="bold" fill="#5B3E96">危害事件 Hazard</text>
+  <text x="953" y="149" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" fill="#5B3E96">车辆冲出车道 / 追尾碰撞</text>
+
+  <!-- Interception Path from Error down to Safe State Bar -->
+  <path d="M 404,168 L 404,212 L 456,212" fill="none" stroke="#5B9A4D" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <rect x="458" y="186" width="602" height="50" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="759" y="207" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" font-weight="bold" fill="#3F6F35">安全机制拦截（ECC / Lockstep / WdgM / E2E / SMU）→ 在 FTTI 内导向安全状态</text>
+  <text x="759" y="226" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" fill="#3F6F35">例：TLF35584 拉低 SS1/SS2 切断电机驱动 + 保留机械转向/液压备份，阻止 Failure 演变为 Hazard</text>
+
+  <!-- ==================== SECTION 2: 50 ms FTTI Timing Budget ==================== -->
+  <rect x="24" y="264" width="1052" height="296" rx="10" fill="#F7F9FC" stroke="#CBD5E1" stroke-width="1.3"/>
+  <rect x="38" y="274" width="388" height="24" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="232" y="291" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" font-weight="bold" fill="#2F4B6E">② 50 ms FTTI 量化时间预算（FHTI = FDTI + FRTI ≤ FTTI）</text>
+
+  <!-- Top Bracket: FTTI = 50 ms (x=60 to x=960, scale: 18 px per ms -> 50ms = 900px) -->
+  <line x1="60" y1="316" x2="960" y2="316" stroke="#1F3A5F" stroke-width="1.6"/>
+  <line x1="60" y1="310" x2="60" y2="324" stroke="#1F3A5F" stroke-width="1.6"/>
+  <line x1="960" y1="310" x2="960" y2="324" stroke="#1F3A5F" stroke-width="1.6"/>
+  <rect x="372" y="304" width="276" height="22" rx="5" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1"/>
+  <text x="510" y="319" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" font-weight="bold" fill="#1F3A5F">FTTI（故障容错时间间隔）= 50 ms</text>
+
+  <!-- Sub-brackets: FDTI=22ms (60..456), FRTI=18ms (456..780), Margin=10ms (780..960) -->
+  <line x1="60" y1="344" x2="454" y2="344" stroke="#E07B39" stroke-width="1.5"/>
+  <line x1="60" y1="338" x2="60" y2="350" stroke="#E07B39" stroke-width="1.5"/>
+  <line x1="454" y1="338" x2="454" y2="350" stroke="#E07B39" stroke-width="1.5"/>
+  <text x="257" y="339" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" font-weight="bold" fill="#B3541E">FDTI（检测时间）= 22 ms</text>
+
+  <line x1="458" y1="344" x2="778" y2="344" stroke="#5B9A4D" stroke-width="1.5"/>
+  <line x1="458" y1="338" x2="458" y2="350" stroke="#5B9A4D" stroke-width="1.5"/>
+  <line x1="778" y1="338" x2="778" y2="350" stroke="#5B9A4D" stroke-width="1.5"/>
+  <text x="618" y="339" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" font-weight="bold" fill="#3F6F35">FRTI（反应时间）= 18 ms</text>
+
+  <line x1="782" y1="344" x2="960" y2="344" stroke="#7B5FB5" stroke-width="1.5"/>
+  <line x1="782" y1="338" x2="782" y2="350" stroke="#7B5FB5" stroke-width="1.5"/>
+  <line x1="960" y1="338" x2="960" y2="350" stroke="#7B5FB5" stroke-width="1.5"/>
+  <text x="871" y="339" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" font-weight="bold" fill="#5B3E96">裕量 Margin = 10 ms</text>
+
+  <!-- Timeline Segments (y=360..424, height=64) -->
+  <!-- 1. Sensor sampling 4ms -> 72px (60..132) -->
+  <rect x="60" y="360" width="72" height="64" rx="4" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+  <text x="96" y="387" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" font-weight="bold" fill="#8A6100">采样滤波</text>
+  <text x="96" y="408" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#8A6100">4 ms</text>
+
+  <!-- 2. Algorithm debounce 10ms -> 180px (132..312) -->
+  <rect x="132" y="360" width="180" height="64" rx="4" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+  <text x="222" y="387" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" font-weight="bold" fill="#B3541E">算法合理性校验/去抖</text>
+  <text x="222" y="408" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#B3541E">10 ms（2 周期确认）</text>
+
+  <!-- 3. SMU/WdgM report 8ms -> 144px (312..456) -->
+  <rect x="312" y="360" width="144" height="64" rx="4" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+  <text x="384" y="387" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" font-weight="bold" fill="#B3541E">SMU/WdgM 上报</text>
+  <text x="384" y="408" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#B3541E">8 ms</text>
+
+  <!-- 4. SW Safe-State Arbitration 6ms -> 108px (456..564) -->
+  <rect x="456" y="360" width="108" height="64" rx="4" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+  <text x="510" y="387" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" font-weight="bold" fill="#3F6F35">安全状态仲裁</text>
+  <text x="510" y="408" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#3F6F35">6 ms</text>
+
+  <!-- 5. TLF35584 SS1/SS2 Cutoff 12ms -> 216px (564..780) -->
+  <rect x="564" y="360" width="216" height="64" rx="4" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+  <text x="672" y="387" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" font-weight="bold" fill="#3F6F35">TLF35584 SS1/SS2 关断执行</text>
+  <text x="672" y="408" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#3F6F35">12 ms（MOSFET 关断+能量泄放）</text>
+
+  <!-- 6. Margin 10ms -> 180px (780..960) -->
+  <rect x="780" y="360" width="180" height="64" rx="4" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4" stroke-dasharray="5,3"/>
+  <text x="870" y="387" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" font-weight="bold" fill="#5B3E96">工程安全裕量 (20%)</text>
+  <text x="870" y="408" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#5B3E96">10 ms（抗抖动/温漂）</text>
+
+  <!-- Hazard Zone (>50ms, 960..1060) -->
+  <rect x="960" y="360" width="100" height="64" rx="4" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.6"/>
+  <text x="1010" y="387" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" font-weight="bold" fill="#A12F2B">危害红区</text>
+  <text x="1010" y="408" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#A12F2B">&gt; 50 ms</text>
+
+  <!-- Time Axis & Key Markers -->
+  <line x1="48" y1="444" x2="1062" y2="444" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <!-- Ticks -->
+  <line x1="60" y1="438" x2="60" y2="450" stroke="#1F3A5F" stroke-width="1.6"/>
+  <text x="60" y="466" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" font-weight="bold" fill="#1F3A5F">t0 (0 ms)</text>
+  <text x="60" y="482" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="10.5" fill="#5A6B84">故障发生</text>
+
+  <line x1="456" y1="438" x2="456" y2="450" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="456" y="466" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" font-weight="bold" fill="#B3541E">22 ms</text>
+  <text x="456" y="482" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="10.5" fill="#B3541E">完成检测</text>
+
+  <line x1="780" y1="438" x2="780" y2="450" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="780" y="466" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" font-weight="bold" fill="#3F6F35">40 ms (FHTI)</text>
+  <text x="780" y="482" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="10.5" fill="#3F6F35">已达安全状态</text>
+
+  <line x1="960" y1="438" x2="960" y2="450" stroke="#D9534F" stroke-width="1.8"/>
+  <text x="960" y="466" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" font-weight="bold" fill="#A12F2B">50 ms (FTTI)</text>
+  <text x="960" y="482" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="10.5" fill="#A12F2B">违背 SG 红线</text>
+
+  <!-- Bottom MPFDI Strip -->
+  <rect x="40" y="498" width="1020" height="48" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.3"/>
+  <text x="550" y="518" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" font-weight="bold" fill="#2F4B6E">潜伏故障时间轴：MPFDI（多点故障检测间隔，典型 = 1 个驾驶循环 / 上下电）</text>
+  <text x="550" y="537" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" fill="#3D4E66">启动/下电执行破坏性自检（LBIST/MBIST）+ 运行期周期非破坏性巡检（ECC/CRC/寄存器回读），在第二故障到达前拆散多点故障</text>
+</svg>

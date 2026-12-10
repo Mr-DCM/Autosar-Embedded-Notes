@@ -1,0 +1,18 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title CppUTest 内存泄漏检测与 CppUMock 测试流程
+start
+:被测模块有动态内存\nmalloc/new、回调依赖、复杂调用契约？;
+if (需要抓内存泄漏？) then (是)
+  :用 CppUTest：\n重载 operator new / malloc 宏替换\n每次用例后自动比对;
+  if (检测到泄漏 / 野释放？) then (是)
+    :用例失败并打印分配点\n（文件:行号，默认启用\nCPPUTEST_USE_MEM_LEAK_DETECTION\n并 -include MemoryLeakDetectorMallocMacros.h）;
+  endif
+else (否)
+  :Unity 足矣\n（更轻、更纯 C）;
+endif
+:依赖注入改造：\n回调指针 / 操作表结构体作为参数传入而非全局;
+:CppUMock 打桩：\nmock().expectOneCall("CanIf_Transmit")\n  .andReturnValue(E_OK);
+:边界值 / 等价类用例落地;
+stop
+@enduml

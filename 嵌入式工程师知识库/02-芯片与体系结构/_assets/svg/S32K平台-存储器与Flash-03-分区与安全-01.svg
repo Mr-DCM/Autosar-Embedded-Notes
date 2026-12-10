@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="540" viewBox="0 0 1080 540">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+      .step-num { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; font-weight: 700; fill: #FFFFFF; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1080" height="540" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="540" y="34" text-anchor="middle" class="title">EOL 产线烧录顺序（概念）：先烧录校验，后分区锁死</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle">S32K1（FTFC / CSEc）与 S32K3（C40 / HSE）产线通用纪律：锁死动作永远放最后，校验未通过仍可无损返工</text>
+
+  <!-- Phase 1 Panel: Open / Unsecure Programming & Verification -->
+  <rect x="24" y="70" width="1032" height="156" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="82" width="372" height="24" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="226" y="98" text-anchor="middle" class="label-blue">阶段 ① 开放烧录与校验（Unsecure 态 · 可自由擦写返工）</text>
+
+  <rect x="756" y="82" width="284" height="24" rx="12" ry="12" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
+  <text x="898" y="98" text-anchor="middle" class="label-yellow">保持 FSEC=0xFE（调试口开放）</text>
+
+  <!-- Step 1 -->
+  <rect x="42" y="122" width="174" height="84" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <circle cx="62" cy="142" r="10" fill="#4A78B8"/>
+  <text x="62" y="146" text-anchor="middle" class="step-num">1</text>
+  <text x="80" y="146" class="label-blue">整片擦除</text>
+  <text x="54" y="168" class="small">含旧保护状态评估</text>
+  <text x="54" y="186" class="small-muted">确认可擦除 / 无误锁</text>
+
+  <line x1="216" y1="164" x2="242" y2="164" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- Step 2 -->
+  <rect x="246" y="122" width="174" height="84" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <circle cx="266" cy="142" r="10" fill="#4A78B8"/>
+  <text x="266" y="146" text-anchor="middle" class="step-num">2</text>
+  <text x="284" y="146" class="label-blue">烧写固件镜像</text>
+  <text x="258" y="168" class="small">Bootloader + 应用镜像</text>
+  <text x="258" y="186" class="small-muted">含启动头 / 校验元数据</text>
+
+  <line x1="420" y1="164" x2="446" y2="164" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- Step 3 -->
+  <rect x="450" y="122" width="174" height="84" rx="10" ry="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+  <circle cx="470" cy="142" r="10" fill="#7B5FB5"/>
+  <text x="470" y="146" text-anchor="middle" class="step-num">3</text>
+  <text x="488" y="146" class="label-purple">执行 Flash 分区</text>
+  <text x="462" y="168" class="small">FlexNVM / EEE 档位</text>
+  <text x="462" y="186" class="small-muted">如用 EEE 或 CSEc 密钥区</text>
+
+  <line x1="624" y1="164" x2="650" y2="164" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- Step 4 -->
+  <rect x="654" y="122" width="174" height="84" rx="10" ry="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+  <circle cx="674" cy="142" r="10" fill="#BF9000"/>
+  <text x="674" y="146" text-anchor="middle" class="step-num">4</text>
+  <text x="692" y="146" class="label-yellow">写入产线数据</text>
+  <text x="666" y="168" class="small">序列号 / 标定参数</text>
+  <text x="666" y="186" class="small-muted">密钥资产注入（密文协议）</text>
+
+  <line x1="828" y1="164" x2="854" y2="164" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- Step 5 -->
+  <rect x="858" y="122" width="182" height="84" rx="10" ry="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <circle cx="878" cy="142" r="10" fill="#5B9A4D"/>
+  <text x="878" y="146" text-anchor="middle" class="step-num">5</text>
+  <text x="896" y="146" class="label-green">校验读回与试跑</text>
+  <text x="870" y="168" class="small">镜像 CRC / 签名验证</text>
+  <text x="870" y="186" class="small-muted">复位启动核验镜像有效</text>
+
+  <!-- Decision Corridor between Phase 1 and Phase 2 -->
+  <!-- Down from Step 5 to Decision Badge -->
+  <line x1="949" y1="206" x2="949" y2="239" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- Decision Gate Box -->
+  <rect x="866" y="242" width="166" height="36" rx="18" ry="18" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.8"/>
+  <text x="949" y="264" text-anchor="middle" class="label-yellow">校验是否通过？</text>
+
+  <!-- Branch FAIL (Left to Reject Card) -->
+  <line x1="866" y1="260" x2="672" y2="260" stroke="#D9534F" stroke-width="1.8" marker-end="url(#arr-red)"/>
+  <rect x="742" y="248" width="94" height="22" rx="6" ry="6" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.1"/>
+  <text x="789" y="263" text-anchor="middle" class="label-red" style="font-size:11px;">否（FAIL）</text>
+
+  <rect x="330" y="240" width="338" height="40" rx="10" ry="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.6"/>
+  <text x="499" y="257" text-anchor="middle" class="label-red">拒收，返工重烧（未上锁，板子可恢复）</text>
+  <text x="499" y="273" text-anchor="middle" class="small-muted">若先锁后烧导致半程序锁死，则直接报废换件</text>
+
+  <!-- Return arrow from Reject Card up-left to Step 1? Clean hint badge on left -->
+  <rect x="24" y="240" width="284" height="40" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.3"/>
+  <text x="166" y="257" text-anchor="middle" class="label-blue">返修预留通道二选一（立项定案）</text>
+  <text x="166" y="273" text-anchor="middle" class="small-muted">Mass Erase（擦除重烧）或 Backdoor Key（临时解锁）</text>
+
+  <!-- Phase 2 Panel: Locking & Archiving -->
+  <rect x="24" y="314" width="1032" height="148" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="218" y="324" width="404" height="24" rx="12" ry="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.2"/>
+  <text x="420" y="340" text-anchor="middle" class="label-orange">阶段 ② 量产锁死与资产入档（单向棘轮 · 不可逆或受控解锁）</text>
+
+  <!-- Branch PASS (Down into Step 6 cleanly without touching Phase 2 badge) -->
+  <path d="M 949 278 L 949 294 L 154 294 L 154 358" fill="none" stroke="#5B9A4D" stroke-width="1.9" marker-end="url(#arr-green)"/>
+  <rect x="492" y="283" width="160" height="22" rx="6" ry="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="572" y="298" text-anchor="middle" class="label-green" style="font-size:11px;">是（PASS）→ 进入量产锁死</text>
+
+  <!-- Step 6 -->
+  <rect x="42" y="362" width="224" height="84" rx="10" ry="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+  <circle cx="62" cy="382" r="10" fill="#E07B39"/>
+  <text x="62" y="386" text-anchor="middle" class="step-num">6</text>
+  <text x="80" y="386" class="label-orange">配置保护寄存器（锁扇区）</text>
+  <text x="54" y="408" class="small">FPROT / DPROT 划定写擦保护</text>
+  <text x="54" y="426" class="small-muted">只能扩大不能缩小，防篡改固件</text>
+
+  <line x1="266" y1="404" x2="294" y2="404" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- Step 7 -->
+  <rect x="298" y="362" width="224" height="84" rx="10" ry="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+  <circle cx="318" cy="382" r="10" fill="#E07B39"/>
+  <text x="318" y="386" text-anchor="middle" class="step-num">7</text>
+  <text x="336" y="386" class="label-orange">烧写后门密钥 / 安全配置</text>
+  <text x="310" y="408" class="small">Backdoor Key / MEEN 策略</text>
+  <text x="310" y="426" class="small-muted">与安全启动 BOOT_MAC/HSE 对齐</text>
+
+  <line x1="522" y1="404" x2="550" y2="404" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- Step 8 -->
+  <rect x="554" y="362" width="224" height="84" rx="10" ry="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.6"/>
+  <circle cx="574" cy="382" r="10" fill="#D9534F"/>
+  <text x="574" y="386" text-anchor="middle" class="step-num">8</text>
+  <text x="592" y="386" class="label-red">置安全状态（锁调试口）</text>
+  <text x="566" y="408" class="small">写 FSEC Secure / 推进生命周期</text>
+  <text x="566" y="426" class="small-muted">禁外部读 Flash，防抄板提取</text>
+
+  <line x1="778" y1="404" x2="806" y2="404" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- Step 9 -->
+  <rect x="810" y="362" width="230" height="84" rx="10" ry="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <circle cx="830" cy="382" r="10" fill="#5B9A4D"/>
+  <text x="830" y="386" text-anchor="middle" class="step-num">9</text>
+  <text x="848" y="386" class="label-green">打标识入档（产线闭环）</text>
+  <text x="822" y="408" class="small">密钥资产 / 版本号 / UID 入库</text>
+  <text x="822" y="426" class="small-muted">随项目交接，绝不写进代码仓</text>
+
+  <!-- Bottom Discipline Strip -->
+  <rect x="24" y="476" width="1032" height="46" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+  <text x="540" y="495" text-anchor="middle" class="small" style="font-weight:700; fill:#1F3A5F;">产线两条铁律：① 锁死动作永远放校验通过之后（开发板与量产配置严格分离） · ② 密钥与 MEEN 策略是资产管理而非代码常量</text>
+  <text x="540" y="513" text-anchor="middle" class="small-muted">双平台对照：S32K1 = FTFC（FPROT/DPROT + FSEC）+ CSEc BOOT_MAC  |  S32K3 = C40 Flash + HSE 生命周期推进  |  TC377 = UCB 固化 + BMHD/HSM</text>
+</svg>

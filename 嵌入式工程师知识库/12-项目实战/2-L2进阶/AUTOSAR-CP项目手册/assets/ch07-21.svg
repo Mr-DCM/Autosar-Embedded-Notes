@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1596" height="1243" viewBox="0 0 1596 1243" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444444"/></marker></defs>
+<rect x="0" y="0" width="1596" height="1243" fill="#FFFFFF"/>
+<text x="670" y="33" text-anchor="middle" font-size="25.5" fill="#1F3A5F" font-weight="bold">LIN 休眠完整调用链</text>
+<text x="670" y="65" text-anchor="middle" font-size="19.2" fill="#666666">两个触发源（休眠指令 / bus idle 超时）汇入共同后链</text>
+<rect x="126" y="100" width="655" height="218" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="453" y="156" text-anchor="middle" font-size="19.2" fill="#2F4B6E" font-weight="bold">触发源 A：休眠指令</text>
+<text x="453" y="181" text-anchor="middle" font-size="17.0" fill="#2F4B6E">Master 发诊断报文 NAD=0、其余字节 0xFF（goto sleep 帧）</text>
+<text x="453" y="203" text-anchor="middle" font-size="17.0" fill="#2F4B6E">Lin_Isr_TxRx_Internal（slave receive response）</text>
+<text x="453" y="226" text-anchor="middle" font-size="17.0" fill="#2F4B6E">→ Lin_HandleRxResponseSlave_Internal</text>
+<text x="453" y="249" text-anchor="middle" font-size="17.0" fill="#2F4B6E">→ Lin_LinIfRxIndicationWrapper → LinIf_RxIndication</text>
+<text x="453" y="271" text-anchor="middle" font-size="17.0" fill="#2F4B6E">→ LinIf_RxIndication_DiagRequest（NAD==0x00）</text>
+<rect x="831" y="100" width="655" height="218" rx="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<text x="1159" y="179" text-anchor="middle" font-size="19.2" fill="#B3541E" font-weight="bold">触发源 B：bus idle 超时</text>
+<text x="1159" y="203" text-anchor="middle" font-size="17.0" fill="#B3541E">LinIf BusIdleTimer（如 4s 无报文）</text>
+<text x="1159" y="226" text-anchor="middle" font-size="17.0" fill="#B3541E">LinIf_MainFunction 周期检查</text>
+<text x="1159" y="249" text-anchor="middle" font-size="17.0" fill="#B3541E">超时同样通知 LinSM_GotoSleepIndication</text>
+<polyline points="453,319 453,344 646,344 646,369" fill="none" stroke="#2F4B6E" stroke-width="2.8" marker-end="url(#arrow)"/>
+<polyline points="1159,319 1159,344 865,344 865,369" fill="none" stroke="#B3541E" stroke-width="2.8" marker-end="url(#arrow)"/>
+<rect x="277" y="369" width="957" height="92" rx="6" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.4"/>
+<text x="756" y="407" text-anchor="middle" font-size="19.2" fill="#A12F2B" font-weight="bold">分岔点：LinSM_GotoSleepIndication</text>
+<text x="756" y="432" text-anchor="middle" font-size="17.0" fill="#A12F2B">两个触发源在此汇合</text>
+<rect x="277" y="504" width="957" height="92" rx="6" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+<text x="756" y="542" text-anchor="middle" font-size="19.2" fill="#5B3E96" font-weight="bold">LinSM_TriggerGotoSleep</text>
+<text x="756" y="566" text-anchor="middle" font-size="17.0" fill="#5B3E96"> </text>
+<rect x="277" y="630" width="957" height="126" rx="6" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+<text x="756" y="685" text-anchor="middle" font-size="19.2" fill="#5B3E96" font-weight="bold">ComM_BusSM_BusSleepMode</text>
+<text x="756" y="709" text-anchor="middle" font-size="17.0" fill="#5B3E96">ComM 通道状态切 BusSleep</text>
+<rect x="277" y="789" width="957" height="126" rx="6" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+<text x="756" y="844" text-anchor="middle" font-size="19.2" fill="#5B3E96" font-weight="bold">LinIf_GotoSleep → Lin_GoToSleepInternal</text>
+<text x="756" y="868" text-anchor="middle" font-size="17.0" fill="#5B3E96">INTR_MASK = RXWAKE_SET——只留唤醒中断（Sleep 态）</text>
+<rect x="277" y="949" width="957" height="126" rx="6" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+<text x="756" y="1004" text-anchor="middle" font-size="19.2" fill="#5B3E96" font-weight="bold">LinSM_GotoSleepConfirmation</text>
+<text x="756" y="1028" text-anchor="middle" font-size="17.0" fill="#5B3E96">状态切换完成</text>
+<line x1="756" y1="596" x2="756" y2="630" fill="none" stroke="#444444" stroke-width="2.8" marker-end="url(#arrow)"/>
+<line x1="756" y1="756" x2="756" y2="789" fill="none" stroke="#444444" stroke-width="2.8" marker-end="url(#arrow)"/>
+<line x1="756" y1="915" x2="756" y2="949" fill="none" stroke="#444444" stroke-width="2.8" marker-end="url(#arrow)"/>
+<line x1="756" y1="462" x2="756" y2="504" fill="none" stroke="#444444" stroke-width="2.8" marker-end="url(#arrow)"/>
+<rect x="50" y="1108" width="1411" height="84" rx="7" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+<text x="756" y="1142" text-anchor="middle" font-size="19.2" fill="#8A6100" font-weight="bold">回睡负向测试</text>
+<text x="756" y="1167" text-anchor="middle" font-size="17.0" fill="#8A6100">无总线活动 → bus idle timer 超时 → 走上链进 Sleep。唤醒能通、回睡也能通，这条 LIN 的 ComM 通道才算真的配通。</text>
+</svg>

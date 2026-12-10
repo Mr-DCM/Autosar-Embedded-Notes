@@ -1,0 +1,19 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title Mcu 时钟初始化节奏（AUTOSAR SWS_Mcu 标准流程）
+
+start
+:上电/复位后：芯片跑默认时钟\n(内部 RC，低频，能跑启动代码); <<yellow>>
+:Mcu_Init(配置指针); <<orange>>
+note right : 仅加载驱动配置，尚未切时钟
+:Mcu_InitClock(ClockSettingId); <<orange>>
+note right : 按配置启动并锁定 PLL（倍频/分频装载）
+while (Mcu_GetPllStatus() !=\nMCU_PLL_LOCKED?) is (未锁定)
+  :等待 PLL 锁定（必须带超时）; <<purple>>
+endwhile (已锁定)
+:Mcu_DistributePllClock(); <<green>>
+note right : 系统时钟正式切到 PLL\nfCPU / fSPB / 外设时钟生效
+:按需使能各外设时钟门控\n(TC377: CCUCON / S32K1: PCC / S32K3: MC_ME); <<green>>
+:上层继续初始化\n(Port / Gpt / Pwm / Adc...); <<blue>>
+stop
+@enduml

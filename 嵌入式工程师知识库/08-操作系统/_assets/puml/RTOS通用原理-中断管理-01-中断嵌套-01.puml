@@ -1,0 +1,20 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+
+title 中断嵌套：一深一浅，栈跟着长
+autonumber
+
+participant "任务 Task" as T <<blue>>
+participant "ISR_低 (prio 30)" as IL <<orange>>
+participant "ISR_高 (prio 10)" as IH <<red>>
+
+T -> T : 正在运行（任务栈帧）
+T -> IL : 外设 A 请求，抢占任务
+IL -> IL : 压入 ISR_低 帧（嵌套 +1 层）
+IL -> IH : 外设 B 优先级更高，触发嵌套
+IH -> IH : 压入 ISR_高 帧（嵌套 +2 层）
+IH --> IL : 执行完毕出栈，恢复 ISR_低
+IL --> T : 执行完毕出栈，恢复任务
+
+note over T, IH : 最坏路径 = 任务调用链 + 最深嵌套 ISR 帧之和（按端口判定栈归属）
+@enduml

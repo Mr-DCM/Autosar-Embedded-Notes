@@ -16,30 +16,7 @@
 
 MCU 与 Linux 的软件形态对照——你在 MCU 里熟悉的"一个 elf 烧进 Flash"，在 Linux 里被拆成三级接力：
 
-```plantuml
-@startuml
-title MCU 单镜像 vs Linux 三件套：启动接力对照
-skinparam defaultFontName "Microsoft YaHei"
-package "MCU 世界（TC377/S32K）" {
-  [ROM/BMI 引导头\n（BMHD0/复位向量）] as ROMCODE
-  [启动软件/Bootloader\n（少量早期初始化）] as BOOTSW
-  [应用 + RTE + BSW + MCAL\n链接成一个 .elf，整镜像烧 Flash] as ELF
-  ROMCODE --> BOOTSW : 跳转
-  BOOTSW --> ELF : 跳 main() / EcuM_Init
-}
-package "Linux 世界" {
-  [BootROM/SPL\n（片上 ROM + 一级搬运）] as SPL
-  [U-Boot\n（二级：初始化 DDR/外设、\n装载内核+dtb、传 bootargs）] as UBOOT
-  [内核 Image + dtb\n调度/内存/VFS/驱动初始化] as KERNEL
-  [根文件系统 rootfs\n/usr/bin 应用、/lib 库、/etc 配置] as ROOTFS
-  SPL --> UBOOT : 跳转
-  UBOOT --> KERNEL : 装载内核+dtb 并跳转
-  KERNEL --> ROOTFS : 挂载后拉起 init 进程
-}
-note bottom of ROOTFS : 你的 app 在这里，是普通进程\n不是"和内核一起链接的镜像"
-note right of UBOOT : 对应 MCU 的 BMHD/启动软件\n但功能厚得多（命令行、网络、USB 下载）
-@enduml
-```
+![MCU 单镜像 vs Linux 三件套：启动接力对照](../../_assets/svg/嵌入式Linux-01-Linux基础-01.svg)
 
 ## 详解
 

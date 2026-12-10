@@ -1,0 +1,25 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+left to right direction
+skinparam nodesep 30
+skinparam ranksep 28
+title BswM 规则引擎：条件 → 逻辑表达式 → 动作列表
+package "模式信号源" {
+  [SWC 经 RTE\n(模式请求端口)] as SWC <<green>>
+  [BSW 模块\n(CanSM/NvM/\nEcuM/ComM)] as BSW <<purple>>
+}
+package "BswM" {
+  [ModeCondition\n条件] as COND <<blue>>
+  [LogicalExpression\n逻辑表达式] as LEXP <<yellow>>
+  [Rule\n规则] as RULE <<orange>>
+  [ActionList\n动作列表] as ACT <<red>>
+}
+SWC --> COND
+BSW --> COND
+COND --> LEXP : AND/OR\n组合
+LEXP --> RULE : 真/假
+RULE --> ACT : 真→True\n假→False(可选)
+legend bottom
+  动作示例：开/关 CanSM、起停调度表、EcuM 模式请求、向 SWC 发模式切换通知…
+endlegend
+@enduml

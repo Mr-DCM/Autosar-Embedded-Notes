@@ -1,0 +1,18 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 年检 OBD 模式读取最小闭环
+autonumber
+participant "年检设备\n(通用 OBD 仪)" as STATION <<blue>>
+participant "ECU\n(OBD+UDS 双栈)" as ECU <<green>>
+
+STATION -> ECU : 09 02（要 VIN）
+ECU --> STATION : 49 02 <17 字节 VIN>（验明正身）
+STATION -> ECU : 01 01（读状态：MIL 亮灭+DTC 数）
+ECU --> STATION : 41 01 <MIL 点亮, 2 个码>
+STATION -> ECU : 03（读已存储故障明细）
+ECU --> STATION : 43 <P0301> <P0420>
+STATION -> ECU : 07（看有没有 pending）
+ECU --> STATION : 47 <P0171 pending>
+STATION -> ECU : 0A（永久码——修没修好看它）
+ECU --> STATION : 4A <P0420 permanent>
+@enduml

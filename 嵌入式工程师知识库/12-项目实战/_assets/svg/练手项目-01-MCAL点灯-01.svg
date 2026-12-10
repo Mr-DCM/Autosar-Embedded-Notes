@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="575" viewBox="0 0 1040 575">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#5A6B84"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1040" height="575" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="520" y="34" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="18" font-weight="bold" fill="#1F3A5F">练手项目 01：MCAL 点灯分层调用链（S32K144 + EB tresos）</text>
+
+  <!-- Layer 1: 手写区（应用层） -->
+  <rect x="30" y="56" width="980" height="98" rx="12" fill="#F7F9FC" stroke="#7A96BC" stroke-width="1.5"/>
+  <rect x="30" y="56" width="186" height="98" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <rect x="202" y="57" width="14" height="96" fill="#EDF3FA"/>
+  <line x1="216" y1="56" x2="216" y2="154" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="123" y="99" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13.5" font-weight="bold" fill="#1F3A5F">手写区</text>
+  <text x="123" y="121" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" fill="#2F4B6E">应用层 · 自由修改</text>
+
+  <!-- Task Box -->
+  <rect x="646" y="70" width="344" height="70" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="818" y="94" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#2F4B6E">主循环 / 100ms 周期任务 · LedDemo_Task</text>
+  <text x="818" y="118" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#2F4B6E">调 Dio_WriteChannel / Dio_FlipChannel</text>
+
+  <!-- Layer 2: EB tresos 生成区（MCAL） -->
+  <rect x="30" y="198" width="980" height="104" rx="12" fill="#F7F9FC" stroke="#E07B39" stroke-width="1.5"/>
+  <rect x="30" y="198" width="186" height="104" rx="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+  <rect x="202" y="199" width="14" height="102" fill="#FDF0E3"/>
+  <line x1="216" y1="198" x2="216" y2="302" stroke="#E07B39" stroke-width="1.2"/>
+  <text x="123" y="244" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13.5" font-weight="bold" fill="#9A4212">EB tresos 生成区</text>
+  <text x="123" y="266" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" fill="#B3541E">MCAL · 只读勿手改</text>
+
+  <!-- Mcu -> Port & Dio inside Layer 2 -->
+  <rect x="234" y="216" width="176" height="68" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <text x="322" y="244" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#5B3E96">Mcu 模块</text>
+  <text x="322" y="266" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" fill="#5B3E96">Mcu_Init（SPLL 80MHz）</text>
+
+  <!-- ① 使能外设时钟 (single-line!) -->
+  <line x1="410" y1="250" x2="528" y2="250" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <text x="469" y="241" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" font-weight="bold" fill="#3D4E66">① 使能外设时钟</text>
+
+  <rect x="530" y="216" width="204" height="68" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="632" y="244" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#B3541E">Port 模块</text>
+  <text x="632" y="266" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" fill="#B3541E">Port_Init（PTD15 复用/Output）</text>
+
+  <rect x="772" y="216" width="218" height="68" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="881" y="241" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#B3541E">Dio 模块</text>
+  <text x="881" y="261" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" fill="#B3541E">Dio_WriteChannel / FlipChannel</text>
+
+  <!-- ② 运行期标准 API (Task -> Dio) -->
+  <line x1="881" y1="140" x2="881" y2="214" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <text x="870" y="180" text-anchor="end" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" font-weight="bold" fill="#3D4E66">② 运行期标准 API</text>
+
+  <!-- Layer 3: 硬件层（S32K144-EVB） -->
+  <rect x="30" y="352" width="980" height="104" rx="12" fill="#F7F9FC" stroke="#5B9A4D" stroke-width="1.5"/>
+  <rect x="30" y="352" width="186" height="104" rx="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+  <rect x="202" y="353" width="14" height="102" fill="#EAF4E4"/>
+  <line x1="216" y1="352" x2="216" y2="456" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="123" y="398" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13.5" font-weight="bold" fill="#2E5A27">硬件层</text>
+  <text x="123" y="420" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" fill="#3F6F35">S32K144-EVB</text>
+
+  <!-- PTD15 & LED inside Layer 3 -->
+  <rect x="486" y="370" width="212" height="68" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="592" y="398" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#3F6F35">MCU 引脚 PTD15</text>
+  <text x="592" y="420" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" fill="#3F6F35">推挽输出 · 逻辑电平控制</text>
+
+  <!-- ⑤ 驱动亮灭 (single-line!) -->
+  <line x1="698" y1="404" x2="796" y2="404" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <text x="747" y="395" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" font-weight="bold" fill="#3D4E66">⑤ 驱动亮灭</text>
+
+  <rect x="798" y="370" width="192" height="68" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="894" y="398" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#8A6100">板载 LED</text>
+  <text x="894" y="420" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" fill="#8A6100">1Hz 心跳闪烁（占空比 50%）</text>
+
+  <!-- ③ 上电初始化 (Port -> PTD15, completely clear of all headers!) -->
+  <line x1="572" y1="284" x2="572" y2="368" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <text x="562" y="331" text-anchor="end" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" font-weight="bold" fill="#3D4E66">③ 上电初始化</text>
+
+  <!-- ④ 翻转电平 (Dio -> PTD15, clean orthogonal path in inter-layer channel!) -->
+  <path d="M 881,284 L 881,326 L 642,326 L 642,368" fill="none" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <text x="762" y="319" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" font-weight="bold" fill="#3D4E66">④ 翻转电平</text>
+
+  <!-- Bottom Note -->
+  <rect x="30" y="480" width="980" height="72" rx="10" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.5"/>
+  <text x="520" y="505" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#1F3A5F">核心铁律（生成区只读 · 手写区自由）</text>
+  <text x="520" y="528" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#3D4E66">上电顺序：Mcu_Init → Port_Init → 任务启动；应用代码 0 处直写寄存器，全部经 MCAL 标准 API 访问硬件。</text>
+</svg>

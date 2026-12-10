@@ -1,0 +1,26 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title CanSM 单通道状态机（核心态）
+[*] --> S_NOCOM : 初始化完成
+state S_NOCOM <<purple>>
+state S_FULLCOM <<green>>
+state S_SILENTCOM <<yellow>>
+state S_BUSOFF <<red>>
+
+S_NOCOM --> S_FULLCOM : FULL_COMMUNICATION\n(起收发器+控制器+CANIF_ONLINE)
+S_FULLCOM --> S_SILENTCOM : SILENT_COMMUNICATION\n(CANIF_TX_OFFLINE 只收不发)
+S_SILENTCOM --> S_FULLCOM : 请求 FULL
+S_FULLCOM --> S_BUSOFF : CanSM_ControllerBusOff
+S_SILENTCOM --> S_BUSOFF : CanSM_ControllerBusOff
+S_BUSOFF --> S_FULLCOM : 恢复序列成功\n(L1/L2 + TxEnsured 通过)
+S_BUSOFF --> S_NOCOM : 恢复终止 / 请求 NO_COM
+S_FULLCOM --> S_NOCOM : NO_COMMUNICATION\n(OFFLINE+停控制器+Trcv休眠)
+S_SILENTCOM --> S_NOCOM : 请求 NO_COM
+note right of S_BUSOFF
+  恢复序列：
+  按 L1(快)/L2(慢) 间隔重启；
+  等 TxEnsured 窗口(或 Tx 确认)
+  判定恢复成功；持续失败则
+  上报 Dem/BswM（CANSM_BSWM_BUS_OFF）
+end note
+@enduml

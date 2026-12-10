@@ -11,43 +11,19 @@ AUTOSAR OS 不是重写的内核，而是 **OSEK OS 的严格超集**：单核�
 |---|---|---|
 | ScheduleTable | 动力总成等需要多任务严格相位同步 | 一张"节目单"上排好多个到期点，绝对刻度自动循环 |
 | OS-Application | 软件来自多家供应商，要防互相拖垮 | 把 OS 对象分组封装成"应用"，可加内存/时间监控 |
-| SpinLock + 多核 | Lockstep/并行多核成为主流（TC377 三核、S32K 双核） | 每核独立调度，核间用自旋锁护全局，IOC 传数据 |
+| SpinLock + 多核 | Lockstep/并行多核成为主流（TC377 三核、S32K3 多核） | 每核独立调度，核间用自旋锁护全局，IOC 传数据 |
 | 多源 Counter | 时间不只来自定时器（曲轴角、GPT、外设计数） | Counter 可由多种硬件源驱动递增 |
 
-这四件按"可伸缩等级"打包出售——**SC1~SC4**：
+这四件按"可伸缩等级"打包出售——**SC1~SC4**（按 AUTOSAR `SWS_OS`）：
 
 | 等级 | 内容 | 适用 |
 |---|---|---|
-| SC1 | ≈ OSEK（ECC1 级）任务/事件/资源/Alarm/钩子 | 传统单核小 ECU |
-| SC2 | SC1 + ScheduleTable | 单核但相位要求高 |
-| SC3 | SC1 + OS-Application（可含保护） | 需要分区/QM 混布 |
-| SC4 | SC2 + SC3 全部 | 多核 + 分区，域控标配 |
+| SC1 | OSEK（BCC1~ECC2）+ ScheduleTable + 栈监控 | 传统单核小 ECU（无时间/内存硬件保护） |
+| SC2 | SC1 + 时间保护（Timing Protection）+ ScheduleTable 全局时间同步 | 对执行时间/到达率有硬约束的单核系统 |
+| SC3 | SC1 + OS-Application + 内存保护（MPU/MMU）+ 服务保护（无时间保护） | 需要空间隔离/QM 与 ASIL 混布 |
+| SC4 | SC2 + SC3 全部（内存保护 + 时间保护 + 服务保护 + 多核标配） | 多核 + 全隔离，域控标配 |
 
-```plantuml
-@startuml
-title AUTOSAR OS 多核形态：每核一个调度器 + SpinLock + IOC
-skinparam defaultFontName "Microsoft YaHei"
-package "Core 0" {
-  [OS-App A\n(Trusted)] as AppA
-  [调度器0] as Sched0
-  [Task 激活请求\nCrossCore] as XAct
-}
-package "Core 1" {
-  [OS-App B\n(Non-trusted\nMPU监控/时间预算)] as AppB
-  [调度器1] as Sched1
-}
-[SpinLock\n全局资源自旋保护] as Lock
-[IOC\n跨应用/跨核数据通道] as Ioc
-
-AppA --> Sched0
-AppB --> Sched1
-XAct ..> Sched1 : 核间中断投递\n目标核本地排队调度
-AppA ..> Lock
-AppB ..> Lock : 忙等短临界区
-AppA ..> Ioc
-Ioc ..> AppB : 数据(+可选通知)
-@enduml
-```
+![AUTOSAR OS 多核形态：每核一个调度器 + SpinLock + IOC](../../_assets/svg/OSEK与AUTOSAR-OS-02-AUTOSAR-OS扩展-01.svg)
 
 ## 详解
 
@@ -90,7 +66,7 @@ ErrorHook/PreTaskHook/PostTaskHook/ProtectionHook/StartupHook/ShutdownHook 各�
 答：四件扩展——ScheduleTable（多任务严格相位）、OS-Application 分区（供应商/等级间容错隔离）、多核支持（每核本地调度 + SpinLock + IOC）、多源 Counter（曲轴角等非定时器时基）。它们对应汽车电子的四个新现实：动力调度精细化、多源软件集成、多核 MCU 普及、时间源多样化。向下兼容 OSEK 单核形态（SC1）。
 
 **Q：SC1 到 SC4 怎么选？**
-答：按需缩放：SC1 等于 OSEK 基础形态，够用于传统单核小 ECU；SC2 加 ScheduleTable，给相位敏感的单核系统；SC3 加 OS-Application 与保护，给多供应商/QM 混布 ASIL 的场景；SC4 全开，多核域控的标准选择。选择由功能需求（相位、隔离、核数）倒推，配置工具据此裁剪内核体积。
+答：按需缩放（遵循 AUTOSAR `SWS_OS` 定义）：SC1 在 OSEK（BCC1~ECC2）基础上已包含基础 ScheduleTable 与栈监控，够用于传统单核小 ECU；SC2 在 SC1 上增加时间保护（执行预算/到达间隔/锁时长监控）与 ScheduleTable 全局时间同步，给时间约束严格的系统；SC3 在 SC1 上增加 OS-Application、MPU 内存保护与服务保护（不含时间保护），给多供应商/QM 混布 ASIL 的空间隔离场景；SC4 合并 SC2 + SC3 全部保护能力，是多核域控的标准选择。选择由安全与隔离需求倒推，配置工具据此裁剪内核体积。
 
 **Q：ScheduleTable 相比 Alarm 的本质优势是什么？**
 答：Alarm 是单点定时器，多个任务间的相位关系靠多个独立 Alarm 的配置巧合维持；ScheduleTable 把多个到期点（expiry point）放到同一条绝对时间轴上，相位由表结构硬性保证，duration 结束自动重复，还支持显式同步启动。凡"必须错开相位/贴准时序刻度"的调度（如曲轴角同步），ScheduleTable 是标准答案。

@@ -7,7 +7,7 @@
 
 ### 1. enum：带名字的整型常量集合
 
-```VB.NET
+```c
 typedef enum
 {
     NM_STATE_BUS_SLEEP = 0,
@@ -31,15 +31,15 @@ C89/C99 规定 enum 的底层类型由实现定义（implementation-defined）�
 
 - `sizeof(Nm_StateType)` 在不同工具链上可能是 1、2 或 4；
 - 把 enum 当 `uint8` 传给函数，在 S32K (GCC) 上是 4 字节入栈，在 TC377 (Tasking) 上可能也是 4，但跨平台时寄存器 ABI 细节不同；
-- MISRA-C:2012 Rule 10.2 要求"枚举表达式仅与同枚举类型或同一枚举常量比较"，本质就是怕你拿 enum 跟裸 int 混算时跨编译器行为漂移。
+- MISRA-C:2012 Rule 10.1 / Rule 10.4 禁止把枚举类型直接与整数混算或跨本质类型比较，本质就是怕你拿 enum 跟裸 int 混算时跨编译器行为漂移。
 
 ### 3. typedef：给类型起别名
 
 ```c
-typedef unsigned char  uint8;        /* Std_Types.h 里就是这么来的 */
-typedef unsigned int   uint16;
-typedef unsigned long  uint32;
-typedef uint8          Std_ReturnType; /* E_OK=0, E_NOT_OK=1 等 */
+typedef unsigned char  uint8;        /* Platform_Types.h 按 MCU 位宽映射（Std_Types.h 会包含它） */
+typedef unsigned short uint16;       /* 32 位 MCU(TC377/S32K) 上 int 为 32 位，uint16 用 short */
+typedef unsigned long  uint32;       /* 32 位 MCU 上为 32 位（64 位 LP64 宿主机常为 unsigned int） */
+typedef uint8          Std_ReturnType; /* Std_Types.h：E_OK=0, E_NOT_OK=1 等 */
 ```
 
 价值：
@@ -56,19 +56,7 @@ typedef void (*NvM_JobEndNotificationPtrType)(void);
 
 读法：`(*名字)(参数)` 是函数指针，前面是返回类型。typedef 后，`NvM_JobEndNotificationPtrType` 就是一个"指向 `void(void)` 函数的指针"类型，可以当普通类型一样声明变量、做参数。
 
-```plantuml
-@startuml
-title 函数指针 typedef 的拆解（NvM_JobEndNotificationPtrType）
-skinparam defaultFontName "Microsoft YaHei"
-component "typedef void (*NvM_JobEndNotificationPtrType)(Std_ReturnType);" as T1
-note bottom of T1
-  void                                     ← 返回类型
-  (*NvM_JobEndNotificationPtrType)         ← 这一段是"新类型名"
-  (Std_ReturnType)                         ← 参数列表
-  整体含义：一个指向"返回 void、接收 Std_ReturnType"函数的指针类型
-end note
-@enduml
-```
+![函数指针 typedef 的拆解（NvM_JobEndNotificationPtrType）](../../_assets/svg/基础语法巩固-03-枚举与typedef-01.svg)
 
 ## 代码示例
 
@@ -266,16 +254,16 @@ void App_Init(void)
 ## 易错点与陷阱
 
 1. **enum 当数组下标要做边界检查**。`Nm_StateNameTable[(uint8)State]` 如果 `State` 因 bug 变成 `NM_STATE_NUM` 或更大，直接越界读出脏数据。MISRA 建议加 `if (state < NM_STATE_NUM)` 保护或用 switch。
-2. **enum 与整数混算跨编译器结果不同**。`(uint8)NM_STATE_NORMAL + 1` 在 GCC（底层 int）和 Keil（底层可能 unsigned char）上类型不同，传参时寄存器分配、入栈大小可能不同。MISRA Rule 10.2 直接禁止这种混算，要求先显式 cast 到目标类型。
+2. **enum 与整数混算跨编译器结果不同**。`(uint8)NM_STATE_NORMAL + 1` 在 GCC（底层 int）和 Keil（底层可能 unsigned char）上类型不同，传参时寄存器分配、入栈大小可能不同。MISRA-C:2012 Rule 10.1 / Rule 10.4 禁止这种混算，要求先显式 cast 到目标类型。
 3. **enum 的"重复值"会让调试器名字显示混乱**。`enum { A = 0, B = 0 }` 调试器看到 0 时不知道显示 A 还是 B。AUTOSAR 标准枚举一般都唯一赋值，避免重名重值。
 4. **typedef 不等于 `#define`**。`typedef uint8 MyByte;` 创建新类型名，但 `MyByte` 和 `uint8` 在类型系统里**仍可互换**（C 的 typedef 不创建强类型）。`#define MyByte uint8` 只是文本替换。两者表面一样，但 typedef 受作用域约束、可做函数指针类型，`#define` 不行。
-5. **函数指针 typedef 的参数表必须和回调实现完全一致**。回调写成 `void App_JobEndHandler(uint8 Result)`（参数类型变了）再注册给 `NvM_JobEndNotificationPtrType`（参数是 `Std_ReturnType`），虽然 `uint8` 和 `Std_ReturnType` 都映射到 unsigned char，但**类型名不同**，严格编译器（GreenHills/MISRA 模式）会报不兼容。对策：回调签名一字不差地用 typedef 里的类型名。
+5. **函数指针 typedef 的参数表必须和回调实现完全一致**。回调写成 `void App_JobEndHandler(uint8 Result)` 再注册给 `NvM_JobEndNotificationPtrType`（参数是 `Std_ReturnType`），虽然 C 编译器层 `typedef` 不产生新类型、当下都能映射到 unsigned char，但静态分析（MISRA 检查）与未来 `Std_ReturnType` 底层调整时都会暴露不兼容风险。对策：回调签名一字不差地用 typedef 里的类型名。
 6. **C 的 enum 常量没有独立作用域**。`enum Color { RED, GREEN, BLUE };` 之后 `RED` 在整个文件可见，再定义 `enum Signal { RED };` 会报重定义。C++ 的 `enum class` 才有独立作用域，C 没有。命名加前缀（`NM_STATE_RED`）规避。
 
 ## 面试高频题
 
 **Q1：enum 的底层类型是什么？为什么 AUTOSAR/MISRA 不让你随便和整数混算？**
-A：底层类型由实现定义，标准只要求能装下所有枚举值。GCC 默认 int 或 unsigned int，IAR/Keil 可能选最小整数类型。混算时不同编译器选的底层类型不同，导致传参大小、整数提升行为不一致。MISRA Rule 10.2 因此要求枚举只与同枚举类型比较/运算，跨类型必须显式 cast。
+A：底层类型由实现定义，标准只要求能装下所有枚举值。GCC 默认 int 或 unsigned int，IAR/Keil 可能选最小整数类型。混算时不同编译器选的底层类型不同，导致传参大小、整数提升行为不一致。MISRA-C:2012 Rule 10.1 / Rule 10.4 因此要求枚举不得直接参与普通算术/跨类型混算，跨类型必须显式 cast。
 
 **Q2：typedef 和 `#define` 有什么区别？**
 A：(1) typedef 创建类型别名，受作用域约束；`#define` 是全局文本替换。(2) typedef 能定义函数指针、数组类型等复杂类型，`#define` 做不到。(3) typedef 不创建强类型（C 里 typedef 后的别名和原类型仍可互换），只是可读性别名。(4) 调试器能显示 typedef 名字，`#define` 展开后看不到原名。

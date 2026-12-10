@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1404" height="874" viewBox="0 0 1404 874" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444444"/></marker></defs>
+<rect x="0" y="0" width="1404" height="874" fill="#FFFFFF"/>
+<text x="547" y="31" text-anchor="middle" font-size="22.5" fill="#1F3A5F" font-weight="bold">Ford 域控压测卡死：两条终位路径都回到了 ShutdownHook</text>
+<text x="547" y="60" text-anchor="middle" font-size="16.8" fill="#666666">AL_Reset 是 2 字节空桩（bx lr），AL_SwitchOff 只拉几个 IO 就 pop{pc}——OS 在 hook 返回后无条件 panic</text>
+<rect x="46" y="96" width="1310" height="34" rx="6" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.4"/>
+<text x="702" y="118" text-anchor="middle" font-size="16.8" fill="#A12F2B" font-weight="bold">路径 A：下电窗口来唤醒 → 目标被改写成 RESET → 走进空桩</text>
+<rect x="46" y="137" width="234" height="109" rx="5" fill="#FFFFFF" stroke="#D9534F" stroke-width="1.4"/>
+<text x="163" y="181" text-anchor="middle" font-size="13.1" fill="#333333">① 下电窗口来唤醒</text>
+<text x="163" y="202" text-anchor="middle" font-size="13.1" fill="#333333">LIN / KL15 / NM 任一</text>
+<rect x="315" y="137" width="234" height="109" rx="5" fill="#FFFFFF" stroke="#BF9000" stroke-width="1.4"/>
+<text x="432" y="181" text-anchor="middle" font-size="13.1" fill="#333333">② GoDown #33 分支</text>
+<text x="432" y="202" text-anchor="middle" font-size="13.1" fill="#333333">OFF 且 COMBINED≠NONE</text>
+<rect x="585" y="137" width="234" height="109" rx="5" fill="#FFFFFF" stroke="#BF9000" stroke-width="1.4"/>
+<text x="702" y="181" text-anchor="middle" font-size="13.1" fill="#333333">③ 目标改写成 RESET</text>
+<text x="702" y="202" text-anchor="middle" font-size="13.1" fill="#333333">mode = RESET_WAKEUP</text>
+<rect x="854" y="137" width="234" height="109" rx="5" fill="#FFFFFF" stroke="#D9534F" stroke-width="1.4"/>
+<text x="971" y="181" text-anchor="middle" font-size="13.1" fill="#333333">④ 终位走 AL_Reset</text>
+<text x="971" y="202" text-anchor="middle" font-size="13.1" fill="#333333">2 字节 bx lr → 秒回</text>
+<rect x="1123" y="137" width="234" height="109" rx="5" fill="#FFFFFF" stroke="#D9534F" stroke-width="1.4"/>
+<text x="1240" y="181" text-anchor="middle" font-size="13.1" fill="#333333">⑤ hook 返回</text>
+<text x="1240" y="202" text-anchor="middle" font-size="13.1" fill="#333333">Os_Core.c:1176 panic</text>
+<line x1="282" y1="191" x2="314" y2="191" fill="none" stroke="#8A4A4A" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="551" y1="191" x2="583" y2="191" fill="none" stroke="#8A4A4A" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="820" y1="191" x2="852" y2="191" fill="none" stroke="#8A4A4A" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="1089" y1="191" x2="1121" y2="191" fill="none" stroke="#8A4A4A" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="46" y="268" width="1310" height="34" rx="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<text x="702" y="290" text-anchor="middle" font-size="16.8" fill="#B3541E" font-weight="bold">路径 B：目标确实是 OFF，但断电没发生 → AL_SwitchOff 也返回</text>
+<rect x="46" y="308" width="234" height="109" rx="5" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.4"/>
+<text x="163" y="353" text-anchor="middle" font-size="13.1" fill="#333333">① SwitchOff 执行中</text>
+<text x="163" y="373" text-anchor="middle" font-size="13.1" fill="#333333">再来唤醒源拉高 INH</text>
+<rect x="315" y="308" width="234" height="109" rx="5" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.4"/>
+<text x="432" y="353" text-anchor="middle" font-size="13.1" fill="#333333">② AL_SwitchOff</text>
+<text x="432" y="373" text-anchor="middle" font-size="13.1" fill="#333333">只拉 IO 后 pop{pc}</text>
+<rect x="585" y="308" width="234" height="109" rx="5" fill="#FFFFFF" stroke="#BF9000" stroke-width="1.4"/>
+<text x="702" y="353" text-anchor="middle" font-size="13.1" fill="#333333">③ 供电没切断</text>
+<text x="702" y="373" text-anchor="middle" font-size="13.1" fill="#333333">MCU 仍在跑</text>
+<rect x="854" y="308" width="234" height="109" rx="5" fill="#FFFFFF" stroke="#D9534F" stroke-width="1.4"/>
+<text x="971" y="353" text-anchor="middle" font-size="13.1" fill="#333333">④ 函数返回</text>
+<text x="971" y="373" text-anchor="middle" font-size="13.1" fill="#333333">EcuM_Shutdown 返回</text>
+<rect x="1123" y="308" width="234" height="109" rx="5" fill="#FFFFFF" stroke="#D9534F" stroke-width="1.4"/>
+<text x="1240" y="353" text-anchor="middle" font-size="13.1" fill="#333333">⑤ 同样冻结</text>
+<text x="1240" y="373" text-anchor="middle" font-size="13.1" fill="#333333">Os_PanicHook</text>
+<line x1="282" y1="363" x2="314" y2="363" fill="none" stroke="#A9702F" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="551" y1="363" x2="583" y2="363" fill="none" stroke="#A9702F" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="820" y1="363" x2="852" y2="363" fill="none" stroke="#A9702F" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="1089" y1="363" x2="1121" y2="363" fill="none" stroke="#A9702F" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="46" y="441" width="1310" height="162" rx="6" fill="#F2F2F2" stroke="#999999" stroke-width="1.4"/>
+<text x="702" y="474" text-anchor="middle" font-size="16.8" fill="#4D4D4D" font-weight="bold">证据链：为什么能钉死到"hook 返回"这一行</text>
+<text x="702" y="497" text-anchor="middle" font-size="14.0" fill="#4D4D4D">① CFSR/HFSR=0、XPSR=0x21000000（Thread 态）→ 软件 panic，先砍掉全部"野指针 / 踩内存"假设</text>
+<text x="702" y="517" text-anchor="middle" font-size="14.0" fill="#4D4D4D">② PanicLog：Msp 落在 OsCfg_Stack_BswTask_Dyn 栈顶 0x7F 内 → BswTask 上下文；FaultPc=0 是软件 panic 的必然</text>
+<text x="702" y="537" text-anchor="middle" font-size="14.0" fill="#4D4D4D">③ 手工栈重建：GHS 用 B 尾跳转代替 BL，调试器栈缺帧；BswM_MainFunction+0x1DF 出现两次 = ActionList 尾调进 GoDown</text>
+<text x="702" y="558" text-anchor="middle" font-size="14.0" fill="#4D4D4D">④ LR 残留 0x10086C93 = Os_Hal_ContextCallOnStack+0x2D → clone+0x96 正是 Os_Core.c:1176</text>
+<text x="702" y="578" text-anchor="middle" font-size="14.0" fill="#4D4D4D">⑤ map 尺寸：AL_Reset 2 B、AL_SwitchOff 0x16 B；保留区 Target/Mode = 0x90/3 坐实竞争路径</text>
+<rect x="46" y="624" width="421" height="117" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="257" y="665" text-anchor="middle" font-size="16.8" fill="#3F6F35" font-weight="bold">① 终位契约：绝不返回</text>
+<text x="257" y="686" text-anchor="middle" font-size="14.0" fill="#3F6F35">AL_Reset 真复位后 for(;;)</text>
+<text x="257" y="707" text-anchor="middle" font-size="14.0" fill="#3F6F35">AL_SwitchOff 拉完 IO 后等断电</text>
+<rect x="491" y="624" width="421" height="117" rx="6" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+<text x="702" y="665" text-anchor="middle" font-size="16.8" fill="#5B3E96" font-weight="bold">② 硬件封锁：WupSrcDis</text>
+<text x="702" y="686" text-anchor="middle" font-size="14.0" fill="#5B3E96">先拉高 O_S_WupSrcDis_M → ASIC EN 拉低</text>
+<text x="702" y="707" text-anchor="middle" font-size="14.0" fill="#5B3E96">任何唤醒源都不能再给 MCU 上电</text>
+<rect x="936" y="624" width="421" height="117" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="1146" y="665" text-anchor="middle" font-size="16.8" fill="#2F4B6E" font-weight="bold">③ 认路径不看现象</text>
+<text x="1146" y="686" text-anchor="middle" font-size="14.0" fill="#2F4B6E">保留区 Target/Mode 字节跨复位可读</text>
+<text x="1146" y="707" text-anchor="middle" font-size="14.0" fill="#2F4B6E">下电异常先读它，再谈复现</text>
+<rect x="46" y="761" width="1310" height="78" rx="7" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+<text x="702" y="790" text-anchor="middle" font-size="16.8" fill="#8A6100" font-weight="bold">确定性缺陷，偶发表现</text>
+<text x="702" y="820" text-anchor="middle" font-size="15.0" fill="#8A6100">只要走到终位就必然返回；压测只是把"下电窗口来唤醒"的概率放大——所以是偶发，不是随机。</text>
+</svg>

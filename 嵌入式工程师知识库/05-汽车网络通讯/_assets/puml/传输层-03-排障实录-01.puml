@@ -1,0 +1,21 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 案例1：高负载下 CF 丢失引发 N_WRONG_SN 或 N_Cr 超时
+autonumber
+
+participant "诊断仪 (CanTp 接收方)" as T
+participant "ECU (CanTp 发送方)" as E
+
+T -> E : 22 F1 90 (SF 读长 DID)
+E --> T : FF [17 D0] ... (2000 字节)
+T -> E : FC CTS (BS=0, STmin=0)
+E --> T : CF SN=1..4 正常推进
+note over E : STmin=0 无节流连发\n高负载下驱动返回 CAN_BUSY 丢帧
+E -x T : CF SN=5 总线竞争失败/丢弃（未上线）
+alt 后续 CF SN=6 仍到达（常见工况）
+  E --> T : CF SN=6
+  T -> T : 期望 SN=5 实收 SN=6\n立即报 N_WRONG_SN 中止重组
+else SN=5 为末帧或发送方彻底断发
+  T -> T : 等待下一帧 CF 直到 N_Cr 到期\n放弃重组，诊断仪超时
+end
+@enduml

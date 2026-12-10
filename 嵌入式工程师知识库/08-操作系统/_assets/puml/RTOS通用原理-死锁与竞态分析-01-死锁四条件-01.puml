@@ -1,0 +1,16 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+
+title 经典死锁时序：A、B 各持一锁互等
+autonumber
+
+participant "任务 A" as A <<blue>>
+participant "任务 B" as B <<orange>>
+
+A -> A : Take(锁 1) 成功
+B -> B : Take(锁 2) 成功
+A -> B : Take(锁 2) → 已被 B 持有 → A 阻塞
+B -> A : Take(锁 1) → 已被 A 持有 → B 阻塞
+
+note over A, B : 循环等待成立：A 等 B 的锁 2，B 等 A 的锁 1\n四条件齐活——永久冻结
+@enduml

@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="495" viewBox="0 0 1080 495">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4A78B8"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1080" height="495" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="540" y="34" text-anchor="middle" class="title">锁相环（PLL）标准闭环结构与输出频率公式（P / N / K 分频链）</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle">负反馈相位锁定令 f_fb = f_PFD：倍频输出保持与外部晶振同等级的长期 ppm 精度（仅相位抖动略有增加）</text>
+
+  <!-- Main PLL Block Diagram Panel -->
+  <rect x="24" y="72" width="1032" height="284" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="86" width="380" height="24" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="230" y="102" text-anchor="middle" class="label-blue">① 整数 N 锁相环（Integer-N PLL）标准闭环框图</text>
+
+  <rect x="40" y="118" width="1000" height="222" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- Input Crystal f_ref -->
+  <rect x="52" y="148" width="96" height="54" rx="8" ry="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+  <text x="100" y="170" text-anchor="middle" class="label-yellow">晶振 f_ref</text>
+  <text x="100" y="188" text-anchor="middle" class="small-muted" style="font-size:10px;">如 f₀ = 20 MHz</text>
+  <line x1="148" y1="175" x2="178" y2="175" stroke="#4A78B8" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+
+  <!-- Pre-divider /P -->
+  <rect x="184" y="148" width="84" height="54" rx="8" ry="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <text x="226" y="170" text-anchor="middle" class="label-blue">预分频 ÷P</text>
+  <text x="226" y="188" text-anchor="middle" class="small-muted" style="font-size:10px;">(P-Divider)</text>
+
+  <!-- Arrow /P -> PFD with f_PFD label -->
+  <line x1="268" y1="175" x2="334" y2="175" stroke="#4A78B8" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <text x="301" y="165" text-anchor="middle" class="label-blue" style="font-size:10px;">f_ref / P</text>
+
+  <!-- PFD + Charge Pump -->
+  <rect x="340" y="142" width="126" height="66" rx="8" ry="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="403" y="164" text-anchor="middle" class="label-orange">鉴相器 PFD</text>
+  <text x="403" y="181" text-anchor="middle" class="small">+ 电荷泵 (CP)</text>
+  <text x="403" y="197" text-anchor="middle" class="small-muted" style="font-size:9.5px;">比较相位差 Δφ</text>
+
+  <!-- Arrow PFD -> Loop Filter -->
+  <line x1="466" y1="175" x2="500" y2="175" stroke="#4A78B8" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+
+  <!-- Loop Filter (LPF) -->
+  <rect x="506" y="146" width="108" height="58" rx="8" ry="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+  <text x="560" y="169" text-anchor="middle" class="label-purple">环路滤波器</text>
+  <text x="560" y="187" text-anchor="middle" class="small-muted" style="font-size:10px;">LPF 滤出 V_ctrl</text>
+
+  <!-- Arrow LPF -> VCO -->
+  <line x1="614" y1="175" x2="656" y2="175" stroke="#4A78B8" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <text x="635" y="165" text-anchor="middle" class="small-muted" style="font-size:10px;">V_ctrl</text>
+
+  <!-- VCO -->
+  <rect x="662" y="142" width="122" height="66" rx="8" ry="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.8"/>
+  <text x="723" y="164" text-anchor="middle" class="label-green">压控振荡器</text>
+  <text x="723" y="181" text-anchor="middle" class="label-green" style="font-size:11px;">VCO（高频）</text>
+  <text x="723" y="197" text-anchor="middle" class="small-muted" style="font-size:9.5px;">需落入手册区间</text>
+
+  <!-- Arrow VCO -> Post-divider /K with tap for Feedback /N -->
+  <line x1="784" y1="175" x2="852" y2="175" stroke="#5B9A4D" stroke-width="2.4" marker-end="url(#arr-green)"/>
+  <circle cx="818" cy="175" r="4.2" fill="#5B9A4D"/>
+  <text x="818" y="163" text-anchor="middle" class="label-green" style="font-size:10.5px;">f_VCO</text>
+
+  <!-- Post-divider /K -->
+  <rect x="858" y="148" width="84" height="54" rx="8" ry="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <text x="900" y="170" text-anchor="middle" class="label-blue">后分频 ÷K</text>
+  <text x="900" y="188" text-anchor="middle" class="small-muted" style="font-size:10px;">(K-Divider)</text>
+
+  <!-- Output f_PLL -->
+  <line x1="942" y1="175" x2="976" y2="175" stroke="#5B9A4D" stroke-width="2.4" marker-end="url(#arr-green)"/>
+  <rect x="980" y="150" width="52" height="50" rx="8" ry="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="1006" y="172" text-anchor="middle" class="label-green" style="font-size:11px;">f_PLL</text>
+  <text x="1006" y="188" text-anchor="middle" class="small-muted" style="font-size:9.5px;">进时钟树</text>
+
+  <!-- Feedback Loop: from (818,175) down to y=280 -> Feedback Divider /N -> left to (403,280) -> up to PFD bottom (403,212) -->
+  <polyline points="818,175 818,280 658,280" fill="none" stroke="#7B5FB5" stroke-width="2.2" marker-end="url(#arr-purple)"/>
+  <rect x="526" y="252" width="126" height="56" rx="8" ry="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <text x="589" y="275" text-anchor="middle" class="label-purple">反馈分频 ÷N</text>
+  <text x="589" y="294" text-anchor="middle" class="small-muted" style="font-size:10px;">倍频系数 (N-Divider)</text>
+
+  <polyline points="526,280 403,280 403,214" fill="none" stroke="#7B5FB5" stroke-width="2.2" marker-end="url(#arr-purple)"/>
+  <text x="458" y="271" text-anchor="middle" class="label-purple" style="font-size:10.5px;">f_fb = f_VCO / N</text>
+
+  <!-- Lock Equilibrium Badge inside white box -->
+  <rect x="64" y="252" width="290" height="58" rx="8" ry="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.3"/>
+  <text x="209" y="273" text-anchor="middle" class="label-yellow">锁定平衡条件（LOCK = 1）</text>
+  <text x="209" y="292" text-anchor="middle" class="small">f_fb = f_PFD  ⇒  f_VCO / N = f_ref / P</text>
+
+  <!-- Bottom Two Cards: Standard Formula & Platform Naming Mapping -->
+  <rect x="24" y="370" width="510" height="106" rx="12" ry="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+  <text x="279" y="394" text-anchor="middle" class="label-green">② 通用标准频率公式（全平台物理一致）</text>
+  <text x="279" y="420" text-anchor="middle" class="label-blue" style="font-size:14px;">f_VCO = f_ref × (N / P)      ·      f_PLL = f_VCO / K</text>
+  <text x="279" y="444" text-anchor="middle" class="small">示例：f_ref = 20 MHz，P = 2，N = 40，K = 2 ⇒ f_VCO = 400 MHz，f_PLL = 200 MHz</text>
+  <text x="279" y="463" text-anchor="middle" class="small-muted">强制校核：f_PFD (= f_ref / P) 与 f_VCO 必须同时落在芯片手册规定的有效工作区间内</text>
+
+  <rect x="550" y="370" width="506" height="106" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <text x="803" y="394" text-anchor="middle" class="label-blue">③ 主流车规芯片寄存器命名对照（以各自 RM 为准）</text>
+  <text x="568" y="418" class="small">• <tspan font-weight="700" fill="#2F4B6E">Infineon AURIX TC377 (SYSPLL)：</tspan>P = PDIV，N = NDIV，K = K2DIV</text>
+  <text x="568" y="439" class="small">• <tspan font-weight="700" fill="#2F4B6E">NXP S32K1xx (SPLL)：</tspan>P = PREDIV+1，N = MULT+16，固定后分频 K = 2</text>
+  <text x="568" y="460" class="small">• <tspan font-weight="700" fill="#2F4B6E">ARM / 通用教程记法：</tspan>也常记作 M（倍频）/ N（预分频）/ R·P（后分频）</text>
+</svg>

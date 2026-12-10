@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1368" height="760" viewBox="0 0 1368 760" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444444"/></marker></defs>
+<rect x="0" y="0" width="1368" height="760" fill="#FFFFFF"/>
+<text x="519" y="30" text-anchor="middle" font-size="21.9" fill="#1F3A5F" font-weight="bold">NM timeout timer 测试异常解答</text>
+<text x="519" y="59" text-anchor="middle" font-size="16.4" fill="#666666">定时器从最后一次 NM 收发起算；Trace 从进入 RSS 才开始观察</text>
+<rect x="38" y="110" width="311" height="167" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="193" y="166" text-anchor="middle" font-size="16.4" fill="#2F4B6E" font-weight="bold">① 外部停发 NM</text>
+<text x="193" y="188" text-anchor="middle" font-size="14.6" fill="#2F4B6E">CANoe 不再发送</text>
+<text x="193" y="208" text-anchor="middle" font-size="14.6" fill="#2F4B6E">MCU 仍处于 RMS</text>
+<text x="193" y="229" text-anchor="middle" font-size="14.6" fill="#2F4B6E">继续发出 NM 报文</text>
+<rect x="364" y="110" width="311" height="167" rx="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<text x="520" y="166" text-anchor="middle" font-size="16.4" fill="#B3541E" font-weight="bold">② 最后一帧 NM</text>
+<text x="520" y="188" text-anchor="middle" font-size="14.6" fill="#B3541E">本节点发出最后一帧</text>
+<text x="520" y="208" text-anchor="middle" font-size="14.6" fill="#B3541E">Nm timeout timer 重置</text>
+<text x="520" y="229" text-anchor="middle" font-size="14.6" fill="#B3541E">重新开始 2000 ms</text>
+<rect x="691" y="110" width="311" height="167" rx="6" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+<text x="847" y="166" text-anchor="middle" font-size="16.4" fill="#8A6100" font-weight="bold">③ 进入 RSS</text>
+<text x="847" y="188" text-anchor="middle" font-size="14.6" fill="#8A6100">Repeat Message Timer 到</text>
+<text x="847" y="208" text-anchor="middle" font-size="14.6" fill="#8A6100">Trace 打印 Ready Sleep</text>
+<text x="847" y="229" text-anchor="middle" font-size="14.6" fill="#8A6100">定时器已消耗约 650 ms</text>
+<rect x="1018" y="110" width="311" height="167" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="1174" y="166" text-anchor="middle" font-size="16.4" fill="#3F6F35" font-weight="bold">④ 进入 PBS</text>
+<text x="1174" y="188" text-anchor="middle" font-size="14.6" fill="#3F6F35">剩余约 1350 ms 走完</text>
+<text x="1174" y="208" text-anchor="middle" font-size="14.6" fill="#3F6F35">RSS 内无 NM 收发</text>
+<text x="1174" y="229" text-anchor="middle" font-size="14.6" fill="#3F6F35">超时后进 Prepare Sleep</text>
+<line x1="349" y1="193" x2="364" y2="193" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<line x1="676" y1="193" x2="691" y2="193" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<line x1="1003" y1="193" x2="1018" y2="193" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<text x="60" y="338" text-anchor="start" font-size="16.4" fill="#1F3A5F" font-weight="bold">时间线（示意，不按比例）</text>
+<line x1="106" y1="433" x2="1162" y2="433" fill="none" stroke="#444444" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="106" y1="421" x2="106" y2="445" fill="none" stroke="#444444" stroke-width="2.6"/>
+<line x1="395" y1="421" x2="395" y2="445" fill="none" stroke="#444444" stroke-width="2.6"/>
+<line x1="1162" y1="421" x2="1162" y2="445" fill="none" stroke="#444444" stroke-width="2.6"/>
+<text x="106" y="456" text-anchor="middle" font-size="16.4" fill="#4D4D4D" font-weight="bold">t=0</text>
+<text x="106" y="471" text-anchor="middle" font-size="16.4" fill="#4D4D4D" font-weight="bold">CANoe 停发</text>
+<text x="395" y="456" text-anchor="middle" font-size="16.4" fill="#4D4D4D" font-weight="bold">最后一帧 NM / 进入 RSS</text>
+<text x="395" y="471" text-anchor="middle" font-size="16.4" fill="#4D4D4D" font-weight="bold">约 650 ms 后</text>
+<text x="1162" y="456" text-anchor="middle" font-size="16.4" fill="#4D4D4D" font-weight="bold">PBS</text>
+<text x="1162" y="471" text-anchor="middle" font-size="16.4" fill="#4D4D4D" font-weight="bold">距最后一帧 2000 ms</text>
+<rect x="106" y="516" width="288" height="41" rx="4" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<text x="250" y="542" text-anchor="middle" font-size="16.4" fill="#B3541E" font-weight="bold">RMS 尾部仍在发 NM</text>
+<rect x="395" y="516" width="767" height="41" rx="4" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="779" y="542" text-anchor="middle" font-size="16.4" fill="#3F6F35" font-weight="bold">定时器真实窗口 = 2000 ms（从最后一帧 NM 起算）</text>
+<rect x="395" y="585" width="767" height="41" rx="4" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+<text x="779" y="611" text-anchor="middle" font-size="16.4" fill="#8A6100" font-weight="bold">Trace 观察窗口 = RSS→PBS ≈ 1350 ms</text>
+<rect x="106" y="672" width="1155" height="57" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="699" y="699" text-anchor="middle" font-size="21.0" fill="#2F4B6E" font-weight="bold">结论：配置全对；测量假象来自“进入 RSS”晚于“定时器重新起点”。</text>
+<text x="699" y="721" text-anchor="middle" font-size="16.4" fill="#4D4D4D">测试解读必须从最后一帧 NM 报文对表，不能从 Ready Sleep 打印时刻起算。</text>
+</svg>

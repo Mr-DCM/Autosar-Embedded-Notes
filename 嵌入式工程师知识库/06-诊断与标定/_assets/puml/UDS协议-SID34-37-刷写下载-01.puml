@@ -1,0 +1,33 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+skinparam padding 5
+skinparam ParticipantPadding 24
+title 0x34~0x37 编程会话刷写全时序
+autonumber
+participant "诊断仪\n(刷写工具)" as TESTER <<blue>>
+participant "ECU\n(App)" as APP <<orange>>
+participant "ECU\n(Bootloader)" as BL <<green>>
+
+note over APP : 预编程条件：车速 0、KL15 ON、电压正常
+TESTER -> APP : 10 03 → 85 02 → 28 03 03 → 31 01 02 03（预编程检查）
+APP --> TESTER : 50 03 / C5 02 / 68 03 / 71 01 02 03
+TESTER -> APP : 10 02（请求进编程会话）
+APP -> BL : 置重编程标志并跳转 Bootloader
+BL --> TESTER : 50 02（切会话必重置安全锁）
+TESTER -> BL : 27 01 / 27 02 <key>（编程会话解锁）
+BL --> TESTER : 67 01 <seed> / 67 02
+TESTER -> BL : 31 01 FF 00（eraseMemory：擦除目标扇区）
+BL --> TESTER : 71 01 FF 00 <OK>
+TESTER -> BL : 34 00 44 <addr 4B> <size 4B>（00:无压缩加密 / 44:地址4B+长度4B）
+BL --> TESTER : 74 20 02 00（maxNumberOfBlockLength = 0x0200）
+loop 块循环（BSN = 0x01..0xFF 回卷至最后一块）
+  TESTER -> BL : 36 <BSN> <数据块>
+  BL --> TESTER : 76 <BSN>
+end
+TESTER -> BL : 37（TransferExit：传输结束）
+BL --> TESTER : 77（收尾）
+TESTER -> BL : 31 01 FF 01（checkProgrammingDependencies：CRC/签名校验）
+BL --> TESTER : 71 01 FF 01 <校验通过>
+TESTER -> BL : 11 01（硬复位，加载新固件）
+BL --> TESTER : 51 01（重启跑新 App，恢复通信与 DTC 记账）
+@enduml

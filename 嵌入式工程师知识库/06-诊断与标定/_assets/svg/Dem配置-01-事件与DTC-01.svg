@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="470" viewBox="0 0 1080 470">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1080" height="470" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="540" y="34" text-anchor="middle" class="title">Dem 记账主链路：监控 SWC → 事件参数 → 状态字 → 事件存储器 → Dcm</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle">三词隶属口诀：监控是哨兵 → 事件（EventId）是哨兵吹的哨 → DTC 是 confirmed 后记进事件存储器账本的 3 字节编号</text>
+
+  <!-- Main Pipeline Container -->
+  <rect x="24" y="72" width="1032" height="222" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="84" width="388" height="24" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="234" y="100" text-anchor="middle" class="label-blue">① 监控上报、Debounce 滤抖到 Dcm 0x19 读出全链路</text>
+
+  <!-- Node 1: Monitor SWC (Blue) -->
+  <rect x="38" y="124" width="152" height="148" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="114" y="148" text-anchor="middle" class="label-blue">监控 SWC（哨兵）</text>
+  <text x="114" y="170" text-anchor="middle" class="small">应用层故障判断逻辑</text>
+  <text x="114" y="190" text-anchor="middle" class="small-muted">如“电压 &gt; 16.5 V”</text>
+  <rect x="49" y="206" width="130" height="52" rx="7" ry="7" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.1"/>
+  <text x="114" y="224" text-anchor="middle" class="small" style="font-weight:700; fill:#2F4B6E;">周期性通过 RTE</text>
+  <text x="114" y="241" text-anchor="middle" class="small-muted">报四态 EventStatus</text>
+
+  <!-- Arrow 1 -> 2 (gap 64px: 190..254) -->
+  <line x1="190" y1="198" x2="250" y2="198" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text x="220" y="176" text-anchor="middle" class="small" style="font-weight:700; fill:#2F4B6E; font-size:10px;">SetEvent</text>
+  <text x="220" y="190" text-anchor="middle" class="small-muted" style="font-size:9.5px;">Status()</text>
+  <text x="220" y="216" text-anchor="middle" class="small-muted" style="font-size:9.5px;">PRE/直跳</text>
+
+  <!-- Node 2: DemEventParameter (Green) -->
+  <rect x="254" y="124" width="174" height="148" rx="12" ry="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="341" y="148" text-anchor="middle" class="label-green">DemEventParameter</text>
+  <text x="341" y="168" text-anchor="middle" class="small-muted">（账本科目设置表）</text>
+  <text x="341" y="192" text-anchor="middle" class="small">• EventId + 3B DTC 映射</text>
+  <text x="341" y="212" text-anchor="middle" class="small">• Debounce 计数/时间</text>
+  <text x="341" y="232" text-anchor="middle" class="small">• 使能条件 + 操作循环</text>
+  <text x="341" y="252" text-anchor="middle" class="small">• 确认策略（1/2-trip）</text>
+
+  <!-- Arrow 2 -> 3 (gap 62px: 428..490) -->
+  <line x1="428" y1="198" x2="486" y2="198" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text x="457" y="182" text-anchor="middle" class="small-muted" style="font-size:10px;">Debounce</text>
+  <text x="457" y="216" text-anchor="middle" class="small-muted" style="font-size:10px;">更新状态</text>
+
+  <!-- Node 3: DemEventStatus (Orange) -->
+  <rect x="490" y="124" width="152" height="148" rx="12" ry="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="566" y="148" text-anchor="middle" class="label-orange">DemEventStatus</text>
+  <text x="566" y="168" text-anchor="middle" class="small-muted">（8 位状态字节记账）</text>
+  <text x="566" y="192" text-anchor="middle" class="small">bit0 testFailed</text>
+  <text x="566" y="212" text-anchor="middle" class="small">bit2 pendingDTC</text>
+  <text x="566" y="232" text-anchor="middle" class="small" style="font-weight:700; fill:#B3541E;">bit3 confirmedDTC</text>
+  <text x="566" y="252" text-anchor="middle" class="small-muted">bit7 WIR（故障灯）</text>
+
+  <!-- Arrow 3 -> 4 (gap 62px: 642..704) -->
+  <line x1="642" y1="198" x2="700" y2="198" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text x="671" y="182" text-anchor="middle" class="small-muted" style="font-size:10px;">confirmed</text>
+  <text x="671" y="216" text-anchor="middle" class="small-muted" style="font-size:10px;">触发落账</text>
+
+  <!-- Node 4: EventMemory (Purple) -->
+  <rect x="704" y="124" width="156" height="148" rx="12" ry="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <text x="782" y="148" text-anchor="middle" class="label-purple">事件存储器</text>
+  <text x="782" y="168" text-anchor="middle" class="small-muted">EventMemory (Primary)</text>
+  <text x="782" y="192" text-anchor="middle" class="small">• 持久化落盘（NvM）</text>
+  <text x="782" y="212" text-anchor="middle" class="small">• 冻结帧 FreezeFrame</text>
+  <text x="782" y="232" text-anchor="middle" class="small">• 扩展数据 Extended</text>
+  <text x="782" y="252" text-anchor="middle" class="small-muted">满容量按优先级置换</text>
+
+  <!-- Arrow 4 -> 5 (gap 64px: 860..924) -->
+  <line x1="860" y1="198" x2="920" y2="198" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text x="890" y="182" text-anchor="middle" class="small-muted" style="font-size:10px;">19 02/04</text>
+  <text x="890" y="216" text-anchor="middle" class="small-muted" style="font-size:10px;">19 06 读出</text>
+
+  <!-- Node 5: Dcm 0x19 Service (Yellow) -->
+  <rect x="924" y="124" width="118" height="148" rx="12" ry="12" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="983" y="150" text-anchor="middle" class="label-yellow">Dcm 19 服务</text>
+  <text x="983" y="172" text-anchor="middle" class="small-muted">（诊断仪读码）</text>
+  <text x="983" y="198" text-anchor="middle" class="small">19 02 按掩码</text>
+  <text x="983" y="218" text-anchor="middle" class="small">19 04 冻结帧</text>
+  <text x="983" y="238" text-anchor="middle" class="small">19 06 扩展数据</text>
+  <text x="983" y="258" text-anchor="middle" class="small-muted">3B DTC + 1B 状态</text>
+
+  <!-- Bottom 2 Detail Cards -->
+  <!-- Left Card: 4-State EventStatus & Debounce -->
+  <rect x="24" y="310" width="540" height="140" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="322" width="376" height="24" rx="12" ry="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="228" y="338" text-anchor="middle" class="label-green" style="font-size:11.5px;">② Dem_SetEventStatus 四态输入与 Debounce 滤抖</text>
+
+  <rect x="40" y="356" width="248" height="80" rx="8" ry="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="52" y="376" class="label-blue" style="font-size:11.5px;">PREFAILED / PREPASSED（推荐）</text>
+  <text x="52" y="395" class="small">• 计数式：按步长 +Inc/-Dec 逼近阈值</text>
+  <text x="52" y="413" class="small">• 时间式：持续满 Failed/PassedTime</text>
+  <text x="52" y="429" class="small-muted">把瞬时抖动与真实故障有效剥离</text>
+
+  <rect x="300" y="356" width="248" height="80" rx="8" ry="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="314" y="376" class="label-orange" style="font-size:11.5px;">FAILED / PASSED（旁路直跳）</text>
+  <text x="314" y="395" class="small">• 直接将计数器跳置为 Failed / Passed 阈值</text>
+  <text x="314" y="413" class="small">• 仅用于硬件已锁存故障等明确场景</text>
+  <text x="314" y="429" class="small-muted">切忌所有监控都直报 FAILED 使滤抖失效</text>
+
+  <!-- Right Card: Mapping Cardinality & Enable Conditions -->
+  <rect x="580" y="310" width="476" height="140" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="596" y="322" width="320" height="24" rx="12" ry="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.2"/>
+  <text x="756" y="338" text-anchor="middle" class="label-purple" style="font-size:11.5px;">③ 工程配置联动要点（DaVinci / Tresos）</text>
+
+  <rect x="596" y="356" width="444" height="80" rx="8" ry="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="608" y="377" class="small"><tspan style="font-weight:700; fill:#5B3E96;">• 映射基数：</tspan>1 个 DTC 可挂 ≥1 事件，EventId 全 ECU 唯一</text>
+  <text x="608" y="398" class="small"><tspan style="font-weight:700; fill:#2F4B6E;">• 使能条件：</tspan>EnableConditionGroups 联控电压/BusOff/0x85</text>
+  <text x="608" y="419" class="small"><tspan style="font-weight:700; fill:#B3541E;">• 差异确认：</tspan>开路单循环（Thr=1），丢帧两循环（Thr=2）</text>
+</svg>

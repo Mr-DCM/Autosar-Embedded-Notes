@@ -1,0 +1,17 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 黄金组合：核 0 算完数据立刻通知核 1 处理
+participant "核 0\n（通讯栈收数）" as C0 <<blue>>
+participant "共享缓冲\n（IOC 通道）" as BUF <<yellow>>
+participant "核 1\n（算法 Task）" as C1 <<green>>
+C0 -> BUF : IocSend(载荷)  ① 数据入柜
+C0 -> C1 : 跨核 ActivateTask（核间中断）  ② 按铃
+C1 -> C1 : 中断投递 → Task 就绪 → 被调度
+C1 -> BUF : IocReceive()  ③ 取货
+BUF --> C1 : 载荷（last-is-best / 队列）
+note over C0,C1
+  只做①：纯轮询下核 1 可能等下个周期才发现（或配 PullCB）
+  只做②：ISR 里裸拿共享数据存在竞态与撕裂风险
+  ①+②：数据有柜（互斥拷贝靠 IOC）、事件有铃（时延靠中断）
+end note
+@enduml

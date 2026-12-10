@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="560" viewBox="0 0 1080 560">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arrow-dashed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#7B5FB5"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1080" height="560" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="540" y="34" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="18" font-weight="bold" fill="#1F3A5F">ISO 26262 概念链：从"担忧"到"代码"的流水线</text>
+
+  <!-- Row 1: Concept Phase (y=62..134) -->
+  <rect x="30" y="62" width="192" height="70" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="126" y="89" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#2F4B6E">① 整车功能</text>
+  <text x="126" y="112" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#2F4B6E">例：电子刹车助力</text>
+
+  <line x1="222" y1="97" x2="254" y2="97" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+
+  <rect x="256" y="62" width="204" height="70" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="358" y="89" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#B3541E">② HARA (Part 3)</text>
+  <text x="358" y="112" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#B3541E">S × E × C 查表评估</text>
+
+  <line x1="460" y1="97" x2="492" y2="97" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+
+  <rect x="494" y="62" width="218" height="70" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="603" y="89" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#8A6100">③ ASIL 定级</text>
+  <text x="603" y="112" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#8A6100">例：E4·C3·S3 → ASIL D</text>
+
+  <line x1="712" y1="97" x2="744" y2="97" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+
+  <rect x="746" y="62" width="304" height="70" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.6"/>
+  <text x="898" y="89" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#A12F2B">④ 安全目标 SG + 安全状态</text>
+  <text x="898" y="112" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#A12F2B">"失效也必须保住减速度"</text>
+
+  <!-- Step-down connector from Row 1 (SG) to Row 2 (FSR) -->
+  <path d="M 898,132 L 898,158 L 132,158 L 132,216" fill="none" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+
+  <!-- Row 2: FSR -> TSR -> Parallel HSR & SSR (y=186..342) -->
+  <rect x="30" y="218" width="204" height="76" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="132" y="248" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#2F4B6E">⑤ 功能安全要求 FSR</text>
+  <text x="132" y="272" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#2F4B6E">功能安全概念</text>
+
+  <line x1="234" y1="256" x2="268" y2="256" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+
+  <rect x="270" y="218" width="254" height="76" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <text x="397" y="246" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#5B3E96">⑥ 技术安全要求 TSR</text>
+  <text x="397" y="268" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#5B3E96">技术安全概念 · 安全机制在这层成形</text>
+
+  <!-- Fork Connector & Visible Slate Bar -->
+  <line x1="524" y1="256" x2="564" y2="256" stroke="#5A6B84" stroke-width="1.7"/>
+  <rect x="564" y="196" width="6" height="120" rx="3" fill="#5A6B84"/>
+  <line x1="570" y1="214" x2="606" y2="214" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <line x1="570" y1="298" x2="606" y2="298" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+
+  <!-- Parallel HSR (Part 5) -->
+  <rect x="608" y="180" width="356" height="68" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="786" y="207" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#B3541E">⑦a 硬件安全要求 HSR (Part 5)</text>
+  <text x="786" y="230" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#B3541E">诊断电路 / 冗余通道 / LBIST</text>
+
+  <!-- Parallel SSR (Part 6) -->
+  <rect x="608" y="264" width="356" height="68" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="786" y="291" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#3F6F35">⑦b 软件安全要求 SSR (Part 6)</text>
+  <text x="786" y="314" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#3F6F35">WdgM 监督 / E2E 保护 / 内存与时间分区</text>
+
+  <!-- Join Connector & Visible Slate Bar -->
+  <line x1="964" y1="214" x2="1002" y2="214" stroke="#5A6B84" stroke-width="1.7"/>
+  <line x1="964" y1="298" x2="1002" y2="298" stroke="#5A6B84" stroke-width="1.7"/>
+  <rect x="1002" y="196" width="6" height="120" rx="3" fill="#5A6B84"/>
+
+  <!-- Step-down connector from Join Bar to Row 3 (单元设计与实现) -->
+  <path d="M 1008,256 L 1034,256 L 1034,362 L 132,362 L 132,398" fill="none" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+
+  <!-- Row 3: Implementation -> Verification -> Safety Case + Right-side Traceability Callout -->
+  <rect x="30" y="400" width="204" height="84" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="132" y="434" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#2F4B6E">⑧ 单元设计与实现</text>
+  <text x="132" y="458" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#2F4B6E">硬件实现 + 嵌入式代码</text>
+
+  <line x1="234" y1="442" x2="266" y2="442" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+
+  <rect x="268" y="400" width="246" height="84" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="391" y="432" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#3F6F35">⑨ 验证与确认</text>
+  <text x="391" y="456" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#3F6F35">故障注入 / 覆盖率 / 安全分析复查</text>
+
+  <line x1="514" y1="442" x2="546" y2="442" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+
+  <rect x="548" y="400" width="186" height="84" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.8"/>
+  <text x="641" y="432" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#5B3E96">⑩ 安全案例</text>
+  <text x="641" y="456" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#5B3E96">(Safety Case 证据闭环)</text>
+
+  <!-- Right-side Traceability Callout -->
+  <rect x="768" y="388" width="282" height="142" rx="10" fill="#F7F9FC" stroke="#7B5FB5" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <rect x="782" y="398" width="136" height="24" rx="6" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.2"/>
+  <text x="850" y="415" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" font-weight="bold" fill="#5B3E96">双向可追溯性</text>
+  <text x="784" y="446" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#3D4E66">右翼每层都要回溯左翼：</text>
+  <text x="784" y="468" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#3D4E66">测试用例 ↔ 需求条目</text>
+  <text x="784" y="490" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#3D4E66">(SG/FSR/TSR/HSR/SSR) 一一对应，</text>
+  <text x="784" y="512" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#3D4E66">这就是"可追溯性"的由来。</text>
+
+  <!-- Traceability dashed back-link from ⑨ 验证与确认 to Callout and up to ⑥ TSR -->
+  <path d="M 391,484 L 391,518 L 766,518" fill="none" stroke="#7B5FB5" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrow-dashed)"/>
+  <text x="580" y="510" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" fill="#5B3E96">用例 ↔ 需求双向追溯矩阵（RTM）</text>
+</svg>

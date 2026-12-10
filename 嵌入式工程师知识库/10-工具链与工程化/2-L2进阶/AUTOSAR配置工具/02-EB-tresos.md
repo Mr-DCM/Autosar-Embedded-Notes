@@ -1,37 +1,17 @@
 # 02-EB-tresos
 
-> 一句话定位：Elektrobit 家的 BSW 配置生成器——插件式模块管理 + 向导式填参 + 命令行批处理生成，S32K 阵营（S32DS 里可一键调起）的配置主力。
+> 一句话定位：Elektrobit 家的独立 Eclipse 系 AUTOSAR 配置生成器——插件式模块管理 + 向导式填参 + 命令行批处理生成，NXP S32K（加载 RTD/MCAL 插件）与 Infineon AURIX MCAL 的配置主力。
 > 等级：L2 ｜ 前置：[01-从敲下编译到烧进板子-工具链全景](../../00-入门导读/01-从敲下编译到烧进板子-工具链全景.md)
 
 ## 原理
 
 EB tresos Studio 的骨架是**Eclipse + 插件**：每个 BSW 模块（Com、PduR、CanIf、EcuC……）是一个插件，插件自带三样东西——**schema（参数定义与约束）、编辑器（向导式界面）、Generator（生成模板）**。装了哪个模块插件，才能配哪个模块；Import 工程时缺插件就是第一个报错点。
 
-配置的存储与展现分离：**磁盘上是 ARXML（每个模块一个文件夹一份 .arxml），界面上是向导表单**。校验通过后 Generator 按模板批量吐 C 代码——和 DaVinci 是同一类"图纸机"（对照 [DaVinci-Configurator](01-DaVinci-Configurator.md)），差别在生态：tresos 与 NXP S32K 走得近，S32DS 里集成了 tresos 入口，MCAL 配置（EB tresos 系的 mcal 配置器）与 BSW 配置能串成一条链。
+配置的存储与展现分离：**磁盘上原生配置存储为 `config/<Module>.xdm`（XML Data Model，ARXML 为导入/导出或跨工具交换格式），界面上是向导表单**。校验通过后 Generator 按模板批量吐 C 代码——和 DaVinci 是同一类"图纸机"（对照 [DaVinci-Configurator](01-DaVinci-Configurator.md)），差别在生态：**EB tresos Studio** 是 Elektrobit 独立的 Eclipse IDE（并非 S32DS 菜单一键调起；S32DS 内置的是 **S32 Configuration Tools (S32CT)**），通过加载 NXP RTD/MCAL 插件或 EB BSW 插件完成配置与代码生成，产出代码再交由 S32DS 或命令行构建系统编译。
 
-```plantuml
-@startuml
-title EB tresos：插件式配置与双模式生成
-skinparam defaultFontName "Microsoft YaHei"
-rectangle "S32DS\n(集成入口)" as S32DS
-rectangle "tresos Studio\nGUI 模式" as GUI
-rectangle "tresos_cmd.bat\n命令行模式" as CMD
-database "模块插件\nschema+编辑器+Generator" as PLUG
-file "工程配置\n模块文件夹内 .arxml" as CFG
-rectangle "校验" as VAL
-folder "生成产物\nBSW Cfg.c/.h" as OUT
+![EB tresos：插件式配置与双模式生成](../../_assets/svg/AUTOSAR配置工具-02-EB-tresos-01.svg)
 
-S32DS --> GUI : 菜单一键调起
-GUI --> PLUG : 按需启停模块
-CMD --> CFG : import 工程+generate
-PLUG --> CFG
-CFG --> VAL
-VAL --> OUT : 0 error 放行
-OUT --> CI 流水线 : 夜间批量生成
-@enduml
-```
-
-两个关键直觉：**GUI 和命令行跑的是同一套核心**（GUI 里干的一切，命令行都能复现，CI 才接得进去）；**一个模块一个 ARXML 文件**（diff 与多人协作天然按模块分块）。
+两个关键直觉：**GUI 和命令行跑的是同一套核心**（GUI 里干的一切，命令行都能复现，CI 才接得进去）；**原生按模块拆分为独立 `.xdm` 文件（`config/<Module>.xdm`）**，跨工具交互时通过 ARXML 导入/导出，diff 与多人协作天然按模块分块。
 
 ## 详解
 
@@ -41,7 +21,7 @@ OUT --> CI 流水线 : 夜间批量生成
 |---|---|---|
 | Import 工程 | File → Import | 把已有 ECU 配置工程拉进来；缺模块插件先装 |
 | 模块使能/关闭 | 工程属性 → Modules | 裁剪 BSW：不用 SecOC 就整个关掉，不生成代码 |
-| 加模块 | 同上勾选 | 勾上后工程里多一个模块文件夹 + 默认 .arxml |
+| 加模块 | 同上勾选 | 勾上后在 `config/` 下生成对应 `<Module>.xdm` 默认配置 |
 | 插件版本核对 | Help → About / 模块属性 | schema 版本与配置文件版本对不上=报错源头 |
 
 ### 2. 向导式参数编辑
@@ -63,32 +43,32 @@ OUT --> CI 流水线 : 夜间批量生成
 |---|---|
 | 入口 | `tresos_cmd.bat`（Windows；批处理模式，不弹 GUI） |
 | 典型命令 | 导入 workspace→ 打开工程→ 计算→ 校验→ 生成，一条脚本串完 |
-| 用途 | 夜间构建自动重生成 BSW 代码，保证库里的 ARXML 与代码一致 |
+| 用途 | 夜间构建自动重生成 MCAL/BSW 代码，保证库里的 `.xdm`/ARXML 配置与代码一致 |
 | 注意 | 命令行对插件版本、workspace 路径敏感，CI 机器要装同版本工具+插件 |
 
-### 5. 与 S32DS/NXP S32K 的集成
+### 5. 与 S32DS/NXP S32K 的协作关系
 
-- S32DS（Eclipse 系）装 NXP 提供的集成插件后，工程里有 AUTOSAR 配置入口**一键调起 tresos**，改完生成直接回到 S32DS 编译；
-- S32K 的 MCAL 配置（时钟/引脚/中断，EB 提供的 pinmap 等）与 tresos BSW 配置是配套关系：MCAL 管"芯片级"，tresos 管"BSW 级"，两边版本要配套；
-- TC377 阵营常用 DaVinci（见上一篇），双平台工程师的肌肉记忆：**换平台换的是工具皮肤，不变的是"ARXML→校验→生成→编译"四拍**。
+- **区分 S32CT 与 EB tresos**：S32DS（NXP 的 Eclipse 系 IDE）内置的是 **S32 Configuration Tools (S32CT)**；而 **EB tresos Studio** 是 Elektrobit 独立的 Eclipse IDE，需单独安装并加载 NXP RTD/MCAL 插件，并非 S32DS 菜单一键调起；
+- S32K 的 AUTOSAR MCAL（NXP RTD）与 EB BSW 配置均在 EB tresos Studio 中以 `config/<Module>.xdm` 维护并生成代码，再将生成目录接入 S32DS 工程或 Make/CMake 编译、调试与烧录，工具与插件版本须按发行说明配套；
+- TC377 阵营 BSW 常用 DaVinci（见上一篇），而 TC377 AURIX MCAL 官方配置器同样依赖 EB tresos；双平台工程师的肌肉记忆：**换平台换的是工具皮肤，不变的是"配置（.xdm/ARXML）→校验→生成→编译"四拍**。
 
 ## 实操/配置
 
 ### 1. 从零打开一个 S32K BSW 工程
 
-1. 装 EB tresos Studio + NXP S32K 的 BSW 插件包（版本跟着 S32DS 集成说明走）；
+1. 独立安装 EB tresos Studio + NXP S32K 的 RTD/MCAL（及 BSW）插件包（版本按 NXP 发行说明与 S32DS 配套）；
 2. `File → Import` 导入工程（或从模板新建），缺插件的报错先按提示补齐；
 3. 工程属性 → Modules：核对需要的模块都勾了（Com/PduR/CanIf/EcuC/OS…）；
 4. 逐模块向导里填参 → 点 Validate；
 5. `右键工程 → Generate`，看输出日志 0 error；
-6. 回 S32DS 编译，生成物进构建。
+6. 将生成目录纳入 S32DS 工程或命令行构建系统编译。
 
 ### 2. 命令行批量生成（供 CI）
 
 | 步骤 | 动作 | 要点 |
 |---|---|---|
 | 1 | 写批处理脚本调 `tresos_cmd.bat` | 固定 workspace 与工程路径 |
-| 2 | import/clean 工程配置 | 从版本库拉最新 ARXML |
+| 2 | import/clean 工程配置 | 从版本库拉最新 `config/*.xdm`（及接口 ARXML） |
 | 3 | calculate + validate | 非 0 退出码即失败，CI 拦截 |
 | 4 | generate 全工程 | 生成物时间戳写日志 |
 | 5 | 触发下游编译 | 与构建系统（Make/CMake）串接 |
@@ -111,13 +91,13 @@ OUT --> CI 流水线 : 夜间批量生成
 ## 面试高频题
 
 **Q1：EB tresos 怎么接入 CI/自动化构建？**
-答：用 `tresos_cmd.bat` 批处理模式：脚本串"导入工程→校验→生成"，非零退出码即失败；生成产物交给下游构建系统编译。关键是 CI 机器装与开发机同版本的工具与模块插件，并把 ARXML 作为唯一配置源码进版本库。
+答：用 `tresos_cmd.bat` 批处理模式：脚本串"导入工程→校验→生成"，非零退出码即失败；生成产物交给下游构建系统编译。关键是 CI 机器装与开发机同版本的工具与模块插件，并把原生 `config/*.xdm`（及导入/导出的 ARXML）作为唯一配置源码进版本库。
 
 **Q2：tresos 的"模块插件"机制解决什么问题？**
 答：解耦与裁剪——每个 BSW 模块的参数定义（schema）、编辑界面、生成模板封装成插件，按需安装启停；不用整个 BSW 全家桶铺开，工程里只配用到的模块，生成的代码也只含用到的部分，RAM/Flash 与维护面都可控。
 
 **Q3：S32DS 和 EB tresos 是什么关系？**
-答：分工协作——S32DS 是 NXP 的 IDE（编译/调试/烧录），tresos 是 EB 的 AUTOSAR BSW 配置生成器；NXP 提供集成插件让 S32DS 里一键调起 tresos，改配置、生成 BSW 代码后回到 S32DS 编译。S32K 的 MCAL 配置器也是 EB 系，与 tresos 配套管芯片级配置。
+答：独立工具、分工协作——S32DS 是 NXP 的 IDE（编译/调试/烧录，其内置的是 **S32 Configuration Tools (S32CT)**，而非 tresos）；**EB tresos Studio** 是 Elektrobit 独立的 Eclipse IDE，通过加载 NXP RTD/MCAL（及 BSW）插件完成 AUTOSAR 配置与代码生成，生成产物再交由 S32DS 或命令行构建系统编译。
 
 **Q4：校验通过但运行时配置没生效，怎么排查？**
 答：沿生成链路查四点：Generate 是否真的跑了（输出目录时间戳）→ 生成物是否参与编译（构建日志/map 里找符号）→ 烧的映像是不是最新（.hex 时间戳）→ 运行时读配置生效点（如 Com 周期在总线上实测）。任何一拍断了都是"看起来改了"。

@@ -1,0 +1,9 @@
+{
+  "signal": [
+    {"name": "VTref(目标供电)", "wave": "0.1......."},
+    {"name": "nRST", "wave": "1.0....1.."},
+    {"name": "SWCLK", "wave": "0..p......"},
+    {"name": "SWDIO", "wave": "x..3.4.5..", "data": ["JTAG→SWD", "读IDCODE", "attach内核"]}
+  ],
+  "head": {"text": "调试器 attach（简化）：先供电、按住复位再发起 SWD 通信", "tick": 0}
+}

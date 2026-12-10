@@ -1,0 +1,25 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+
+title 优先级反转经典三任务时序（无保护）
+autonumber
+
+participant "高优 H (周期控制)" as H <<red>>
+participant "中优 M (长计算)" as M <<orange>>
+participant "低优 L (日志，持锁)" as L <<blue>>
+
+L -> L : 拿到共享缓冲的锁，开始写日志
+H -> H : 周期到，立刻抢占 L
+H -> L : 尝试加锁同一缓冲 → 失败，H 阻塞让出 CPU
+M -> M : 就绪，持续抢占 L（M 与锁无关，纯属路过）
+
+note over L, M
+  M 在跑 → L 无法前进 → 锁还不了
+  H 的截止期被不相干的 M 决定
+  —— "高优被低优拖住" = 优先级反转
+end note
+
+M -> M : 长计算跑完（若期间 H 超时 → 事故）
+L -> L : 终于轮到 L，写完释放锁
+H -> H : 拿到锁继续执行（已经晚了）
+@enduml

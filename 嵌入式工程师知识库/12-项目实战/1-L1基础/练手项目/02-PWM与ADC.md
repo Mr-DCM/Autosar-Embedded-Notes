@@ -5,27 +5,9 @@
 
 ## 1. 核心概念：一条最短的"信号链"
 
-点灯只有"输出"，这个项目补上"输入"：旋钮转动改变分压→ ADC 周期采样转成 0~4095 的码值→ 应用做滤波与限幅→ 换算成 0~10000 的占空比→ PWM 硬件自己输出方波→ LED 亮度连续变化。它是车载无数功能的骨架——油门踏板（ADC）→扭矩计算→风扇转速（PWM），本质同构，只是换成 CAN 报文做输入输出。
+点灯只有"输出"，这个项目补上"输入"：旋钮转动改变分压→ ADC 周期采样转成 0~4095 的码值→ 应用做滤波与限幅→ 换算成 0~0x8000 的占空比→ PWM 硬件自己输出方波→ LED 亮度连续变化。它是车载无数功能的骨架——油门踏板（ADC）→扭矩计算→风扇转速（PWM），本质同构，只是换成 CAN 报文做输入输出。
 
-```plantuml
-@startuml
-skinparam backgroundColor #FEFEFE
-skinparam defaultFontSize 13
-left to right direction
-rectangle "物理世界" as HW #F5F5F5
-rectangle "MCAL" as MC #E8F0FE
-rectangle "应用（手写）" as AP #E6F4EA
-[电位器 0~5V] as Pot
-[Adc\n组转换/软件触发] as Adc
-[采样滤波\n+限幅+换算] as Filt
-[Pwm\nSetDutyCycle] as PwmMod
-[LED 亮度] as Led
-Pot --> Adc : 引脚进 MCU
-Adc --> Filt : ReadGroup 得码值
-Filt --> PwmMod : 0~0x8000
-PwmMod --> Led : eMIOS/GTM 硬件波形
-@enduml
-```
+![练手项目 02：电位器调光信号链（ADC 采集 → 滤波换算 → PWM 输出）](../../_assets/svg/练手项目-02-PWM与ADC-01.svg)
 
 两个"第一次"：第一次用**硬件定时资源**输出波形（PWM 一旦启动，波形由硬件维持，CPU 不参与）；第一次处理**带噪声的采样值**（真实 ADC 读数会抖 ±20 LSB，不滤波灯就"呼吸"）。
 
@@ -35,9 +17,9 @@ PwmMod --> Led : eMIOS/GTM 硬件波形
 
 **第一步：配 Adc。** EB tresos 里把电位器所在引脚配成 Analog（Port 模块），Adc 模块建一个 Group，塞入该通道，转换模式 One-Shot/Continuous 按需（练手用软件触发 + 轮询读取最直观；中断与队列模式见 [Adc MCAL 配置要点](../../../04-MCAL与外设驱动/2-L2进阶/Adc/04-MCAL配置要点.md)）。采样时间按源阻抗选大不选小，原理见 [采样时间与源阻抗](../../../03-硬件基础/2-L2进阶/模拟电路/ADC采样原理/03-采样时间与源阻抗.md)。
 
-**第二步：配 Pwm。** 建一个 PwmChannel：周期 1kHz（人眼无频闪感）、极性、空闲态。S32K 上底层是 eMIOS/FTM（双平台细节见 [S32K eMIOS/FTM](../../../04-MCAL与外设驱动/2-L2进阶/Pwm/02-S32K-eMIOS-FTM.md) 与 [TC377 GTM](../../../04-MCAL与外设驱动/2-L2进阶/Pwm/03-TC377-GTM.md)），但应用只面对 `Pwm_SetDutyCycle(Channel, 0~0x8000)`——占空比参数是 0x0000~0x8000 的"万分比"，不是 0~100，新手最常踩。
+**第二步：配 Pwm。** 建一个 PwmChannel：周期 1kHz（人眼无频闪感）、极性、空闲态。S32K 上底层是 eMIOS/FTM（双平台细节见 [S32K eMIOS/FTM](../../../04-MCAL与外设驱动/2-L2进阶/Pwm/02-S32K-eMIOS-FTM.md) 与 [TC377 GTM](../../../04-MCAL与外设驱动/2-L2进阶/Pwm/03-TC377-GTM.md)），但应用只面对 `Pwm_SetDutyCycle(Channel, 0~0x8000)`——占空比参数是 0x0000~0x8000 的 15 位定点比例（0x8000=32768 代表 100%，不是 0~100），新手最常踩。
 
-**第三步：写应用任务。** 20ms 周期任务里做三件事：`Adc_StartGroupConversion` + `Adc_ReadGroup` 取值→滑动平均（窗口 8）+ 上下限幅→线性换算占空比 `duty = filtered << 3`（12 位 ADC 4096 级 → 0x8000=32768 级，恰好 ×8）→ `Pwm_SetDutyCycle`。换算前先做"死区"处理：码值 <50 一律输出 0，避免旋到底还有微亮。
+**第三步：写应用任务。** 20ms 周期任务里做三件事：`Adc_StartGroupConversion` 触发后，待 `Adc_GetGroupStatus(Group) == ADC_STREAM_COMPLETED`（或采用转换完成回调通知 / 上拍触发本拍读取）再调 `Adc_ReadGroup` 取值→滑动平均（窗口 8）+ 上下限幅→线性换算占空比 `duty = filtered << 3`（12 位 ADC 4096 级 → 0x8000=32768 级，恰好 ×8）→ `Pwm_SetDutyCycle`。换算前先做"死区"处理：码值 <50 一律输出 0，避免旋到底还有微亮。
 
 整条数值链路换算一览（以 Vref=5V、12 位 ADC、1kHz PWM 为例）：
 
@@ -64,11 +46,11 @@ PwmMod --> Led : eMIOS/GTM 硬件波形
 
 ## 3. 易错点与陷阱
 
-- **现象：亮度只有全亮全灭两档。原因：** 占空比参数直接传了 0~4095 的 ADC 码值，而接口期望 0~0x8000，小值全被当成≈0% 处理。**对策：** 换算公式补上量程映射；读 SWS 确认 `PwmDutyCycleType` 取值范围。
+- **现象：亮度只有全亮全灭两档。原因：** 占空比参数直接传了 0~4095 的 ADC 码值，而接口期望 0~0x8000，小值全被当成≈0% 处理。**对策：** 换算公式补上量程映射；读 `AUTOSAR_SWS_PWMDriver` 确认 `DutyCycle`（`uint16`，`0x0000`~`0x8000`）取值范围。
 - **现象：LED 亮度乱跳/呼吸感。原因：** ADC 噪声未滤波直接换算；或采样与换算分属两个任务、数据无保护读到半新半旧。**对策：** 加滑动平均；采样-换算-输出放同一周期任务，天然原子。
 - **现象：旋钮到底还剩微亮。原因：** 电位器端到端有残余电阻，码值到不了 0；PWM 低占空比仍有可见窄脉冲。**对策：** 应用层加死区（<阈值输出 0）+ 顶端饱和（>阈值输出 0x8000）。
 - **现象：`Adc_ReadGroup` 返回值恒为 0。原因：** 忘了 `Adc_StartGroupConversion`（One-Shot 模式每次都要触发）；或 Group 未配该通道；或引脚没配成 Analog。**对策：** 按链路排查：Port Analog→Adc Group→Start→Read 顺序执行一遍。
-- **现象：PWM 无输出。原因：** 时钟门控没开（外设时钟未使能）、通道 Idle 态没进入 Running、或周期寄存器配 0。**对策：** 先 `Pwm_SetOutputToIdle`/`SetOutputToActive` 自检通道是否被强制 Idle；量引脚波形从后往前倒推。
+- **现象：PWM 无输出。原因：** 时钟门控没开（外设时钟未使能）、通道 Idle 态没进入 Running、或周期寄存器配 0。**对策：** 排查是否被 `Pwm_SetOutputToIdle` 置入空闲态（AUTOSAR `SWS_Pwm` 无 `SetOutputToActive`，退出 Idle 需重新调用 `Pwm_SetDutyCycle` 或 `Pwm_SetPeriodAndDuty`）；量引脚波形从后往前倒推。
 - **现象：换算后非线性（中段偏暗）。原因：** LED 亮度与占空比非线性（人眼对数感知），不是代码错。**对策：** 需要平滑手感就加伽马校正查找表；练手阶段知道原因即可。
 
 ## 4. 面试高频题
@@ -98,4 +80,4 @@ PwmMod --> Led : eMIOS/GTM 硬件波形
 
 ---
 
-维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图用 PlantUML 内嵌正文，规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。
+维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图统一以静态 SVG 存于本区 `_assets/svg/`（PlantUML 源码存 `_assets/puml/`），规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。

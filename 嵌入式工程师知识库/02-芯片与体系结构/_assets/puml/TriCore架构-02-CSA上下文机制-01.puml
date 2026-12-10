@@ -1,0 +1,20 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title CSA 视角：函数调用与中断切换（简化时序）
+
+participant "main\n（调用者）" as M <<blue>>
+participant "CSA 池\n（空闲链 FCX→…→LCX）" as POOL <<yellow>>
+participant "func\n（被调者）" as F <<green>>
+participant "ISR" as I <<orange>>
+
+M -> POOL : call func\n硬件：摘一个空闲 CSA
+POOL --> POOL : 保存 Upper Context 入节点\n(PCXI/PSW/A10-A15[含A11]/D8-D15)\nPCXI 指向该节点，FCX 前移
+M -> F : 进入 func（返回地址在 A11）
+F -> POOL : ret\n硬件：按 PCXI 恢复现场，节点挂回空闲链
+note over POOL : 节点"即取即还"，\n空闲链长度 = 剩余上下文预算
+
+== 中断到达（同样自动保存 Upper Context） ==
+M -> POOL : 中断/陷阱请求\n硬件：自动保存 Upper Context
+POOL --> I : PCXI 指向被中断现场\nPC ← 向量表入口
+I -> POOL : rfe\n硬件：恢复 Upper Context，节点回空闲链
+@enduml

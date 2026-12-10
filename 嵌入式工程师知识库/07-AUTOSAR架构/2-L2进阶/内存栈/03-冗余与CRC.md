@@ -7,29 +7,7 @@
 
 ### 冗余块读时择优 sequence
 
-```plantuml
-@startuml
-title Redundant 块：一次读取的择优与修复
-skinparam defaultFontName "Microsoft YaHei"
-participant "应用/NvM作业" as APP
-participant NvM
-participant "Fee(Flash)" as FEE
-APP -> NvM : 读块请求（ReadAll 或单块）
-NVM -> FEE : 读主份
-FEE --> NVM : 数据+CRC
-alt 主份 CRC 通过
-  NVM -> APP : 数据有效，结束
-else 主份 CRC 失败
-  NVM -> FEE : 读副本
-  alt 副本 CRC 通过
-    NVM -> APP : 用副本数据\n（结果仍 NVM_REQ_OK）
-    note right : 择优成功后触发\nhealing：好份数据\n回写坏份（下次写窗口）
-  else 副本也失败
-    NVM -> APP : NVM_REQ_INTEGRITY_FAILED\n（走恢复默认值策略）
-  end
-end
-@enduml
-```
+![Redundant 块：一次读取的择优与修复](../../_assets/svg/内存栈-03-冗余与CRC-01.svg)
 
 写方向的顺序保证：先写完主份、确认落盘，再写副本——任意时刻掉电，最多坏掉"正在写的那一份"，另一份始终完整，这就是冗余块的掉电安全性来源。
 
@@ -49,15 +27,19 @@ end
 
 ### Dataset 块（多套参数按索引选）
 
-Dataset = 同一结构的多份数据集 + 一个运行期索引（`NvMDatasetSelectionIdx`）：读/写作业只作用于当前索引指向的那份。两大用途——**多配置集**（同一软件刷不同车型，索引区分参数集，常配合只读 D flash 或刷写工具预置）；**轮换写降磨损**（索引在多份间轮转，每份被写的频率降为 1/N）。注意 Dataset 不提供"读时择优"——索引指谁读谁，损坏恢复语义与冗余不同。
+Dataset = 同一结构的多份数据集 + 一个运行期索引（通过 `NvM_SetDataIndex(BlockId, DataIndex)` 切换）：读/写作业只作用于当前索引指向的那份。两大用途——**多配置集**（同一软件刷不同车型，索引区分参数集，常配合只读 D flash 或刷写工具预置）；**轮换写降磨损**（索引在多份间轮转，每份被写的频率降为 1/N）。注意 Dataset 不提供"读时择优"——索引指谁读谁，损坏恢复语义与冗余不同。
 
 ## 详解
 
-**为什么两份要放不同扇区**：Fee 的配置允许冗余主/副份落在不同物理扇区；若两份同扇区，一次坏块/擦除失败同时带走双份，冗余失效。配置走查时把"冗余份的扇区分布"列为必查项。
+**为什么两份要避免同扇区单点失效**：在独立块存储或 `Ea`（真 EEPROM）/多 Fee 实例配置下，把冗余主/副份隔离在不同物理扇区/实例中，可避免一次坏块/擦除失败同时带走双份；若主副份共用同一 Fee 扇区集群，则主要依靠先主后副顺序写与 Fee 扇区交换防掉电半写。配置走查时需核对主/副份物理落位与擦写隔离策略。
 
 **CRC 抓的是"静默损坏"**：写失败有错误码，但掉电瞬间的半写入、长期使用的位翻转、误擦除——这些不报错只坏数据，只有读时 CRC 能识别。所以"这数据从不写错，不用 CRC"是错觉：CRC 防的不是写失败，是**读了坏数据还不自知**。
 
-**INTEGRITY_FAILED 之后怎么办**：NvM 只报结果不编故事——恢复策略属于应用/DEM 层：回默认值并记录 DTC（如"配置数据丢失，已恢复出厂"），或进安全状态。标定类数据恢复默认值可能改变整车行为，必须与功能安全概念联动。
+**INTEGRITY_FAILED 之后怎么办**：若未配置默认恢复机制，NvM 只报结果，恢复策略由应用/DEM 层接管（回默认值并记录 DTC，如"配置数据丢失，已恢复出厂"，或进安全状态）；若配置了 ROM Block 或 Init Callback，按 AUTOSAR SWS NvM（R4.2.2+）标准，在 `ReadAll`/读无效时 NvM 会自动恢复默认值并通过 `NvM_GetErrorStatus` 返回标准状态 **`NVM_REQ_RESTORED_FROM_ROM`**；在 Vector MICROSAR 内部实现中，对应路径为检查 `RomBlockDataAddr_pt` / Init Callback 后进入 `NvM_ActRestoreRomDefaults` 自动填充默认值并置内部标志 `NVM_INTFLAG_ROM_RESTORED_SET`（部分配置下块 `ErrorStatus` 仍可置 OK，需通过该标志或 InitCallback 埋点区分是否发生恢复）（依据：项目手册第10章，[来源](../../../../AutoSAR%20CP开发学习资料_2026_12_04.html#第-10-章-存储管理)）。标定类数据恢复默认值可能改变整车行为，必须与功能安全概念联动。
+
+![ReadAll 无效块 ROM 默认恢复链](../../../12-项目实战/2-L2进阶/AUTOSAR-CP项目手册/assets/ch10-4.svg)
+
+> 图：源码级展示 Fee 判无效或 NvM CRC 失败后进入 NvM_ActRestoreRomDefaults 的 ROM Block / Init Callback 双路径分支与 ROM_RESTORED_SET 标志收尾（来源：[《AutoSAR CP开发学习资料》第10章](../../../../AutoSAR%20CP开发学习资料_2026_12_04.html#第-10-章-存储管理)）
 
 **冗余与 Dataset 不互斥但别混用直觉**：Redundant 是"同份数据双保险，读择优"；Dataset 是"多套不同数据，索引选择"。配成 Dataset 想要容错是常见误解——索引指向的那份坏了就是坏了。
 
@@ -68,9 +50,9 @@ Dataset = 同一结构的多份数据集 + 一个运行期索引（`NvMDatasetSe
 | NvMBlockManagementType | 块类型：NATIVE/REDUNDANT/DATASET | 关键数据 REDUNDANT | 选 DATASET 当容错用→无择优 |
 | NvMBlockUseCrc | 是否附 CRC | 关键块 true | 冗余块不开 CRC→择优依据缺失 |
 | NvMBlockCrcType | CRC 长度 | CRC8/16/32 按块大小 | 大块配 CRC8→漏检率不可接受 |
-| NvMBlockMaxDataSets / NvMDatasetSelectionBits | Dataset 份数与索引位宽 | 按需（2/4/8 份） | 索引未初始化→首读随机数据集 |
-| NvMBlockUseWriteVerification | 写后回读 | 冗余关键块 true | 高频块叠加冗余→磨损失控 |
-| FeeBlockConfiguration（块号/双份扇区布局） | 冗余份的物理落位 | 主副分扇区 | 两份同扇区→冗余形同虚设 |
+| `NvMNvBlockNum` / `NvM_SetDataIndex` | Dataset/Redundant 份数与运行期索引 API | Redundant=2，Dataset 按需（1~255） | 索引未初始化→首读随机数据集 |
+| `NvMWriteVerification` | 写后回读比对（`ECUC_NvM_00534`） | 冗余关键块 `TRUE` | 高频块叠加冗余→磨损失控 |
+| Fee/Ea 块布局（主/副份物理隔离策略） | 冗余份的底层块号与扇区集群落位 | 按需隔离 | 共用单物理区→物理损坏同时失效 |
 | 恢复默认值钩子（块级 JobError 回调） | INTEGRITY_FAILED 处理入口 | 关键块必配 | 只报错不恢复→应用读到垃圾 |
 
 ## 易错点与陷阱

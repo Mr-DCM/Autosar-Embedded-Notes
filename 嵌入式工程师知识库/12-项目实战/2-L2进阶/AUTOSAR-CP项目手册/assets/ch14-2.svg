@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1692" height="724" viewBox="0 0 1692 724" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444444"/></marker></defs>
+<rect x="0" y="0" width="1692" height="724" fill="#FFFFFF"/>
+<text x="795" y="37" text-anchor="middle" font-size="27.1" fill="#1F3A5F" font-weight="bold">NTC 采样电路与反解链（4 路同构，低侧分压）</text>
+<text x="795" y="73" text-anchor="middle" font-size="20.3" fill="#666666">节点电压与阻值的正反解 · 单调性决定"故障时读数往哪边跑"</text>
+<text x="37" y="164" text-anchor="start" font-size="20.3" fill="#2F4B6E" font-weight="bold">5V（传感器供电）</text>
+<line x1="150" y1="178" x2="150" y2="235" fill="none" stroke="#444444" stroke-width="2.6"/>
+<rect x="56" y="235" width="188" height="75" rx="7" fill="#EAF1F8" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="150" y="265" text-anchor="middle" font-size="18.0" fill="#2F4B6E" font-weight="bold">分压电阻 R</text>
+<text x="150" y="289" text-anchor="middle" font-size="16.9" fill="#2F4B6E">18k / 25k / 10kΩ</text>
+<line x1="150" y1="310" x2="150" y2="385" fill="none" stroke="#444444" stroke-width="2.6"/>
+<rect x="141" y="383" width="18" height="18" rx="9" fill="#333333" stroke="#333333" stroke-width="1.4"/>
+<line x1="161" y1="392" x2="399" y2="392" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<text x="282" y="376" text-anchor="middle" font-size="18.0" fill="#555555">节点电压 V</text>
+<rect x="404" y="349" width="235" height="89" rx="7" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="521" y="372" text-anchor="middle" font-size="20.3" fill="#3F6F35" font-weight="bold">ADC 采样点</text>
+<text x="521" y="399" text-anchor="middle" font-size="18.0" fill="#3F6F35">12 位 · 5V 基准</text>
+<text x="521" y="425" text-anchor="middle" font-size="18.0" fill="#3F6F35">AD = 0..4095</text>
+<line x1="150" y1="402" x2="150" y2="441" fill="none" stroke="#444444" stroke-width="2.6"/>
+<rect x="56" y="441" width="188" height="75" rx="7" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<text x="150" y="471" text-anchor="middle" font-size="18.0" fill="#B3541E" font-weight="bold">NTC</text>
+<text x="150" y="496" text-anchor="middle" font-size="16.9" fill="#B3541E">Rntc(T)</text>
+<line x1="150" y1="517" x2="150" y2="564" fill="none" stroke="#444444" stroke-width="2.6"/>
+<line x1="103" y1="564" x2="197" y2="564" fill="none" stroke="#444444" stroke-width="2.6"/>
+<line x1="121" y1="577" x2="179" y2="577" fill="none" stroke="#444444" stroke-width="2.6"/>
+<line x1="138" y1="590" x2="162" y2="590" fill="none" stroke="#444444" stroke-width="2.6"/>
+<text x="150" y="620" text-anchor="middle" font-size="18.0" fill="#555555">GND</text>
+<rect x="695" y="122" width="451" height="188" rx="7" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="921" y="169" text-anchor="middle" font-size="20.3" fill="#2F4B6E" font-weight="bold">正解：阻值 → 电压</text>
+<text x="921" y="196" text-anchor="middle" font-size="18.0" fill="#2F4B6E">V = 5V × Rntc / (Rntc + R)</text>
+<text x="921" y="221" text-anchor="middle" font-size="18.0" fill="#2F4B6E"></text>
+<text x="921" y="247" text-anchor="middle" font-size="18.0" fill="#2F4B6E">硬件视角：NTC 阻值决定节点电压</text>
+<text x="921" y="272" text-anchor="middle" font-size="18.0" fill="#2F4B6E">同一条式子也是查表前的"前向"验证</text>
+<rect x="695" y="338" width="451" height="216" rx="7" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<text x="921" y="399" text-anchor="middle" font-size="20.3" fill="#B3541E" font-weight="bold">反解：电压 → 阻值</text>
+<text x="921" y="426" text-anchor="middle" font-size="18.0" fill="#B3541E">Rntc = R × V / (5V − V)</text>
+<text x="921" y="452" text-anchor="middle" font-size="18.0" fill="#B3541E"></text>
+<text x="921" y="477" text-anchor="middle" font-size="18.0" fill="#B3541E">V→5V 时分母趋 0，鬼值被放大</text>
+<text x="921" y="502" text-anchor="middle" font-size="18.0" fill="#B3541E">（断线读到 73MΩ 的数学根源）</text>
+<rect x="695" y="582" width="451" height="103" rx="7" fill="#F2F2F2" stroke="#999999" stroke-width="1.4"/>
+<text x="921" y="612" text-anchor="middle" font-size="20.3" fill="#4D4D4D" font-weight="bold">定点化</text>
+<text x="921" y="640" text-anchor="middle" font-size="18.0" fill="#4D4D4D">Volt=(AdcVal×500000)&gt;&gt;12 · LSB=0.01mV</text>
+<text x="921" y="665" text-anchor="middle" font-size="18.0" fill="#4D4D4D">阻值 0.1Ω/LSB · 温度 0.1°C/LSB</text>
+<rect x="1203" y="122" width="451" height="216" rx="7" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+<text x="1428" y="170" text-anchor="middle" font-size="20.3" fill="#8A6100" font-weight="bold">单调性（故障方向的基础）</text>
+<text x="1428" y="197" text-anchor="middle" font-size="18.0" fill="#8A6100">越冷 → Rntc↑ → 节点 V↑</text>
+<text x="1428" y="223" text-anchor="middle" font-size="18.0" fill="#8A6100">越热 → Rntc↓ → 节点 V↓</text>
+<text x="1428" y="248" text-anchor="middle" font-size="18.0" fill="#8A6100">R-T 表按冷→热排列</text>
+<text x="1428" y="274" text-anchor="middle" font-size="18.0" fill="#8A6100"></text>
+<text x="1428" y="299" text-anchor="middle" font-size="18.0" fill="#8A6100">所以：断线（V 顶到 5V）读成最冷</text>
+<rect x="1203" y="366" width="451" height="319" rx="7" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+<text x="1428" y="441" text-anchor="middle" font-size="20.3" fill="#5B3E96" font-weight="bold">四路同构，只换 R 与表</text>
+<text x="1428" y="468" text-anchor="middle" font-size="18.0" fill="#5B3E96">PIM    R=18kΩ   206 点 −55~150°C</text>
+<text x="1428" y="493" text-anchor="middle" font-size="18.0" fill="#5B3E96"></text>
+<text x="1428" y="519" text-anchor="middle" font-size="18.0" fill="#5B3E96">MOT    R=25kΩ   251 点 −50~200°C</text>
+<text x="1428" y="544" text-anchor="middle" font-size="18.0" fill="#5B3E96"></text>
+<text x="1428" y="570" text-anchor="middle" font-size="18.0" fill="#5B3E96">PCBA   R=10kΩ   191 点 −40~150°C</text>
+<text x="1428" y="595" text-anchor="middle" font-size="18.0" fill="#5B3E96"></text>
+<text x="1428" y="620" text-anchor="middle" font-size="18.0" fill="#5B3E96">DCLINK R=10kΩ   共用 Std 表</text>
+</svg>

@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="740" viewBox="0 0 1140 740" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5B9A4D"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1140" height="740" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="570" y="36" text-anchor="middle" font-size="18" font-weight="bold" fill="#1F3A5F">编程会话完整刷写时序（三阶段总览）</text>
+  <text x="570" y="58" text-anchor="middle" font-size="12.5" fill="#4A5A72">参与角色：诊断仪（Tester） · 目标 ECU（App / Bootloader + Dcm） · 其他 ECU / 网关</text>
+
+  <!-- Phase 1: Pre-Programming -->
+  <rect x="24" y="78" width="332" height="584" rx="14" fill="#F7F9FC" stroke="#7A96BC" stroke-width="1.6"/>
+  <rect x="24" y="78" width="332" height="44" rx="14" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <rect x="24" y="108" width="332" height="14" fill="#EDF3FA"/>
+  <line x1="24" y1="122" x2="356" y2="122" stroke="#7A96BC" stroke-width="1.4"/>
+  <text x="190" y="105" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#2F4B6E">阶段一：预编程（整车静默准备）</text>
+
+  <rect x="44" y="134" width="292" height="24" rx="6" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
+  <text x="190" y="150" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#8A6100">功能寻址广播 · 目标 ECU + 全网其他节点</text>
+
+  <!-- Step 1.1 -->
+  <rect x="44" y="172" width="292" height="68" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+  <rect x="54" y="182" width="54" height="22" rx="5" fill="#1F3A5F"/>
+  <text x="81" y="197" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#FFFFFF">10 03</text>
+  <text x="118" y="198" font-size="13" font-weight="bold" fill="#2F4B6E">进入扩展诊断会话</text>
+  <text x="54" y="220" font-size="11.5" fill="#3D4E66">目标 ECU 与全网节点同步切入扩展会话</text>
+  <text x="54" y="234" font-size="11" fill="#4A5A72">前置条件：车速 = 0 / KL15 ON / 供电正常</text>
+
+  <line x1="190" y1="240" x2="190" y2="258" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- Step 1.2 -->
+  <rect x="44" y="260" width="292" height="64" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+  <rect x="54" y="270" width="54" height="22" rx="5" fill="#1F3A5F"/>
+  <text x="81" y="285" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#FFFFFF">85 02</text>
+  <text x="118" y="286" font-size="13" font-weight="bold" fill="#2F4B6E">关闭 DTC 记录</text>
+  <text x="54" y="310" font-size="11.5" fill="#3D4E66">全网暂停记账，防止刷写期间误报 U01xx 丢失码</text>
+
+  <line x1="190" y1="324" x2="190" y2="342" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- Step 1.3 -->
+  <rect x="44" y="344" width="292" height="68" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+  <rect x="54" y="354" width="66" height="22" rx="5" fill="#B3541E"/>
+  <text x="87" y="369" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#FFFFFF">28 03 03</text>
+  <text x="128" y="370" font-size="13" font-weight="bold" fill="#B3541E">关闭非诊断与 NM 通讯</text>
+  <text x="54" y="393" font-size="11.5" fill="#3D4E66">全网静默，将总线带宽全部让给刷写报文</text>
+  <text x="54" y="407" font-size="11" fill="#4A5A72">网关同步切换至刷写路由模式</text>
+
+  <line x1="190" y1="412" x2="190" y2="430" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- Step 1.4 -->
+  <rect x="44" y="432" width="292" height="64" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+  <rect x="54" y="442" width="54" height="22" rx="5" fill="#5B3E96"/>
+  <text x="81" y="457" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#FFFFFF">3E 80</text>
+  <text x="118" y="458" font-size="13" font-weight="bold" fill="#5B3E96">周期保活（抑制正响应）</text>
+  <text x="54" y="482" font-size="11.5" fill="#3D4E66">持续广播保持非目标节点扩展会话，防 S3 回落</text>
+
+  <!-- Phase 1 takeaway box -->
+  <rect x="44" y="516" width="292" height="126" rx="10" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <text x="58" y="538" font-size="12.5" font-weight="bold" fill="#1F3A5F">预编程关键检查点</text>
+  <text x="58" y="560" font-size="11.5" fill="#3D4E66">• 为什么先 85 02 再 28 03？</text>
+  <text x="68" y="578" font-size="11.5" fill="#4A5A72">先禁记账再关通讯，避免瞬间记录丢失 DTC</text>
+  <text x="58" y="600" font-size="11.5" fill="#3D4E66">• 为什么刷写全程要发 3E 80？</text>
+  <text x="68" y="618" font-size="11.5" fill="#4A5A72">其他 ECU 若 S3 超时回默认会话会自动恢复发报</text>
+  <text x="68" y="633" font-size="11.5" fill="#4A5A72">干扰总线带宽并再次触发心跳丢失码</text>
+
+  <!-- Arrow Phase 1 -> Phase 2 -->
+  <line x1="356" y1="365" x2="386" y2="365" stroke="#E07B39" stroke-width="2.2" marker-end="url(#arr-orange)"/>
+
+  <!-- Phase 2: Main Programming -->
+  <rect x="388" y="78" width="388" height="584" rx="14" fill="#F7F9FC" stroke="#5B9A4D" stroke-width="1.6"/>
+  <rect x="388" y="78" width="388" height="44" rx="14" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <rect x="388" y="108" width="388" height="14" fill="#EAF4E4"/>
+  <line x1="388" y1="122" x2="776" y2="122" stroke="#5B9A4D" stroke-width="1.4"/>
+  <text x="582" y="105" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#3F6F35">阶段二：主编程（目标 ECU 固件下载与校验）</text>
+
+  <rect x="406" y="134" width="352" height="24" rx="6" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
+  <text x="582" y="150" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#8A6100">物理寻址点对点 · Tester ↔ 目标 ECU (Dcm + Bootloader)</text>
+
+  <!-- Step 2.1 -->
+  <rect x="406" y="168" width="352" height="54" rx="9" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+  <rect x="416" y="176" width="54" height="20" rx="5" fill="#1F3A5F"/>
+  <text x="443" y="190" text-anchor="middle" font-size="11" font-weight="bold" fill="#FFFFFF">10 02</text>
+  <text x="478" y="191" font-size="12.5" font-weight="bold" fill="#2F4B6E">进入编程会话 → 50 02</text>
+  <text x="416" y="211" font-size="11.2" fill="#3D4E66">App 置 Reprogramming Flag 后复位跳 BL；切会话必重置安全锁</text>
+
+  <line x1="582" y1="222" x2="582" y2="234" stroke="#5A6B84" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Step 2.2 -->
+  <rect x="406" y="236" width="352" height="50" rx="9" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+  <rect x="416" y="244" width="76" height="20" rx="5" fill="#5B3E96"/>
+  <text x="454" y="258" text-anchor="middle" font-size="11" font-weight="bold" fill="#FFFFFF">27 03 / 04</text>
+  <text x="500" y="259" font-size="12.5" font-weight="bold" fill="#5B3E96">编程级安全解锁 → 67 03(seed) / 67 04</text>
+  <text x="416" y="277" font-size="11.2" fill="#3D4E66">编程会话下重新请求 Seed 并回送 Key 校验解锁</text>
+
+  <line x1="582" y1="286" x2="582" y2="298" stroke="#5A6B84" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Step 2.3 -->
+  <rect x="406" y="300" width="352" height="46" rx="9" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+  <rect x="416" y="311" width="84" height="22" rx="5" fill="#B3541E"/>
+  <text x="458" y="326" text-anchor="middle" font-size="11" font-weight="bold" fill="#FFFFFF">31 01 FF 00</text>
+  <text x="508" y="319" font-size="12.5" font-weight="bold" fill="#B3541E">擦除目标 Flash 扇区 → 71 01 FF 00</text>
+  <text x="508" y="336" font-size="11" fill="#3D4E66">可先回 NRC 78 (Pending)，完成报擦除状态</text>
+
+  <line x1="582" y1="346" x2="582" y2="358" stroke="#5A6B84" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Step 2.4-2.6 Download Block Group -->
+  <rect x="406" y="360" width="352" height="114" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="418" y="379" font-size="12" font-weight="bold" fill="#3F6F35">数据传输三部曲（34 → 36 循环 → 37）</text>
+  <!-- 34 -->
+  <rect x="416" y="387" width="332" height="24" rx="5" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1"/>
+  <text x="424" y="403" font-size="11.5" font-weight="bold" fill="#2F4B6E">34</text>
+  <text x="448" y="403" font-size="11.2" fill="#3D4E66">请求下载 (addr + size) → 74 + maxBlockLen</text>
+  <!-- 36 loop -->
+  <rect x="416" y="415" width="332" height="26" rx="5" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
+  <text x="424" y="432" font-size="11.5" font-weight="bold" fill="#8A6100">36 × N</text>
+  <text x="472" y="432" font-size="11.2" fill="#3D4E66">循环发送 blockCounter + 数据块 → 76 + BSN</text>
+  <!-- 37 -->
+  <rect x="416" y="445" width="332" height="22" rx="5" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1"/>
+  <text x="424" y="460" font-size="11.5" font-weight="bold" fill="#2F4B6E">37</text>
+  <text x="448" y="460" font-size="11.2" fill="#3D4E66">退出传输 (TransferExit) → 77 收尾</text>
+
+  <line x1="582" y1="474" x2="582" y2="486" stroke="#5A6B84" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Step 2.7 -->
+  <rect x="406" y="488" width="352" height="50" rx="9" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+  <rect x="416" y="496" width="84" height="20" rx="5" fill="#5B3E96"/>
+  <text x="458" y="510" text-anchor="middle" font-size="11" font-weight="bold" fill="#FFFFFF">31 01 02 03</text>
+  <text x="508" y="511" font-size="12.5" font-weight="bold" fill="#5B3E96">完整性校验（CRC32 / 签名）→ 71</text>
+  <text x="416" y="529" font-size="11.2" fill="#3D4E66">Dcm 通知 BL 应用对写入镜像计算 CRC32 / 验签比对</text>
+
+  <line x1="582" y1="538" x2="582" y2="550" stroke="#5A6B84" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Step 2.8 -->
+  <rect x="406" y="552" width="352" height="44" rx="9" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+  <rect x="416" y="563" width="84" height="22" rx="5" fill="#3F6F35"/>
+  <text x="458" y="578" text-anchor="middle" font-size="11" font-weight="bold" fill="#FFFFFF">31 01 02 0F</text>
+  <text x="508" y="571" font-size="12.5" font-weight="bold" fill="#3F6F35">激活新程序 / 写有效标志 → 71</text>
+  <text x="508" y="587" font-size="11" fill="#3D4E66">校验通过后标记新分区 Valid（不通过则拒绝激活）</text>
+
+  <line x1="582" y1="596" x2="582" y2="608" stroke="#5A6B84" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Step 2.9 -->
+  <rect x="406" y="610" width="352" height="40" rx="9" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.4"/>
+  <rect x="416" y="620" width="54" height="20" rx="5" fill="#A12F2B"/>
+  <text x="443" y="634" text-anchor="middle" font-size="11" font-weight="bold" fill="#FFFFFF">11 01</text>
+  <text x="478" y="635" font-size="12.5" font-weight="bold" fill="#A12F2B">硬件复位 → 51 01（重启跳转新 App）</text>
+
+  <!-- Arrow Phase 2 -> Phase 3 -->
+  <line x1="776" y1="365" x2="806" y2="365" stroke="#5B9A4D" stroke-width="2.2" marker-end="url(#arr-green)"/>
+
+  <!-- Phase 3: Post-Programming -->
+  <rect x="808" y="78" width="308" height="584" rx="14" fill="#F7F9FC" stroke="#7B5FB5" stroke-width="1.6"/>
+  <rect x="808" y="78" width="308" height="44" rx="14" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <rect x="808" y="108" width="308" height="14" fill="#F0EBFA"/>
+  <line x1="808" y1="122" x2="1116" y2="122" stroke="#7B5FB5" stroke-width="1.4"/>
+  <text x="962" y="105" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#5B3E96">阶段三：后编程（核验与恢复）</text>
+
+  <rect x="826" y="134" width="272" height="24" rx="6" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
+  <text x="962" y="150" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#8A6100">恢复整车通讯 + 核对版本 + 退出刷写</text>
+
+  <!-- Step 3.1 -->
+  <rect x="826" y="172" width="272" height="68" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+  <rect x="836" y="182" width="116" height="22" rx="5" fill="#3F6F35"/>
+  <text x="894" y="197" text-anchor="middle" font-size="11" font-weight="bold" fill="#FFFFFF">28 00 03 + 85 01</text>
+  <text x="836" y="220" font-size="12.5" font-weight="bold" fill="#3F6F35">恢复全网通讯与 DTC 记录</text>
+  <text x="836" y="235" font-size="11" fill="#3D4E66">功能寻址广播，顺序与预编程相反</text>
+
+  <line x1="962" y1="240" x2="962" y2="258" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- Step 3.2 -->
+  <rect x="826" y="260" width="272" height="64" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+  <rect x="836" y="270" width="54" height="22" rx="5" fill="#1F3A5F"/>
+  <text x="863" y="285" text-anchor="middle" font-size="11" font-weight="bold" fill="#FFFFFF">10 03</text>
+  <text x="898" y="286" font-size="12.5" font-weight="bold" fill="#2F4B6E">复位后重连 → 50 03</text>
+  <text x="836" y="310" font-size="11.2" fill="#3D4E66">确认新 App 正常启动并响应诊断请求</text>
+
+  <line x1="962" y1="324" x2="962" y2="342" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- Step 3.3 -->
+  <rect x="826" y="344" width="272" height="72" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+  <rect x="836" y="354" width="112" height="22" rx="5" fill="#B3541E"/>
+  <text x="892" y="369" text-anchor="middle" font-size="11" font-weight="bold" fill="#FFFFFF">22 F1 89 / F1 95</text>
+  <text x="836" y="392" font-size="12.5" font-weight="bold" fill="#B3541E">读取核对软硬件版本 → 62</text>
+  <text x="836" y="408" font-size="11" fill="#3D4E66">确认新版本号（注：F190 为 VIN 码）</text>
+
+  <line x1="962" y1="416" x2="962" y2="434" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- Step 3.4 -->
+  <rect x="826" y="436" width="272" height="68" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+  <rect x="836" y="446" width="88" height="22" rx="5" fill="#5B3E96"/>
+  <text x="880" y="461" text-anchor="middle" font-size="11" font-weight="bold" fill="#FFFFFF">10 01 / 11</text>
+  <text x="836" y="484" font-size="12.5" font-weight="bold" fill="#5B3E96">退出刷写、网关恢复路由</text>
+  <text x="836" y="499" font-size="11" fill="#3D4E66">全网回默认会话或复位，并可 14 清残留码</text>
+
+  <!-- Phase 3 takeaway box -->
+  <rect x="826" y="520" width="272" height="122" rx="10" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <text x="840" y="542" font-size="12.5" font-weight="bold" fill="#1F3A5F">后编程收尾原则</text>
+  <text x="840" y="564" font-size="11.5" fill="#3D4E66">• 恢复顺序：先开通讯 (28 00)</text>
+  <text x="850" y="582" font-size="11.5" fill="#4A5A72">再开 DTC 记账 (85 01)</text>
+  <text x="840" y="604" font-size="11.5" fill="#3D4E66">• 必读指纹与软件版本 DID</text>
+  <text x="850" y="622" font-size="11.5" fill="#4A5A72">确保烧录生效且与产线/OTA 清单一致</text>
+
+  <!-- Footer Summary Bar -->
+  <rect x="24" y="678" width="1092" height="44" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+  <text x="570" y="705" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#2F4B6E">
+    核心口诀：预编程“静全网”(10 03→85 02→28 03→3E 80)  →  主编程“切解擦下校激复”(10 02→27→31→34/36/37→31→11)  →  后编程“复通验版”(28 00→85 01→22→10 01)
+  </text>
+</svg>

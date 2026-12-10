@@ -11,38 +11,17 @@ DMU（Data Memory Unit，AURIX 中管理 PFlash/DFlash 擦写与保护的功能�
 
 1. **擦写命令序列**：软件不直接对 Flash 地址写数据完成编程，而是把命令码、目标地址、数据按序列写入命令接口，由 DMU 执行；
 2. **验证（Verify）**：擦除/编程后支持硬件校验命令（擦除验证、编程验证），别用"读回来自己比"替代；
-3. **保护**：ENDINIT（End of Initialization，安全看门狗的初始化结束保护位）锁定关键配置，扇区级写保护固化在 UCB（详见 [01-PFlash与DFlash](01-PFlash与DFlash.md)）；
+3. **保护**：Safety ENDINIT（安全看门狗的初始化结束保护位）锁定关键配置，扇区级写保护固化在 UCB（详见 [01-PFlash与DFlash](01-PFlash与DFlash.md)）；
 4. **读通路管理**：PFlash 读等待状态（Wait State，见下文）与 ECC。
 
 ### 标准擦写流程
 
-```plantuml
-@startuml
-title Flash 擦除+编程流程（概念）
-skinparam defaultFontName "Microsoft YaHei"
-start
-:解锁安全保护（清除 ENDINIT）;
-:发起扇区擦除命令（地址扇区对齐）;
-:等待命令完成;
-:发起擦除验证;
-if (验证通过?) then (是)
-else (否)
-  :记录错误码，停止后续写操作;
-  stop
-endif
-:向页缓冲写入整页数据;
-:发起页编程命令;
-:等待命令完成;
-:发起编程验证;
-:重新上锁（置位 ENDINIT）;
-stop
-@enduml
-```
+![Flash 擦除 + 编程流程](../../../_assets/svg/TC377平台-存储器映射-03-DMU与扇区-01.svg)
 
 要点：
 
 - 擦除与编程是两个独立命令，中间的验证是质量闸门，量产代码不要跳过；
-- 页数据必须按"整页、按序"写满页缓冲再发编程命令，字数不足或顺序错误会被拒绝（页大小查 DS 扇区表）；
+- 页数据必须按"整页、按序"写满页缓冲再发编程命令，字数不足或顺序错误会被拒绝（TC377 基本参数：**PFlash 逻辑扇区 16 KB / 编程页 32 B**，**DFlash 扇区 4 KB / 编程页 8 B**；具体物理扇区与保护粒度查 DS/UM 扇区表）；
 - ENDINIT 解锁窗口要尽量短：解锁 → 擦写 → 立刻回锁，别把整段应用逻辑泡在解锁状态里。
 
 ### 擦写期间 CPU 在干什么
@@ -97,12 +76,13 @@ PFlash 读延迟 = 访问时间 + 等待状态数，等待状态由内核频率�
 
 ## 双平台对照（AURIX vs S32K）
 
-| 维度 | TC377 DMU（概念模型） | S32K FTFC |
+| 维度 | TC377 DMU（概念模型） | S32K（K1 FTFC / K3 C40 Flash） |
 |---|---|---|
 | 命令方式 | 写命令接口触发擦/编/验证 | 写命令寄存器+状态标志（CCIF 等）轮询 |
 | 保护机制 | ENDINIT + UCB 扇区保护 | Flash 保护区寄存器 + 加密后门（视型号） |
+| 基本粒度 | PFlash 16 KB 逻辑扇区 / 32 B 页；DFlash 4 KB 扇区 / 8 B 页 | 随型号（S32K14x PFlash 典型 4 KB 扇区 / 8 B Phrase；K3 查 RM） |
 | 验证 | 硬件擦除/编程验证命令 | 依手册提供的校验/读回对比流程 |
-| 双 Bank | 原生双 Bank + swap | 单体为主，OTA 自行搬运 |
+| 双 Bank | 原生双 Bank + swap | S32K1 单体为主（OTA 需自规划/搬运）；**S32K3 原生支持多 Bank A/B Swap** |
 | ECC | 内建，错误可上报 SMU | 视型号/配置（查 RM） |
 
 ## 代码/实操

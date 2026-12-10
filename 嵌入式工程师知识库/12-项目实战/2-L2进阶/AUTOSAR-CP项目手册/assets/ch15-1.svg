@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1786" height="940" viewBox="0 0 1786 940" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444444"/></marker></defs>
+<rect x="0" y="0" width="1786" height="940" fill="#FFFFFF"/>
+<text x="839" y="37" text-anchor="middle" font-size="28.6" fill="#1F3A5F" font-weight="bold">OS 任务四态状态机</text>
+<text x="839" y="73" text-anchor="middle" font-size="21.4" fill="#666666">基本任务走外环（无 WAITING）；扩展任务多 WAITING 态可等事件</text>
+<rect x="141" y="141" width="376" height="188" rx="11" fill="#F2F2F2" stroke="#999999" stroke-width="1.4"/>
+<text x="329" y="214" text-anchor="middle" font-size="35.7" fill="#4D4D4D" font-weight="bold">SUSPENDED</text>
+<rect x="1081" y="141" width="376" height="188" rx="11" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="1269" y="214" text-anchor="middle" font-size="35.7" fill="#2F4B6E" font-weight="bold">READY</text>
+<rect x="1081" y="517" width="376" height="188" rx="11" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="1269" y="590" text-anchor="middle" font-size="35.7" fill="#3F6F35" font-weight="bold">RUNNING</text>
+<rect x="141" y="517" width="376" height="188" rx="11" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<text x="329" y="590" text-anchor="middle" font-size="35.7" fill="#B3541E" font-weight="bold">WAITING</text>
+<text x="329" y="278" text-anchor="middle" font-size="21.4" fill="#4D4D4D">挂起，可被激活</text>
+<text x="1269" y="278" text-anchor="middle" font-size="21.4" fill="#2F4B6E">就绪，等 CPU</text>
+<text x="1269" y="654" text-anchor="middle" font-size="21.4" fill="#3F6F35">运行（就绪最高者）</text>
+<text x="329" y="654" text-anchor="middle" font-size="21.4" fill="#B3541E">等事件（仅扩展任务）</text>
+<polyline points="517,206 1081,206" fill="none" stroke="#444444" stroke-width="2.8" marker-end="url(#arrow)"/>
+<text x="799" y="188" text-anchor="middle" font-size="21.4" fill="#444444">ActivateTask / (autostart)</text>
+<polyline points="1269,705 1269,758 76,758 76,235 141,235" fill="none" stroke="#444444" stroke-width="2.8" marker-end="url(#arrow)"/>
+<text x="700" y="746" text-anchor="middle" font-size="21.4" fill="#444444">TerminateTask / ChainTask（由 RUNNING 终止回 SUSPENDED）</text>
+<polyline points="1225,329 1225,517" fill="none" stroke="#444444" stroke-width="2.8" marker-end="url(#arrow)"/>
+<text x="1125" y="420" text-anchor="middle" font-size="20" fill="#444444">最高优先级就绪</text>
+<polyline points="1315,517 1315,329" fill="none" stroke="#3F6F35" stroke-width="2.4" stroke-dasharray="7,4" marker-end="url(#arrow)"/>
+<text x="1420" y="420" text-anchor="middle" font-size="20" fill="#3F6F35">被高优先级抢占</text>
+<polyline points="1081,620 517,620" fill="none" stroke="#444444" stroke-width="2.8" marker-end="url(#arrow)"/>
+<text x="799" y="601" text-anchor="middle" font-size="21.4" fill="#444444">WaitEvent 且无事件（仅扩展任务）</text>
+<polyline points="517,545 940,545 940,376 1175,376 1175,329" fill="none" stroke="#B3541E" stroke-width="2.8" marker-end="url(#arrow)"/>
+<text x="658" y="513" text-anchor="middle" font-size="21.4" fill="#B3541E" font-weight="bold">SetEvent（事件之一到达）→ 直接回 READY</text>
+<rect x="94" y="808" width="1598" height="94" rx="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+<text x="893" y="846" text-anchor="middle" font-size="21.4" fill="#8A6100" font-weight="bold">RUNNING 是"人工状态"</text>
+<text x="893" y="873" text-anchor="middle" font-size="19.1" fill="#8A6100">MICROSAR 等内核实现常不维护显式 RUNNING 标志——就绪队列里优先级最高的即 RUNNING；基本任务无 WAITING 态，可共享栈。</text>
+</svg>

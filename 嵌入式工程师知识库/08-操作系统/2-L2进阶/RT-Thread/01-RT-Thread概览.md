@@ -10,22 +10,7 @@ RT-Thread 起于 2006 年，如今是国内 IoT/工控领域事实标准级的�
 - **内核半**：固定优先级抢占 + 同优先级轮转调度，线程/信号量/互斥量（带优先级继承）/事件集/消息队列/邮箱/软件定时器/内存池——与 FreeRTOS 同一代价档位，无惊喜；
 - **生态半（真正的差异）**：统一设备驱动框架、DFS 虚拟文件系统、FinSH 交互 shell、在线软件包仓库、RT-Thread Studio IDE、POSIX 适配层——**这套"内核之上的世界"才是它对标 Linux 生态叙事的本钱**。
 
-```plantuml
-@startuml
-title RT-Thread 分层：设备驱动框架是骨架
-skinparam defaultFontName "Microsoft YaHei"
-[应用 / 软件包（packages 在线仓库）] as App
-[组件服务层\nFinSH / DFS / NET / POSIX 层] as Mid
-[统一设备驱动框架\nrt_device: open/read/write/control] as Drv
-[内核（调度 / IPC / 内存）] as K
-[芯片 BSP + 板级配置] as Bsp
-App --> Mid
-Mid --> Drv
-Mid --> K
-Drv --> K
-Drv --> Bsp
-@enduml
-```
+![RT-Thread 分层：统一设备驱动框架是骨架](../../_assets/svg/RT-Thread-01-RT-Thread概览-01.svg)
 
 ## 详解
 

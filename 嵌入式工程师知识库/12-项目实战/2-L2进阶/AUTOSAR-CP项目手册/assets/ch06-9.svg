@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1404" height="702" viewBox="0 0 1404 702" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444444"/></marker></defs>
+<rect x="0" y="0" width="1404" height="702" fill="#FFFFFF"/>
+<text x="702" y="34" text-anchor="middle" font-size="22.5" fill="#1F3A5F" font-weight="bold">Shutdown Target 与终位分流</text>
+<text x="702" y="65" text-anchor="middle" font-size="16.8" fill="#666666"></text>
+<rect x="436" y="96" width="530" height="65" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="702" y="112" text-anchor="middle" font-size="14.0" fill="#2F4B6E" font-weight="bold">① 唯一主动下电的 ActionList</text>
+<text x="702" y="133" text-anchor="middle" font-size="13.1" fill="#2F4B6E">清 NvM_WriteAllTimer → BswM_ESH_OnEnterShutdown()</text>
+<text x="702" y="152" text-anchor="middle" font-size="13.1" fill="#2F4B6E">→ (void)EcuM_GoToSelectedShutdownTarget()</text>
+<rect x="436" y="177" width="530" height="65" rx="6" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+<text x="702" y="193" text-anchor="middle" font-size="14.0" fill="#5B3E96" font-weight="bold">② EcuM_GoDown(ECUM_MODULE_ID)</text>
+<text x="702" y="214" text-anchor="middle" font-size="13.1" fill="#5B3E96">DET：要求 ModuleState = ECUM_STATE_RUN</text>
+<text x="702" y="233" text-anchor="middle" font-size="13.1" fill="#5B3E96">置 ModuleState = GO_OFF_ONE</text>
+<rect x="436" y="258" width="530" height="78" rx="6" fill="#F2F2F2" stroke="#999999" stroke-width="1.4"/>
+<text x="702" y="281" text-anchor="middle" font-size="14.0" fill="#4D4D4D" font-weight="bold">③ 用户收尾与去初始化</text>
+<text x="702" y="301" text-anchor="middle" font-size="13.1" fill="#4D4D4D">EcuM_OnGoOffOne() → BswM_Deinit() → SchM_Deinit()</text>
+<text x="702" y="321" text-anchor="middle" font-size="13.1" fill="#4D4D4D">（停应用、关外设都在 Callout 里）</text>
+<rect x="436" y="352" width="530" height="109" rx="6" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.4"/>
+<text x="702" y="380" text-anchor="middle" font-size="14.0" fill="#A12F2B" font-weight="bold">★ 宁可复位，也不误睡</text>
+<text x="702" y="400" text-anchor="middle" font-size="13.1" fill="#A12F2B">COMBINEDWAKEUPS = Pending | Validated</text>
+<text x="702" y="420" text-anchor="middle" font-size="13.1" fill="#A12F2B">if (target == OFF &amp;&amp; COMBINEDWAKEUPS != NONE)</text>
+<text x="702" y="439" text-anchor="middle" font-size="13.1" fill="#A12F2B">    target = RESET，mode = ECUM_RESET_WAKEUP</text>
+<rect x="436" y="477" width="530" height="65" rx="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<text x="702" y="493" text-anchor="middle" font-size="14.0" fill="#B3541E" font-weight="bold">④ EcuM_ShutdownOS(E_OK) → EcuM_Shutdown()</text>
+<text x="702" y="513" text-anchor="middle" font-size="13.1" fill="#B3541E">OS 关掉后按 CurrentShutdownTarget 分流</text>
+<text x="702" y="533" text-anchor="middle" font-size="13.1" fill="#B3541E">终位 Callout 是最后一段代码</text>
+<line x1="702" y1="162" x2="702" y2="177" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<line x1="702" y1="243" x2="702" y2="258" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<line x1="702" y1="336" x2="702" y2="352" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<line x1="702" y1="461" x2="702" y2="477" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<line x1="702" y1="542" x2="702" y2="552" fill="none" stroke="#A12F2B" stroke-width="2.6"/>
+<line x1="421" y1="552" x2="982" y2="552" fill="none" stroke="#A12F2B" stroke-width="2.6"/>
+<line x1="421" y1="552" x2="421" y2="561" fill="none" stroke="#A12F2B" stroke-width="2.6" marker-end="url(#arrow)"/>
+<line x1="982" y1="552" x2="982" y2="561" fill="none" stroke="#666666" stroke-width="2.6" marker-end="url(#arrow)"/>
+<text x="399" y="547" text-anchor="end" font-size="13.1" fill="#A12F2B" font-weight="bold">还有事件</text>
+<text x="1004" y="547" text-anchor="start" font-size="13.1" fill="#666666">清单干净</text>
+<rect x="156" y="561" width="530" height="109" rx="6" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.4"/>
+<text x="421" y="599" text-anchor="middle" font-size="14.0" fill="#A12F2B" font-weight="bold">ECUM_STATE_RESET（被改写）</text>
+<text x="421" y="619" text-anchor="middle" font-size="13.1" fill="#A12F2B">EcuM_AL_Reset(mode)，mode = ECUM_RESET_WAKEUP</text>
+<text x="421" y="639" text-anchor="middle" font-size="13.1" fill="#A12F2B">复位重启；据 mode 区分"冷启动"与"下电窗口被唤醒"</text>
+<rect x="717" y="561" width="530" height="109" rx="6" fill="#F2F2F2" stroke="#999999" stroke-width="1.4"/>
+<text x="982" y="599" text-anchor="middle" font-size="14.0" fill="#4D4D4D" font-weight="bold">ECUM_STATE_OFF（默认）</text>
+<text x="982" y="619" text-anchor="middle" font-size="13.1" fill="#4D4D4D">EcuM_AL_SwitchOff()</text>
+<text x="982" y="639" text-anchor="middle" font-size="13.1" fill="#4D4D4D">真正下电（断 SBC / 供电）</text>
+<rect x="31" y="352" width="374" height="156" rx="6" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+<text x="218" y="404" text-anchor="middle" font-size="14.0" fill="#8A6100" font-weight="bold">代价：Reset 桩不能为空</text>
+<text x="218" y="424" text-anchor="middle" font-size="13.1" fill="#8A6100">OS 已在 EcuM_ShutdownOS 里关掉</text>
+<text x="218" y="443" text-anchor="middle" font-size="13.1" fill="#8A6100">return 后继续跑就是悬空运行</text>
+<text x="218" y="463" text-anchor="middle" font-size="13.1" fill="#8A6100">→ Panic / Trap 死循环</text>
+<rect x="998" y="352" width="374" height="156" rx="6" fill="#E6F7F7" stroke="#4FB3B3" stroke-width="1.4"/>
+<text x="1185" y="404" text-anchor="middle" font-size="14.0" fill="#267575" font-weight="bold">意图：重启优于睡死</text>
+<text x="1185" y="424" text-anchor="middle" font-size="13.1" fill="#267575">下电窗口里刚进来一条 NM 报文</text>
+<text x="1185" y="443" text-anchor="middle" font-size="13.1" fill="#267575">重启一轮比"睡死且丢帧"安全</text>
+<text x="1185" y="463" text-anchor="middle" font-size="13.1" fill="#267575">所以 OFF 一律先看唤醒清单</text>
+</svg>

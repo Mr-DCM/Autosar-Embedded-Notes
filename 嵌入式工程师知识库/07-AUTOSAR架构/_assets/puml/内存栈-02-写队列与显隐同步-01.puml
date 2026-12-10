@@ -1,0 +1,32 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 应用数据到 Flash 的完整写链（含显式/隐式同步）
+autonumber
+participant "应用 / RTE" as APP <<blue>>
+participant "NvM" as NVM <<green>>
+participant "NvM Main\n（周期）" as MF <<green>>
+participant "Fee" as FEE <<orange>>
+participant "Fls\n（驱动）" as FLS <<purple>>
+APP -> APP : 修改 RAM 数据
+alt 运行期单块写
+  APP -> NVM : NvM_WriteBlock(Id, Src)
+else 下电批量写（WriteAll）
+  APP -> NVM : NvM_SetRamBlockStatus(Id, TRUE)\n（下电由 EcuM/BswM 调 WriteAll）
+end
+NVM -> NVM : 作业入队（优先级 / Immediate）
+alt 显式同步（Explicit Sync）
+  MF -> APP : 调 WriteRamBlockToNvCallback\n安全拷贝至 NvM Mirror
+else 隐式同步（Implicit Sync）
+  MF -> NVM : 直读共享 Permanent RAM\n（写期间防并发修改）
+end
+MF -> NVM : 计算 / 附加 CRC（若使能）
+MF -> FEE : Fee_Write(逻辑块)
+FEE -> FEE : 入 Fee 队列（可能扇区交换）
+FEE -> FLS : Fls_Write / Fls_Erase
+FLS --> FEE : 完成中断
+FEE --> NVM : NvM_JobEndNotification
+opt 写验证（NvMWriteVerification）
+  MF -> FEE : 回读 Fee_Read 与 RAM 比对
+end
+NVM --> APP : GetErrorStatus→OK / SingleBlockCallback
+@enduml

@@ -1,0 +1,14 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 两条日志通路：UART vs RTT
+participant "应用代码\nprintf('x=%d', x)" as APP <<blue>>
+participant "UART 驱动\n(TC377 ASCLIN / S32K LPUART)" as UART <<orange>>
+participant "RTT 缓冲\nRAM 环形 Buffer" as RTT <<green>>
+participant "PC 端\n终端 / RTT Viewer" as PC <<yellow>>
+
+APP -> UART : 逐字节阻塞 / DMA 发送
+UART -> PC : TX 引脚 → USB 转串口（字节级耗时，波特率错即乱码）
+
+APP -> RTT : memcpy 写环形缓冲（微秒级）
+RTT -> PC : 探针经 DAP 后台轮询读取（目标全程不停核）
+@enduml

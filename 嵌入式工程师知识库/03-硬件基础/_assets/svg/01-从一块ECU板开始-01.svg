@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="530" viewBox="0 0 1080 530">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+      .step-num { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; font-weight: 700; fill: #FFFFFF; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4A78B8"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1080" height="530" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="540" y="34" text-anchor="middle" class="title">KL30 电压检测链路（原理图分压 → MCU 引脚复用 → 软件采样诊断）</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle">从一块 ECU 板走通软硬件闭环：硬件把 12V 按 11:1 安全缩小，软件读出 12 位 ADC 码值并按系数还原诊断</text>
+
+  <!-- Band 1: Hardware Schematic & Pin Mapping -->
+  <rect x="24" y="70" width="1032" height="178" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="82" width="356" height="24" rx="12" ry="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.2"/>
+  <text x="218" y="98" text-anchor="middle" class="label-orange">阶段 ① 硬件原理图与引脚复用（确认缩放系数与通道）</text>
+
+  <!-- Mini Divider Schematic Box (Left of Band 1) -->
+  <rect x="42" y="118" width="290" height="114" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+  <text x="187" y="136" text-anchor="middle" class="label-orange" style="font-size:11px;">分压电路简图（R1 = 47kΩ, R2 = 4.7kΩ）</text>
+  <!-- KL30 -> R1 -> Node -> AN0 -->
+  <text x="64" y="168" text-anchor="middle" class="label-red" style="font-size:11px;">KL30</text>
+  <line x1="84" y1="164" x2="106" y2="164" stroke="#D9534F" stroke-width="2.0"/>
+  <rect x="106" y="154" width="48" height="20" rx="4" ry="4" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+  <text x="130" y="168" text-anchor="middle" class="label-yellow" style="font-size:10px;">47kΩ</text>
+  <line x1="154" y1="164" x2="230" y2="164" stroke="#5A6B84" stroke-width="1.8"/>
+  <circle cx="182" cy="164" r="3.5" fill="#5A6B84"/>
+  <rect x="234" y="151" width="84" height="26" rx="6" ry="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+  <text x="276" y="168" text-anchor="middle" class="label-blue" style="font-size:11px;">MCU AN0</text>
+  <!-- Down tap to R2 -> GND -->
+  <line x1="182" y1="168" x2="182" y2="182" stroke="#5A6B84" stroke-width="1.6"/>
+  <rect x="158" y="182" width="48" height="20" rx="4" ry="4" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+  <text x="182" y="196" text-anchor="middle" class="label-yellow" style="font-size:10px;">4.7kΩ</text>
+  <line x1="182" y1="202" x2="182" y2="215" stroke="#5A6B84" stroke-width="1.6"/>
+  <line x1="170" y1="215" x2="194" y2="215" stroke="#5A6B84" stroke-width="2.0"/>
+  <line x1="174" y1="220" x2="190" y2="220" stroke="#5A6B84" stroke-width="1.5"/>
+  <text x="220" y="197" class="small-muted">Vpin + RC滤波</text>
+  <text x="220" y="214" class="small-muted">安全 &lt; 3.3V</text>
+
+  <!-- Step 1 -->
+  <rect x="352" y="124" width="210" height="104" rx="10" ry="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+  <circle cx="372" cy="144" r="10" fill="#E07B39"/>
+  <text x="372" y="148" text-anchor="middle" class="step-num">1</text>
+  <text x="390" y="148" class="label-orange">原理图追线找分压</text>
+  <text x="364" y="170" class="small">从连接器 KL30 往后追线</text>
+  <text x="364" y="188" class="small">定位 R1=47kΩ / R2=4.7kΩ</text>
+  <text x="364" y="208" class="small-muted">并确认下拉电容（RC 滤波）</text>
+
+  <line x1="562" y1="176" x2="588" y2="176" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- Step 2 -->
+  <rect x="592" y="124" width="212" height="104" rx="10" ry="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+  <circle cx="612" cy="144" r="10" fill="#BF9000"/>
+  <text x="612" y="148" text-anchor="middle" class="step-num">2</text>
+  <text x="630" y="148" class="label-yellow">计算硬件分压比 K</text>
+  <text x="604" y="170" class="small" style="font-weight:700; fill:#8A6100;">K = (R1 + R2) / R2 = 11.0</text>
+  <text x="604" y="189" class="small">16V 时 Vpin ≈ 1.455V（安全）</text>
+  <text x="604" y="208" class="small-muted">6V 冷启动时 Vpin ≈ 0.545V</text>
+
+  <line x1="804" y1="176" x2="830" y2="176" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- Step 3 -->
+  <rect x="834" y="124" width="206" height="104" rx="10" ry="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+  <circle cx="854" cy="144" r="10" fill="#7B5FB5"/>
+  <text x="854" y="148" text-anchor="middle" class="step-num">3</text>
+  <text x="872" y="148" class="label-purple">查引脚复用表（PinMux）</text>
+  <text x="846" y="170" class="small">确认落点引脚复用为 ADC</text>
+  <text x="846" y="188" class="small">输入通道（如 AN0）</text>
+  <text x="846" y="208" class="small-muted">Port 配置模拟输入、禁上下拉</text>
+
+  <!-- Band 2: Software ADC Sampling, Conversion & Diagnosis -->
+  <rect x="24" y="284" width="1032" height="172" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="214" y="294" width="388" height="24" rx="12" ry="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="408" y="310" text-anchor="middle" class="label-green">阶段 ② 软件驱动采样、物理量还原与诊断判据（软件闭环）</text>
+
+  <!-- Clean Corridor Connector from Step 3 down-left directly into Step 4 (zero badge collision!) -->
+  <path d="M 937 228 L 937 264 L 128 264 L 128 326" fill="none" stroke="#4A78B8" stroke-width="1.9" marker-end="url(#arr-blue)"/>
+  <rect x="412" y="253" width="256" height="22" rx="11" ry="11" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="268" text-anchor="middle" class="label-blue" style="font-size:11px;">交接给软件：通道号 AN0 + 缩放系数 K = 11.0</text>
+
+  <!-- Step 4 -->
+  <rect x="42" y="330" width="174" height="110" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <circle cx="62" cy="350" r="10" fill="#4A78B8"/>
+  <text x="62" y="354" text-anchor="middle" class="step-num">4</text>
+  <text x="80" y="354" class="label-blue">软件配置 ADC</text>
+  <text x="54" y="376" class="small">使能 AN0 转换通道</text>
+  <text x="54" y="394" class="small">设采样时间（配源阻抗）</text>
+  <text x="54" y="414" class="small-muted">参考电压 Vref = 3.3 V</text>
+
+  <line x1="216" y1="385" x2="242" y2="385" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- Step 5 -->
+  <rect x="246" y="330" width="176" height="110" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <circle cx="266" cy="350" r="10" fill="#4A78B8"/>
+  <text x="266" y="354" text-anchor="middle" class="step-num">5</text>
+  <text x="284" y="354" class="label-blue">启动转换读码值 N</text>
+  <text x="258" y="376" class="small">启动组转换并等待完成</text>
+  <text x="258" y="394" class="small">从结果寄存器读原始码 N</text>
+  <text x="258" y="414" class="small-muted">12 位 ADC：0 ~ 4095</text>
+
+  <line x1="422" y1="385" x2="448" y2="385" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- Step 6 -->
+  <rect x="452" y="330" width="176" height="110" rx="10" ry="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+  <circle cx="472" cy="350" r="10" fill="#5B9A4D"/>
+  <text x="472" y="354" text-anchor="middle" class="step-num">6</text>
+  <text x="490" y="354" class="label-green">算引脚电压 Vpin</text>
+  <text x="464" y="376" class="small" style="font-weight:700; fill:#3F6F35;">Vpin = N / 4095 × Vref</text>
+  <text x="464" y="396" class="small">例：N = 1806</text>
+  <text x="464" y="414" class="small-muted">→ Vpin ≈ 1.455 V</text>
+
+  <line x1="628" y1="385" x2="654" y2="385" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- Step 7 -->
+  <rect x="658" y="330" width="174" height="110" rx="10" ry="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+  <circle cx="678" cy="350" r="10" fill="#5B9A4D"/>
+  <text x="678" y="354" text-anchor="middle" class="step-num">7</text>
+  <text x="696" y="354" class="label-green">还原真实 KL30</text>
+  <text x="670" y="376" class="small" style="font-weight:700; fill:#3F6F35;">KL30 = Vpin × K</text>
+  <text x="670" y="396" class="small">例：1.455 × 11.0</text>
+  <text x="670" y="414" class="small-muted">→ 还原 ≈ 16.0 V</text>
+
+  <line x1="832" y1="385" x2="858" y2="385" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- Step 8 -->
+  <rect x="862" y="330" width="178" height="110" rx="10" ry="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.6"/>
+  <circle cx="882" cy="350" r="10" fill="#D9534F"/>
+  <text x="882" y="354" text-anchor="middle" class="step-num">8</text>
+  <text x="900" y="354" class="label-red">滤波与过欠压诊断</text>
+  <text x="874" y="376" class="small">软件多次平均去抖滤波</text>
+  <text x="874" y="394" class="small">与 9V / 16V 阈值比较</text>
+  <text x="874" y="414" class="small-muted">触发欠压 / 过压故障处理</text>
+
+  <!-- Bottom Verification Bar -->
+  <rect x="24" y="470" width="1032" height="44" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+  <text x="540" y="489" text-anchor="middle" class="small" style="font-weight:700; fill:#1F3A5F;">心算自检：N = 1806 → Vpin = 1806 / 4095 × 3.3V ≈ 1.455V → KL30 = 1.455 × 11.0 ≈ 16.0V（正常边界）</text>
+  <text x="540" y="505" text-anchor="middle" class="small-muted">经典排障坑：若软件误把分压比 K=11 写成 1.1，读数差十倍——即“软件参数错配长得像硬件故障”</text>
+</svg>

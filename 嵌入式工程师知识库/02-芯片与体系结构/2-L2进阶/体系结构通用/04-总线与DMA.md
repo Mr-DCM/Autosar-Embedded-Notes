@@ -67,27 +67,7 @@ DMA（Direct Memory Access）的本质：把"地址自增 + 计数 + 收发同�
 - **描述符（Descriptor）式**：把一轮传输的完整参数（源、目的、步长、次数、下一个描述符指针）打包成内存中的描述符链；DMA 硬件自动取链、自动衔接（scatter-gather 散列-聚集），CPU 可以"配置一次，睡觉收尾"。
 - S32K eDMA 的 TCD（Transfer Control Descriptor）即描述符思想的落地；TC377 DMA 亦支持链式/队列化传输组织（具体形态查 UM）。
 
-```plantuml
-@startuml
-title S32K 风格 eDMA + DMAMUX 一次搬运的协作（概念时序）
-skinparam defaultFontName "Microsoft YaHei"
-participant "外设触发源\n(如 ADC/UART/LPUART)" as TRG
-participant "DMAMUX" as MUX
-participant "eDMA 通道" as DMA
-participant "内存/外设" as MEM
-participant "CPU" as CPU
-CPU -> MUX : 开机配置: 通道绑定触发源+使能
-CPU -> DMA : 预写 TCD(源/目的/NBYTES/迭代/CSR)
-TRG -> MUX : 事件脉冲
-MUX -> DMA : 路由到对应通道
-activate DMA
-DMA -> MEM : 突发读(源)
-DMA -> MEM : 突发写(目的)
-deactivate DMA
-DMA --> CPU : 传输完成中断(按 TCD 配置)
-CPU -> DMA : 重装/链接下一个 TCD 或到此为止
-@enduml
-```
+![S32K 风格 eDMA + DMAMUX 一次搬运的协作](../../_assets/svg/体系结构通用-04-总线与DMA-01.svg)
 
 ### 7. DMA 与 CPU 的三种协作模式
 
@@ -110,20 +90,20 @@ DMA 配置的"概念字段表"（两平台落点对照；**位号一律查对应
 | 单次搬运量 | 一个服务搬多少 | NBYTES（minor loop 粒度） | 块长/事务长度类字段 |
 | 迭代计数 | 搬多少轮 | CITER / BITER（major loop） | 事务计数类字段 |
 | 源/目的修正 | 地址步长（含散列） | SOFF / DOFF / SLAST / DLAST | 步长/增量控制字段 |
-| 触发选择 | 谁来点火 | DMAMUX CHCFG（路由外设到通道） | 通道触发源选择（TSRC 一类） | 
-| 完成与链接 | 中断 + 下一描述符 | TCD CSR（INTMAJOR / MAJLINK 等） | 通道中断/链式控制字段 |
+| 触发选择 | 谁来点火 | DMAMUX CHCFG（路由外设到通道） | 经 `SRC_xxx` 配置 `TOS=1 (DMA)`、`SRPN=DMA通道号` |
+| 完成与链接 | 中断 + 下一描述符 | TCD CSR（INTMAJOR / MAJLINK 等） | 通道 TCS（`SHADR` 影子链式描述符）+ `SRC_DMACHx` |
 | 环形缓冲 | 自动回卷 | 模/偏移特性（RM 相关章节） | 模式/回卷配置（UM 相关章节） |
 
-> 提醒：S32K1 与 S32K3 的 eDMA/DMAMUX 在通道数、DMAMUX 形态、TCD 细节上均有差异；TC377 每个 CPU 各自有 DMA 模块，通道数与触发源映射因核而异——**通道数、触发源表、字段位号一律以各自 RM/UM 的 DMA 章节为准**，本表只承载概念。
+> 提醒：S32K1 与 S32K3 的 eDMA/DMAMUX 在通道数（S32K11x 4ch / S32K14x 16ch / S32K3 32ch）、DMAMUX 形态、TCD 细节上均有差异；TC377 全片只有 **1 个 DMA 模块（`MODULE_DMA`，64 条通道 `CH0..CH63`，内含 2 个并发 Move Engine `ME0`/`ME1`）**——**通道数、触发源路由、字段位号一律以各自 RM/UM 的 DMA/IR 章节为准**，本表只承载概念。
 
 ## 双平台对照
 
 | 维度 | TC377（AURIX） | S32K（NXP） |
 |---|---|---|
-| DMA 引擎形态 | 每 CPU 配套 DMA 模块（多引擎并行、就近服务本核外设，通道数查 UM） | 集中式 eDMA 引擎 + DMAMUX 触发路由（S32K1/K3 细节不同，查 RM） |
-| 触发/请求模型 | 硬件请求线映射到通道（映射表查 UM） | 外设请求经 DMAMUX 编码选择通道（路由表查 RM） |
-| 传输组织 | 事务/链式组织，支持块与队列（形态查 UM） | TCD 描述符 + minor/major 双层循环 + 链接 |
-| 典型用户 | GTM、ADC 结果、DSPI/ASCLIN 收发、ERU 联动（以 UM 映射表为准） | ADC、LPUART/LPSPI/LPI2C 收发、FlexCAN 报文 RAM、FlexIO（以 RM 为准） |
+| DMA 引擎形态 | 全片 1 个 `MODULE_DMA`（64 通道，内部双 Move Engine `ME0`/`ME1` 并行，仲裁优先级随通道号固定） | 集中式 eDMA 引擎 + DMAMUX 触发路由（S32K1/K3 细节不同，查 RM） |
+| 触发/请求模型 | 外设中断节点 `SRC_xxx` 配置 `TOS=1 (DMA)`、`SRPN=通道号` 路由触发 | 外设请求经 DMAMUX 编码选择通道（路由表查 RM） |
+| 传输组织 | 硬件 TCS（Transaction Control Set）+ 链式影子传输 | TCD 描述符 + minor/major 双层循环 + 链接 |
+| 典型用户 | GTM、EVADC 结果、QSPI/ASCLIN 收发、MCMCAN/ERU 联动（以 UM 为准） | ADC/SAR_ADC、LPUART/LPSPI/LPI2C 收发、FlexCAN、FlexIO（以 RM 为准） |
 | 配置入口 | iLLD 封装（IfxDma_* 一类，以 iLLD 手册为准） | SDK/寄存器直配（edma_drv / eDMA 寄存器组） |
 | 与 CPU 关系 | DMA 走系统互联与 CPU 抢共享从设备；放 DSPR 注意跨核访问代价 | 同样抢总线；M7 平台注意 D-cache 一致性（见 03-Cache与MPU） |
 

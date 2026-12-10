@@ -1,0 +1,16 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 点一个 LED 的四级台阶：越往上越"看不见硬件"
+top to bottom direction
+
+rectangle "L3  IoHwAb（ECU 抽象层）\n应用眼里是'位置灯'，不是'P10.4 低有效'" as L3 <<purple>>
+rectangle "L2  AUTOSAR MCAL\n标准 API：Port_Init / Dio_WriteChannel" as L2 <<green>>
+rectangle "L1  厂商库（iLLD / RTD / SDK）\nIfxPort_setPinModeOutput / PORT_SetPinMux" as L1 <<blue>>
+rectangle "L0  裸写寄存器\nTC377 P10_IOCR / K1 PORTA_PCR3 / K3 SIUL2" as L0 <<orange>>
+rectangle "硬件：芯片引脚 + LED" as HW <<yellow>>
+
+L3 --> L2 : 调用标准 MCAL 接口
+L2 --> L1 : 厂商实现 / RTD 底层
+L1 --> L0 : 读写芯片寄存器
+L0 --> HW : 驱动物理引脚电平
+@enduml

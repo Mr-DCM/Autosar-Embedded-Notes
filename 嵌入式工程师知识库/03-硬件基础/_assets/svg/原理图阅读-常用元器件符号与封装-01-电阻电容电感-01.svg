@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="480" viewBox="0 0 1040 480">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1040" height="480" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="520" y="34" text-anchor="middle" class="title" font-size="18">电阻、电容、电感与磁珠原理图符号对照（国标 GB/T 4728 vs 美标 ANSI/IEEE 315）</text>
+  <text x="520" y="54" text-anchor="middle" class="subtitle" font-size="12">国内教材常用国标，车厂/Tier-1（OrCAD / Mentor）多用美标——两套符号必须一眼辨识无误</text>
+
+  <!-- Grid Frame -->
+  <rect x="24" y="72" width="992" height="346" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- Column Header Badges -->
+  <rect x="40" y="86" width="180" height="26" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="130" y="103" text-anchor="middle" class="label-blue" font-size="12">元器件类型</text>
+
+  <rect x="234" y="86" width="244" height="26" rx="12" ry="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="356" y="103" text-anchor="middle" class="label-green" font-size="12">国标画法（GB/T 4728）</text>
+
+  <rect x="492" y="86" width="244" height="26" rx="12" ry="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.2"/>
+  <text x="614" y="103" text-anchor="middle" class="label-orange" font-size="12">美标画法（ANSI / IEEE 315）</text>
+
+  <rect x="750" y="86" width="250" height="26" rx="12" ry="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.2"/>
+  <text x="875" y="103" text-anchor="middle" class="label-purple" font-size="12">审图认读要点</text>
+
+  <!-- ==================== ROW 1: Resistor ==================== -->
+  <rect x="40" y="122" width="960" height="64" rx="8" ry="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="130" y="150" text-anchor="middle" class="label-yellow" font-size="13">固定电阻（R）</text>
+  <text x="130" y="168" text-anchor="middle" class="small-muted" font-size="10">位号前缀 R</text>
+  <!-- GB: Rectangle -->
+  <line x1="274" y1="154" x2="316" y2="154" stroke="#2F4B6E" stroke-width="2.2"/>
+  <rect x="316" y="142" width="80" height="24" rx="2" ry="2" fill="#FFF2CC" stroke="#BF9000" stroke-width="2.0"/>
+  <line x1="396" y1="154" x2="438" y2="154" stroke="#2F4B6E" stroke-width="2.2"/>
+  <text x="356" y="179" text-anchor="middle" class="small-muted" font-size="10">标准矩形框</text>
+  <!-- US: Zigzag -->
+  <line x1="532" y1="154" x2="564" y2="154" stroke="#2F4B6E" stroke-width="2.2"/>
+  <polyline points="564,154 572,141 584,167 596,141 608,167 620,141 632,167 644,141 652,154" fill="none" stroke="#B3541E" stroke-width="2.2" stroke-linejoin="round"/>
+  <line x1="652" y1="154" x2="694" y2="154" stroke="#2F4B6E" stroke-width="2.2"/>
+  <text x="614" y="179" text-anchor="middle" class="small-muted" font-size="10">锯齿折线（常配 R123）</text>
+  <text x="762" y="149" class="small" font-size="11">• 美标锯齿切勿误认成电感</text>
+  <text x="762" y="168" class="small-muted" font-size="10.5">• 电位器 = 电阻符号 + 滑动箭头</text>
+
+  <!-- ==================== ROW 2: Non-Polarized Capacitor ==================== -->
+  <rect x="40" y="194" width="960" height="64" rx="8" ry="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="130" y="222" text-anchor="middle" class="label-purple" font-size="13">无极性电容（C）</text>
+  <text x="130" y="240" text-anchor="middle" class="small-muted" font-size="10">MLCC 陶瓷电容主力</text>
+  <!-- GB -->
+  <line x1="286" y1="226" x2="348" y2="226" stroke="#2F4B6E" stroke-width="2.2"/>
+  <line x1="348" y1="208" x2="348" y2="244" stroke="#7B5FB5" stroke-width="2.8"/>
+  <line x1="364" y1="208" x2="364" y2="244" stroke="#7B5FB5" stroke-width="2.8"/>
+  <line x1="364" y1="226" x2="426" y2="226" stroke="#2F4B6E" stroke-width="2.2"/>
+  <!-- US (Same) -->
+  <line x1="544" y1="226" x2="606" y2="226" stroke="#2F4B6E" stroke-width="2.2"/>
+  <line x1="606" y1="208" x2="606" y2="244" stroke="#7B5FB5" stroke-width="2.8"/>
+  <line x1="622" y1="208" x2="622" y2="244" stroke="#7B5FB5" stroke-width="2.8"/>
+  <line x1="622" y1="226" x2="684" y2="226" stroke="#2F4B6E" stroke-width="2.2"/>
+  <text x="762" y="221" class="small" font-size="11">• 国标与美标几乎完全一致</text>
+  <text x="762" y="240" class="small-muted" font-size="10.5">• 两条等长平行线，无正负极之分</text>
+
+  <!-- ==================== ROW 3: Polarized Capacitor ==================== -->
+  <rect x="40" y="266" width="960" height="64" rx="8" ry="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="130" y="294" text-anchor="middle" class="label-red" font-size="13">有极性电容（C+）</text>
+  <text x="130" y="312" text-anchor="middle" class="small-muted" font-size="10">铝电解 / 钽电容</text>
+  <!-- GB: Rect/Straight + Curved or Filled -->
+  <line x1="286" y1="298" x2="346" y2="298" stroke="#2F4B6E" stroke-width="2.2"/>
+  <rect x="346" y="281" width="8" height="34" fill="#FFFFFF" stroke="#D9534F" stroke-width="2.0"/>
+  <rect x="362" y="281" width="8" height="34" fill="#5A6B84" stroke="#5A6B84" stroke-width="1.4"/>
+  <line x1="370" y1="298" x2="426" y2="298" stroke="#2F4B6E" stroke-width="2.2"/>
+  <text x="334" y="286" text-anchor="middle" class="label-red" font-size="13">+</text>
+  <text x="356" y="325" text-anchor="middle" class="small-muted" font-size="9.5">空心框/+ 为正极</text>
+  <!-- US: Straight + Curved -->
+  <line x1="544" y1="298" x2="606" y2="298" stroke="#2F4B6E" stroke-width="2.2"/>
+  <line x1="606" y1="280" x2="606" y2="316" stroke="#D9534F" stroke-width="2.8"/>
+  <path d="M 624 280 Q 614 298 624 316" fill="none" stroke="#5A6B84" stroke-width="2.8"/>
+  <line x1="619" y1="298" x2="684" y2="298" stroke="#2F4B6E" stroke-width="2.2"/>
+  <text x="594" y="286" text-anchor="middle" class="label-red" font-size="13">+</text>
+  <text x="614" y="325" text-anchor="middle" class="small-muted" font-size="9.5">直极板(+) · 弯极板(−)</text>
+  <text x="762" y="293" class="label-red" font-size="11">• 严禁反接！钽电容反接短路冒烟</text>
+  <text x="762" y="312" class="small-muted" font-size="10.5">• 审图核对 "+" 极接高电位与耐压降额</text>
+
+  <!-- ==================== ROW 4: Inductor & Ferrite Bead ==================== -->
+  <rect x="40" y="338" width="960" height="68" rx="8" ry="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="130" y="366" text-anchor="middle" class="label-green" font-size="13">电感（L）与磁珠（FB）</text>
+  <text x="130" y="384" text-anchor="middle" class="small-muted" font-size="10">位号 L vs FB / B</text>
+  <!-- GB: Semicircles / Solid bar -->
+  <line x1="274" y1="376" x2="314" y2="376" stroke="#2F4B6E" stroke-width="2.2"/>
+  <path d="M 314 376 A 10 10 0 0 1 334 376 A 10 10 0 0 1 354 376 A 10 10 0 0 1 374 376 A 10 10 0 0 1 394 376" fill="none" stroke="#3F6F35" stroke-width="2.4"/>
+  <line x1="394" y1="376" x2="438" y2="376" stroke="#2F4B6E" stroke-width="2.2"/>
+  <text x="356" y="399" text-anchor="middle" class="small-muted" font-size="9.5">连续半圆弧（磁珠常加磁芯双线）</text>
+  <!-- US: Coil loops + Ferrite core bar -->
+  <line x1="532" y1="376" x2="572" y2="376" stroke="#2F4B6E" stroke-width="2.2"/>
+  <path d="M 572 376 C 572 358 594 358 594 376 C 594 358 616 358 616 376 C 616 358 638 358 638 376 C 638 358 656 358 656 376" fill="none" stroke="#3F6F35" stroke-width="2.4"/>
+  <line x1="572" y1="354" x2="656" y2="354" stroke="#5A6B84" stroke-width="2.0"/>
+  <line x1="656" y1="376" x2="694" y2="376" stroke="#2F4B6E" stroke-width="2.2"/>
+  <text x="614" y="399" text-anchor="middle" class="small-muted" font-size="9.5">线圈弧（带实心磁芯条）</text>
+  <text x="762" y="365" class="small" font-size="11">• 电感与磁珠图形常相同，靠参数区分：</text>
+  <text x="762" y="384" class="label-green" font-size="10">电感标 10 μH · 磁珠标 600Ω@100MHz</text>
+
+  <!-- Bottom Tip Strip -->
+  <rect x="24" y="428" width="992" height="38" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.3"/>
+  <text x="520" y="452" text-anchor="middle" class="label-blue" font-size="12">速查口诀：先看位号前缀（R/C/L/FB），再看单位参数（Ω / nF / μH / Ω@100MHz），图形细节（国标/美标）秒对上！</text>
+</svg>

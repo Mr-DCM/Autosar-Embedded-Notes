@@ -1,0 +1,16 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title Pwm_SetDutyCycle 从标准 API 到 GTM 的调用链（概念）
+
+participant "SWC / RTE" as RTE <<blue>>
+participant "Pwm\n(MCAL 标准接口)" as PWM <<purple>>
+participant "厂商 Pwm 驱动\n(英飞凌实现)" as DRV <<orange>>
+participant "GTM 硬件\n(CMU/TOM/ATOM/MAP)" as GTM <<green>>
+
+RTE -> PWM : Pwm_SetDutyCycle(Channel, duty)
+PWM -> DRV : 逻辑通道 → GTM 物理通道映射
+DRV -> GTM : 换算并写入比较值（影子寄存器 SR1）
+note over DRV, GTM : 更新时机由影子/立即更新策略控制\n（以 Pwm 驱动文档与 UM 为准）
+GTM --> GTM : 周期边界按新值翻转输出
+RTE <- PWM : （若配了通知）边沿/周期结束中断
+@enduml

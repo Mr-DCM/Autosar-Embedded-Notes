@@ -10,41 +10,13 @@
 | 代际 | 编排者 | 链路直觉 | 现状 |
 |---|---|---|---|
 | S32K1 | PDB（Programmable Delay Block） | 定时器→PDB（可编程延迟）→预触发→ADC 逐通道开始转换 | 老平台仍在用；新设计不建议 |
-| S32K3 | **BCTU**（Back-to-back Conversion Trigger Unit） | 触发输入→BCTU 查触发列表→一次性分发命令给 ADC0/1/2（背靠背转换） | 主流路线 |
+| S32K3 | **BCTU**（Body Cross-Triggering Unit） | 触发输入→BCTU 查触发列表→一次性分发命令给 ADC0/1/2（背靠背转换） | 主流路线 |
 
 为什么要有专门编排器：ADC 自身只会"被触发转一批"，但**谁在什么时刻、按什么序列、触发哪几个单元**是个调度问题——PDB/BCTU 就是干这个的"采样调度员"。BCTU 的强项：**一个触发进来，按预存列表把多通道（可跨多个 ADC 单元）自动转完，全程零 CPU**。
 
 ### 软件触发 vs BCTU 硬件触发：两条链路图
 
-```plantuml
-@startuml
-title S32K 两条采样链路：软件触发 vs BCTU 硬件触发
-skinparam defaultFontName "Microsoft YaHei"
-participant "软件" as SW
-participant "Adc\n(MCAL)" as ADC_M
-participant "ADC 硬件单元" as ADC
-participant "触发源\n(eMIOS/FTM/LPIT/引脚)" as TRG
-participant "BCTU" as BCTU
-participant "eDMA" as DMA
-== 软件触发链路（慢变量轮询） ==
-SW -> ADC_M : Adc_StartGroupConversion
-ADC_M -> ADC : 启动命令队列转换
-ADC --> SW : 完成中断/轮询读取
-note over SW, ADC : 时刻由软件决定：有调度延迟与抖动
-== BCTU 硬件触发链路（同步/高频采样） ==
-TRG -> BCTU : 触发事件(如 PWM 边沿)
-BCTU -> BCTU : 查触发列表\n(该触发对应哪些通道/单元)
-BCTU -> ADC : 背靠背分发转换命令\n(可同时踢多个 ADC 单元→并行)
-alt 配置 DMA 搬运
-  ADC -> DMA : 转完请求
-  DMA -> DMA : 结果自动搬进内存缓冲(零CPU)
-  DMA --> SW : 搬完中断(可选)
-else 中断搬运
-  ADC --> SW : 转换完成中断→组通知
-end
-note over TRG, ADC : 时刻由硬件决定：确定性、零抖动、零CPU参与调度
-@enduml
-```
+![S32K 两条采样链路：软件触发 vs BCTU 硬件触发](../../_assets/svg/Adc-03-S32K-ADC-BCTU-01.svg)
 
 **背靠背（Back-to-Back）的含义**：同一触发引发的整串转换在硬件里一气呵成，通道间不回软件、不重排队——这既是速度（省去逐次触发开销），更是时刻确定性（整组时间戳可预测）。
 
@@ -61,9 +33,9 @@ DMA 路线天然衔接 MCAL 的流式采样语义（[04-MCAL配置要点](04-MCA
 
 | 通用概念 | S32K（本篇） | TC377（对照，见 [02-TC377-EVADC](02-TC377-EVADC.md)） |
 |---|---|---|
-| 采样编排器 | BCTU（S32K3）/ PDB（S32K1，弃用趋势） | EVADC 请求源（队列/扫描/门控）内建 |
+| 采样编排器 | BCTU（S32K3）/ PDB（S32K1，弃用趋势） | EVADC 每组内建 **3 个队列请求源（Queue 0/1/2，无 Scan 源）**，支持触发与门控 |
 | 触发源 | eMIOS/FTM/LPIT/外部引脚 | GTM TOM/ATOM/外部引脚 |
-| 并行转换 | 多 ADC 单元被 BCTU 同触发分发 | 多组门控同拍采样 |
+| 并行转换 | 多 ADC 单元被 BCTU 同触发分发 | 多主组经 **`GxSYNCTR`** 主从同步控制实现同拍并行采样 |
 | 结果搬运 | 结果寄存器/FIFO + eDMA | 结果寄存器/FIFO + DMA |
 | 零 CPU 链路 | 触发→BCTU→ADC→DMA 全硬件 | 触发→请求源→转换→(DMA) 全硬件 |
 
@@ -88,7 +60,8 @@ void App_AdcHwInit(void)
     /* 配置已声明：HW 触发组挂 PWM 边沿，BCTU 列表含 4 通道，DMA 搬运进流式缓冲 */
     Adc_SetupResultBuffer(AdcConf_AdcGroup_Motor, MotorStreamBuf);  /* 环形缓冲深度见配置 */
     Adc_EnableGroupNotification(AdcConf_AdcGroup_Motor);
-    /* 不调 Start：硬件触发链自主运行（触发源启动即在采样） */
+    /* SWS_Adc_00265：硬件触发组必须显式调用 Adc_EnableHardwareTrigger，不得调软件 Start */
+    Adc_EnableHardwareTrigger(AdcConf_AdcGroup_Motor);
 }
 
 /* 组通知（或 DMA 完成通知）里只推进消费指针，不做计算 */
@@ -111,7 +84,7 @@ void Task_MotorSample(void)
 
 ## 易错点与陷阱
 
-1. **HW 组静默**——现象：怎么都不进通知。原因：触发源（eMIOS/FTM 输出）没跑起来，或触发没路由进 BCTU/该组；PCC 时钟没开（见 [Mcu/01-时钟初始化](../Mcu模块/01-时钟初始化.md)）。对策：先软件触发验证组配置，再接硬件触发链，最后用示波器/计数器确认触发事件真在发生。
+1. **HW 组静默**——现象：怎么都不进通知。原因：未调用 `Adc_EnableHardwareTrigger`，或触发源（S32K3xx eMIOS/BCTU 或 S32K1xx FTM/PDB）没启动，或外设时钟门控未开（S32K3xx 查 `MC_ME`/`MC_CGM`，S32K1xx 查 `PCC`，见 [Mcu/01-时钟初始化](../Mcu模块/01-时钟初始化.md)）。对策：先软件触发验证组配置，再确认已调用 `Adc_EnableHardwareTrigger` 并检查触发路由。
 2. **BCTU 列表与 MCAL 组通道错位**——现象：结果张冠李戴。原因：触发列表序列与 AdcGroupDefinition 顺序不一致。对策：两处顺序同源生成（引用同一通道表），改通道必同步改。
 3. **DMA 优先级/仲裁吃亏**——现象：高频采样偶发丢样。原因：eDMA 通道优先级低或与别的重负载冲突，搬运跟不上转换。对策：提高该 DMA 通道优先级；核对缓冲溢出计数；必要时独占通道。
 4. **读窗口追着写指针跑**——现象：数据偶发"来自未来"或撕裂（一半新一半旧）。原因：流式缓冲读取时机与 DMA 写入无同步。对策：以通知/GetStreamLastPointer 定位完整窗口，读前判满标志。
@@ -127,7 +100,7 @@ void Task_MotorSample(void)
 3. **什么时候选 DMA 搬结果？**
    答：高频/大组/CPU 不想被逐次中断打扰；配合流式环形缓冲与完成事件消费。
 4. **怎么保证一次读到的是"同一快照"？**
-   答：同触发的整批转换（BCTU 列表/EVADC 门控组）+按窗口读缓冲，别逐通道独立采再拼。
+   答：同触发的整批转换（S32K3 BCTU 触发列表 / TC377 EVADC `GxSYNCTR` 主从同步组）+ 按窗口读缓冲，别逐通道独立采再拼。
 
 ## 延伸
 

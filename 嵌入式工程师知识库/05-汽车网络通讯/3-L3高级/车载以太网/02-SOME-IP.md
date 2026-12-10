@@ -7,7 +7,7 @@
 
 > - 人话直觉：CAN 信号是小区广播喇叭（不管你听不听，每 100ms 喊一遍）；SOME/IP 是外卖（下单才做、订阅才送、还能问"答不答应"）；
 > - 本篇解决：面向服务到底换了什么、SOME/IP 报文头长什么样、SD 三剑客（Offer/Find/Subscribe）如何把服务接起来；
-> - 赶时间记住：①服务=方法(可请求响应)+事件(订阅后推送)+字段(读写通知)，接口用 ServiceID/MethodID/EventID 编址；②SOME/IP-SD 走 UDP 多播（端口 30490），Offer/Find/Subscribe 三个动作建链；③Session ID 与 Reboot 标志防"重启后旧会话污染"。
+> - 赶时间记住：①服务=方法(可请求响应)+事件(订阅后推送)+字段(读写通知)，接口用 ServiceID/MethodID/EventID 编址；②SOME/IP-SD 统一使用端口 **30490**（`FindService`/周期 `OfferService` 走 UDP 多播，`SubscribeEventgroup`/`Ack` 走 UDP 单播），通过 Offer/Find/Subscribe 建链；③Session ID 与持续置 1 的 Reboot 标志防"重启后旧会话污染"。
 
 ## 原理
 
@@ -17,34 +17,14 @@
 |---|---|---|
 | 通信触发 | 周期广播为主，变化也广播 | 请求-响应、订阅-推送按需 |
 | 耦合关系 | 矩阵写死：谁收什么信号 | 运行时发现+订阅：服务实例在线才通 |
-| 数据形态 | 定长 bit 位排布 | 序列化结构（SOME/IP-SD 负载/TLV），可扩展 |
+| 数据形态 | 定长 bit 位排布 | 序列化结构（SOME/IP 序列化负载 / TLV），可扩展 |
 | 交互模式 | 只有"发"和"收" | 方法调用（有响应）、事件通知、字段读写 |
 | 带宽使用 | 不需要也在发 | 没订阅就不发 |
 | 典型载体 | CAN/FD + Com/PduR | 以太网 + TCP/UDP + SOME/IP 栈 |
 
 服务发现与订阅建立的时序：
 
-```plantuml
-@startuml
-title SOME/IP-SD：Offer → Find → Subscribe → 事件推送
-skinparam defaultFontName "Microsoft YaHei"
-participant "服务端\n(提供雷达目标服务)" as S
-participant "客户端\n(智驾域需要目标数据)" as C
-note over S : 上电后等待初始延迟\n然后周期多播 Offer
-S -> C : OfferService(ServiceID=0x1001\nInstance=1, TTL=3s, Endpoint)
-alt 客户端先于 Offer 上线
-  C -> S : FindService(0x1001)
-  S -> C : OfferService(应答)
-end
-C -> S : SubscribeEventgroup(0x1001\nEventgroup=1, 终点=自己)
-S -> C : SubscribeEventgroupAck(TTL)
-S -> C : Notification 事件帧\n(目标列表, RequestID 对应会话)
-loop TTL 周期性重申 Offer/订阅
-  S -> C : Offer 续租(防"静默下线")
-end
-note over S,C : 服务端重启：Reboot 标志置位\n客户端丢弃旧会话、重订阅
-@enduml
-```
+![SOME/IP-SD：Offer → Find → Subscribe → 事件推送](../../_assets/svg/车载以太网-02-SOME-IP-01.svg)
 
 ## 详解
 
@@ -64,11 +44,11 @@ note over S,C : 服务端重启：Reboot 标志置位\n客户端丢弃旧会话�
 
 ### SD（Service Discovery）协议直觉
 
-- 载体：UDP 多播，**端口 30490**；报文体=若干 Entry（OfferService/FindService/SubscribeEventgroup(+Ack)）+ 若干 Option（IPv4 终点、TTL、配置串）；
+- 载体：统一使用端口 **30490**（`FindService` 与周期 `OfferService` 走 UDP 多播，对 `FindService` 的应答 `OfferService` 可单播；`SubscribeEventgroup` 与 `SubscribeEventgroupAck` **必须走 UDP 单播**）；报文体 = 若干 16 字节 **Entry**（含 Type、Service/Instance ID、**24-bit TTL**、Eventgroup ID 等） + 若干 **Option**（仅承载 IPv4/IPv6 Endpoint、Multicast、Configuration、Load Balancing 等）；
 - Offer：服务端周期多播"我有服务 X，地址端口在这，TTL 3 秒"——TTL 过期没续租即视为下线（软状态，不需要显式"下线报文"）；
 - Find：客户端冷启动后主动问"谁有服务 X"，避免干等 Offer 周期；
-- Subscribe：客户端订阅事件组（eventgroup），服务端 Ack 后才开始推事件——**没订阅就没有流量**，这是与 CAN 广播最大的行为差异；
-- Reboot 机制：节点重启后首个 SD 报文置 reboot 标志，对端清空旧会话/旧订阅，防"幽灵会话"。
+- Subscribe：客户端通过 **UDP 单播** 订阅事件组（eventgroup），服务端单播 Ack 后才开始推事件（Event Notification `0x02` 的 `Client ID` 固定填 `0x0000`）——**没订阅就没有流量**，这是与 CAN 广播最大的行为差异；
+- Reboot 机制：按 `PRS_SOMEIPSD_00256/00257`，节点重启后**所有后续 SD 报文**的 Reboot 标志均须置 **`1`**，直到 16 位 Session ID 从 `0xFFFF` 回绕到 `0x0001` 时才清为 **`0`**（不可仅首个报文置 1，防 UDP 丢包漏检）；对端检测到“Reboot 0→1”或“Reboot=1 且新 Session ID ≤ 旧 Session ID”即清空旧会话/旧订阅，防“幽灵会话”。
 
 ### 排障直觉（借 CANoe 思维迁移）
 
@@ -76,7 +56,7 @@ note over S,C : 服务端重启：Reboot 标志置位\n客户端丢弃旧会话�
 
 ## 配置层
 
-AUTOSAR 里 SOME/IP 落在服务层（SoAd 做 Socket 适配，LdCom/SomeIpTp 走数据面），点到即止列关键项：
+AUTOSAR CP 里 SOME/IP 由服务发现 **`Sd`**（Service Discovery）、序列化 **`SomeIpXf`**（SOME/IP Transformer）、Socket 适配 **`SoAd`** 与数据面 **`LdCom`** / **`SomeIpTp`**（底层接 `TcpIp`/`EthIf`/`Eth`）协同承担，点到即止列关键项：
 
 | 配置项 | 所在模块 | 含义 | 典型值 | 易错点 |
 |---|---|---|---|---|
@@ -100,9 +80,9 @@ AUTOSAR 里 SOME/IP 落在服务层（SoAd 做 Socket 适配，LdCom/SomeIpTp �
 - **Q：SOME/IP 与经典信号通信的本质区别？**
   A：范式从"矩阵写死的周期广播"变为"运行时发现+订阅的服务通信"：方法可请求-响应、事件订阅后才推送、字段可读写；带宽按需、耦合在运行时建立，代价是多了发现与状态管理。
 - **Q：SD 的三个核心报文与作用？**
-  A：OfferService（服务端多播宣告服务与终点）、FindService（客户端主动询问）、SubscribeEventgroup(+Ack)（订阅事件组建立推送关系）；均走 UDP 多播 30490，靠 TTL 软状态维持。
+  A：OfferService（服务端多播宣告服务与终点）、FindService（客户端多播主动询问）、SubscribeEventgroup(+Ack)（客户端与服务端之间通过 **UDP 单播 30490** 订阅事件组并确认）；16 字节 Entry 内携带 24-bit TTL 靠软状态维持。
 - **Q：SOME/IP 头里 Request ID 由什么组成、为什么需要？**
-  A：Client ID + Session ID：区分"哪个客户端的哪次请求"，让响应精确对号；Session 单调递增配合 reboot 标志还能识别服务端重启后的会话失效。
+  A：Client ID + Session ID：区分"哪个客户端的哪次请求"，让方法响应精确对号（事件通知 `0x02` 的 Client ID 固定为 `0x0000`）；Session 单调递增配合 Reboot 标志（重启后持续置 1 直至 Session ID 回绕清 0）识别服务端重启后的会话失效。
 
 ## 延伸
 
@@ -114,4 +94,4 @@ AUTOSAR 里 SOME/IP 落在服务层（SoAd 做 Socket 适配，LdCom/SomeIpTp �
 
 ---
 
-维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图用 PlantUML 内嵌正文，规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。
+维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图统一以静态 SVG 存于本区 `_assets/svg/`（PlantUML 源码存 `_assets/puml/`），规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。

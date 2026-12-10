@@ -1,0 +1,15 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 复位后 EEE 恢复（概念流程）
+
+start
+:芯片复位，EEE 已分区且曾使能;
+:FTFC 扫描 FlexNVM 备份区\n按记录标识重建「每个逻辑单元的最新值」\n把有效记录装回 FlexRAM;
+if (备份区处于擦写中途断电?) then (是)
+  #FFF2CC:按记录链状态回退到上一一致点\n（半写记录作废）;
+else (否)
+  #EAF4E4:记录链完整，保留全部有效记录;
+endif
+:EEE 就绪标志 EEERDY 置位（查 RM）\n应用可正常读写 FlexRAM;
+stop
+@enduml

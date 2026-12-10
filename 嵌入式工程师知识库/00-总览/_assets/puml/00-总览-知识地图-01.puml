@@ -1,0 +1,59 @@
+@startmindmap
+!include ../../../../tools/puml-theme-kb.iuml
+title 嵌入式工程师知识地图（AUTOSAR 方向 · L1~L3 分带）
+
+* 嵌入式工程师\n知识库（15 区）
+** 09 调试与测试
+*** TRACE32 / CANoe / CAPL
+*** 调试方法论 / 踩坑案例库
+** 10 工具链与工程化
+*** L1：IDE / Git
+*** L2：编译器 / 构建 /\n代码质量 / 配置工具
+** 11 功能安全与信息安全
+*** L1：ISO-26262 基础 /\nFTA + FMEDA / DFA
+*** L2：E2E / WdgM / FFI /\nTC377-SMU / SecOC / 21434
+*** L3：HSM 与 SHE（点到即止）
+** 12 项目实战
+*** L1：练手项目 / L2：模板
+*** L2：AUTOSAR-CP 项目手册\n（16 章真实项目实战）
+*** L3：项目复盘
+** 13 标准与书籍笔记（资料库）
+*** 协议原件：CAN / J1939 / LIN /\nFlexRay / UDS / 15765
+*** 标准原件：CP AUTOSAR 多版本 /\n芯片手册
+*** 电子书 / 论文好文 / 在线渠道
+*** 7-阅读笔记：手册 / SWS / ISO / 书架
+** 14 面试与成长
+*** L1：手写代码题
+*** L2：题库七领域（128 题）/\n职业发展
+** 15 资源收藏（不分带）
+*** 官方文档 / 博客 /\n开源项目 / 视频课程
+-- 01 编程语言
+--- L1：语法巩固 / 位操作 / 指针专题
+--- L2：数据结构 / 内存 / 寄存器 /\nMISRA / Cpp / 汇编 / 脚本
+--- L3：MemMap / 内存屏障 / trap 汇编
+-- 02 芯片与体系结构
+--- L1：Cortex-M 架构 / S32K 平台
+--- L2：TC377 平台 / 通用 / 启动流程
+--- L2：芯片行业版图（六大类）
+--- L3：TriCore (CSA) / Trap / 多核
+-- 03 硬件基础
+--- L1：电压电流定律 / 上下拉 / 原理图
+--- L2：MOS/三极管 / 电源 / 模拟 / 时钟 / ECU
+--- L3：PCB 常识（点到即止）
+-- 04 MCAL 与外设驱动
+--- Mcu / Port / Gpt / Icu /\nPwm / Adc / Spi / Wdg
+--- CanDrv-LinDrv / Fls-Fee / DMA
+--- CDD 设计方法论
+-- 05 汽车网络通讯
+--- CAN / CAN-FD / LIN
+--- 网络管理 / 传输层 / 数据库
+-- 06 诊断与标定
+--- UDS 每服务一档
+--- Dcm / Dem / XCP / Bootloader
+-- 07 AUTOSAR 架构
+--- RTE / SchM / 服务栈
+--- 通讯栈 / 内存栈 / 多核
+-- 08 操作系统
+--- RTOS 原理：调度/中断/同步/内存
+--- FreeRTOS / OSEK / 嵌入式 Linux
+@endmindmap

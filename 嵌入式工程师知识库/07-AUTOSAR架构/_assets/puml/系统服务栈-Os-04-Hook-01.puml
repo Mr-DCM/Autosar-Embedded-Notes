@@ -1,0 +1,28 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title OSEK 五种标准 Hook 与 AUTOSAR ProtectionHook 触发位置
+autonumber
+participant ECU as HW <<orange>>
+participant EcuM <<green>>
+participant OS <<blue>>
+participant Task <<purple>>
+
+HW -> EcuM : 上电/复位
+EcuM -> OS : StartOS(AppMode)
+OS -> OS : 初始化调度器
+OS -> OS : ★StartupHook（调度前一次性，禁调 ActivateTask）
+OS -> Task : 激活 OsTaskAutostart 静态自启动任务，调度开始
+loop RUN 期间每次任务切换
+  OS -> OS : ★PreTaskHook（切入前）
+  OS -> Task : 任务运行
+  OS -> OS : ★PostTaskHook（切出后）
+end
+alt 任一 OS API 返回错误
+  OS -> OS : ★ErrorHook（同调用上下文，规范禁递归重入）
+end
+alt SC2~SC4 时间/内存保护违例或硬件异常
+  OS -> OS : ★ProtectionHook(FatalError)（返回隔离/重启/停机裁决）
+end
+EcuM -> OS : ShutdownOS
+OS -> OS : ★ShutdownHook（调度已停，善后）
+@enduml

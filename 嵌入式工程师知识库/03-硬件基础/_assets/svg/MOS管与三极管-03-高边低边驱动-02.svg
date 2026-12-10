@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="475" viewBox="0 0 1060 475">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4A78B8"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1060" height="475" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="530" y="34" text-anchor="middle" class="title">智能高边开关（Smart High-Side Switch）内部功能框图与 MCU 诊断接口</text>
+  <text x="530" y="54" text-anchor="middle" class="subtitle">单颗芯片集成 NMOS 功率管 + 电荷泵 + 电流镜采样 + 过温/过流/开路保护，是车规 BCM 负载驱动主流方案</text>
+
+  <!-- Main Panel -->
+  <rect x="24" y="72" width="1012" height="328" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- Left Side: MCU Control & Diagnostic Interface -->
+  <rect x="40" y="114" width="222" height="252" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="151" y="138" text-anchor="middle" class="label-blue">MCU（软件控制与诊断）</text>
+
+  <rect x="54" y="152" width="194" height="46" rx="8" ry="8" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="151" y="171" text-anchor="middle" class="label-blue" style="font-size:11px;">GPIO / PWM 输出</text>
+  <text x="151" y="188" text-anchor="middle" class="small-muted" style="font-size:10px;">Port 初始置 0，调功控制</text>
+
+  <rect x="54" y="212" width="194" height="58" rx="8" ry="8" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="151" y="232" text-anchor="middle" class="label-green" style="font-size:11px;">ADC 通道（读电流）</text>
+  <text x="151" y="248" text-anchor="middle" class="small-muted" style="font-size:10px;">按比例换算负载电流 I_load</text>
+  <text x="151" y="262" text-anchor="middle" class="small-muted" style="font-size:9.5px;">开路 / 过流去抖判据</text>
+
+  <rect x="54" y="284" width="194" height="66" rx="8" ry="8" fill="#FFFFFF" stroke="#D9534F" stroke-width="1.2"/>
+  <text x="151" y="303" text-anchor="middle" class="label-red" style="font-size:11px;">外部中断 / 轮询脚</text>
+  <text x="151" y="319" text-anchor="middle" class="small-muted" style="font-size:10px;">ISR 仅置位标志，任务中查 CS</text>
+  <text x="151" y="335" text-anchor="middle" class="small-muted" style="font-size:9.5px;">→ Dem 事件去抖上报 DTC</text>
+
+  <!-- Interface Wires MCU <-> Smart HSS -->
+  <!-- IN0 / IN1 -->
+  <line x1="262" y1="168" x2="380" y2="168" stroke="#4A78B8" stroke-width="2.0" marker-end="url(#arr-blue)"/>
+  <text x="320" y="160" text-anchor="middle" class="label-blue" style="font-size:10.5px;">IN0 / IN1</text>
+  <line x1="262" y1="184" x2="380" y2="184" stroke="#4A78B8" stroke-width="2.0" marker-end="url(#arr-blue)"/>
+
+  <!-- CS (Current Sense, HSS -> MCU ADC) -->
+  <line x1="386" y1="242" x2="268" y2="242" stroke="#5B9A4D" stroke-width="2.0" marker-end="url(#arr-green)"/>
+  <text x="326" y="233" text-anchor="middle" class="label-green" style="font-size:10.5px;">CS (模拟采样)</text>
+  <!-- R_IS sense resistor to GND -->
+  <circle cx="326" cy="242" r="3.4" fill="#5B9A4D"/>
+  <line x1="326" y1="242" x2="326" y2="254" stroke="#5B9A4D" stroke-width="1.5"/>
+  <rect x="304" y="254" width="44" height="18" rx="3" ry="3" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
+  <text x="326" y="266" text-anchor="middle" class="label-yellow" style="font-size:9px;">R_IS</text>
+  <line x1="326" y1="272" x2="326" y2="282" stroke="#5A6B84" stroke-width="1.4"/>
+  <line x1="318" y1="282" x2="334" y2="282" stroke="#5A6B84" stroke-width="1.6"/>
+
+  <!-- FAULT / ST (Open-Drain with Pull-up, HSS -> MCU) -->
+  <line x1="386" y1="316" x2="268" y2="316" stroke="#D9534F" stroke-width="2.0" marker-end="url(#arr-red)"/>
+  <text x="326" y="332" text-anchor="middle" class="label-red" style="font-size:10.5px;">FAULT/ST (OD)</text>
+  <!-- Pull-up resistor to 3.3V on FAULT -->
+  <circle cx="300" cy="316" r="3.4" fill="#D9534F"/>
+  <line x1="300" y1="316" x2="300" y2="305" stroke="#D9534F" stroke-width="1.4"/>
+  <rect x="282" y="287" width="36" height="18" rx="3" ry="3" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.1"/>
+  <text x="300" y="299" text-anchor="middle" class="label-red" style="font-size:8.5px;">上拉</text>
+
+  <!-- Center: Smart High-Side Switch IC Box -->
+  <!-- KL30 Supply entering top of IC -->
+  <rect x="498" y="82" width="116" height="24" rx="6" ry="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+  <text x="556" y="98" text-anchor="middle" class="label-orange">+12 V (KL30 / VBB)</text>
+  <line x1="556" y1="106" x2="556" y2="122" stroke="#E07B39" stroke-width="2.6" marker-end="url(#arr-orange)"/>
+
+  <rect x="386" y="126" width="340" height="240" rx="12" ry="12" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="2.0"/>
+  <rect x="406" y="136" width="300" height="24" rx="12" ry="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.2"/>
+  <text x="556" y="152" text-anchor="middle" class="label-purple">智能高边开关 IC（如 BTS / VNQ 多通道系列）</text>
+
+  <!-- Internal Blocks inside Smart HSS -->
+  <!-- Charge Pump + NMOS CH0/CH1 -->
+  <rect x="404" y="172" width="150" height="58" rx="8" ry="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+  <text x="479" y="192" text-anchor="middle" class="label-orange" style="font-size:11.5px;">NMOS + 内部电荷泵</text>
+  <text x="479" y="209" text-anchor="middle" class="small-muted" style="font-size:10px;">抬升 V_GS 驱动高边 NMOS</text>
+  <text x="479" y="223" text-anchor="middle" class="small-muted" style="font-size:9.5px;">极低 R_DS(on) (10~100 mΩ)</text>
+
+  <!-- Active Clamp -->
+  <rect x="566" y="172" width="144" height="58" rx="8" ry="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+  <text x="638" y="192" text-anchor="middle" class="label-yellow" style="font-size:11.5px;">主动感性钳位</text>
+  <text x="638" y="209" text-anchor="middle" class="small-muted" style="font-size:10px;">关断继电器/电磁阀时</text>
+  <text x="638" y="223" text-anchor="middle" class="small-muted" style="font-size:9.5px;">内部吸收退磁反电动势</text>
+
+  <!-- Current Sense Mirror -->
+  <rect x="404" y="242" width="150" height="52" rx="8" ry="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+  <text x="479" y="262" text-anchor="middle" class="label-green" style="font-size:11.5px;">比例电流镜（k_ILIS）</text>
+  <text x="479" y="279" text-anchor="middle" class="small-muted" style="font-size:10px;">按比例输出 I_CS 经 R_IS 转电压</text>
+
+  <!-- Protection & Diagnosis Logic -->
+  <rect x="566" y="242" width="144" height="52" rx="8" ry="8" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.4"/>
+  <text x="638" y="262" text-anchor="middle" class="label-red" style="font-size:11.5px;">过流 / 过温 / 开路</text>
+  <text x="638" y="279" text-anchor="middle" class="small-muted" style="font-size:10px;">限流关断 / 自动重试逻辑</text>
+
+  <!-- Logic & Fault Multiplexer bar -->
+  <rect x="404" y="306" width="306" height="44" rx="8" ry="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.3"/>
+  <text x="557" y="325" text-anchor="middle" class="label-blue" style="font-size:11px;">控制与诊断状态机（过载锁存 / 抛负载保护 / 睡眠低漏电）</text>
+  <text x="557" y="341" text-anchor="middle" class="small-muted" style="font-size:10px;">AEC-Q100 车规认证 · 工作结温 −40 ~ 125°C+</text>
+
+  <!-- Right Side: Output Channels -> Loads -> GND -->
+  <!-- OUT0 -->
+  <line x1="726" y1="196" x2="796" y2="196" stroke="#E07B39" stroke-width="2.4" marker-end="url(#arr-orange)"/>
+  <text x="760" y="187" text-anchor="middle" class="label-orange" style="font-size:11px;">OUT0</text>
+  <rect x="802" y="170" width="128" height="52" rx="8" ry="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+  <text x="866" y="191" text-anchor="middle" class="label-yellow">负载 0（车灯）</text>
+  <text x="866" y="208" text-anchor="middle" class="small-muted" style="font-size:10px;">冷丝冲击需去抖</text>
+  <line x1="930" y1="196" x2="964" y2="196" stroke="#5A6B84" stroke-width="2.0"/>
+
+  <!-- OUT1 -->
+  <line x1="726" y1="286" x2="796" y2="286" stroke="#E07B39" stroke-width="2.4" marker-end="url(#arr-orange)"/>
+  <text x="760" y="277" text-anchor="middle" class="label-orange" style="font-size:11px;">OUT1</text>
+  <rect x="802" y="260" width="128" height="52" rx="8" ry="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <text x="866" y="281" text-anchor="middle" class="label-blue">负载 1（加热/阀）</text>
+  <text x="866" y="298" text-anchor="middle" class="small-muted" style="font-size:10px;">退磁窗 t_DEMAG</text>
+  <line x1="930" y1="286" x2="964" y2="286" stroke="#5A6B84" stroke-width="2.0"/>
+
+  <!-- Shared Chassis Ground bar on far right -->
+  <line x1="964" y1="196" x2="964" y2="334" stroke="#5A6B84" stroke-width="2.2"/>
+  <line x1="948" y1="334" x2="980" y2="334" stroke="#5A6B84" stroke-width="2.2"/>
+  <line x1="953" y1="340" x2="975" y2="340" stroke="#5A6B84" stroke-width="1.7"/>
+  <line x1="958" y1="346" x2="970" y2="346" stroke="#5A6B84" stroke-width="1.4"/>
+  <text x="964" y="362" text-anchor="middle" class="small-muted" style="font-size:10px;">车身 GND</text>
+
+  <!-- Bottom Summary Bar -->
+  <rect x="24" y="412" width="1012" height="48" rx="10" ry="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.3"/>
+  <text x="530" y="433" text-anchor="middle" class="label-yellow">软件诊断三要点：① FAULT 为开漏低有效必须外接上拉；② 灯负载冷丝过流须加 10~50 ms 去抖；③ 感性负载须待退磁 t_DEMAG 后再读开路</text>
+  <text x="530" y="451" text-anchor="middle" class="small">故障闭环策略：FAULT 拉低触发中断 → 任务读 CS 判别开路/过流/过温 → 关通道并按 Dem 策略延时重试 N 次或锁定上报 DTC</text>
+</svg>

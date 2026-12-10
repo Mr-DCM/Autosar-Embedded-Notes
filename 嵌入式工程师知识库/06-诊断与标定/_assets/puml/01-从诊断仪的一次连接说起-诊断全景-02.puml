@@ -1,0 +1,16 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title UDS / Dcm / Dem 与诊断数据库的分工关系
+top to bottom direction
+
+rectangle "诊断仪" as TESTER <<blue>>
+rectangle "Dcm\n（话务员：接电话、查分机、转接）" as DCM <<green>>
+rectangle "应用 SWC / CDD\n（内容提供者：版本号、标定值、控制例程）" as APP <<orange>>
+rectangle "Dem\n（内容提供者：故障账本）" as DEM <<purple>>
+rectangle "诊断数据库 CDD/ODX\n（电话簿：DID/例程/会话权限都登记在册）" as DB <<yellow>>
+
+TESTER --> DCM : UDS 报文（普通话）
+DCM --> APP : 22/2E/31 转接
+DCM --> DEM : 19/14 转接（读/清故障）
+DCM ..> DB : 配置期对照（权限与映射）
+@enduml

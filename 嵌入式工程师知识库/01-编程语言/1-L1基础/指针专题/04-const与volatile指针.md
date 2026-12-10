@@ -31,7 +31,7 @@ volatile 告诉编译器：每次访问都必须真的读写内存，不许缓�
 
 1. **内存映射 I/O（MMIO, Memory-Mapped I/O）**：状态寄存器轮询，读一次可能不够，硬件随时变；
 2. **ISR 与任务共享变量**：主循环 `while (!flag);` 中的 flag 若非 volatile，编译器把读提升到循环外——死循环；
-3. **信号/DMA 等异步修改者**：longjmp、信号处理器、DMA 搬运会"绕过"编译器视野改内存。
+3. **信号/DMA 等编译期不可见路径**：DMA 搬运、信号处理器会"绕过"编译器视野改内存；另外 ISO C99 §7.13.2.1 规定在 `setjmp`/`longjmp` 之间被修改的非 `volatile` 自动局部变量必须加 `volatile`，以防寄存器回滚导致值不确定。
 
 ### 4. const volatile 并存：只读状态寄存器
 
@@ -41,31 +41,7 @@ volatile 告诉编译器：每次访问都必须真的读写内存，不许缓�
 
 volatile **不保证原子性**（读-改-写仍是多指令）、**不是互斥锁**、**不是内存屏障**（多核/DMA 场景还需 DMB/缓存维护）。它只管"每次都真的访问内存"。
 
-```plantuml
-@startuml
-title 这份数据该不该加 volatile
-skinparam defaultFontName "Microsoft YaHei"
-start
-:评估变量的真实读写者;
-if (是外设寄存器映射?) then (是)
-  if (软件会写它?) then (是，控制寄存器)
-    :volatile T*;
-  else (否，状态寄存器)
-    :const volatile T*;
-  endif
-else (普通 RAM 变量)
-  if (ISR/DMA/另一核会在编译器视野外改它?) then (是)
-    :变量声明为 volatile;
-    note right
-      典型：任务与 ISR 共享的 rxPending 标志
-    end note
-  else (否)
-    :不加，滥用 volatile 会白白阻止优化;
-  endif
-endif
-stop
-@enduml
-```
+![这份数据该不该加 volatile](../../_assets/svg/指针专题-04-const与volatile指针-01.svg)
 
 ## 代码示例
 
@@ -140,7 +116,7 @@ void App_Task_10ms(void)        /* 周期任务 */
 
 uint32 Mcu_GetSiliconVersion(void)
 {
-    return MCU_VERSION_REG;   /* 写它=UB，读它不能被合并/删除 -> 两个限定词都要 */
+    return MCU_VERSION_REG;   /* 通过 const 左值写入会编译报错（强转去 const 后写只读段才为 UB），读则不能被合并/删除 */
 }
 ```
 
@@ -161,7 +137,7 @@ void Demo(void)
 {
     const char *ok = "UDS";    /* 字面量在 rodata(只读段)，类型上就只读 */
     char *bad = "UDS";         /* 隐患：类型丢掉只读属性，改它就 Trap */
-    /* bad[0] = 'X';  -> TC377 上写只读段直接 Trap / S32K 开 MPU 后 fault */
+    /* bad[0] = 'X';  -> TC377 上写只读段直接 Trap；S32K 上 .rodata 位于 Flash，即使未开 MPU 写 Flash 也会触发 BusFault/HardFault（S32K1xx 使用总线 System MPU） */
     (void)ok;
     (void)bad;
 }
@@ -192,12 +168,12 @@ void Demo(void)
 答：不。它只保证"每次访问都真的发生"，不保证访问不可分割。多字节读、读-改-写都需要关中断/原子指令/互锁指令保护。
 
 **Q5：const 修饰函数指针参数有什么用？和 MISRA 什么关系？**
-答：它是只读契约，防止函数内误改输入缓冲，也让调用方放心传唯一副本；MISRA C:2012 规则 8.13（指针形参应指向 const 限定类型）就是把它落成强制检查。
+答：它是只读契约，防止函数内误改输入缓冲，也让调用方放心传唯一副本；MISRA C:2012 规则 8.13（Advisory 建议级：指针形参若不修改指向对象，应指向 const 限定类型）就是为此而设。
 
 **Q6：为什么 `char *p = "hello"; p[0]='H';` 会崩溃？怎么改？**
-答：字符串字面量存于只读段（rodata），通过非 const 指针去写触发写保护 Trap/fault。要可修改就用数组：`char p[] = "hello";`（拷贝到栈/可写内存）。
+答：字符串字面量存于只读段（rodata/Flash），通过非 const 指针去写属于未定义行为，在 TC377 上会触发写保护 Trap，在 S32K 上即使未启用 MPU 写 Flash 也会触发 BusFault/HardFault。要可修改就用数组：`char p[] = "hello";`（拷贝到栈/可写内存）。
 
 ## 延伸
 
 - [寄存器编程](../../2-L2进阶/寄存器编程/README.md)：结构体映射寄存器、读写时序与内存屏障的工程化做法。
-- [代码规范与MISRA-C](../../2-L2进阶/代码规范与MISRA-C/README.md)：规则 8.13、11.4 等限定符相关条目的合规改写案例。
+- [代码规范与MISRA-C](../../2-L2进阶/代码规范与MISRA-C/README.md)：规则 8.13、11.8（移除 `const`/`volatile` 限定符）等相关条目的合规改写案例。

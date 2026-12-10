@@ -1,0 +1,19 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title FTFC 命令执行握手（概念时序）
+
+participant "软件/驱动" as SW <<blue>>
+participant "FCCOB 寄存器组" as FCOB <<orange>>
+participant "FTFC 执行单元" as HW <<green>>
+
+SW -> FCOB : 写入命令码 + 地址 + 数据\n(按 RM 命令格式)
+SW -> HW : 写 1 清 CCIF（w1c 触发命令开始）
+HW --> SW : CCIF = 0（忙）
+HW -> HW : 执行擦除/编程\n(期间 Flash 读通路被占)
+HW --> SW : 置 CCIF = 1（完成）
+alt 无错误
+  SW -> SW : 读回/继续后续操作
+else ACCERR/FPVIOL 置位
+  SW -> SW : 读错误标志并按类型处理
+end
+@enduml

@@ -1,0 +1,15 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 查 SWS 三步法：从现象到原文
+start
+:从问题提炼关键词\n（API 名 / 参数名 / 行为关键词）;
+if (知道 API 或参数名?) then (是)
+  :第一步：SWS 附录或 PDF 索引\n直接跳 API / 配置项条目;
+else (否，只有现象)
+  :第一步：功能概述 + 目录扫描\n定位「关键机制」章节;
+endif
+:第二步：读条目正文\n注意 [SWS_xxx_00xxx] 编号与返回值表;
+:第三步：顺藤摸瓜\n引用配置项 → 翻配置规范\n引用需求 → 翻 RS;
+:把编号 + 章节记进工单 / 评审意见;
+stop
+@enduml

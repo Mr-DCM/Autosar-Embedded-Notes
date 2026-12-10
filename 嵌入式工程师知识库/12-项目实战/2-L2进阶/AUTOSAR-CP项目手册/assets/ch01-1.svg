@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1660" height="1210" viewBox="0 0 1660 1210" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#5A6B84"/></marker></defs>
+<rect x="0" y="0" width="1660" height="1210" fill="#FFFFFF"/>
+<text x="830" y="28" text-anchor="middle" font-size="24" font-weight="bold" fill="#1F3A5F">AUTOSAR CP 分层架构（应用层 · RTE · BSW 三层 + 硬件）</text>
+<rect x="40" y="44" width="1480" height="112" rx="10" fill="#F5F8FC" stroke="#B9C6DA" stroke-width="1.5"/>
+<text x="56" y="70" font-size="18" font-weight="bold" fill="#2F4B6E">应用层（ASW）</text>
+<rect x="70" y="78" width="1420" height="66" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+<text x="780" y="102" text-anchor="middle" font-size="18" font-weight="bold" fill="#3F6F35">应用 SWC 与接口</text>
+<text x="780" y="131" text-anchor="middle" font-size="16" fill="#4A6B3F">Composition 组合 · Runnable 实体 · Port 端口（S/R 信号接口 · C/S 服务接口）</text>
+<rect x="40" y="202" width="1480" height="104" rx="10" fill="#F5F8FC" stroke="#B9C6DA" stroke-width="1.5"/>
+<text x="56" y="228" font-size="18" font-weight="bold" fill="#2F4B6E">RTE 运行时环境</text>
+<rect x="70" y="234" width="1420" height="64" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+<text x="780" y="257" text-anchor="middle" font-size="18" font-weight="bold" fill="#3F6F35">VFB（虚拟功能总线）的 ECU 本地实现</text>
+<text x="780" y="286" text-anchor="middle" font-size="16" fill="#4A6B3F">Port 接口转接 · Runnable→Task 调度 · 由工具链生成代码</text>
+<rect x="40" y="352" width="1480" height="162" rx="10" fill="#F5F8FC" stroke="#B9C6DA" stroke-width="1.5"/>
+<text x="56" y="378" font-size="18" font-weight="bold" fill="#2F4B6E">BSW 服务层（Services）</text>
+<rect x="70" y="392" width="450" height="106" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+<text x="295" y="422" text-anchor="middle" font-size="18" font-weight="bold" fill="#B3541E">通信服务</text>
+<text x="295" y="451" text-anchor="middle" font-size="16" fill="#7A4A22">Com · PduR · CanTp · CanNm</text>
+<text x="295" y="478" text-anchor="middle" font-size="16" fill="#7A4A22">CanSM · Xcp（标定测量）</text>
+<rect x="540" y="392" width="450" height="106" rx="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+<text x="765" y="422" text-anchor="middle" font-size="18" font-weight="bold" fill="#5B3E96">NvM 非易失数据管理</text>
+<text x="765" y="451" text-anchor="middle" font-size="16" fill="#52416E">RAM 镜像 · CRC 校验</text>
+<text x="765" y="478" text-anchor="middle" font-size="16" fill="#52416E">上下电同步（ReadAll / WriteAll）</text>
+<rect x="1010" y="392" width="470" height="106" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+<text x="1245" y="422" text-anchor="middle" font-size="18" font-weight="bold" fill="#3F6F35">系统与诊断服务</text>
+<text x="1245" y="451" text-anchor="middle" font-size="16" fill="#4A6B3F">Os · EcuM · BswM · ComM · WdgM · Det</text>
+<text x="1245" y="478" text-anchor="middle" font-size="16" fill="#4A6B3F">Dcm · Dem · FiM（诊断）</text>
+<rect x="40" y="562" width="1480" height="126" rx="10" fill="#F5F8FC" stroke="#B9C6DA" stroke-width="1.5"/>
+<text x="56" y="588" font-size="18" font-weight="bold" fill="#2F4B6E">ECU 抽象层（ECU Abstraction）</text>
+<rect x="70" y="604" width="450" height="76" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+<text x="295" y="633" text-anchor="middle" font-size="18" font-weight="bold" fill="#B3541E">通信抽象</text>
+<text x="295" y="662" text-anchor="middle" font-size="16" fill="#7A4A22">CanIf · CanTrcv · LinIf</text>
+<rect x="540" y="604" width="450" height="76" rx="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+<text x="765" y="633" text-anchor="middle" font-size="18" font-weight="bold" fill="#5B3E96">存储抽象</text>
+<text x="765" y="662" text-anchor="middle" font-size="16" fill="#52416E">MemIf · Fee / Ea</text>
+<rect x="1010" y="604" width="470" height="76" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+<text x="1245" y="633" text-anchor="middle" font-size="18" font-weight="bold" fill="#3F6F35">IO 与看门狗抽象</text>
+<text x="1245" y="662" text-anchor="middle" font-size="16" fill="#4A6B3F">IoHwAb · WdgIf</text>
+<rect x="40" y="742" width="1480" height="138" rx="10" fill="#F5F8FC" stroke="#B9C6DA" stroke-width="1.5"/>
+<text x="56" y="768" font-size="18" font-weight="bold" fill="#2F4B6E">MCAL 微控制器抽象层</text>
+<rect x="70" y="786" width="450" height="86" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+<text x="295" y="820" text-anchor="middle" font-size="18" font-weight="bold" fill="#B3541E">通信驱动</text>
+<text x="295" y="849" text-anchor="middle" font-size="16" fill="#7A4A22">Can · Lin（控制器寄存器级）</text>
+<rect x="540" y="786" width="450" height="86" rx="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+<text x="765" y="820" text-anchor="middle" font-size="18" font-weight="bold" fill="#5B3E96">存储驱动</text>
+<text x="765" y="849" text-anchor="middle" font-size="16" fill="#52416E">Fls · Eep</text>
+<rect x="1010" y="786" width="470" height="86" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+<text x="1245" y="806" text-anchor="middle" font-size="18" font-weight="bold" fill="#3F6F35">MCU 与 IO 驱动</text>
+<text x="1245" y="835" text-anchor="middle" font-size="16" fill="#4A6B3F">Mcu · Port · Dio · Adc · Pwm</text>
+<text x="1245" y="862" text-anchor="middle" font-size="16" fill="#4A6B3F">Gpt · Spi · Icu</text>
+<rect x="40" y="934" width="1480" height="148" rx="10" fill="#EFF1F4" stroke="#9AA7B8" stroke-width="1.5"/>
+<text x="56" y="960" font-size="18" font-weight="bold" fill="#4A5A72">硬件（MCU）</text>
+<rect x="70" y="980" width="450" height="94" rx="8" fill="#E3E3E3" stroke="#808080" stroke-width="1.6"/>
+<text x="295" y="1018" text-anchor="middle" font-size="18" font-weight="bold" fill="#4D4D4D">总线控制器</text>
+<text x="295" y="1047" text-anchor="middle" font-size="16" fill="#5C5C5C">CAN / LIN 控制器 · 收发器</text>
+<rect x="540" y="980" width="450" height="94" rx="8" fill="#E3E3E3" stroke="#808080" stroke-width="1.6"/>
+<text x="765" y="1018" text-anchor="middle" font-size="18" font-weight="bold" fill="#4D4D4D">存储介质</text>
+<text x="765" y="1047" text-anchor="middle" font-size="16" fill="#5C5C5C">片上 Flash / EEPROM</text>
+<rect x="1010" y="980" width="470" height="94" rx="8" fill="#E3E3E3" stroke="#808080" stroke-width="1.6"/>
+<text x="1245" y="1004" text-anchor="middle" font-size="18" font-weight="bold" fill="#4D4D4D">内核与外设</text>
+<text x="1245" y="1033" text-anchor="middle" font-size="16" fill="#5C5C5C">CPU 核 · 定时器 · IO</text>
+<text x="1245" y="1060" text-anchor="middle" font-size="16" fill="#5C5C5C">看门狗</text>
+<rect x="1550" y="340" width="95" height="420" rx="8" fill="#FFF9E6" stroke="#5B9A4D" stroke-width="1.6" stroke-dasharray="7,4"/>
+<text x="1597" y="514" text-anchor="middle" font-size="18" font-weight="bold" fill="#3F6F35">CDD</text>
+<text x="1597" y="543" text-anchor="middle" font-size="14" fill="#6E7A5E">复杂驱动</text>
+<text x="1597" y="570" text-anchor="middle" font-size="16" fill="#6E7A5E">非标准</text>
+<text x="1597" y="597" text-anchor="middle" font-size="14" fill="#6E7A5E">绕过分层</text>
+<rect x="40" y="1098" width="1480" height="56" fill="#FAFBFD" stroke="#C9D4E4" stroke-width="1.4"/>
+<text x="60" y="1134" text-anchor="start" font-size="16" fill="#4A5A72">换芯片只需替换 MCAL 列；同列上下层接口标准化</text>
+<polyline points="780,156 780,198" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="796" y="182" text-anchor="start" font-size="16" fill="#3D4E66">Port 调用（Rte_Write / Rte_Read / Rte_Call）</text>
+<polyline points="295,306 295,348" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="309" y="332" text-anchor="start" font-size="16" fill="#3D4E66">S/R · C/S 服务接口</text>
+<polyline points="780,306 780,348" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="794" y="332" text-anchor="start" font-size="16" fill="#3D4E66">块读写服务</text>
+<polyline points="1245,306 1245,348" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="1259" y="332" text-anchor="start" font-size="16" fill="#3D4E66">调度 · 模式 · 心跳</text>
+<polyline points="295,514 295,558" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="309" y="542" text-anchor="start" font-size="16" fill="#3D4E66">I-PDU</text>
+<polyline points="780,514 780,558" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="794" y="542" text-anchor="start" font-size="16" fill="#3D4E66">逻辑块读写</text>
+<polyline points="1245,514 1245,558" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="1259" y="542" text-anchor="start" font-size="16" fill="#3D4E66">模式 · 监督 · IO</text>
+<polyline points="295,688 295,738" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="309" y="718" text-anchor="start" font-size="16" fill="#3D4E66">L-PDU</text>
+<polyline points="780,688 780,738" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="794" y="718" text-anchor="start" font-size="16" fill="#3D4E66">扇区读写</text>
+<polyline points="1245,688 1245,738" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="1259" y="718" text-anchor="start" font-size="16" fill="#3D4E66">通道 / 电平</text>
+<polyline points="295,872 295,930" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="309" y="906" text-anchor="start" font-size="16" fill="#3D4E66">寄存器 / 中断</text>
+<polyline points="780,872 780,930" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="794" y="906" text-anchor="start" font-size="16" fill="#3D4E66">寄存器</text>
+<polyline points="1245,872 1245,930" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="1259" y="906" text-anchor="start" font-size="16" fill="#3D4E66">寄存器 / 中断</text>
+<polyline points="1545,99 1597,99 1597,336" fill="none" stroke="#8A76B8" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ah)"/>
+<text x="1480" y="88" text-anchor="start" font-size="16" fill="#3D4E66">C 接口</text>
+<polyline points="1597,760 1597,1030 1550,1030" fill="none" stroke="#8A76B8" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ah)"/>
+</svg>

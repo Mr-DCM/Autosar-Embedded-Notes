@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1368" height="684" viewBox="0 0 1368 684" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444444"/></marker></defs>
+<rect x="0" y="0" width="1368" height="684" fill="#FFFFFF"/>
+<text x="519" y="30" text-anchor="middle" font-size="21.9" fill="#1F3A5F" font-weight="bold">诊断 0x28 服务通信控制场景</text>
+<text x="519" y="59" text-anchor="middle" font-size="16.4" fill="#666666">Dcm 解析请求，BswM 按静态规则把应用报文与 NM 报文分到两条独立支路</text>
+<rect x="45" y="205" width="319" height="174" rx="6" fill="#F2F2F2" stroke="#999999" stroke-width="1.4"/>
+<text x="205" y="254" text-anchor="middle" font-size="16.4" fill="#4D4D4D" font-weight="bold">① 诊断仪 → Dcm</text>
+<text x="205" y="276" text-anchor="middle" font-size="14.6" fill="#4D4D4D">0x28 CommunicationControl</text>
+<text x="205" y="297" text-anchor="middle" font-size="14.6" fill="#4D4D4D">subfunction：Rx/Tx 控制</text>
+<text x="205" y="317" text-anchor="middle" font-size="14.6" fill="#4D4D4D">communicationType：</text>
+<text x="205" y="338" text-anchor="middle" font-size="14.6" fill="#4D4D4D">normal / NM / both</text>
+<rect x="387" y="205" width="304" height="174" rx="6" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+<text x="539" y="254" text-anchor="middle" font-size="16.4" fill="#5B3E96" font-weight="bold">② BswM 规则分发</text>
+<text x="539" y="276" text-anchor="middle" font-size="14.6" fill="#5B3E96">User_DcmComModeRequest</text>
+<text x="539" y="297" text-anchor="middle" font-size="14.6" fill="#5B3E96">按 Expression 命中模式</text>
+<text x="539" y="317" text-anchor="middle" font-size="14.6" fill="#5B3E96">应用支路与 NM 支路独立</text>
+<text x="539" y="338" text-anchor="middle" font-size="14.6" fill="#5B3E96">只有对应模式才执行动作</text>
+<line x1="364" y1="292" x2="387" y2="292" fill="none" stroke="#444444" stroke-width="2.8" marker-end="url(#arrow)"/>
+<rect x="843" y="110" width="478" height="174" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="1083" y="159" text-anchor="middle" font-size="16.4" fill="#3F6F35" font-weight="bold">应用报文支路</text>
+<text x="1083" y="181" text-anchor="middle" font-size="14.6" fill="#3F6F35">Com_SetIpduGroup</text>
+<text x="1083" y="202" text-anchor="middle" font-size="14.6" fill="#3F6F35">控制 normal communication messages</text>
+<text x="1083" y="222" text-anchor="middle" font-size="14.6" fill="#3F6F35">只改变应用 I-PDU Group 的收 / 发</text>
+<text x="1083" y="243" text-anchor="middle" font-size="14.6" fill="#3F6F35">不应顺带改变 NM 支路</text>
+<rect x="843" y="380" width="478" height="174" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="1083" y="429" text-anchor="middle" font-size="16.4" fill="#2F4B6E" font-weight="bold">NM 报文支路</text>
+<text x="1083" y="451" text-anchor="middle" font-size="14.6" fill="#2F4B6E">CanNm_DisableCommunication</text>
+<text x="1083" y="471" text-anchor="middle" font-size="14.6" fill="#2F4B6E">CanNm_EnableCommunication</text>
+<text x="1083" y="492" text-anchor="middle" font-size="14.6" fill="#2F4B6E">只控制 NM 报文发送</text>
+<text x="1083" y="513" text-anchor="middle" font-size="14.6" fill="#2F4B6E">网络请求状态保持不变</text>
+<polyline points="691,254 767,254 767,197 843,197" fill="none" stroke="#3F6F35" stroke-width="2.8" marker-end="url(#arrow)"/>
+<polyline points="691,330 767,330 767,467 843,467" fill="none" stroke="#2F4B6E" stroke-width="2.8" marker-end="url(#arrow)"/>
+<text x="767" y="163" text-anchor="middle" font-size="16.4" fill="#3F6F35" font-weight="bold">normal</text>
+<text x="767" y="494" text-anchor="middle" font-size="16.4" fill="#2F4B6E" font-weight="bold">NM</text>
+<rect x="45" y="596" width="1276" height="57" rx="6" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+<text x="684" y="620" text-anchor="middle" font-size="16.4" fill="#8A6100" font-weight="bold">禁用发送：在下一次 CanNm_MainFunction 内生效；诊断结束后 Enable 恢复 NM 发送。</text>
+<text x="684" y="642" text-anchor="middle" font-size="16.4" fill="#8A6100">28 00 01 只使能应用报文时，NM 支路不应被误触发。</text>
+</svg>

@@ -9,22 +9,7 @@
 
 车规 MCU 市场长期由五家把持主力份额（另有 Microchip/国产新势力在长尾跟进）：
 
-```plantuml
-@startuml
-title 车规 MCU 五大阵营：功能域 × 架构路线
-skinparam defaultFontName "Microsoft YaHei"
-rectangle "英飞凌 Infineon" as IFX
-rectangle "恩智浦 NXP" as NXP
-rectangle "瑞萨 Renesas" as RNS
-rectangle "意法 ST" as ST
-rectangle "德州仪器 TI" as TI
-IFX : AURIX TC3xx/TC4xx\nTriCore 自研内核\n动力/底盘/车身 高安阵地
-NXP : S32K1/K3 (Cortex-M)\nS32G (网关域控)\n车身/网关/三电 长尾最广
-RNS : RH850 F1x/P1x/G3x…\nV850E2M 自研内核\n车身/底盘 日系存量最大
-ST : SPC56/58 (Power Arch)\nStellar 新平台\n动力/车身 欧系存量
-TI : AM263x (Cortex-R5F)\nHercules TMS570 存量\nC2000 电机专用\n三电/工业跨界
-@enduml
-```
+![车规 MCU 五大阵营：功能域 × 架构路线](../../_assets/svg/芯片行业版图-01-MCU与实时处理器-01.svg)
 
 两条路线一眼看清：**非 ARM/独立架构阵营**（TriCore/V850 自研；PowerPC e200 为 Power Architecture 授权内核，源自 Freescale 体系——共同点是架构独立、生态封闭、认证材料厚）与 **ARM 授权阵营**（Cortex-M/R——工具链通用、各家差异在外设与安全岛）。你从 S32K 迁 TC377 是跨路线，迁 AM263x 是同路线换核型。
 
@@ -32,7 +17,7 @@ TI : AM263x (Cortex-R5F)\nHercules TMS570 存量\nC2000 电机专用\n三电/工
 
 | 阵营 | 内核 | 多核形态 | 安全机制 | 安全引擎 | 典型功能域 | 工具链/生态 |
 |---|---|---|---|---|---|---|
-| AURIX TC3xx | TriCore TC1.6P | 三核（TC39x 六核） | 锁步核 + SMU | HSM（独立核） | 动力/底盘/高安车身 | TASKING/GHS/HighTec + iLLD + MCAL |
+| AURIX TC3xx | TriCore TC1.6.2P | 3 逻辑核+2 校验核（TC37x）；6 逻辑核+4 校验核（TC39x） | 锁步核 + SMU | HSM（独立核） | 动力/底盘/高安车身 | TASKING/GHS/HighTec + iLLD + MCAL |
 | S32K1xx | Cortex-M4F | 单核 | ECC 为主，无锁步 | CSEc（SHE 级） | 车身/座舱周边/三电入门 | S32DS + arm-none-eabi GCC + SDK/RTD |
 | S32K3xx | Cortex-M7 | 单核/双核锁步（按料号） | 锁步（按料号） | HSE（独立安全核） | 车身/底盘/三电 | S32DS + RTD + Real-Time Boot |
 | RH850 | V850E2M | 单核~多核，部分子族锁步 | 锁步（按子族） | ICU-M（按子族） | 车身/底盘/动力，日系大本营 | CS+/GHS/IAR + Renesas MCAL |
@@ -61,7 +46,7 @@ TI : AM263x (Cortex-R5F)\nHercules TMS570 存量\nC2000 电机专用\n三电/工
 |---|---|---|---|---|---|
 | 中断上下文 | CSA（硬件上下文区） | NVIC 自动压栈 | 硬件栈 + 寄存器bank | 软件压栈（e200） | R5F bank 模式切换 |
 | 异常叫法 | Trap（TIN 分类） | HardFault/BusFault… | FE/异常 | Machine Check/异常 | Abort（Data/Prefetch） |
-| Flash 管理 | DMU（PFlash/DFlash） | FTFC（K1）/ DFlash（K3） | FFAQ/Code Flash | DFLASH/Code Flash | OSPI/Flash 控制器 |
+| Flash 管理 | DMU（PFlash/DFlash） | FTFC（K1）/ C40 Flash（K3） | FFAQ/Code Flash | DFLASH/Code Flash | OSPI/Flash 控制器 |
 | 定时器 | GTM（TOM/ATOM） | FTM（K1）/ eMIOS（K3） | TAUB/TAUD | eMIOS 同源 | RTI + EPWM（电机向） |
 | 看门狗体系 | WDT + SMU | WDOG/EWM | WDTA + 安全监控 | SWT + RGM | ESM + RTI WDT |
 | AUTOSAR MCAL | Infineon MCAL（AURIX 包） | NXP MCAL（RTD 体系） | Renesas MCAL | ST MCAL | TI 合作方提供 |
@@ -112,4 +97,4 @@ TI : AM263x (Cortex-R5F)\nHercules TMS570 存量\nC2000 电机专用\n三电/工
 
 ---
 
-维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图用 PlantUML 内嵌正文，规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。
+维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图统一以静态 SVG 存于本区 `_assets/svg/`（PlantUML 源码存 `_assets/puml/`），规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。

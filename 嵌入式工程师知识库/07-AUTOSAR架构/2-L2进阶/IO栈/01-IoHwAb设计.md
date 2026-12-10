@@ -7,22 +7,7 @@
 
 ### IoHwAb 桥接位置（component）
 
-```plantuml
-@startuml
-title 一例走查：应用读冷却液温度
-skinparam defaultFontName "Microsoft YaHei"
-[应用SWC\nTempMonitor] as SWC
-[RTE] as RTE
-[IoHwAb\nTempSensor_Ch] as IOH
-[Adc(MCAL)] as ADC
-[EVADC/GPIO分压] as HW
-SWC --> RTE : Rte_Read_..\nCoolantTemp()
-RTE --> IOH : 调 IoHwAb 通道接口
-IOH --> IOH : 物理值换算\n（ADC码值→电压→℃）
-IOH --> ADC : Adc_ReadGroup()\n（或缓冲组周期采样）
-ADC --> HW : 通道采样
-@enduml
-```
+![一例走查：应用读冷却液温度](../../_assets/svg/IO栈-01-IoHwAb设计-01.svg)
 
 数据的三段变形：**硬件给出电压 → MCAL 给出码值（0~4095）→ IoHwAb 给出物理值（-40~150℃）**。应用 SWC 从头到尾不碰码值——这是分层架构在 IO 方向的落点（总论见 [分层架构](../../1-L1基础/架构总览/01-分层架构.md)，驱动侧视角见 [寄存器到 IoHwAb 分层](../../../04-MCAL与外设驱动/1-L1基础/驱动分层思想/01-寄存器到IoHwAb分层.md)）。
 
@@ -36,6 +21,10 @@ ADC --> HW : 通道采样
 ```
 
 三个工程细节藏在公式外：**开路/短路检测**（V<0.5V 或 >4.5V → 报传感器故障，不是外推到 -400℃）；**非线性传感器查表**（NTC 温度/油门踏板常是 R-T 表，码值→电阻→查表插值）；**滤波**（一阶低通/滑动平均去毛刺，放 IoHwAb 里让所有应用共享一份滤波后的值）。
+
+![NTC 温度采集与故障联动软件数据流](../../../12-项目实战/2-L2进阶/AUTOSAR-CP项目手册/assets/ch14-1.svg)
+
+> 图：量产 NTC 从 RxManager 采样、ADCtoPhyVar 查表滤波到 FltHdlr 联动判定与 ErrDebounce 100 周期防抖的工程数据流（来源：[《AutoSAR CP开发学习资料》第14章](../../../../AutoSAR%20CP开发学习资料_2026_12_04.html#第-14-章-传感器与执行器应用设计)）
 
 ### 生成 vs 手写的选择
 

@@ -5,25 +5,7 @@
 
 ## 原理/套路
 
-```plantuml
-@startuml
-skinparam activityShape octagon
-start
-:被测模块有动态内存 /\nmalloc/new、回调依赖、\n复杂调用契约?;
-if (需要抓内存泄漏?) then (是)
-  :用 CppUTest:\n重载 operator new / malloc 宏替换\n每次用例后自动比对;
-  if (检测到泄漏/野释放?) then (是)
-    :用例失败并打印分配点\n(文件:行号,需定义\nUT_MEMORY_LEAK_REPORT 宏);
-  endif
-else (否)
-  :Unity 足矣\n(更轻、更纯 C);
-endif
-:依赖注入改造:\n回调指针/操作表结构体\n作为参数传入而非全局;
-:CppUMock 打桩:\nmock().expectOne("CanIf_Transmit")\n .withReturnValue(E_OK);
-:边界值/等价类用例落地;
-stop
-@enduml
-```
+![CppUTest 内存泄漏检测与 CppUMock 测试流程](../../_assets/svg/单元测试与自动化-02-CppUTest-01.svg)
 
 选型速判（和 Unity 互补）：**纯逻辑+无动态内存 → Unity；有 malloc/new、要严格校验桩的调用序列 → CppUTest**。测试代码用 C++ 写，被测代码仍是 C——这是 CppUTest 在嵌入式 C 项目里的标准用法。
 
@@ -43,14 +25,15 @@ TEST_GROUP(FanCtrl)
     }
 };
 
-TEST(FanCtrl, 温度到105应升二档)
+/* 温度到 105°C 应升二档 */
+TEST(FanCtrl, EnterLevel2WhenTempReaches105)
 {
     CddFan_SetTemp(105);
     LONGS_EQUAL(FAN_LVL_2, CddFan_GetLevel());
 }
 ```
 
-四个核心宏：`CHECK_TRUE/` `CHECK_EQUAL`（宽松）、`LONGS_EQUAL/` `BYTES_EQUAL`（类型化比较）、`STRCMP_EQUAL`、`POINTERS_EQUAL`。失败输出比 Unity 更新详细（期望/实际分组打印）。内存泄漏检测：构建时 `-include CppUTest/MemoryLeakDetectorMallocMacros.h`，把 `malloc/free` 换成带记账的版本，**teardown 后统一清算**，泄漏点直接打到文件:行号。
+四个核心宏：`CHECK_TRUE/` `CHECK_EQUAL`（宽松）、`LONGS_EQUAL/` `BYTES_EQUAL`（类型化比较）、`STRCMP_EQUAL`、`POINTERS_EQUAL`。失败输出比 Unity 更详细（期望/实际分组打印）。内存泄漏检测：CppUTest 默认开启 `CPPUTEST_USE_MEM_LEAK_DETECTION`（配合 `MemoryLeakWarningPlugin`），构建时通过 `-include CppUTest/MemoryLeakDetectorMallocMacros.h` 把 `malloc/free` 换成带记账的版本，**teardown 后统一清算**，泄漏点直接打到文件:行号。
 
 ### 2. 依赖注入与回调打桩（CDD 可测性核心套路）
 
@@ -71,9 +54,9 @@ typedef struct { Std_ReturnType (*transmit)(PduIdType, const PduInfoType*); } Fa
 
 ### 3. volatile 与寄存器访问的隔离
 
-被测代码里 `volatile uint32* reg = (void*)0xF0000300;` 在宿主机是野指针。三种隔离法：
+被测代码里 `volatile uint32_t* reg = (volatile uint32_t*)(uintptr_t)0xF0000300;` 在宿主机是野指针。三种隔离法：
 
-1. **地址宏注入**：`#ifndef FAN_REG_BASE #define FAN_REG_BASE 0xF0000300 #endif`，测试构建 `-DFAN_REG_BASE=((uint32)test_reg_ram)` 指到普通内存数组——寄存器"变"成了可读写的 RAM 镜像，写进去还能断言位段。
+1. **地址宏注入**：`#ifndef FAN_REG_BASE #define FAN_REG_BASE 0xF0000300UL #endif`，测试构建使用 `-DFAN_REG_BASE=((uintptr_t)test_reg_ram)` 指到普通内存数组（寄存器指针构造写 `(volatile uint32_t*)(uintptr_t)FAN_REG_BASE`，避免 64 位宿主机指针强转 `uint32` 触发高位截断与段错误）——寄存器"变"成了可读写的 RAM 镜像，写进去还能断言位段。
 2. **访问函数隔离**：`Fan_HwWriteReg(offset, val)` 在测试里链到假实现，可记录写序列、按剧本回读。
 3. **volatile 语义保留**：注意 volatile 在 [01-volatile的正确使用](../../../01-编程语言/2-L2进阶/寄存器编程/01-volatile的正确使用.md) 里的本义——隔离后测试跑在普通内存上，**测不出"编译器优化掉了读"这类问题**，这类问题留给目标机测试与代码评审。
 
@@ -88,7 +71,7 @@ typedef struct { Std_ReturnType (*transmit)(PduIdType, const PduInfoType*); } Fa
 | 边界-恰好 | DLC=剩余 | E_OK，缓冲满 |
 | 无效-超限 | DLC=9 | E_NOT_OK，不写 |
 | 无效-空指针 | PduInfoPtr=NULL | E_NOT_OK（或 Det 上报） |
-| 边界-DLC=0 | 空报文 | E_OK，零拷贝 |
+| 边界-DLC=0 | 空报文（经典 CAN 帧允许 DLC=0） | E_OK，零拷贝 |
 
 套路：**每个函数参数画等价类，等价类边界各取一点，非法类单独成用例**；超时/重试逻辑再加时间轴用例（用"tick 注入"代替真实延时，即把时间也做成依赖）。
 
@@ -110,7 +93,7 @@ typedef struct { Std_ReturnType (*transmit)(PduIdType, const PduInfoType*); } Fa
 答：核心是把"地址"与"访问"从逻辑里剥离：一是地址注入——寄存器基址宏在测试构建里指向普通 RAM 数组，寄存器访问变成对镜像内存的读写，还能直接断言位段；二是访问函数隔离——所有寄存器读写收进 HwRead/HwWrite 接口，测试链假实现并按剧本回读（可模拟 busy/ready 时序）；三是干脆分层，逻辑层只依赖抽象接口（操作表注入）。同时要清楚：镜像测不出真实时序与优化问题，那部分留给目标机测试。
 
 **Q：嵌入式单元测试里边界值分析怎么做？举个例子。**
-答：对每个输入先分等价类（有效/无效），再在类边界取点。例：CanTp 拷贝函数 `Copy(dlc, remain)`——有效类边界 dlc∈{1,8,dlc==remain}、无效类 {dlc>8, NULL 指针, dlc==0}，另加组合边界"dlc 恰好等于剩余空间"；对含重试/超时的逻辑，把时间做成可注入的 tick，用"第 N 次成功"覆盖重试边界。原则：每个边界一条用例，非法输入断言返回码而不是崩溃。
+答：对每个输入先分等价类（有效/无效），再在类边界取点。例：CanTp 拷贝函数 `Copy(sf_dl, remain)`——有效类边界 `sf_dl ∈ {1, 7, sf_dl == remain}`、无效类 `{sf_dl > 7, NULL 指针, sf_dl == 0}`（注：CanTp 单帧 `SF_DL=0` 无效；若是经典 CAN 裸帧拷贝，DLC=0 则属于有效空帧边界），另加组合边界"长度恰好等于剩余空间"；对含重试/超时的逻辑，把时间做成可注入的 tick，用"第 N 次成功"覆盖重试边界。原则：每个边界一条用例，非法输入断言返回码而不是崩溃。
 
 **Q：什么是可测性设计？在 AUTOSAR CDD 里具体怎么做？**
 答：可测性设计指在编码阶段就让代码"能被低成本测试"：依赖以参数/操作表注入而不是写死调用（方便换桩）；硬件访问收进独立抽象层（IoHwAb/Hw 前后缀文件）；全局状态提供集中 reset/config 入口（用例隔离）；时间与随机源可注入（重试逻辑可控）。CDD 具体动作：接口分 `Ctrl`（逻辑，宿主机测）与 `Hw`（寄存器，目标机测）两层；回调用函数指针表注册；评审时按 [04-模板与评审清单](../../../04-MCAL与外设驱动/2-L2进阶/CDD设计方法论/04-模板与评审清单.md) 逐项过可测性检查项。

@@ -1,0 +1,16 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 事件机制：置位-等待-消费循环
+autonumber
+participant "生产者\n(ISR/任务)" as P <<orange>>
+participant "OS" as OS <<blue>>
+participant "扩展任务\n(等待方)" as T <<green>>
+
+P -> OS : SetEvent(TaskB, EV_MSG)
+OS -> OS : TaskB 事件寄存器置位
+OS -> T : 若在 WaitEvent(EV_MSG)，唤醒 → Ready
+T -> OS : GetEvent(&mask) 查看哪些位
+T -> T : 按位处理业务
+T -> OS : ClearEvent(EV_MSG) 清位
+T -> OS : WaitEvent(新掩码) → Waiting
+@enduml

@@ -7,23 +7,7 @@
 
 MISRA-C 条目本身在 [01 区 代码规范与MISRA-C](../../../01-编程语言/2-L2进阶/代码规范与MISRA-C/README.md) 讲透了（分类导读、高频违规、改写案例）。本篇换一个问法：**规范靠什么执行？靠人眼评审是守不住的，要靠工具链**。
 
-```plantuml
-@startuml
-title MISRA 三道安检：编译器顺手拦、分析器专业拦、流程管例外
-skinparam defaultFontName "Microsoft YaHei"
-file "提交的代码" as SRC
-rectangle "① 编译器内置检查\nTASKING --misra-c / GCC 警告集\n(零成本，能力有限)" as G1
-rectangle "② 专业静态分析器\nPC-lint/Polyspace/QAC 等\n(全条目+数据流分析)" as G2
-rectangle "③ 偏差管理 Deviation\n规则豁免要立项、评审、留痕\n(有据可依的例外)" as G3
-rectangle "CI 门禁\n新违规=失败" as CI
-
-SRC --> G1 : 每次编译
-G1 --> G2 : 通过才进分析
-G2 --> G3 : 确需例外走流程
-G1 --> CI
-G2 --> CI
-@enduml
-```
+![MISRA 三道安检：编译器顺手拦、分析器专业拦、流程管例外](../../_assets/svg/代码质量-01-MISRA工具链-01.svg)
 
 一句话分工：**编译器拦"顺手能拦的"，静态分析器拦"需要数据流推理的"，偏差流程管"确实要违反的"**——三者缺一，规范就有洞。
 

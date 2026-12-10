@@ -1,0 +1,27 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 多核启动序列（以双核为例，Core0 为主核）
+autonumber
+participant "硬件" as HW <<orange>>
+participant "Core0\n(main)" as C0 <<blue>>
+participant "Core1" as C1 <<green>>
+
+HW -> C0 : 复位，Core0 从入口跑起
+C0 -> C0 : EcuM_Init（早期驱动、时钟、栈）
+C0 -> C1 : StartCore(Core1, &status)\n（在 StartOS 前释放从核）
+C1 -> C1 : 从核早期初始化（StartOS 前阶段）
+C0 -> C0 : StartOS(AppMode)
+C1 -> C1 : StartOS(DONOTCARE / AppMode)
+== OS 全局同步屏障 1（SWS_Os_00580） ==
+C0 -> C0 : 全局 StartupHook
+C1 -> C1 : 全局 StartupHook
+== OS 全局同步屏障 2（SWS_Os_00579） ==
+note over C0, C1
+  两道同步屏障由 OS StartOS() 内建完成；
+  StartOS 后的 BSW 就绪顺序由 EcuM_StartupTwo 核间握手保证
+end note
+loop 各核独立调度
+  C0 -> C0 : 本核调度器：就绪队列/优先级/抢占
+  C1 -> C1 : 本核调度器：就绪队列/优先级/抢占
+end
+@enduml

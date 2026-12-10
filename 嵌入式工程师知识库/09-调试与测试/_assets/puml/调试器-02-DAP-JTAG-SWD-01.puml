@@ -1,0 +1,17 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 一次寄存器读出的数据通路（以 AURIX DAP 为例）
+top to bottom direction
+
+rectangle "PC 主机\nTRACE32 PowerView" as PC <<yellow>>
+rectangle "调试探针\nPowerDebug / J-Link" as PROBE <<orange>>
+rectangle "芯片调试口\nAURIX DAP（DAP0/1/2）" as PORT <<purple>>
+rectangle "OCDS / CBS / CPU 核\nTC377 CPU0-2" as CPU <<blue>>
+rectangle "片上存储器\nPFlash / DSPR / 外设 SFR" as MEM <<green>>
+
+PC <--> PROBE : USB / Ethernet（调试命令与结果）
+PROBE --> PORT : DAP0（时钟）/ DAP1（双向数据）\n2/3 线高速包协议，与 JTAG 互斥
+PORT --> PROBE : DAP1 回传应答包
+PORT <--> CPU : 调试请求仲裁（停核 / 寄存器访问）
+CPU <--> MEM : 经 CPU 总线读写真实数据
+@enduml

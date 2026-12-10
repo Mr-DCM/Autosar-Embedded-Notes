@@ -1,0 +1,15 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 10ms Runnable 映射链：从 SWC 声明到 Task 执行
+participant "Swc_VehSpd\n（SWC 建模）" as SWC <<blue>>
+participant "系统描述\n（ECU extract）" as SYS <<yellow>>
+participant "RTE 生成器\n（tresos/DaVinci）" as RTE <<green>>
+participant "Os / ScheduleTable\n（Os 配置）" as OS <<orange>>
+participant "TaskEt_10ms\n（核 0, prio 8）" as TASK <<purple>>
+SWC -> SYS : RE_Cyclic10ms + TimingEvent(10ms)
+SYS -> RTE : RunnableToTaskMapping:\nRE_Cyclic10ms → TaskEt_10ms
+OS -> TASK : SchTbl_10ms 到点\nSetEvent(TaskEt_10ms)
+TASK -> RTE : 激活执行（进 Rte.c 任务体）
+RTE -> TASK : 按生成顺序直接调用\nRE_Cyclic10ms()（读端口→算→写端口）
+note over TASK : 同 Task 内 Runnable 按生成顺序串行\n本周期内先后执行，互不抢占
+@enduml

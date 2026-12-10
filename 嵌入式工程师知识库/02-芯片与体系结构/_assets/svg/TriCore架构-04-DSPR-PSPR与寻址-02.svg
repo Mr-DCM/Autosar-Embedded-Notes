@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="465" viewBox="0 0 1060 465">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+    <linearGradient id="axisGrad" gradientUnits="userSpaceOnUse" x1="86" y1="120" x2="86" y2="342">
+      <stop offset="0%" stop-color="#5B9A4D"/>
+      <stop offset="50%" stop-color="#BF9000"/>
+      <stop offset="100%" stop-color="#D9534F"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="1060" height="465" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="530" y="34" text-anchor="middle" class="title">TriCore TC377 访存代价金字塔：延迟、带宽与确定性分层</text>
+  <text x="530" y="54" text-anchor="middle" class="subtitle">32 位统一编址下语法完全一致，但物理路径亲疏差异悬殊 —— 多核性能优化第一排查项永远是数据落点</text>
+
+  <!-- Main Container Panel -->
+  <rect x="24" y="70" width="1012" height="322" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- Left Gradient Axis -->
+  <rect x="44" y="90" width="84" height="24" rx="12" ry="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="86" y="106" text-anchor="middle" class="label-green">快 / 确定</text>
+
+  <line x1="86" y1="120" x2="86" y2="342" stroke="url(#axisGrad)" stroke-width="4.5" stroke-linecap="round" marker-end="url(#arr-down)"/>
+
+  <rect x="44" y="352" width="84" height="24" rx="12" ry="12" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.2"/>
+  <text x="86" y="368" text-anchor="middle" class="label-red">慢 / 受扰</text>
+
+  <!-- Tier 1: Local DSPR/PSPR (width 260) -->
+  <rect x="148" y="88" width="276" height="48" rx="10" ry="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="286" y="109" text-anchor="middle" class="label-green">① 本核 DSPR / PSPR</text>
+  <text x="286" y="126" text-anchor="middle" class="small">紧耦合暂存 RAM · 零等待</text>
+  <rect x="440" y="92" width="576" height="40" rx="8" ry="8" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.1"/>
+  <text x="456" y="110" text-anchor="start" class="label-green">零等待 + 独占带宽 + 确定性拉满</text>
+  <text x="456" y="126" text-anchor="start" class="small-muted">热点变量、本核栈、CSA 池放 DSPR；高频小函数 / 严苛 ISR 放 PSPR</text>
+
+  <!-- Tier 2: Local D-Cache Hit (width 310) -->
+  <rect x="148" y="146" width="322" height="48" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="309" y="167" text-anchor="middle" class="label-blue">② 本核 D-Cache 命中</text>
+  <text x="309" y="184" text-anchor="middle" class="small">硬件透明缓存远端数据</text>
+  <rect x="486" y="150" width="530" height="40" rx="8" ry="8" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.1"/>
+  <text x="502" y="168" text-anchor="start" class="label-blue">命中近零等待，未命中需回填</text>
+  <text x="502" y="184" text-anchor="start" class="small-muted">首访 / 缓存行替换存在填充延迟，跨核共享需关注 Cache 一致性</text>
+
+  <!-- Tier 3: Shared LMU / DLMU (width 370) -->
+  <rect x="148" y="204" width="372" height="48" rx="10" ry="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <text x="334" y="225" text-anchor="middle" class="label-purple">③ 共享 DLMU / LMU（经 SRI 总线）</text>
+  <text x="334" y="242" text-anchor="middle" class="small">多核公共 SRAM（TC377 为 DLMU0..2 / DAM0）</text>
+  <rect x="536" y="208" width="480" height="40" rx="8" ry="8" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.1"/>
+  <text x="552" y="226" text-anchor="start" class="label-purple">延迟高一档，带宽三核共享仲裁</text>
+  <text x="552" y="242" text-anchor="start" class="small-muted">仅存放真正的跨核共享数据（IOC 缓冲 / 握手标志），需配同步保护</text>
+
+  <!-- Tier 4: PFlash via PCACHE (width 420) -->
+  <rect x="148" y="262" width="420" height="48" rx="10" ry="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="358" y="283" text-anchor="middle" class="label-yellow">④ PFlash 代码 / 常量（经 PCACHE）</text>
+  <text x="358" y="300" text-anchor="middle" class="small">XIP 直接取指 · 含 Wait State 等待状态</text>
+  <rect x="584" y="266" width="432" height="40" rx="8" ry="8" fill="#FFFFFF" stroke="#BF9000" stroke-width="1.1"/>
+  <text x="600" y="284" text-anchor="start" class="label-yellow">靠 PCACHE 摊平大部分常规取指开销</text>
+  <text x="600" y="300" text-anchor="start" class="small-muted">常规代码先放 PFlash；实测抖动不达标再将最热函数迁入 PSPR</text>
+
+  <!-- Tier 5: Remote Core DSPR (width 470) -->
+  <rect x="148" y="320" width="470" height="54" rx="10" ry="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.6"/>
+  <text x="383" y="341" text-anchor="middle" class="label-red">⑤ 远端核的 DSPR（跨核绕 SRI 访问）</text>
+  <text x="383" y="360" text-anchor="middle" class="small">绕经系统互联直抵他核本地口 · 延迟最高且争用对端流量</text>
+  <rect x="634" y="324" width="382" height="46" rx="8" ry="8" fill="#FFFFFF" stroke="#D9534F" stroke-width="1.1"/>
+  <text x="650" y="343" text-anchor="start" class="label-red">能不去就不去：延迟高 + 带宽挤占 + 抖动不可控</text>
+  <text x="650" y="361" text-anchor="start" class="small-muted">最阴险陷阱：C 指针语法完全无感，编译 0 报错却性能骤降</text>
+
+  <!-- Bottom Action Bar -->
+  <rect x="24" y="406" width="1012" height="42" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="530" y="424" text-anchor="middle" class="label-blue">AUTOSAR 落地闭环：MemMap.h 选段 → 链接脚本映射到目标核 DSPR/PSPR → map 文件核对落点地址</text>
+  <text x="530" y="439" text-anchor="middle" class="small-muted">核心口诀：谁读写最频繁就放谁的 DSPR · 跨核共享进 DLMU/LMU + 同步 · 严禁把栈或 CSA 池挤出本核 DSPR</text>
+</svg>

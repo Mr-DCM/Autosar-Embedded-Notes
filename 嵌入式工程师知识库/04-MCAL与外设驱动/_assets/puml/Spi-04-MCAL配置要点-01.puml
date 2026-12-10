@@ -1,0 +1,24 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title Spi_AsyncTransmit 一次调度：Sequence 逐 Job、Job 逐 Channel
+
+start
+:上层调用 Spi_AsyncTransmit(Seq); <<blue>>
+if (HW Unit 空闲?) then (否：忙)
+  :返回 E_NOT_OK（序列忙，拒绝本次调度）; <<red>>
+  stop
+else (是：空闲)
+  :Sequence 置 SPI_SEQ_PENDING\n取出第一个 Job; <<orange>>
+  repeat
+    :Job 开始：拉低 CS（按 CsSelection 形态）; <<green>>
+    repeat
+      :Channel：装数据（IB 拷贝 / EB 直引）\n按 DataWidth 送入 TX FIFO; <<green>>
+    repeat while (还有 Channel?) is (是) not (否)
+    :等硬件完成（TCF / 队列传输完）\n收方向数据回填缓冲; <<purple>>
+    :释放 CS（若本 Job 为最后一步或非连续）; <<green>>
+  repeat while (还有 Job?) is (是) not (否)
+  :Sequence 置 SPI_SEQ_OK; <<blue>>
+  :回调 SpiSeqEndNotification（中断上下文）; <<purple>>
+  stop
+endif
+@enduml

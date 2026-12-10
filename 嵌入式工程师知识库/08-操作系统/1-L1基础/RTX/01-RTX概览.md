@@ -12,22 +12,7 @@ RTX（当前主流为 RTX5）由 ARM 维护、随 Keil MDK 发行、源码开源
 
 它证明了一件事：**在 Cortex-M 上做一个够用的抢占内核，门槛并不高**——调度、线程、定时器、事件标志、互斥量、信号量、消息队列、内存池一应俱全，极简配置下内核代码量仅几 KB 级。
 
-```plantuml
-@startuml
-title RTX 在 ARM 生态里的位置
-skinparam defaultFontName "Microsoft YaHei"
-[你的应用 / 中间件] as App
-[CMSIS-RTOS2 API\n(osThreadNew / osMutexNew …)] as Api
-[RTX5 内核\n(Apache 2.0 开源)] as Rtx
-[CMSIS-Core\n(SCB / SysTick / NVIC / MSP-PSP)] as Core
-[Cortex-M 处理器] as Cpu
-App --> Api
-Api --> Rtx
-Rtx --> Core
-Core --> Cpu
-note right of Rtx : 另一条路：应用直连\nFreeRTOS 等其他内核\n（也可适配出 CMSIS-RTOS2 层）
-@enduml
-```
+![RTX 在 ARM 生态里的位置](../../_assets/svg/RTX-01-RTX概览-01.svg)
 
 ## 详解
 

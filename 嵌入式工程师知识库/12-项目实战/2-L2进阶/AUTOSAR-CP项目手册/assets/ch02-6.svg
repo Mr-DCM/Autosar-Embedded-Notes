@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="850" viewBox="0 0 1800 850" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444444"/></marker></defs>
+<rect x="0" y="0" width="1800" height="850" fill="#FFFFFF"/>
+<text x="900" y="32" text-anchor="middle" font-size="28.8" font-weight="bold" fill="#1F3A5F">CAN 位时间四段结构与采样点</text>
+<text x="900" y="68" text-anchor="middle" font-size="19.2" fill="#666666">概念四段；M_CAN 配置时 PROP + PHASE1 合并为 TSEG1</text>
+<rect x="100" y="170" width="160" height="130" rx="0" fill="#F2F2F2" stroke="#999999" stroke-width="1.8"/>
+<text x="180" y="218" text-anchor="middle" font-size="21.6" fill="#4D4D4D" font-weight="bold">SYNC</text>
+<text x="180" y="258" text-anchor="middle" font-size="19.2" fill="#4D4D4D">1 Tq</text>
+<rect x="260" y="170" width="480" height="130" rx="0" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.8"/>
+<text x="500" y="218" text-anchor="middle" font-size="21.6" fill="#2F4B6E" font-weight="bold">PROP</text>
+<text x="500" y="258" text-anchor="middle" font-size="19.2" fill="#2F4B6E">传播补偿</text>
+<rect x="740" y="170" width="640" height="130" rx="0" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.8"/>
+<text x="1060" y="218" text-anchor="middle" font-size="21.6" fill="#B3541E" font-weight="bold">PHASE1</text>
+<text x="1060" y="258" text-anchor="middle" font-size="19.2" fill="#B3541E">采样点前缓冲</text>
+<rect x="1380" y="170" width="320" height="130" rx="0" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.8"/>
+<text x="1540" y="218" text-anchor="middle" font-size="21.6" fill="#3F6F35" font-weight="bold">PHASE2</text>
+<text x="1540" y="258" text-anchor="middle" font-size="19.2" fill="#3F6F35">采样点后缓冲</text>
+<line x1="1380" y1="120" x2="1380" y2="340" fill="none" stroke="#A12F2B" stroke-width="2.5" stroke-dasharray="7,4"/>
+<text x="1380" y="112" text-anchor="middle" font-size="19.2" fill="#A12F2B" font-weight="bold">采样点 Sample Point</text>
+<line x1="100" y1="335" x2="1700" y2="335" fill="none" stroke="#5A6B84" stroke-width="1.5"/>
+<text x="900" y="372" text-anchor="middle" font-size="19.2" fill="#2F4B6E" font-weight="bold">一个 bit time = SYNC + PROP + PHASE1 + PHASE2</text>
+<rect x="100" y="430" width="770" height="230" rx="9" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<text x="485" y="508" text-anchor="middle" font-size="21.6" fill="#B3541E" font-weight="bold">M_CAN：TSEG1</text>
+<text x="485" y="537" text-anchor="middle" font-size="19.2" fill="#B3541E">TSEG1 = PROP + PHASE1</text>
+<text x="485" y="564" text-anchor="middle" font-size="19.2" fill="#B3541E">寄存器字段 NTSEG1 = TSEG1 − 1</text>
+<text x="485" y="591" text-anchor="middle" font-size="19.2" fill="#B3541E">重同步可加长 TSEG1（受 SJW 限制）</text>
+<rect x="930" y="430" width="770" height="230" rx="9" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="1315" y="508" text-anchor="middle" font-size="21.6" fill="#3F6F35" font-weight="bold">M_CAN：TSEG2</text>
+<text x="1315" y="537" text-anchor="middle" font-size="19.2" fill="#3F6F35">TSEG2 = PHASE2</text>
+<text x="1315" y="564" text-anchor="middle" font-size="19.2" fill="#3F6F35">寄存器字段 NTSEG2 = TSEG2 − 1</text>
+<text x="1315" y="591" text-anchor="middle" font-size="19.2" fill="#3F6F35">重同步可缩短 TSEG2（受 SJW 限制）</text>
+<rect x="260" y="705" width="1280" height="92" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="900" y="742" text-anchor="middle" font-size="21.6" fill="#2F4B6E" font-weight="bold">N = 1 + TSEG1 + TSEG2</text>
+<text x="900" y="775" text-anchor="middle" font-size="21.6" fill="#2F4B6E">SP = (1 + TSEG1) / N × 100%</text>
+</svg>

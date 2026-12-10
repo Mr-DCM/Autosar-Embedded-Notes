@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1104" height="292" viewBox="0 0 1104 292" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+  <rect x="0" y="0" width="1104" height="292" fill="#FFFFFF"/>
+  <text x="552.0" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#1F3A5F">采样时间不足：3.3V 切 1.0V 时 Ch 残压未放尽 → 读数偏高且随通道顺序变化（12bit，LSB≈0.806mV）</text>
+  <line x1="140.0" y1="62.0" x2="140.0" y2="254.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="182.0" y1="62.0" x2="182.0" y2="254.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="224.0" y1="62.0" x2="224.0" y2="254.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="266.0" y1="62.0" x2="266.0" y2="254.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="308.0" y1="62.0" x2="308.0" y2="254.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="350.0" y1="62.0" x2="350.0" y2="254.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="392.0" y1="62.0" x2="392.0" y2="254.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="434.0" y1="62.0" x2="434.0" y2="254.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="476.0" y1="62.0" x2="476.0" y2="254.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="518.0" y1="62.0" x2="518.0" y2="254.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="560.0" y1="62.0" x2="560.0" y2="254.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="602.0" y1="62.0" x2="602.0" y2="254.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="644.0" y1="62.0" x2="644.0" y2="254.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="686.0" y1="62.0" x2="686.0" y2="254.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="728.0" y1="62.0" x2="728.0" y2="254.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="770.0" y1="62.0" x2="770.0" y2="254.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="812.0" y1="62.0" x2="812.0" y2="254.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="854.0" y1="62.0" x2="854.0" y2="254.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="896.0" y1="62.0" x2="896.0" y2="254.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="938.0" y1="62.0" x2="938.0" y2="254.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="980.0" y1="62.0" x2="980.0" y2="254.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="1022.0" y1="62.0" x2="1022.0" y2="254.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="1064.0" y1="62.0" x2="1064.0" y2="254.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <rect x="16" y="70.0" width="1072" height="50.0" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="126.0" y="100.0" text-anchor="end" font-size="13.5" font-weight="bold" fill="#2F4B6E">通道(采样窗)</text>
+  <polygon points="140.0,95.0 146.0,78.0 344.0,78.0 350.0,95.0 344.0,112.0 146.0,112.0" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="245.0" y="99.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#2F4B6E">CH1(3.3V)</text>
+  <polygon points="350.0,95.0 356.0,78.0 596.0,78.0 602.0,95.0 596.0,112.0 356.0,112.0" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="476.0" y="99.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#3F6F35">CH2(1.0V)长窗</text>
+  <polygon points="602.0,95.0 608.0,78.0 806.0,78.0 812.0,95.0 806.0,112.0 608.0,112.0" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="707.0" y="99.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#2F4B6E">CH1(3.3V)</text>
+  <polygon points="812.0,95.0 818.0,78.0 1058.0,78.0 1064.0,95.0 1058.0,112.0 818.0,112.0" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.6"/>
+  <text x="938.0" y="99.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#A12F2B">CH2(1.0V)短窗</text>
+  <rect x="16" y="136.0" width="1072" height="50.0" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="126.0" y="166.0" text-anchor="end" font-size="13.5" font-weight="bold" fill="#2F4B6E">Ch 保持电压</text>
+  <polygon points="140.0,161.0 146.0,144.0 176.0,144.0 182.0,161.0 176.0,178.0 146.0,178.0" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="3,2"/>
+  <polygon points="182.0,161.0 188.0,144.0 344.0,144.0 350.0,161.0 344.0,178.0 188.0,178.0" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="266.0" y="165.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#8A6100">充至 3.3V</text>
+  <polygon points="350.0,161.0 356.0,144.0 596.0,144.0 602.0,161.0 596.0,178.0 356.0,178.0" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="476.0" y="165.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#3F6F35">充分放至 1.0V</text>
+  <polygon points="602.0,161.0 608.0,144.0 806.0,144.0 812.0,161.0 806.0,178.0 608.0,178.0" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="707.0" y="165.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#8A6100">充至 3.3V</text>
+  <polygon points="812.0,161.0 818.0,144.0 1016.0,144.0 1022.0,161.0 1016.0,178.0 818.0,178.0" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="917.0" y="165.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#B3541E">仅放至 1.35V</text>
+  <polygon points="1022.0,161.0 1028.0,144.0 1058.0,144.0 1064.0,161.0 1058.0,178.0 1028.0,178.0" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="3,2"/>
+  <rect x="16" y="202.0" width="1072" height="50.0" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="126.0" y="232.0" text-anchor="end" font-size="13.5" font-weight="bold" fill="#2F4B6E">CH2 读数(码)</text>
+  <polygon points="140.0,227.0 146.0,210.0 386.0,210.0 392.0,227.0 386.0,244.0 146.0,244.0" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="3,2"/>
+  <polygon points="392.0,227.0 398.0,210.0 848.0,210.0 854.0,227.0 848.0,244.0 398.0,244.0" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="623.0" y="231.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#3F6F35">1241 (准确)</text>
+  <polygon points="854.0,227.0 860.0,210.0 1058.0,210.0 1064.0,227.0 1058.0,244.0 860.0,244.0" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.6"/>
+  <text x="959.0" y="231.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#A12F2B">~1675 (偏高串扰)</text>
+</svg>

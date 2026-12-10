@@ -1,0 +1,26 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title CDD 中断的两种合法路径（Cat1 vs Cat2）
+autonumber
+
+participant "硬件中断\n(CDD 外设)" as HW <<yellow>>
+participant "向量表 /\n中断入口" as VEC <<green>>
+participant "OS\n包装层" as OS <<purple>>
+participant "ISR 函数\n(CDD)" as ISR <<orange>>
+participant "任务 / 事件\n(处理逻辑)" as TASK <<blue>>
+
+== Cat1：一条直线，最快（优先级高于 OS 管理阈值） ==
+HW -> VEC : 触发中断
+VEC -> ISR : 直接跳转 ISR(Cdd_XxxCat1Handler)
+note right of ISR : 只能：读寄存器、搬数据、置 volatile 标志\n禁调 OS API、禁用 OS 栈外假设
+ISR --> HW : 清标志返回
+
+== Cat2：多两跳，换取 OS 服务（OS 管理范围内） ==
+HW -> VEC : 触发中断
+VEC -> OS : 进 OS 中断包装（保存现场/栈切换）
+OS -> ISR : ISR(Cdd_XxxHandler)
+note right of ISR : 可以：清标志、快速处理\n+ ActivateTask() / SetEvent()
+ISR --> OS : 返回，OS 出口调度检查
+OS -> TASK : 被激活任务在下个调度点执行重活
+note right of TASK : 原则：ISR 里轻处理，任务里干重活
+@enduml

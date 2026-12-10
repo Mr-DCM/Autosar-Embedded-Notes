@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+  <defs>
+    <marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 z" fill="#5A6B84"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1200" height="620" fill="#FFFFFF"/>
+
+  <text x="600" y="38" text-anchor="middle" font-size="22" font-weight="bold" fill="#1F3A5F">练手项目 02：电位器调光信号链（ADC 采集 · 滤波换算 · PWM 输出）</text>
+
+  <!-- 手写区：应用层 -->
+  <rect x="420" y="72" width="360" height="132" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="600" y="102" text-anchor="middle" font-size="17" font-weight="bold" fill="#2F4B6E">20ms 周期应用任务（手写区）</text>
+  <text x="600" y="132" text-anchor="middle" font-size="14" fill="#41546E">① 滑动平均滤波（窗口 8，压抖动）</text>
+  <text x="600" y="157" text-anchor="middle" font-size="14" fill="#41546E">② 死区限幅（&lt;50→0，&gt;4045→0x8000）</text>
+  <text x="600" y="182" text-anchor="middle" font-size="14" fill="#41546E">③ 线性换算：duty = filtered &lt;&lt; 3</text>
+
+  <!-- EB tresos 生成区标签 -->
+  <line x1="350" y1="243" x2="460" y2="243" stroke="#AAB8CC" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <line x1="740" y1="243" x2="850" y2="243" stroke="#AAB8CC" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <rect x="460" y="222" width="280" height="42" rx="21" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4" stroke-dasharray="5,3"/>
+  <text x="600" y="248" text-anchor="middle" font-size="14" font-weight="bold" fill="#4A5A72">EB tresos 生成区（MCAL · 只读）</text>
+
+  <!-- MCAL：Adc 模块 -->
+  <rect x="60" y="185" width="290" height="115" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="205" y="214" text-anchor="middle" font-size="17" font-weight="bold" fill="#B3541E">Adc 模块（MCAL）</text>
+  <text x="205" y="242" text-anchor="middle" font-size="14" fill="#7A4A22">Adc_StartGroupConversion</text>
+  <text x="205" y="265" text-anchor="middle" font-size="14" fill="#7A4A22">Adc_ReadGroup → 12-bit 码值</text>
+  <text x="205" y="287" text-anchor="middle" font-size="13" fill="#7A4A22">软件触发 + 轮询读取</text>
+
+  <!-- MCAL：Pwm 模块 -->
+  <rect x="850" y="185" width="290" height="115" rx="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <text x="995" y="214" text-anchor="middle" font-size="17" font-weight="bold" fill="#5B3E96">Pwm 模块（MCAL）</text>
+  <text x="995" y="242" text-anchor="middle" font-size="14" fill="#52416E">Pwm_SetDutyCycle(Ch, duty)</text>
+  <text x="995" y="265" text-anchor="middle" font-size="14" fill="#52416E">周期 1kHz · 15-bit 比例 0~0x8000</text>
+  <text x="995" y="287" text-anchor="middle" font-size="13" fill="#52416E">FTM / eMIOS / GTM 硬件输出</text>
+
+  <!-- 硬件层：电位器 -->
+  <rect x="60" y="355" width="290" height="110" rx="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="205" y="390" text-anchor="middle" font-size="17" font-weight="bold" fill="#8A6100">旋钮电位器（物理输入）</text>
+  <text x="205" y="420" text-anchor="middle" font-size="15" fill="#7A5A10">0 ~ 5V 模拟分压</text>
+  <text x="205" y="445" text-anchor="middle" font-size="14" fill="#7A5A10">接 S32K144 Analog 引脚</text>
+
+  <!-- 硬件层：LED -->
+  <rect x="850" y="355" width="290" height="110" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="995" y="390" text-anchor="middle" font-size="17" font-weight="bold" fill="#3F6F35">板载 LED（物理输出）</text>
+  <text x="995" y="420" text-anchor="middle" font-size="15" fill="#4A6B3F">连续平滑调光（无频闪）</text>
+  <text x="995" y="445" text-anchor="middle" font-size="14" fill="#4A6B3F">硬件维持波形 · CPU 零干预</text>
+
+  <!-- 正交箭头链路 -->
+  <polyline points="205,355 205,300" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+  <text x="218" y="333" text-anchor="start" font-size="14" fill="#3D4E66">① 模拟分压 (0~5V)</text>
+
+  <polyline points="205,185 205,138 420,138" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+  <text x="312" y="126" text-anchor="middle" font-size="14" fill="#3D4E66">② 12-bit 码值 (0~4095)</text>
+
+  <polyline points="780,138 995,138 995,185" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+  <text x="888" y="126" text-anchor="middle" font-size="14" fill="#3D4E66">③ 占空比 (0x0000~0x8000)</text>
+
+  <polyline points="995,300 995,355" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+  <text x="982" y="333" text-anchor="end" font-size="14" fill="#3D4E66">④ 1kHz 硬件 PWM 方波</text>
+
+  <!-- 底部通栏总结框 -->
+  <rect x="50" y="500" width="1100" height="86" rx="10" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.5"/>
+  <text x="72" y="528" text-anchor="start" font-size="16" font-weight="bold" fill="#4A5A72">数值链路示例（Vref = 5V · 12-bit ADC · 1kHz PWM）与分层纪律</text>
+  <text x="72" y="554" text-anchor="start" font-size="14" fill="#3D4E66">旋钮半程 2.5V → ADC 码值 ≈2048 → 滑动平均 2046±3 → 死区通过 → 占空比 2046&lt;&lt;3 = 0x3FF8（≈50%）→ LED 半亮</text>
+  <text x="72" y="576" text-anchor="start" font-size="14" fill="#3D4E66">采样、滤波、换算、输出放在同一 20ms 周期任务内，天然原子无竞态；底层均通过 MCAL 标准 API 访问。</text>
+</svg>

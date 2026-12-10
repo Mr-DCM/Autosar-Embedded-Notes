@@ -1,0 +1,21 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title TriCore startup：C 环境建立主线（通用骨架）
+
+start
+:复位入口（startup .s 的 _start 类符号）;
+:disable（关全局中断 ICR.IE=0，建安静环境）;
+:设 SP：栈顶符号（如 __ISTK）装入 A10;
+:设全局指针：小数据区基址装入 A15 等;
+:初始化 CSA 池：空闲链串好，mtcr 写 FCX / LCX + isync;
+:搬 .data：读拷贝表，Flash（LMA）-> RAM（VMA）;
+:清 .bss：逐字写 0;
+:设中断/Trap 基址：mtcr 写 BIV / BTV + isync;
+:（按工具链）C 库 / 全局构造初始化（__main 等）;
+#EAF4E4:call main;
+note right
+  main 不应返回；
+  返回则进入兜底循环 / 复位
+end note
+stop
+@enduml

@@ -1,0 +1,25 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 这块内存要不要加 volatile
+
+start
+:识别变量的所有读写者;
+if (是外设寄存器映射?) then (是)
+  if (软件需要写它?) then (是，控制/数据寄存器)
+    #EDF3FA:通过 volatile T* 访问;
+  else (否，只读状态寄存器)
+    #F0EBFA:const volatile T*;
+  endif
+else (普通 RAM 变量)
+  if (ISR / DMA / 另一核 会在编译器视野外改它?) then (是)
+    #FFF2CC:变量声明为 volatile\n（多核/DMA 另需屏障与 Cache 维护）;
+  else (否)
+    if (在 setjmp 与 longjmp 之间被修改?) then (是)
+      #FFF2CC:局部自动变量声明为 volatile;
+    else (否)
+      #EAF4E4:不加 volatile，避免无谓阻止优化;
+    endif
+  endif
+endif
+stop
+@enduml

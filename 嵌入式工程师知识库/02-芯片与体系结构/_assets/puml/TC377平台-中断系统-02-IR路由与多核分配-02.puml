@@ -1,0 +1,14 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title GPSR 核间通知模式（概念）
+
+participant "核A 产生者" as A <<blue>>
+participant "共享内存标志" as M <<yellow>>
+participant "核B 消费者" as B <<green>>
+
+A -> M : 写事件标志（原子写/内存屏障）
+A -> B : 触发 GPSR（TOS=核B）
+B -> B : ISR：读并清标志
+B --> M : 标志清零
+note over A,B : 标志与中断必须成对：只写标志对方感知慢；只发中断对方缺上下文
+@enduml

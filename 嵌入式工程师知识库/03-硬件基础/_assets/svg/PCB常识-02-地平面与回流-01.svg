@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="500" viewBox="0 0 1080 500">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1080" height="500" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="540" y="34" text-anchor="middle" class="title">完整地平面双重角色 vs 地平面开槽跨分割（回流绕行成环路天线）</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle">高频回流选感抗最小路径而非几何最短直线 · 破坏地平面 = 同时破坏回流路径与特性阻抗 Z0 基准</text>
+
+  <!-- ==================== LEFT PANEL: SOLID GROUND PLANE ==================== -->
+  <rect x="24" y="72" width="508" height="352" rx="14" ry="14" fill="#F7F9FC" stroke="#5B9A4D" stroke-width="1.5"/>
+  <rect x="40" y="86" width="336" height="24" rx="12" ry="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="208" y="102" text-anchor="middle" class="label-green">✓ ① 完整地平面：正下方紧贴回流 + 稳定 Z0</text>
+
+  <!-- Top View of Solid Ground Plane -->
+  <rect x="40" y="120" width="476" height="196" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- Solid Copper Plane (Top-Down View) -->
+  <rect x="64" y="142" width="428" height="142" rx="8" ry="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+  <text x="78" y="160" class="label-green" style="font-size:10.5px;">完整 GND 铜皮层（无切割、无密集排孔缝）</text>
+
+  <!-- Forward Signal Trace across center (y=204) -->
+  <line x1="84" y1="204" x2="466" y2="204" stroke="#E07B39" stroke-width="4.0" stroke-linecap="round" marker-end="url(#arr-orange)"/>
+  <text x="278" y="192" text-anchor="middle" class="label-orange">表层高速信号线（去程电流 →）</text>
+
+  <!-- Return Current Tightly Concentrated Underneath (y=220) -->
+  <line x1="466" y1="222" x2="88" y2="222" stroke="#3F6F35" stroke-width="3.2" stroke-dasharray="8,4" marker-end="url(#arr-green)"/>
+  <text x="278" y="242" text-anchor="middle" class="label-green">地平面回流电流（← 自动紧聚于信号线正下方）</text>
+
+  <!-- Coupling vertical double-ticks -->
+  <g stroke="#5B9A4D" stroke-width="1.3" opacity="0.8">
+    <line x1="150" y1="208" x2="150" y2="218"/>
+    <line x1="220" y1="208" x2="220" y2="218"/>
+    <line x1="290" y1="208" x2="290" y2="218"/>
+    <line x1="360" y1="208" x2="360" y2="218"/>
+    <line x1="430" y1="208" x2="430" y2="218"/>
+  </g>
+  <text x="278" y="272" text-anchor="middle" class="small">电磁场紧耦合，环路面积最小 → 几乎不向外辐射</text>
+
+  <!-- Dual Role Cards -->
+  <rect x="40" y="326" width="232" height="84" rx="8" ry="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="54" y="346" class="label-blue" style="font-size:11.5px;">角色 1：回流路径（Return Path）</text>
+  <text x="54" y="365" class="small">每根高速线均自带镜像回流，</text>
+  <text x="54" y="382" class="small">环路电感 L 极小，抑制串扰与 EMI</text>
+  <text x="54" y="399" class="small-muted">高频段感抗主导（ωL &gt;&gt; R）</text>
+
+  <rect x="284" y="326" width="232" height="84" rx="8" ry="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.2"/>
+  <text x="298" y="346" class="label-purple" style="font-size:11.5px;">角色 2：参考平面（Reference）</text>
+  <text x="298" y="365" class="small">与线宽/介质厚度共同决定 Z0</text>
+  <text x="298" y="382" class="small">（如 50 Ω 单端 / 120 Ω 差分）</text>
+  <text x="298" y="399" class="small-muted">同时对邻层噪声提供天然屏蔽</text>
+
+  <!-- ==================== RIGHT PANEL: SPLIT / SLOTTED GROUND PLANE ==================== -->
+  <rect x="548" y="72" width="508" height="352" rx="14" ry="14" fill="#F7F9FC" stroke="#D9534F" stroke-width="1.5"/>
+  <rect x="564" y="86" width="376" height="24" rx="12" ry="12" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.2"/>
+  <text x="752" y="102" text-anchor="middle" class="label-red">✗ ② 地平面被开槽/跨分割：回流被迫绕槽成天线</text>
+
+  <rect x="564" y="120" width="476" height="196" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- Left Copper Half & Right Copper Half separated by a Deep Slot (x=786..818, y=142..262) -->
+  <path d="M 588 142 L 786 142 L 786 258 L 818 258 L 818 142 L 1016 142 L 1016 296 L 588 296 Z" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+  <!-- Slot Cutout Highlight -->
+  <rect x="786" y="142" width="32" height="116" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.6" stroke-dasharray="4,2"/>
+  <text x="802" y="176" text-anchor="middle" class="label-red" style="font-size:10px;">开</text>
+  <text x="802" y="194" text-anchor="middle" class="label-red" style="font-size:10px;">槽</text>
+  <text x="802" y="212" text-anchor="middle" class="label-red" style="font-size:10px;">/</text>
+  <text x="802" y="230" text-anchor="middle" class="label-red" style="font-size:10px;">割</text>
+  <text x="802" y="248" text-anchor="middle" class="label-red" style="font-size:10px;">缝</text>
+
+  <!-- Signal Trace Crossing Straight Over the Slot (y=198) -->
+  <line x1="606" y1="198" x2="994" y2="198" stroke="#E07B39" stroke-width="4.0" stroke-linecap="round" marker-end="url(#arr-orange)"/>
+  <text x="694" y="186" text-anchor="middle" class="label-orange" style="font-size:11px;">信号线跨越分割缝 →</text>
+
+  <!-- Detoured Return Current Wrapping Around the Bottom of the Slot -->
+  <path d="M 994 214 L 832 214 L 832 276 L 772 276 L 772 214 L 610 214" fill="none" stroke="#D9534F" stroke-width="3.2" stroke-dasharray="8,4" marker-end="url(#arr-red)"/>
+
+  <!-- Huge Radiating Loop Area Highlight inside the detour -->
+  <rect x="774" y="200" width="56" height="74" fill="#D9534F" opacity="0.22"/>
+  <text x="920" y="244" text-anchor="middle" class="label-red" style="font-size:11px;">回流被迫绕槽底！</text>
+  <text x="920" y="262" text-anchor="middle" class="small">环路面积 A 暴涨</text>
+  <text x="688" y="272" text-anchor="middle" class="small-muted">过孔排/散热挖空/乱分割</text>
+
+  <!-- Consequence Cards -->
+  <rect x="564" y="326" width="232" height="84" rx="8" ry="8" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.2"/>
+  <text x="578" y="346" class="label-red" style="font-size:11.5px;">后果 1：等效环路天线（EMI）</text>
+  <text x="578" y="365" class="small">磁通量 Φ ∝ A · di/dt 剧增，</text>
+  <text x="578" y="382" class="small">CISPR 25 辐射发射直接超标，</text>
+  <text x="578" y="399" class="small-muted">且对外界 BCI 干扰门户大开</text>
+
+  <rect x="808" y="326" width="232" height="84" rx="8" ry="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
+  <text x="822" y="346" class="label-yellow" style="font-size:11.5px;">后果 2：阻抗突变与强串扰</text>
+  <text x="822" y="365" class="small">跨缝段参考面丢失 → Z0 跳变</text>
+  <text x="822" y="382" class="small">引发信号反射振铃；绕行回流</text>
+  <text x="822" y="399" class="small-muted">侵入邻近信号区导致强串扰</text>
+
+  <!-- Bottom Action Strip -->
+  <rect x="24" y="438" width="1032" height="44" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.3"/>
+  <text x="540" y="457" text-anchor="middle" class="label-blue">Layout 叠图检查铁律：将 CAN / 晶振 / 高速 SPI 叠在相邻参考地层上逐条核查——严禁任何高速信号跨越分割缝或密集过孔长槽！</text>
+  <text x="540" y="473" text-anchor="middle" class="small">连接器排孔若切出长缝，必须在缝上补加地桥过孔或紧贴缝隙布置高频回流桥接电容（10 nF~100 nF）</text>
+</svg>

@@ -1,0 +1,32 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+
+title 任务四状态机（OSEK/AUTOSAR OS 与 FreeRTOS 对照模型）
+
+state "Suspended\n（未激活 / 手动挂起）" as Suspended <<yellow>>
+state "Ready\n（就绪）" as Ready <<blue>>
+state "Running\n（运行）" as Running <<green>>
+state "Waiting / Blocked\n（阻塞等待）" as Waiting <<orange>>
+
+[*] --> Suspended : OSEK 静态生成（未激活）
+[*] --> Ready : FreeRTOS xTaskCreate\n（创建后直接进入 Ready）
+Suspended --> Ready : ActivateTask\n（FreeRTOS 为 vTaskResume）
+Ready --> Running : 调度点被选中\n（就绪中最高优先级）
+Running --> Ready : 被更高优抢占\n或 taskYIELD()
+Running --> Suspended : OSEK TerminateTask\n或 FreeRTOS vTaskSuspend
+Running --> [*] : FreeRTOS 退出必调\nvTaskDelete(NULL)（严禁 return）
+Running --> Waiting : 主动阻塞\n（延时 / 等事件 / 等锁）
+Waiting --> Ready : 条件满足被唤醒\n（超时到期 / SetEvent / Give）
+
+note right of Waiting
+  OSEK 称 Waiting（仅扩展任务有）
+  FreeRTOS 称 Blocked
+  本文统一叫"阻塞/等待态"
+end note
+
+note left of Ready
+  同优先级按 FIFO 排队
+  Ready ≠ Running：
+  条件齐了、只差 CPU 的都在这
+end note
+@enduml

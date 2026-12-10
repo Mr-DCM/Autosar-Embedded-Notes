@@ -1,0 +1,22 @@
+@startmindmap
+!include ../../../../tools/puml-theme-kb.iuml
+title 指针笔试考点地图
+* 指针笔试
+** 库函数手写
+*** strlen / memcpy / memmove
+*** 重叠拷贝方向判断
+** 类型辨析
+*** 指针数组 vs 数组指针
+*** const char* / char* const
+*** 函数指针与 typedef
+** 数值计算
+*** sizeof 与数组退化
+*** 指针步长与地址增量
+** 事故现场
+*** 野指针 / 悬垂指针
+*** 字符串常量写崩溃
+*** 返回局部变量地址
+** 结构用法
+*** 二级指针交换/出参
+*** 函数指针表状态机
+@endmindmap

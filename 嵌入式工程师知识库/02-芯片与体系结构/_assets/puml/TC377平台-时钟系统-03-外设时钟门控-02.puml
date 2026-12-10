@@ -1,0 +1,19 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 动态关闭外设时钟前的检查流程
+
+start
+:查询外设忙标志/传输状态;
+if (外设空闲?) then (是)
+  :通知使用方「即将关钟」（防并发再启动）;
+  :关闭模块时钟（置位 CLC.DISR 等）;
+  if (需要重启?) then (是)
+    #EAF4E4:重开时钟 + 完整重配外设;
+  else (否)
+    :保持模块低功耗关闭状态;
+  endif
+else (否)
+  #FFF2CC:等待完成或中止传输;
+endif
+stop
+@enduml

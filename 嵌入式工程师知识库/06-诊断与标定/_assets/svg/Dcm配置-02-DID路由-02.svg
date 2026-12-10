@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="475" viewBox="0 0 1080 475">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1080" height="475" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="540" y="34" text-anchor="middle" class="title">DcmDspDid 三层引用链配置结构与 DSP 四道门禁检查顺序</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle">DID 实体通过 DidInfoRef / DidRef / Session / Security 四条引用挂载元信息、读写回调与权限门禁</text>
+
+  <!-- Top Panel: ECUC Reference Tree -->
+  <rect x="24" y="70" width="1032" height="270" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- Root Container: DcmDspDid -->
+  <rect x="44" y="148" width="218" height="114" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.8"/>
+  <rect x="60" y="160" width="186" height="24" rx="12" ry="12" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.1"/>
+  <text x="153" y="176" text-anchor="middle" class="label-blue">DcmDspDid（DID 实体）</text>
+  <text x="153" y="204" text-anchor="middle" class="label-orange">DidId = 0xF190</text>
+  <text x="153" y="224" text-anchor="middle" class="small">挂入 DcmDspDid 列表</text>
+  <text x="153" y="244" text-anchor="middle" class="small-muted">供 SID 0x22 / 0x2E 查表</text>
+
+  <!-- Branch Trunk Line -->
+  <line x1="262" y1="205" x2="310" y2="205" stroke="#7A96BC" stroke-width="2.0"/>
+  <line x1="310" y1="118" x2="310" y2="300" stroke="#7A96BC" stroke-width="2.0"/>
+
+  <!-- Branch 1: DidInfoRef -->
+  <line x1="310" y1="118" x2="352" y2="118" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <rect x="358" y="88" width="206" height="62" rx="10" ry="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+  <text x="461" y="108" text-anchor="middle" class="label-yellow">DcmDspDidInfoRef</text>
+  <text x="461" y="126" text-anchor="middle" class="small">指向 DcmDspDidInfo</text>
+  <text x="461" y="142" text-anchor="middle" class="small-muted">定长/动态 &amp; 读写方向开关</text>
+
+  <line x1="564" y1="118" x2="604" y2="118" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <rect x="610" y="84" width="424" height="70" rx="10" ry="10" fill="#FFFFFF" stroke="#BF9000" stroke-width="1.3"/>
+  <text x="626" y="104" text-anchor="start" class="label-yellow">元信息容器（DcmDspDidInfo）</text>
+  <text x="626" y="123" text-anchor="start" class="small">• DcmDspDidFixed（定长总字节数） / Dynamic（动态长度）</text>
+  <text x="626" y="142" text-anchor="start" class="small">• DcmDspDidRead（允许 0x22） · DcmDspDidWrite（允许 0x2E）</text>
+
+  <!-- Branch 2: DidRef -> DcmDspData -->
+  <line x1="310" y1="205" x2="352" y2="205" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <rect x="358" y="168" width="206" height="74" rx="10" ry="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+  <text x="461" y="190" text-anchor="middle" class="label-green">DcmDspDidRef</text>
+  <text x="461" y="210" text-anchor="middle" class="small">指向 DcmDspData</text>
+  <text x="461" y="229" text-anchor="middle" class="small-muted">数据段类型 / 长度 / 回调入口</text>
+
+  <line x1="564" y1="205" x2="604" y2="205" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <rect x="610" y="164" width="424" height="86" rx="10" ry="10" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.3"/>
+  <text x="626" y="183" text-anchor="start" class="label-green">数据段容器（DcmDspData）</text>
+  <text x="626" y="201" text-anchor="start" class="small">• DcmDspDataType / DataLength（数据类型、位宽与换算）</text>
+  <text x="626" y="219" text-anchor="start" class="small">• ReadDataFnc / WriteDataFnc（SWC/NvM 通道读写回调）</text>
+  <text x="626" y="237" text-anchor="start" class="small">• ConditionCheckRead（读前置条件，不满足回 NRC 0x22）</text>
+
+  <!-- Branch 3 & 4: Session & Security -->
+  <line x1="310" y1="300" x2="352" y2="300" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <rect x="358" y="266" width="320" height="58" rx="10" ry="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+  <text x="518" y="288" text-anchor="middle" class="label-purple">DcmDspSessionLevelRef（会话白名单）</text>
+  <text x="518" y="308" text-anchor="middle" class="small">列出允许访问该 DID 的会话（漏勾扩展会话回 0x31）</text>
+
+  <rect x="698" y="266" width="336" height="58" rx="10" ry="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+  <text x="866" y="288" text-anchor="middle" class="label-orange">DcmDspSecurityLevelRef（安全门禁）</text>
+  <text x="866" y="308" text-anchor="middle" class="small">访问所需 0x27 安全等级（读类常锁 0，写类锁 1/2）</text>
+
+  <!-- Bottom Panel: DSP 4-Gate Runtime Check Sequence -->
+  <rect x="24" y="356" width="1032" height="102" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="366" width="330" height="22" rx="11" ry="11" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.1"/>
+  <text x="205" y="381" text-anchor="middle" class="label-blue">DSP 运行期四道门禁（DSD 过 SID 门后按序检查）</text>
+
+  <!-- 5 Boxes in a Row -->
+  <rect x="40" y="396" width="174" height="48" rx="8" ry="8" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.3"/>
+  <text x="127" y="416" text-anchor="middle" class="label-red">① DidId 查表</text>
+  <text x="127" y="434" text-anchor="middle" class="small">未找到 → NRC 0x31</text>
+
+  <line x1="214" y1="420" x2="240" y2="420" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <rect x="246" y="396" width="194" height="48" rx="8" ry="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.3"/>
+  <text x="343" y="416" text-anchor="middle" class="label-purple">② 会话白名单</text>
+  <text x="343" y="434" text-anchor="middle" class="small">不含当前 → 0x31（无0x7E）</text>
+
+  <line x1="440" y1="420" x2="466" y2="420" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <rect x="472" y="396" width="174" height="48" rx="8" ry="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.3"/>
+  <text x="559" y="416" text-anchor="middle" class="label-orange">③ 安全等级</text>
+  <text x="559" y="434" text-anchor="middle" class="small">未解锁 → NRC 0x33</text>
+
+  <line x1="646" y1="420" x2="672" y2="420" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <rect x="678" y="396" width="174" height="48" rx="8" ry="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.3"/>
+  <text x="765" y="416" text-anchor="middle" class="label-yellow">④ 前置条件</text>
+  <text x="765" y="434" text-anchor="middle" class="small">不满足 → NRC 0x22</text>
+
+  <line x1="852" y1="420" x2="878" y2="420" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <rect x="884" y="396" width="156" height="48" rx="8" ry="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+  <text x="962" y="416" text-anchor="middle" class="label-green">⑤ 执行回调</text>
+  <text x="962" y="434" text-anchor="middle" class="small">拼装正响应返回</text>
+</svg>

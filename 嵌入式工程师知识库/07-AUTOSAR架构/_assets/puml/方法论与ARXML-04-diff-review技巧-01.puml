@@ -1,0 +1,16 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 配置 diff review 流程
+start
+:拿到两版 .arxml / .xdm;
+:第一步：规范化\n统一格式化（缩进 / 属性顺序 / 自闭合）\n或经工具重新导出;
+:第二步：文本 diff\nBeyond Compare / VS Code / git diff;
+:第三步：过滤噪音\n只看 ECUC-CONTAINER-VALUE 增删\n与 PARAMETER / REFERENCE 值变化;
+if (差异是否符合变更单预期?) then (是)
+  :按 checklist 逐条评审\n（越界 / def-ref 失配 / 引用断链）;
+else (否)
+  :打回：先解释「谁改的、为什么改」\n再谈技术评审;
+endif
+:diff 报告随变更单归档;
+stop
+@enduml

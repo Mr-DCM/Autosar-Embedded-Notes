@@ -1,0 +1,25 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title TC377 从上电到 main 的启动时序（骨架）
+
+participant "电源/复位" as PWR <<blue>>
+participant "SSW\n(片上 BootROM)" as SSW <<purple>>
+participant "UCB_BMHD0..3\n(DFlash0)" as BMHD <<orange>>
+participant "CPU0\ncstart" as C0 <<green>>
+participant "CPU1 / 2" as C12 <<green>>
+participant "main" as M <<blue>>
+
+PWR -> SSW : 复位释放，CPU0 从\nBootROM 执行 SSW
+SSW -> SSW : 最小初始化与\nHWCFG[3..5] 采样
+SSW -> BMHD : 读 BMHD0..3 BMI/STAD\n并校验 CRCBMHD
+alt BMHD 有效（校验通过）
+  SSW -> C0 : 跳至 STAD（PFlash0）
+  C0 -> C0 : 建 C 环境：A10/A15/\nCSA/.data/.bss
+  C0 -> C12 : IfxCpu_startCore\n释放 CPU1/2
+  C12 -> C12 : 各核建私有\n栈与 CSA
+  C12 --> C0 : emitEvent/waitEvent\n同步握手
+  C0 -> M : call main
+else 无有效 BMHD / 校验失败
+  SSW -> SSW : 停在引导加载器\n(ASC/CAN BSL)
+end
+@enduml

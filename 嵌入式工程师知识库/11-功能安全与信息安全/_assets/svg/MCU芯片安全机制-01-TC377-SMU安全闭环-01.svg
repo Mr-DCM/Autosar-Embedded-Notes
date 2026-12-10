@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="600" viewBox="0 0 1100 600">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#D9534F"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2F4B6E"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#7B5FB5"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1100" height="600" fill="#FFFFFF"/>
+
+  <!-- Title & Subtitle -->
+  <text x="550" y="32" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="18" font-weight="bold" fill="#1F3A5F">AURIX TC377 SMU 与 TLF35584 硬件安全状态闭环</text>
+  <text x="550" y="54" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#5A6B84">片内安全诊断统一汇聚 SMU（AG0..AG11），经内部响应与 FSP / SPI 联动外部 SBC 在 FTTI 内物理断电</text>
+
+  <!-- Left+Center Domain: TC377 MCU (x=24..686, y=70..576) -->
+  <rect x="24" y="70" width="662" height="506" rx="12" fill="#F7F9FC" stroke="#7A96BC" stroke-width="1.6" stroke-dasharray="6,3"/>
+  <rect x="40" y="80" width="318" height="28" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="199" y="99" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" font-weight="bold" fill="#2F4B6E">Infineon AURIX TC377（MCU 芯片安全域）</text>
+
+  <!-- 6 Chip-Level Safety Monitor Cards (x=40..324, w=284, h=62, gap=12) -->
+  <rect x="40" y="120" width="284" height="62" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <text x="182" y="144" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" font-weight="bold" fill="#2F4B6E">CPU0 / CPU1 锁步核（Lockstep）</text>
+  <text x="182" y="166" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#3D4E66">2 周期延迟比对 · CPU2 非锁步（AG0/AG1）</text>
+
+  <rect x="40" y="194" width="284" height="62" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <text x="182" y="218" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" font-weight="bold" fill="#2F4B6E">LBIST &amp; MBIST（MTU 自检）</text>
+  <text x="182" y="240" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#3D4E66">启动期逻辑与 SRAM 潜伏故障自检（AG2/AG6）</text>
+
+  <rect x="40" y="268" width="284" height="62" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+  <text x="182" y="292" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" font-weight="bold" fill="#3F6F35">PFlash / DFlash / SRAM ECC</text>
+  <text x="182" y="314" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#3D4E66">SEC-DED 纠单检双 · 擦除态 0x00（AG6/AG7）</text>
+
+  <rect x="40" y="342" width="284" height="62" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+  <text x="182" y="366" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" font-weight="bold" fill="#3F6F35">Clock / PLL &amp; PMS / EVR 监控</text>
+  <text x="182" y="388" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#3D4E66">时钟失锁与核压二次监控（AG8/AG9）</text>
+
+  <rect x="40" y="416" width="284" height="62" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+  <text x="182" y="440" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" font-weight="bold" fill="#B3541E">CPUx / Safety WDT 硬件狗</text>
+  <text x="182" y="462" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#3D4E66">密码 + Time-Check · Safety ENDINIT（AG8）</text>
+
+  <rect x="40" y="490" width="284" height="62" rx="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+  <text x="182" y="514" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" font-weight="bold" fill="#5B3E96">WdgM / 软件主动故障注入</text>
+  <text x="182" y="536" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#3D4E66">主动置位 AG10 软件报警触发安全状态</text>
+
+  <!-- Collector Bus from 6 Cards into SMU_core -->
+  <line x1="324" y1="151" x2="344" y2="151" stroke="#5A6B84" stroke-width="1.6"/>
+  <line x1="324" y1="225" x2="344" y2="225" stroke="#5A6B84" stroke-width="1.6"/>
+  <line x1="324" y1="299" x2="344" y2="299" stroke="#5A6B84" stroke-width="1.6"/>
+  <line x1="324" y1="373" x2="344" y2="373" stroke="#5A6B84" stroke-width="1.6"/>
+  <line x1="324" y1="447" x2="344" y2="447" stroke="#5A6B84" stroke-width="1.6"/>
+  <line x1="324" y1="521" x2="344" y2="521" stroke="#5A6B84" stroke-width="1.6"/>
+  <line x1="344" y1="151" x2="344" y2="521" stroke="#5A6B84" stroke-width="1.8"/>
+  <line x1="344" y1="328" x2="376" y2="328" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Center Top: Internal Reaction Box (x=378..668, y=120..216) -->
+  <rect x="378" y="120" width="290" height="96" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <text x="523" y="144" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#5B3E96">SMU 内部反应（Internal Reaction）</text>
+  <text x="523" y="166" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" fill="#5B3E96">IGCS0..2 中断 · NMI · CPU Stop</text>
+  <text x="523" y="186" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" fill="#5B3E96">System / Application Reset</text>
+  <text x="523" y="205" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#3D4E66">Recovery Timer：软件响应超时自动升级复位</text>
+
+  <!-- Arrow from SMU_core up to Internal Reaction -->
+  <line x1="523" y1="244" x2="523" y2="218" stroke="#7B5FB5" stroke-width="1.8" marker-end="url(#arrow-purple)"/>
+
+  <!-- Center Mid: SMU_core + SMU_stdby Box (x=378..668, y=244..414) -->
+  <rect x="378" y="244" width="290" height="170" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.8"/>
+  <text x="523" y="269" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13.5" font-weight="bold" fill="#8A6100">SMU_core（集中安全管理单元）</text>
+
+  <!-- State Machine Pills inside SMU_core -->
+  <rect x="394" y="282" width="72" height="24" rx="5" fill="#FFFFFF" stroke="#BF9000" stroke-width="1.2"/>
+  <text x="430" y="298" text-anchor="middle" font-family="'Consolas', sans-serif" font-size="11.5" font-weight="bold" fill="#8A6100">START</text>
+  <line x1="466" y1="294" x2="484" y2="294" stroke="#8A6100" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+  <rect x="487" y="282" width="72" height="24" rx="5" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="523" y="298" text-anchor="middle" font-family="'Consolas', sans-serif" font-size="11.5" font-weight="bold" fill="#3F6F35">RUN</text>
+  <line x1="559" y1="294" x2="577" y2="294" stroke="#D9534F" stroke-width="1.4" marker-end="url(#arrow-red)"/>
+
+  <rect x="580" y="282" width="72" height="24" rx="5" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.2"/>
+  <text x="616" y="298" text-anchor="middle" font-family="'Consolas', sans-serif" font-size="11.5" font-weight="bold" fill="#A12F2B">FAULT</text>
+
+  <text x="523" y="330" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" fill="#5A4200">报警组 AG0..AG11 锁存与反应矩阵</text>
+  <text x="523" y="352" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" fill="#5A4200">配置寄存器受 Safety ENDINIT 写保护</text>
+  <text x="523" y="374" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" fill="#5A4200">FSP：双态电平 / 时间切换方波协议</text>
+  <rect x="394" y="384" width="258" height="22" rx="5" fill="#FFFFFF" stroke="#BF9000" stroke-width="1"/>
+  <text x="523" y="399" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" font-weight="bold" fill="#8A6100">+ SMU_stdby（待机域独立监控 PMS / BIST）</text>
+
+  <!-- Center Bottom: SPI & Reverse Monitoring (x=378..668, y=442..552) -->
+  <rect x="378" y="442" width="290" height="110" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="523" y="467" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#2F4B6E">SPI 喂狗与反向互看通道</text>
+  <text x="523" y="490" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" fill="#3D4E66">周期完成 WWD 窗口 + FWD 问答响应</text>
+  <text x="523" y="512" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" fill="#3D4E66">启动自检全通后 ReleaseFSP 放行上电</text>
+  <text x="523" y="534" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" fill="#3D4E66">反向周期读 SBC 状态标志，防单点盲区</text>
+
+  <!-- Right Domain: External SBC TLF35584 (x=762..1076, y=70..576) -->
+  <rect x="762" y="70" width="314" height="506" rx="12" fill="#FFF9F5" stroke="#E07B39" stroke-width="1.6" stroke-dasharray="6,3"/>
+  <rect x="778" y="80" width="282" height="28" rx="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.2"/>
+  <text x="919" y="99" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" font-weight="bold" fill="#B3541E">外部 SBC（TLF35584 安全域）</text>
+
+  <!-- SBC Box 1: Independent Power & ABIST (y=120..202) -->
+  <rect x="778" y="120" width="282" height="82" rx="9" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+  <text x="919" y="144" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" font-weight="bold" fill="#B3541E">独立基准供电 &amp; ABIST 自检</text>
+  <text x="919" y="167" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" fill="#3D4E66">独立时钟与欠压/过压二次监控</text>
+  <text x="919" y="188" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" fill="#3D4E66">上电默认 INIT 态（SS1/SS2 锁低）</text>
+
+  <!-- SBC Box 2: ERR & WWD/FWD Monitor (y=230..350) -->
+  <rect x="778" y="230" width="282" height="120" rx="9" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.7"/>
+  <text x="919" y="255" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#8A6100">ERR 引脚 &amp; 双看门狗仲裁</text>
+  <text x="919" y="279" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" fill="#5A4200">ERR 引脚实时监控 MCU FSP 信号</text>
+  <text x="919" y="301" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" fill="#5A4200">窗口狗 WWD + 问答狗 FWD 独立判活</text>
+  <text x="919" y="324" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" font-weight="bold" fill="#A12F2B">任一异常/超窗/答错 → 立即入故障态</text>
+
+  <!-- Arrow from SBC Box 1 to Box 2 -->
+  <line x1="919" y1="202" x2="919" y2="228" stroke="#E07B39" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- Arrow from SBC Box 2 to Box 3 -->
+  <line x1="919" y1="350" x2="919" y2="374" stroke="#D9534F" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+
+  <!-- SBC Box 3: SS1/SS2 & ROT Safe State Driver (y=376..486) -->
+  <rect x="778" y="376" width="282" height="110" rx="9" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.8"/>
+  <text x="919" y="400" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#A12F2B">硬件安全状态输出（Safe State）</text>
+  <text x="919" y="423" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" fill="#A12F2B">① 立即拉低 SS1：切断高边/预驱供电</text>
+  <text x="919" y="445" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" fill="#A12F2B">② 延时拉低 SS2：关断次级安全通道</text>
+  <text x="919" y="468" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" font-weight="bold" fill="#A12F2B">③ 拉低 ROT 复位 MCU（&lt; FTTI）</text>
+
+  <!-- Arrow from SBC Box 3 to Box 4 -->
+  <line x1="919" y1="486" x2="919" y2="508" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- SBC Box 4: Power Stage / Actuator Safe State (y=510..560) -->
+  <rect x="778" y="510" width="282" height="50" rx="9" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="919" y="532" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" font-weight="bold" fill="#3F6F35">功率级 / 执行器物理断电</text>
+  <text x="919" y="550" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#3F6F35">零扭矩 / 关阀 / 释放继电器（可靠安全态）</text>
+
+  <!-- Inter-chip Signal 1: FSP Pin (straight horizontal at y=274) -->
+  <line x1="668" y1="274" x2="776" y2="274" stroke="#D9534F" stroke-width="2" marker-end="url(#arrow-red)"/>
+  <rect x="692" y="246" width="64" height="20" rx="4" fill="#FFFFFF" stroke="#D9534F" stroke-width="1"/>
+  <text x="724" y="260" text-anchor="middle" font-family="'Consolas', sans-serif" font-size="11" font-weight="bold" fill="#A12F2B">FSP→ERR</text>
+  <text x="724" y="290" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="10.5" fill="#A12F2B">方波/拉低</text>
+
+  <!-- Inter-chip Signal 2: SPI Bidirectional Path (clean L-elbow in corridor x=724) -->
+  <path d="M 670,496 L 724,496 L 724,324 L 776,324" fill="none" stroke="#2F4B6E" stroke-width="1.8" marker-start="url(#arrow-blue)" marker-end="url(#arrow-blue)"/>
+  <rect x="694" y="400" width="60" height="34" rx="4" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1"/>
+  <text x="724" y="414" text-anchor="middle" font-family="'Consolas', sans-serif" font-size="11" font-weight="bold" fill="#2F4B6E">SPI</text>
+  <text x="724" y="429" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="10" fill="#2F4B6E">WWD/FWD</text>
+</svg>

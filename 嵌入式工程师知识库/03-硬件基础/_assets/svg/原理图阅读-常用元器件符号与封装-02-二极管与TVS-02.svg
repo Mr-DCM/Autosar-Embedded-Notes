@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="470" viewBox="0 0 1060 470">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4A78B8"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1060" height="470" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="530" y="34" text-anchor="middle" class="title" font-size="18">12V 车载 TVS 选型电压链校验 与 连接器 ESD 布局拓扑</text>
+  <text x="530" y="54" text-anchor="middle" class="subtitle" font-size="12">电压链一路向下必须"严格包住"；ESD 防护必须紧贴连接器入口，先于限流串阻将静电泄放到地</text>
+
+  <!-- ==================== TOP PANEL: TVS Voltage Chain Staircase ==================== -->
+  <rect x="24" y="72" width="1012" height="176" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="86" width="390" height="24" rx="12" ry="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.2"/>
+  <text x="235" y="102" text-anchor="middle" class="label-orange" font-size="12">① 12V 系统 KL30 TVS 电压链阶梯校验（严格递增留裕量）</text>
+
+  <!-- 5 Ladder Cards with '<' signs -->
+  <!-- Box 1: Normal Max 16V -->
+  <rect x="42" y="124" width="172" height="74" rx="10" ry="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+  <text x="128" y="147" text-anchor="middle" class="label-green" font-size="12.5">常态最高 16 V</text>
+  <text x="128" y="167" text-anchor="middle" class="small" font-size="10.5">9~16 V 正常工况</text>
+  <text x="128" y="185" text-anchor="middle" class="small-muted" font-size="10">含充电 14.4V + 纹波</text>
+
+  <text x="229" y="168" text-anchor="middle" class="label-blue" font-size="20">&lt;</text>
+
+  <!-- Box 2: VRWM 18V -->
+  <rect x="244" y="124" width="172" height="74" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <text x="330" y="147" text-anchor="middle" class="label-blue" font-size="12.5">V_RWM = 18 V</text>
+  <text x="330" y="167" text-anchor="middle" class="small" font-size="10.5">最大反向工作电压</text>
+  <text x="330" y="185" text-anchor="middle" class="small-muted" font-size="10">TVS 平时可靠截止</text>
+
+  <text x="431" y="168" text-anchor="middle" class="label-blue" font-size="20">&lt;</text>
+
+  <!-- Box 3: VBR 20~22V -->
+  <rect x="446" y="124" width="172" height="74" rx="10" ry="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+  <text x="532" y="147" text-anchor="middle" class="label-yellow" font-size="12.5">V_BR = 20~22 V</text>
+  <text x="532" y="167" text-anchor="middle" class="small" font-size="10.5">雪崩击穿电压（@I_T）</text>
+  <text x="532" y="185" text-anchor="middle" class="small-muted" font-size="10">含 ±5~10% 公差带</text>
+
+  <text x="633" y="168" text-anchor="middle" class="label-blue" font-size="20">&lt;</text>
+
+  <!-- Box 4: VC ~30V -->
+  <rect x="648" y="124" width="172" height="74" rx="10" ry="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="734" y="147" text-anchor="middle" class="label-orange" font-size="12.5">V_C ≈ 29~32 V</text>
+  <text x="734" y="167" text-anchor="middle" class="small" font-size="10.5">峰值电流 I_PP 钳位压</text>
+  <text x="734" y="185" text-anchor="middle" class="small-muted" font-size="10">抛负载瞬间被削于此</text>
+
+  <text x="835" y="168" text-anchor="middle" class="label-blue" font-size="20">&lt;</text>
+
+  <!-- Box 5: Downstream 40V -->
+  <rect x="850" y="124" width="170" height="74" rx="10" ry="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <text x="935" y="147" text-anchor="middle" class="label-purple" font-size="12.5">后级耐压 ≥ 40 V</text>
+  <text x="935" y="167" text-anchor="middle" class="small" font-size="10.5">Buck DCDC 输入极限</text>
+  <text x="935" y="185" text-anchor="middle" class="small-muted" font-size="10">留足余量防击穿</text>
+
+  <text x="530" y="232" text-anchor="middle" class="small" font-size="11">同时校核：入口配保险丝/PPTC（防 TVS 短路失效起火）· 峰值脉冲功率 P_PPM 按抛负载 Pulse 5a 留 ≥ 30% 余量</text>
+
+  <!-- ==================== BOTTOM PANEL: Connector ESD Placement ==================== -->
+  <rect x="24" y="264" width="1012" height="186" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="278" width="380" height="24" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="230" y="294" text-anchor="middle" class="label-blue" font-size="12">② 信号线连接器侧 ESD 阵列正确布局顺序（先泄放、后限流）</text>
+
+  <rect x="40" y="312" width="980" height="122" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- Connector Block -->
+  <rect x="64" y="336" width="114" height="52" rx="8" ry="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="121" y="358" text-anchor="middle" class="label-yellow" font-size="12">外部连接器</text>
+  <text x="121" y="376" text-anchor="middle" class="small-muted" font-size="10">±8 / ±15 kV 入口</text>
+
+  <!-- Wire to ESD Node (x=288) -->
+  <line x1="178" y1="362" x2="438" y2="362" stroke="#4A78B8" stroke-width="2.4"/>
+  <circle cx="290" cy="362" r="4.5" fill="#D9534F"/>
+
+  <!-- ESD Shunt Branch to GND (x=290) -->
+  <line x1="290" y1="362" x2="290" y2="376" stroke="#D9534F" stroke-width="2.2"/>
+  <rect x="214" y="376" width="152" height="30" rx="6" ry="6" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.5"/>
+  <text x="290" y="395" text-anchor="middle" class="label-red" font-size="11">ESD 阵列（0.5~几 pF）</text>
+  <line x1="290" y1="406" x2="290" y2="416" stroke="#5A6B84" stroke-width="2.0"/>
+  <line x1="276" y1="416" x2="304" y2="416" stroke="#5A6B84" stroke-width="2.0"/>
+  <line x1="281" y1="421" x2="299" y2="421" stroke="#5A6B84" stroke-width="1.6"/>
+  <line x1="286" y1="426" x2="294" y2="426" stroke="#5A6B84" stroke-width="1.3"/>
+  <text x="290" y="348" text-anchor="middle" class="label-red" font-size="10.5">① 紧贴入口优先泄放</text>
+
+  <!-- Series Current-Limiting Resistor -->
+  <rect x="438" y="349" width="96" height="26" rx="4" ry="4" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="486" y="366" text-anchor="middle" class="label-yellow" font-size="11">限流串阻 R_s</text>
+  <text x="486" y="392" text-anchor="middle" class="small-muted" font-size="10">② 限制残余电流进引脚</text>
+  <line x1="534" y1="362" x2="626" y2="362" stroke="#4A78B8" stroke-width="2.4" marker-end="url(#arr-blue)"/>
+
+  <!-- MCU IO Block -->
+  <rect x="630" y="336" width="122" height="52" rx="8" ry="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="691" y="358" text-anchor="middle" class="label-blue" font-size="12">MCU IO / 收发器</text>
+  <text x="691" y="376" text-anchor="middle" class="small-muted" font-size="10">受保护内核引脚</text>
+
+  <!-- Right Side Warning Note inside bottom box -->
+  <rect x="774" y="328" width="230" height="90" rx="8" ry="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="889" y="348" text-anchor="middle" class="label-green" font-size="11.5">PCB 布局与排障要点</text>
+  <text x="786" y="367" class="small" font-size="10.5">• ESD 管到地过孔要短粗，降低感抗</text>
+  <text x="786" y="384" class="small" font-size="10.5">• CAN 差分对 ESD 须对称低容</text>
+  <text x="786" y="401" class="label-red" font-size="10.5">• TVS 老化漏电 → 总线边沿变缓</text>
+</svg>

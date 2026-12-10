@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="520" viewBox="0 0 1080 520">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+    <marker id="arr-yellow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#BF9000"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1080" height="520" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="540" y="34" text-anchor="middle" class="title">MCU 时钟树通用结构（时钟源 → PLL 倍频 → 系统分频 → 外设域）</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle">复位默认走内部 RC（f_RC）→ 软件启振并锁相 PLL → 安全切至高频主时钟，并严守 f_CPU ≥ f_SPB/f_Bus ≥ f_PB</text>
+
+  <!-- 4 Column Containers -->
+  <!-- Col 1: Clock Sources -->
+  <rect x="24" y="72" width="212" height="358" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.3"/>
+  <rect x="44" y="84" width="172" height="24" rx="12" ry="12" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
+  <text x="130" y="100" text-anchor="middle" class="label-yellow">① 时钟源（Sources）</text>
+
+  <!-- Col 2: PLL & System Clock MUX -->
+  <rect x="256" y="72" width="286" height="266" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.3"/>
+  <rect x="284" y="84" width="230" height="24" rx="12" ry="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.2"/>
+  <text x="399" y="100" text-anchor="middle" class="label-purple">② 锁相环倍频与系统时钟选择</text>
+
+  <!-- Col 3: System Dividers -->
+  <rect x="562" y="72" width="208" height="266" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.3"/>
+  <rect x="582" y="84" width="168" height="24" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="666" y="100" text-anchor="middle" class="label-blue">③ 系统级分频（DIV）</text>
+
+  <!-- Col 4: Target Domains -->
+  <rect x="790" y="72" width="266" height="358" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.3"/>
+  <rect x="822" y="84" width="202" height="24" rx="12" ry="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="923" y="100" text-anchor="middle" class="label-green">④ 目标域与外设（Targets）</text>
+
+  <!-- Column 1 Nodes -->
+  <rect x="40" y="128" width="180" height="72" rx="10" ry="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="130" y="150" text-anchor="middle" class="label-yellow">外部晶振 OSC</text>
+  <text x="130" y="170" text-anchor="middle" class="small">高精度 ppm 级（如 20 MHz）</text>
+  <text x="130" y="188" text-anchor="middle" class="small-muted">CAN/通信精准基准</text>
+
+  <rect x="40" y="232" width="180" height="72" rx="10" ry="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="130" y="254" text-anchor="middle" class="label-yellow">内部 RC（f_RC）</text>
+  <text x="130" y="274" text-anchor="middle" class="small">复位默认时钟 / CSS 备份</text>
+  <text x="130" y="292" text-anchor="middle" class="small-muted">无需起振，精度 ±1~2%</text>
+
+  <rect x="40" y="346" width="180" height="68" rx="10" ry="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+  <text x="130" y="368" text-anchor="middle" class="label-yellow">内部低速 RC / RTC</text>
+  <text x="130" y="388" text-anchor="middle" class="small">低功耗唤醒 / 看门狗</text>
+  <text x="130" y="404" text-anchor="middle" class="small-muted">32 kHz / 128 kHz 级</text>
+
+  <!-- Column 2 Nodes: PLL + MUX -->
+  <rect x="270" y="122" width="170" height="84" rx="10" ry="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.7"/>
+  <text x="355" y="143" text-anchor="middle" class="label-purple">锁相环 PLL</text>
+  <text x="355" y="163" text-anchor="middle" class="small" style="font-weight:700; fill:#5B3E96;">f_VCO = f_ref × N / P</text>
+  <text x="355" y="180" text-anchor="middle" class="small" style="font-weight:700; fill:#5B3E96;">f_PLL = f_VCO / K</text>
+  <text x="355" y="198" text-anchor="middle" class="small-muted">例：20×40/2/2 = 200 MHz</text>
+
+  <!-- MUX block cleanly to the right of PLL & f_RC -->
+  <rect x="466" y="168" width="62" height="106" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.7"/>
+  <text x="497" y="206" text-anchor="middle" class="label-blue">SYS</text>
+  <text x="497" y="224" text-anchor="middle" class="label-blue">MUX</text>
+  <text x="497" y="246" text-anchor="middle" class="small-muted">源切换</text>
+  <text x="497" y="261" text-anchor="middle" class="small-muted">防毛刺</text>
+
+  <!-- Column 3 Nodes: 3 Dividers -->
+  <rect x="578" y="122" width="176" height="56" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="666" y="145" text-anchor="middle" class="label-blue">内核时钟 DIV（f_CPU）</text>
+  <text x="666" y="165" text-anchor="middle" class="small">例：÷1 → 200 MHz</text>
+
+  <rect x="578" y="194" width="176" height="56" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="666" y="217" text-anchor="middle" class="label-blue">总线时钟 DIV（f_SPB）</text>
+  <text x="666" y="237" text-anchor="middle" class="small">例：÷2 → 100 MHz</text>
+
+  <rect x="578" y="266" width="176" height="56" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="666" y="289" text-anchor="middle" class="label-blue">外设时钟 DIV（f_PB）</text>
+  <text x="666" y="309" text-anchor="middle" class="small">例：÷4 → 50 MHz（功能时钟）</text>
+
+  <!-- Column 4 Nodes: 4 Target Domains -->
+  <rect x="808" y="118" width="232" height="50" rx="10" ry="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="924" y="139" text-anchor="middle" class="label-green">CPU0 / CPU1 / CPU2</text>
+  <text x="924" y="157" text-anchor="middle" class="small-muted">主核指令流水线（最高主频）</text>
+
+  <rect x="808" y="180" width="232" height="54" rx="10" ry="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="924" y="201" text-anchor="middle" class="label-orange">Flash 接口（需匹配等待态!）</text>
+  <text x="924" y="220" text-anchor="middle" class="small">切高频前必先增 Wait State，防取指出错</text>
+
+  <rect x="808" y="248" width="232" height="54" rx="10" ry="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="924" y="269" text-anchor="middle" class="label-green">GTM / ADC / DMA</text>
+  <text x="924" y="288" text-anchor="middle" class="small-muted">片上高速定时 / 采样 / 搬运总线域</text>
+
+  <rect x="808" y="320" width="232" height="94" rx="10" ry="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="924" y="344" text-anchor="middle" class="label-green">CAN / UART / SPI / PWM</text>
+  <text x="924" y="364" text-anchor="middle" class="small" style="font-size:10.5px;">波特率整除友好 (50M ÷ 500k = 100 tq)</text>
+  <text x="924" y="384" text-anchor="middle" class="small-muted">休眠态可切至低速 RC 维持唤醒 / 看门狗</text>
+  <text x="924" y="402" text-anchor="middle" class="small-muted">异步外设域需两级同步器防亚稳态</text>
+
+  <!-- Connectors (100% Planar, ZERO crossings!) -->
+  <!-- OSC -> PLL -->
+  <line x1="220" y1="164" x2="266" y2="164" stroke="#7B5FB5" stroke-width="1.9" marker-end="url(#arr-purple)"/>
+
+  <!-- PLL -> SYS MUX (upper input) -->
+  <path d="M 440 164 L 453 164 L 453 196 L 462 196" fill="none" stroke="#7B5FB5" stroke-width="1.9" marker-end="url(#arr-purple)"/>
+
+  <!-- f_RC -> SYS MUX (lower input, reset default direct) -->
+  <path d="M 220 268 L 453 268 L 453 248 L 462 248" fill="none" stroke="#BF9000" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arr-yellow)"/>
+  <rect x="278" y="256" width="154" height="22" rx="6" ry="6" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.1"/>
+  <text x="355" y="271" text-anchor="middle" class="label-yellow" style="font-size:10.5px;">复位默认直通 / 失锁备份</text>
+
+  <!-- SYS MUX -> 3 Dividers (clean orthogonal fanout trunk at x=548) -->
+  <path d="M 528 221 L 548 221 L 548 150 L 574 150" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <line x1="548" y1="221" x2="574" y2="221" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <path d="M 548 221 L 548 294 L 574 294" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- DIV_CPU -> CPU & FLASH (branch at x=778) -->
+  <path d="M 754 143 L 804 143" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <path d="M 754 162 L 778 162 L 778 206 L 804 206" fill="none" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- DIV_BUS -> GTM/ADC/DMA (cleanly below Flash branch, x=778 starts at y=222 -> 275) -->
+  <path d="M 754 224 L 778 224 L 778 275 L 804 275" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- DIV_PB -> CAN/UART/SPI/PWM (y=294 -> 346) -->
+  <path d="M 754 294 L 778 294 L 778 346 L 804 346" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- LPRC -> CAN/UART/SPI/PWM (bottom straight corridor at y=382, completely below Col 2 & 3!) -->
+  <line x1="220" y1="382" x2="804" y2="382" stroke="#BF9000" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arr-yellow)"/>
+  <rect x="422" y="370" width="212" height="24" rx="6" ry="6" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.1"/>
+  <text x="528" y="386" text-anchor="middle" class="label-yellow" style="font-size:11px;">休眠慢时钟直通（低功耗 / 看门狗）</text>
+
+  <!-- Bottom Red-Line Constraints Bar -->
+  <rect x="24" y="444" width="1032" height="56" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+  <text x="540" y="466" text-anchor="middle" class="small" style="font-weight:700; fill:#1F3A5F;">频率规划三条红线（以芯片 RM/DS 为准）：① f_CPU ≤ 最大主频  ·  ② f_SPB/f_Bus ≤ f_CPU（相位约束）  ·  ③ Flash 等待态与 f_CPU 同步匹配</text>
+  <text x="540" y="486" text-anchor="middle" class="small-muted">标准公式：f_VCO = f_ref × (N / P)，f_PLL = f_VCO / K（TC377 称 PDIV/NDIV/K2DIV，S32K 称 PREDIV/MULT）；PFD 输入与 VCO 频率须落在手册合法窗口内</text>
+</svg>

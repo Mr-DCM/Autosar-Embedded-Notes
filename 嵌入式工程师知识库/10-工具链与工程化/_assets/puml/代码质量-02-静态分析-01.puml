@@ -1,0 +1,12 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 静态分析三层能力：从表面到深度
+rectangle "① 规则/词法层\n命名、格式、魔数、复杂度\n(便宜，量大)" as L1 <<blue>>
+rectangle "② 控制流层\n可达性、死代码、分支覆盖\n(中等)" as L2 <<purple>>
+rectangle "③ 数据流层\n未初始化使用、越界、空指针\n除零、悬垂指针\n(贵，最值钱)" as L3 <<orange>>
+file "告警分流台\n真问题→修复\n误报→标注/抑制\n待议→清单" as TRI <<green>>
+
+L1 --> TRI
+L2 --> TRI
+L3 --> TRI
+@enduml

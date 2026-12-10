@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="466" viewBox="0 0 980 466" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+  <defs>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7B5FB5"/>
+    </marker>
+    <marker id="arr-yellow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#BF9000"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="980" height="466" fill="#FFFFFF"/>
+  <text x="490" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#1F3A5F">SPI 全双工：两个移位寄存器接成一个环，发一字节必然收一字节</text>
+
+  <!-- SCK Clock Source -->
+  <rect x="315" y="56" width="350" height="34" rx="17" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+  <text x="490" y="78" text-anchor="middle" font-size="13" font-weight="bold" fill="#8A6100">SCK 共享时钟：每拍同步移位 1 bit（8 拍完成交换）</text>
+  <polyline points="315,73 236,73 236,120" fill="none" stroke="#BF9000" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#arr-yellow)"/>
+  <polyline points="665,73 744,73 744,120" fill="none" stroke="#BF9000" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#arr-yellow)"/>
+
+  <!-- Master Shift Register -->
+  <rect x="76" y="122" width="320" height="140" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.8"/>
+  <text x="236" y="150" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#2F4B6E">主机移位寄存器（Master）</text>
+  <!-- 8 bit cells: x=92..380 (8 * 36 = 288) -->
+  <g fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.3">
+    <rect x="92"  y="168" width="36" height="40" rx="4"/>
+    <rect x="128" y="168" width="36" height="40" rx="4"/>
+    <rect x="164" y="168" width="36" height="40" rx="4"/>
+    <rect x="200" y="168" width="36" height="40" rx="4"/>
+    <rect x="236" y="168" width="36" height="40" rx="4"/>
+    <rect x="272" y="168" width="36" height="40" rx="4"/>
+    <rect x="308" y="168" width="36" height="40" rx="4"/>
+    <rect x="344" y="168" width="36" height="40" rx="4"/>
+  </g>
+  <g font-size="12.5" font-weight="bold" fill="#2F4B6E" text-anchor="middle">
+    <text x="110" y="193">b0</text>
+    <text x="146" y="193">b1</text>
+    <text x="182" y="193">b2</text>
+    <text x="218" y="193">b3</text>
+    <text x="254" y="193">b4</text>
+    <text x="290" y="193">b5</text>
+    <text x="326" y="193">b6</text>
+    <text x="362" y="193">b7</text>
+  </g>
+  <text x="110" y="232" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#4A5A72">LSB</text>
+  <text x="236" y="232" text-anchor="middle" font-size="12" fill="#2F4B6E">移位方向 →（高位先出）</text>
+  <text x="362" y="232" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#B3541E">MSB</text>
+
+  <!-- Slave Shift Register -->
+  <rect x="584" y="122" width="320" height="140" rx="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.8"/>
+  <text x="744" y="150" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#3F6F35">从机移位寄存器（Slave）</text>
+  <!-- 8 bit cells: x=600..888 -->
+  <g fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.3">
+    <rect x="600" y="168" width="36" height="40" rx="4"/>
+    <rect x="636" y="168" width="36" height="40" rx="4"/>
+    <rect x="672" y="168" width="36" height="40" rx="4"/>
+    <rect x="708" y="168" width="36" height="40" rx="4"/>
+    <rect x="744" y="168" width="36" height="40" rx="4"/>
+    <rect x="780" y="168" width="36" height="40" rx="4"/>
+    <rect x="816" y="168" width="36" height="40" rx="4"/>
+    <rect x="852" y="168" width="36" height="40" rx="4"/>
+  </g>
+  <g font-size="12.5" font-weight="bold" fill="#3F6F35" text-anchor="middle">
+    <text x="618" y="193">s0</text>
+    <text x="654" y="193">s1</text>
+    <text x="690" y="193">s2</text>
+    <text x="726" y="193">s3</text>
+    <text x="762" y="193">s4</text>
+    <text x="798" y="193">s5</text>
+    <text x="834" y="193">s6</text>
+    <text x="870" y="193">s7</text>
+  </g>
+  <text x="618" y="232" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#4A5A72">LSB</text>
+  <text x="744" y="232" text-anchor="middle" font-size="12" fill="#3F6F35">移位方向 →（高位先出）</text>
+  <text x="870" y="232" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#5B3E96">MSB</text>
+
+  <!-- MOSI Line (Master MSB -> Slave LSB) -->
+  <line x1="396" y1="188" x2="580" y2="188" stroke="#E07B39" stroke-width="2.4" marker-end="url(#arr-orange)"/>
+  <rect x="404" y="144" width="172" height="30" rx="15" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+  <text x="490" y="164" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#B3541E">MOSI（主机高位先出）</text>
+  <text x="490" y="210" text-anchor="middle" font-size="11.5" fill="#B3541E">Master → Slave</text>
+
+  <!-- MISO Return Loop (Slave MSB -> Master LSB) -->
+  <polyline points="904,188 944,188 944,312 36,312 36,188 72,188" fill="none" stroke="#7B5FB5" stroke-width="2.4" marker-end="url(#arr-purple)"/>
+  <rect x="342" y="295" width="296" height="32" rx="16" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+  <text x="490" y="316" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#5B3E96">← MISO（从机高位先出，Slave → Master）</text>
+
+  <!-- Bottom Two Summary Cards -->
+  <rect x="76" y="354" width="402" height="84" rx="10" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <text x="277" y="380" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1F3A5F">8 拍 SCK 后的数据互换结果</text>
+  <text x="277" y="403" text-anchor="middle" font-size="12.5" fill="#3D4E66">主机寄存器里是原来的从机字节（s7..s0），</text>
+  <text x="277" y="423" text-anchor="middle" font-size="12.5" fill="#3D4E66">从机寄存器里是原来的主机字节（b7..b0）</text>
+
+  <rect x="502" y="354" width="402" height="84" rx="10" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <text x="703" y="380" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1F3A5F">想"只读不写"？照样要发 Dummy 字节</text>
+  <text x="703" y="403" text-anchor="middle" font-size="12.5" fill="#3D4E66">主机不发送就不产生 SCK 时钟脉冲，</text>
+  <text x="703" y="423" text-anchor="middle" font-size="12.5" fill="#3D4E66">必须发送 1 字节占位数据（如 0xFF）驱动移位</text>
+</svg>

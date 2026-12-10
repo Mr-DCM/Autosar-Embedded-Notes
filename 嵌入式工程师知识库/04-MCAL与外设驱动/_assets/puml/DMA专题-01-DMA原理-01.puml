@@ -1,0 +1,19 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title DMA 一次 ADC→RAM 搬运回合（概念模型，与平台无关）
+start
+:CPU 配置 DMA 通道：\n源(外设寄存器地址)、目的(RAM 地址)、\n搬运次数、源/目的步进、触发源;
+:CPU 使能通道，回去干别的活;
+partition "硬件自治（CPU 不参与）" {
+  :ADC 采样完成，拉起服务请求 SR\n（"东西好了，来搬"）;
+  :DMA 控制器赢得总线仲裁，\n从外设寄存器读一个数据;
+  :写进 RAM 目的地址，\n内部计数器减一、地址按步进移动;
+  if (整批搬完 ?) then (是)
+    :置完成标志，触发 DMA 完成中断;
+  else (否)
+    :等下一个服务请求，继续搬;
+  endif
+}
+:CPU 在中断里做善后：\n换缓冲 / 通知上层 / 重挂下一批;
+stop
+@enduml

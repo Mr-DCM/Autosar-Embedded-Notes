@@ -1,0 +1,14 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title S32DS：图形配置生成代码，SDK/RTD 提供驱动，GCC 编译
+rectangle "S32 Config Tools\n引脚/时钟/外设图形配置" as CT <<purple>>
+rectangle "生成代码\npin_mux.c / clock_config.c" as Gen <<blue>>
+rectangle "SDK / RTD 驱动库\n(按需装进工程)" as SDK <<green>>
+rectangle "应用代码" as App <<orange>>
+rectangle "S32K 芯片" as MCU <<yellow>>
+
+CT --> Gen : 生成
+Gen --> App : 编进工程
+SDK --> App : 提供外设 API
+App --> MCU : GCC 编译 + openSDA/J-Link 烧录调试
+@enduml

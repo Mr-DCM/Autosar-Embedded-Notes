@@ -1,0 +1,21 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title S32K 风格 eDMA + DMAMUX 一次搬运的协作（概念时序）
+
+participant "外设触发源\n(ADC/LPUART)" as TRG <<yellow>>
+participant "DMAMUX" as MUX <<purple>>
+participant "eDMA 通道" as DMA <<orange>>
+participant "内存/外设" as MEM <<green>>
+participant "CPU" as CPU <<blue>>
+
+CPU -> MUX : 开机配置: 通道绑定触发源+使能
+CPU -> DMA : 预写 TCD(源/目的/NBYTES/迭代/CSR)
+TRG -> MUX : 事件脉冲
+MUX -> DMA : 路由到对应通道
+activate DMA
+DMA -> MEM : 突发读(源)
+DMA -> MEM : 突发写(目的)
+deactivate DMA
+DMA --> CPU : 传输完成中断(按 TCD 配置)
+CPU -> DMA : 重装/链接下一个 TCD 或到此为止
+@enduml

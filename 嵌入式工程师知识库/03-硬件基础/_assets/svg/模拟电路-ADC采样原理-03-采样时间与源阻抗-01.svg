@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="475" viewBox="0 0 1080 475">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4A78B8"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1080" height="475" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="540" y="34" text-anchor="middle" class="title">SAR ADC 输入充电等效模型与定居时间常数 τ = (Rs + Ron) × Ch</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle">采样窗内外部源阻抗 Rs 与片内开关电阻 Ron 共同给保持电容 Ch 充电 · 12-bit 精度至 ½LSB 至少需 9τ</text>
+
+  <!-- ==================== LEFT PANEL: EQUIVALENT CIRCUIT ==================== -->
+  <rect x="24" y="72" width="540" height="328" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="86" width="286" height="24" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="183" y="102" text-anchor="middle" class="label-blue">① ADC 输入引脚充电等效电路</text>
+
+  <rect x="40" y="120" width="508" height="214" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- MCU Boundary Dashed Box -->
+  <rect x="240" y="134" width="294" height="186" rx="10" ry="10" fill="#F7F9FC" stroke="#7A96BC" stroke-width="1.4" stroke-dasharray="6,4"/>
+  <text x="522" y="152" text-anchor="end" class="label-blue" style="font-size:10.5px;">MCU 片内 ADC 前端</text>
+
+  <!-- External Sensor / Divider -->
+  <rect x="52" y="176" width="56" height="40" rx="8" ry="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+  <text x="80" y="194" text-anchor="middle" class="label-orange" style="font-size:11px;">Vin</text>
+  <text x="80" y="209" text-anchor="middle" class="small-muted" style="font-size:9.5px;">传感器源</text>
+  <line x1="108" y1="196" x2="128" y2="196" stroke="#E07B39" stroke-width="2.2"/>
+
+  <!-- Rs Resistor -->
+  <rect x="128" y="184" width="66" height="24" rx="4" ry="4" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.7"/>
+  <text x="161" y="200" text-anchor="middle" class="label-yellow" style="font-size:11px;">Rs 源阻抗</text>
+  <text x="161" y="224" text-anchor="middle" class="small-muted">分压等效内阻</text>
+  <line x1="194" y1="196" x2="240" y2="196" stroke="#E07B39" stroke-width="2.2"/>
+
+  <!-- Pin Dot on MCU Boundary -->
+  <circle cx="240" cy="196" r="5" fill="#4A78B8" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="234" y="182" text-anchor="end" class="small" style="font-weight:700;">ADC Pin</text>
+
+  <!-- SW Switch inside MCU -->
+  <line x1="245" y1="196" x2="262" y2="196" stroke="#4A78B8" stroke-width="2.2"/>
+  <circle cx="262" cy="196" r="3" fill="#4A78B8"/>
+  <line x1="262" y1="196" x2="294" y2="182" stroke="#4A78B8" stroke-width="2.4"/>
+  <circle cx="298" cy="196" r="3" fill="#4A78B8"/>
+  <text x="280" y="174" text-anchor="middle" class="label-blue" style="font-size:10.5px;">SW</text>
+
+  <!-- Ron Resistor inside MCU -->
+  <line x1="301" y1="196" x2="314" y2="196" stroke="#4A78B8" stroke-width="2.2"/>
+  <rect x="314" y="184" width="58" height="24" rx="4" ry="4" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="343" y="200" text-anchor="middle" class="label-blue" style="font-size:11px;">Ron</text>
+  <text x="343" y="222" text-anchor="middle" class="small-muted" style="font-size:9.5px;">开关导通 kΩ 级</text>
+
+  <!-- Node to Ch & Comparator -->
+  <line x1="372" y1="196" x2="438" y2="196" stroke="#4A78B8" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <circle cx="404" cy="196" r="4" fill="#4A78B8"/>
+
+  <!-- Comparator Block -->
+  <rect x="442" y="174" width="80" height="44" rx="8" ry="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+  <text x="482" y="194" text-anchor="middle" class="label-green" style="font-size:11px;">ADC</text>
+  <text x="482" y="210" text-anchor="middle" class="label-green" style="font-size:11px;">比较器</text>
+
+  <!-- Ch Capacitor to GND -->
+  <line x1="404" y1="196" x2="404" y2="240" stroke="#7B5FB5" stroke-width="2.0"/>
+  <line x1="388" y1="240" x2="420" y2="240" stroke="#7B5FB5" stroke-width="2.4"/>
+  <line x1="388" y1="248" x2="420" y2="248" stroke="#7B5FB5" stroke-width="2.4"/>
+  <line x1="404" y1="248" x2="404" y2="276" stroke="#5A6B84" stroke-width="2.0"/>
+  <!-- GND Symbol -->
+  <line x1="390" y1="276" x2="418" y2="276" stroke="#5A6B84" stroke-width="2.0"/>
+  <line x1="395" y1="281" x2="413" y2="281" stroke="#5A6B84" stroke-width="1.6"/>
+  <line x1="400" y1="286" x2="408" y2="286" stroke="#5A6B84" stroke-width="1.3"/>
+  <text x="428" y="248" text-anchor="start" class="label-purple" style="font-size:11px;">Ch 保持电容</text>
+  <text x="428" y="264" text-anchor="start" class="small-muted">5~15 pF 级</text>
+  <text x="428" y="280" text-anchor="start" class="small-muted">残留上通道 V0</text>
+
+  <!-- Formula Strip inside Left Panel -->
+  <rect x="40" y="344" width="508" height="44" rx="8" ry="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
+  <text x="294" y="363" text-anchor="middle" class="label-yellow">充电时间常数 τ = (Rs + Ron) × Ch   ·   V_Ch(t) = Vin − (Vin − V0)·e^(−t/τ)</text>
+  <text x="294" y="379" text-anchor="middle" class="small-muted">多通道切换后若 Ch 带前通道残压 V0 且采样窗太短 → 读数偏低或随扫描顺序串扰</text>
+
+  <!-- ==================== RIGHT PANEL: EXPONENTIAL SETTLING CURVE ==================== -->
+  <rect x="582" y="72" width="474" height="328" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="598" y="86" width="320" height="24" rx="12" ry="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="758" y="102" text-anchor="middle" class="label-green">② Ch 指数充电曲线与 12-bit 定居门槛</text>
+
+  <rect x="598" y="120" width="442" height="268" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- Plot Area: x=648..1008 (width=360, 0..10τ -> 36px per τ), y=322..162 (height=160, 0..100% -> 1.6px per %) -->
+  <!-- Under-sampled Red Shaded Zone: 0..3τ (x=648..756) -->
+  <rect x="648" y="162" width="108" height="160" fill="#FCEAEA" opacity="0.55"/>
+  <text x="702" y="178" text-anchor="middle" class="label-red" style="font-size:10px;">充电严重不足</text>
+  <!-- Settled Green Shaded Zone: 9τ..10τ (x=946..1000) -->
+  <rect x="946" y="162" width="54" height="160" fill="#EAF4E4" opacity="0.75"/>
+
+  <!-- Axes -->
+  <line x1="648" y1="322" x2="1024" y2="322" stroke="#5A6B84" stroke-width="1.6"/>
+  <line x1="648" y1="322" x2="648" y2="148" stroke="#5A6B84" stroke-width="1.6"/>
+  <!-- Target Vin 100% Dashed Line -->
+  <line x1="648" y1="162" x2="1010" y2="162" stroke="#5B9A4D" stroke-width="1.3" stroke-dasharray="5,3"/>
+  <text x="642" y="166" text-anchor="end" class="label-green" style="font-size:10.5px;">Vin</text>
+  <text x="642" y="326" text-anchor="end" class="small-muted">0</text>
+  <text x="1026" y="338" text-anchor="end" class="small-muted">t (τ)</text>
+
+  <!-- Exact Exponential Curve: y = 322 - 160*(1 - exp(-k)), k=0..10, x=648+36*k -->
+  <!-- k=0:(648,322), k=0.5:(666,259), k=1:(684,221), k=2:(720,184), k=3:(756,170), k=5:(828,163.1), k=9:(972,162.02), k=10:(1008,162) -->
+  <path d="M 648 322 C 660 276, 672 240, 684 221 C 700 198, 720 180, 756 170 C 785 164, 810 163.1, 828 163.1 L 1008 162" fill="none" stroke="#4A78B8" stroke-width="2.8" stroke-linecap="round"/>
+
+  <!-- Key Markers on Curve -->
+  <!-- 1τ = 63.2% (684, 221) -->
+  <line x1="684" y1="221" x2="684" y2="322" stroke="#7A96BC" stroke-width="1.1" stroke-dasharray="3,2"/>
+  <circle cx="684" cy="221" r="4" fill="#4A78B8"/>
+  <text x="684" y="337" text-anchor="middle" class="small">1τ</text>
+  <text x="692" y="232" text-anchor="start" class="label-blue" style="font-size:10px;">63.2%</text>
+
+  <!-- 3τ = 95.0% (756, 170) -->
+  <line x1="756" y1="170" x2="756" y2="322" stroke="#E07B39" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <circle cx="756" cy="170" r="4" fill="#E07B39"/>
+  <text x="756" y="337" text-anchor="middle" class="label-orange" style="font-size:10.5px;">3τ</text>
+  <text x="760" y="188" text-anchor="start" class="label-orange" style="font-size:10px;">95.0% (-5%)</text>
+
+  <!-- 5τ = 99.3% (828, 163.1) -->
+  <line x1="828" y1="163" x2="828" y2="322" stroke="#7B5FB5" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <circle cx="828" cy="163" r="4" fill="#7B5FB5"/>
+  <text x="828" y="337" text-anchor="middle" class="label-purple" style="font-size:10.5px;">5τ</text>
+  <text x="834" y="212" text-anchor="start" class="label-purple" style="font-size:10px;">99.3% (仍&gt;28 LSB!)</text>
+
+  <!-- 9τ = 12-bit 1/2 LSB (946, 162) -->
+  <line x1="946" y1="162" x2="946" y2="322" stroke="#5B9A4D" stroke-width="1.8" stroke-dasharray="4,2"/>
+  <circle cx="946" cy="162" r="4.5" fill="#5B9A4D"/>
+  <text x="946" y="337" text-anchor="middle" class="label-green" style="font-size:11px;">9τ</text>
+  <rect x="854" y="246" width="166" height="58" rx="8" ry="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.3"/>
+  <text x="937" y="264" text-anchor="middle" class="label-green" style="font-size:11px;">12-bit &lt; ½LSB 门槛</text>
+  <text x="937" y="280" text-anchor="middle" class="small">t ≥ τ·ln(2^13) ≈ 9.01τ</text>
+  <text x="937" y="295" text-anchor="middle" class="small-muted">工程留余量取 15~20τ</text>
+
+  <text x="819" y="372" text-anchor="middle" class="small">现场铁证：采样时间翻倍后读数变化 &gt; 2 LSB → 100% 坐实源阻抗/采样窗不足</text>
+
+  <!-- Bottom Solution Strip -->
+  <rect x="24" y="414" width="1032" height="44" rx="10" ry="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.3"/>
+  <text x="540" y="433" text-anchor="middle" class="label-green">高阻传感器（如 KL30 470k/100k 分压 Rs=82.5 kΩ）标准解法：加电压跟随器降 Rs 至几十 Ω，彻底根治偏低与通道串扰</text>
+  <text x="540" y="449" text-anchor="middle" class="small">兜底方案：拉长 MCAL AdcChannel 采样时间档位，或引脚挂外部电容 C_ext 作电荷池（须同步核算外部 RC 带宽与充电周期）</text>
+</svg>

@@ -7,22 +7,7 @@
 
 VSCode 的设计是"编辑器 + 语言服务器（LSP）+ 任务"：本体不编译任何东西，C/C++ 的跳转补全由扩展起语言服务器，而服务器需要知道每个文件的**编译参数**（include 路径、宏、编译器）——这就是 `compile_commands.json` 存在的意义。构建、烧录它一概不管，靠外部命令（make/cmake/烧录脚本），用 `tasks.json` 串起来。**它不是 IDE 的替代品，是命令行工作流的漂亮外壳**——与全景篇"能命令行才算真会"的原则天然契合。
 
-```plantuml
-@startuml
-title 无 IDE 工作流：VSCode 当驾驶舱，命令行当发动机
-skinparam defaultFontName "Microsoft YaHei"
-start
-:VSCode 改代码\n(IntelliSense 靠 compile_commands.json);
-:Ctrl+Shift+B 触发 tasks.json\n调 make/cmake 命令行构建;
-if (编译链接通过?) then (是)
-  :再跑烧录任务\n(J-Link Commander / 自研脚本);
-  :串口/CAN 日志验证;
-else (否)
-  :Problems 面板看报错\n回第一步;
-endif
-stop
-@enduml
-```
+![无 IDE 工作流：VSCode 当驾驶舱，命令行当发动机](../../_assets/svg/IDE-03-VSCode-01.svg)
 
 ## 详解
 

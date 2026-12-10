@@ -1,0 +1,25 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 0x19 读 DTC 状态与快照链路
+autonumber
+participant "诊断仪" as TESTER <<blue>>
+participant "Dcm" as DCM <<green>>
+participant "Dem\n(故障账本)" as DEM <<purple>>
+
+TESTER -> DCM : 19 02 09（按 mask=09 读状态）
+note right of DCM
+  mask 过滤：
+  bit0 testFailed 或 bit3 confirmedDTC
+end note
+DCM -> DEM : Dem_SetDTCFilter + Dem_GetNextFilteredDTC
+DEM --> DCM : 命中的 DTC+status 列表
+DCM --> TESTER : 59 02 FF [DTC 3B + status 1B]...
+note over TESTER
+  屏幕上逐条显示：
+  P0121 当前故障 / P0220 历史故障
+end note
+TESTER -> DCM : 19 04 01 21 03 01（读 DTC P0121 第 1 份快照）
+DCM -> DEM : Dem_SelectFreezeFrameData +\nDem_GetNextFreezeFrameData
+DEM --> DCM : 事发瞬间的环境数据
+DCM --> TESTER : 59 04 01 21 03 <status> 01 <N> <DID+Data>...
+@enduml

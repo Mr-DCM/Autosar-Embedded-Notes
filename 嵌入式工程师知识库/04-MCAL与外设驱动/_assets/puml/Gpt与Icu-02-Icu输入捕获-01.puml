@@ -1,0 +1,26 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title Icu 信号测量模式：占空比测量（以 PWM 传感器为例）
+autonumber
+
+participant "应用层" as APP <<blue>>
+participant "Icu\n(MCAL)" as ICU <<orange>>
+participant "捕获硬件\n(GTM-TIM / eMIOS / FTM)" as HW <<green>>
+
+APP -> ICU : Icu_Init(配置)
+APP -> ICU : Icu_SetActivationCondition(Ch, ICU_RISING_EDGE)
+APP -> ICU : Icu_StartSignalMeasurement(Ch)
+note over APP, HW : 从这里开始硬件自主锁存边沿时间戳
+HW -> HW : 上升沿 → 锁存周期起点
+HW -> HW : 下降沿 → 锁存高电平结束（ActiveTime）
+HW -> HW : 下一上升沿 → 锁存完整周期（PeriodTime）
+alt 配置了周期通知
+  HW -> ICU : 捕获完成中断
+  ICU -> APP : IcuNotification_Ch()
+end
+APP -> ICU : Icu_GetDutyCycleValues(Ch, &duty)
+note over ICU : 激活沿 = 上升沿时，ActiveTime/PeriodTime\n语义严格遵循 AUTOSAR SWS_Icu 定义
+ICU --> APP : 返回 ActiveTime / PeriodTime（tick）
+APP -> APP : 占空比 = ActiveTime ÷ PeriodTime\n物理量 = 按传感器协议换算
+APP -> ICU : Icu_StopSignalMeasurement(Ch)（停用时关闭）
+@enduml

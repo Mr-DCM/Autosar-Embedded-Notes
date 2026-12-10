@@ -1,0 +1,17 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title "什么问题查哪本"决策流程
+start
+:遇到芯片硬件/驱动问题;
+if (涉及电压/电流/时序极限?) then (是)
+  :查 **DS**（Datasheet）电气特性章;
+elseif (涉及寄存器位/操作顺序?) then (是)
+  :查 **RM**（Reference Manual）对应外设章;
+elseif (涉及启动/系统级行为?) then (是)
+  :查 **UM**（AURIX）或 RM 启动章;
+else (行为诡异无法解释)
+  :搜 **Errata** 勘误表对应模块名;
+endif
+:记录三件套：数值 + 测试条件 + 手册页码;
+stop
+@enduml

@@ -1,0 +1,26 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title IOC 的三层定位：从 SWC 视角到硬件
+package "SWC 视角（无感）" {
+  rectangle "SwcA（核 0）" as SWCA <<blue>>
+  rectangle "普通 S/R 端口读写" as SR <<blue>>
+  rectangle "SwcB（核 1）" as SWCB <<green>>
+  SWCA --> SR
+}
+package "RTE 层" {
+  rectangle "RTE 写端包装\nUnqueued: Rte_Write → IocWrite\nQueued: Rte_Send → IocSend" as W <<orange>>
+  rectangle "RTE 读端包装\nUnqueued: IocRead → Rte_Read\nQueued: IocReceive → Rte_Receive" as R <<orange>>
+}
+package "OS 层（OS-Application 边界）" {
+  rectangle "IocGroup 缓冲\n（共享 RAM）" as BUF <<yellow>>
+}
+SR --> W
+W --> BUF
+BUF --> R
+R ..> SWCB
+note bottom of BUF
+  跨 OS-Application 边界时 OS 做访问控制
+  跨核时缓冲落在双方可达的共享 RAM
+  语义由 OS 保障（互斥 / 一致性），用户不写锁
+end note
+@enduml

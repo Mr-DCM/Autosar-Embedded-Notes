@@ -1,0 +1,19 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title CANape 标定与测量链路（XCP Master ↔ ECU Slave）
+top to bottom direction
+
+database "A2L 描述文件\n变量地址 / 类型 / 物理换算公式" as A2L <<green>>
+rectangle "CANape (PC)\nXCP Master" as CAPE <<yellow>>
+rectangle "XCP Slave\n(ECU 内 XCP 模块)" as SLAVE <<blue>>
+rectangle "RAM 标定工作页\n(在线修改，掉电丢失)" as RAM <<orange>>
+rectangle "Flash 标定参考页 / NvM\n(持久存储，固化生效)" as FLASH <<purple>>
+rectangle "DAQ 测量上传流\n(按事件周期打包 DTO)" as DAQ <<blue>>
+
+CAPE --> A2L : 加载并符号化变量
+CAPE <--> SLAVE : XCP on CAN / ETH\n(CTO 命令: CONNECT / SET_MTA / DOWNLOAD)
+SLAVE --> RAM : 在线改标定量（秒级生效）
+SLAVE --> FLASH : 页切换 / 固化\n(SET_CAL_PAGE / COPY_CAL_PAGE / PGM 或 UDS 刷写)
+SLAVE --> DAQ : 周期打包测量变量
+DAQ --> CAPE : DAQ 上传波形与 MDF 录数
+@enduml

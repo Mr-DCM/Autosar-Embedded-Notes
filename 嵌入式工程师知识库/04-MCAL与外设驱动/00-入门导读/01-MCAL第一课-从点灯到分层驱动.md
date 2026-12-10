@@ -22,7 +22,7 @@ MCAL（Microcontroller Abstraction Layer，微控制器抽象层）是 **AUTOSAR
 
 ```c
 /* 裸机风格：直接碰寄存器 */
-P10_OUT.bits.P4 = 1;      /* TC377 点灯写法 */
+P10_OUT.B.P4 = 1;         /* TC377 点灯写法（寄存器联合体位域成员为 .B） */
 ```
 
 这段代码在 S32K 上**一行都跑不了**——S32K 的寄存器名字、地址、位定义完全不同，你得把全工程翻一遍。车厂量产一个平台动辄几十万行代码，换颗芯片就重写一遍，没人养得起这种团队。
@@ -39,39 +39,17 @@ Dio_WriteChannel(DioConf_DioChannel_LED0, STD_HIGH);  /* 两颗芯片通用 */
 
 应用里一行 `Dio_WriteChannel`，往下到底发生了什么？把整条链拉直了看：
 
-```plantuml
-@startuml
-title 一次点灯的完整调用链：从写通道到引脚电平变化
-skinparam defaultFontName "Microsoft YaHei"
-autonumber
-participant "应用 SWC\n(LampCtrl)" as APP
-participant "RTE" as RTE
-participant "Dio\n(MCAL)" as DIO
-participant "Port\n(MCAL)" as PORT
-participant "硬件\n引脚寄存器" as HW
-
-APP -> RTE : RTE 写端口 (Sr, LED0, HIGH)
-note right of APP : 应用只知道"通道 LED0"，\n不知道寄存器长什么样
-RTE -> DIO : Dio_WriteChannel(ch, STD_HIGH)
-note right of DIO : 查配置生成的通道映射表：\n通道 LED0 = 端口 P10.4
-DIO -> HW : 读-改-写 P10_OUT 寄存器第 4 位
-note right of PORT : Port 不在此刻出现——它在**初始化阶段**\n已把 P10.4 配成推挽输出
-HW --> DIO : 寄存器置位成功
-DIO --> RTE : 返回
-RTE --> APP : 返回
-== 引脚电平变化，LED 点亮 ==
-@enduml
-```
+![一次点灯的完整调用链：从写通道到引脚电平变化](../_assets/svg/01-MCAL第一课-从点灯到分层驱动-01.svg)
 
 三个直觉要点：
 
 1. **Dio 与 Port 分工**：Dio 管"运行时读写电平"，Port 管"上电时把引脚配成什么模式（方向/上下拉/复用）"。就像 Port 装修房子，Dio 日常开灯关灯。
 2. **配置生成的映射表是关键**：`DioConf_DioChannel_LED0` 到"P10.4"的翻译不是写死的 if-else，而是配置工具根据你的引脚分配生成的——这就是下一节生成流程的意义。
-3. **真正的写寄存器是读-改-写**：一条 C 语句背后是"读整个寄存器→改一位→写回去"，多任务并发时的原子性问题属于 L2 再展开。
+3. **真正的写寄存器动作在最底层**：直接写输出锁存往往涉及"读-改-写"（如 `P10_OUT.B.P4 = 1`），而量产 MCAL 通常会落到硬件原子置位/清零寄存器（如 `P10_OMR`）——多任务并发时的原子性问题属于 L2 再展开。
 
-## MCAL 家族速览：13 个模块一张表
+## MCAL 家族速览：常用模块一张表
 
-AUTOSAR MCAL 常用模块就 13 个上下，本区的子目录正是照它们建的。先混个脸熟，不用记全——工作时按表索骥：
+本区涵盖 13 个常用 AUTOSAR MCAL 标准模块（外加 1 个非标准 DMA 专题，下表按功能归并为 12 行）。先混个脸熟，不用记全——工作时按表索骥：
 
 | 模块          | 管什么            | 本区位置 | 大白话                        |
 | ------------- | ----------------- | -------- | ----------------------------- |
@@ -92,7 +70,7 @@ AUTOSAR MCAL 常用模块就 13 个上下，本区的子目录正是照它们建
 
 ## MCAL 与 iLLD/RTD：一句话关系
 
-**iLLD（TC377 英飞凌库）和 RTD（S32K NXP 库）是厂商提供的"寄存器操作工具箱"，MCAL 是按 AUTOSAR 标准把工具箱包成的"统一门面"**——MCAL 内部往往就是调 iLLD/RTD 干活，你在 02 区平台笔记里学的厂商库，正是本区 MCAL 实现篇的地基。
+**iLLD（TC377 英飞凌库）和 RTD/SDK（S32K NXP 库）是厂商提供的"寄存器操作工具箱"，MCAL 则是按 AUTOSAR 标准封装的"统一门面"**。两者的底层依赖因平台而异：**TC377 的英飞凌 MCAL 与 iLLD 相互独立**（同厂同硬件思路，但并非调用关系；S32K1 MCAL 与 S32 SDK 亦相互独立），而 **S32K3 MCAL 直接跑在 RTD 底层之上**——无论是否直接调用，你在 02 区平台笔记里学的硬件模型与厂商库思路，都是读懂本区 MCAL 实现篇的地基（详见 [02-MCAL-vs-iLLD-vs-RTD](../1-L1基础/MCAL总览/02-MCAL-vs-iLLD-vs-RTD.md)）。
 
 ## 配置工具生成流程：5 步直觉
 
@@ -121,4 +99,4 @@ EB tresos 这类配置工具干的事，直觉上就 5 步：
 
 ---
 
-维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图用 PlantUML 内嵌正文，规范见 [图表规范与模板](../../00-总览/图表规范与模板.md)。
+维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图统一以静态 SVG 存于本区 `_assets/svg/`（PlantUML 源码存 `_assets/puml/`），规范见 [图表规范与模板](../../00-总览/图表规范与模板.md)。

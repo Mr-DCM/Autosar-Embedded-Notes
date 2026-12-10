@@ -1,0 +1,17 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title IOC Unqueued（last-is-best）数据流（核 0 提供者 → 核 1 需求者）
+autonumber
+participant "SwcA runnable\n（核 0）" as A <<blue>>
+participant "Ioc 共享缓冲\n（共享 RAM）" as BUF <<yellow>>
+participant "SwcB runnable\n（核 1）" as B <<green>>
+A -> BUF : IocWrite(VehSpd=60)\n（写新值覆盖旧值）
+A -> BUF : IocWrite(VehSpd=62)\n（60 被覆盖 —— last-is-best）
+BUF -> B : IocRead() → 62
+note over BUF
+  中间值 60 永远不被读到 ——
+  Unqueued 状态量用 IocWrite / IocRead
+  Queued 队列型则用 IocSend / IocReceive 逐个 FIFO 出队
+end note
+B -> B : Rte_Read 拿到 62
+@enduml

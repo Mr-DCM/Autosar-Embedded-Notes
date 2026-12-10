@@ -1,0 +1,17 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title Det：开发错误上报的汇聚与出口
+[BSW 模块 API\n(CanIf/NvM/Os…)] as API <<blue>>
+[API 入口参数/状态检查] as CHK <<yellow>>
+[Det_ReportError\n(Module, Inst, Api, Err)] as DET <<red>>
+[默认正常执行路径] as DEF <<green>>
+[集成层出口\n(DetErrorHook / Dlt)] as OUT <<purple>>
+API --> CHK
+CHK --> DEF : 检查通过 → 正常执行
+CHK --> DET : 检查失败 → 上报
+DET --> OUT : ①调试器断点\n②串口/trace 打印\n③计数器 / Det_ForwardToDlt
+note right of DET
+  Det 本身无业务策略：
+  如何拦截或记录由集成层决定
+end note
+@enduml

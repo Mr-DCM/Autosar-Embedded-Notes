@@ -1,0 +1,17 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 移植视角：代码不动，配置重生
+participant "应用 SWC / IoHwAb" as APP <<purple>>
+participant "ARXML 配置\n(唯一事实源)" as CFG <<yellow>>
+participant "配置工具\n+ 新芯片描述文件" as TOOL <<blue>>
+participant "MCAL 生成物 + 厂商实现\n(新平台)" as GEN <<green>>
+participant "新芯片硬件" as HW <<orange>>
+
+APP -> CFG : 引用标准 API 与生成宏（不变）
+CFG -> TOOL : 导入旧工程 ARXML
+TOOL -> TOOL : 按新芯片能力清单逐项重配\n(校验报错 = 差异清单)
+TOOL -> GEN : Generate 重新生成
+GEN --> APP : 生成宏名不变 (DioConf_DioChannel_LED0)
+GEN -> HW : 新寄存器序列
+note over TOOL : 移植工作量 ≈ 重新配置\n不是改代码
+@enduml

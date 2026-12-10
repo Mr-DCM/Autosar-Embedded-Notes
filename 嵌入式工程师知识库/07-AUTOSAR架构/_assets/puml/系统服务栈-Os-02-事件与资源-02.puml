@@ -1,0 +1,17 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 无资源保护时的优先级反转（反例）
+autonumber
+participant "低优 L" as L <<green>>
+participant "中优 M" as M <<yellow>>
+participant "高优 H" as H <<red>>
+
+L -> L : 拿到共享区（裸访问）
+H -> H : 就绪，抢占 L
+H -> L : 访问共享区：被 L 挡住 → H 阻塞
+M -> M : 就绪，持续抢占 L
+note over L, M
+  中优 M 在跑，低优 L 没法用完共享区，
+  高优 H 被"不相干"的 M 间接卡住 —— 反转！
+end note
+@enduml

@@ -20,38 +20,13 @@ PWM（Pulse Width Modulation，脉宽调制）= **固定周期里高电平占的
 
 ### 25% / 50% / 75% 波形对比
 
-```wavedrom
-{signal: [
-  {name: '25%占空比', wave: '1.0..........', data: []},
-  {name: '50%占空比', wave: '1...0........'},
-  {name: '75%占空比', wave: '1.....0......'},
-  {name: '周期边界',   wave: '2.|..|..|....', data: ['T']}
-], head: {text: '同周期不同占空比（高有效，左对齐）', tick: 0}}
-```
+![同周期不同占空比（高有效，左对齐）](../../_assets/svg/Pwm-01-PWM原理-01-wave.svg)
 
 三个波形周期相同，只有高电平"宽度"不同——这就是"脉宽调制"四个字的字面意思。
 
 ### 占空比怎么被硬件"算"出来
 
-```plantuml
-@startuml
-title 定时器生成 PWM：计数器与比较值（左对齐，高有效）
-skinparam defaultFontName "Microsoft YaHei"
-participant "配置/应用" as CFG
-participant "定时器硬件" as TIM
-CFG -> TIM : 装载周期值 Period（计数上限）
-CFG -> TIM : 装载比较值 Compare
-loop 每个周期
-  TIM -> TIM : 计数器 0→Period 递增
-  alt 计数值 < Compare
-    TIM -> TIM : 输出高（按极性）
-  else 计数值 ≥ Compare
-    TIM -> TIM : 输出低
-  end
-end
-note over CFG, TIM : Duty = Compare ÷ Period\n改 Compare 即改占空比；改 Period 即改频率\n双值都写影子寄存器时，下一周期边界一起生效（无缝）
-@enduml
-```
+![定时器生成 PWM：计数器与比较值](../../_assets/svg/Pwm-01-PWM原理-01.svg)
 
 这就是所有 PWM 硬件的通用骨架（S32K eMIOS/FTM、TC377 GTM TOM/ATOM 全是这个模型的不同包装，见后两篇）。
 
@@ -68,13 +43,13 @@ note over CFG, TIM : Duty = Compare ÷ Period\n改 Compare 即改占空比；改
 
 ## 双平台硬件单元对照
 
-| 通用概念 | TC377（AURIX TC3xx） | S32K |
+| 通用概念 | TC377（AURIX TC3xx） | S32K1xx（FTM） / S32K3xx（eMIOS） |
 |---|---|---|
-| PWM 主力硬件 | GTM TOM/ATOM（16/32bit，资源多，见 [03-TC377-GTM](03-TC377-GTM.md)） | eMIOS 统一通道（OPWMB 等模式，见 [02-S32K-eMIOS-FTM](02-S32K-eMIOS-FTM.md)） |
-| 传统定时器路径 | （ERU/CCU6 也可产 PWM，电机场景常见 CCU6） | FTM（FlexTimer，互补+死区强项） |
-| 时钟来源 | GTM CMU 固定频率时钟簇（决定分辨率） | PCC 选源（SPLL/FIRC 分频） |
-| 死区能力 | 详见 GTM/CCU6 手册与厂商 MCAL 支持 | FTM 内建 DTC 死区插入 |
-| 输出映射 | GTM 通道经输出映射到引脚（复用可选性强） | eMIOS 通道与引脚固定映射关系（部分可重映射） |
+| PWM 主力硬件 | GTM TOM/ATOM（16/24bit，资源多，见 [03-TC377-GTM](03-TC377-GTM.md)） | S32K3xx：eMIOS 统一通道（`OPWMB`/`OPWMCB`/`OPWMT`，见 [02-S32K-eMIOS-FTM](02-S32K-eMIOS-FTM.md)） |
+| 传统定时器路径 | （CCU6 常用于电机三相 PWM+死区） | S32K1xx：FTM（FlexTimer，互补+硬件死区强项，K1xx 无 eMIOS） |
+| 时钟来源 | GTM CMU 固定频率时钟簇（决定分辨率） | K1xx `SCG`/`PCC` 选源；K3xx `MC_CGM`/`MC_ME` 分频门控 |
+| 死区能力 | GTM 内置 DTM（CDTM）/ CCU6 硬件死区 | K1xx FTM 内建 `FTM_DEADTIME` 死区插入；K3xx eMIOS `OPWMCB` |
+| 输出映射 | GTM 通道经输出映射到引脚（复用可选性强） | 通道与引脚基本固定对应（少数可重映射） |
 
 > 03 区硬件背景：[02-MOS管开关与驱动](../../../03-硬件基础/2-L2进阶/MOS管与三极管/02-MOS管开关与驱动.md)、[03-高边低边驱动](../../../03-硬件基础/2-L2进阶/MOS管与三极管/03-高边低边驱动.md)——PWM 波形出去之后驱动的是什么。
 
@@ -92,7 +67,7 @@ note over CFG, TIM : Duty = Compare ÷ Period\n改 Compare 即改占空比；改
 ## 代码示例
 
 ```c
-/* 最小用法：初始化→设占空比（0x8000 = 50%） */
+/* 最小用法：初始化→设占空比（0x8000 = 100%，0x4000 = 50%） */
 void App_PwmInit(void)
 {
     Pwm_Init(&Pwm_Config);

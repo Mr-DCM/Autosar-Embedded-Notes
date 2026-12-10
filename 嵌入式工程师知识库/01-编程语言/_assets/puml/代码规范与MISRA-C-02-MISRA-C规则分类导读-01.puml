@@ -1,0 +1,18 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 静态分析报出违规后的处置决策
+
+start
+:静态分析器报出一条 MISRA 违规;
+if (是误报 / 工具能力局限?) then (是)
+  :按工具机制抑制告警\n并留下复现条件与理由;
+elseif (能通过改代码 / 改设计消除?) then (是)
+  #EAF4E4:改写代码（首选，见 04 案例）;
+elseif (该条目是 Mandatory?) then (是)
+  #FCEAEA:不可偏差——必须重新设计;
+else (否，Required / Advisory)
+  #FFF2CC:登记偏差：\n逐条 / 项目偏差 / 偏差许可;
+  :记录五要素并获批准;
+endif
+stop
+@enduml

@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="560" viewBox="0 0 1080 560">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1080" height="560" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="540" y="34" text-anchor="middle" class="title">Linux Platform 驱动模型：总线—设备—驱动撮合与 probe/remove 生命周期</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle">设备（DTB 解析）与驱动各自注册到 platform 虚拟总线，compatible 命中即调 probe(pdev) 装配资源，rmmod 解绑由 devm_* 自动回收</text>
+
+  <!-- ==================== TOP PANEL: 3-COLUMN MATCHING ARCHITECTURE ==================== -->
+  <rect x="24" y="70" width="1032" height="302" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="82" width="388" height="24" rx="12" ry="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.2"/>
+  <text x="234" y="98" text-anchor="middle" class="label-purple">① 注册与撮合全景（DTB → 设备 ↔ 总线 ↔ 驱动）</text>
+
+  <!-- LEFT COLUMN: Boot -> Device Tree -> platform_device -->
+  <rect x="42" y="118" width="278" height="54" rx="10" ry="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="181" y="140" text-anchor="middle" class="label-yellow">内核启动（of_core 初始化）</text>
+  <text x="181" y="159" text-anchor="middle" class="small">解析 DTB 并注册 platform 虚拟总线</text>
+
+  <!-- Arrow 1 down: BOOT -> DT -->
+  <line x1="181" y1="172" x2="181" y2="198" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text x="192" y="189" class="small-muted">① 解析 dtb 成节点树</text>
+
+  <rect x="42" y="202" width="278" height="54" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="181" y="224" text-anchor="middle" class="label-blue">设备树节点（struct device_node）</text>
+  <text x="181" y="243" text-anchor="middle" class="small">描述“板上有什么”：compatible / reg / irq</text>
+
+  <!-- Arrow 3 down: DT -> PDEV -->
+  <line x1="181" y1="256" x2="181" y2="282" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text x="192" y="273" class="small-muted">③ of_platform_populate (status="okay")</text>
+
+  <rect x="42" y="286" width="278" height="68" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.7"/>
+  <text x="181" y="309" text-anchor="middle" class="label-blue">platform_device（设备侧对象）</text>
+  <text x="181" y="328" text-anchor="middle" class="small">把 status="okay" 节点包装成设备实例</text>
+  <text x="181" y="345" text-anchor="middle" class="small-muted">携带 resource（寄存器基址 reg / 中断号 irq）</text>
+
+  <!-- CENTER HUB: platform Virtual Bus -->
+  <rect x="406" y="118" width="246" height="236" rx="12" ry="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.8"/>
+  <text x="529" y="142" text-anchor="middle" class="label-purple">platform 虚拟总线</text>
+  <text x="529" y="160" text-anchor="middle" class="small-muted">管理片上内存映射外设（非物理总线）</text>
+
+  <rect x="422" y="172" width="214" height="44" rx="8" ry="8" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.2"/>
+  <text x="529" y="191" text-anchor="middle" class="small" style="font-weight:700; fill:#2F4B6E;">设备链 (devices)  ×  驱动链 (drivers)</text>
+  <text x="529" y="208" text-anchor="middle" class="small-muted">双向注册解耦，改实例数无需改驱动</text>
+
+  <rect x="422" y="226" width="214" height="64" rx="8" ry="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+  <text x="529" y="247" text-anchor="middle" class="label-yellow">⑤ 总线撮合引擎（Match）</text>
+  <text x="529" y="266" text-anchor="middle" class="small">遍历比对设备树 compatible</text>
+  <text x="529" y="282" text-anchor="middle" class="small">vs 驱动 of_match_table</text>
+
+  <rect x="422" y="300" width="214" height="40" rx="8" ry="8" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.2"/>
+  <text x="529" y="317" text-anchor="middle" class="small" style="font-weight:700; fill:#5B3E96;">绑定关系记录在 sysfs</text>
+  <text x="529" y="332" text-anchor="middle" class="small-muted">/sys/bus/platform/devices/</text>
+
+  <!-- RIGHT COLUMN: platform_driver & probe(pdev) -->
+  <rect x="738" y="118" width="302" height="90" rx="10" ry="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.7"/>
+  <text x="889" y="140" text-anchor="middle" class="label-green">platform_driver（驱动侧对象）</text>
+  <text x="889" y="160" text-anchor="middle" class="small">声明“我能操作什么”：of_match_table</text>
+  <text x="889" y="178" text-anchor="middle" class="small">提供 .probe() 与 .remove() 回调骨架</text>
+  <text x="889" y="197" text-anchor="middle" class="small-muted">经 module_platform_driver() 向总线注册</text>
+
+  <rect x="738" y="226" width="302" height="128" rx="10" ry="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.7"/>
+  <text x="889" y="249" text-anchor="middle" class="label-green">⑦ probe(pdev) 装配车间</text>
+  <text x="889" y="270" text-anchor="middle" class="small">• platform_get_resource / get_irq 取硬件资源</text>
+  <text x="889" y="289" text-anchor="middle" class="small">• devm_ioremap 映射寄存器 + 注册中断 ISR</text>
+  <text x="889" y="308" text-anchor="middle" class="small">• 创建字符设备 /dev 入口（衔接字符驱动）</text>
+  <text x="889" y="328" text-anchor="middle" class="small-muted">返回 0 = 绑定完成；缺依赖返回 -EPROBE_DEFER</text>
+  <text x="889" y="344" text-anchor="middle" class="small-muted">（由内核稍后自动重试，解耦初始化顺序）</text>
+
+  <!-- Horizontal Connectors (100% Planar, ZERO crossings!) -->
+  <!-- Arrow 2: BOOT -> BUS -->
+  <line x1="320" y1="145" x2="402" y2="145" stroke="#7B5FB5" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+  <text x="361" y="136" text-anchor="middle" class="small-muted" style="font-size:10px;">② 注册总线</text>
+
+  <!-- Arrow 4: PDEV -> BUS -->
+  <line x1="320" y1="320" x2="402" y2="320" stroke="#7B5FB5" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+  <text x="361" y="311" text-anchor="middle" class="small-muted" style="font-size:10px;">④ device_add</text>
+  <text x="361" y="336" text-anchor="middle" class="small-muted" style="font-size:9.5px;">挂设备链</text>
+
+  <!-- Arrow 4': PDRV -> BUS -->
+  <line x1="738" y1="162" x2="656" y2="162" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <text x="697" y="152" text-anchor="middle" class="small-muted" style="font-size:10px;">④' 注册驱动</text>
+  <text x="697" y="177" text-anchor="middle" class="small-muted" style="font-size:9.5px;">挂驱动链</text>
+
+  <!-- Arrow 6: BUS -> probe(pdev) -->
+  <line x1="652" y1="268" x2="734" y2="268" stroke="#5B9A4D" stroke-width="2.0" marker-end="url(#arr-green)"/>
+  <text x="693" y="258" text-anchor="middle" class="label-green" style="font-size:10.5px;">⑥ 命中回调</text>
+  <text x="693" y="284" text-anchor="middle" class="small-muted" style="font-size:10px;">probe(pdev)</text>
+
+  <!-- ==================== BOTTOM PANEL: UNBIND / REMOVE LIFECYCLE ==================== -->
+  <rect x="24" y="388" width="1032" height="154" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="400" width="460" height="24" rx="12" ry="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.2"/>
+  <text x="270" y="416" text-anchor="middle" class="label-orange">② 运行态绑定与 rmmod / 设备注销解绑（remove 与 devm_* 资源自动释放）</text>
+
+  <!-- 4 Lifecycle Cards L->R -->
+  <rect x="40" y="438" width="224" height="86" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+  <text x="152" y="460" text-anchor="middle" class="label-blue">1. 器件启动三要素</text>
+  <text x="152" y="480" text-anchor="middle" class="small">① 节点 status="okay"</text>
+  <text x="152" y="497" text-anchor="middle" class="small">② compatible 精确匹配</text>
+  <text x="152" y="514" text-anchor="middle" class="small-muted">③ 驱动已编译内建或 insmod</text>
+
+  <line x1="264" y1="481" x2="292" y2="481" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <rect x="296" y="438" width="224" height="86" rx="10" ry="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+  <text x="408" y="460" text-anchor="middle" class="label-green">2. 绑定成功运行态</text>
+  <text x="408" y="480" text-anchor="middle" class="small">probe(pdev) 返回 0</text>
+  <text x="408" y="497" text-anchor="middle" class="small">sysfs 生成 driver ↔ device</text>
+  <text x="408" y="514" text-anchor="middle" class="small-muted">外设正常响应 /dev 与中断</text>
+
+  <line x1="520" y1="481" x2="548" y2="481" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <rect x="552" y="438" width="224" height="86" rx="10" ry="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+  <text x="664" y="460" text-anchor="middle" class="label-orange">3. rmmod / 设备注销</text>
+  <text x="664" y="480" text-anchor="middle" class="small">platform 总线触发解绑</text>
+  <text x="664" y="497" text-anchor="middle" class="small">自动回调 driver.remove(pdev)</text>
+  <text x="664" y="514" text-anchor="middle" class="small-muted">停止硬件、注销 /dev 节点</text>
+
+  <line x1="776" y1="481" x2="804" y2="481" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <rect x="808" y="438" width="232" height="86" rx="10" ry="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+  <text x="924" y="460" text-anchor="middle" class="label-purple">4. devm_* 托管自动释放</text>
+  <text x="924" y="480" text-anchor="middle" class="small">devm_ioremap / devm_request_irq</text>
+  <text x="924" y="497" text-anchor="middle" class="small">随解绑自动回滚释放，零泄漏</text>
+  <text x="924" y="514" text-anchor="middle" class="small-muted">Linux 版资源 RAII 机制</text>
+</svg>

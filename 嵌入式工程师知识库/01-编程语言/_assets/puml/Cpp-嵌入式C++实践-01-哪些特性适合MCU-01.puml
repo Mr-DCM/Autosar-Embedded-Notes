@@ -1,0 +1,17 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title MCU 上 C++ 特性取舍决策
+
+start
+:评估一个 C++ 特性;
+if (需要堆或运行时库支持?\n异常/RTTI/new/delete/动态容器) then (是)
+  #FCEAEA:禁用\n-fno-exceptions -fno-rtti;
+elseif (编译期展开?\nconstexpr/模板/enum class/重载) then (是)
+  #EAF4E4:放心用\n零运行时开销;
+elseif (有可预测的小额运行时成本?\n虚函数/引用) then (是)
+  #FFF2CC:评估后用\n接口层允许，热路径禁止;
+else (否)
+  :回到 C 子集;
+endif
+stop
+@enduml

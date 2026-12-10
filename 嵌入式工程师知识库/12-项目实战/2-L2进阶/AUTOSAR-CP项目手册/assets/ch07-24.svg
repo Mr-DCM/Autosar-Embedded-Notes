@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1596" height="1319" viewBox="0 0 1596 1319" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444444"/></marker></defs>
+<rect x="0" y="0" width="1596" height="1319" fill="#FFFFFF"/>
+<text x="670" y="33" text-anchor="middle" font-size="25.5" fill="#1F3A5F" font-weight="bold">无条件帧 vs 诊断报文：收发调用链总图</text>
+<text x="670" y="65" text-anchor="middle" font-size="19.2" fill="#666666">接收按帧类型四分（无条件/休眠指令/B 服务/UDS）；发送按 Drc 两分</text>
+<text x="67" y="109" text-anchor="start" font-size="19.2" fill="#1F3A5F" font-weight="bold">接收方向（Rx Response 完成，进入 Lin_LinIfRxIndicationWrapper 之后）</text>
+<rect x="67" y="314" width="285" height="126" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="210" y="369" text-anchor="middle" font-size="19.2" fill="#2F4B6E" font-weight="bold">LinIf_RxIndication</text>
+<text x="210" y="393" text-anchor="middle" font-size="17.0" fill="#2F4B6E">按帧类型分流</text>
+<rect x="436" y="142" width="1092" height="100" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="982" y="173" text-anchor="middle" font-size="19.2" fill="#3F6F35" font-weight="bold">无条件帧（含路由帧）</text>
+<text x="982" y="198" text-anchor="middle" font-size="17.0" fill="#3F6F35">PduR_LinIfRxIndication → Com_RxIndication（进 Com，信号更新）</text>
+<text x="982" y="220" text-anchor="middle" font-size="17.0" fill="#3F6F35">被路由的帧改走 Cdd_RxIndication → 写入 CDD Tx 缓冲</text>
+<rect x="436" y="265" width="1092" height="100" rx="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<text x="982" y="296" text-anchor="middle" font-size="19.2" fill="#B3541E" font-weight="bold">诊断帧 0x3C：NAD == 0x00</text>
+<text x="982" y="320" text-anchor="middle" font-size="17.0" fill="#B3541E">LinIf_RxIndication_DiagRequest → LinSM_GotoSleepIndication</text>
+<text x="982" y="343" text-anchor="middle" font-size="17.0" fill="#B3541E">休眠指令</text>
+<rect x="436" y="388" width="1092" height="100" rx="6" fill="#E6F7F7" stroke="#4FB3B3" stroke-width="1.4"/>
+<text x="982" y="419" text-anchor="middle" font-size="19.2" fill="#267575" font-weight="bold">B 服务（0xB0 ~ 0xB7）</text>
+<text x="982" y="443" text-anchor="middle" font-size="17.0" fill="#267575">LinIf_NcRxIndication_Main（LinIf 内部消化）</text>
+<text x="982" y="466" text-anchor="middle" font-size="17.0" fill="#267575">命中 → LinTp_CloseActiveConnection（关掉在途 TP 连接）</text>
+<rect x="436" y="510" width="1092" height="100" rx="6" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+<text x="982" y="541" text-anchor="middle" font-size="19.2" fill="#5B3E96" font-weight="bold">其他（UDS 诊断）</text>
+<text x="982" y="566" text-anchor="middle" font-size="17.0" fill="#5B3E96">LinTp_SlaveRxIndication_Main（分段重组）→ PduR_LinTpRxIndication → Dcm</text>
+<text x="982" y="588" text-anchor="middle" font-size="17.0" fill="#5B3E96">Dcm 处理完，响应从发送方向回去</text>
+<line x1="352" y1="377" x2="403" y2="377" fill="none" stroke="#444444" stroke-width="2.4"/>
+<line x1="403" y1="193" x2="403" y2="561" fill="none" stroke="#444444" stroke-width="2.4"/>
+<line x1="403" y1="193" x2="433" y2="193" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="403" y1="315" x2="433" y2="315" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="403" y1="438" x2="433" y2="438" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="403" y1="561" x2="433" y2="561" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+<text x="67" y="655" text-anchor="start" font-size="19.2" fill="#1F3A5F" font-weight="bold">发送方向（LinIf_HeaderIndication 判定 Drc = 发送之后）</text>
+<rect x="67" y="764" width="285" height="126" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="210" y="819" text-anchor="middle" font-size="19.2" fill="#2F4B6E" font-weight="bold">LinIf_HeaderIndication</text>
+<text x="210" y="843" text-anchor="middle" font-size="17.0" fill="#2F4B6E">Drc = 发送</text>
+<rect x="436" y="684" width="1092" height="126" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="982" y="716" text-anchor="middle" font-size="19.2" fill="#3F6F35" font-weight="bold">无条件帧</text>
+<text x="982" y="741" text-anchor="middle" font-size="17.0" fill="#3F6F35">LinIf_HeaderIndication_Unconditional → PduR_LinIfTriggerTransmit</text>
+<text x="982" y="763" text-anchor="middle" font-size="17.0" fill="#3F6F35">→ Com_TriggerTransmit / Cdd_TriggerTransmit（现取最近一帧）</text>
+<text x="982" y="786" text-anchor="middle" font-size="17.0" fill="#3F6F35">→ 驱动写 DATA0/DATA1，CMD = TX_RES | RX_HEAD_RES</text>
+<rect x="436" y="844" width="1092" height="126" rx="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<text x="982" y="876" text-anchor="middle" font-size="19.2" fill="#B3541E" font-weight="bold">诊断响应（PID 0x7D）</text>
+<text x="982" y="900" text-anchor="middle" font-size="17.0" fill="#B3541E">LinIf_HeaderIndication_DiagTx · sendResponseFlag 门控（没准备好就不发）</text>
+<text x="982" y="923" text-anchor="middle" font-size="17.0" fill="#B3541E">B 服务应答：LinIf 自带 NcTx 组帧（0xB0 ~ 0xB7）</text>
+<text x="982" y="946" text-anchor="middle" font-size="17.0" fill="#B3541E">UDS 响应：LinTp 分段发送（首帧 / 连续帧 / 流控）</text>
+<line x1="352" y1="827" x2="403" y2="827" fill="none" stroke="#444444" stroke-width="2.4"/>
+<line x1="403" y1="747" x2="403" y2="907" fill="none" stroke="#444444" stroke-width="2.4"/>
+<line x1="403" y1="747" x2="433" y2="747" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="403" y1="907" x2="433" y2="907" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+<text x="67" y="1020" text-anchor="start" font-size="19.2" fill="#1F3A5F" font-weight="bold">完成方向（TX_R_DONE 之后）</text>
+<rect x="67" y="1045" width="1461" height="109" rx="6" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+<text x="798" y="1092" text-anchor="middle" font-size="19.2" fill="#5B3E96" font-weight="bold">TX_R_DONE → Lin_LinIfTxConfirmationWrapper → LinIf_TxConfirmation</text>
+<text x="798" y="1116" text-anchor="middle" font-size="17.0" fill="#5B3E96">PduR_LinIfTxConfirmation → Com_TxConfirmation / Cdd_TxConfirmation / LinTp（诊断分段完成）</text>
+<rect x="50" y="1192" width="1411" height="84" rx="7" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+<text x="756" y="1226" text-anchor="middle" font-size="19.2" fill="#8A6100" font-weight="bold">与 CAN 的关键差异</text>
+<text x="756" y="1251" text-anchor="middle" font-size="17.0" fill="#8A6100">CAN 随时可发；LIN Slave 的发送是被动的、瞬时的——Header 到了那一刻缓冲里有什么就发什么（TriggerTransmit 直取）。</text>
+</svg>

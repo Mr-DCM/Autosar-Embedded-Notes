@@ -1,0 +1,25 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title DID 与 RID 编号空间地图（ISO 14229-1 Annex C.1 惯例，以 OEM 为准）
+top to bottom direction
+
+package "DID 空间（0x0000 ~ 0xFFFF，22/2E 服务）" {
+  rectangle "0x0100 - 0x0AFF\nOEM 常规数据区\n(工况状态、传感器/开关量)" as R1 <<blue>>
+  rectangle "0x0B00 - 0x0BFF\n输入输出 I/O 映射区\n(原始值与控制回显)" as R2 <<blue>>
+  rectangle "0x0C00 - 0xA5FF\nOEM 扩展与标定参数区\n(常见 0x0Fxx 标定量)" as R3 <<green>>
+  rectangle "0xF100 - 0xF1FF\nISO 标准标识区\nF186/F187/F189/F190(VIN)/F191" as R4 <<yellow>>
+  rectangle "0xF200 - 0xF3FF\nISO 周期/动态 DID 区\n(0xF2xx 周期 / 0xF3xx 动态定义)" as R5 <<orange>>
+  rectangle "0xF400 - 0xF6FF\nISO OBD 映射区\n(F4xx PID / F5xx MID / F6xx InfoType)" as R6 <<purple>>
+}
+
+rectangle "RID 空间（31 服务 RoutineControl）\n0x0200~0xDFFF OEM 例程 / 0xFF00 擦除 / 0xFF01 依赖检查\n与 DID 号段严格隔离、互不混用" as R7 <<red>>
+
+R1 -[hidden]right- R2
+R2 -[hidden]right- R3
+R4 -[hidden]right- R5
+R5 -[hidden]right- R6
+R1 -[hidden]down- R4
+R2 -[hidden]down- R5
+R3 -[hidden]down- R6
+R5 -[hidden]down- R7
+@enduml

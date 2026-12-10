@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="630" viewBox="0 0 1100 630">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #5A6B84; }
+      .pill { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; font-weight: 700; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1100" height="630" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="550" y="34" text-anchor="middle" class="title">睡眠电流超标与假醒定位排查流程</text>
+  <text x="550" y="54" text-anchor="middle" class="subtitle">先录静态电流曲线区分“从不入睡”与“周期假醒”，再读 NoInit RAM 唤醒源精准隔离总线 / IO / 异常复位</text>
+
+  <!-- Top Row: Phenomenon -> Step 0 Current Measurement -->
+  <rect x="24" y="72" width="440" height="66" rx="10" ry="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.5"/>
+  <text x="244" y="96" text-anchor="middle" class="label-red">功耗与假醒异常现象</text>
+  <text x="244" y="116" text-anchor="middle" class="body">下电电流超标 / 整夜电流曲线有尖峰 / 节点早上“已经醒了”</text>
+
+  <line x1="464" y1="105" x2="508" y2="105" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <rect x="516" y="72" width="560" height="66" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <text x="796" y="96" text-anchor="middle" class="label-blue">第 0 步 量电流：串联微安表 / 功耗仪连续录波</text>
+  <text x="796" y="116" text-anchor="middle" class="body">记录下电后 0 / 1 / 10 / 60 min 曲线，先判定“始终不睡”还是“周期尖峰”</text>
+
+  <!-- Orthogonal Branch Split -->
+  <line x1="720" y1="138" x2="720" y2="188" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+  <path d="M 720 160 L 182 160 L 182 188" fill="none" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+
+  <rect x="236" y="148" width="184" height="22" rx="11" ry="11" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.2"/>
+  <text x="328" y="163" text-anchor="middle" class="pill" fill="#B3541E">电流始终高，从不入睡（是）</text>
+
+  <rect x="740" y="148" width="192" height="22" rx="11" ry="11" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.2"/>
+  <text x="836" y="163" text-anchor="middle" class="pill" fill="#5B3E96">有唤醒 / 周期电流尖峰（否）</text>
+
+  <!-- Left Panel: Never Enters Sleep -->
+  <rect x="24" y="196" width="316" height="314" rx="14" ry="14" fill="#F7F9FC" stroke="#E07B39" stroke-width="1.5"/>
+  <rect x="40" y="208" width="224" height="24" rx="12" ry="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.2"/>
+  <text x="152" y="224" text-anchor="middle" class="label-orange" style="font-size:12px;">路径 1：未进入 Sleep 状态排查</text>
+
+  <rect x="40" y="246" width="284" height="142" rx="10" ry="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+  <text x="182" y="269" text-anchor="middle" class="label-yellow">逐项核查睡眠前置条件</text>
+  <text x="58" y="295" class="body">1. NM 网络管理是否已释放睡眠投票？</text>
+  <text x="58" y="317" class="body">2. Com 通讯通道是否已全部停止？</text>
+  <text x="58" y="339" class="body">3. CanTrcv 是否已切入 Standby 模式？</text>
+  <text x="58" y="361" class="body">4. 应用层是否仍有未停周期任务？</text>
+
+  <line x1="182" y1="388" x2="182" y2="416" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+
+  <rect x="40" y="424" width="284" height="70" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+  <text x="182" y="449" text-anchor="middle" class="label-blue">对照 EcuM Sleep 流程核查</text>
+  <text x="182" y="470" text-anchor="middle" class="body">定位阻塞下电时序 / 锁住 Run 状态的模块</text>
+
+  <!-- Right Wide Panel: Periodic Wakeup / False Wakeup -->
+  <rect x="364" y="196" width="712" height="314" rx="14" ry="14" fill="#F7F9FC" stroke="#7B5FB5" stroke-width="1.5"/>
+  <rect x="380" y="208" width="276" height="24" rx="12" ry="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.2"/>
+  <text x="518" y="224" text-anchor="middle" class="label-purple" style="font-size:12px;">路径 2：有唤醒 / 周期尖峰（按唤醒源分流）</text>
+
+  <rect x="380" y="242" width="680" height="46" rx="10" ry="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+  <text x="720" y="263" text-anchor="middle" class="label-purple">读 NoInit RAM 唤醒源记录：EcuM WakeupSource + CanTrcv 状态位</text>
+  <text x="720" y="280" text-anchor="middle" class="muted">先锁定硬件上报的真实唤醒来源，切忌盲猜</text>
+
+  <!-- 3-Way Distribution inside Right Panel -->
+  <line x1="720" y1="288" x2="720" y2="304" stroke="#5A6B84" stroke-width="1.6"/>
+  <path d="M 556 304 L 986 304" fill="none" stroke="#5A6B84" stroke-width="1.6"/>
+  <line x1="556" y1="304" x2="556" y2="320" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <line x1="820" y1="304" x2="820" y2="320" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <line x1="986" y1="304" x2="986" y2="320" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+
+  <!-- Sub-branch 2A: Bus Wakeup -->
+  <rect x="380" y="328" width="352" height="168" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+  <text x="556" y="348" text-anchor="middle" class="label-blue" style="font-size:12px;">唤醒源 = 总线唤醒（CAN / LIN）</text>
+
+  <rect x="392" y="358" width="328" height="44" rx="8" ry="8" fill="#FFFFFF" stroke="#9DB4D1" stroke-width="1.2"/>
+  <text x="556" y="376" text-anchor="middle" class="body" style="font-weight:700; fill:#1F3A5F;">CANoe 录波：谁在睡眠网段发帧？</text>
+  <text x="556" y="393" text-anchor="middle" class="muted">区分正常 NM 唤醒 / 总线毛刺 / 错误帧触发活动检测</text>
+
+  <rect x="392" y="412" width="158" height="74" rx="8" ry="8" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.3"/>
+  <text x="471" y="431" text-anchor="middle" class="label-red" style="font-size:11.5px;">毛刺 / 错误帧触发</text>
+  <text x="471" y="450" text-anchor="middle" class="body">物理层：干扰 / 终端</text>
+  <text x="471" y="468" text-anchor="middle" class="body">唤醒阈值 / 过滤配置</text>
+
+  <rect x="562" y="412" width="158" height="74" rx="8" ry="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.3"/>
+  <text x="641" y="431" text-anchor="middle" class="label-orange" style="font-size:11.5px;">真实报文唤醒</text>
+  <text x="641" y="450" text-anchor="middle" class="body">查报文源：不该发的帧</text>
+  <text x="641" y="468" text-anchor="middle" class="body">别节点逻辑 / PNC 错</text>
+
+  <!-- Sub-branch 2B: Local IO Wakeup -->
+  <rect x="746" y="328" width="148" height="168" rx="10" ry="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+  <text x="820" y="352" text-anchor="middle" class="label-yellow" style="font-size:12px;">唤醒源 = 本地 IO</text>
+  <text x="820" y="384" text-anchor="middle" class="body">硬件信号抖动</text>
+  <text x="820" y="405" text-anchor="middle" class="body">静电 / 悬空脚误触</text>
+  <rect x="758" y="424" width="124" height="58" rx="8" ry="8" fill="#FFFFFF" stroke="#D4B24C" stroke-width="1.2"/>
+  <text x="820" y="447" text-anchor="middle" class="body" style="font-weight:700;">复现定位方法：</text>
+  <text x="820" y="466" text-anchor="middle" class="body">逐路灌激励隔离</text>
+
+  <!-- Sub-branch 2C: No Wakeup Source -->
+  <rect x="908" y="328" width="152" height="168" rx="10" ry="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.4"/>
+  <text x="984" y="352" text-anchor="middle" class="label-red" style="font-size:12px;">无唤醒源记录</text>
+  <text x="984" y="384" text-anchor="middle" class="body">疑似异常重启</text>
+  <text x="984" y="405" text-anchor="middle" class="body">软复位 / 看门狗？</text>
+  <rect x="920" y="424" width="128" height="58" rx="8" ry="8" fill="#FFFFFF" stroke="#D9534F" stroke-width="1.2"/>
+  <text x="984" y="447" text-anchor="middle" class="label-red" style="font-size:11.5px;">→ 转流程：</text>
+  <text x="984" y="466" text-anchor="middle" class="body">01-复位溯源排查</text>
+
+  <!-- Collector Arrows into Bottom Strip -->
+  <line x1="182" y1="510" x2="182" y2="528" stroke="#5A6B84" stroke-width="1.7"/>
+  <line x1="720" y1="510" x2="720" y2="528" stroke="#5A6B84" stroke-width="1.7"/>
+  <path d="M 182 528 L 720 528" fill="none" stroke="#5A6B84" stroke-width="1.7"/>
+  <line x1="550" y1="528" x2="550" y2="544" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+
+  <!-- Bottom Closure Strip -->
+  <rect x="24" y="552" width="510" height="58" rx="10" ry="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+  <text x="279" y="574" text-anchor="middle" class="label-green">修复后复测验证</text>
+  <text x="279" y="594" text-anchor="middle" class="body">复测下电静态电流曲线 + 连续 3 晚整夜假醒统计</text>
+
+  <line x1="534" y1="581" x2="574" y2="581" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <rect x="582" y="552" width="494" height="58" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <text x="829" y="574" text-anchor="middle" class="label-blue">知识沉淀与预防</text>
+  <text x="829" y="594" text-anchor="middle" class="body">将全部有效与非法唤醒源清单更新进系统设计检查单</text>
+</svg>

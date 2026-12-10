@@ -54,35 +54,12 @@ DS 第一章（Overview / 简介）的正确读法：
 
 ```c
 /* 软件侧最终动作（示意，具体库函数各平台不同） */
-P1_0_Set();          /* 或 PORT->PSOR = ...; 写的是"输出置位寄存器" */
+P1_0_Set();          /* 或 PTA->PSOR = ...; 写的是 GPIO "输出置位寄存器"（PORT 仅管复用 PCR） */
 ```
 
 这一行代码到灯亮之间发生了什么：
 
-```plantuml
-@startuml
-title "点一盏灯"全链路：从 C 语句到 LED 发光
-skinparam defaultFontName "Microsoft YaHei"
-[你的 C 代码\nP1_0_Set()] as SW
-[GPIO 外设寄存器\n输出数据寄存器某位 = 1] as REG
-[端口驱动器\n锁存电平、提供驱动能力] as DRV
-[芯片引脚 P1_0\n物理电平变为高] as PIN
-[LED + 限流电阻 + 电源] as LED
-SW --> REG : 经总线写寄存器地址\n(一条 store 指令)
-REG --> DRV : 寄存器位映射到端口
-DRV --> PIN : 驱动器输出高电平
-PIN --> LED : 引脚高电平 → 电流流过 LED
-note bottom of SW
-  写寄存器 = 向一个"特殊地址"写数据
-  这个地址在芯片地址空间里唯一
-  （存储器映射概念见下一篇导读）
-end note
-note right of DRV
-  驱动电流能力有限（DS 电气参数表）
-  所以 LED 要串限流电阻
-end note
-@enduml
-```
+![点一盏灯全链路：从 C 语句到 LED 发光](../_assets/svg/01-从零认识一颗MCU-01.svg)
 
 链条上每一环都可能出问题，这也是排障的检查顺序：
 
@@ -97,8 +74,8 @@ end note
 
 | 积木 | TC377（英飞凌 AURIX） | S32K（NXP） |
 |---|---|---|
-| 内核 | TriCore TC1.6P ×3（车规多核） | Cortex-M4（K1）/ Cortex-M7（K3） |
-| 外设 | GTM 定时器矩阵、EVADC、MCAN… | FTM/eMIOS、LPADC、FlexCAN… |
+| 内核 | TriCore TC1.6.2P ×3（车规多核，CPU0/CPU1 带锁步） | Cortex-M0+（K11x）/ Cortex-M4F（K14x）/ Cortex-M7（K3） |
+| 外设 | GTM 定时器矩阵、EVADC、MCAN… | FTM/eMIOS、ADC（K1）/ SAR_ADC（K3）、FlexCAN… |
 | 总线 | SRI 互联 + SPB 外设总线 | AMBA 总线矩阵（AHB/APB） |
 | 存储 | PFlash/DFlash + 每核 DSPR/PSPR | 程序 Flash/FlexNVM + SRAM |
 

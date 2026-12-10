@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1110" height="296" viewBox="0 0 1110 296" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+  <rect x="0" y="0" width="1110" height="296" fill="#FFFFFF"/>
+  <text x="555.0" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#1F3A5F">LIN 帧格式：帧头（主节点发）+ 响应（发布者发）</text>
+  <line x1="140.0" y1="84.0" x2="140.0" y2="210.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="169.1" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">0</text>
+  <line x1="198.1" y1="84.0" x2="198.1" y2="210.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="227.2" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">1</text>
+  <line x1="256.2" y1="84.0" x2="256.2" y2="210.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="285.3" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">2</text>
+  <line x1="314.4" y1="84.0" x2="314.4" y2="210.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="343.4" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">3</text>
+  <line x1="372.5" y1="84.0" x2="372.5" y2="210.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="401.6" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">4</text>
+  <line x1="430.6" y1="84.0" x2="430.6" y2="210.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="459.7" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">5</text>
+  <line x1="488.7" y1="84.0" x2="488.7" y2="210.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="517.8" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">6</text>
+  <line x1="546.9" y1="84.0" x2="546.9" y2="210.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="575.9" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">7</text>
+  <line x1="605.0" y1="84.0" x2="605.0" y2="210.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="634.1" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">8</text>
+  <line x1="663.1" y1="84.0" x2="663.1" y2="210.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="692.2" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">9</text>
+  <line x1="721.2" y1="84.0" x2="721.2" y2="210.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="750.3" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">10</text>
+  <line x1="779.4" y1="84.0" x2="779.4" y2="210.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="808.4" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">11</text>
+  <line x1="837.5" y1="84.0" x2="837.5" y2="210.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="866.6" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">12</text>
+  <line x1="895.6" y1="84.0" x2="895.6" y2="210.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="924.7" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">13</text>
+  <line x1="953.7" y1="84.0" x2="953.7" y2="210.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="982.8" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">14</text>
+  <line x1="1011.9" y1="84.0" x2="1011.9" y2="210.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="1040.9" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">15</text>
+  <line x1="1070.0" y1="84.0" x2="1070.0" y2="210.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <rect x="16" y="92.0" width="1078" height="50.0" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="126.0" y="122.0" text-anchor="end" font-size="13.5" font-weight="bold" fill="#2F4B6E">LIN 总线</text>
+  <polygon points="140.0,117.0 146.0,100.0 308.4,100.0 314.4,117.0 308.4,134.0 146.0,134.0" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="227.2" y="121.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#2F4B6E">Break(≥13显+1隐)</text>
+  <polygon points="314.4,117.0 320.4,100.0 424.6,100.0 430.6,117.0 424.6,134.0 320.4,134.0" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="372.5" y="121.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#8A6100">Sync(0x55)</text>
+  <polygon points="430.6,117.0 436.6,100.0 540.9,100.0 546.9,117.0 540.9,134.0 436.6,134.0" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="488.7" y="121.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#3F6F35">PID(ID+P0/P1)</text>
+  <polygon points="546.9,117.0 552.9,100.0 657.1,100.0 663.1,117.0 657.1,134.0 552.9,134.0" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="605.0" y="121.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#B3541E">D0</text>
+  <polygon points="663.1,117.0 669.1,100.0 773.4,100.0 779.4,117.0 773.4,134.0 669.1,134.0" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="721.2" y="121.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#B3541E">D1</text>
+  <polygon points="779.4,117.0 785.4,100.0 889.6,100.0 895.6,117.0 889.6,134.0 785.4,134.0" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="837.5" y="121.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#B3541E">D2</text>
+  <polygon points="895.6,117.0 901.6,100.0 1005.9,100.0 1011.9,117.0 1005.9,134.0 901.6,134.0" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <text x="953.7" y="121.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#5B3E96">Checksum</text>
+  <line x1="1011.9" y1="100.0" x2="1070.0" y2="100.0" stroke="#2F4B6E" stroke-width="2"/>
+  <rect x="16" y="158.0" width="1078" height="50.0" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="126.0" y="188.0" text-anchor="end" font-size="13.5" font-weight="bold" fill="#2F4B6E">发送方</text>
+  <polygon points="140.0,183.0 146.0,166.0 540.9,166.0 546.9,183.0 540.9,200.0 146.0,200.0" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="343.4" y="187.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#8A6100">主节点发帧头 (Master)</text>
+  <polygon points="546.9,183.0 552.9,166.0 1005.9,166.0 1011.9,183.0 1005.9,200.0 552.9,200.0" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="779.4" y="187.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#3F6F35">发布者发响应 (Slave / Master)</text>
+  <line x1="1011.9" y1="166.0" x2="1070.0" y2="166.0" stroke="#2F4B6E" stroke-width="2"/>
+  <rect x="24" y="230.0" width="1062" height="38" rx="8" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <text x="555.0" y="254.0" text-anchor="middle" font-size="13" fill="#3D4E66">每字节 10 位 UART 封装 (1 起始 + 8 数据 LSB-first + 1 停止)；尾端 1=总线隐性空闲</text>
+</svg>

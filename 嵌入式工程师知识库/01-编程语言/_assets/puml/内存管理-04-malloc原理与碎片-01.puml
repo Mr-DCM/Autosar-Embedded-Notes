@@ -1,0 +1,15 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title malloc / free 的空闲链表与物理相邻块关系
+
+package "连续堆内存（物理相邻布局，含块头）" {
+  rectangle "Header A\nfree=1, size=200\n[用户指针在 Header 之后]" as A <<green>>
+  rectangle "Header B\nfree=0, size=80\n（已分配，不在空闲链）" as B <<red>>
+  rectangle "Header C\nfree=1, size=120\n[空闲块]" as C <<green>>
+  A -[hidden]right-> B
+  B -[hidden]right-> C
+}
+
+A --> C : next（跳过已分配的 B）
+C --> A : prev（双向链表便于合并）
+@enduml

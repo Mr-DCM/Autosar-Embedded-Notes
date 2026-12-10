@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="496" viewBox="0 0 1060 496" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+  <defs>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7B5FB5"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1060" height="496" fill="#FFFFFF"/>
+  <text x="530" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#1F3A5F">S32K3xx 上 MCAL Pwm 通道到 eMIOS 硬件的映射</text>
+
+  <!-- Col 1: MCAL Pwm -->
+  <rect x="20" y="60" width="218" height="334" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.5"/>
+  <rect x="20" y="60" width="218" height="38" rx="14" fill="#E8EEF6" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="20" y="86" width="218" height="12" fill="#E8EEF6"/>
+  <line x1="20" y1="98" x2="238" y2="98" stroke="#AAB8CC" stroke-width="1.2"/>
+  <text x="129" y="84" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1F3A5F">MCAL Pwm（EB tresos/S32CT）</text>
+
+  <rect x="38" y="122" width="182" height="66" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.7"/>
+  <text x="129" y="150" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#2F4B6E">PwmChannel_0</text>
+  <text x="129" y="172" text-anchor="middle" font-size="12" fill="#2F4B6E">20kHz 风扇控制</text>
+
+  <rect x="38" y="210" width="182" height="66" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.7"/>
+  <text x="129" y="238" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#2F4B6E">PwmChannel_1</text>
+  <text x="129" y="260" text-anchor="middle" font-size="12" fill="#2F4B6E">电机 U 相</text>
+
+  <rect x="38" y="298" width="182" height="66" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.7"/>
+  <text x="129" y="326" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#2F4B6E">PwmChannel_2</text>
+  <text x="129" y="348" text-anchor="middle" font-size="12" fill="#2F4B6E">电机 V 相</text>
+
+  <!-- Col 2: Mapping & Port Assignment -->
+  <rect x="292" y="60" width="214" height="334" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.5"/>
+  <rect x="292" y="60" width="214" height="38" rx="14" fill="#E8EEF6" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="292" y="86" width="214" height="12" fill="#E8EEF6"/>
+  <line x1="292" y1="98" x2="506" y2="98" stroke="#AAB8CC" stroke-width="1.2"/>
+  <text x="399" y="84" text-anchor="middle" font-size="13" font-weight="bold" fill="#1F3A5F">映射与端口分配</text>
+
+  <rect x="312" y="176" width="174" height="134" rx="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.8"/>
+  <text x="399" y="220" text-anchor="middle" font-size="14" font-weight="bold" fill="#B3541E">Pwm 通道映射表</text>
+  <text x="399" y="246" text-anchor="middle" font-size="13" font-weight="bold" fill="#B3541E">+</text>
+  <text x="399" y="272" text-anchor="middle" font-size="13" font-weight="bold" fill="#B3541E">Port / SIUL2</text>
+  <text x="399" y="294" text-anchor="middle" font-size="12" fill="#B3541E">引脚复用配置</text>
+
+  <!-- Arrows Col 1 -> Col 2 (entering horizontally below header y=98!) -->
+  <polyline points="220,155 264,155 264,206 308,206" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <line x1="220" y1="243" x2="308" y2="243" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <polyline points="220,331 264,331 264,280 308,280" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- Col 3: S32K3xx eMIOS Hardware -->
+  <rect x="560" y="60" width="480" height="334" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.5"/>
+  <rect x="560" y="60" width="480" height="38" rx="14" fill="#E8EEF6" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="560" y="86" width="480" height="12" fill="#E8EEF6"/>
+  <line x1="560" y1="98" x2="1040" y2="98" stroke="#AAB8CC" stroke-width="1.2"/>
+  <text x="800" y="84" text-anchor="middle" font-size="13" font-weight="bold" fill="#1F3A5F">S32K3xx eMIOS 硬件（注：S32K1xx 为 FTM）</text>
+
+  <!-- Unified Channels UC_x/y/z -->
+  <rect x="580" y="122" width="194" height="66" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.7"/>
+  <text x="677" y="150" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#3F6F35">UC_x</text>
+  <text x="677" y="172" text-anchor="middle" font-size="12" fill="#3F6F35">OPWMB（边沿对齐）</text>
+
+  <rect x="580" y="210" width="194" height="66" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.7"/>
+  <text x="677" y="238" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#3F6F35">UC_y</text>
+  <text x="677" y="260" text-anchor="middle" font-size="12" fill="#3F6F35">OPWMCB（中心对齐）</text>
+
+  <rect x="580" y="298" width="194" height="66" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.7"/>
+  <text x="677" y="326" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#3F6F35">UC_z</text>
+  <text x="677" y="348" text-anchor="middle" font-size="12" fill="#3F6F35">OPWMCB（中心对齐）</text>
+
+  <!-- Master Bus Counter -->
+  <rect x="854" y="168" width="166" height="150" rx="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.8"/>
+  <text x="937" y="216" text-anchor="middle" font-size="14" font-weight="bold" fill="#5B3E96">Master Bus</text>
+  <text x="937" y="239" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#5B3E96">计数器</text>
+  <text x="937" y="266" text-anchor="middle" font-size="11.5" fill="#5B3E96">(MC / MCB 模式通道)</text>
+  <text x="937" y="288" text-anchor="middle" font-size="11.5" fill="#5B3E96">提供统一时间基准</text>
+
+  <!-- Arrows Col 2 -> UC_x/y/z -->
+  <polyline points="486,206 534,206 534,155 576,155" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <line x1="486" y1="243" x2="576" y2="243" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <polyline points="486,280 534,280 534,331 576,331" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- Dashed Arrows Master Bus -> UC_x/y/z -->
+  <polyline points="854,208 814,208 814,155 778,155" fill="none" stroke="#7B5FB5" stroke-width="1.7" stroke-dasharray="5,3" marker-end="url(#arr-purple)"/>
+  <line x1="854" y1="243" x2="778" y2="243" stroke="#7B5FB5" stroke-width="1.7" stroke-dasharray="5,3" marker-end="url(#arr-purple)"/>
+  <polyline points="854,278 814,278 814,331 778,331" fill="none" stroke="#7B5FB5" stroke-width="1.7" stroke-dasharray="5,3" marker-end="url(#arr-purple)"/>
+
+  <rect x="783" y="229" width="66" height="26" rx="8" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.1"/>
+  <text x="816" y="246" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#5B3E96">共享时基</text>
+
+  <!-- Bottom Banner -->
+  <rect x="20" y="418" width="1020" height="58" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+  <text x="530" y="443" text-anchor="middle" font-size="13" font-weight="bold" fill="#8A6100">调试要点：波形能否正确输出取决于三层联动</text>
+  <text x="530" y="464" text-anchor="middle" font-size="12" fill="#3D4E66">引脚复用（Port / SIUL2 层）+ 逻辑通道分配（Pwm 层）+ 选对 eMIOS 时钟与 Master Bus 分频，三者均正确波形才输出</text>
+</svg>

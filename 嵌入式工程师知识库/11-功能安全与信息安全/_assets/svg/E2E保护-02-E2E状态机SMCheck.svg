@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="560" viewBox="0 0 1080 560" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+  <defs>
+    <marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="ah-red" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 z" fill="#C94A4A"/>
+    </marker>
+    <marker id="ah-green" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 z" fill="#5B9A4D"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1080" height="560" fill="#FFFFFF"/>
+  <text x="540" y="34" text-anchor="middle" font-size="22" font-weight="bold" fill="#1F3A5F">AUTOSAR E2E 状态机（E2E_SMCheck）五态转移与安全替代策略</text>
+
+  <!-- Row 1: DEINIT -> NODATA -> INIT -->
+  <rect x="40" y="80" width="160" height="84" rx="8" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.8"/>
+  <text x="120" y="114" text-anchor="middle" font-size="16" font-weight="bold" fill="#4A5A72">E2E_SM_DEINIT</text>
+  <text x="120" y="140" text-anchor="middle" font-size="13" fill="#5A6B84">未初始化态（上电默认）</text>
+
+  <rect x="320" y="80" width="190" height="84" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.8"/>
+  <text x="415" y="114" text-anchor="middle" font-size="16" font-weight="bold" fill="#2F4B6E">E2E_SM_NODATA</text>
+  <text x="415" y="140" text-anchor="middle" font-size="13" fill="#41546E">等待首帧有效报文</text>
+
+  <rect x="680" y="80" width="240" height="84" rx="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.8"/>
+  <text x="800" y="112" text-anchor="middle" font-size="16" font-weight="bold" fill="#8A6100">E2E_SM_INIT</text>
+  <text x="800" y="135" text-anchor="middle" font-size="13" fill="#7A5A10">建链防抖滑窗统计</text>
+  <text x="800" y="154" text-anchor="middle" font-size="12" fill="#7A5A10">（WindowSizeInit）</text>
+
+  <!-- Row 2: VALID <-> INVALID -->
+  <rect x="90" y="278" width="330" height="106" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="2.0"/>
+  <text x="255" y="312" text-anchor="middle" font-size="17" font-weight="bold" fill="#3F6F35">E2E_SM_VALID</text>
+  <text x="255" y="338" text-anchor="middle" font-size="13" fill="#4A6B3F">链路可信：交付新接收信号</text>
+  <text x="255" y="362" text-anchor="middle" font-size="12" fill="#4A6B3F">维持：Err ≤ MaxErrorValid 且 Ok ≥ MinOkValid</text>
+
+  <rect x="650" y="278" width="330" height="106" rx="8" fill="#FCEAEA" stroke="#C94A4A" stroke-width="2.0"/>
+  <text x="815" y="312" text-anchor="middle" font-size="17" font-weight="bold" fill="#9B2C2C">E2E_SM_INVALID</text>
+  <text x="815" y="338" text-anchor="middle" font-size="13" fill="#8B3A3A">链路失效：拒绝新值，输出安全替代/冻结值</text>
+  <text x="815" y="362" text-anchor="middle" font-size="12" fill="#8B3A3A">恢复窗口：WindowSizeInvalid（常严于 Valid）</text>
+
+  <!-- Arrows Row 1 -->
+  <polyline points="200,122 320,122" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+  <text x="260" y="112" text-anchor="middle" font-size="13" fill="#3D4E66">E2E_SMInit()</text>
+
+  <polyline points="510,122 680,122" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+  <text x="595" y="102" text-anchor="middle" font-size="12" fill="#3D4E66">收到首帧</text>
+  <text x="595" y="116" text-anchor="middle" font-size="12" fill="#3D4E66">≠ ERROR 且 ≠ NONEWDATA</text>
+
+  <!-- INIT -> VALID -->
+  <polyline points="735,164 735,216 255,216 255,278" fill="none" stroke="#5B9A4D" stroke-width="1.9" marker-end="url(#ah-green)"/>
+  <text x="495" y="206" text-anchor="middle" font-size="13" font-weight="bold" fill="#3F6F35">OkCount ≥ MinOkStateInit 且 ErrorCount ≤ MaxErrorStateInit</text>
+
+  <!-- INIT -> INVALID -->
+  <polyline points="835,164 835,278" fill="none" stroke="#C94A4A" stroke-width="1.9" marker-end="url(#ah-red)"/>
+  <text x="848" y="228" text-anchor="start" font-size="13" font-weight="bold" fill="#9B2C2C">Err &gt; MaxErrorStateInit</text>
+
+  <!-- VALID -> INVALID -->
+  <polyline points="420,312 650,312" fill="none" stroke="#C94A4A" stroke-width="1.9" marker-end="url(#ah-red)"/>
+  <text x="535" y="288" text-anchor="middle" font-size="12" font-weight="bold" fill="#9B2C2C">Err &gt; MaxErrorStateValid</text>
+  <text x="535" y="304" text-anchor="middle" font-size="12" font-weight="bold" fill="#9B2C2C">或 Ok &lt; MinOkStateValid</text>
+
+  <!-- INVALID -> VALID -->
+  <polyline points="650,356 420,356" fill="none" stroke="#5B9A4D" stroke-width="1.9" marker-end="url(#ah-green)"/>
+  <text x="535" y="376" text-anchor="middle" font-size="12" font-weight="bold" fill="#3F6F35">Ok ≥ MinOkStateInvalid</text>
+  <text x="535" y="393" text-anchor="middle" font-size="12" font-weight="bold" fill="#3F6F35">且 Err ≤ MaxErrorStateInvalid</text>
+
+  <!-- Bottom Policy Box -->
+  <rect x="40" y="428" width="1000" height="104" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <text x="60" y="455" text-anchor="start" font-size="15" font-weight="bold" fill="#5B3E96">消费端裁决规则与 FTTI 时间约束（AUTOSAR CP R22-11）</text>
+  <text x="60" y="481" text-anchor="start" font-size="12" fill="#4A3868">1. 状态映射（P05）：OK / OKSOMELOST → E2E_P_OK（计入 OkCount）；ERROR / WRONGSEQUENCE / REPEATED → 计入 ErrorCount；NONEWDATA 配合超时判失效</text>
+  <text x="60" y="503" text-anchor="start" font-size="12" fill="#4A3868">2. 数据交付门控：仅 E2E_SM_VALID 允许更新消费端信号；其余 4 态强制输出安全替代值（如扭矩置 0）或有限时冻结值，并上报 DEM 事件</text>
+  <text x="60" y="523" text-anchor="start" font-size="12" fill="#5B3E96">3. 故障检出时间预算：持续故障进入 INVALID 耗时 T_det = (MaxErrorStateValid + 1) × T_msg，须满足 T_det + T_safestate &lt; FTTI</text>
+</svg>

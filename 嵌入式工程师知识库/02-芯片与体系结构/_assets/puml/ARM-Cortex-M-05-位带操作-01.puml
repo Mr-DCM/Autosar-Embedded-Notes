@@ -1,0 +1,26 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 位带区 → 别名区的地址膨胀映射（SRAM 窗口示例）
+
+package "位带区 1MB @0x20000000" {
+  rectangle "0x20000000\n字节0: bit7..bit0" as B0 <<green>>
+  rectangle "0x20000001\n字节1" as B1 <<green>>
+}
+package "别名区 32MB @0x22000000" {
+  rectangle "0x22000000\n字节0.bit0 → 一个字" as A0 <<blue>>
+  rectangle "0x22000004\n字节0.bit1 → 一个字" as A1 <<blue>>
+  rectangle "0x2200001C\n字节0.bit7 → 一个字" as A7 <<blue>>
+  rectangle "0x22000020\n字节1.bit0 → 一个字" as A8 <<blue>>
+}
+
+B0 --> A0 : bit0
+B0 --> A1 : bit1
+B0 --> A7 : bit7
+B1 --> A8 : bit0
+
+note bottom of A0
+  写非 0 → 对应 bit 置 1；写 0 → 清 0
+  读 → 返回 0/1（该 bit 的值）
+  硬件重译为对位带区单 bit 的原子 RMW
+end note
+@enduml

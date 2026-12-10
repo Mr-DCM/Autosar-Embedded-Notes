@@ -1,0 +1,21 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 规则解剖：以"KL15 OFF 且总线静默→睡眠准备"为例
+package "BswMRule_PrepSleep" {
+  [Condition C1\nECUM_MODE == POST_RUN] as C1 <<green>>
+  [Condition C2\nCANSM_MODE == SILENT] as C2 <<green>>
+  [Condition C3\nNVM_PENDING == FALSE] as C3 <<green>>
+  [LogicalExpression\nC1 AND C2 AND C3] as LE <<yellow>>
+  [ActionList_True\n停调度表→NvM_WriteAll→ComM 睡眠→EcuM 请求 SLEEP] as AT <<blue>>
+  [ActionList_False\n（恢复运行态动作，可选）] as AF <<purple>>
+}
+C1 --> LE
+C2 --> LE
+C3 --> LE
+LE --> AT : 表达式为真（按规则触发策略）
+LE --> AF : 表达式为假（若配置）
+note bottom of AT
+  动作顺序即列表顺序，
+  逐条执行，无自动回滚
+end note
+@enduml

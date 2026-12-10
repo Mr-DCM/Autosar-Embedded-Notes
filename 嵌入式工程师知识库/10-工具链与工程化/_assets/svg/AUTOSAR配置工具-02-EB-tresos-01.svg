@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="470" viewBox="0 0 1100 470">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+      .pill { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; font-weight: 700; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1100" height="470" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="550" y="34" text-anchor="middle" class="title">EB tresos Studio：插件式配置与双模式生成流水线</text>
+  <text x="550" y="54" text-anchor="middle" class="subtitle">GUI 交互与 tresos_cmd.bat 命令行双入口并行，以模块插件驱动 .xdm 配置、校验放行并输出至本地工程与 CI</text>
+
+  <!-- Main Workspace Frame -->
+  <rect x="24" y="72" width="1052" height="296" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- Column 1: Dual Entry Modes (GUI & CLI) -->
+  <rect x="40" y="96" width="194" height="98" rx="11" ry="11" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <text x="137" y="124" text-anchor="middle" class="label-blue">EB tresos Studio</text>
+  <text x="137" y="148" text-anchor="middle" class="body">独立 Eclipse IDE（GUI）</text>
+  <text x="137" y="170" text-anchor="middle" class="muted">日常研发交互配置与排错</text>
+
+  <rect x="40" y="236" width="194" height="98" rx="11" ry="11" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+  <text x="137" y="264" text-anchor="middle" class="label-purple">tresos_cmd.bat</text>
+  <text x="137" y="288" text-anchor="middle" class="body">命令行批处理模式</text>
+  <text x="137" y="310" text-anchor="middle" class="muted">脚本化无人值守自动化生成</text>
+
+  <!-- Arrows Col 1 -> Col 2 (Strictly Horizontal, 0 Crossings) -->
+  <line x1="234" y1="145" x2="316" y2="145" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text x="275" y="135" text-anchor="middle" class="pill" fill="#2F4B6E">按需启停模块</text>
+
+  <line x1="234" y1="285" x2="316" y2="285" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text x="275" y="275" text-anchor="middle" class="pill" fill="#5B3E96">import +</text>
+  <text x="275" y="302" text-anchor="middle" class="pill" fill="#5B3E96">generate</text>
+
+  <!-- Column 2: Plugins (top) -> Project Config .xdm (bottom) -->
+  <rect x="324" y="96" width="198" height="98" rx="11" ry="11" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+  <text x="423" y="122" text-anchor="middle" class="label-green">模块插件（Plugins）</text>
+  <text x="423" y="146" text-anchor="middle" class="body">NXP RTD / MCAL / BSW</text>
+  <text x="423" y="168" text-anchor="middle" class="muted">内置 Schema + 编辑器 + Generator</text>
+
+  <line x1="423" y1="194" x2="423" y2="228" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <rect x="324" y="236" width="198" height="98" rx="11" ry="11" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="423" y="262" text-anchor="middle" class="label-blue">工程配置文件</text>
+  <text x="423" y="286" text-anchor="middle" class="body">config/&lt;Module&gt;.xdm</text>
+  <text x="423" y="308" text-anchor="middle" class="muted">支持标准 ARXML 导入 / 导出</text>
+
+  <!-- Orthogonal Arrow: Config .xdm -> Validation (Col 3) -->
+  <path d="M 522 285 L 548 285 L 548 214 L 566 214" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- Column 3: Validation Gate -->
+  <rect x="574" y="156" width="136" height="116" rx="11" ry="11" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="642" y="190" text-anchor="middle" class="label-yellow">校验闸口</text>
+  <text x="642" y="216" text-anchor="middle" class="body">Calculate &amp;</text>
+  <text x="642" y="236" text-anchor="middle" class="body">Validate</text>
+  <text x="642" y="256" text-anchor="middle" class="muted">依赖计算与报错拦截</text>
+
+  <!-- Arrow Col 3 -> Col 4 -->
+  <line x1="710" y1="214" x2="762" y2="214" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text x="736" y="202" text-anchor="middle" class="pill" fill="#3F6F35">0 error</text>
+  <text x="736" y="230" text-anchor="middle" class="muted">放行</text>
+
+  <!-- Column 4: Generated Artifacts -->
+  <rect x="770" y="156" width="118" height="116" rx="11" ry="11" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="829" y="192" text-anchor="middle" class="label-orange">生成产物</text>
+  <text x="829" y="218" text-anchor="middle" class="body">MCAL / BSW</text>
+  <text x="829" y="238" text-anchor="middle" class="body">Cfg.c / .h</text>
+  <text x="829" y="258" text-anchor="middle" class="muted">静态配置代码</text>
+
+  <!-- Clean Fork: Col 4 -> Col 5 Dual Consumers -->
+  <line x1="888" y1="214" x2="914" y2="214" stroke="#5A6B84" stroke-width="1.8"/>
+  <path d="M 914 145 L 914 285" fill="none" stroke="#5A6B84" stroke-width="1.8"/>
+  <line x1="914" y1="145" x2="936" y2="145" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <line x1="914" y1="285" x2="936" y2="285" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- Column 5: Dual Downstream Consumers -->
+  <rect x="944" y="96" width="118" height="98" rx="11" ry="11" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <text x="1003" y="124" text-anchor="middle" class="label-blue" style="font-size:12px;">S32DS / 构建</text>
+  <text x="1003" y="148" text-anchor="middle" class="body">纳入工程编译</text>
+  <text x="1003" y="170" text-anchor="middle" class="muted">调试与板级烧录</text>
+
+  <rect x="944" y="236" width="118" height="98" rx="11" ry="11" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+  <text x="1003" y="264" text-anchor="middle" class="label-green" style="font-size:12px;">CI 流水线</text>
+  <text x="1003" y="288" text-anchor="middle" class="body">夜间批量生成</text>
+  <text x="1003" y="310" text-anchor="middle" class="muted">保证生成与源码一致</text>
+
+  <!-- Bottom Summary Strip -->
+  <rect x="24" y="384" width="1052" height="66" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+  <text x="550" y="410" text-anchor="middle" class="label-blue">EB tresos 三大工程优势：插件热插拔解耦芯片版本 · 配置按模块拆分为独立 .xdm 便于协作 · CLI 无缝对接 Jenkins / GitLab CI</text>
+  <text x="550" y="432" text-anchor="middle" class="body">建议策略：Git 严格版本管理 config/*.xdm，CI 端用 tresos_cmd.bat 重建校验“零错误 + 零漂移”，杜绝手改生成代码</text>
+</svg>

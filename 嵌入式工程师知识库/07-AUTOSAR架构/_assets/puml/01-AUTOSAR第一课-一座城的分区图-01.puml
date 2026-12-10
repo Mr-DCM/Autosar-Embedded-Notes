@@ -1,0 +1,17 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title AUTOSAR CP 一座城的四个分区
+rectangle "应用层（ASW）=== 城里的商户 ===\nSWC：一个个独立「门店」，只管自己的业务逻辑" as ASW <<blue>>
+rectangle "RTE（运行时环境）=== 统一服务窗口 ===\n商户不直接接线，一切走窗口：端口 S/R、C/S" as RTE <<green>>
+rectangle "BSW（基础软件）=== 市政系统 ===\n系统服务（Os/EcuM/BswM）、通讯（Com/PduR）、内存（NvM）、IO（IoHwAb）" as BSW <<orange>>
+rectangle "MCAL（微控制器抽象层）=== 地基管网 ===\n直接贴着芯片：Can / Spi / Adc / Mcu 驱动" as MCAL <<purple>>
+
+ASW -[hidden]down- RTE
+RTE -[hidden]down- BSW
+BSW -[hidden]down- MCAL
+
+note right of ASW : 商户换招牌（改应用逻辑）\n不动市政管网
+note right of RTE : 商户之间、商户与市政局之间\n的「合同」都签在端口上
+note right of BSW : 四大局各管一摊：\n调度上电、收发报文、存数据、接外设
+note right of MCAL : 换一颗芯片（TC377→S32K）\n只重铺这一层
+@enduml

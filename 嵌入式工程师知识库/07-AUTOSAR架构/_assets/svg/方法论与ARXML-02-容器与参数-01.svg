@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="430" viewBox="0 0 1080 430">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1080" height="430" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="540" y="34" text-anchor="middle" class="title">ECUC 多重容器层级与跨模块引用链：以 CanIf 发送配置为例</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle">典型四级抽屉：模块根 → 功能分组容器 → 多重实例容器（每报文一行）→ 叶子参数与跨模块 VALUE-REF 引用</text>
+
+  <!-- Main Panel -->
+  <rect x="24" y="70" width="1032" height="284" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- Level 1: CanIf Module Root -->
+  <rect x="44" y="138" width="136" height="128" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.8"/>
+  <text x="112" y="176" text-anchor="middle" class="label-blue" style="font-size:14px;">CanIf</text>
+  <text x="112" y="198" text-anchor="middle" class="small">模块根容器</text>
+  <text x="112" y="218" text-anchor="middle" class="small-muted">ModuleConfig</text>
+  <text x="112" y="242" text-anchor="middle" class="small-muted">路径 /CanIf/...</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="180" y1="202" x2="214" y2="202" stroke="#7A96BC" stroke-width="2.0" marker-end="url(#arr-blue)"/>
+
+  <!-- Level 2: CanIfInitCfg -->
+  <rect x="220" y="138" width="156" height="128" rx="12" ry="12" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="298" y="174" text-anchor="middle" class="label-yellow">CanIfInitCfg</text>
+  <text x="298" y="198" text-anchor="middle" class="small">功能分组容器</text>
+  <text x="298" y="218" text-anchor="middle" class="small-muted">初始化配置（常 1 个）</text>
+  <text x="298" y="242" text-anchor="middle" class="small-muted">承接全部 Tx/Rx/Buf</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="376" y1="202" x2="410" y2="202" stroke="#7A96BC" stroke-width="2.0" marker-end="url(#arr-blue)"/>
+
+  <!-- Level 3: CanIfTxPduCfg x N (Stacked Card Effect) -->
+  <rect x="424" y="114" width="196" height="186" rx="12" ry="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2" opacity="0.65"/>
+  <rect x="416" y="106" width="196" height="186" rx="12" ry="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <rect x="430" y="118" width="168" height="24" rx="12" ry="12" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.0"/>
+  <text x="514" y="134" text-anchor="middle" class="label-green">CanIfTxPduCfg × N</text>
+  <text x="514" y="162" text-anchor="middle" class="small">多重实例容器</text>
+  <text x="514" y="182" text-anchor="middle" class="small-muted">每条发送报文一个实例</text>
+  <rect x="430" y="196" width="168" height="44" rx="6" ry="6" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.0"/>
+  <text x="514" y="214" text-anchor="middle" class="label-blue" style="font-size:10.5px;">SHORT-NAME 区分实例</text>
+  <text x="514" y="231" text-anchor="middle" class="small-muted" style="font-size:10px;">_EngSpd / _VehSpd …</text>
+  <text x="514" y="264" text-anchor="middle" class="small-muted">GUI 表格中“每一行”</text>
+  <text x="514" y="280" text-anchor="middle" class="small-muted">对应一个容器实例</text>
+
+  <!-- Branch Lines to Level 4 (Parameters & Reference Chain) -->
+  <line x1="612" y1="202" x2="646" y2="202" stroke="#7A96BC" stroke-width="2.0"/>
+  <line x1="646" y1="126" x2="646" y2="282" stroke="#7A96BC" stroke-width="2.0"/>
+
+  <!-- Leaf 1: Numerical Param -->
+  <line x1="646" y1="126" x2="674" y2="126" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <rect x="680" y="96" width="356" height="58" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+  <text x="696" y="118" class="label-blue">数值参数（ECUC-NUMERICAL-PARAM-VALUE）</text>
+  <text x="696" y="138" class="small">CanIfTxPduCanId = 291（十进制，对应 0x123）</text>
+
+  <!-- Leaf 2: Textual/Enum Param -->
+  <line x1="646" y1="196" x2="674" y2="196" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <rect x="680" y="166" width="356" height="58" rx="10" ry="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+  <text x="696" y="188" class="label-purple">文本 / 枚举参数（ECUC-TEXTUAL-PARAM-VALUE）</text>
+  <text x="696" y="208" class="small">CanIfTxPduCanIdType = EXTENDED_CAN</text>
+
+  <!-- Leaf 3: Cross-module Reference Chain -->
+  <line x1="646" y1="282" x2="674" y2="282" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <rect x="680" y="236" width="356" height="98" rx="10" ry="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="696" y="256" class="label-orange">引用链（ECUC-REFERENCE-VALUE → VALUE-REF）</text>
+  <rect x="694" y="266" width="154" height="32" rx="6" ry="6" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.0"/>
+  <text x="771" y="286" text-anchor="middle" class="small" style="font-size:10.5px;">CanIfBufferCfg_EngSpd</text>
+  <line x1="848" y1="282" x2="874" y2="282" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <rect x="880" y="266" width="144" height="32" rx="6" ry="6" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.1"/>
+  <text x="952" y="286" text-anchor="middle" class="label-green" style="font-size:10.5px;">CanHardwareObject</text>
+  <text x="858" y="320" text-anchor="middle" class="small-muted">经 Buffer / HTH 指向 Can 驱动发送邮箱（断链=报文发不出）</text>
+
+  <!-- Bottom Bar -->
+  <rect x="24" y="370" width="1032" height="44" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="389" text-anchor="middle" class="label-blue">防呆法则：DEFINITION-REF（/AUTOSAR/EcucDefs/...）是定义侧“户口”，VALUE-REF（/模块名/...）是指向值树实例的“指针”</text>
+  <text x="540" y="405" text-anchor="middle" class="small-muted">SHORT-NAME 是路径坐标，改名前务必全局搜索谁引用了它；ARXML 数值为十进制，切勿按十六进制误读</text>
+</svg>

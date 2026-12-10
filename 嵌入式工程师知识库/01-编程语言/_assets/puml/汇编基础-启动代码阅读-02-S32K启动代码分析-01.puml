@@ -1,0 +1,21 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title S32K（Cortex-M）复位到 main：硬件与软件的分工
+
+participant "复位电路" as RST <<blue>>
+participant "CPU 硬件" as HW <<purple>>
+participant "Reset_Handler\n(startup_S32Kxxx.s)" as RH <<green>>
+participant "SystemInit" as SI <<orange>>
+participant "main" as M <<blue>>
+
+RST -> HW : 上电/复位释放
+HW -> HW : 读向量表第 0 项 -> 装入 MSP\n（SP 由硬件自动设置）
+HW -> RH : 读向量表第 1 项 -> 装入 PC\n（进入 Reset_Handler）
+RH -> RH : 可选：关中断(cpsid i) / 解锁并关看门狗
+RH -> SI : bl SystemInit\n(时钟/SCG分频满足Flash时序/VTOR/FPU)
+SI --> RH : 返回
+RH -> RH : 拷 .data（Flash -> RAM）\n清 .bss（逐字写 0）
+RH -> RH : bl __libc_init_array\n(C++ 全局构造 / 库初始化)
+RH -> M : bl main
+note over RH, M : main 不应返回；\n返回则兜底死循环
+@enduml

@@ -20,7 +20,7 @@ OSEK/VDX 是 1993 年起由德国车企（奔驰、宝马、大众等）联合�
 
 伴生标准一句话：**OSEK OS 管调度，OSEK COM 管任务间/ECU 间通信（消息机制），OSEK NM 管网络休眠唤醒协调**——三者合称 OSEK/VDX 体系，后来分别进化为 AUTOSAR 的 OS、COM（→RTE 承接）与 Nm/ComM 方向。
 
-调度模型一句话：**固定优先级、抢占式**——高优先级任务一旦被激活（就绪），立刻抢占当前低优先级任务；同优先级可选时间片轮转（配置项）。没有"动态优先级"，没有"就绪了排队等时间片"。
+调度模型一句话：**固定优先级、抢占式**——高优先级任务一旦被激活（就绪），立刻抢占当前低优先级任务；按 OSEK OS 2.2.3 §4.6 规范，**不支持同优先级时间片轮转**（同优先级任务严格按 FIFO 顺序依次执行，直至当前任务终止或阻塞）。没有"动态优先级"，也没有"就绪了排队等时间片"。
 
 ## 详解
 
@@ -47,31 +47,13 @@ TASK(Task10ms)
 | 等待期间占栈 | 不占（单栈即可复用） | 占（每个扩展任务独立栈） |
 | 典型用途 | 周期数据处理 | 事件驱动的长流程（如诊断会话） |
 
-一致性类别（Conformance Class）是能力的"套餐档位"：BCC1（仅基本任务、每任务 1 个激活请求、1 事件）、BCC2（+多次激活排队、多任务同优先级）、ECC1（+扩展任务）、ECC2（全开）。项目按需选档，配置工具据此裁剪内核体积。
+一致性类别（Conformance Class）是能力的"套餐档位"：**BCC1/BCC2 仅含基本任务、完全不支持事件（0 事件）**——BCC1（仅基本任务、每任务最多 1 个激活请求、每优先级仅 1 个任务）、BCC2（+允许每任务多次激活排队、同优先级多任务）、ECC1（+支持扩展任务与事件，每优先级 1 任务，基本任务仅 1 次激活）、ECC2（+扩展任务与事件、同优先级多任务及基本任务多次激活排队）。项目按需选档，配置工具据此裁剪内核体积。
 
 ### 资源：天花板优先级协议（OSEK 的灵魂）
 
 优先级反转和死锁，OSEK 用一条规则一起解决——**Immediate Priority Ceiling（立即天花板协议）**：每个 Resource 在配置期算出"天花板 = 所有可能使用它的任务的最高优先级"；任务 `GetResource` 的瞬间，优先级**直接提升到天花板**；`ReleaseResource` 时回落。
 
-```plantuml
-@startuml
-title 天花板协议：既无反转也无死锁
-skinparam defaultFontName "Microsoft YaHei"
-participant "低优先级 TaskL (prio 2)" as L
-participant "内核调度器" as OS
-participant "高优先级 TaskH (prio 8)" as H
-
-L -> OS : GetResource(ResCan)\n优先级 2 → 天花板 9
-note right of L : ResCan 的天花板=9\n（用户里最高 prio 8 的任务 +1）
-OS -> L : 继续跑（此刻谁也抢不动它）
-H -> OS : ActivateTask（prio 8 < 9）
-OS -> H : 就绪但不抢占！\n挂在就绪队列
-L -> L : 访问共享数据（无竞争窗口）
-L -> OS : ReleaseResource\n优先级回落到 2
-OS -> H : 立刻抢占，TaskH 上 CPU
-note over H : H 拿资源时必然无竞争\n——L 早已被顶出去
-@enduml
-```
+![立即优先级天花板协议（IPCP）：既防反转也防死锁](../../_assets/svg/OSEK与AUTOSAR-OS-01-OSEK内核-01.svg)
 
 为什么能同时防两个经典问题：
 
@@ -82,7 +64,7 @@ note over H : H 拿资源时必然无竞争\n——L 早已被顶出去
 
 ### Alarm/Counter：时间触发的标准形态
 
-Counter 是计数器（通常由硬件定时器 tick 驱动，每 tick 一次 +1）；Alarm 挂在 Counter 上，配置"到期值 + 循环周期 + 动作"。到期动作四选一：激活任务 / 设置事件 / 增加另一个 Counter / 调回调。这正是[时间片轮询](../../1-L1基础/裸机与状态机编程/02-时间片轮询.md)里"软定时器表"的标准版本。
+Counter 是计数器（通常由硬件定时器 tick 驱动，每 tick 一次 +1）；Alarm 挂在 Counter 上，配置"到期值 + 循环周期 + 动作"。OSEK 2.2.3 标准到期动作三选一：激活任务（ActivateTask）/ 设置事件（SetEvent）/ 调回调（AlarmCallback）；AUTOSAR OS 在此基础上新增了第四种动作——**增加另一个 Counter（`IncrementCounter`）**，用于级联驱动软件计数器。这正是[时间片轮询](../../1-L1基础/裸机与状态机编程/02-时间片轮询.md)里"软定时器表"的标准版本。
 
 ### 应用程序的形状：没有自由的 main
 

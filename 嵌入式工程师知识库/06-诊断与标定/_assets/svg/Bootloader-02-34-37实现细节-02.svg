@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="430" viewBox="0 0 1060 430">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1060" height="430" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="530" y="34" text-anchor="middle" class="title">UDS 0x37 退出传输 + 0x31 校验与激活：Bootloader 完整性闭环</text>
+  <text x="530" y="54" text-anchor="middle" class="subtitle">先比累计字节数再算整片 Flash 读回 CRC32 —— 长度与校验双通过才允许写入激活标志或切换分区</text>
+
+  <!-- Main Flow Panel -->
+  <rect x="24" y="70" width="1012" height="284" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- Step 1: 0x37 Exit Transfer -->
+  <rect x="44" y="100" width="204" height="114" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <rect x="58" y="110" width="176" height="22" rx="11" ry="11" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.0"/>
+  <text x="146" y="125" text-anchor="middle" class="label-blue">① 0x37 退出传输</text>
+  <text x="146" y="149" text-anchor="middle" class="small">BL 冻结当前下载区</text>
+  <text x="146" y="168" text-anchor="middle" class="small">汇总所有 0x36 接收字节数</text>
+  <text x="146" y="187" text-anchor="middle" class="label-blue">比对 == 0x34 声明长度？</text>
+  <text x="146" y="204" text-anchor="middle" class="small-muted">防丢块且计数回绕误放行</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="248" y1="157" x2="294" y2="157" stroke="#5B9A4D" stroke-width="2.2" marker-end="url(#arr-green)"/>
+  <text x="271" y="147" text-anchor="middle" class="label-green" style="font-size:10.5px;">一致</text>
+
+  <!-- Step 2: 0x31 Check CRC32 -->
+  <rect x="300" y="100" width="234" height="114" rx="12" ry="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <rect x="314" y="110" width="206" height="22" rx="11" ry="11" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.0"/>
+  <text x="417" y="125" text-anchor="middle" class="label-purple">② 0x31 01 02xx 校验例程</text>
+  <text x="417" y="149" text-anchor="middle" class="small">从 Flash 实际读回整片镜像</text>
+  <text x="417" y="168" text-anchor="middle" class="small">实时计算整区 CRC32 / 签名</text>
+  <text x="417" y="187" text-anchor="middle" class="label-purple">比对 == 镜像头内离线 CRC？</text>
+  <text x="417" y="204" text-anchor="middle" class="small-muted">验证“真写进去了”而非仅 RAM 缓冲</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="534" y1="157" x2="580" y2="157" stroke="#5B9A4D" stroke-width="2.2" marker-end="url(#arr-green)"/>
+  <text x="557" y="147" text-anchor="middle" class="label-green" style="font-size:10.5px;">通过</text>
+
+  <!-- Step 3: 0x31 Activate -->
+  <rect x="586" y="100" width="214" height="114" rx="12" ry="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <rect x="600" y="110" width="186" height="22" rx="11" ry="11" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.0"/>
+  <text x="693" y="125" text-anchor="middle" class="label-orange">③ 0x31 01 02xx 激活</text>
+  <text x="693" y="149" text-anchor="middle" class="small">写入新镜像 Valid 有效标志</text>
+  <text x="693" y="168" text-anchor="middle" class="small">双分区更新 UCB_SWAP 切区</text>
+  <text x="693" y="187" text-anchor="middle" class="small">确认依赖项（App/Calib 兼容）</text>
+  <text x="693" y="204" text-anchor="middle" class="small-muted">原子落盘，掉电不破旧区</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="800" y1="157" x2="844" y2="157" stroke="#7A96BC" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+
+  <!-- Step 4: 0x11 01 Reset -->
+  <rect x="850" y="100" width="166" height="114" rx="12" ry="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <rect x="864" y="110" width="138" height="22" rx="11" ry="11" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.0"/>
+  <text x="933" y="125" text-anchor="middle" class="label-green">④ 0x11 01 复位</text>
+  <text x="933" y="152" text-anchor="middle" class="small">ECU 执行硬复位</text>
+  <text x="933" y="172" text-anchor="middle" class="small">启动校验有效标志</text>
+  <text x="933" y="192" text-anchor="middle" class="label-green">跳转新应用生效</text>
+
+  <!-- Reject Branch 1 -->
+  <line x1="146" y1="214" x2="146" y2="254" stroke="#D9534F" stroke-width="2.0" stroke-dasharray="4,3" marker-end="url(#arr-red)"/>
+  <text x="168" y="240" text-anchor="start" class="label-red" style="font-size:10.5px;">不等</text>
+  <rect x="44" y="260" width="234" height="72" rx="10" ry="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.5"/>
+  <text x="161" y="282" text-anchor="middle" class="label-red">拒绝激活：长度不符</text>
+  <text x="161" y="301" text-anchor="middle" class="small">0x31 例程返回“长度不符”错误</text>
+  <text x="161" y="319" text-anchor="middle" class="small-muted">不写有效标志，保留旧分区可用</text>
+
+  <!-- Reject Branch 2 -->
+  <line x1="417" y1="214" x2="417" y2="254" stroke="#D9534F" stroke-width="2.0" stroke-dasharray="4,3" marker-end="url(#arr-red)"/>
+  <text x="439" y="240" text-anchor="start" class="label-red" style="font-size:10.5px;">不等</text>
+  <rect x="300" y="260" width="262" height="72" rx="10" ry="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.5"/>
+  <text x="431" y="282" text-anchor="middle" class="label-red">拒绝激活：CRC32 校验失败</text>
+  <text x="431" y="301" text-anchor="middle" class="small">0x31 例程返回“校验失败”，绝不激活</text>
+  <text x="431" y="319" text-anchor="middle" class="small-muted">优先排查起止范围 / 填充值 / 字节序差异</text>
+
+  <!-- Rollback Safety Callout on Bottom Right -->
+  <rect x="586" y="260" width="430" height="72" rx="10" ry="10" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.3"/>
+  <text x="801" y="282" text-anchor="middle" class="label-blue">CRC32 双侧锁死三要素（杜绝“我算的和他算的不一样”）</text>
+  <text x="801" y="302" text-anchor="middle" class="small">• 多项式：0x04C11DB7 · 初值 / 终值异或：0xFFFFFFFF</text>
+  <text x="801" y="320" text-anchor="middle" class="small">• 空区填充按平台擦除态对齐：TC377 = 0x00 ｜ S32K = 0xFF</text>
+
+  <!-- Bottom Bar -->
+  <rect x="24" y="370" width="1012" height="44" rx="10" ry="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
+  <text x="530" y="389" text-anchor="middle" class="label-yellow">安全红线：0x37 必须先检累计字节数再入 CRC，双过才许激活；复位后启动若再验头失败，双分区自动回滚旧版</text>
+  <text x="530" y="405" text-anchor="middle" class="small-muted">0x34 擦除与 0x36/0x31 耗时超 P2 时，按固定节奏发出 NRC 0x78（ResponsePending）维持上位机通信不断链</text>
+</svg>

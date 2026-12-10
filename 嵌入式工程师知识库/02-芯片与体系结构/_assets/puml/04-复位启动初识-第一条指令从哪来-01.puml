@@ -1,0 +1,22 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 复位到 main 的流水线（入门版）
+
+participant "硬件序列" as HW <<green>>
+participant "启动代码\n(startup)" as SU <<orange>>
+participant "main 及以后" as MAIN <<blue>>
+
+== 复位瞬间（纯硬件） ==
+HW -> HW : 寄存器回默认值\nRAM 为随机值、Flash 保留
+HW -> HW : 读向量表第 0 项 → 装入 SP（栈就位）
+HW -> HW : 读向量表第 1 项 → PC 跳到复位入口
+
+== 启动代码（软件接管） ==
+SU -> SU : ① 搬运 .data\n把全局变量初值从 Flash 复制到 RAM
+SU -> SU : ② 清零 .bss\n未初始化全局变量在 RAM 里全部置 0
+SU -> SU : （平台附加项：时钟升级、CSA/向量基址等）
+SU -> MAIN : ③ 跳转 main()
+
+== 应用世界 ==
+MAIN -> MAIN : 外设初始化 → 主循环/调度器…
+@enduml

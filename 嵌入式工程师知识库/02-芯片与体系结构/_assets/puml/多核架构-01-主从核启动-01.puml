@@ -1,0 +1,20 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title TC377 主从核启动时序与同步点（概念）
+
+participant "CPU0（主）" as M <<blue>>
+participant "CPU1/2（从）" as S <<green>>
+
+M -> M : SSW 校验 BMHD 后\n从 STAD 执行用户启动代码
+M -> M : 时钟/PLL/Flash 等全局初始化
+M -> S : 写从核起始地址 + 置释放位\n(AUTOSAR: StartCore)
+S -> S : 汇编入口初始化本地栈/CSA\n（无 call 调用 C 前完成）
+M -> M : OS 初始化 / StartOS(OSDEFAULTAPPMODE)
+S -> S : OS 初始化 / StartOS(DONOTCARE)
+M <-> S : 启动同步点（两级栅栏等待）
+note over M,S
+  栅栏 = 所有核到达才继续
+  保证共享资源与 OS 核间设施就绪
+end note
+M <-> S : 进入各自任务调度
+@enduml

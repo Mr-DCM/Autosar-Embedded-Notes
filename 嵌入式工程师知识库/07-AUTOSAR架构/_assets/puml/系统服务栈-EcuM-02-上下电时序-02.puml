@@ -1,0 +1,21 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title GO_SLEEP 序列（EcuM_GoHalt / GoPoll）：严禁调用 ShutdownOS
+autonumber
+participant BswM <<yellow>>
+participant EcuM <<blue>>
+participant "BSW/OS" as OS <<purple>>
+participant MCU <<green>>
+
+BswM -> EcuM : 模式裁决：请求进入 SLEEP
+EcuM -> OS : 收尾准备（刷 NvM、停通讯与外设）
+EcuM -> OS : 锁调度 / 关中断防抢占\n（严禁调 ShutdownOS！否则 OS 永久终止无法续跑）
+EcuM -> MCU : 使能唤醒源 + Mcu_SetMode(低功耗/Halt)
+note over MCU
+  Halt：CPU 停机，等唤醒中断
+  Poll：浅睡周期醒来轮询唤醒源
+end note
+MCU -> EcuM : 唤醒事件触发（CAN/引脚/RTC）
+EcuM -> OS : 原地恢复中断与调度，退出低功耗
+EcuM -> MCU : 走唤醒校验（见 03 篇），有效则恢复 RUN
+@enduml

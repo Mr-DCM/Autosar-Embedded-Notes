@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1080" viewBox="0 0 1500 1080" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#5A6B84"/></marker></defs>
+<rect x="0" y="0" width="1500" height="1080" fill="#FFFFFF"/>
+<text x="750" y="28" text-anchor="middle" font-size="24" font-weight="bold" fill="#1F3A5F">标准开发流程</text>
+<rect x="370" y="60" width="760" height="96" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+<text x="750" y="99" text-anchor="middle" font-size="18" font-weight="bold" fill="#2F4B6E">① 需求输入</text>
+<text x="750" y="128" text-anchor="middle" font-size="16" fill="#41546E">通信矩阵 / DBC + 诊断需求（CDD）+ ARXML + 网络管理需求</text>
+<rect x="370" y="182" width="760" height="96" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+<text x="750" y="207" text-anchor="middle" font-size="18" font-weight="bold" fill="#2F4B6E">② 基础文件</text>
+<text x="750" y="236" text-anchor="middle" font-size="16" fill="#41546E">DBC 检查与属性规范（命名 / Attribute 逐项核对）→ 输出开发用 DBC</text>
+<text x="750" y="263" text-anchor="middle" font-size="16" fill="#41546E">命名：项目_节点_通道_日期（如 XXX_IBC_CHS1_260123）</text>
+<rect x="370" y="304" width="760" height="96" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+<text x="750" y="329" text-anchor="middle" font-size="18" font-weight="bold" fill="#2F4B6E">③ BSW 配置</text>
+<text x="750" y="358" text-anchor="middle" font-size="16" fill="#41546E">DaVinci Configurator 逐模块配置（Can→CanIf→Com→PduR→…）</text>
+<text x="750" y="385" text-anchor="middle" font-size="16" fill="#41546E">导入 DBC 自动生成 Com / CanIf 基础项，再补手工配置</text>
+<rect x="370" y="426" width="760" height="96" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+<text x="750" y="465" text-anchor="middle" font-size="18" font-weight="bold" fill="#2F4B6E">④ 生成代码</text>
+<text x="750" y="494" text-anchor="middle" font-size="16" fill="#41546E">工具生成配置 C 文件（PBCfg），与 SIP 静态代码合流</text>
+<rect x="370" y="548" width="760" height="96" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+<text x="750" y="587" text-anchor="middle" font-size="18" font-weight="bold" fill="#2F4B6E">⑤ 应用开发</text>
+<text x="750" y="616" text-anchor="middle" font-size="16" fill="#41546E">DaVinci Developer 设计 SWC · RTE 生成 · 应用代码实现</text>
+<rect x="370" y="670" width="760" height="96" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+<text x="750" y="709" text-anchor="middle" font-size="18" font-weight="bold" fill="#2F4B6E">⑥ 集成编译</text>
+<text x="750" y="738" text-anchor="middle" font-size="16" fill="#41546E">自写编译脚本调用 HighTec 编译，解决链接 / 内存问题</text>
+<rect x="370" y="792" width="760" height="96" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+<text x="750" y="831" text-anchor="middle" font-size="18" font-weight="bold" fill="#2F4B6E">⑦ 联调测试</text>
+<text x="750" y="860" text-anchor="middle" font-size="16" fill="#41546E">CANoe 剩余总线仿真 + 诊断控制台验证 · CANape 测量</text>
+<rect x="370" y="914" width="760" height="96" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+<text x="750" y="953" text-anchor="middle" font-size="18" font-weight="bold" fill="#2F4B6E">⑧ 交付</text>
+<text x="750" y="982" text-anchor="middle" font-size="16" fill="#41546E">生成物清单（hex / a2l / DBC / 变更说明）+ 评审</text>
+<polyline points="750,156 750,182" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="750,278 750,304" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="750,400 750,426" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="750,522 750,548" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="750,644 750,670" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="750,766 750,792" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="750,888 750,914" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+</svg>

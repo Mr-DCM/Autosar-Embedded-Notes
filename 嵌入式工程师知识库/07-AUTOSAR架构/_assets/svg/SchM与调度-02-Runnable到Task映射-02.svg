@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="410" viewBox="0 0 1060 410">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1060" height="410" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="530" y="34" text-anchor="middle" class="title">RTE 映射配置的三段引用本质：RunnableEntity ↔ RteEvent ↔ OsTask</text>
+  <text x="530" y="54" text-anchor="middle" class="subtitle">工具里的 Task Mapping 视图底层即三段 ECUC 引用配对，代码生成后直接落入 Rte.c 任务函数体</text>
+
+  <!-- Main Panel -->
+  <rect x="24" y="70" width="1012" height="260" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- Step 1: RunnableEntity -->
+  <rect x="44" y="102" width="222" height="148" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <rect x="58" y="114" width="194" height="22" rx="11" ry="11" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.0"/>
+  <text x="155" y="129" text-anchor="middle" class="label-blue">① SWC RunnableEntity</text>
+  <text x="155" y="158" text-anchor="middle" class="small">可调度最小函数单位</text>
+  <rect x="56" y="172" width="198" height="42" rx="6" ry="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.0"/>
+  <text x="155" y="190" text-anchor="middle" class="small-muted" style="font-size:10px;">/Swc_VehSpd/Rte/</text>
+  <text x="155" y="205" text-anchor="middle" class="label-blue" style="font-size:11px;">RE_Cyclic10ms</text>
+  <text x="155" y="236" text-anchor="middle" class="small-muted">不映射则永远不会被调用</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="266" y1="176" x2="300" y2="176" stroke="#7A96BC" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+
+  <!-- Step 2: Trigger Event -->
+  <rect x="306" y="102" width="222" height="148" rx="12" ry="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <rect x="320" y="114" width="194" height="22" rx="11" ry="11" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.0"/>
+  <text x="417" y="129" text-anchor="middle" class="label-orange">② 触发事件（RteEvent）</text>
+  <text x="417" y="156" text-anchor="middle" class="small">• TimingEvent（10 ms）</text>
+  <text x="417" y="177" text-anchor="middle" class="small">• DataReceivedEvent</text>
+  <text x="417" y="198" text-anchor="middle" class="small">• ModeSwitchEvent</text>
+  <text x="417" y="224" text-anchor="middle" class="small-muted">定义“何时/何事触发它”</text>
+
+  <!-- Arrow 2 -> 3 (Mapping) -->
+  <line x1="528" y1="176" x2="574" y2="176" stroke="#5B9A4D" stroke-width="2.4" marker-end="url(#arr-green)"/>
+  <text x="551" y="165" text-anchor="middle" class="label-green" style="font-size:11px;">映射</text>
+
+  <!-- Step 3: OsTask -->
+  <rect x="580" y="102" width="204" height="148" rx="12" ry="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <rect x="594" y="114" width="176" height="22" rx="11" ry="11" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.0"/>
+  <text x="682" y="129" text-anchor="middle" class="label-green">③ 宿主 OsTask</text>
+  <rect x="594" y="148" width="176" height="36" rx="6" ry="6" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.0"/>
+  <text x="682" y="170" text-anchor="middle" class="label-green">/Os/OS/TaskEt_10ms</text>
+  <text x="682" y="206" text-anchor="middle" class="small">决定所在核与优先级</text>
+  <text x="682" y="226" text-anchor="middle" class="small-muted">决定 OS-Application 域</text>
+
+  <!-- Arrow 3 -> 4 (Generate) -->
+  <line x1="784" y1="176" x2="824" y2="176" stroke="#7A96BC" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <text x="804" y="165" text-anchor="middle" class="label-purple" style="font-size:10.5px;">生成</text>
+
+  <!-- Step 4: Generated Rte.c -->
+  <rect x="830" y="102" width="186" height="148" rx="12" ry="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <rect x="844" y="114" width="158" height="22" rx="11" ry="11" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.0"/>
+  <text x="923" y="129" text-anchor="middle" class="label-purple">④ 生效产物 Rte.c</text>
+  <rect x="842" y="146" width="162" height="62" rx="6" ry="6" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.0"/>
+  <text x="852" y="164" class="small" style="font-family:Consolas,monospace; font-size:10.5px;">TASK(TaskEt_10ms) {</text>
+  <text x="852" y="181" class="label-purple" style="font-family:Consolas,monospace; font-size:10.5px;">  RE_Cyclic10ms();</text>
+  <text x="852" y="198" class="small" style="font-family:Consolas,monospace; font-size:10.5px;">}</text>
+  <text x="923" y="229" text-anchor="middle" class="small-muted">按 Position 顺序串行调用</text>
+
+  <!-- Bottom Distinction Inside Main Panel -->
+  <rect x="44" y="268" width="972" height="44" rx="8" ry="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
+  <text x="530" y="287" text-anchor="middle" class="label-yellow">易混辨析：SWC Runnable 由 Rte.c 直接生成调用；BSW 模块的 MainFunction（如 Com/CanSM）才归 SchM_&lt;Bsw&gt;.c 调度</text>
+  <text x="530" y="303" text-anchor="middle" class="small-muted">同 Task 内多 Runnable 严格串行、互不抢占 → 务必把“生产者放前、消费者放后”，避免平白多等一个周期</text>
+
+  <!-- Footer Bar -->
+  <rect x="24" y="348" width="1012" height="44" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="530" y="367" text-anchor="middle" class="label-blue">映射五环排障口诀：建事件了吗 → 映射了吗 → 宿主 Task 被调度表/闹钟唤醒了吗 → 核与域使能了吗 → 触发源在跑吗</text>
+  <text x="530" y="383" text-anchor="middle" class="small-muted">每次修改映射后必须重新生成代码并评审 Rte.c / SchM_*.c 的调用顺序 diff</text>
+</svg>

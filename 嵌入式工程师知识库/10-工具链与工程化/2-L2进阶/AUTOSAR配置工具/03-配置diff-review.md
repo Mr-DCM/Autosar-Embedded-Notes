@@ -18,28 +18,7 @@
 
 所以正确姿势是**升一层看语义**：不比"文本行"，比"**容器路径 + 参数名 = 参数值**"三元组。这正是 tresos/DaVinci 自带 Compare 功能做的事——工具解析 ARXML 后按容器树比对，只报语义差异。
 
-```plantuml
-@startuml
-title 配置 diff-review：从文本噪音到语义差异
-skinparam defaultFontName "Microsoft YaHei"
-file "A 版 .arxml" as A
-file "B 版 .arxml" as B
-rectangle "裸文本 diff\n(git diff / 比对工具)" as RAW
-rectangle "工具 Compare 视图\n(tresos/DaVinci 解析后)" as CMP
-rectangle "导出报告比对\n(Excel/HTML 两版导出)" as RPT
-rectangle "语义差异清单\n容器路径+参数+旧值→新值" as OUT
-
-A --> RAW
-B --> RAW
-RAW --> OUT : 几千行噪音\n不可评审
-A --> CMP
-B --> CMP
-CMP --> OUT : 只剩真差异\n可逐条评审
-A --> RPT
-B --> RPT
-RPT --> OUT : 离线比对/留档
-@enduml
-```
+![配置 diff-review：从文本噪音到语义差异](../../_assets/svg/AUTOSAR配置工具-03-配置diff-review-01.svg)
 
 一句话原则：**Git 管存储，工具管阅读**——ARXML 进库，看 diff 用工具视图。
 
@@ -62,7 +41,7 @@ RPT --> OUT : 离线比对/留档
 
 ### 3. 关注容器路径而非文本行
 
-- ARXML 的语义地址是**路径**：`Com/ComConfig/ComIPdu[XYZ]/ComTxModeTimeout`——评审讨论用路径说话，"第 1234 行改了"是无效信息；
+- ARXML 的语义地址是**路径**：`Com/ComConfig/ComIPdu[XYZ]/ComTxIPdu/ComTxModeTrue/ComTxMode/ComTxModeTimePeriod`（或 `Com/ComConfig/ComSignal[Sig_A]/ComTimeout`）——评审讨论用路径说话，"第 1234 行改了"是无效信息；
 - 路径读法与容器模型见 [容器与参数](../../../07-AUTOSAR架构/2-L2进阶/方法论与ARXML/02-容器与参数.md)、[ARXML手读](../../../07-AUTOSAR架构/2-L2进阶/方法论与ARXML/03-ARXML手读.md)。
 
 ### 4. 版本耦合陷阱
@@ -135,7 +114,7 @@ RPT --> OUT : 离线比对/留档
 答：至少五维——通讯（Com/PduR/矩阵一致性）、调度（周期任务与 CPU 占用）、内存（RAM/Flash 增量，map 对账）、安全（若在保护域，E2E 同步）、生成链路（Validate/Generate/重编三拍齐全）。答出"配置改动不止影响本模块"的意识即合格。
 
 **Q4：ARXML 和生成代码，哪个进 Git？**
-答：ARXML 必进——它是配置的源头，工具能随时重新打开与生成；生成代码两种策略：进库则必须锁死生成环境保证可复现，不进库则 CI 里用命令行（如 tresos_cmd）从 ARXML 重新生成后再编译。核心原则：源头唯一，产物可重建。
+答：ARXML 必进——它是配置的源头，工具能随时重新打开与生成；生成代码两种策略：进库则必须锁死生成环境保证可复现，不进库则 CI 里用命令行（如 `tresos_cmd.bat` / `tresos_cmd.sh`）从 ARXML 重新生成后再编译。核心原则：源头唯一，产物可重建。
 
 ## 延伸
 

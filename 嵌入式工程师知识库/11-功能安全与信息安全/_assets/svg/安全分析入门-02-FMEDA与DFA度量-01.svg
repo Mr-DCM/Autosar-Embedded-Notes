@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="630" viewBox="0 0 1100 630">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#D9534F"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#E07B39"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1100" height="630" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="550" y="34" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="18" font-weight="bold" fill="#1F3A5F">ISO 26262-5 FMEDA 硬件故障分类、量化指标（SPFM / LFM / PMHF）与 DFA 防护闭环</text>
+
+  <!-- ==================== LEFT PANEL: Fault Classification Tree ==================== -->
+  <rect x="24" y="54" width="668" height="414" rx="10" fill="#F7F9FC" stroke="#CBD5E1" stroke-width="1.3"/>
+  <rect x="38" y="64" width="268" height="24" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="172" y="81" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" font-weight="bold" fill="#2F4B6E">① 硬件随机失效分类（ISO 26262-5）</text>
+
+  <!-- Root: Total Failure Rate -->
+  <rect x="40" y="106" width="150" height="58" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="115" y="130" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#2F4B6E">总硬件失效率</text>
+  <text x="115" y="150" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#2F4B6E">λ_total (FIT)</text>
+
+  <!-- Branch 1: Safe Fault vs Safety-Related -->
+  <path d="M 190,122 L 222,122 L 222,114 L 254,114" fill="none" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M 190,148 L 222,148 L 222,226 L 254,226" fill="none" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- Safe Fault Box -->
+  <rect x="256" y="90" width="416" height="48" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+  <text x="464" y="111" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" font-weight="bold" fill="#3F6F35">安全故障 Safe Fault（λ_S）— 不直接也不组合违背安全目标</text>
+  <text x="464" y="129" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#3F6F35">例：状态指示 LED 断路、非安全调试口故障（不计入 SPFM/LFM 分母 λ_SR）</text>
+
+  <!-- Safety-Related Box -->
+  <rect x="256" y="196" width="154" height="60" rx="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="333" y="221" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" font-weight="bold" fill="#8A6100">安全相关故障</text>
+  <text x="333" y="242" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" fill="#8A6100">λ_SR = λ_total − λ_S</text>
+
+  <!-- Split from Safety-Related: SPF/RF (top) vs DPF (bottom) -->
+  <path d="M 410,214 L 442,214 L 442,188 L 474,188" fill="none" stroke="#D9534F" stroke-width="1.6" marker-end="url(#arrow-red)"/>
+  <text x="436" y="164" text-anchor="end" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="10.5" fill="#A12F2B">无 SM 或漏检</text>
+  <text x="436" y="179" text-anchor="end" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="10.5" fill="#A12F2B">(1 − DC_SPF)</text>
+
+  <path d="M 410,240 L 442,240 L 442,358 L 474,358" fill="none" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="434" y="302" text-anchor="end" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="10.5" fill="#3D4E66">SM 覆盖 (DC_SPF)</text>
+  <text x="434" y="318" text-anchor="end" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="10.5" fill="#3D4E66">或天然双点故障</text>
+
+  <!-- SPF + RF Box -->
+  <rect x="476" y="154" width="196" height="96" rx="8" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.7"/>
+  <text x="574" y="178" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" font-weight="bold" fill="#A12F2B">单点 / 残余故障</text>
+  <text x="574" y="199" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" fill="#A12F2B">λ_SPF（无安全机制）</text>
+  <text x="574" y="218" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" fill="#A12F2B">λ_RF = λ·(1 − DC_SPF)</text>
+  <text x="574" y="238" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" font-weight="bold" fill="#A12F2B">直接扣减 SPFM &amp; 计入 PMHF</text>
+
+  <!-- MPF_DP Box -->
+  <rect x="476" y="274" width="196" height="72" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+  <text x="574" y="298" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" font-weight="bold" fill="#3F6F35">可探测/可感知双点</text>
+  <text x="574" y="318" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" fill="#3F6F35">λ_MPF,DP = λ_DPF·DC_MPF</text>
+  <text x="574" y="336" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="10.5" fill="#3F6F35">开机自检 / 告警灯及时暴露</text>
+
+  <!-- MPF_L Box -->
+  <rect x="476" y="366" width="196" height="84" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.7"/>
+  <text x="574" y="390" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" font-weight="bold" fill="#B3541E">潜伏双点故障</text>
+  <text x="574" y="410" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" fill="#B3541E">λ_MPF,L = λ_DPF·(1−DC_MPF)</text>
+  <text x="574" y="432" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" font-weight="bold" fill="#B3541E">直接扣减 LFM &amp; 组合计入 PMHF</text>
+
+  <!-- Connector between DPF split to MPF_DP -->
+  <path d="M 442,310 L 474,310" fill="none" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- ==================== RIGHT PANEL: Formulas & ASIL Targets ==================== -->
+  <rect x="708" y="54" width="368" height="414" rx="10" fill="#F7F9FC" stroke="#CBD5E1" stroke-width="1.3"/>
+  <rect x="722" y="64" width="246" height="24" rx="6" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.2"/>
+  <text x="845" y="81" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" font-weight="bold" fill="#5B3E96">② 三大硬件架构度量公式与目标</text>
+
+  <!-- Formula 1: SPFM -->
+  <rect x="724" y="100" width="336" height="72" rx="8" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.5"/>
+  <text x="738" y="122" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" font-weight="bold" fill="#A12F2B">SPFM（单点故障度量）</text>
+  <text x="738" y="143" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#3D4E66">SPFM = 1 − (Σλ_SPF + Σλ_RF) / Σλ_SR</text>
+  <text x="738" y="162" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#A12F2B">衡量硬件抵御单点及残余故障的能力</text>
+
+  <!-- Formula 2: LFM -->
+  <rect x="724" y="184" width="336" height="72" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+  <text x="738" y="206" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" font-weight="bold" fill="#B3541E">LFM（潜伏故障度量）</text>
+  <text x="738" y="227" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#3D4E66">LFM = 1 − Σλ_MPF,L / (Σλ_SR − Σλ_SPF − Σλ_RF)</text>
+  <text x="738" y="246" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#B3541E">衡量安全机制自身失效被及时暴露的能力</text>
+
+  <!-- Formula 3: PMHF -->
+  <rect x="724" y="268" width="336" height="72" rx="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+  <text x="738" y="290" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" font-weight="bold" fill="#5B3E96">PMHF（每小时随机硬件失效概率）</text>
+  <text x="738" y="311" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#3D4E66">PMHF ≈ Σλ_SPF + Σλ_RF + Σ(λ_1·λ_2·T_life)</text>
+  <text x="738" y="330" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#5B3E96">1 FIT = 10⁻⁹ / h（T_life 典型取 8000 h）</text>
+
+  <!-- ASIL Target Mini Table -->
+  <rect x="724" y="352" width="336" height="102" rx="8" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.4"/>
+  <rect x="724" y="352" width="336" height="26" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1"/>
+  <text x="772" y="370" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" font-weight="bold" fill="#2F4B6E">指标</text>
+  <text x="858" y="370" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" font-weight="bold" fill="#2F4B6E">ASIL B</text>
+  <text x="938" y="370" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" font-weight="bold" fill="#2F4B6E">ASIL C</text>
+  <text x="1018" y="370" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" font-weight="bold" fill="#A12F2B">ASIL D</text>
+
+  <line x1="724" y1="404" x2="1060" y2="404" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="724" y1="430" x2="1060" y2="430" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="772" y="396" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" font-weight="bold" fill="#3D4E66">SPFM</text>
+  <text x="858" y="396" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" fill="#3D4E66">≥ 90%</text>
+  <text x="938" y="396" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" fill="#3D4E66">≥ 97%</text>
+  <text x="1018" y="396" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" font-weight="bold" fill="#A12F2B">≥ 99%</text>
+
+  <text x="772" y="422" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" font-weight="bold" fill="#3D4E66">LFM</text>
+  <text x="858" y="422" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" fill="#3D4E66">≥ 60%</text>
+  <text x="938" y="422" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" fill="#3D4E66">≥ 80%</text>
+  <text x="1018" y="422" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" font-weight="bold" fill="#A12F2B">≥ 90%</text>
+
+  <text x="772" y="447" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" font-weight="bold" fill="#3D4E66">PMHF</text>
+  <text x="858" y="447" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" fill="#3D4E66">&lt; 100 FIT</text>
+  <text x="938" y="447" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" fill="#3D4E66">&lt; 100 FIT</text>
+  <text x="1018" y="447" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" font-weight="bold" fill="#A12F2B">&lt; 10 FIT</text>
+
+  <!-- Connecting arrows from Left Panel to Right Panel -->
+  <path d="M 672,182 L 698,182 L 698,136 L 722,136" fill="none" stroke="#D9534F" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arrow-red)"/>
+  <path d="M 672,408 L 698,408 L 698,220 L 722,220" fill="none" stroke="#E07B39" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arrow-orange)"/>
+
+  <!-- ==================== BOTTOM PANEL: DFA (CCF vs CF) ==================== -->
+  <rect x="24" y="484" width="1052" height="126" rx="10" fill="#F7F9FC" stroke="#CBD5E1" stroke-width="1.3"/>
+  <rect x="38" y="494" width="424" height="24" rx="6" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
+  <text x="250" y="511" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" font-weight="bold" fill="#8A6100">③ 相关失效分析 DFA（ISO 26262-9）— 验证冗余与分解独立性</text>
+
+  <!-- CCF Box -->
+  <rect x="40" y="528" width="500" height="68" rx="8" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.4"/>
+  <text x="290" y="550" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" font-weight="bold" fill="#A12F2B">共因失效 CCF（Common-Cause Failure）</text>
+  <text x="290" y="570" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" fill="#3D4E66">单一根因同时击穿主备通道：共电源 / 共时钟 / 共地 / EMI / 同编译器</text>
+  <text x="290" y="587" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#A12F2B">对策：独立供电轨 + 异构时钟监控 + 物理分离 + β 因子量化修正</text>
+
+  <!-- CF Box -->
+  <rect x="560" y="528" width="500" height="68" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+  <text x="810" y="550" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" font-weight="bold" fill="#2F4B6E">级联失效 CF（Cascading Failure）</text>
+  <text x="810" y="570" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" fill="#3D4E66">元素 A 失效传导引发 B 失效：QM 任务踩写 ASIL RAM / 死循环饿死 WdgM</text>
+  <text x="810" y="587" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#2F4B6E">对策：MPU 内存分区 + OS 时间预算保护 + E2E 通信隔离（FFI 论证）</text>
+</svg>

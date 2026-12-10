@@ -1,0 +1,12 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 静态内存池节点生命周期（案例③的核心结构）
+
+state "空闲（FreeList）" as Free <<green>>
+state "使用中（Allocated）" as Used <<blue>>
+
+[*] --> Free : Init 时全部串成空闲链
+Free --> Used : Node_Alloc 摘下头节点
+Used --> Free : Node_Free 经 == 校验后头插归还
+Free --> Free : 池耗尽时 Alloc 返回 NULL_PTR\n调用方必须检查（Rule 17.7 + Dir 4.7）
+@enduml

@@ -1,0 +1,23 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title AUTOSAR OS 多核形态：每核一个调度器 + SpinLock + IOC
+package "Core 0" {
+  rectangle "OS-App A\n(Trusted)" as AppA <<blue>>
+  rectangle "调度器 0" as Sched0 <<purple>>
+  rectangle "Task 激活请求\nCrossCore" as XAct <<orange>>
+}
+package "Core 1" {
+  rectangle "OS-App B\n(Non-trusted\nMPU/时间保护)" as AppB <<green>>
+  rectangle "调度器 1" as Sched1 <<purple>>
+}
+rectangle "SpinLock\n全局资源自旋保护" as Lock <<red>>
+rectangle "IOC\n跨应用/跨核数据通道" as Ioc <<yellow>>
+
+AppA --> Sched0
+AppB --> Sched1
+XAct ..> Sched1 : 核间中断投递\n目标核本地排队调度
+AppA ..> Lock
+AppB ..> Lock : 忙等短临界区
+AppA ..> Ioc
+Ioc ..> AppB : 数据（+可选通知）
+@enduml

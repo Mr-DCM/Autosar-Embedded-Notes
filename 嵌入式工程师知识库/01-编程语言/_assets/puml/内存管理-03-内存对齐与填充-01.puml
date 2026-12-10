@@ -1,0 +1,20 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 结构体是否需要 packed 的决策
+
+start
+:新定义一个结构体;
+if (该结构体用于描述外部协议字节流?) then (是)
+  #FFF2CC:用 #pragma pack(push, 1) 或 __packed;
+  :成员访问改用字节移位拼装;
+  #FCEAEA:禁止对成员取地址做对齐敏感强转;
+else (否)
+  if (内存/性能是否敏感?) then (是)
+    #EAF4E4:成员按大小从大到小声明;
+    :让编译器自然对齐;
+  else (否)
+    :默认对齐即可;
+  endif
+endif
+stop
+@enduml

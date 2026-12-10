@@ -1,0 +1,26 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 三条异常通道全景（机制骨架）
+
+start
+:CPU 正在执行指令流;
+if (通道?) then (中断：外设服务请求)
+  :服务请求节点 (SRC) 按 SRPN\n向中断路由器 (IR) 发起请求;
+  if (ICR.IE == 1 且\nSRPN > ICR.CCPN?) then (是)
+    :硬件：Upper Context 存入 CSA\n(被中断 IE 状态→PCXI.PIE);
+    :PC ← BIV + 优先级相关偏移;
+    :ISR 处理后 rfe：恢复现场;
+  else (否)
+    :挂起 (pending)，等条件满足;
+  endif
+else (trap / syscall：本条指令引起)
+  if (主动 syscall 指令?) then (是)
+    :按 Class 6 (SYS) 向量进 OS 分发\n立即数 const9 写入 D15;
+  else (否，同步异常)
+    :硬件：按错误类别定 Class (0~7)\nTIN 细分号写入 D15;
+    :PC ← BTV + Class × 槽距;
+    :handler 取证 → 记录/上报/复位;
+  endif
+endif
+stop
+@enduml

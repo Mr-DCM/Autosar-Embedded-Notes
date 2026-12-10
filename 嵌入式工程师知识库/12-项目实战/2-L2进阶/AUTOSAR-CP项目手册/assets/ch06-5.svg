@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1332" height="858" viewBox="0 0 1332 858" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444444"/></marker></defs>
+<rect x="0" y="0" width="1332" height="858" fill="#FFFFFF"/>
+<text x="492" y="29" text-anchor="middle" font-size="21.3" fill="#1F3A5F" font-weight="bold">Shutdown Sequence：GO_OFF_ONE 到终位 Callout</text>
+<text x="492" y="57" text-anchor="middle" font-size="16.0" fill="#666666">先完成 GO_OFF_ONE 与 OS 关闭，再由 ShutdownHook 进入 GO_OFF_TWO 并按目标分流</text>
+<rect x="14" y="96" width="185" height="151" rx="5" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="107" y="165" text-anchor="middle" font-size="16.0" fill="#2F4B6E" font-weight="bold">1. EcuM_GoDown</text>
+<text x="107" y="186" text-anchor="middle" font-size="14.2" fill="#2F4B6E">置 GO_OFF_ONE</text>
+<rect x="224" y="96" width="177" height="151" rx="5" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+<text x="313" y="155" text-anchor="middle" font-size="16.0" fill="#5B3E96" font-weight="bold">2. OnGoOffOne</text>
+<text x="313" y="176" text-anchor="middle" font-size="14.2" fill="#5B3E96">用户收尾 Callout</text>
+<text x="313" y="196" text-anchor="middle" font-size="14.2" fill="#5B3E96">多核状态同步</text>
+<rect x="427" y="96" width="185" height="151" rx="5" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<text x="520" y="155" text-anchor="middle" font-size="16.0" fill="#B3541E" font-weight="bold">3. 去初始化</text>
+<text x="520" y="176" text-anchor="middle" font-size="14.2" fill="#B3541E">BswM_Deinit</text>
+<text x="520" y="196" text-anchor="middle" font-size="14.2" fill="#B3541E">SchM_Deinit</text>
+<rect x="637" y="96" width="196" height="151" rx="5" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+<text x="735" y="145" text-anchor="middle" font-size="16.0" fill="#8A6100" font-weight="bold">4. 最后检查</text>
+<text x="735" y="166" text-anchor="middle" font-size="14.2" fill="#8A6100">目标为 OFF 且存在</text>
+<text x="735" y="186" text-anchor="middle" font-size="14.2" fill="#8A6100">Pending Wakeups 时</text>
+<text x="735" y="206" text-anchor="middle" font-size="14.2" fill="#8A6100">目标改为 RESET</text>
+<rect x="859" y="96" width="233" height="151" rx="5" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.4"/>
+<text x="975" y="145" text-anchor="middle" font-size="16.0" fill="#A12F2B" font-weight="bold">5. 关闭 OS</text>
+<text x="975" y="166" text-anchor="middle" font-size="14.2" fill="#A12F2B">EcuM_ShutdownOS(E_OK)</text>
+<text x="975" y="186" text-anchor="middle" font-size="14.2" fill="#A12F2B">ShutdownAllCores</text>
+<text x="975" y="206" text-anchor="middle" font-size="14.2" fill="#A12F2B">正常不返回</text>
+<rect x="1117" y="96" width="199" height="151" rx="5" fill="#F2F2F2" stroke="#999999" stroke-width="1.4"/>
+<text x="1217" y="155" text-anchor="middle" font-size="16.0" fill="#4D4D4D" font-weight="bold">6. ShutdownHook</text>
+<text x="1217" y="176" text-anchor="middle" font-size="14.2" fill="#4D4D4D">OS 关机回调</text>
+<text x="1217" y="196" text-anchor="middle" font-size="14.2" fill="#4D4D4D">调用 EcuM_Shutdown</text>
+<line x1="199" y1="171" x2="224" y2="171" fill="none" stroke="#444444" stroke-width="2.8" marker-end="url(#arrow)"/>
+<line x1="402" y1="171" x2="427" y2="171" fill="none" stroke="#444444" stroke-width="2.8" marker-end="url(#arrow)"/>
+<line x1="612" y1="171" x2="637" y2="171" fill="none" stroke="#444444" stroke-width="2.8" marker-end="url(#arrow)"/>
+<line x1="833" y1="171" x2="859" y2="171" fill="none" stroke="#444444" stroke-width="2.8" marker-end="url(#arrow)"/>
+<line x1="1092" y1="171" x2="1117" y2="171" fill="none" stroke="#444444" stroke-width="2.8" marker-end="url(#arrow)"/>
+<polyline points="1217,247 1217,288 666,288 666,325" fill="none" stroke="#444444" stroke-width="2.8" marker-end="url(#arrow)"/>
+<rect x="370" y="325" width="592" height="140" rx="5" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+<text x="666" y="358" text-anchor="middle" font-size="16.0" fill="#5B3E96" font-weight="bold">7. EcuM_Shutdown：GO_OFF_TWO</text>
+<text x="666" y="380" text-anchor="middle" font-size="14.2" fill="#5B3E96">EcuM_OnGoOffTwo：保存 LastShutdownTarget / Mode</text>
+<text x="666" y="400" text-anchor="middle" font-size="14.2" fill="#5B3E96">读取当前目标</text>
+<text x="666" y="420" text-anchor="middle" font-size="14.2" fill="#5B3E96">RESET：调用 EcuM_AL_Reset(mode)</text>
+<text x="666" y="440" text-anchor="middle" font-size="14.2" fill="#5B3E96">OFF：调用 EcuM_AL_SwitchOff()</text>
+<polyline points="518,466 518,497 373,497 373,529" fill="none" stroke="#A12F2B" stroke-width="2.8" marker-end="url(#arrow)"/>
+<polyline points="814,466 814,497 958,497 958,529" fill="none" stroke="#3F6F35" stroke-width="2.8" marker-end="url(#arrow)"/>
+<text x="473" y="488" text-anchor="middle" font-size="16.0" fill="#A12F2B" font-weight="bold">RESET</text>
+<text x="895" y="488" text-anchor="middle" font-size="16.0" fill="#3F6F35" font-weight="bold">OFF</text>
+<rect x="133" y="529" width="481" height="185" rx="5" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.4"/>
+<text x="373" y="574" text-anchor="middle" font-size="16.0" fill="#A12F2B" font-weight="bold">8-A EcuM_AL_Reset</text>
+<text x="373" y="596" text-anchor="middle" font-size="14.2" fill="#A12F2B">Mcu_PerformReset()</text>
+<text x="373" y="616" text-anchor="middle" font-size="14.2" fill="#A12F2B">触发 MCU 复位</text>
+<text x="373" y="636" text-anchor="middle" font-size="14.2" fill="#A12F2B"></text>
+<text x="373" y="656" text-anchor="middle" font-size="14.2" fill="#A12F2B">契约：正常路径不得返回</text>
+<text x="373" y="676" text-anchor="middle" font-size="14.2" fill="#A12F2B">复位调用后应以死循环兜底</text>
+<rect x="717" y="529" width="481" height="185" rx="5" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="958" y="584" text-anchor="middle" font-size="16.0" fill="#3F6F35" font-weight="bold">8-B EcuM_AL_SwitchOff</text>
+<text x="958" y="606" text-anchor="middle" font-size="14.2" fill="#3F6F35">关闭外设与负载供电</text>
+<text x="958" y="626" text-anchor="middle" font-size="14.2" fill="#3F6F35">收发器切 Sleep 并确认</text>
+<text x="958" y="646" text-anchor="middle" font-size="14.2" fill="#3F6F35">切换 SBC 状态</text>
+<text x="958" y="666" text-anchor="middle" font-size="14.2" fill="#3F6F35">while (1) 等待硬件断电</text>
+<rect x="44" y="732" width="1243" height="96" rx="6" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+<text x="666" y="760" text-anchor="middle" font-size="16.0" fill="#8A6100" font-weight="bold">终位契约</text>
+<text x="666" y="788" text-anchor="middle" font-size="14.2" fill="#8A6100">AL_Reset / AL_SwitchOff 是下电终点；返回会导致程序异常。</text>
+</svg>

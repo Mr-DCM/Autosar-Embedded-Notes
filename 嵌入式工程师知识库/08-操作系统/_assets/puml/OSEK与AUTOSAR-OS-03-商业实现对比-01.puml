@@ -1,0 +1,24 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+left to right direction
+skinparam nodesep 34
+skinparam ranksep 34
+title 一个 ECU 项目的 AUTOSAR OS 选型生态位
+actor "OEM 车企" as OEM
+package "Tier1 集成商（你）" as T1 {
+  rectangle "应用层 SWC" as App <<blue>>
+  rectangle "BSW 配置与集成\n(tresos Studio /\nDaVinci …)" as Bsw <<blue>>
+  App -down-> Bsw
+}
+package "OS / BSW 供应商" as V {
+  rectangle "AUTOSAR OS 内核\n(RTA-OS /\nMICROSAR OS …)" as Os <<purple>>
+}
+rectangle "MCU\nTC377 /\nS32K3" as Mcu <<green>>
+OEM ..> App : 需求，常指定\n基础软件包
+Bsw ..> Os : license +\n技术支持
+Bsw --> Os : 集成调用
+Os --> Mcu : 硬件适配
+legend bottom
+  规范相同、语义兼容；核心差异在配置工具链（tresos / DaVinci）与芯片生态支持
+endlegend
+@enduml

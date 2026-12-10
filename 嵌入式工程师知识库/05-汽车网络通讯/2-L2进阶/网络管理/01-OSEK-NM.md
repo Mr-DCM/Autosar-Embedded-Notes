@@ -9,40 +9,7 @@
 
 标准口径的三主状态：**NM-Off → NM-On → NM-Shutdown**（注意：有些 OEM 资料写成 NM-Busy/NM-Idle 之类，非标准命名，读资料时按行为对号入座）。NM-On 内部再分层：
 
-```plantuml
-@startuml
-title OSEK 直接 NM 状态机（按 ISO 17356-5 标准口径）
-skinparam defaultFontName "Microsoft YaHei"
-state NMOff
-state NMOn {
-  state NMInit
-  state NMAwake {
-    state NMReset
-    state NMNormal
-    state NMLimpHome
-    NMReset : 自检/确定本节点可用性
-    NMNormal : 正常参与逻辑环
-    NMNormal : 内分 NMActive(发令牌)\n与 NMPassive(只收不发)
-    NMLimpHome : 收发持续失败\n只发 LimpHome 报文
-  }
-  state NMBusSleep
-}
-state NMShutdown
-
-[*] --> NMOff
-NMOff --> NMInit : 上电 + NMInit/NM_Start
-NMInit --> NMReset : 初始化完成
-NMReset --> NMNormal : 自检通过\n(发 Alive 加入逻辑环)
-NMReset --> NMLimpHome : 本节点故障
-NMNormal --> NMLimpHome : 收发故障超限
-NMLimpHome --> NMNormal : 故障恢复(重新入环)
-NMNormal --> NMBusSleep : 全网 Sleep.Ind\n+ Sleep.Ack + 超时
-NMBusSleep --> NMReset : 总线唤醒(被动) / 应用唤醒(主动)
-NMBusSleep --> NMShutdown : 允许下电
-NMOn --> NMShutdown : NMShutDown/Nm_Stop
-NMShutdown --> [*]
-@enduml
-```
+![OSEK 直接 NM 状态机（OSEK NM 2.5.3 / ISO 17356-5 标准口径）](../../_assets/svg/网络管理-01-OSEK-NM-01.svg)
 
 ## 详解
 
@@ -63,24 +30,17 @@ OSEK 直接 NM 的报文把"谁发的、发给谁、干什么"全塞进一帧 CA
 
 逻辑环是虚拟的：总线上物理是广播，但每个节点只认"地址比我大的下一个在线节点"是自己的后继。跳边（skip）算法解决"后继死了怎么办"：
 
-```plantuml
-@startuml
-title 跳边算法：后继失联时跳过它，直接传给下家
-skinparam defaultFontName "Microsoft YaHei"
-participant "节点0x01\n(持有令牌)" as A
-participant "节点0x02\n(故障/掉线)" as B
-participant "节点0x03\n(下下家)" as C
-A -> B : Ring(目的=0x02)
-note over B : 无响应——\nRing 超时定时器到期
-A -> C : Ring(目的=0x03)\n"跳过 0x02"
-note right of A : 连续 N 次跳过同节点\n→ 全网宣告 0x02 掉线
-C -> A : Ring(目的=地址回绕后的下家)\n环继续
-@enduml
-```
+![OSEK NM 跳边算法：后继失联时跳过它，直接传给下家](../../_assets/svg/网络管理-01-OSEK-NM-02.svg)
 
 ### 同步休眠
 
-想睡的节点在自己发出的 Ring 报文里置 **Sleep.Ind** 位；当全网所有在线节点都置了 Sleep.Ind，逻辑上最后一个节点发 **Sleep.Ack**，大家同时停发、进 NMBusSleep。这就避免了"A 睡了 B 还在等 A 的令牌"这类不同步死锁。被动唤醒靠收发器对总线显性位的检测，主动唤醒则直接发 Alive 报文拉醒全网。
+按 OSEK NM 2.5.3 / ISO 17356-5 规范，同步休眠必须经过 **`NMNormalPrepSleep`** 与 **`NMWaitBusSleep`** 两个过渡态，而不是从 `NMNormal` 一步跳进 `NMBusSleep`：
+
+1. **进入 `NMNormalPrepSleep`**：本地应用允许休眠（`GotoMode(BusSleep)`）后，节点从 `NMNormal` 迁入 `NMNormalPrepSleep`，仍参与逻辑环，但在发出的 Ring 报文里置 **Sleep.Ind** 位；若本地反悔则立即退回 `NMNormal`。
+2. **进入 `NMWaitBusSleep`**：当全网所有在线节点都置了 Sleep.Ind，逻辑上最后一个节点发出 **Sleep.Ack**，全体节点同步进入 **`NMWaitBusSleep`** 过渡态，立即停止发送应用报文与 NM 报文，启动 **`T_WaitBusSleep`** 等待定时器（注：故障态节点亦对应有 `NMLimpHomePrepSleep → NMWaitBusSleep` 路径）。
+3. **落入 `NMBusSleep`**：`T_WaitBusSleep` 期间若再无唤醒事件（无新的未置 Sleep.Ack 的 NM 报文且本地未取消休眠），定时器到期后全网才正式进入 **`NMBusSleep`**；若期间有节点发报文拉醒，则退出 `NMWaitBusSleep` 恢复通信。
+
+这套两级过渡态既避免了"A 睡了 B 还在等 A 的令牌"的死锁，也给总线上在途报文和边缘唤醒留出安全静默缓冲窗。被动唤醒靠收发器对总线显性位的检测，主动唤醒则直接发 Alive 报文拉醒全网。
 
 ### 与 AUTOSAR NM 的关系（演进动机）
 
@@ -118,7 +78,7 @@ OSEK NM 在新项目里多见于存量平台维护与兼容阅读，配置量比
 - **Q：OSEK NM 靠什么机制发现节点掉线？**
   A：逻辑环令牌传递——每个节点把 Ring 报文发给自己的逻辑后继，后继超时不响应就执行跳边算法直接传给下家；连续跳过同一节点即宣告其掉线。
 - **Q：OSEK NM 如何保证全网同步入睡？**
-  A：两段式握手：想睡的节点在 Ring 报文置 Sleep.Ind，全网都置位后由最后节点发 Sleep.Ack，全体同时停发进 BusSleep；之后才轮到 MCU 低功耗。
+  A：经两级过渡态握手：本地允许休眠时先由 `NMNormal` 进 `NMNormalPrepSleep` 并在 Ring 报文置 `Sleep.Ind`；全网均置位后由最后节点发 `Sleep.Ack`，全体同步停发进入 `NMWaitBusSleep`；等待 `T_WaitBusSleep` 超时无新报文后才正式落入 `NMBusSleep`，之后才轮到 MCU 低功耗。
 - **Q：AUTOSAR NM 相比 OSEK NM 改了什么？为什么？**
   A：从令牌逻辑环改为周期广播 + 超时判定：状态机更平、测试空间更小、天然支持部分网络（PNC），代价是常态多占一点总线负载——工程上这笔账划算。
 - **Q：LimpHome 状态的节点还参与休眠协商吗？**
@@ -134,4 +94,4 @@ OSEK NM 在新项目里多见于存量平台维护与兼容阅读，配置量比
 
 ---
 
-维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图用 PlantUML 内嵌正文，规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。
+维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图统一以静态 SVG 存于本区 `_assets/svg/`（PlantUML 源码存 `_assets/puml/`），规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。

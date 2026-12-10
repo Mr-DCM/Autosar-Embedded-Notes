@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="420" viewBox="0 0 1060 420">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .node-title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 13px; font-weight: 700; fill: #2F4B6E; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1060" height="420" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="530" y="34" text-anchor="middle" class="title">TC377 复位引导链分层视角：芯片侧固件 → 引导头校验 → 用户代码</text>
+  <text x="530" y="54" text-anchor="middle" class="subtitle">AURIX TC1.6.2P 启动特性：引导判定与完整性校验前置在片上 BootROM SSW，全部 BMHD 失效时安全兜底至 BSL</text>
+
+  <!-- Main Panel -->
+  <rect x="24" y="70" width="1012" height="270" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- Domain Banners -->
+  <rect x="44" y="84" width="494" height="24" rx="12" ry="12" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
+  <text x="291" y="100" text-anchor="middle" class="label-yellow">芯片侧前置引导与校验（CPU0 独占执行）</text>
+
+  <rect x="564" y="84" width="452" height="24" rx="12" ry="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="790" y="100" text-anchor="middle" class="label-green">用户侧 Flash 代码执行与 C 环境建立</text>
+
+  <!-- Stage 1: SSW -->
+  <rect x="44" y="122" width="222" height="122" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <rect x="58" y="132" width="194" height="22" rx="11" ry="11" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.0"/>
+  <text x="155" y="147" text-anchor="middle" class="label-blue">① 片上 SSW（BootROM）</text>
+  <text x="155" y="172" text-anchor="middle" class="small">固化启动固件，不可用户擦写</text>
+  <text x="155" y="191" text-anchor="middle" class="small">最小硬件初始化 &amp; 自检</text>
+  <text x="155" y="210" text-anchor="middle" class="small">采样 HWCFG[3..5] 引脚</text>
+  <text x="155" y="229" text-anchor="middle" class="small-muted">判定 Normal / BSL / Alt 模式</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="266" y1="183" x2="306" y2="183" stroke="#7A96BC" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+
+  <!-- Stage 2: UCB_BMHD0..3 -->
+  <rect x="312" y="122" width="226" height="122" rx="12" ry="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <rect x="326" y="132" width="198" height="22" rx="11" ry="11" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.0"/>
+  <text x="425" y="147" text-anchor="middle" class="label-orange">② UCB_BMHD0..3（DFlash0）</text>
+  <text x="425" y="172" text-anchor="middle" class="small">4 组引导头（每组 ORIG + COPY）</text>
+  <text x="425" y="191" text-anchor="middle" class="small">校验 BMHDID == 0xB359</text>
+  <text x="425" y="210" text-anchor="middle" class="small">校验 CRCBMHD / CRCBMHD_N</text>
+  <text x="425" y="229" text-anchor="middle" class="small-muted">取首份有效头读取 BMI 与 STAD</text>
+
+  <!-- Arrow 2 -> 3 (Valid) -->
+  <line x1="538" y1="183" x2="578" y2="183" stroke="#7A96BC" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <text x="560" y="172" text-anchor="middle" class="label-green" style="font-size:10px;">STAD</text>
+
+  <!-- Stage 3: User cstart -->
+  <rect x="584" y="122" width="224" height="122" rx="12" ry="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <rect x="598" y="132" width="196" height="22" rx="11" ry="11" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.0"/>
+  <text x="696" y="147" text-anchor="middle" class="label-purple">③ 用户 cstart（PFlash0）</text>
+  <text x="696" y="172" text-anchor="middle" class="small">设本核 SP (A10) 与小数据基址</text>
+  <text x="696" y="191" text-anchor="middle" class="small">串链 CSA 池 → 写 FCX / LCX</text>
+  <text x="696" y="210" text-anchor="middle" class="small">拷贝 .data + 清零 .bss</text>
+  <text x="696" y="229" text-anchor="middle" class="small-muted">设 BIV / BTV 中断与 Trap 基址</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="808" y1="183" x2="848" y2="183" stroke="#7A96BC" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+
+  <!-- Stage 4: main -->
+  <rect x="854" y="122" width="162" height="122" rx="12" ry="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <rect x="868" y="132" width="134" height="22" rx="11" ry="11" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.0"/>
+  <text x="935" y="147" text-anchor="middle" class="label-green">④ main() 入口</text>
+  <text x="935" y="174" text-anchor="middle" class="small">进入 C 语言世界</text>
+  <text x="935" y="194" text-anchor="middle" class="small">CPU0 释放 CPU1 / CPU2</text>
+  <text x="935" y="214" text-anchor="middle" class="small">核间事件同步握手</text>
+  <text x="935" y="232" text-anchor="middle" class="small-muted">启动 OS / 应用业务</text>
+
+  <!-- Fallback Branch: All BMHD Invalid -> BSL -->
+  <line x1="425" y1="244" x2="425" y2="274" stroke="#D9534F" stroke-width="2.0" stroke-dasharray="4,3" marker-end="url(#arr-red)"/>
+  <rect x="136" y="278" width="484" height="46" rx="10" ry="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.5"/>
+  <text x="378" y="297" text-anchor="middle" class="label-red">全部 BMHD 无效或 HWCFG 选 BSL → 停留片上引导装载器</text>
+  <text x="378" y="314" text-anchor="middle" class="small">ASC（UART）/ CAN BSL 等待上位机救砖刷写（烧完“没反应”优先查 BMHD）</text>
+
+  <!-- Multi-core callout on right bottom -->
+  <rect x="640" y="278" width="376" height="46" rx="10" ry="10" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.3"/>
+  <text x="828" y="297" text-anchor="middle" class="label-blue">多核时序要点：复位后仅 CPU0 跑 SSW 与主引导</text>
+  <text x="828" y="314" text-anchor="middle" class="small-muted">CPU1/2 待 CPU0 调 IfxCpu_startCore 释放后各自建 C 环境</text>
+
+  <!-- Bottom Summary Bar -->
+  <rect x="24" y="356" width="1012" height="44" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="530" y="375" text-anchor="middle" class="label-blue">分工边界铁律：SSW 管“要不要跑你的程序、从哪开始跑”（模式/校验/STAD）；用户 cstart 管“跑起来所需的 C 环境”</text>
+  <text x="530" y="392" text-anchor="middle" class="small-muted">改了 cstart 入口地址必须同步重算 STAD 与 CRCBMHD / CRCBMHD_N，切勿裸擦 UCB 而不写回合法确认码</text>
+</svg>

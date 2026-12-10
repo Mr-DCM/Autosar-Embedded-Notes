@@ -1,0 +1,23 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title CanIf ↔ CanDrv 双向契约：服务下行与通知上行
+autonumber
+
+participant "上层\n(PduR / CanSM)" as UP <<blue>>
+participant "CanIf" as CIF <<purple>>
+participant "CanDrv (MCAL)" as DRV <<orange>>
+participant "CAN 控制器" as HW <<green>>
+
+== 发送与确认 ==
+UP -> CIF : CanIf_Transmit(PduId, PduInfo)
+CIF -> DRV : Can_Write(Hth, CanPdu)
+DRV -> HW : 写入硬件邮箱（ID + DLC + 数据）
+HW -> DRV : TX 完成中断（或 MainFunction_Write 轮询）
+DRV -> CIF : CanIf_TxConfirmation(CanTxPduId)
+CIF -> UP : PduR_CanIfTxConfirmation
+
+== 模式切换与 BusOff ==
+CIF -> DRV : Can_SetControllerMode(Ctrl, STARTED)
+DRV -> CIF : CanIf_ControllerModeIndication(Ctrl, STARTED)
+DRV -> CIF : CanIf_ControllerBusOff(Ctrl)（掉线时）
+@enduml

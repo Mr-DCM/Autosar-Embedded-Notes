@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="465" viewBox="0 0 1080 465">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4A78B8"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1080" height="465" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="540" y="34" text-anchor="middle" class="title">DAC 标准输出信号链：数模转换 → 运放跟随缓冲 → RC 低通滤波 → 负载</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle">缓冲器化解 R-2R 网络高输出阻抗防负载分压 · RC 低通抑制换码毛刺与开关纹波 · 纹波与建立时间须综合权衡</text>
+
+  <!-- ==================== TOP PANEL: FULL SIGNAL CHAIN ==================== -->
+  <rect x="24" y="72" width="1032" height="226" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="84" width="268" height="24" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="174" y="100" text-anchor="middle" class="label-blue">① 标准模拟输出信号链拓扑</text>
+
+  <rect x="40" y="116" width="1000" height="168" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- Digital Input Code -->
+  <rect x="56" y="160" width="76" height="44" rx="8" ry="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+  <text x="94" y="179" text-anchor="middle" class="label-purple">数字码</text>
+  <text x="94" y="195" text-anchor="middle" class="small-muted">N-bit code</text>
+  <line x1="132" y1="182" x2="164" y2="182" stroke="#4A78B8" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+
+  <!-- Stage 1: DAC Core (R-2R) -->
+  <rect x="170" y="140" width="154" height="84" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="247" y="162" text-anchor="middle" class="label-blue">DAC 核心</text>
+  <text x="247" y="180" text-anchor="middle" class="small">R-2R 电阻网络</text>
+  <rect x="184" y="190" width="126" height="24" rx="6" ry="6" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.1"/>
+  <text x="247" y="206" text-anchor="middle" class="label-red" style="font-size:10.5px;">Rout ≈ kΩ（带载弱）</text>
+
+  <!-- Wire DAC -> Buffer (+) -->
+  <line x1="324" y1="168" x2="416" y2="168" stroke="#4A78B8" stroke-width="2.2"/>
+  <text x="352" y="158" text-anchor="middle" class="small-muted">I_in ≈ 0</text>
+
+  <!-- Stage 2: Op-Amp Voltage Follower Buffer -->
+  <rect x="380" y="124" width="218" height="148" rx="10" ry="10" fill="#EAF4E4" fill-opacity="0.35" stroke="#5B9A4D" stroke-width="1.3" stroke-dasharray="5,3"/>
+  <text x="489" y="140" text-anchor="middle" class="label-green" style="font-size:11px;">② 运放电压跟随缓冲（Gain = 1）</text>
+  <!-- Op-Amp Triangle (+ at y=168, - at y=200, out at y=184) -->
+  <polygon points="416,150 416,218 494,184" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="2.0"/>
+  <text x="426" y="173" class="label-green" style="font-size:14px;">+</text>
+  <text x="426" y="205" class="label-green" style="font-size:15px;">−</text>
+  <!-- 100% Negative Feedback wire -->
+  <line x1="494" y1="184" x2="646" y2="184" stroke="#5B9A4D" stroke-width="2.2"/>
+  <circle cx="520" cy="184" r="3.8" fill="#5B9A4D"/>
+  <polyline points="520,184 520,234 398,234 398,200 416,200" fill="none" stroke="#E07B39" stroke-width="2.0"/>
+  <text x="489" y="262" text-anchor="middle" class="label-green" style="font-size:10.5px;">阻抗变换：kΩ 级 → Ω 级低阻输出</text>
+
+  <!-- Stage 3: RC Low-Pass Filter -->
+  <rect x="626" y="124" width="224" height="148" rx="10" ry="10" fill="#FFF2CC" fill-opacity="0.35" stroke="#BF9000" stroke-width="1.3" stroke-dasharray="5,3"/>
+  <text x="738" y="140" text-anchor="middle" class="label-yellow" style="font-size:11px;">③ RC 低通滤波（平滑输出）</text>
+  <!-- Resistor R -->
+  <rect x="646" y="172" width="60" height="24" rx="4" ry="4" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.7"/>
+  <text x="676" y="188" text-anchor="middle" class="label-yellow" style="font-size:11px;">R</text>
+  <line x1="706" y1="184" x2="880" y2="184" stroke="#5B9A4D" stroke-width="2.2" marker-end="url(#arr-green)"/>
+  <circle cx="748" cy="184" r="4" fill="#7B5FB5"/>
+  <!-- Capacitor C to GND -->
+  <line x1="748" y1="184" x2="748" y2="212" stroke="#7B5FB5" stroke-width="2.0"/>
+  <line x1="732" y1="212" x2="764" y2="212" stroke="#7B5FB5" stroke-width="2.4"/>
+  <line x1="732" y1="220" x2="764" y2="220" stroke="#7B5FB5" stroke-width="2.4"/>
+  <line x1="748" y1="220" x2="748" y2="242" stroke="#5A6B84" stroke-width="2.0"/>
+  <!-- GND Symbol -->
+  <line x1="734" y1="242" x2="762" y2="242" stroke="#5A6B84" stroke-width="2.0"/>
+  <line x1="739" y1="247" x2="757" y2="247" stroke="#5A6B84" stroke-width="1.6"/>
+  <line x1="744" y1="252" x2="752" y2="252" stroke="#5A6B84" stroke-width="1.3"/>
+  <text x="772" y="218" text-anchor="start" class="label-purple" style="font-size:11px;">C</text>
+  <text x="772" y="233" text-anchor="start" class="small-muted">压毛刺/纹波</text>
+  <text x="738" y="266" text-anchor="middle" class="small-muted">τ = RC · fc = 1/(2πRC)</text>
+
+  <!-- Stage 4: Load -->
+  <rect x="886" y="148" width="138" height="72" rx="10" ry="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="955" y="172" text-anchor="middle" class="label-orange">后级负载</text>
+  <text x="955" y="190" text-anchor="middle" class="small">屏驱动 ADJ / 执行器</text>
+  <text x="955" y="207" text-anchor="middle" class="small-muted">比较器阈值 / 激励</text>
+
+  <!-- ==================== BOTTOM TWO COMPARISON PANELS ==================== -->
+  <!-- Bottom Left: Ripple vs Settling Seesaw -->
+  <rect x="24" y="314" width="510" height="132" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="326" width="276" height="24" rx="12" ry="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.2"/>
+  <text x="178" y="342" text-anchor="middle" class="label-orange">② 纹波 vs 建立时间的跷跷板</text>
+
+  <rect x="40" y="360" width="232" height="72" rx="8" ry="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="54" y="380" class="label-blue" style="font-size:11.5px;">一阶 RC 阶跃响应速查</text>
+  <text x="54" y="398" class="small">• 10% → 90% 上升时间 ≈ 2.2τ</text>
+  <text x="54" y="416" class="small">• 0% → 90% 需 2.3τ · 99% 需 4.6τ</text>
+
+  <rect x="284" y="360" width="234" height="72" rx="8" ry="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="298" y="380" class="label-orange" style="font-size:11.5px;">PWM 伪 DAC 最大纹波（50%）</text>
+  <text x="298" y="398" class="small">• Vripple ≈ Vcc · T / (4τ)</text>
+  <text x="298" y="416" class="small">• τ 加大压纹波，但响应成倍变慢</text>
+
+  <!-- Bottom Right: Real DAC vs PWM Pseudo-DAC Practical Rules -->
+  <rect x="550" y="314" width="506" height="132" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="566" y="326" width="300" height="24" rx="12" ry="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="716" y="342" text-anchor="middle" class="label-green">③ 工程选型红线（真 DAC vs PWM）</text>
+
+  <rect x="566" y="360" width="232" height="72" rx="8" ry="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="580" y="380" class="label-green" style="font-size:11.5px;">真 DAC（如片上 12-bit）</text>
+  <text x="580" y="398" class="small">• 无开关纹波，RC 仅压换码毛刺</text>
+  <text x="580" y="416" class="small">• 取百Ω + nF 级（τ ≈ µs），禁 BYPASS</text>
+
+  <rect x="810" y="360" width="230" height="72" rx="8" ry="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.2"/>
+  <text x="824" y="380" class="label-purple" style="font-size:11.5px;">PWM 伪 DAC（低成本调光）</text>
+  <text x="824" y="398" class="small">• 20 kHz + 10k/1µF → τ=10 ms</text>
+  <text x="824" y="416" class="small">• 重负载 (&lt;100 kΩ) 须后接跟随器</text>
+</svg>

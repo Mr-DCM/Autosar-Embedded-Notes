@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="440" viewBox="0 0 1040 440">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4A78B8"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1040" height="440" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="520" y="34" text-anchor="middle" class="title" font-size="18">欧姆定律两大核心应用：串联分压（Voltage Divider）与 并联分流（Current Divider）</text>
+  <text x="520" y="54" text-anchor="middle" class="subtitle" font-size="12">心算基准：1 kΩ 流过 1 mA 压降恰为 1 V · 串联按阻值正比分电压，并联按阻值反比分电流</text>
+
+  <!-- ==================== LEFT PANEL: Voltage Divider ==================== -->
+  <rect x="24" y="72" width="484" height="346" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="86" width="290" height="24" rx="12" ry="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.2"/>
+  <text x="185" y="102" text-anchor="middle" class="label-orange" font-size="12">① 串联分压电路（电源检测 / NTC 调理）</text>
+
+  <rect x="40" y="120" width="452" height="214" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- +5V Top -->
+  <rect x="138" y="130" width="76" height="24" rx="6" ry="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+  <text x="176" y="146" text-anchor="middle" class="label-orange" font-size="12">+5 V (V_in)</text>
+  <line x1="176" y1="154" x2="176" y2="168" stroke="#E07B39" stroke-width="2.2"/>
+
+  <!-- R1 = 10 kΩ -->
+  <rect x="134" y="168" width="84" height="36" rx="4" ry="4" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="176" y="185" text-anchor="middle" class="label-yellow" font-size="11">R1 = 10 kΩ</text>
+  <text x="176" y="199" text-anchor="middle" class="small-muted" font-size="9.5">V_R1 ≈ 3.40 V</text>
+
+  <!-- Current Arrow I -->
+  <line x1="120" y1="168" x2="120" y2="210" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <text x="80" y="186" text-anchor="middle" class="label-orange" font-size="10.5">I ≈ 0.34mA</text>
+  <text x="80" y="201" text-anchor="middle" class="small-muted" font-size="9.5">(串联相等)</text>
+
+  <!-- Mid Node Vout -->
+  <line x1="176" y1="204" x2="176" y2="244" stroke="#4A78B8" stroke-width="2.2"/>
+  <circle cx="176" cy="224" r="4.5" fill="#4A78B8"/>
+  <line x1="176" y1="224" x2="290" y2="224" stroke="#4A78B8" stroke-width="2.4" marker-end="url(#arr-blue)"/>
+
+  <rect x="294" y="196" width="182" height="56" rx="8" ry="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <text x="385" y="217" text-anchor="middle" class="label-blue" font-size="12.5">V_out ≈ 1.60 V</text>
+  <text x="385" y="236" text-anchor="middle" class="small" font-size="10.5">5V × 4.7 / (10 + 4.7)</text>
+  <text x="385" y="248" text-anchor="middle" class="small-muted" font-size="9.5">送入 MCU ADC 引脚</text>
+
+  <!-- R2 = 4.7 kΩ -->
+  <rect x="134" y="244" width="84" height="36" rx="4" ry="4" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="176" y="261" text-anchor="middle" class="label-yellow" font-size="11">R2 = 4.7 kΩ</text>
+  <text x="176" y="275" text-anchor="middle" class="small-muted" font-size="9.5">V_R2 ≈ 1.60 V</text>
+
+  <!-- GND -->
+  <line x1="176" y1="280" x2="176" y2="298" stroke="#5A6B84" stroke-width="2.0"/>
+  <line x1="162" y1="298" x2="190" y2="298" stroke="#5A6B84" stroke-width="2.0"/>
+  <line x1="167" y1="304" x2="185" y2="304" stroke="#5A6B84" stroke-width="1.6"/>
+  <line x1="172" y1="310" x2="180" y2="310" stroke="#5A6B84" stroke-width="1.4"/>
+  <text x="176" y="324" text-anchor="middle" class="small-muted" font-size="10">GND</text>
+
+  <!-- Formula Strip Left -->
+  <rect x="40" y="346" width="452" height="58" rx="8" ry="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="266" y="368" text-anchor="middle" class="label-blue" font-size="13">V_out = V_in × R2 / (R1 + R2)</text>
+  <text x="266" y="390" text-anchor="middle" class="small" font-size="11">前提：后级输入阻抗 ≫ R2（若开启 MCU 内部上拉会并联改写分压比！）</text>
+
+  <!-- ==================== RIGHT PANEL: Current Divider ==================== -->
+  <rect x="532" y="72" width="484" height="346" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="548" y="86" width="290" height="24" rx="12" ry="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="693" y="102" text-anchor="middle" class="label-green" font-size="12">② 并联分流电路（多支路汇流 / 功耗核对）</text>
+
+  <rect x="548" y="120" width="452" height="214" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- Total Current In Top -->
+  <rect x="696" y="128" width="144" height="24" rx="6" ry="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+  <text x="768" y="144" text-anchor="middle" class="label-green" font-size="11.5">总电流 I_total = I1 + I2</text>
+  <line x1="768" y1="152" x2="768" y2="176" stroke="#5B9A4D" stroke-width="2.4" marker-end="url(#arr-green)"/>
+  <circle cx="768" cy="180" r="4.2" fill="#5B9A4D"/>
+
+  <!-- Parallel Top & Bottom Rails -->
+  <line x1="654" y1="180" x2="882" y2="180" stroke="#5B9A4D" stroke-width="2.2"/>
+  <line x1="654" y1="286" x2="882" y2="286" stroke="#5A6B84" stroke-width="2.2"/>
+  <circle cx="768" cy="286" r="4.2" fill="#5A6B84"/>
+
+  <!-- Branch 1: Small Resistor R1 (Larger Current) -->
+  <line x1="654" y1="180" x2="654" y2="212" stroke="#4A78B8" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <rect x="616" y="216" width="76" height="38" rx="4" ry="4" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="654" y="234" text-anchor="middle" class="label-yellow" font-size="11.5">R1（小阻值）</text>
+  <text x="654" y="248" text-anchor="middle" class="small-muted" font-size="9.5">阻力小</text>
+  <line x1="654" y1="254" x2="654" y2="286" stroke="#4A78B8" stroke-width="2.2"/>
+  <text x="606" y="200" text-anchor="end" class="label-blue" font-size="11.5">I1（大）</text>
+
+  <!-- Branch 2: Large Resistor R2 (Smaller Current) -->
+  <line x1="882" y1="180" x2="882" y2="212" stroke="#7B5FB5" stroke-width="2.0" marker-end="url(#arr-blue)"/>
+  <rect x="844" y="216" width="76" height="38" rx="4" ry="4" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="882" y="234" text-anchor="middle" class="label-yellow" font-size="11.5">R2（大阻值）</text>
+  <text x="882" y="248" text-anchor="middle" class="small-muted" font-size="9.5">阻力大</text>
+  <line x1="882" y1="254" x2="882" y2="286" stroke="#7B5FB5" stroke-width="2.0"/>
+  <text x="932" y="200" text-anchor="start" class="label-purple" font-size="11.5">I2（小）</text>
+
+  <!-- Center Parallel Equivalent Badge -->
+  <rect x="708" y="212" width="120" height="48" rx="8" ry="8" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.2"/>
+  <text x="768" y="232" text-anchor="middle" class="small" font-size="10.5" style="font-weight:700;">两端电压相等</text>
+  <text x="768" y="250" text-anchor="middle" class="small-muted" font-size="10">R_eq = R1·R2/(R1+R2)</text>
+
+  <!-- GND -->
+  <line x1="768" y1="286" x2="768" y2="302" stroke="#5A6B84" stroke-width="2.0"/>
+  <line x1="754" y1="302" x2="782" y2="302" stroke="#5A6B84" stroke-width="2.0"/>
+  <line x1="759" y1="308" x2="777" y2="308" stroke="#5A6B84" stroke-width="1.6"/>
+  <line x1="764" y1="314" x2="772" y2="314" stroke="#5A6B84" stroke-width="1.4"/>
+  <text x="768" y="327" text-anchor="middle" class="small-muted" font-size="10">GND</text>
+
+  <!-- Formula Strip Right -->
+  <rect x="548" y="346" width="452" height="58" rx="8" ry="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="774" y="368" text-anchor="middle" class="label-green" font-size="13">I1 = I_total × R2 / (R1 + R2)　｜　P = V² / R = I² × R</text>
+  <text x="774" y="390" text-anchor="middle" class="small" font-size="11">多个负载挂在同一 IO 输出时灌电流是加法；电阻功耗按 16V 最坏态 × 2 倍余量选封装</text>
+</svg>

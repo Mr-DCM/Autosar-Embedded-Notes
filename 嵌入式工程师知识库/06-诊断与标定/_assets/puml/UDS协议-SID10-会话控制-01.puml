@@ -1,0 +1,27 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 0x10 会话切换与 S3Server 保活及超时回落
+autonumber
+participant "诊断仪" as TESTER <<blue>>
+participant "ECU (Dcm)" as ECU <<green>>
+
+TESTER -> ECU : 10 03（切扩展会话）
+ECU --> TESTER : 50 03 00 32 01 F4
+note over ECU
+  进入非默认会话，
+  S3Server(5000ms) 开始计时
+end note
+TESTER -> ECU : 3E 80（静默保活，重置 S3）
+note over ECU
+  计时器归零重计，
+  无正响应（bit7=1 抑制）
+end note
+TESTER -> ECU : 27 01 / 22 F1 90（正常干活）
+== 诊断仪失联 >5s ==
+note over ECU
+  S3 超时：
+  自动跌回默认会话 + 安全等级清零
+end note
+TESTER -> ECU : 2E F1 87 ...（失联后发写请求）
+ECU --> TESTER : 7F 2E 7F（服务在当前会话不支持）
+@enduml

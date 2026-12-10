@@ -7,21 +7,7 @@
 
 map 文件是链接的副产品，各家编译器（TASKING/GHS/GCC）格式不同，但**结构同构**：先列内存区域与段的总账，再列符号级明细。把它当数据库查，而不是当日志翻。
 
-```plantuml
-@startuml
-title map 文件三段式结构：总账 → 段账 → 明细账
-skinparam defaultFontName "Microsoft YaHei"
-rectangle "① 内存配置区总账\nPFlash/DSPR/PSPR 各区\n已用/剩余/水位" as Z1
-rectangle "② 段分配账\n.text/.rodata/.data/.bss\n各段落在哪个区、多大" as Z2
-rectangle "③ 符号明细账\n函数/变量 地址+大小\n+ 来自哪个 .o" as Z3
-file "排查问题\n(水位/对账/找大户)" as Q
-
-Z1 --> Z2 : 区域决定段的上限
-Z2 --> Z3 : 段决定符号的邻居
-Z3 --> Q : 从明细反查归属
-Q --> Z1 : 从明细汇总验证总账
-@enduml
-```
+![map 文件三段式结构：总账 → 段账 → 明细账](../../_assets/svg/编译器-03-map文件分析-01.svg)
 
 先修一遍段语义（详账见 [五大内存区](../../../01-编程语言/2-L2进阶/内存管理/01-五大内存区.md)）：
 

@@ -1,0 +1,17 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 监控漏斗：从"活着"到"活对了"再到"答对了"
+top to bottom direction
+rectangle "程序是否走对了路？\nWdgM：Alive(次数) / Deadline(时长) / Logical(顺序)" as L3 <<blue>>
+rectangle "程序节奏正常吗？\n窗口 WDT：喂早=跑飞, 喂晚=卡死" as L2 <<orange>>
+rectangle "喂狗的是'对的程序'吗？\n问答式：随机出题, 答错即复位" as L1 <<purple>>
+L3 -down-> L2 : WdgM 判定全体健康\n才允许触发喂狗
+L2 -down-> L1 : 在窗口内执行喂狗动作
+note right of L3
+  三种监督共用 checkpoint 打卡数据：
+  次数 → 周期任务
+  时长 → 阶段流程
+  顺序 → 状态机分支
+  （配置细节见 07 区 WdgM）
+end note
+@enduml

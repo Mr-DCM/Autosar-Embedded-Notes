@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="560" viewBox="0 0 1060 560">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#5A6B84"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1060" height="560" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="530" y="34" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="18" font-weight="bold" fill="#1F3A5F">AURIX TC377 Host (TriCore) ↔ HSM (Cortex-M3) 硬件隔离与分阶段安全启动</text>
+
+  <!-- Left Domain: Host (TriCore) -->
+  <rect x="28" y="56" width="404" height="302" rx="12" fill="#F7F9FC" stroke="#7A96BC" stroke-width="1.6"/>
+  <rect x="42" y="66" width="240" height="26" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="162" y="84" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" font-weight="bold" fill="#1F3A5F">Host 域：TriCore TC1.6.2P</text>
+
+  <rect x="44" y="104" width="116" height="48" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <text x="102" y="124" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" font-weight="bold" fill="#2F4B6E">CPU0</text>
+  <text x="102" y="142" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="10.5" fill="#3D4E66">Lockstep 核</text>
+
+  <rect x="172" y="104" width="116" height="48" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <text x="230" y="124" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" font-weight="bold" fill="#2F4B6E">CPU1</text>
+  <text x="230" y="142" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="10.5" fill="#3D4E66">Lockstep 核</text>
+
+  <rect x="300" y="104" width="116" height="48" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <text x="358" y="124" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" font-weight="bold" fill="#2F4B6E">CPU2</text>
+  <text x="358" y="142" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="10.5" fill="#3D4E66">QM / 通讯核</text>
+
+  <rect x="44" y="166" width="372" height="52" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+  <text x="230" y="188" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" font-weight="bold" fill="#3F6F35">AUTOSAR Crypto Stack</text>
+  <text x="230" y="207" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" fill="#3F6F35">SecOC / DCM → Csm → CryIf → Crypto_Hsm 驱动</text>
+
+  <rect x="44" y="230" width="372" height="52" rx="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+  <text x="230" y="251" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" font-weight="bold" fill="#8A6100">Host Flash 与配置块（DFlash0）</text>
+  <text x="230" y="270" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#6E4E00">App PFlash0/1 | UCB_BMHD | UCB_HSMCFG | UCB_DBG</text>
+
+  <rect x="44" y="294" width="372" height="50" rx="8" fill="#FCEAEA" stroke="#C85A5A" stroke-width="1.4"/>
+  <text x="230" y="315" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" font-weight="bold" fill="#9E3333">缓存一致性红线：共享 Buffer 必须放 0xBxxxxxxx</text>
+  <text x="230" y="333" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="10.5" fill="#9E3333">若写缓存视图 0x9xxxxxxx 且未 Flush DCache，HSM 读到旧数据</text>
+
+  <!-- Center Bridge: IPC & Shared RAM -->
+  <rect x="454" y="106" width="152" height="196" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.7"/>
+  <text x="530" y="132" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" font-weight="bold" fill="#B3541E">HSM Bridge IPC</text>
+
+  <rect x="466" y="146" width="128" height="44" rx="6" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.2"/>
+  <text x="530" y="165" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" font-weight="bold" fill="#B3541E">HT2HSMF / S</text>
+  <text x="530" y="182" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="10.5" fill="#8A4218">Host → HSM 门铃</text>
+
+  <rect x="466" y="198" width="128" height="44" rx="6" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.2"/>
+  <text x="530" y="217" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" font-weight="bold" fill="#B3541E">HSM2HTF / S</text>
+  <text x="530" y="234" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="10.5" fill="#8A4218">HSM → Host 应答</text>
+
+  <rect x="466" y="250" width="128" height="42" rx="6" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
+  <text x="530" y="268" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" font-weight="bold" fill="#8A6100">Shared Mailbox</text>
+  <text x="530" y="284" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="10" fill="#6E4E00">LMU 0xB004xxxx</text>
+
+  <!-- Arrows Host <-> Bridge <-> HSM -->
+  <line x1="416" y1="168" x2="462" y2="168" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="598" y1="168" x2="642" y2="168" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="644" y1="220" x2="600" y2="220" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="464" y1="220" x2="418" y2="220" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Right Domain: HSM (ARM Cortex-M3) -->
+  <rect x="628" y="56" width="404" height="302" rx="12" fill="#F7F5FC" stroke="#7B5FB5" stroke-width="1.8"/>
+  <rect x="642" y="66" width="290" height="26" rx="6" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.2"/>
+  <text x="787" y="84" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" font-weight="bold" fill="#5B3E96">HSM 安全域：硬件物理隔离（密钥不出域）</text>
+
+  <rect x="644" y="104" width="372" height="54" rx="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <text x="830" y="126" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#5B3E96">独立 ARM Cortex-M3 内核（最高 100 MHz）</text>
+  <text x="830" y="146" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#5B3E96">运行 HSM 固件 (She+ / EVITA Medium~Full) + 96 KB 独占 SRAM</text>
+
+  <!-- Hardware Crypto Accelerators -->
+  <rect x="644" y="170" width="88" height="52" rx="7" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+  <text x="688" y="192" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" font-weight="bold" fill="#3F6F35">AES-128</text>
+  <text x="688" y="210" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="10" fill="#3F6F35">CMAC/GCM</text>
+
+  <rect x="739" y="170" width="88" height="52" rx="7" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+  <text x="783" y="192" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" font-weight="bold" fill="#3F6F35">SHA-256</text>
+  <text x="783" y="210" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="10" fill="#3F6F35">摘要加速</text>
+
+  <rect x="834" y="170" width="94" height="52" rx="7" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+  <text x="881" y="192" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" font-weight="bold" fill="#3F6F35">PKC 引擎</text>
+  <text x="881" y="210" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="10" fill="#3F6F35">RSA / ECC</text>
+
+  <rect x="935" y="170" width="81" height="52" rx="7" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+  <text x="975" y="192" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" font-weight="bold" fill="#3F6F35">TRNG</text>
+  <text x="975" y="210" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="10" fill="#3F6F35">真随机源</text>
+
+  <!-- Exclusive Flash -->
+  <rect x="644" y="234" width="372" height="52" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <text x="830" y="255" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" font-weight="bold" fill="#2F4B6E">PFlash0 HSM 独占扇区（UCB_HSMCOTP 锁定）</text>
+  <text x="830" y="274" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#3D4E66">存 HSM 固件；Host 读写擦全被总线防火墙拦截</text>
+
+  <rect x="644" y="296" width="372" height="48" rx="8" fill="#FCEAEA" stroke="#C85A5A" stroke-width="1.5"/>
+  <text x="830" y="316" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" font-weight="bold" fill="#9E3333">DFlash1（128 KB）— HSM 独占密钥与单调计数器</text>
+  <text x="830" y="334" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="10.5" fill="#9E3333">与 Host DFlash0 物理分离；HSM 擦写时严禁断电</text>
+
+  <!-- Bottom Timeline: Segmented Secure Boot -->
+  <rect x="28" y="378" width="1004" height="160" rx="12" fill="#F7F9FC" stroke="#5B9A4D" stroke-width="1.5"/>
+  <rect x="42" y="388" width="470" height="26" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="277" y="406" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" font-weight="bold" fill="#3F6F35">分阶段安全启动时序预算（满足 OEM 50~150 ms 首帧 CAN NM 要求）</text>
+
+  <!-- 4 Stages -->
+  <rect x="44" y="428" width="214" height="94" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <text x="151" y="449" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" font-weight="bold" fill="#1F3A5F">1. POR + SSW 检查</text>
+  <text x="151" y="469" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#3D4E66">读 UCB_BMHD / UCB_HSMCFG</text>
+  <text x="151" y="487" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#3D4E66">先拉起 HSM，暂扣 CPU0</text>
+  <text x="151" y="508" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" font-weight="bold" fill="#2F4B6E">耗时：约 1~2 ms</text>
+
+  <line x1="258" y1="475" x2="290" y2="475" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <rect x="292" y="428" width="222" height="94" rx="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+  <text x="403" y="449" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" font-weight="bold" fill="#5B3E96">2. HSM 同步校验核心段</text>
+  <text x="403" y="469" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#5B3E96">DMA 直读 PFlash 算 AES-CMAC</text>
+  <text x="403" y="487" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#5B3E96">覆盖 BL + 启动/CAN-NM 段 (~256 KB)</text>
+  <text x="403" y="508" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" font-weight="bold" fill="#5B3E96">耗时：约 5~10 ms</text>
+
+  <line x1="514" y1="475" x2="546" y2="475" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <rect x="548" y="428" width="218" height="94" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+  <text x="657" y="449" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" font-weight="bold" fill="#3F6F35">3. 释放 CPU0 发首帧</text>
+  <text x="657" y="469" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#3F6F35">核心段通过即释放 TriCore</text>
+  <text x="657" y="487" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#3F6F35">初始化时钟/CAN 并发出首帧 NM</text>
+  <text x="657" y="508" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" font-weight="bold" fill="#3F6F35">首帧点：&lt; 30 ms 达标</text>
+
+  <line x1="766" y1="475" x2="798" y2="475" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <rect x="800" y="428" width="216" height="94" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+  <text x="908" y="449" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" font-weight="bold" fill="#B3541E">4. 并行验余下 App</text>
+  <text x="908" y="469" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#8A4218">HSM 后台验剩余 3~4 MB PFlash</text>
+  <text x="908" y="487" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#8A4218">未通过前锁定 BOOT_PROT 密钥</text>
+  <text x="908" y="508" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" font-weight="bold" fill="#B3541E">失败：停执行器 / 进刷写态</text>
+</svg>

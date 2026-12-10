@@ -1,0 +1,25 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 诊断描述文件的生产与消费链
+top to bottom direction
+
+rectangle "OEM 诊断规范\n(模板 / 上一版描述)" as SPEC <<blue>>
+rectangle "CANdela Studio\n编辑 / 一致性校验 / 版本管理" as CANDELA <<purple>>
+database "CDD\n(Vector 专有格式)" as CDD <<green>>
+database "ODX\n(ASAM MCD-2D, XML)" as ODX <<green>>
+rectangle "CANoe\n诊断控制台 / Diag Graphics" as CANOE <<yellow>>
+rectangle "CANape\nDiagnose 窗口" as CAPE <<yellow>>
+rectangle "EOL 产线测试机 / 第三方 HIL" as EOL <<yellow>>
+rectangle "被测 ECU\nTC377 / S32K + AUTOSAR Dcm / Dem" as ECU <<orange>>
+
+SPEC --> CANDELA : 导入底版 / 按规范裁剪
+CANDELA --> CDD : 导出（Vector 生态）
+CANDELA --> ODX : 导出（跨工具标准）
+CDD --> CANOE
+ODX --> CANOE
+ODX --> CAPE
+ODX --> EOL
+CANOE <--> ECU : UDS on CAN (ISO 15765-2)
+CAPE <--> ECU : UDS 交互
+EOL <--> ECU : 产线诊断
+@enduml

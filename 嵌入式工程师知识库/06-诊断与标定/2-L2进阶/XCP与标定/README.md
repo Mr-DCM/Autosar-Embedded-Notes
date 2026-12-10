@@ -21,6 +21,8 @@ XCP-on-CAN、A2L 文件、CANape 实操。
 | 02 | [A2L文件](02-A2L文件.md) | L2 | [XCP-on-CAN](01-XCP-on-CAN.md) | 地址簿+换算表：关键字层级、MEASUREMENT/CHARACTERISTIC 逐字段、map→A2L 流水线与 BYTE_ORDER 陷阱 |
 | 03 | [CANape实操](03-CANape实操.md) | L2 | [XCP-on-CAN](01-XCP-on-CAN.md) + [A2L文件](02-A2L文件.md) | 建工程五步、DAQ 列表、RAM/Flash 页切换与固化、TOP5 连不上排查表 |
 
+> 项目实践见：[第9章 XCP标定与测量](../../../12-项目实战/2-L2进阶/AUTOSAR-CP项目手册/09-XCP标定与测量.md)
+
 ---
 
-维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图用 PlantUML 内嵌正文，规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。
+维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图统一以静态 SVG 存于本区 `_assets/svg/`（PlantUML 源码存 `_assets/puml/`），规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。

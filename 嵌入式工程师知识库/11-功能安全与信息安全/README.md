@@ -11,17 +11,18 @@
 | 带 | 定位 | 主等级 |
 |---|---|---|
 | [00-入门导读](00-入门导读/README.md) | 半天入门地图：刹车助力案例走通 26262 驯化流水线 + 机制名词对号入座 + 双支柱（防失效 vs 防攻击）一张图。 | 【L1】 |
-| [1-L1基础](1-L1基础/README.md) | 标准名词主阵地：ISO-26262基础（ASIL/术语/流程）+ 安全分析入门（FTA）。 | 【L1→L2】 |
-| [2-L2进阶](2-L2进阶/README.md) | 机制原理主阵地：E2E保护、看门狗与监控、SecOC、ISO-21434概览。 | 【L2】 |
+| [1-L1基础](1-L1基础/README.md) | 标准名词与安全分析主阵地：ISO-26262基础（ASIL/HARA/术语/FTTI/V模型与TCL）+ 安全分析入门（FTA + FMEA/FMEDA/DFA）。 | 【L1→L2】 |
+| [2-L2进阶](2-L2进阶/README.md) | 工程落地主阵地：E2E保护、看门狗与监控、功能安全软件工程（ASIL分解与FFI）、MCU芯片安全机制（TC377 SMU闭环）、SecOC、ISO-21434与TARA。 | 【L2】 |
 | [3-L3高级](3-L3高级/README.md) | 跨界进阶：HSM与SHE（TC377 HSM、S32K CSEc），概念+清单为主，点到即止。 | 【L2→L3】 |
 
 ## 入门坡道（起读序列）
 
 1. [00-入门导读](00-入门导读/README.md)（1 篇）：刹车助力案例走通 26262 全流程，双支柱分清 Safety 与 Security；
 2. [ISO-26262基础](1-L1基础/ISO-26262基础/README.md)：ASIL 分级与安全机制名词先混熟，读得懂安全需求；
-3. [看门狗与监控](2-L2进阶/看门狗与监控/README.md)：从 WdgM 与窗口看门狗下手，最贴近日常开发；
-4. [E2E保护](2-L2进阶/E2E保护/README.md)：profile 与 CRC，配合 [05 区通讯](../05-汽车网络通讯/README.md) 笔记理解保护对象；
-5. [SecOC](2-L2进阶/SecOC/README.md)：CMAC 与新鲜度值，结合 [07-AUTOSAR架构/加密栈](../07-AUTOSAR架构/3-L3高级/加密栈/README.md) 点到即止——Security 支线可先读 [ISO-21434概览](2-L2进阶/ISO-21434概览/README.md)，[HSM与SHE](3-L3高级/HSM与SHE/README.md) 双平台对照了解即可；[安全分析入门](1-L1基础/安全分析入门/README.md) 的 FTA 可在任何阶段穿插补读。
+3. [安全分析入门](1-L1基础/安全分析入门/README.md)：FTA 最小割集 + FMEA/FMEDA（SPFM/LFM/PMHF）量化与 DFA 共因分析；
+4. [看门狗与监控](2-L2进阶/看门狗与监控/README.md) + [E2E保护](2-L2进阶/E2E保护/README.md)：WdgM 三类监督、窗口看门狗与 E2E Profile/SMCheck 实操，最贴近日常 BSW 开发；
+5. [功能安全软件工程](2-L2进阶/功能安全软件工程/README.md) + [MCU芯片安全机制](2-L2进阶/MCU芯片安全机制/README.md)：ASIL 分解/FFI（MPU/Timing Protection/`ProtectionHook`）与 TC377 SMU + TLF35584 硬件安全状态闭环；
+6. [SecOC](2-L2进阶/SecOC/README.md) + [ISO-21434概览](2-L2进阶/ISO-21434概览/README.md) + [HSM与SHE](3-L3高级/HSM与SHE/README.md)：Security 支线覆盖 TARA 实战、CMAC/新鲜度配置与 TC377 HSM / S32K CSEc 安全启动（栈实现见 [07-AUTOSAR架构/加密栈](../07-AUTOSAR架构/3-L3高级/加密栈/README.md)）。
 
 ## 各带子目录明细
 
@@ -29,17 +30,19 @@
 
 | 目录 | 主等级 | 定位 |
 |---|---|---|
-| [ISO-26262基础](1-L1基础/ISO-26262基础/README.md) | 【L1→L2】 | ASIL 与安全机制、术语四件套、开发流程 V 模型。 |
-| [安全分析入门](1-L1基础/安全分析入门/README.md) | 【L1→L2】 | FTA 故障树入门，看懂安全分析报告。 |
+| [ISO-26262基础](1-L1基础/ISO-26262基础/README.md) | 【L1→L2】 | ASIL 与 HARA 算例、FTTI 时间预算、开发流程 V 模型与 MC/DC/TCL。 |
+| [安全分析入门](1-L1基础/安全分析入门/README.md) | 【L1→L2】 | FTA 最小割集与 FIT 算例、FMEA/FMEDA（SPFM/LFM/PMHF）量化度量与 DFA。 |
 
 ### 2-L2进阶
 
 | 目录 | 主等级 | 定位 |
 |---|---|---|
-| [E2E保护](2-L2进阶/E2E保护/README.md) | 【L2】 | profile 与 CRC。 |
-| [看门狗与监控](2-L2进阶/看门狗与监控/README.md) | 【L2】 | WdgM 与窗口看门狗。 |
-| [SecOC](2-L2进阶/SecOC/README.md) | 【L2→L3】 | CMAC 与新鲜度值、配置要点（栈实现在 [07 区加密栈](../07-AUTOSAR架构/3-L3高级/加密栈/README.md)，两区互链）。 |
-| [ISO-21434概览](2-L2进阶/ISO-21434概览/README.md) | 【L2】 | 汽车信息安全概览。 |
+| [E2E保护](2-L2进阶/E2E保护/README.md) | 【L2】 | Profile 01~22 选型、CRC 与 DataID、`E2E_SMCheck` 状态机与故障注入实操。 |
+| [看门狗与监控](2-L2进阶/看门狗与监控/README.md) | 【L2】 | WdgM 三类监督（Alive/Deadline/Logical）、窗口看门狗与 FTTI 排障。 |
+| [功能安全软件工程](2-L2进阶/功能安全软件工程/README.md) | 【L2】 | ASIL 分解独立性、空间/时间/通信 FFI 隔离（MPU/Timing/`ProtectionHook`）。 |
+| [MCU芯片安全机制](2-L2进阶/MCU芯片安全机制/README.md) | 【L2→L3】 | TC377 Lockstep/LBIST/MBIST/ECC、SMU 报警矩阵与 TLF35584 硬件安全状态闭环。 |
+| [SecOC](2-L2进阶/SecOC/README.md) | 【L2→L3】 | CAN-FD SecOC 帧布局、CMAC 与新鲜度同步、FvM 回调与配置排障（栈实现在 [07 区加密栈](../07-AUTOSAR架构/3-L3高级/加密栈/README.md)，两区互链）。 |
+| [ISO-21434概览](2-L2进阶/ISO-21434概览/README.md) | 【L2】 | 汽车信息安全全流程、完整 TARA 实战算例、CAL 与 R155/R156 合规。 |
 
 ### 3-L3高级
 
@@ -51,5 +54,5 @@
 
 ---
 
-维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图用 PlantUML 内嵌正文，规范见 [图表规范与模板](../00-总览/图表规范与模板.md)。
+维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图统一以静态 SVG 存于本区 `_assets/svg/`（PlantUML 源码存 `_assets/puml/`），规范见 [图表规范与模板](../00-总览/图表规范与模板.md)。
 标签说明：本区已完成物理分带（00-入门导读/1-L1基础/2-L2进阶/3-L3高级），子目录难度标签为写作规划，笔记落笔时以头部行为准。

@@ -1,0 +1,28 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title Gpt 通道生命周期：启动 → 到点 → 通知 →（连续模式自动重装）
+autonumber
+
+participant "应用 / BSW" as APP <<blue>>
+participant "Gpt\n(MCAL)" as GPT <<orange>>
+participant "硬件定时器\n(GTM/eMIOS/FTM)" as HW <<green>>
+
+APP -> GPT : Gpt_Init(配置)
+APP -> GPT : Gpt_StartTimer(Ch, 1000)
+note right of HW : 装载周期值并启动计数
+loop 每个周期到点
+  HW -> GPT : 计数器匹配 / 溢出中断
+  GPT -> GPT : 检查通道通知开关
+  alt Gpt_EnableNotification 已调用
+    GPT -> APP : GptNotification_Ch()\n（回调里处理须简短）
+  else 通知未使能
+    GPT -> GPT : 忽略回调通知
+  end
+  alt 连续模式 (GPT_CH_MODE_CONTINUOUS)
+    HW -> HW : 硬件自动重装，继续下一轮
+  else 单次模式 (GPT_CH_MODE_ONESHOT)
+    HW -> HW : 停止计数，需再次 StartTimer
+  end
+end
+APP -> GPT : Gpt_StopTimer(Ch)（可选）
+@enduml

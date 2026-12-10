@@ -1,0 +1,25 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 字符设备：一次 read() 的跨界旅程（对照 MCU 直调）
+participant "应用进程\n（用户空间）" as APP <<green>>
+participant "C 库 / 系统调用层" as SYS <<blue>>
+participant "VFS\n（虚拟文件系统）" as VFS <<purple>>
+participant "驱动 xxx_fops\n（内核空间）" as DRV <<orange>>
+participant "硬件寄存器" as HW <<yellow>>
+
+APP -> SYS : read(fd, ubuf, len)
+SYS -> VFS : 陷入内核，按 fd 找到 file
+VFS -> DRV : xxx_read(file, ubuf, len, ppos)
+DRV -> HW : 读寄存器 / 等 FIFO（暂存内核缓冲 kbuf）
+HW --> DRV : 数据
+DRV --> VFS : copy_to_user(ubuf, kbuf, n)
+note right of DRV
+  关键一步：跨地址空间拷贝
+  直接返回指针或解引用用户指针都违法
+end note
+VFS --> APP : 返回读取字节数
+note over APP, DRV
+  MCU 对照：App 直接调 Drv_Sensor_Read(&data)
+  ——没有 VFS、没有地址隔离、没有陷入
+end note
+@enduml

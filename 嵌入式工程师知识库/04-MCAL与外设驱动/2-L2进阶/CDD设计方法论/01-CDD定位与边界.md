@@ -9,32 +9,7 @@
 
 AUTOSAR 分层从上到下：SWC → RTE → BSW（服务层/ECU 抽象层/MCAL）。CDD 的特殊之处：**它横跨 MCAL 与 BSW 之间那一带**——向下可以直接摸寄存器（像 MCAL），向上可以给 SWC 提供服务（像 BSW/SWC 一样通过 RTE 暴露端口）。标准里叫它 Complex Driver，工程里更常见的名字是"那个芯片厂商 MCAL 包没覆盖的东西"。
 
-```plantuml
-@startuml
-title CDD 在 AUTOSAR 分层中的位置（本知识库口径）
-skinparam defaultFontName "Microsoft YaHei"
-rectangle "应用层 SWC\n(业务逻辑)" as swc
-rectangle "RTE\n(端口/事件总线)" as rte
-rectangle "BSW\n服务层(NvM/Com/Os…)\nECU抽象层(IoHwAb/CanIf…)" as bsw
-rectangle "CDD 复杂驱动\nDMA 封装/专有外设/特殊时序控制" as cdd #LightYellow
-rectangle "MCAL\n(标准寄存器门面)" as mcal
-rectangle "硬件" as hw
-
-swc --> rte
-rte --> bsw
-rte --> cdd : CDD 也可走 RTE 暴露端口
-bsw --> mcal
-cdd --> mcal : 可调用标准 MCAL 模块
-cdd --> hw : 也可直接碰寄存器
-mcal --> hw
-note right of cdd
-  两条纪律：
-  1) 对上：接口只经 RTE（SWC 不许直接调 CDD 函数）
-  2) 对下：能复用 MCAL 就复用
-     （如操作 GPIO 走 Dio，别重写寄存器）
-end note
-@enduml
-```
+![CDD 在 AUTOSAR 分层中的位置](../../_assets/svg/CDD设计方法论-01-CDD定位与边界-01.svg)
 
 ### 什么该做 CDD，什么该进标准模块：一张判断表
 
@@ -59,7 +34,11 @@ CDD 对应用只通过 RTE 端口说话，形态上像一个特殊"SWC"：
 - **C-S/R-P 端口**：SWC 调 `Rte_Call_CddXxx_<op>` 发命令（如启动一次 DMA 搬运）、`Rte_Read/Rte_Write` 走数据端口；
 - **事件/回调**：CDD 完成事件经 RTE 事件或回调端口通知 SWC（如 `Rte_IrvWrite` / Runnable 触发）；
 - **禁止直达**：SWC 里出现 `Cdd_XxxStart()` 裸调用即违规——评审一眼打回；
-- 例外通路：CDD 也可以被 BSW 模块调用（BSW 直接函数调用，不经 RTE），此时它算 BSW 的一部分，归属 BSW Scheduler 管理（03 篇展开）。
+- 例外通路：CDD 也可以被 BSW 模块调用（BSW 直接函数调用，不经 RTE），此时它算 BSW 的一部分，归属 BSW Scheduler 管理（03 篇展开）。例如跨多路 LIN 总线做网关报文转发时，默认 `LinIf → PduR → Com → Appl` 链路无法直接跨路转发，工程中常通过配置 `CddPduRUpperLayerContribution` 新增 CDD（如 `LinRouteHdlr`），由 `PduR` 直接调用 `Cdd_RxIndication` 与 `Cdd_TriggerTransmit` 完成跨路缓存与转发：
+
+![多路 LIN 报文经 CDD 跨路路由方案](../../../12-项目实战/2-L2进阶/AUTOSAR-CP项目手册/assets/ch07-4.svg)
+
+> 图：突破默认进 Com 路径局限、利用 BSW 侧 CDD（`Cdd_RxIndication` 缓存 + `Cdd_TriggerTransmit` 现取）实现跨路 LIN 报文路由的典型工程结构（来源：[《AutoSAR CP开发学习资料》第7章](../../../../AutoSAR%20CP开发学习资料_2026_12_04.html#第-7-章-LIN-通信)）
 
 ### 命名与文件组织约定（工程模板级）
 

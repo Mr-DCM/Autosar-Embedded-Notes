@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="510" viewBox="0 0 1060 510" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D9534F"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7B5FB5"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1060" height="510" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="530" y="36" text-anchor="middle" font-size="18" font-weight="bold" fill="#1F3A5F">操作循环内事件与 Aging 的推进（两循环确认 + 老化销案视角）</text>
+
+  <!-- Start circle -->
+  <circle cx="42" cy="245" r="10" fill="#1F3A5F"/>
+  <line x1="52" y1="245" x2="88" y2="245" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- State 1: 循环开始 -->
+  <rect x="92" y="210" width="144" height="70" rx="14" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.8"/>
+  <text x="164" y="240" text-anchor="middle" font-size="14" font-weight="bold" fill="#2F4B6E">循环开始</text>
+  <text x="164" y="262" text-anchor="middle" font-size="11.5" fill="#4A5A72">应用报 START</text>
+
+  <line x1="236" y1="245" x2="282" y2="245" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- State 2: 监测期 -->
+  <rect x="286" y="210" width="148" height="70" rx="14" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.8"/>
+  <text x="360" y="240" text-anchor="middle" font-size="14" font-weight="bold" fill="#3F6F35">监测期</text>
+  <text x="360" y="262" text-anchor="middle" font-size="11.5" fill="#4A5A72">监控持续上报结果</text>
+
+  <line x1="434" y1="245" x2="480" y2="245" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- State 3: 循环结束 -->
+  <rect x="484" y="210" width="144" height="70" rx="14" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.8"/>
+  <text x="556" y="240" text-anchor="middle" font-size="14" font-weight="bold" fill="#B3541E">循环结束</text>
+  <text x="556" y="262" text-anchor="middle" font-size="11.5" fill="#4A5A72">应用报 END</text>
+
+  <!-- Upper Branch: 本循环失败过 -->
+  <path d="M 556 210 L 556 140 L 664 140" fill="none" stroke="#D9534F" stroke-width="1.8" marker-end="url(#arr-red)"/>
+  <rect x="478" y="156" width="156" height="22" rx="5" fill="#FCEAEA" stroke="#D9534F" stroke-width="1"/>
+  <text x="556" y="171" text-anchor="middle" font-size="11" font-weight="bold" fill="#A12F2B">出现过 testFailed</text>
+
+  <rect x="668" y="106" width="184" height="68" rx="14" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.8"/>
+  <text x="760" y="135" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#A12F2B">本循环失败过</text>
+  <text x="760" y="157" text-anchor="middle" font-size="11.5" fill="#A12F2B">aging 计数清零</text>
+
+  <!-- Loop back from FAIL -> CS (routed cleanly across the top) -->
+  <path d="M 760 106 L 760 72 L 164 72 L 164 208" fill="none" stroke="#D9534F" stroke-width="1.7" stroke-dasharray="5,3" marker-end="url(#arr-red)"/>
+  <rect x="372" y="60" width="184" height="24" rx="6" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.1"/>
+  <text x="464" y="76" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#A12F2B">下一循环（aging 重新计数）</text>
+
+  <!-- Lower Branch: 本循环通过 -->
+  <path d="M 556 280 L 556 350 L 664 350" fill="none" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <rect x="478" y="302" width="156" height="22" rx="5" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1"/>
+  <text x="556" y="317" text-anchor="middle" font-size="11" font-weight="bold" fill="#3F6F35">本循环测试全通过</text>
+
+  <rect x="668" y="316" width="184" height="68" rx="14" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.8"/>
+  <text x="760" y="345" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#3F6F35">本循环通过</text>
+  <text x="760" y="367" text-anchor="middle" font-size="11.5" fill="#3F6F35">aging 计数 + 1</text>
+
+  <!-- Loop back from PASS -> CS (routed cleanly along bottom-left) -->
+  <path d="M 712 384 L 712 422 L 164 422 L 164 282" fill="none" stroke="#5B9A4D" stroke-width="1.7" stroke-dasharray="5,3" marker-end="url(#arr-green)"/>
+  <rect x="356" y="410" width="176" height="24" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.1"/>
+  <text x="444" y="426" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#3F6F35">计数未满 → 下一循环</text>
+
+  <!-- PASS -> AGED -> End -->
+  <path d="M 852 350 L 892 350 L 892 280" fill="none" stroke="#7B5FB5" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+  <rect x="858" y="302" width="122" height="22" rx="5" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1"/>
+  <text x="919" y="317" text-anchor="middle" font-size="11" font-weight="bold" fill="#5B3E96">连续 N 循环通过</text>
+
+  <!-- State 6: AGED -->
+  <rect x="876" y="198" width="162" height="80" rx="14" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="2"/>
+  <text x="957" y="226" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#5B3E96">aging 计数 ≥ 阈值</text>
+  <text x="957" y="248" text-anchor="middle" font-size="11.5" fill="#5B3E96">销案：删记录 /</text>
+  <text x="957" y="265" text-anchor="middle" font-size="11.5" fill="#5B3E96">清 confirmed 位</text>
+
+  <!-- AGED -> End circle -->
+  <line x1="957" y1="198" x2="957" y2="146" stroke="#7B5FB5" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+  <circle cx="957" cy="128" r="12" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="2"/>
+  <circle cx="957" cy="128" r="7" fill="#1F3A5F"/>
+  <text x="957" y="106" text-anchor="middle" font-size="11.2" font-weight="bold" fill="#5B3E96">等同自动清除</text>
+  <text x="957" y="92" text-anchor="middle" font-size="10.5" fill="#4A5A72">(occurrence 等履历一并处理)</text>
+
+  <!-- Note Card at bottom -->
+  <rect x="30" y="454" width="1000" height="40" rx="10" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <text x="530" y="479" text-anchor="middle" font-size="12.5" fill="#3D4E66">
+    要点：Aging 销案与 UDS 0x14 清码殊途同归，区别在于触发者是“连续正常运转的时间（N 个无故障操作循环）”而非诊断仪人工清除
+  </text>
+</svg>

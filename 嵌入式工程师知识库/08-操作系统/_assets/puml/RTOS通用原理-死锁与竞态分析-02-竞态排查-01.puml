@@ -1,0 +1,18 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+
+title 计数器丢更新：ISR 与任务同时对 count 做 count++
+autonumber
+
+participant "CAN RX ISR" as ISR <<orange>>
+participant "共享变量 count" as C <<purple>>
+participant "统计任务" as T <<blue>>
+
+ISR -> C : 读 count = 100
+note right of ISR : 读后尚未写回\n（另一核并行执行，\n或本核被更高优先级打断）
+T -> C : 读 count = 100
+T -> C : 写 count = 101
+ISR -> C : 写 count = 101
+
+note over C : 两次 ++，只加了 1\n丢的那次永远找不回来
+@enduml

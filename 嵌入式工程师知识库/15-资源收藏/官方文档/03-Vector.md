@@ -5,34 +5,9 @@
 
 ## 1. 核心概念：Vector 文档体系的"藏法"与别家不同
 
-英飞凌/NXP 的文档在官网下载页，Vector 的核心文档**随工具安装**——CANoe 的手册、CAPL 函数参考、Panel/Simulation 说明都在软件 Help 菜单里（F1 直达），且与版本严格对应。官网上真正值得收藏的是四样：**MyVector 支持门户（知识库/工单）、Vector Academy（免费培训）、Demo 版下载、CAN Newsletter（技术杂志）**。
+英飞凌/NXP 的文档在官网下载页，Vector 的核心文档**随工具安装**——CANoe 的手册、CAPL 函数参考、Panel/Simulation 说明都在软件 Help 菜单里（F1 直达），且与版本严格对应。`vector.com` 官网上真正值得收藏的是四样：**MyVector 支持门户（知识库/工单）、Vector Academy（免费培训）、Demo 版下载、Vector KnowledgeBase / 技术白皮书**（注：常与 CAN 工具链并提的 *CAN Newsletter* 实由国际组织 CiA 出版，非 Vector 官方杂志）。
 
-```plantuml
-@startuml
-title Vector 资源地图：工具文档随安装，官网管支持/培训/杂志
-skinparam defaultFontName "Microsoft YaHei"
-skinparam backgroundColor #FEFEFE
-skinparam defaultFontSize 13
-left to right direction
-package "随工具安装的文档（Help/F1）" {
-  [CANoe 手册 + CAPL 函数参考]
-  [CANdela Studio 手册]
-  [CANape 手册 + ASAP2/A2L 说明]
-  [vFlash 手册]
-}
-package "vector.com 官网资源" {
-  [MyVector 支持门户\n知识库/工单(需账号)]
-  [Vector Academy\n免费课程/实验手册]
-  [Demo 版下载\nCANoe/CANalyzer 试用]
-  [CAN Newsletter\n技术杂志/应用文章]
-}
-[工作机] --> [随工具安装的文档]
-[排障/深度学习] --> [MyVector 支持门户]
-[入门/带教] --> [Vector Academy]
-[无 License 练手] --> [Demo 版下载]
-[跟踪技术动态] --> [CAN Newsletter]
-@enduml
-```
+![Vector 资源地图：工具文档随安装，官网管支持 / 培训 / 试用](../_assets/svg/官方文档-03-Vector-01.svg)
 
 | 资源 | 是什么 | 何时用 | 替代品 |
 |---|---|---|---|
@@ -40,7 +15,7 @@ package "vector.com 官网资源" {
 | MyVector 支持门户 | 知识库文章 + 技术工单 | 安装/驱动/License/深度排障 | 销售渠道支持 |
 | Vector Academy | 免费在线课程与实验手册 | 系统学 CANoe/CAPL/诊断 | [视频课程索引](../视频课程/00-索引.md) |
 | Demo 版 | 有功能/时长限制的免费 CANoe/CANalyzer | 无 License 时练 CAPL、回放 blf | 开源工具（[开源项目索引](../开源项目/00-索引.md)） |
-| CAN Newsletter | Vector 技术杂志（总线/诊断/以太网文章） | 跟踪技术动态、找应用案例 | 行业公众号（中文二手） |
+| Vector KnowledgeBase / 技术文章 | Vector 官方技术文章与白皮书 | 跟踪总线/诊断/AUTOSAR 应用实践 | 行业公众号（中文二手） |
 
 ## 2. 详解：入口地图逐条走
 
@@ -53,7 +28,8 @@ package "vector.com 官网资源" {
 | MyVector 门户 | vector.com（Support/Login） | 知识库 + 工单 + License 管理 | 排障、查已知问题 | 销售FAE |
 | Vector Academy | vector.com（Training/Academy） | 免费课程、实验材料下载 | 带新人、自学 CAPL | 公司内部培训 |
 | Demo/Viewer 下载 | vector.com（Downloads） | CANoe/CANalyzer Demo、驱动包 | 练手、看 blf 回放 | BUSMASTER/SavvyCAN |
-| CAN Newsletter | can-newsletter.org | 技术文章汇编 | 找总线/以太网应用案例 | 学术论文 |
+| Vector KnowledgeBase / 技术文章 | vector.com | Vector 官方技术文章与白皮书 | 查 CANoe/AUTOSAR 应用实践与常见问题 | MyVector 工单 |
+| CAN Newsletter（CiA 出版，非 Vector） | can-newsletter.org | **CiA（CAN in Automation）** 出版的 CAN/以太网技术杂志 | 跟踪总线行业动态与标准组织案例 | 学术论文 / Vector 技术文章 |
 | XL Driver Library | vector.com（Downloads） | VN 系列硬件驱动与二次开发接口 | 自研上位机/自动化脚本 | python-can 后端 |
 | MICROSAR 产品页 | vector.com | Vector 商用 BSW 栈产品资料 | 了解商业栈形态（对照标准） | EB/ETAS 同类产品 |
 
@@ -97,4 +73,4 @@ package "vector.com 官网资源" {
 
 ---
 
-维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图用 PlantUML 内嵌正文，规范见 [图表规范与模板](../../00-总览/图表规范与模板.md)。
+维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图统一以静态 SVG 存于本区 `_assets/svg/`（PlantUML 源码存 `_assets/puml/`），规范见 [图表规范与模板](../../00-总览/图表规范与模板.md)。

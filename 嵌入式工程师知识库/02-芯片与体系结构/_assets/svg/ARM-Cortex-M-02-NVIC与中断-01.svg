@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="634" viewBox="0 0 1060 634">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#7B5FB5"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#5B9A4D"/>
+    </marker>
+    <style>
+      text { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; }
+      .title { font-size: 18px; font-weight: bold; fill: #1F3A5F; }
+      .sec-title { font-size: 13.5px; font-weight: bold; fill: #4A5A72; }
+      .box-title { font-size: 13px; font-weight: bold; }
+      .box-sub { font-size: 11.5px; }
+      .lbl-bold { font-size: 12px; font-weight: bold; }
+    </style>
+  </defs>
+
+  <rect width="1060" height="634" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="530" y="34" text-anchor="middle" class="title">外设中断从触发到执行（含向量直取、迟到中断与尾链优化）</text>
+
+  <!-- Stage 1 Container -->
+  <rect x="26" y="56" width="1008" height="210" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.5"/>
+  <text x="44" y="80" class="sec-title">阶段一：中断请求与 NVIC 仲裁</text>
+
+  <!-- Step 1: Peripheral IRQ -->
+  <rect x="44" y="98" width="154" height="52" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="121" y="129" text-anchor="middle" class="box-title" fill="#2F4B6E">外设拉高中断请求线</text>
+  <line x1="198" y1="124" x2="224" y2="124" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+
+  <!-- Diamond 1: NVIC_ISER -->
+  <polygon points="294,90 360,124 294,158 228,124" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="294" y="129" text-anchor="middle" class="lbl-bold" fill="#8A6100">NVIC_ISER 使能?</text>
+
+  <!-- Branch 1 NO -->
+  <line x1="294" y1="158" x2="294" y2="188" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <text x="304" y="178" class="lbl-bold" fill="#A12F2B">否</text>
+  <rect x="190" y="192" width="208" height="56" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.6"/>
+  <text x="294" y="216" text-anchor="middle" class="box-title" fill="#A12F2B">仅停留在挂起态</text>
+  <text x="294" y="236" text-anchor="middle" class="box-sub" fill="#A12F2B">（NVIC_ISPR 可见，不响应）</text>
+
+  <!-- Branch 1 YES -->
+  <line x1="360" y1="124" x2="404" y2="124" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <text x="381" y="115" text-anchor="middle" class="lbl-bold" fill="#3F6F35">是</text>
+
+  <!-- Step 2: NVIC Arbitration -->
+  <rect x="408" y="94" width="218" height="60" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="517" y="119" text-anchor="middle" class="box-title" fill="#2F4B6E">NVIC 优先级仲裁</text>
+  <text x="517" y="140" text-anchor="middle" class="box-sub" fill="#4A5A72">比较抢占优先级与 PRIMASK / BASEPRI</text>
+  <line x1="626" y1="124" x2="656" y2="124" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+
+  <!-- Diamond 2: Preemptable -->
+  <polygon points="736,88 812,124 736,160 660,124" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="736" y="120" text-anchor="middle" class="lbl-bold" fill="#8A6100">可抢占当前级</text>
+  <text x="736" y="137" text-anchor="middle" class="lbl-bold" fill="#8A6100">且未被屏蔽?</text>
+
+  <!-- Branch 2 NO -->
+  <line x1="736" y1="160" x2="736" y2="188" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <text x="746" y="178" class="lbl-bold" fill="#B3541E">否，仅排队</text>
+  <rect x="624" y="192" width="224" height="56" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="736" y="216" text-anchor="middle" class="box-title" fill="#B3541E">保持挂起等待</text>
+  <text x="736" y="236" text-anchor="middle" class="box-sub" fill="#B3541E">当前 ISR 结束后再次仲裁</text>
+
+  <!-- Branch 2 YES -->
+  <line x1="812" y1="124" x2="860" y2="124" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <text x="835" y="115" text-anchor="middle" class="lbl-bold" fill="#3F6F35">是</text>
+  <rect x="864" y="100" width="150" height="48" rx="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="939" y="129" text-anchor="middle" class="box-title" fill="#3F6F35">触发硬件响应</text>
+
+  <!-- Stage 2 Container -->
+  <rect x="26" y="304" width="1008" height="308" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.5"/>
+  <text x="1014" y="328" text-anchor="end" class="sec-title">阶段二：硬件压栈、向量直取与 Cortex-M 硬件优化</text>
+
+  <!-- Clean Z-connector between Stage 1 and Stage 2 -->
+  <path d="M 939 148 L 939 286 L 130 286 L 130 344" fill="none" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+
+  <!-- Step 3: Stack + Vector Fetch -->
+  <rect x="44" y="348" width="174" height="74" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="131" y="372" text-anchor="middle" class="box-title" fill="#2F4B6E">硬件压栈 + 向量直取</text>
+  <text x="131" y="392" text-anchor="middle" class="box-sub" fill="#4A5A72">活跃栈压入 8 字帧</text>
+  <text x="131" y="410" text-anchor="middle" class="box-sub" fill="#4A5A72">直取 VTOR[16+IRQn]</text>
+  <line x1="218" y1="385" x2="246" y2="385" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+
+  <!-- Diamond 3: Late Arriving -->
+  <polygon points="322,347 394,385 322,423 250,385" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="322" y="381" text-anchor="middle" class="lbl-bold" fill="#8A6100">压栈期来了</text>
+  <text x="322" y="398" text-anchor="middle" class="lbl-bold" fill="#8A6100">更高优先级?</text>
+
+  <!-- Branch 3 NO (straight right, zero crossing) -->
+  <line x1="394" y1="385" x2="454" y2="385" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <text x="424" y="375" text-anchor="middle" class="lbl-bold" fill="#3D4E66">否</text>
+
+  <!-- Branch 3 YES: Late-Arriving (Purple highlight) -->
+  <line x1="322" y1="423" x2="322" y2="480" stroke="#7B5FB5" stroke-width="1.7" marker-end="url(#arrow-purple)"/>
+  <text x="332" y="458" class="lbl-bold" fill="#5B3E96">是：迟到中断</text>
+  <rect x="190" y="484" width="248" height="76" rx="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.7"/>
+  <text x="314" y="509" text-anchor="middle" class="box-title" fill="#5B3E96">迟到中断（Late-Arriving）</text>
+  <text x="314" y="529" text-anchor="middle" class="box-sub" fill="#5B3E96">改取新向量，直接服务更高优先级</text>
+  <text x="314" y="547" text-anchor="middle" class="box-sub" fill="#5B3E96">先前压栈不作废</text>
+  <path d="M 438 522 L 492 522 L 492 418" fill="none" stroke="#7B5FB5" stroke-width="1.7" marker-end="url(#arrow-purple)"/>
+
+  <!-- Step 4: Execute ISR -->
+  <rect x="458" y="357" width="110" height="56" rx="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.8"/>
+  <text x="513" y="390" text-anchor="middle" class="box-title" fill="#3F6F35">执行 ISR</text>
+  <line x1="568" y1="385" x2="600" y2="385" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+
+  <!-- Diamond 4: Tail Chaining -->
+  <polygon points="676,347 748,385 676,423 604,385" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="676" y="381" text-anchor="middle" class="lbl-bold" fill="#8A6100">返回时有更高/</text>
+  <text x="676" y="398" text-anchor="middle" class="lbl-bold" fill="#8A6100">同级挂起?</text>
+
+  <!-- Branch 4 NO (straight right, zero crossing) -->
+  <line x1="748" y1="385" x2="824" y2="385" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <text x="786" y="375" text-anchor="middle" class="lbl-bold" fill="#3D4E66">否</text>
+
+  <!-- Branch 4 YES: Tail-Chaining (Purple highlight) -->
+  <line x1="676" y1="423" x2="676" y2="480" stroke="#7B5FB5" stroke-width="1.7" marker-end="url(#arrow-purple)"/>
+  <text x="686" y="458" class="lbl-bold" fill="#5B3E96">是：尾链优化</text>
+  <rect x="576" y="484" width="252" height="76" rx="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.7"/>
+  <text x="702" y="509" text-anchor="middle" class="box-title" fill="#5B3E96">尾链优化（Tail-Chaining）</text>
+  <text x="702" y="529" text-anchor="middle" class="box-sub" fill="#5B3E96">跳过出栈 + 再压栈（约 6 周期切换）</text>
+  <text x="702" y="547" text-anchor="middle" class="box-sub" fill="#5B3E96">直接装入下一个 ISR</text>
+  <path d="M 576 522 L 534 522 L 534 418" fill="none" stroke="#7B5FB5" stroke-width="1.7" marker-end="url(#arrow-purple)"/>
+
+  <!-- Step 5: Return -->
+  <rect x="828" y="355" width="186" height="60" rx="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.8"/>
+  <text x="921" y="381" text-anchor="middle" class="box-title" fill="#3F6F35">bx lr 硬件出栈</text>
+  <text x="921" y="401" text-anchor="middle" class="box-sub" fill="#3F6F35">返回被打断处继续执行</text>
+
+  <!-- Footer Note -->
+  <text x="530" y="594" text-anchor="middle" class="box-sub" fill="#4A5A72">注：Cortex-M 硬件通过「向量直取」「迟到中断」「尾链」三项机制显著压缩中断响应与背靠背切换延迟</text>
+</svg>

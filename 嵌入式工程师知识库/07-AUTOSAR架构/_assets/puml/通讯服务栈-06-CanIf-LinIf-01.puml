@@ -1,0 +1,13 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title CanIf 收发流总览
+[PduR / CanNm / CanTp] as UP <<yellow>>
+[CanIf\n(PDU级收口+软件ID路由)] as IF <<blue>>
+[CanDrv\n(HOH/邮箱级)] as DRV <<purple>>
+[CAN控制器0\n+收发器0] as C0 <<green>>
+[CAN控制器1\n+收发器1] as C1 <<green>>
+UP --> IF : CanIf_Transmit / RxIndication 上抛
+IF --> DRV : Can_Write(Hth, PduInfo)
+DRV --> C0
+DRV --> C1
+@enduml

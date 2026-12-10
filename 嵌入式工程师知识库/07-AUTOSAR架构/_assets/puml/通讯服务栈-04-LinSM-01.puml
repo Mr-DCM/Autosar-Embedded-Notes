@@ -1,0 +1,27 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title LinSM_ScheduleRequest：请求→安全边界切换→Confirmation 通知
+autonumber
+participant "BswM/应用" as APP <<yellow>>
+participant LinSM <<blue>>
+participant LinIf <<green>>
+participant LinDrv <<purple>>
+
+APP -> LinSM : LinSM_ScheduleRequest(network, schedule)
+alt 通道处于 LINSM_FULL_COM 且无待确认请求
+  LinSM -> LinIf : LinIf_ScheduleRequest(network, schedule)
+  alt LinIf 接受（连续表覆盖旧待定 / RUN_ONCE 队列未满）
+    LinIf --> LinSM : E_OK（挂起等待安全边界）
+    LinSM --> APP : E_OK（启动确认超时定时器）
+    LinIf -> LinIf : 当前帧/槽位完成后切换到新表
+    LinIf -> LinDrv : 按新表发送帧头（Header）
+    LinIf -> LinSM : LinSM_ScheduleRequestConfirmation(network, schedule)
+    LinSM -> APP : BswM_LinSM_CurrentSchedule(network, schedule)
+  else LinIf 拒绝（非 OPERATIONAL 或 RUN_ONCE 队列满）
+    LinIf --> LinSM : E_NOT_OK
+    LinSM --> APP : E_NOT_OK
+  end
+else 通道非 LINSM_FULL_COM 或上一条请求仍在等待确认
+  LinSM --> APP : E_NOT_OK（不转发 LinIf）
+end
+@enduml

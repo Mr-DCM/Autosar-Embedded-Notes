@@ -9,30 +9,7 @@ UDS 协议只规定"怎么问怎么答"的语法，但"这个 ECU 有哪些 DID�
 
 两大格式：**CDD**（Vector 专有，CANdela Studio 原生）与 **ODX**（ASAM MCD-2D 标准，XML）。编辑维护它们的主流工具就是 CANdela Studio。给总线工程师的一句话类比：**描述文件之于诊断控制台 = DBC 之于 Trace 窗口 = A2L 之于 CANape**——没有它，工具只能看到裸字节。
 
-```plantuml
-@startuml
-title 诊断描述文件的生产与消费链
-skinparam defaultFontName "Microsoft YaHei"
-rectangle "OEM 诊断规范\n(模板/上一版描述)" as SPEC
-rectangle "CANdela Studio\n编辑/校验/版本管理" as CANDELA
-database "CDD\n(Vector 专有)" as CDD
-database "ODX\n(ASAM MCD-2D, XML)" as ODX
-rectangle "CANoe\n诊断控制台/Diag Graphics" as CANOE
-rectangle "CANape\nDiagnose 窗口" as CAPE
-rectangle "EOL 产线测试机" as EOL
-rectangle "被测 ECU\nTC377/S32K + AUTOSAR Dcm/Dem" as ECU
-
-SPEC --> CANDELA : 导入底版/按规范裁剪
-CANDELA --> CDD : 导出(Vector 生态内)
-CANDELA --> ODX : 导出(跨工具标准)
-CDD --> CANOE
-ODX --> CANOE
-ODX --> CAPE
-ODX --> EOL
-CANOE <--> ECU : UDS on CAN (ISO 15765-2)
-CAPE <--> ECU
-@enduml
-```
+![诊断描述文件的生产与消费链](../../_assets/svg/总线工具-04-CANdela与ODX-01.svg)
 
 一致性铁律：**描述文件、ECU 固件（Dcm/Dem 配置）、测试脚本三者必须同版本**——固件一改 DID 或 DTC，描述文件不跟着改，测试就会"看不见新 DID"或"读出假数据"，这与 A2L 地址漂移是同一类病。
 
@@ -93,7 +70,7 @@ CAPE <--> ECU
 
 1. CANoe 工程 `Diagnostic → Configuration`：加载 .odx/.cdd，绑定到目标 ECU 节点与 CAN 通道；
 2. 核对 COMPARAM：波特率与总线一致（500k），STmin/BS 与 ECU 侧 CanTp 配置对齐；
-3. 配置 seed&key DLL（安全算法库，通常 OEM/算法组提供），否则 0x27 永远 NRC 0x33；
+3. 配置 seed&key DLL（安全算法库，通常 OEM/算法组提供），否则 0x27 密钥校验失败会回 NRC `0x35`（`invalidKey`）；
 4. 打开 Diagnostic Console：切扩展会话（10 03）→ 安全解锁（27）→ 读 VIN（22 F1 90）验证全链路；
 5. Trace 里同步看 0x7xx 请求/应答与多帧时序，NRC 原码一眼可见。
 
@@ -102,19 +79,21 @@ CAPE <--> ECU
 | NRC | 含义 | 第一落点 |
 |---|---|---|
 | 0x31 | 请求超范围 | DID/RID 是否在描述文件与 Dcm 里都存在、长度对不对 |
-| 0x33 | 安全访问拒绝 | seed&key DLL 配置/算法版本、尝试次数超限 |
+| 0x33 | 安全访问拒绝（`securityAccessDenied`） | 未解锁状态下请求受保护服务（如 `0x2E`/`0x31`），需先完成 `0x27` 解锁 |
+| 0x35 | 密钥无效（`invalidKey`） | `0x27` 校验 Key 失败：查 seed&key DLL 配置、算法版本或安全等级 |
+| 0x36 / 0x37 | 尝试次数超限 / 延时未到 | 连续输错 Key 返回 `0x36`（`exceededNumberOfAttempts`），冷却期内重试返回 `0x37`（`requiredTimeDelayNotExpired`） |
 | 0x22 | 条件不满足 | 会话没切、前置服务（如先 31 自检）没执行 |
-| 0x7F + 0x78 | 响应挂起 | ECU 侧处理慢（Flash/NvM 写），等 pending，别重发 |
+| 0x7F `<SID>` 0x78 | 响应挂起（`responsePending`） | ECU 侧处理慢（Flash/NvM 写），等 pending，别重发 |
 | 无响应 | 链路层问题 | COMPARAM 参数、物理/功能寻址、Tx/Rx ID 与 CanTp 配置 |
 
 ## 易错点与陷阱
 
 1. **现象：新加的 DID 在诊断控制台里找不到。原因：工具加载的还是老版描述文件。对策：CANdela 更新导出后在 CANoe 重新加载（改描述必须重启测量才生效），并核对描述文件版本号。**
-2. **现象：单帧服务（22 F1 87）正常，读长 DID 多帧传输失败。原因：COMPARAM 的 STmin/BS 与 ECU 侧 CanTp 配置不匹配，接收方来不及收连续帧。对策：对照 CanTp 配置改 COMPARAM，重连后验证 0x7F 0x78→正常应答的切换。**
-3. **现象：0x27 永远回 NRC 0x33。原因：seed&key DLL 没配置、版本不符或安全等级选错。对策：Diagnostic Configuration 里指定 DLL；先用 OEM 提供的测试 DLL 验证算法链路，再查等级编排。**
+2. **现象：单帧服务（22 F1 87）正常，读长 DID 多帧传输失败。原因：COMPARAM 的 STmin/BS 与 ECU 侧 CanTp 配置不匹配，接收方来不及收连续帧。对策：对照 CanTp 配置改 COMPARAM，重连后验证 `0x7F <SID> 0x78` → 正常应答的切换。**
+3. **现象：0x27 发 Key 后总回 NRC 0x35（继续重试变 0x36/0x37），或直接写 DID（0x2E）回 NRC 0x33。原因：回 0x35 是 seed&key DLL 没配置、算法版本不符或安全等级选错；超次数触发 0x36、锁定延时未到回 0x37；回 0x33 则是未解锁直接访问受保护服务。对策：Diagnostic Configuration 里指定匹配版本的 DLL，先用测试 DLL 验证 0x27 解锁成功再发 0x2E/0x31；遇 0x36/0x37 等延时到期或复位后重试。**
 4. **现象：同一份 ODX 在 A 工具正常、B 工具解析报错。原因：ODX 2.0 与 2.2 schema 差异，或导出时带了 Vector 专有扩展。对策：导出时选目标工具支持的版本，交付版去专有扩展；工具侧升级 ODX 支持包。**
 5. **现象：19 读出的 DTC 内容与 Dem 预期对不上。原因：描述文件 DTC 表与 Dem 事件配置版本错位（固件改了 DTC 码，描述没跟）。对策：以 Dem 导出表为准刷新 CANdela 的 DTC 段，三件套同版本发版。**
-6. **现象：一条 0x10 03 发出去全网 ECU 行为大乱。原因：误用功能寻址（0x7DF）发会话/安全服务，全网同时进编程会话。对策：测试默认物理寻址（节点真实 ID）；功能寻址只用于明确的全网广播场景（如 10 01、3E 80）。**
+6. **现象：一条 `0x10 03`（或 `0x10 02`）发出去全网 ECU 行为大乱。原因：误用功能寻址（0x7DF）发会话/安全服务——`0x10 03` 会让全网同时进入扩展诊断会话（`extendedDiagnosticSession`），而若错发 `0x10 02` 更会让全网同时跳进编程会话（`programmingSession`）。对策：测试默认物理寻址（节点真实 ID）；功能寻址只用于明确的全网广播场景（如 `10 01`、`3E 80`）。**
 
 ## 面试高频题
 
@@ -127,8 +106,8 @@ CAPE <--> ECU
 **Q3：怎么保证描述文件和 ECU 侧 Dcm/Dem 配置一致？**
 答：流程上把描述文件当代码管：Dcm/Dem 配置变更（增删 DID/DTC、改会话安全）的同一张变更单里必须包含描述文件更新与导出；版本号与固件版本绑定入库；CI 或评审时用 Dem/Dcm 导出表与描述文件做 diff。测试前先核对三者版本三件套。
 
-**Q4：0x27 安全访问在工具侧怎么配？收到 0x33 怎么排？**
-答：工具侧要指定 seed&key DLL（实现 OEM 的密钥算法），Security 面板发送 27 01 取 seed、DLL 算 key 后自动发 27 02。回 0x33 的排查顺序：DLL 是否配置且版本正确 → 安全等级是否与描述文件/Dcm 一致 → 尝试次数是否超限（超限要等延时或复位重试）→ 会话是否满足前置。详见 [安全访问](../../../06-诊断与标定/1-L1基础/UDS协议/SID27-安全访问.md)。
+**Q4：0x27 安全访问在工具侧怎么配？收到 NRC 0x35/0x36/0x37 与 0x33 分别怎么排？**
+答：工具侧要指定 seed&key DLL（实现 OEM 的密钥算法），Security 面板发送 `27 01` 取 seed、DLL 算 key 后自动发 `27 02`。按 ISO 14229-1 区分 NRC：`0x27` 发 Key 失败回 **NRC `0x35`（`invalidKey`）**，依次查 DLL 是否配置、算法版本是否匹配、安全等级是否与描述文件/Dcm 一致；连续输错超限回 **NRC `0x36`（`exceededNumberOfAttempts`）**，冷却延时未到再试回 **NRC `0x37`（`requiredTimeDelayNotExpired`）**，需等延时到期或复位后重试；而 **NRC `0x33`（`securityAccessDenied`）** 是未解锁状态下访问受保护服务（如 `0x2E`/`0x31`）时返回，需确认已切到前置会话并完成 `0x27` 解锁。详见 [安全访问](../../../06-诊断与标定/1-L1基础/UDS协议/SID27-安全访问.md)。
 
 ## 延伸
 

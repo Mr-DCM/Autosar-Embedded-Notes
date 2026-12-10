@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="475" viewBox="0 0 1080 475">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1080" height="475" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="540" y="34" text-anchor="middle" class="title">AUTOSAR 多核启动卡死 / 看门狗复位：三阶排障决策树</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle">先挂调试器同时停全核看三核 PC 落点 → 再查核间握手标志与内存屏障 → 最后测量启动耗时与 WDG 超时</text>
+
+  <!-- Main Panel -->
+  <rect x="24" y="70" width="1032" height="332" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- Top Symptom Root -->
+  <rect x="330" y="84" width="420" height="38" rx="10" ry="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.6"/>
+  <text x="540" y="108" text-anchor="middle" class="label-red" style="font-size:13px;">故障现象：多核启动卡死 / 反复看门狗复位 / 从核不工作</text>
+
+  <!-- Fan-out to 3 Main Stages -->
+  <line x1="540" y1="122" x2="540" y2="140" stroke="#D9534F" stroke-width="2.0"/>
+  <line x1="252" y1="140" x2="884" y2="140" stroke="#D9534F" stroke-width="2.0"/>
+  <line x1="252" y1="140" x2="252" y2="158" stroke="#D9534F" stroke-width="1.8" marker-end="url(#arr-red)"/>
+  <line x1="628" y1="140" x2="628" y2="158" stroke="#D9534F" stroke-width="1.8" marker-end="url(#arr-red)"/>
+  <line x1="884" y1="140" x2="884" y2="158" stroke="#D9534F" stroke-width="1.8" marker-end="url(#arr-red)"/>
+
+  <!-- Column 1 (Wide): Step 1 - Check All 3 Cores PC -->
+  <rect x="44" y="164" width="436" height="222" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <rect x="64" y="174" width="396" height="24" rx="12" ry="12" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.1"/>
+  <text x="262" y="190" text-anchor="middle" class="label-blue">① 挂调试器停全核，同时查看三核 PC 落点</text>
+
+  <!-- Sub-case 1A -->
+  <rect x="60" y="208" width="404" height="50" rx="8" ry="8" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.2"/>
+  <text x="74" y="227" class="label-orange">从核停在硬件等待态（未释放）</text>
+  <text x="74" y="246" class="small">→ 主核 StartCore 未执行或返回失败 → 回查主核早期初始化与返回值</text>
+
+  <!-- Sub-case 1B -->
+  <rect x="60" y="266" width="404" height="50" rx="8" ry="8" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.2"/>
+  <text x="74" y="285" class="label-purple">从核停在入口早期 / 触发 Bus Trap</text>
+  <text x="74" y="304" class="small">→ 访问了主核未就绪的共享外设 → 查外设归属，剥离共享初始化</text>
+
+  <!-- Sub-case 1C -->
+  <rect x="60" y="324" width="404" height="50" rx="8" ry="8" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="74" y="343" class="label-blue">主核停在 EcuM_Init / 启动代码</text>
+  <text x="74" y="362" class="small">→ 属单核启动故障（时钟/PLL/RAM/驱动报错），先按单核主线排查</text>
+
+  <!-- Column 2: Step 2 - Handshake Ready Flag -->
+  <rect x="502" y="164" width="252" height="222" rx="12" ry="12" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <rect x="518" y="174" width="220" height="24" rx="12" ry="12" fill="#FFFFFF" stroke="#BF9000" stroke-width="1.1"/>
+  <text x="628" y="190" text-anchor="middle" class="label-yellow">② 从核已跑，但业务卡死</text>
+
+  <rect x="518" y="210" width="220" height="164" rx="8" ry="8" fill="#FFFFFF" stroke="#BF9000" stroke-width="1.1"/>
+  <text x="628" y="232" text-anchor="middle" class="label-orange">核查 StartOS 同步与握手标志</text>
+  <text x="530" y="256" class="small">• StartOS SyncPoint 1/2 有核未到达</text>
+  <text x="530" y="278" class="small">• StartupTwo 握手 ready 标志未置位</text>
+  <text x="530" y="300" class="small">• 共享标志漏加 volatile / 内存屏障</text>
+  <text x="530" y="322" class="small">• 标志未放共享非缓存 RAM（被缓存）</text>
+  <text x="530" y="354" class="small-muted">对策：放共享非缓存段 + 屏障 + 超时</text>
+
+  <!-- Column 3: Step 3 - Watchdog Reset -->
+  <rect x="776" y="164" width="260" height="222" rx="12" ry="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <rect x="792" y="174" width="228" height="24" rx="12" ry="12" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.1"/>
+  <text x="906" y="190" text-anchor="middle" class="label-green">③ 跑起来后又周期复位</text>
+
+  <rect x="792" y="210" width="228" height="164" rx="8" ry="8" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.1"/>
+  <text x="906" y="232" text-anchor="middle" class="label-green">核查看门狗（WDG）与超时</text>
+  <text x="804" y="256" class="small">• 用 trace 量上电 → 各核 StartOS</text>
+  <text x="804" y="278" class="small">• 某核初始化过长（如 NvM 全量读）</text>
+  <text x="804" y="300" class="small">• 安全看门狗 / CPU 看门狗未及时喂</text>
+  <text x="804" y="322" class="small">• 核间死等触发超时复位</text>
+  <text x="804" y="354" class="small-muted">对策：精简从核入口，延迟非关键读</text>
+
+  <!-- Bottom Rule Bar -->
+  <rect x="24" y="416" width="1032" height="44" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="435" text-anchor="middle" class="label-blue">记住规范底线：AUTOSAR OS StartOS() 内建两道全核同步屏障（SWS_Os_00580 / 00579），缺一核即全员卡死等待</text>
+  <text x="540" y="451" text-anchor="middle" class="small-muted">从核入口严禁调用 StartCore 或重复初始化全局共享外设；下电时务必由主核发起 ShutdownAllCores 防 NvM 写半截掉电</text>
+</svg>

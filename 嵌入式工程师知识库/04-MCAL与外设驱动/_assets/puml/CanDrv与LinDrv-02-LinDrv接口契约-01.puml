@@ -1,0 +1,21 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title LinIf → LinDrv 发一帧 A2M：帧头发起 + 状态/数据取回
+autonumber
+
+participant "调度表\n(LinIf)" as LIF <<purple>>
+participant "LinDrv (MCAL)" as DRV <<orange>>
+participant "LIN 硬件" as HW <<green>>
+participant "从机节点" as SLV <<yellow>>
+
+== 调度表走到当前帧槽（Master 模式） ==
+LIF -> DRV : Lin_SendFrame(Channel, &PduInfo)
+DRV -> HW : 发送 Break + Sync + PID（帧头）
+HW -> SLV : 帧头上线
+SLV --> HW : 返回响应段（数据 + Checksum）
+
+== 响应收集（主站典型轮询取回；从站走中断回调） ==
+LIF -> DRV : Lin_GetStatus(Channel, &SduPtr)
+DRV --> LIF : 返回 LIN_RX_OK + 响应数据指针
+note over LIF, DRV : 注：Slave 模式下 LinDrv 才通过中断回调\nLinIf_HeaderIndication / LinIf_RxIndication
+@enduml

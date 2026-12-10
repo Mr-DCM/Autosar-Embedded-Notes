@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="900" viewBox="0 0 1500 900" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#5A6B84"/></marker></defs>
+<rect x="0" y="0" width="1500" height="900" fill="#FFFFFF"/>
+<text x="750" y="28" text-anchor="middle" font-size="24" font-weight="bold" fill="#1F3A5F">典型 ECU 硬件框图（抽象示例：供电 · 唤醒 · 休眠）</text>
+<rect x="70" y="120" width="240" height="78" rx="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+<text x="190" y="150" text-anchor="middle" font-size="18" font-weight="bold" fill="#8A6100">KL30 常电</text>
+<text x="190" y="179" text-anchor="middle" font-size="16" fill="#7A5A10">蓄电池 +12V（不休眠）</text>
+<rect x="70" y="320" width="240" height="78" rx="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+<text x="190" y="350" text-anchor="middle" font-size="18" font-weight="bold" fill="#8A6100">KL15</text>
+<text x="190" y="379" text-anchor="middle" font-size="16" fill="#7A5A10">本地唤醒源（点火信号）</text>
+<rect x="400" y="110" width="350" height="190" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+<text x="575" y="169" text-anchor="middle" font-size="18" font-weight="bold" fill="#B3541E">CAN 收发器（示例 TJA1145）</text>
+<text x="575" y="198" text-anchor="middle" font-size="14" fill="#7A4A22">KL30 常供电：SBC / MCU 断电时仍监听总线</text>
+<text x="575" y="225" text-anchor="middle" font-size="13" fill="#7A4A22">Sleep 检测总线扰动 → 切 Standby，拉高 INH</text>
+<text x="575" y="252" text-anchor="middle" font-size="15" fill="#7A4A22">三种模式：Normal / Standby / Sleep</text>
+<rect x="400" y="400" width="350" height="100" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+<text x="575" y="441" text-anchor="middle" font-size="18" font-weight="bold" fill="#2F4B6E">开关电源电路（抽象示意）</text>
+<text x="575" y="470" text-anchor="middle" font-size="16" fill="#41546E">受 INH 控制通断：INH 高 → 输出 12V</text>
+<rect x="910" y="300" width="380" height="200" rx="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+<text x="1100" y="364" text-anchor="middle" font-size="18" font-weight="bold" fill="#5B3E96">SBC（示例 TLF35584）</text>
+<text x="1100" y="393" text-anchor="middle" font-size="14" fill="#52416E">③ ENA 被拉高（上升沿）→ 上电并切到 INIT 模式</text>
+<text x="1100" y="420" text-anchor="middle" font-size="16" fill="#52416E">④ 使能 QUC 输出（3V3）给 MCU</text>
+<text x="1100" y="447" text-anchor="middle" font-size="16" fill="#52416E">休眠指令经 SPI 下发后切换到 Standby</text>
+<rect x="910" y="580" width="380" height="170" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+<text x="1100" y="629" text-anchor="middle" font-size="18" font-weight="bold" fill="#3F6F35">MCU（示例 TC377）</text>
+<text x="1100" y="658" text-anchor="middle" font-size="16" fill="#4A6B3F">⑤ QUC 3V3 供电，上电运行</text>
+<text x="1100" y="685" text-anchor="middle" font-size="15" fill="#4A6B3F">检测是否存在有效唤醒源（CAN 唤醒 / KL15）</text>
+<text x="1100" y="712" text-anchor="middle" font-size="16" fill="#4A6B3F">SPI：控制收发器模式 / 向 SBC 发休眠指令</text>
+<rect x="60" y="770" width="1380" height="96" rx="10" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.5"/>
+<text x="76" y="796" font-size="18" font-weight="bold" fill="#4A5A72">休眠方向（MCU 检测不到有效唤醒源 → 延时等待后走下电流程）</text>
+<text x="84" y="826" text-anchor="start" font-size="16" fill="#3D4E66">① CAN 收发器：Normal → Standby（最后在 EcuM_AL_SwitchOff 接口中由 Standby → Sleep，INH 拉低）    ② SBC：Normal → Standby，关闭 QUC → MCU 断电，全车静默</text>
+<polyline points="310,159 400,159" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="316" y="150" text-anchor="start" font-size="16" fill="#3D4E66">常供电</text>
+<polyline points="575,300 575,400" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="591" y="336" text-anchor="start" font-size="16" fill="#3D4E66">① INH 拉高</text>
+<polyline points="750,260 820,260 820,318 910,318" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="756" y="250" text-anchor="start" font-size="16" fill="#3D4E66">③ 拉高 ENA（上升沿）</text>
+<polyline points="750,445 910,445" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="758" y="436" text-anchor="start" font-size="16" fill="#3D4E66">② 12V 供电</text>
+<polyline points="1100,500 1100,580" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="1116" y="546" text-anchor="start" font-size="16" fill="#3D4E66">④ QUC 3V3</text>
+<polyline points="310,359 850,359 850,340 910,340" fill="none" stroke="#BF9000" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ah)"/>
+<text x="362" y="344" text-anchor="start" font-size="16" fill="#3D4E66">本地唤醒（拉高 ENA）</text>
+<polyline points="910,645 350,645 350,240 400,240" fill="none" stroke="#5A6B84" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ah)" marker-start="url(#ah)"/>
+<text x="560" y="668" text-anchor="middle" font-size="16" fill="#3D4E66">SPI：Normal→Standby→Sleep（下电流程）</text>
+<polyline points="1290,580 1290,500" fill="none" stroke="#5A6B84" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ah)" marker-start="url(#ah)"/>
+<text x="1306" y="546" text-anchor="start" font-size="16" fill="#3D4E66">SPI 休眠指令</text>
+</svg>

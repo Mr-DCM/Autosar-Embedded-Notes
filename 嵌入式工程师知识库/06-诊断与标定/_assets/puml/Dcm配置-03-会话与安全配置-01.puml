@@ -1,0 +1,26 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title Dcm 会话 / 安全状态与 S3Server 定时器总览
+state "默认会话 0x01\n锁 0（未解锁）" as DSS <<blue>> {
+  state "locked\n安全访问未解锁" as L0
+}
+state "扩展会话 0x03" as EXT <<green>>
+state "编程会话 0x02" as PRG <<orange>>
+
+[*] --> DSS : 上电
+DSS --> EXT : 10 03
+EXT --> PRG : 10 02（刷写前）
+PRG --> DSS : 10 01 或 S3Server 超时
+EXT --> DSS : 10 01 或 S3Server 超时
+note right of EXT
+  进入即从锁 0 起步
+  27 01/02 通过 → 锁 1
+  27 03/04 通过 → 锁 2
+  切换会话 → 跌回锁 0
+end note
+note right of DSS
+  默认会话不受 S3 超时影响
+  常驻诊断（19/22 读类常开）
+  多数 Bootloader 禁 10 02 直切 10 03
+end note
+@enduml

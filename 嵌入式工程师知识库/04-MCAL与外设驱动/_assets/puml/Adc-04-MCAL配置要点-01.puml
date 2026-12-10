@@ -1,0 +1,19 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 流式组（循环模式）读写协作时序
+autonumber
+
+participant "触发链\n(BCTU/EVADC)" as TRG <<green>>
+participant "流式缓冲\n(深度 N, 环形)" as BUF <<orange>>
+participant "组通知" as IRQ <<purple>>
+participant "消费任务" as APP <<blue>>
+
+loop 每次触发
+  TRG -> BUF : 一批结果写入（写指针++）
+end
+BUF -> IRQ : 达到配置的批间通知点（组完成事件）
+IRQ -> APP : 通知：可消费
+APP -> APP : Adc_GetStreamLastPointer\n定位最新完整窗口
+APP -> BUF : 读走窗口数据
+note over APP, BUF : 读旧窗口可能被覆盖(环形特性)：\n按事件读 + 深度按最坏延迟设计
+@enduml

@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="460" viewBox="0 0 1060 460">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1060" height="460" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="530" y="34" text-anchor="middle" class="title">抛负载（Load Dump）产生机理与 Pulse 5a / 5b 电压浪涌波形对比</text>
+  <text x="530" y="54" text-anchor="middle" class="subtitle">行车中断开蓄电池瞬间，发电机励磁电感储能 W_f 无处泄放 → 经整流桥涌入全车 12 V 电网，产生 J 级百 ms 指数浪涌</text>
+
+  <!-- Left Panel: Physical Mechanism -->
+  <rect x="24" y="72" width="388" height="306" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="86" width="234" height="24" rx="12" ry="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.2"/>
+  <text x="157" y="102" text-anchor="middle" class="label-orange">① 断电池瞬间能量泄放机理</text>
+
+  <rect x="40" y="120" width="356" height="242" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- Alternator box -->
+  <rect x="56" y="136" width="136" height="62" rx="8" ry="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+  <text x="124" y="158" text-anchor="middle" class="label-orange">发电机 + 整流桥</text>
+  <text x="124" y="176" text-anchor="middle" class="small">励磁绕组储能 W_f</text>
+  <text x="124" y="191" text-anchor="middle" class="small-muted">内阻 R_i ≈ 0.5~4 Ω</text>
+
+  <!-- Surge arrow to ECU -->
+  <line x1="192" y1="167" x2="254" y2="167" stroke="#D9534F" stroke-width="2.6" marker-end="url(#arr-red)"/>
+  <circle cx="222" cy="167" r="4" fill="#D9534F"/>
+  <text x="223" y="156" text-anchor="middle" class="label-red" style="font-size:10.5px;">涌入电网!</text>
+
+  <!-- ECU box -->
+  <rect x="260" y="136" width="122" height="62" rx="8" ry="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <text x="321" y="160" text-anchor="middle" class="label-blue">全车 ECU</text>
+  <text x="321" y="178" text-anchor="middle" class="small">承受高压冲击</text>
+  <text x="321" y="192" text-anchor="middle" class="small-muted">需 TVS 钳位吸收</text>
+
+  <!-- Disconnected Battery Branch -->
+  <line x1="222" y1="167" x2="222" y2="218" stroke="#5A6B84" stroke-width="2.0"/>
+  <!-- Red X break symbol -->
+  <line x1="210" y1="218" x2="234" y2="242" stroke="#D9534F" stroke-width="3.0"/>
+  <line x1="234" y1="218" x2="210" y2="242" stroke="#D9534F" stroke-width="3.0"/>
+  <text x="292" y="234" text-anchor="middle" class="label-red" style="font-size:11px;">行车中意外断开!</text>
+  <line x1="222" y1="242" x2="222" y2="262" stroke="#94A3B8" stroke-width="2.0" stroke-dasharray="3,2"/>
+
+  <!-- Battery Box -->
+  <rect x="132" y="262" width="180" height="44" rx="8" ry="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4" stroke-dasharray="4,2"/>
+  <text x="222" y="281" text-anchor="middle" class="label-green">12 V 蓄电池（已脱开）</text>
+  <text x="222" y="297" text-anchor="middle" class="small-muted">在位时是大电容/钳位池，稳在 ~14 V</text>
+
+  <!-- Key hazard text inside white box -->
+  <rect x="54" y="316" width="328" height="36" rx="6" ry="6" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.1"/>
+  <text x="218" y="332" text-anchor="middle" class="label-red" style="font-size:10.5px;">核心威胁：高能量（数十 J）× 长脉宽（40~400 ms）</text>
+  <text x="218" y="346" text-anchor="middle" class="small-muted" style="font-size:9.5px;">普通小功率信号 TVS 瞬间烧毁，须用专用抛负载 TVS</text>
+
+  <!-- Right Panel: Surge Voltage Waveform -->
+  <rect x="428" y="72" width="608" height="306" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="444" y="86" width="360" height="24" rx="12" ry="12" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.2"/>
+  <text x="624" y="102" text-anchor="middle" class="label-red">② ISO 16750-2 抛负载浪涌波形（Pulse 5a vs 5b）</text>
+
+  <rect x="444" y="120" width="576" height="242" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- Axes -->
+  <line x1="504" y1="330" x2="996" y2="330" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <line x1="504" y1="330" x2="504" y2="138" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text x="488" y="144" text-anchor="middle" class="label-blue" style="font-size:11px;">V(t)</text>
+  <text x="984" y="348" text-anchor="middle" class="label-blue" style="font-size:11px;">时间 t</text>
+
+  <!-- Grid dashed voltage levels -->
+  <line x1="504" y1="298" x2="984" y2="298" stroke="#CBD5E1" stroke-width="1.1" stroke-dasharray="4,3"/>
+  <text x="498" y="302" text-anchor="end" class="small" style="font-size:10px;">14 V</text>
+
+  <line x1="504" y1="246" x2="984" y2="246" stroke="#5B9A4D" stroke-width="1.2" stroke-dasharray="5,3"/>
+  <text x="498" y="250" text-anchor="end" class="label-green" style="font-size:10px;">~35 V</text>
+
+  <line x1="504" y1="166" x2="984" y2="166" stroke="#D9534F" stroke-width="1.1" stroke-dasharray="4,3"/>
+  <text x="498" y="170" text-anchor="end" class="label-red" style="font-size:10px;">65~100 V</text>
+
+  <!-- Vertical disconnect line at x=604 -->
+  <line x1="604" y1="148" x2="604" y2="330" stroke="#D9534F" stroke-width="1.3" stroke-dasharray="3,3"/>
+  <text x="604" y="346" text-anchor="middle" class="label-red" style="font-size:10.5px;">t₀ 断开蓄电池</text>
+
+  <!-- Unsuppressed Pulse 5a Area Fill -->
+  <path d="M 604,298 L 622,166 Q 690,174 776,226 T 968,298 L 604,298 Z" fill="#FCEAEA" fill-opacity="0.55"/>
+  <!-- Unsuppressed Pulse 5a Curve -->
+  <path d="M 508,298 L 604,298 L 622,166 Q 690,174 776,226 T 968,298 L 986,298"
+        fill="none" stroke="#D9534F" stroke-width="2.6" stroke-linejoin="round"/>
+
+  <!-- Clamped Pulse 5b Curve (Green) -->
+  <path d="M 508,298 L 604,298 L 614,246 L 800,246 Q 868,266 968,298"
+        fill="none" stroke="#3F6F35" stroke-width="2.6" stroke-linejoin="round"/>
+
+  <!-- Callouts on Plot -->
+  <rect x="646" y="132" width="186" height="36" rx="6" ry="6" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.2"/>
+  <text x="739" y="148" text-anchor="middle" class="label-red" style="font-size:10.5px;">Pulse 5a（未抑制抛负载）</text>
+  <text x="739" y="162" text-anchor="middle" class="small-muted" style="font-size:9.5px;">峰值 60~100 V+，指数衰减 40~400 ms</text>
+
+  <rect x="756" y="196" width="236" height="36" rx="6" ry="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="874" y="212" text-anchor="middle" class="label-green" style="font-size:10.5px;">Pulse 5b（中央抑制 / TVS 钳位后）</text>
+  <text x="874" y="226" text-anchor="middle" class="small-muted" style="font-size:9.5px;">钳位至 Us* ≈ 35 V，处于后级 DCDC 耐压内</text>
+
+  <!-- Normal baseline tag -->
+  <text x="554" y="288" text-anchor="middle" class="small-muted" style="font-size:10px;">常态 12~14 V</text>
+
+  <!-- td duration arrow -->
+  <line x1="622" y1="276" x2="860" y2="276" stroke="#5A6B84" stroke-width="1.4" marker-end="url(#arr-slate)"/>
+  <text x="740" y="271" text-anchor="middle" class="small" style="font-size:10px;">持续时间 t_d（几十 ~ 几百 ms）</text>
+
+  <!-- Bottom Summary Bar -->
+  <rect x="24" y="394" width="1012" height="50" rx="10" ry="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.3"/>
+  <text x="530" y="415" text-anchor="middle" class="label-yellow">标准演进提示：ISO 7637-2:2011 已将 Pulse 4（冷启跌落）与 Pulse 5a/5b（抛负载）移入 ISO 16750-2，实测前须同时核对两份标准</text>
+  <text x="530" y="433" text-anchor="middle" class="small">设计配合：若整车发电机内置中央抑制（按 5b 考核），ECU 前端压力略降；若按 5a 考核，ECU 必须独立配置抛负载级大功率 TVS（典型 1500~5000 W 级）</text>
+</svg>

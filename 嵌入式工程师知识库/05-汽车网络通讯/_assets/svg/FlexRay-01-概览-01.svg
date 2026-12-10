@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="540" viewBox="0 0 1080 540">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4A78B8"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1080" height="540" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="540" y="34" text-anchor="middle" class="title">FlexRay 通信周期的组成（一个 Cycle 的“节目单”）与双通道机制</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle">典型周期 1 ~ 5 ms · 静态段 TDMA 保确定性 + 动态段 FTDMA 兼顾事件数据 · 双通道 A/B 各 10 Mbps</text>
+
+  <!-- Top Panel: Communication Cycle Timeline -->
+  <rect x="24" y="70" width="1032" height="278" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="82" width="380" height="24" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="230" y="98" text-anchor="middle" class="label-blue">① 单个通信周期 Communication Cycle（周期计数 0 ~ 63 循环）</text>
+
+  <!-- Cycle Span Measurement Line -->
+  <line x1="46" y1="118" x2="1034" y2="118" stroke="#5A6B84" stroke-width="1.4" marker-start="url(#arr-slate)" marker-end="url(#arr-slate)"/>
+  <rect x="442" y="108" width="196" height="20" rx="10" ry="10" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.1"/>
+  <text x="540" y="122" text-anchor="middle" class="small" style="font-weight:700; fill:#1F3A5F;">1 个通信周期（典型 1 ~ 5 ms）</text>
+
+  <!-- Segment 1: Static Segment (Blue, x=42..516, w=474) -->
+  <rect x="42" y="136" width="474" height="148" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.7"/>
+  <text x="279" y="158" text-anchor="middle" class="label-blue">静态段 Static Segment（TDMA · 槽位与属主配置期定死）</text>
+
+  <!-- Equal-width Static Slots -->
+  <rect x="54" y="170" width="122" height="62" rx="8" ry="8" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.3"/>
+  <text x="115" y="189" text-anchor="middle" class="label-blue" style="font-size:11.5px;">Slot 1</text>
+  <text x="115" y="206" text-anchor="middle" class="small">底盘域控</text>
+  <text x="115" y="222" text-anchor="middle" class="small-muted">倍率 1/2/4 复用</text>
+
+  <rect x="184" y="170" width="102" height="62" rx="8" ry="8" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.3"/>
+  <text x="235" y="189" text-anchor="middle" class="label-blue" style="font-size:11.5px;">Slot 2</text>
+  <text x="235" y="206" text-anchor="middle" class="small">转向 ECU</text>
+  <text x="235" y="222" text-anchor="middle" class="small-muted">固定等宽槽</text>
+
+  <rect x="294" y="170" width="102" height="62" rx="8" ry="8" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.3"/>
+  <text x="345" y="189" text-anchor="middle" class="label-blue" style="font-size:11.5px;">Slot 3</text>
+  <text x="345" y="206" text-anchor="middle" class="small">制动 ECU</text>
+  <text x="345" y="222" text-anchor="middle" class="small-muted">固定等宽槽</text>
+
+  <rect x="404" y="170" width="100" height="62" rx="8" ry="8" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <text x="454" y="189" text-anchor="middle" class="label-blue" style="font-size:11.5px;">Slot 4 ... N</text>
+  <text x="454" y="206" text-anchor="middle" class="small">其余节点</text>
+  <text x="454" y="222" text-anchor="middle" class="small-muted">准点发言</text>
+
+  <rect x="54" y="242" width="450" height="30" rx="6" ry="6" fill="#DCE8F8" stroke="#7A96BC" stroke-width="1.0"/>
+  <text x="279" y="261" text-anchor="middle" class="small" style="font-weight:700; fill:#2F4B6E;">保障型控制数据（线控转向/制动）：延迟上界可精确计算，绝不“总线忙”</text>
+
+  <!-- Segment 2: Dynamic Segment (Orange, x=528..770, w=242) -->
+  <rect x="528" y="136" width="242" height="148" rx="12" ry="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.7"/>
+  <text x="649" y="158" text-anchor="middle" class="label-orange">动态段 Dynamic Segment</text>
+  <text x="649" y="174" text-anchor="middle" class="small-muted">FTDMA：mini-slot 竞争，槽号小优先</text>
+
+  <!-- Mini-slot boxes -->
+  <rect x="542" y="184" width="66" height="48" rx="6" ry="6" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.3"/>
+  <text x="575" y="204" text-anchor="middle" class="label-orange" style="font-size:10.5px;">Mini-1</text>
+  <text x="575" y="221" text-anchor="middle" class="small-muted">事件帧</text>
+
+  <rect x="614" y="184" width="76" height="48" rx="6" ry="6" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.3"/>
+  <text x="652" y="204" text-anchor="middle" class="label-orange" style="font-size:10.5px;">Mini-2</text>
+  <text x="652" y="221" text-anchor="middle" class="small-muted">诊断/标定</text>
+
+  <rect x="696" y="184" width="60" height="48" rx="6" ry="6" fill="#FFF9F2" stroke="#E07B39" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <text x="726" y="204" text-anchor="middle" class="small-muted">未用</text>
+  <text x="726" y="221" text-anchor="middle" class="small-muted">留空闲</text>
+
+  <rect x="540" y="242" width="218" height="30" rx="6" ry="6" fill="#FCE2CA" stroke="#E07B39" stroke-width="1.0"/>
+  <text x="649" y="261" text-anchor="middle" class="small" style="font-weight:700; fill:#B3541E;">事件/非关键数据按需发送</text>
+
+  <!-- Segment 3: Symbol Window (Purple, x=782..902, w=120) -->
+  <rect x="782" y="136" width="120" height="148" rx="12" ry="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.7"/>
+  <text x="842" y="158" text-anchor="middle" class="label-purple">符号窗</text>
+  <text x="842" y="174" text-anchor="middle" class="small-muted">Symbol Window</text>
+
+  <rect x="794" y="186" width="96" height="86" rx="8" ry="8" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.2"/>
+  <text x="842" y="208" text-anchor="middle" class="small" style="font-weight:700; fill:#5B3E96;">可选段</text>
+  <text x="842" y="227" text-anchor="middle" class="small">收发特定符号</text>
+  <text x="842" y="245" text-anchor="middle" class="small-muted">冷启动 / 唤醒</text>
+  <text x="842" y="262" text-anchor="middle" class="small-muted">媒体访问测试</text>
+
+  <!-- Segment 4: NIT (Green, x=914..1038, w=124) -->
+  <rect x="914" y="136" width="124" height="148" rx="12" ry="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.7"/>
+  <text x="976" y="158" text-anchor="middle" class="label-green">网络空闲 NIT</text>
+  <text x="976" y="174" text-anchor="middle" class="small-muted">Network Idle Time</text>
+
+  <rect x="926" y="186" width="100" height="86" rx="8" ry="8" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="976" y="208" text-anchor="middle" class="small" style="font-weight:700; fill:#3F6F35;">全网对表</text>
+  <text x="976" y="227" text-anchor="middle" class="small">时钟偏移校正</text>
+  <text x="976" y="245" text-anchor="middle" class="small-muted">频率/相位补偿</text>
+  <text x="976" y="262" text-anchor="middle" class="small-muted">对齐下一周期</text>
+
+  <!-- Loop-back bar showing Cycle progression -->
+  <path d="M 976 284 L 976 318 L 116 318 L 116 288" fill="none" stroke="#4A78B8" stroke-width="1.7" marker-end="url(#arr-blue)"/>
+  <rect x="334" y="306" width="412" height="24" rx="12" ry="12" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="322" text-anchor="middle" class="small" style="font-weight:700; fill:#2F4B6E;">NIT 校正完毕 → 准时切入下一周期（Cycle n+1），≥2 个冷启动节点牵头同步</text>
+
+  <!-- Bottom Left Card: Dual-Channel A/B Topology & Usage -->
+  <rect x="24" y="364" width="528" height="156" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="376" width="332" height="24" rx="12" ry="12" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
+  <text x="206" y="392" text-anchor="middle" class="label-yellow">② 双通道 A / B（各 10 Mbps · 按槽位静态配置）</text>
+
+  <rect x="40" y="412" width="242" height="92" rx="10" ry="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+  <text x="161" y="432" text-anchor="middle" class="label-green">冗余模式（A / B 同发同一帧）</text>
+  <text x="161" y="452" text-anchor="middle" class="small">关键安全帧（线控转向/制动）</text>
+  <text x="161" y="470" text-anchor="middle" class="small">单通道断线/故障仍不断链</text>
+  <text x="161" y="490" text-anchor="middle" class="small-muted">双绞×2 · 硬件级容错</text>
+
+  <rect x="294" y="412" width="242" height="92" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+  <text x="415" y="432" text-anchor="middle" class="label-blue">分载模式（A / B 发不同帧）</text>
+  <text x="415" y="452" text-anchor="middle" class="small">非关键大流量数据各自占道</text>
+  <text x="415" y="470" text-anchor="middle" class="small">等效总带宽翻倍至 20 Mbps</text>
+  <text x="415" y="490" text-anchor="middle" class="small-muted">同网可混合配置，运行期不可改</text>
+
+  <!-- Bottom Right Card: Evolution & Tradeoff -->
+  <rect x="568" y="364" width="488" height="156" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="584" y="376" width="336" height="24" rx="12" ry="12" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.2"/>
+  <text x="752" y="392" text-anchor="middle" class="label-red">③ 为什么新平台多改用“以太网 TSN + CAN FD”</text>
+
+  <rect x="584" y="412" width="456" height="92" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="598" y="434" class="small"><tspan style="font-weight:700; fill:#A12F2B;">• 弱灵活性：</tspan>改一个静态槽牵动全网重配，变更代价高</text>
+  <text x="598" y="456" class="small"><tspan style="font-weight:700; fill:#B3541E;">• 带宽受限：</tspan>10 Mbps 难敌 100/1000BASE-T1 以太网</text>
+  <text x="598" y="478" class="small"><tspan style="font-weight:700; fill:#2F4B6E;">• 替代成熟：</tspan>TSN 承接“节目单”确定性 + CAN FD 高性价比</text>
+  <text x="598" y="497" class="small-muted">现状：存量高端底盘维护（FrIf/FrDrv），新架构极少新增</text>
+</svg>

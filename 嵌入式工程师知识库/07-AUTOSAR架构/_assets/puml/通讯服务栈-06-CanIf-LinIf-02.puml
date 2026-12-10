@@ -1,0 +1,27 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 发送流 + Tx Confirmation 链（三段式）
+autonumber
+participant "Com" as COM <<green>>
+participant PduR <<yellow>>
+participant CanIf <<blue>>
+participant CanDrv <<purple>>
+
+== 发送 ==
+COM -> PduR : PduR_ComTransmit
+PduR -> CanIf : CanIf_Transmit(CanTxPduId, PduInfo)
+CanIf -> CanIf : 查 CanIfTxPduCfg\nCanTxPduId→Hth+CanId+DLC
+CanIf -> CanDrv : Can_Write(Hth, PduInfo)
+alt 邮箱空闲
+  CanDrv --> CanIf : E_OK（拷入硬件对象，记录 swPduHandle）
+  CanIf --> PduR : E_OK
+else 邮箱满
+  CanDrv --> CanIf : CAN_BUSY（[SWS_Can_00214]）
+  CanIf --> PduR : 开启 TxBuffering 且缓冲有余量→暂存返 E_OK\n未开启或缓冲满→返 E_NOT_OK（上层重试）
+end
+== 确认（发送完成中断）==
+CanDrv -> CanIf : CanIf_TxConfirmation(CanTxPduId)
+CanIf -> CanIf : 查表定位上层确认回调与句柄
+CanIf -> PduR : PduR_CanIfTxConfirmation(TxPduId, E_OK)
+PduR -> COM : Com_TxConfirmation（释放缓冲/重发计数）
+@enduml

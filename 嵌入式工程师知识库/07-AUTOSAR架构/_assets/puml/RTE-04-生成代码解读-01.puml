@@ -1,0 +1,20 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 追一条信号的路径：从宏到 PduR 路由
+start
+:SWC 里找到 Rte_Read / Rte_Write 宏名;
+:打开 Rte_<Cmp>.h 看宏声明\n（端口 + 数据元素名）;
+:跳 Rte.c 找宏定义\n（#define 展开）;
+if (展开指向?) then (本核变量)
+  :同核 S/R 直连\n（查提供方 SWC）;
+elseif (展开含 Com_ReceiveSignal\n/ Com_SendSignal) then (通信栈)
+  :拿 SignalId 查 Com 配置\n→ SignalToPduGroup → I-PDU;
+  :I-PDU 经 PduR 路由表\n→ CanIf / Can 驱动（发送方向）;
+elseif (展开含 IocRead / IocWrite\n或 IocSend / IocReceive) then (跨核)
+  :IOC 通道 → 对方核的 SWC\n（详见 03-IOC）;
+else (其他宏 / BSW 服务)
+  :查对应 BSW/Service 接口\n（如 C/S 调用、模式切换、NvM）;
+endif
+:结论：信号路径 = 宏定义里的函数调用链;
+stop
+@enduml

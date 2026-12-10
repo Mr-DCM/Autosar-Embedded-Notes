@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="510" viewBox="0 0 1080 510">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 13px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 13px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 13px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 13px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 13px; font-weight: 700; fill: #8A6100; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #5A6B84; }
+      .pill { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; font-weight: 700; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1080" height="510" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="540" y="34" text-anchor="middle" class="title">同一工程，三台机床：换编译器到底换了什么</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle">应用与 BSW 源码保持跨编译器可移植，真正切换的是编译器前端、链接脚本语法与最终 ELF/MAP 细节</text>
+
+  <!-- Col 1: Unified Source Input Container -->
+  <rect x="24" y="84" width="218" height="316" rx="14" ry="14" fill="#F7F9FC" stroke="#7A96BC" stroke-width="1.5"/>
+  <rect x="38" y="96" width="190" height="24" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="133" y="112" text-anchor="middle" class="pill" fill="#2F4B6E">统一源码输入（同一工程）</text>
+
+  <rect x="38" y="138" width="190" height="84" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <text x="133" y="166" text-anchor="middle" class="label-blue">手写 C 代码</text>
+  <text x="133" y="188" text-anchor="middle" class="body">标准 C 业务逻辑</text>
+  <text x="133" y="206" text-anchor="middle" class="muted">+ AUTOSAR MemMap 声明</text>
+
+  <rect x="38" y="240" width="190" height="84" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <text x="133" y="268" text-anchor="middle" class="label-blue">BSW 生成代码</text>
+  <text x="133" y="290" text-anchor="middle" class="body">EB tresos / DaVinci 产出</text>
+  <text x="133" y="308" text-anchor="middle" class="muted">Compiler_Cfg.h 隔离差异</text>
+
+  <rect x="38" y="342" width="190" height="44" rx="8" ry="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="133" y="361" text-anchor="middle" class="muted" style="font-weight:700; fill:#2F4B6E;">核心抽象层不变</text>
+  <text x="133" y="377" text-anchor="middle" class="muted">无需为换编译器重写业务</text>
+
+  <!-- Clean Single Trunk -> Vertical Distribution Bus -> 3 Compilers (0 Crossings) -->
+  <line x1="242" y1="242" x2="270" y2="242" stroke="#5A6B84" stroke-width="1.8"/>
+  <path d="M 270 134 L 270 350" fill="none" stroke="#5A6B84" stroke-width="1.8"/>
+  <line x1="270" y1="134" x2="296" y2="134" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <line x1="270" y1="242" x2="296" y2="242" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <line x1="270" y1="350" x2="296" y2="350" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- Col 2: Three Parallel Compiler + Linker Lanes -->
+  <!-- Lane 1: TASKING -->
+  <rect x="304" y="88" width="376" height="92" rx="12" ry="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <text x="322" y="114" class="label-purple" style="font-size:12.5px;">① TASKING（AURIX 主流）</text>
+  <rect x="572" y="99" width="94" height="20" rx="10" ry="10" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.1"/>
+  <text x="619" y="113" text-anchor="middle" class="pill" fill="#5B3E96">.lsl 链接脚本</text>
+  <text x="322" y="140" class="body">· cctc 统一驱动 + ltc 链接器，深度优化 TriCore</text>
+  <text x="322" y="162" class="muted">· 内存布局 / 段分配由 .lsl（Linker Script Language）掌控</text>
+
+  <!-- Lane 2: GHS MULTI -->
+  <rect x="304" y="196" width="376" height="92" rx="12" ry="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="322" y="222" class="label-orange" style="font-size:12.5px;">② GHS MULTI（安全量产常客）</text>
+  <rect x="556" y="207" width="110" height="20" rx="10" ry="10" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.1"/>
+  <text x="611" y="221" text-anchor="middle" class="pill" fill="#B3541E">elxr + .ld 指令</text>
+  <text x="322" y="248" class="body">· 商业闭源编译器，ISO 26262 ASIL-D 认证齐备</text>
+  <text x="322" y="270" class="muted">· 自有链接器 elxr + .ld 指令文件，优化稳健度高</text>
+
+  <!-- Lane 3: GCC -->
+  <rect x="304" y="304" width="376" height="92" rx="12" ry="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="322" y="330" class="label-green" style="font-size:12px;">③ GCC（HighTec / arm-none-eabi）</text>
+  <rect x="576" y="315" width="90" height="20" rx="10" ry="10" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.1"/>
+  <text x="621" y="329" text-anchor="middle" class="pill" fill="#3F6F35">GNU ld 脚本</text>
+  <text x="322" y="356" class="body">· 生态开放、CI 集成友好（HighTec 商业支持 AURIX）</text>
+  <text x="322" y="378" class="muted">· 采用 GNU ld 链接脚本与标准 __attribute__ 扩展</text>
+
+  <!-- Merge Bus: 3 Lanes -> ELF + MAP -->
+  <line x1="680" y1="134" x2="706" y2="134" stroke="#5A6B84" stroke-width="1.8"/>
+  <line x1="680" y1="242" x2="706" y2="242" stroke="#5A6B84" stroke-width="1.8"/>
+  <line x1="680" y1="350" x2="706" y2="350" stroke="#5A6B84" stroke-width="1.8"/>
+  <path d="M 706 134 L 706 350" fill="none" stroke="#5A6B84" stroke-width="1.8"/>
+  <line x1="706" y1="242" x2="728" y2="242" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- Col 3: ELF + MAP -->
+  <rect x="736" y="164" width="132" height="156" rx="12" ry="12" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="802" y="206" text-anchor="middle" class="label-yellow">ELF + MAP</text>
+  <text x="802" y="232" text-anchor="middle" class="body">调试映像与装箱单</text>
+  <text x="802" y="256" text-anchor="middle" class="muted">各家 MAP 排版与</text>
+  <text x="802" y="274" text-anchor="middle" class="muted">DWARF 细节不同</text>
+  <text x="802" y="298" text-anchor="middle" class="muted">（分析脚本需适配）</text>
+
+  <!-- Arrow: ELF + MAP -> HEX/SREC -->
+  <line x1="868" y1="242" x2="922" y2="242" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text x="895" y="230" text-anchor="middle" class="pill" fill="#3F6F35" style="font-size:10.5px;">殊途同归</text>
+
+  <!-- Col 4: HEX / SREC -->
+  <rect x="930" y="176" width="126" height="132" rx="12" ry="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="993" y="218" text-anchor="middle" class="label-green">HEX / SREC</text>
+  <text x="993" y="244" text-anchor="middle" class="body">标准烧录格式</text>
+  <text x="993" y="268" text-anchor="middle" class="muted">刷写与产线工具</text>
+  <text x="993" y="286" text-anchor="middle" class="muted">完全统一无关厂家</text>
+
+  <!-- Bottom Summary Strip -->
+  <rect x="24" y="420" width="1032" height="68" rx="12" ry="12" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <text x="540" y="446" text-anchor="middle" class="label-blue">迁移编译器时的 4 项必查清单（也是唯一需要改动的地方）</text>
+  <text x="540" y="470" text-anchor="middle" class="body">① 链接脚本重写（.lsl ↔ elxr .ld ↔ GNU ld） · ② 编译器扩展宏（MemMap / #pragma / __attribute__） · ③ 启动汇编与中断向量表 · ④ 命令行优化与告警开关</text>
+</svg>

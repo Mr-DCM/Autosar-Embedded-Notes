@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="490" viewBox="0 0 1080 490">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 13px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 13px; font-weight: 700; fill: #3F6F35; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 13px; font-weight: 700; fill: #5B3E96; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 13px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #5A6B84; }
+      .pill { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; font-weight: 700; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1080" height="490" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="540" y="34" text-anchor="middle" class="title">配置 Diff 与 Review：从文本噪音到语义差异</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle">ARXML / .xdm 变更评审切忌裸看 git diff，必须借助工具语义解析或导出报告过滤无关 UUID 与重排噪音</text>
+
+  <!-- Col 1: Input Versions Container -->
+  <rect x="24" y="84" width="212" height="310" rx="14" ry="14" fill="#F7F9FC" stroke="#7A96BC" stroke-width="1.5"/>
+  <rect x="40" y="96" width="180" height="24" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="130" y="112" text-anchor="middle" class="pill" fill="#2F4B6E">待评审的两版配置</text>
+
+  <rect x="42" y="138" width="176" height="74" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <text x="130" y="168" text-anchor="middle" class="label-blue">A 版 .arxml / .xdm</text>
+  <text x="130" y="191" text-anchor="middle" class="muted">变更前基线版本</text>
+
+  <circle cx="130" cy="236" r="15" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.3"/>
+  <text x="130" y="240" text-anchor="middle" class="pill" fill="#5A6B84">VS</text>
+
+  <rect x="42" y="260" width="176" height="74" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <text x="130" y="290" text-anchor="middle" class="label-blue">B 版 .arxml / .xdm</text>
+  <text x="130" y="313" text-anchor="middle" class="muted">本次修改提交版本</text>
+
+  <text x="130" y="370" text-anchor="middle" class="muted">同一对文件，三条比对路径</text>
+
+  <!-- Clean Distribution Bus (0 Crossings) -->
+  <line x1="236" y1="238" x2="274" y2="238" stroke="#5A6B84" stroke-width="1.8"/>
+  <path d="M 274 134 L 274 344" fill="none" stroke="#5A6B84" stroke-width="1.8"/>
+  <line x1="274" y1="134" x2="306" y2="134" stroke="#D9534F" stroke-width="1.8" marker-end="url(#arr-red)"/>
+  <line x1="274" y1="238" x2="306" y2="238" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <line x1="274" y1="344" x2="306" y2="344" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- Row 1 (Anti-pattern): Raw Text Diff -->
+  <rect x="314" y="88" width="290" height="92" rx="12" ry="12" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.6"/>
+  <text x="459" y="116" text-anchor="middle" class="label-red">× 路径 1：裸文本 Diff</text>
+  <text x="459" y="140" text-anchor="middle" class="body">直接用 git diff / 普通文本比对工具</text>
+  <text x="459" y="160" text-anchor="middle" class="muted">对 XML 节点重排与 UUID 变更毫无免疫</text>
+
+  <line x1="604" y1="134" x2="720" y2="134" stroke="#D9534F" stroke-width="1.8" marker-end="url(#arr-red)"/>
+  <rect x="616" y="110" width="92" height="20" rx="10" ry="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.1"/>
+  <text x="662" y="124" text-anchor="middle" class="pill" fill="#A12F2B" style="font-size:10.5px;">淹没真改动</text>
+
+  <rect x="728" y="88" width="328" height="92" rx="12" ry="12" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.6"/>
+  <text x="892" y="116" text-anchor="middle" class="label-red">文本噪音结果（不可评审）</text>
+  <text x="892" y="140" text-anchor="middle" class="body">动辄数千行行号 / 缩进 / UUID 差异</text>
+  <text x="892" y="160" text-anchor="middle" class="muted">评审者极易视觉疲劳，漏过致命参数误改</text>
+
+  <!-- Row 2 (Recommended): Tool Compare View -->
+  <rect x="314" y="192" width="290" height="92" rx="12" ry="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="459" y="220" text-anchor="middle" class="label-green">✓ 路径 2：工具 Compare 视图（推荐）</text>
+  <text x="459" y="244" text-anchor="middle" class="body">EB tresos / DaVinci 语义解析后对比</text>
+  <text x="459" y="264" text-anchor="middle" class="muted">按 AUTOSAR 容器树精准对齐每个参数</text>
+
+  <!-- Row 3 (Archive): Exported Report Comparison -->
+  <rect x="314" y="298" width="290" height="92" rx="12" ry="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <text x="459" y="326" text-anchor="middle" class="label-purple">✓ 路径 3：导出报告比对（留档）</text>
+  <text x="459" y="350" text-anchor="middle" class="body">两版分别导出 Excel / HTML 参数表对比</text>
+  <text x="459" y="370" text-anchor="middle" class="muted">脱离工具 License 亦可离线评审与归档</text>
+
+  <!-- Clean Parallel Arrows from Row 2 & Row 3 into Unified Semantic Diff Card -->
+  <line x1="604" y1="238" x2="720" y2="238" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <rect x="610" y="212" width="104" height="20" rx="10" ry="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.1"/>
+  <text x="662" y="226" text-anchor="middle" class="pill" fill="#3F6F35" style="font-size:10.5px;">只剩真差异</text>
+
+  <line x1="604" y1="344" x2="720" y2="344" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <rect x="610" y="318" width="104" height="20" rx="10" ry="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.1"/>
+  <text x="662" y="332" text-anchor="middle" class="pill" fill="#5B3E96" style="font-size:10.5px;">离线比对留档</text>
+
+  <!-- Unified Output Card spanning Row 2 + Row 3 -->
+  <rect x="728" y="196" width="328" height="194" rx="12" ry="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.8"/>
+  <text x="892" y="228" text-anchor="middle" class="label-green">结构化语义差异清单（可逐条评审）</text>
+  <rect x="748" y="244" width="288" height="126" rx="9" ry="9" fill="#FFFFFF" stroke="#A6CCA0" stroke-width="1.3"/>
+  <text x="764" y="269" class="body" style="font-weight:700; fill:#1F3A5F;">每条变更均清晰可读：</text>
+  <text x="764" y="294" class="body">1. 容器路径：如 CanController / Baudrate</text>
+  <text x="764" y="317" class="body">2. 参数名称：CanControllerPropSeg</text>
+  <text x="764" y="340" class="body">3. 变化详情：旧值 → 新值（含增删标记）</text>
+  <text x="764" y="361" class="muted">直接支撑 PR 评审结论与变更影响面评估</text>
+
+  <!-- Bottom Best Practice Bar -->
+  <rect x="24" y="414" width="1032" height="56" rx="12" ry="12" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <text x="540" y="438" text-anchor="middle" class="label-blue">工程实践规范：Git 存原始 ARXML / .xdm 管版本 + 提交 MR 时附带语义 Compare 截图或 HTML 差异报告</text>
+  <text x="540" y="458" text-anchor="middle" class="muted">既保证配置可回溯与自动生成，又让 Reviewer 在 5 分钟内看清真正修改的 3 个参数而非 3000 行 XML</text>
+</svg>

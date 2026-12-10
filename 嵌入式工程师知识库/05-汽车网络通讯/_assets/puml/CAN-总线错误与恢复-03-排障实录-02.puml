@@ -1,0 +1,13 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 排查路径：偶发 CRC 错 → 位时序普查
+start
+:CANoe 统计错误帧位置\n(CRC 场 / EOF 附近为主);
+:排除物理层(终端电阻 / 差分波形正常);
+:读各节点位时序寄存器\n(TSEG1 / TSEG2 / SJW);
+:发现 A 节点采样点 62.5%\n其余节点统一 75%;
+:长总线末端传播延迟处\n两种采样点判定出现分歧;
+:分歧帧 → CRC 场误判 → 触发 CRC 错误帧;
+:按整车规范统一采样点\n并纳入 EOL 位时序校验;
+stop
+@enduml

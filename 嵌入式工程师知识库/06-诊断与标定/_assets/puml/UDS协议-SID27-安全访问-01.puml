@@ -1,0 +1,31 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 0x27 安全访问 Seed-Key 完整时序
+autonumber
+participant "诊断仪" as TESTER <<blue>>
+participant "Dcm (ECU)" as ECU <<green>>
+
+TESTER -> ECU : 10 03（先切对会话）
+ECU --> TESTER : 50 03 00 32 01 F4
+TESTER -> ECU : 27 01（奇数子功能：请求种子）
+note right of ECU
+  生成随机 seed，
+  同时保存"等待密钥"状态
+end note
+ECU --> TESTER : 67 01 45 A3 7C 92（seed 4 字节）
+TESTER -> TESTER : key = F(seed)（本地算钥匙）
+TESTER -> ECU : 27 02 + key（偶数子功能：交钥匙）
+alt 密钥正确
+  ECU --> TESTER : 67 02（解锁成功，安全等级=1）
+else 密钥错误
+  ECU --> TESTER : 7F 27 35（invalidKey，失败计数+1）
+end
+group 已解锁后再次请求 27 01
+  TESTER -> ECU : 27 01
+  ECU --> TESTER : 67 01 00 00 00 00（seed 全 0 = 已解锁）
+end
+note over ECU
+  切会话(10)/复位(11)/S3 超时
+  都会把解锁状态清零
+end note
+@enduml

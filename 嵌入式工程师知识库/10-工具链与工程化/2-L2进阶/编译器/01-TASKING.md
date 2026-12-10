@@ -5,28 +5,9 @@
 
 ## 核心概念
 
-TASKING 是 TriCore 生态里事实标准的商用编译器（现属 Infineon，随 AURIX Development Studio 免费分发）。它的定位一句话：**只服务 TriCore 一族，把 TriCore 的多核、双字对齐、寄存器组、PC-relative 寻址吃到极致**。你不需要记住全部选项，需要记住的是它的三段式流水线与三类产物：
+TASKING 是 TriCore 生态里事实标准的商用编译器（独立商用工具链厂商，原属 Altium、2021 年起由 FSN Capital 控股；Infineon 在 AURIX Development Studio 中集成了非商业评估版，车规量产交付仍须另购商业授权）。它的定位一句话：**只服务 TriCore 一族，把 TriCore 的多核、双字对齐、寄存器组、PC-relative 寻址吃到极致**。你不需要记住全部选项，需要记住的是它的三段式流水线与三类产物：
 
-```plantuml
-@startuml
-title TASKING 编译流水线：一个驱动串起编译与链接
-skinparam defaultFontName "Microsoft YaHei"
-file "a.c / b.c\n(含 BSW 生成代码)" as SRC
-rectangle "cctc\n编译器驱动\n(语法+优化+诊断)" as CC
-file "a.o b.o\nELF 目标文件" as OBJ
-rectangle "链接器\n读 .lsl 链接脚本" as LK
-file ".elf\n可执行映像" as ELF
-file ".map\n段/符号清单" as MAP
-file ".hex/.srecord\n烧录格式" as HEX
-
-SRC --> CC : 按依赖逐个喂
-CC --> OBJ
-OBJ --> LK : 库+启动代码一起拼
-LK --> ELF
-LK --> MAP : "装箱单"
-ELF --> HEX : 格式转换工具
-@enduml
-```
+![TASKING 编译流水线：一个驱动串起编译与链接](../../_assets/svg/编译器-01-TASKING-01.svg)
 
 三个关键直觉：
 
@@ -89,13 +70,13 @@ AUTOSAR 工程的内存放置不走链接器自由发挥，而由 `MemMap.h` 的
 ## 面试高频题
 
 **Q：TASKING 和 GCC TriCore 怎么选？**
-答：TASKING 强在 TriCore 专用优化、诊断质量、`.lsl` 内存放置精细度与官方支持（Infineon 生态、安全认证材料齐全），是量产主流；GCC TriCore（HighTec 等）强在免费、开源、脚本友好，多用于早期评估与工具链侧。AUTOSAR 量产项目（尤其涉功能安全）多选 TASKING/GHS 这类可提供工具置信度证据的商用编译器。
+答：TASKING 强在 TriCore 专用优化、诊断质量、`.lsl` 内存放置精细度与完整商业支持（TriCore 生态深度合作、安全认证材料齐全），是量产主流；GCC TriCore（如 HighTec 商业版；早期受限 Free Entry 评估版仅用于非量产评估）偏向脚本友好与 GNU 生态。AUTOSAR 量产项目（尤其涉功能安全）多选 TASKING/GHS 或带 ASIL-D Safety Kit 的 HighTec 这类可提供工具置信度证据的商用编译器。
 
 **Q：编译器优化等级对嵌入式调试有什么影响，你怎么组织调试/发布配置？**
 答：优化会重排指令、消灭变量、内联函数，源码级调试信息与实际执行流脱节。工程上分两套配置：调试构建 `-O0 -g` 看逻辑；发布构建高优化，出现"仅优化态复现"的问题时用 map+反汇编定位，必要时单文件降优化。两套配置都进版本库，出包只认发布配置。
 
 **Q：AUTOSAR 工程里变量最终落在哪个内存区，由谁决定？**
-答：两层协作——源码层 `MemMap.h` 的 `#pragma` 把代码/数据声明进逻辑段（如 `_FAST_DATA`），链接层 TASKING `.lsl` 把逻辑段映射到物理区（DSPR/PSPR/DFLA/PFlash 等）。编译器只管把段名记进 .o，真正"定地址"的是链接器；验证用 map 文件查符号地址。
+答：两层协作——源码层 `MemMap.h` 的 `#pragma` 把代码/数据声明进逻辑段（如 `_FAST_DATA`），链接层 TASKING `.lsl` 把逻辑段映射到物理区（DSPR/PSPR/DFlash/PFlash 等）。编译器只管把段名记进 .o，真正"定地址"的是链接器；验证用 map 文件查符号地址。
 
 ## 延伸
 

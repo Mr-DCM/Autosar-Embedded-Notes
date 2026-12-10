@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="920" viewBox="0 0 1500 920" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#5A6B84"/></marker></defs>
+<rect x="0" y="0" width="1500" height="920" fill="#FFFFFF"/>
+<rect x="250" y="40" width="560" height="70" rx="8" fill="#E3E3E3" stroke="#808080" stroke-width="1.6"/>
+<text x="530" y="66" text-anchor="middle" font-size="18" font-weight="bold" fill="#4D4D4D">CAN 总线（CAN_H / CAN_L）</text>
+<rect x="250" y="138" width="560" height="96" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+<text x="530" y="163" text-anchor="middle" font-size="18" font-weight="bold" fill="#B3541E">Can（MCAL）</text>
+<text x="530" y="192" text-anchor="middle" font-size="16" fill="#7A4A22">硬件滤波：HRH 的 CanHwFilter（Code / Mask）</text>
+<text x="530" y="219" text-anchor="middle" font-size="16" fill="#7A4A22">不匹配 → 硬件直接丢弃，连 Rx ISR 都不产生</text>
+<rect x="250" y="262" width="560" height="96" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+<text x="530" y="287" text-anchor="middle" font-size="18" font-weight="bold" fill="#B3541E">CanIf</text>
+<text x="530" y="316" text-anchor="middle" font-size="16" fill="#7A4A22">软件滤波：CanIfRxPduCanId 逐条匹配</text>
+<text x="530" y="343" text-anchor="middle" font-size="16" fill="#7A4A22">匹配成功 → 定位目标 PduId</text>
+<rect x="250" y="386" width="560" height="96" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+<text x="530" y="411" text-anchor="middle" font-size="18" font-weight="bold" fill="#2F4B6E">Com</text>
+<text x="530" y="440" text-anchor="middle" font-size="16" fill="#41546E">Com_MainFunctionRx 解包信号进接收缓冲</text>
+<text x="530" y="467" text-anchor="middle" font-size="16" fill="#41546E">刷新时间戳 · 超时监控（RxTOutHandler）</text>
+<rect x="250" y="510" width="560" height="96" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+<text x="530" y="549" text-anchor="middle" font-size="18" font-weight="bold" fill="#2F4B6E">RTE</text>
+<text x="530" y="578" text-anchor="middle" font-size="16" fill="#41546E">Rte_Read 端口读取 / 超时回调通知</text>
+<rect x="250" y="634" width="560" height="96" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+<text x="530" y="673" text-anchor="middle" font-size="18" font-weight="bold" fill="#3F6F35">应用 SWC</text>
+<text x="530" y="702" text-anchor="middle" font-size="16" fill="#4A6B3F">使用信号值（业务逻辑）</text>
+<rect x="920" y="210" width="520" height="300" rx="8" fill="#FFF9E6" stroke="#B8860B" stroke-width="1.6" stroke-dasharray="7,4"/>
+<text x="1180" y="324" text-anchor="middle" font-size="18" font-weight="bold" fill="#8A6100">两级滤波排查口诀</text>
+<text x="1180" y="353" text-anchor="middle" font-size="16" fill="#7A5A10">"收到报文但应用没数据"</text>
+<text x="1180" y="380" text-anchor="middle" font-size="16" fill="#7A5A10">→ 查 CanIf 软件滤波是否配了该 ID</text>
+<text x="1180" y="407" text-anchor="middle" font-size="16" fill="#7A5A10">"连 Rx 中断都没有" → 查 CanHwFilter 是否把它滤掉</text>
+<polyline points="530,110 530,138" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="530,234 530,262" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="530,358 530,386" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="530,482 530,510" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="530,606 530,634" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="810,186 872,186 872,252 920,252" fill="none" stroke="#B8860B" stroke-width="1.8" stroke-dasharray="6,4"/>
+<polyline points="810,310 920,310" fill="none" stroke="#B8860B" stroke-width="1.8" stroke-dasharray="6,4"/>
+</svg>

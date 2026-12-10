@@ -7,21 +7,7 @@
 
 ARXML 是 AUTOSAR 的模型交换格式——一个 BSW 配置动辄几万行 XML，而且是**工具写出来的**：元素顺序、默认值展开、换行缩进全由工具版本决定。这带来 Git 的天然难题：**语义上只改了一个参数，文本 diff 却翻几千行**；反过来语义没变（只是换了工具版本重导出），diff 也翻几千行。所以总原则是：**把 ARXML 当"模型的序列化"而不是手写代码来管**——人读参数用工具视图，机器存历史用 Git，冲突永远回工具里重新导出解决。
 
-```plantuml
-@startuml
-title ARXML 冲突的标准解法：不手改，回工具重新导出
-skinparam defaultFontName "Microsoft YaHei"
-start
-:两人都改了 BSW 配置\nmerge 时 ARXML 冲突;
-:禁止直接编辑冲突标记!;
-:打开配置工具(EB tresos/DaVinci)\n比对双方参数级差异;
-:按参数(不是按文本块)决策\n择优保留配置;
-:用工具重新导出 ARXML\n覆盖冲突文件;
-:重新生成 BSW 代码 + 编译验证;
-:工具视图 diff 复核后提交;
-stop
-@enduml
-```
+![ARXML 冲突的标准解法：不手改，回工具重新导出](../../_assets/svg/Git与版本管理-03-ARXML的版本管理-01.svg)
 
 ## 详解
 
@@ -88,7 +74,7 @@ daVinciOut/
 ### 版本记录 README 模板
 
 ```text
-工具：EB tresos Studio 23.0 + XDM 23.0
+工具：EB tresos Studio 23.0 + MCAL/BSW 插件 x.y.z
 BSW 包：ComStack 4.6.2 / Os 7.2.0
 AUTOSAR schema：R4.0 Rev3
 构建：Generate 后须用 GCC x.y.z 编译通过

@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="560" viewBox="0 0 1080 560">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-dashed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4A78B8"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1080" height="560" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="540" y="34" text-anchor="middle" class="title">通讯矩阵 ARXML 的层级结构与 AUTOSAR 工程生成流</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle">DBC/LDF 是单总线条带，ARXML 是全车唯一事实源（SSOT）：四维模型（ECU × 报文 × 信号 × 周期）一键驱动 BSW 自动生成</text>
+
+  <!-- ==================== TOP PANEL: ARXML CONTAINER HIERARCHY ==================== -->
+  <rect x="24" y="70" width="1032" height="254" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="82" width="380" height="24" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="230" y="98" text-anchor="middle" class="label-blue">① ARXML 整车容器层级结构（嵌套包含关系）</text>
+
+  <rect x="592" y="82" width="448" height="24" rx="12" ry="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="816" y="98" text-anchor="middle" class="label-green">直觉记忆：整网 → 网段 → ECU → 哪班车（PDU）→ 哪个座位（Signal）</text>
+
+  <!-- Level 1: System -->
+  <rect x="42" y="116" width="996" height="194" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <text x="58" y="136" class="label-blue">System（整车网络系统：VehicleNet — 管全车网段拓扑、PNC 归属与诊断路由）</text>
+
+  <!-- Level 2: Cluster -->
+  <rect x="60" y="146" width="960" height="152" rx="10" ry="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+  <text x="76" y="166" class="label-purple">Cluster（网段：PT_CAN / Body_CAN / ChassisLIN — 管“哪张网”与物理通道）</text>
+
+  <!-- Level 3: ECU-Instance -->
+  <rect x="78" y="176" width="924" height="110" rx="10" ry="10" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.4"/>
+  <text x="94" y="196" class="label-orange">ECU-Instance（某 ECU 在本网的身份 — Connectors 与收发 PDU 清单）</text>
+
+  <!-- Inside ECU-Instance: PDU (Left) -> Signal Container (Right) -->
+  <rect x="96" y="206" width="302" height="68" rx="9" ry="9" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="247" y="227" text-anchor="middle" class="label-blue">PDU（I-SIGNAL-I-PDU 报文载体）</text>
+  <text x="247" y="246" text-anchor="middle" class="small">Com / I-PDU 层载体 · Length(Byte)：CAN=8 / FD=64</text>
+  <text x="247" y="263" text-anchor="middle" class="small-muted">周期与发送模式（Cyclic Timing）挂在 PDU 容器上</text>
+
+  <!-- Arrow PDU -> Signal -->
+  <line x1="398" y1="240" x2="466" y2="240" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text x="432" y="232" text-anchor="middle" class="small-muted" style="font-size:10px;">映射排布</text>
+
+  <!-- Signal Package -->
+  <rect x="470" y="204" width="514" height="72" rx="9" ry="9" fill="#F4FBF1" stroke="#5B9A4D" stroke-width="1.5"/>
+  <text x="486" y="220" class="label-green" style="font-size:11px;">Signal（信号层）</text>
+
+  <!-- ISignal -->
+  <rect x="484" y="226" width="234" height="42" rx="7" ry="7" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+  <text x="601" y="244" text-anchor="middle" class="label-green" style="font-size:11.5px;">ISignal（PDU 内位排布）</text>
+  <text x="601" y="260" text-anchor="middle" class="small-muted">起始位 / 字节序（Intel/Motorola）/ 长度</text>
+
+  <!-- Reference Arrow ISignal -> SystemSignal -->
+  <line x1="718" y1="247" x2="738" y2="247" stroke="#5B9A4D" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+
+  <!-- SystemSignal -->
+  <rect x="742" y="226" width="230" height="42" rx="7" ry="7" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+  <text x="857" y="244" text-anchor="middle" class="label-green" style="font-size:11.5px;">SystemSignal（物理定义）</text>
+  <text x="857" y="260" text-anchor="middle" class="small-muted">数据类型 / 长度 / CompuMethod 换算</text>
+
+  <!-- ==================== BOTTOM PANEL: ENGINEERING GENERATION FLOW ==================== -->
+  <rect x="24" y="340" width="1032" height="198" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="352" width="388" height="24" rx="12" ry="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.2"/>
+  <text x="234" y="368" text-anchor="middle" class="label-orange">② 从 OEM 矩阵到 AUTOSAR BSW 配置的自动化工程流</text>
+
+  <!-- 5 Stage Pipeline Cards (154px wide, 57px gaps for airy labels) -->
+  <!-- Stage 1: Matrix Tool -->
+  <rect x="40" y="390" width="154" height="90" rx="10" ry="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="117" y="414" text-anchor="middle" class="label-orange">1. 矩阵建模工具</text>
+  <text x="117" y="435" text-anchor="middle" class="small">PREEvision /</text>
+  <text x="117" y="451" text-anchor="middle" class="small">SystemDesk</text>
+  <text x="117" y="469" text-anchor="middle" class="small-muted">OEM 网络组维护</text>
+
+  <line x1="194" y1="435" x2="247" y2="435" stroke="#4A78B8" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arr-dashed)"/>
+  <text x="222" y="424" text-anchor="middle" class="small-muted" style="font-size:10px;">编辑维护</text>
+
+  <!-- Stage 2: System ARXML -->
+  <rect x="251" y="390" width="154" height="90" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="328" y="414" text-anchor="middle" class="label-blue">2. System ARXML</text>
+  <text x="328" y="435" text-anchor="middle" class="small">全车网络正本</text>
+  <text x="328" y="451" text-anchor="middle" class="small">唯一事实源 SSOT</text>
+  <text x="328" y="469" text-anchor="middle" class="small-muted">多网段 / 全 ECU</text>
+
+  <line x1="405" y1="435" x2="458" y2="435" stroke="#4A78B8" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arr-dashed)"/>
+  <text x="433" y="424" text-anchor="middle" class="small-muted" style="font-size:10px;">拆分下发</text>
+
+  <!-- Stage 3: EcuExtract -->
+  <rect x="462" y="390" width="154" height="90" rx="10" ry="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <text x="539" y="414" text-anchor="middle" class="label-purple">3. EcuExtract</text>
+  <text x="539" y="435" text-anchor="middle" class="small">按 ECU 裁剪子集</text>
+  <text x="539" y="451" text-anchor="middle" class="small">只含本节点收发</text>
+  <text x="539" y="469" text-anchor="middle" class="small-muted">随开发任务发 Tier1</text>
+
+  <line x1="616" y1="435" x2="669" y2="435" stroke="#4A78B8" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arr-dashed)"/>
+  <text x="644" y="424" text-anchor="middle" class="small-muted" style="font-size:10px;">导入生成</text>
+
+  <!-- Stage 4: EB tresos / DaVinci -->
+  <rect x="673" y="390" width="156" height="90" rx="10" ry="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="751" y="414" text-anchor="middle" class="label-yellow">4. 配置生成工具</text>
+  <text x="751" y="435" text-anchor="middle" class="small">EB tresos /</text>
+  <text x="751" y="451" text-anchor="middle" class="small">DaVinci Configurator</text>
+  <text x="751" y="469" text-anchor="middle" class="small-muted">改版自动 diff 差异</text>
+
+  <line x1="829" y1="435" x2="882" y2="435" stroke="#4A78B8" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arr-dashed)"/>
+  <text x="857" y="424" text-anchor="middle" class="small-muted" style="font-size:10px;">自动生成</text>
+
+  <!-- Stage 5: BSW Config -->
+  <rect x="886" y="390" width="154" height="90" rx="10" ry="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="963" y="414" text-anchor="middle" class="label-green">5. BSW 基础配置</text>
+  <text x="963" y="435" text-anchor="middle" class="small">Com / CanIf / PduR</text>
+  <text x="963" y="451" text-anchor="middle" class="small">自动生成大半配置</text>
+  <text x="963" y="469" text-anchor="middle" class="small-muted">人工仅补超时/NvM</text>
+
+  <!-- Bottom Note Bar inside Panel 2 -->
+  <rect x="40" y="492" width="1000" height="32" rx="8" ry="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="540" y="512" text-anchor="middle" class="small" style="font-weight:700; fill:#1F3A5F;">变更管理纪律：通讯矩阵是唯一事实源（Single Source of Truth），改版重走 2→4 步并 diff 审校，严禁直接手改生成物</text>
+</svg>

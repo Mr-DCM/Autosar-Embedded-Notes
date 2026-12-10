@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="430" viewBox="0 0 1080 430">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4A78B8"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1080" height="430" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="540" y="34" text-anchor="middle" class="title">典型车规 ECU 多轨电源树（DCDC 粗降压 + LDO 精稳压 + 常电独立轨）</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle">分工逻辑：DCDC 扛大压差/大电流提效率，LDO 供洁净低噪轨保 ADC/PLL 精度，SBC 常电轨支撑休眠与唤醒</text>
+
+  <!-- Main Power Tree Panel -->
+  <rect x="24" y="72" width="1032" height="278" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- KL30 Input -->
+  <rect x="40" y="176" width="90" height="52" rx="10" ry="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="85" y="198" text-anchor="middle" class="label-orange">KL30</text>
+  <text x="85" y="216" text-anchor="middle" class="small-muted" style="font-size:10px;">+12 V 常电</text>
+  <line x1="130" y1="202" x2="164" y2="202" stroke="#E07B39" stroke-width="2.4" marker-end="url(#arr-orange)"/>
+
+  <!-- Protection Block -->
+  <rect x="170" y="172" width="128" height="60" rx="10" ry="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.6"/>
+  <text x="234" y="196" text-anchor="middle" class="label-red">防反接 / TVS</text>
+  <text x="234" y="214" text-anchor="middle" class="small-muted" style="font-size:10px;">+ 熔丝 / 前端 LC</text>
+
+  <!-- Split Node at x=330 -->
+  <line x1="298" y1="202" x2="330" y2="202" stroke="#E07B39" stroke-width="2.4"/>
+  <circle cx="330" cy="202" r="4.2" fill="#E07B39"/>
+  <line x1="330" y1="158" x2="330" y2="294" stroke="#E07B39" stroke-width="2.2"/>
+
+  <!-- Upper Branch: Main Buck (12V -> 5V) -->
+  <line x1="330" y1="158" x2="364" y2="158" stroke="#E07B39" stroke-width="2.2" marker-end="url(#arr-orange)"/>
+  <rect x="370" y="122" width="168" height="72" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.8"/>
+  <text x="454" y="146" text-anchor="middle" class="label-blue">主 DCDC Buck</text>
+  <text x="454" y="164" text-anchor="middle" class="small" style="font-weight:700;">12 V → 5 V（大电流）</text>
+  <text x="454" y="181" text-anchor="middle" class="small-muted" style="font-size:10px;">效率 88~95% · 睡眠可关 EN</text>
+
+  <!-- 5V Distribution Rail at x=578 -->
+  <line x1="538" y1="158" x2="578" y2="158" stroke="#4A78B8" stroke-width="2.4"/>
+  <circle cx="578" cy="158" r="4" fill="#4A78B8"/>
+  <text x="558" y="149" text-anchor="middle" class="label-blue" style="font-size:10.5px;">5 V</text>
+  <line x1="578" y1="108" x2="578" y2="232" stroke="#4A78B8" stroke-width="2.2"/>
+
+  <!-- 5V -> Sub-branch 1: LDO 3.3V -> MCU IO / Transceiver -->
+  <line x1="578" y1="108" x2="606" y2="108" stroke="#4A78B8" stroke-width="2.0" marker-end="url(#arr-blue)"/>
+  <rect x="612" y="88" width="146" height="40" rx="8" ry="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+  <text x="685" y="106" text-anchor="middle" class="label-green" style="font-size:11.5px;">LDO：5 V → 3.3 V</text>
+  <text x="685" y="121" text-anchor="middle" class="small-muted" style="font-size:9.5px;">低纹波 · 高 PSRR</text>
+  <line x1="758" y1="108" x2="788" y2="108" stroke="#5B9A4D" stroke-width="2.0" marker-end="url(#arr-green)"/>
+  <rect x="794" y="88" width="244" height="40" rx="8" ry="8" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.3"/>
+  <text x="916" y="106" text-anchor="middle" class="label-blue" style="font-size:11px;">MCU IO / CAN·LIN 收发器 / 模拟域</text>
+  <text x="916" y="121" text-anchor="middle" class="small-muted" style="font-size:9.5px;">VDDA 另加磁珠隔离保 ADC 精度</text>
+
+  <!-- 5V -> Sub-branch 2: LDO / Buck 1.25V Core -->
+  <line x1="578" y1="168" x2="606" y2="168" stroke="#4A78B8" stroke-width="2.0" marker-end="url(#arr-blue)"/>
+  <rect x="612" y="144" width="146" height="48" rx="8" ry="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+  <text x="685" y="164" text-anchor="middle" class="label-purple" style="font-size:11.5px;">LDO / 独立 Buck</text>
+  <text x="685" y="181" text-anchor="middle" class="small-muted" style="font-size:9.5px;">5 V → 1.2 / 1.25 V</text>
+  <line x1="758" y1="168" x2="788" y2="168" stroke="#5B9A4D" stroke-width="2.0" marker-end="url(#arr-green)"/>
+  <rect x="794" y="144" width="244" height="48" rx="8" ry="8" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.3"/>
+  <text x="916" y="164" text-anchor="middle" class="label-purple" style="font-size:11px;">MCU 内核域（Core Supply）</text>
+  <text x="916" y="181" text-anchor="middle" class="small-muted" style="font-size:9.5px;">小电流用 LDO；数百 mA+ 多核改独立 Buck</text>
+
+  <!-- 5V -> Sub-branch 3: Sensor 5V -->
+  <line x1="578" y1="232" x2="606" y2="232" stroke="#4A78B8" stroke-width="2.0" marker-end="url(#arr-blue)"/>
+  <rect x="612" y="210" width="146" height="44" rx="8" ry="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+  <text x="685" y="229" text-anchor="middle" class="label-yellow" style="font-size:11.5px;">传感器独立 5 V</text>
+  <text x="685" y="245" text-anchor="middle" class="small-muted" style="font-size:9.5px;">Tracker LDO + 限流</text>
+  <line x1="758" y1="232" x2="788" y2="232" stroke="#5B9A4D" stroke-width="2.0" marker-end="url(#arr-green)"/>
+  <rect x="794" y="210" width="244" height="44" rx="8" ry="8" fill="#FFFFFF" stroke="#BF9000" stroke-width="1.3"/>
+  <text x="916" y="229" text-anchor="middle" class="label-yellow" style="font-size:11px;">外部传感器供电（带短路/断路保护）</text>
+  <text x="916" y="245" text-anchor="middle" class="small-muted" style="font-size:9.5px;">外部线束故障时隔离保护，不拖垮 MCU</text>
+
+  <!-- Lower Branch: Always-On SBC Standby LDO -->
+  <line x1="330" y1="294" x2="364" y2="294" stroke="#E07B39" stroke-width="2.2" marker-end="url(#arr-orange)"/>
+  <rect x="370" y="268" width="236" height="52" rx="10" ry="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="488" y="290" text-anchor="middle" class="label-green">SBC 常电 LDO（超低静态电流 I_q）</text>
+  <text x="488" y="308" text-anchor="middle" class="small-muted" style="font-size:10px;">输出 3.3 V_std · 全温 μA 级 · 休眠永不关断</text>
+
+  <line x1="606" y1="294" x2="788" y2="294" stroke="#5B9A4D" stroke-width="2.2" marker-end="url(#arr-green)"/>
+  <text x="696" y="285" text-anchor="middle" class="label-green" style="font-size:10.5px;">3.3 V_std (常电域)</text>
+  <rect x="794" y="268" width="244" height="52" rx="10" ry="10" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.4"/>
+  <text x="916" y="290" text-anchor="middle" class="label-green" style="font-size:11.5px;">唤醒检测电路 / RTC / 休眠 RAM</text>
+  <text x="916" y="308" text-anchor="middle" class="small-muted" style="font-size:10px;">CAN 收发器待机值守 + 本地 KL15 监听</text>
+
+  <!-- Bottom Summary Bar -->
+  <rect x="24" y="366" width="1032" height="48" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.3"/>
+  <text x="540" y="387" text-anchor="middle" class="label-blue">软件与电源树协同：睡眠前按顺序关停主 Buck 及非必要 LDO（拉低 EN），仅保留 3.3 V_std 常电轨值守</text>
+  <text x="540" y="405" text-anchor="middle" class="small">可编程 PMIC / SBC（如 TLF35584）可通过 SPI 切换轻载 CCM/PFM 模式、监控各轨 PG 状态并管理上电时序</text>
+</svg>

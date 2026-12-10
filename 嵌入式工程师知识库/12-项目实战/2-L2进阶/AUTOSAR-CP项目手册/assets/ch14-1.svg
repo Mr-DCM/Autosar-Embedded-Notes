@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1512" height="672" viewBox="0 0 1512 672" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444444"/></marker></defs>
+<rect x="0" y="0" width="1512" height="672" fill="#FFFFFF"/>
+<text x="635" y="33" text-anchor="middle" font-size="24" fill="#1F3A5F" font-weight="bold">NTC 温度采集软件数据流</text>
+<text x="635" y="65" text-anchor="middle" font-size="18.0" fill="#666666">RxManager 采原始值 → MainFunction 三职责 → TxManager 输出</text>
+<rect x="84" y="252" width="369" height="126" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="268" y="307" text-anchor="middle" font-size="18.0" fill="#2F4B6E" font-weight="bold">RxManager</text>
+<text x="268" y="331" text-anchor="middle" font-size="16.0" fill="#2F4B6E">读 4 路 ADC 原始值</text>
+<rect x="520" y="92" width="520" height="126" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="781" y="136" text-anchor="middle" font-size="18.0" fill="#3F6F35" font-weight="bold">ADCtoPhyVar</text>
+<text x="781" y="160" text-anchor="middle" font-size="16.0" fill="#3F6F35">滤波 → 电压 → NTC 阻值</text>
+<text x="781" y="183" text-anchor="middle" font-size="16.0" fill="#3F6F35">→ 查表插值 → 温度</text>
+<rect x="520" y="252" width="520" height="126" rx="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<text x="781" y="295" text-anchor="middle" font-size="18.0" fill="#B3541E" font-weight="bold">FltHdlr</text>
+<text x="781" y="320" text-anchor="middle" font-size="16.0" fill="#B3541E">电压范围 / 过温 / 电机短路检测</text>
+<text x="781" y="342" text-anchor="middle" font-size="16.0" fill="#B3541E">联动判定（写 ErrRaw）</text>
+<rect x="520" y="411" width="520" height="126" rx="6" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.4"/>
+<text x="781" y="455" text-anchor="middle" font-size="18.0" fill="#A12F2B" font-weight="bold">ErrDebounce</text>
+<text x="781" y="479" text-anchor="middle" font-size="16.0" fill="#A12F2B">故障 / 恢复防抖</text>
+<text x="781" y="502" text-anchor="middle" font-size="16.0" fill="#A12F2B">ErrRaw → ErrSta（100 周期 ≈ 1s）</text>
+<rect x="1125" y="117" width="336" height="394" rx="6" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+<text x="1293" y="295" text-anchor="middle" font-size="18.0" fill="#5B3E96" font-weight="bold">TxManager</text>
+<text x="1293" y="320" text-anchor="middle" font-size="16.0" fill="#5B3E96">写温度值与过温标志</text>
+<text x="1293" y="342" text-anchor="middle" font-size="16.0" fill="#5B3E96">ppNtcTmp / ppCanTx / ppDtc</text>
+<polyline points="453,315 487,315 487,155 520,155" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<polyline points="453,315 487,315 487,315 520,315" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<polyline points="453,315 487,315 487,474 520,474" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<polyline points="1041,155 1083,155 1083,315 1125,315" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+<polyline points="1041,315 1083,315 1083,315 1125,315" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+<polyline points="1041,474 1083,474 1083,315 1125,315" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+</svg>

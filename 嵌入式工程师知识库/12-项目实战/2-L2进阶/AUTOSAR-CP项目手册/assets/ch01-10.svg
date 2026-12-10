@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1120" viewBox="0 0 1500 1120" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#5A6B84"/></marker></defs>
+<rect x="0" y="0" width="1500" height="1120" fill="#FFFFFF"/>
+<text x="750" y="28" text-anchor="middle" font-size="24" font-weight="bold" fill="#1F3A5F">ECU 上电后软件启动流程</text>
+<rect x="120" y="70" width="560" height="60" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+<text x="400" y="91" text-anchor="middle" font-size="18" font-weight="bold" fill="#2F4B6E">硬件复位（POR）</text>
+<rect x="120" y="160" width="560" height="60" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+<text x="400" y="181" text-anchor="middle" font-size="18" font-weight="bold" fill="#2F4B6E">BMHD 校验（决定启动 Bank）</text>
+<rect x="120" y="250" width="560" height="70" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+<text x="400" y="276" text-anchor="middle" font-size="18" font-weight="bold" fill="#2F4B6E">startup code（汇编）</text>
+<text x="400" y="305" text-anchor="middle" font-size="16" fill="#41546E">时钟 / 栈 / 向量表 / CSA 初始化</text>
+<rect x="120" y="350" width="560" height="76" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+<text x="400" y="379" text-anchor="middle" font-size="18" font-weight="bold" fill="#2F4B6E">main → EcuM_Init</text>
+<text x="400" y="408" text-anchor="middle" font-size="16" fill="#41546E">DriverInitListZero / One：MCU / Port 等基础 MCAL</text>
+<rect x="120" y="452" width="560" height="70" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+<text x="400" y="478" text-anchor="middle" font-size="18" font-weight="bold" fill="#2F4B6E">StartOS</text>
+<text x="400" y="507" text-anchor="middle" font-size="16" fill="#41546E">OS 启动，Default_Init_Task 自启动</text>
+<rect x="120" y="542" width="560" height="86" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+<text x="400" y="576" text-anchor="middle" font-size="18" font-weight="bold" fill="#2F4B6E">InitTask → EcuM_StartupTwo</text>
+<text x="400" y="605" text-anchor="middle" font-size="16" fill="#41546E">SchM_Start / SchM_Init → BswM_Init</text>
+<rect x="120" y="648" width="560" height="76" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+<text x="400" y="677" text-anchor="middle" font-size="18" font-weight="bold" fill="#2F4B6E">SchM_StartTiming → EcuM 置 RUN</text>
+<text x="400" y="706" text-anchor="middle" font-size="16" fill="#41546E">EcuM Flex 形态：状态机由 BswM 驱动</text>
+<rect x="120" y="744" width="560" height="70" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+<text x="400" y="770" text-anchor="middle" font-size="18" font-weight="bold" fill="#2F4B6E">InitTask 返回 TerminateTask</text>
+<text x="400" y="799" text-anchor="middle" font-size="16" fill="#41546E">OS 开始调度其余任务</text>
+<rect x="120" y="834" width="560" height="110" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+<text x="400" y="866" text-anchor="middle" font-size="18" font-weight="bold" fill="#3F6F35">应用任务首次运行</text>
+<text x="400" y="895" text-anchor="middle" font-size="16" fill="#4A6B3F">任务开头一次性执行各 SWC 的 Init Runnable</text>
+<text x="400" y="922" text-anchor="middle" font-size="13" fill="#4A6B3F">随后 for(;;) WaitEvent 事件循环：Alarm 周期 SetEvent → 执行周期 Runnable</text>
+<rect x="120" y="964" width="560" height="64" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+<text x="400" y="987" text-anchor="middle" font-size="18" font-weight="bold" fill="#2F4B6E">BswM_MainFunction 周期仲裁</text>
+<text x="400" y="1016" text-anchor="middle" font-size="16" fill="#41546E">RUN 态模式管理（ESH 状态机）</text>
+<rect x="760" y="470" width="660" height="430" rx="10" fill="#FFF9E6" stroke="#B8860B" stroke-width="1.5" stroke-dasharray="7,4"/>
+<text x="776" y="496" font-size="18" font-weight="bold" fill="#8A6100">BswM_Init 内部尾部：INIT_AL_Initialize（初始化 ActionList）</text>
+<rect x="780" y="528" width="195" height="46" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+<text x="877" y="542" text-anchor="middle" font-size="16" font-weight="bold" fill="#3F6F35">WdgM</text>
+<rect x="990" y="528" width="195" height="46" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+<text x="1087" y="542" text-anchor="middle" font-size="16" font-weight="bold" fill="#3F6F35">CanTrcv</text>
+<rect x="1200" y="528" width="195" height="46" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+<text x="1297" y="542" text-anchor="middle" font-size="16" font-weight="bold" fill="#3F6F35">Can</text>
+<rect x="780" y="584" width="195" height="46" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+<text x="877" y="598" text-anchor="middle" font-size="16" font-weight="bold" fill="#3F6F35">CanIf</text>
+<rect x="990" y="584" width="195" height="46" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+<text x="1087" y="598" text-anchor="middle" font-size="16" font-weight="bold" fill="#3F6F35">Com</text>
+<rect x="1200" y="584" width="195" height="46" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+<text x="1297" y="598" text-anchor="middle" font-size="16" font-weight="bold" fill="#3F6F35">PduR</text>
+<rect x="780" y="640" width="195" height="46" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+<text x="877" y="654" text-anchor="middle" font-size="16" font-weight="bold" fill="#3F6F35">CanSM</text>
+<rect x="990" y="640" width="195" height="46" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+<text x="1087" y="654" text-anchor="middle" font-size="16" font-weight="bold" fill="#3F6F35">CanNm</text>
+<rect x="1200" y="640" width="195" height="46" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+<text x="1297" y="654" text-anchor="middle" font-size="16" font-weight="bold" fill="#3F6F35">Nm</text>
+<rect x="780" y="696" width="195" height="46" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+<text x="877" y="710" text-anchor="middle" font-size="16" font-weight="bold" fill="#3F6F35">CanTp</text>
+<rect x="990" y="696" width="195" height="46" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+<text x="1087" y="710" text-anchor="middle" font-size="16" font-weight="bold" fill="#3F6F35">Xcp</text>
+<rect x="1200" y="696" width="195" height="46" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+<text x="1297" y="710" text-anchor="middle" font-size="16" font-weight="bold" fill="#3F6F35">NvM_Init</text>
+<rect x="780" y="752" width="195" height="46" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+<text x="877" y="766" text-anchor="middle" font-size="16" font-weight="bold" fill="#3F6F35">NvM_ReadAll*</text>
+<rect x="990" y="752" width="195" height="46" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+<text x="1087" y="766" text-anchor="middle" font-size="16" font-weight="bold" fill="#3F6F35">ComM</text>
+<rect x="1200" y="752" width="195" height="46" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+<text x="1297" y="766" text-anchor="middle" font-size="16" font-weight="bold" fill="#3F6F35">Dcm</text>
+<rect x="780" y="808" width="195" height="46" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+<text x="877" y="822" text-anchor="middle" font-size="16" font-weight="bold" fill="#3F6F35">Dem</text>
+<rect x="990" y="808" width="195" height="46" rx="8" fill="#D5EAD0" stroke="#3F6F35" stroke-width="1.6"/>
+<text x="1087" y="822" text-anchor="middle" font-size="16" font-weight="bold" fill="#2E5426">Rte_Start</text>
+<text x="780" y="920" text-anchor="start" font-size="16" fill="#7A5A10">* NvM_ReadAll 在 callout 内轮询至全部完成；随后 ComM → Dcm → Dem → Rte_Start（RTE 就绪）</text>
+<polyline points="400,130 400,160" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="400,220 400,250" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="400,320 400,350" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="400,426 400,452" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="400,522 400,542" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="400,628 400,648" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="400,724 400,744" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="400,814 400,834" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="400,944 400,964" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="680,585 760,585" fill="none" stroke="#5A6B84" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ah)"/>
+<text x="692" y="575" text-anchor="start" font-size="16" fill="#3D4E66">内部展开</text>
+</svg>

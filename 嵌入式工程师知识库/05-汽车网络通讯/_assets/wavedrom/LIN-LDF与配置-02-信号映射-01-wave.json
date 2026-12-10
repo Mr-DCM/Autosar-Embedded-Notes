@@ -1,0 +1,13 @@
+{
+  "reg": [
+    { "bits": 8, "name": "MotorPos 低字节", "attr": "offset=0 (D0)" },
+    { "bits": 8, "name": "MotorPos 高字节", "attr": "跨字节小端 (D1)" },
+    { "bits": 1, "name": "Err", "attr": "off=16" },
+    { "bits": 3, "name": "状态", "attr": "offset=17" },
+    { "bits": 4, "name": "保留", "attr": "D2 高4位" },
+    { "bits": 8, "name": "保留 (D3)", "attr": "0xFF 填充" }
+  ],
+  "head": {
+    "text": "MotorStatus 4 字节数据场位图 (D0→D3, LSB first)"
+  }
+}

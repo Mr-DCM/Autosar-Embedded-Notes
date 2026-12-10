@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1512" height="1260" viewBox="0 0 1512 1260" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444444"/></marker></defs>
+<rect x="0" y="0" width="1512" height="1260" fill="#FFFFFF"/>
+<text x="635" y="33" text-anchor="middle" font-size="24" fill="#1F3A5F" font-weight="bold">动态 DAQ 配置九步（命令时序，严格有序）</text>
+<text x="635" y="65" text-anchor="middle" font-size="18.0" fill="#666666">主机按序下发九条命令完成在线配置；步骤不可颠倒</text>
+<rect x="168" y="109" width="520" height="126" rx="6" fill="#F2F2F2" stroke="#999999" stroke-width="1.4"/>
+<text x="428" y="164" text-anchor="middle" font-size="18.0" fill="#4D4D4D" font-weight="bold">① FREE_DAQ（0xD6）</text>
+<text x="428" y="188" text-anchor="middle" font-size="16.0" fill="#4D4D4D">清空原有 DAQ 配置</text>
+<rect x="168" y="285" width="520" height="126" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="428" y="340" text-anchor="middle" font-size="18.0" fill="#2F4B6E" font-weight="bold">② ALLOC_DAQ（0xD5）</text>
+<text x="428" y="364" text-anchor="middle" font-size="16.0" fill="#2F4B6E">分配 DAQ List 数量</text>
+<rect x="168" y="462" width="520" height="126" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="428" y="517" text-anchor="middle" font-size="18.0" fill="#2F4B6E" font-weight="bold">③ ALLOC_ODT（0xD4）</text>
+<text x="428" y="541" text-anchor="middle" font-size="16.0" fill="#2F4B6E">把 ODT 分配给各 List</text>
+<rect x="168" y="638" width="520" height="126" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="428" y="693" text-anchor="middle" font-size="18.0" fill="#2F4B6E" font-weight="bold">④ ALLOC_ODT_ENTRY（0xD3）</text>
+<text x="428" y="717" text-anchor="middle" font-size="16.0" fill="#2F4B6E">把 Entry 分配给各 ODT</text>
+<rect x="168" y="814" width="520" height="126" rx="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<text x="428" y="869" text-anchor="middle" font-size="18.0" fill="#B3541E" font-weight="bold">⑤ SET_DAQ_PTR（0xE2）</text>
+<text x="428" y="894" text-anchor="middle" font-size="16.0" fill="#B3541E">初始化 DAQ List 指针</text>
+<line x1="428" y1="235" x2="428" y2="285" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<line x1="428" y1="411" x2="428" y2="462" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<line x1="428" y1="588" x2="428" y2="638" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<line x1="428" y1="764" x2="428" y2="814" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<rect x="840" y="109" width="520" height="126" rx="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<text x="1100" y="164" text-anchor="middle" font-size="18.0" fill="#B3541E" font-weight="bold">⑥ WRITE_DAQ（0xE1）</text>
+<text x="1100" y="188" text-anchor="middle" font-size="16.0" fill="#B3541E">写入 Entry 的地址 + 长度</text>
+<rect x="840" y="285" width="520" height="126" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="1100" y="340" text-anchor="middle" font-size="18.0" fill="#3F6F35" font-weight="bold">⑦ SET_DAQ_LIST_MODE（0xE0）</text>
+<text x="1100" y="364" text-anchor="middle" font-size="16.0" fill="#3F6F35">设置 List 模式（关联事件通道）</text>
+<rect x="840" y="462" width="520" height="126" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="1100" y="517" text-anchor="middle" font-size="18.0" fill="#3F6F35" font-weight="bold">⑧ START_STOP_DAQ_LIST（0xDE）</text>
+<text x="1100" y="541" text-anchor="middle" font-size="16.0" fill="#3F6F35">启动指定 List</text>
+<rect x="840" y="638" width="520" height="126" rx="6" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+<text x="1100" y="693" text-anchor="middle" font-size="18.0" fill="#5B3E96" font-weight="bold">⑨ START_STOP_SYNCH（0xDD）</text>
+<text x="1100" y="717" text-anchor="middle" font-size="16.0" fill="#5B3E96">全局启动 / 停止同步</text>
+<line x1="1100" y1="235" x2="1100" y2="285" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<line x1="1100" y1="411" x2="1100" y2="462" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<line x1="1100" y1="588" x2="1100" y2="638" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<polyline points="688,877 789,877 789,172 840,172" fill="none" stroke="#5B3E96" stroke-width="2.6" marker-end="url(#arrow)"/>
+<rect x="168" y="1083" width="1192" height="84" rx="7" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+<text x="764" y="1117" text-anchor="middle" font-size="18.0" fill="#8A6100" font-weight="bold">ODT/Entry 数量演算（9 个观测量 × 4B）</text>
+<text x="764" y="1141" text-anchor="middle" font-size="16.0" fill="#8A6100">4×9/7 = 5.1 → 至少 6 个 ODT；Entry 按帧内填充分配（跨帧拼接合法，主机组包侧还原）。</text>
+</svg>

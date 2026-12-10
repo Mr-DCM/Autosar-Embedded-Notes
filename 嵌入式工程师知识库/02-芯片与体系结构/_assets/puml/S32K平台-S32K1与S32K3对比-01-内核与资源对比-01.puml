@@ -1,0 +1,37 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 两代外设架构代差（骨架，模块细节查 RM/DS）
+skinparam nodesep 95
+
+package "S32K1xx（Cortex-M4F / M0+ 体系）" {
+  rectangle "FTM 定时器" as FTM <<orange>>
+  rectangle "PDB 可编程延时块" as PDB <<orange>>
+  rectangle "ADC (12-bit SAR)" as ADC1 <<green>>
+  rectangle "PORT 引脚复用" as PORT1 <<blue>>
+  rectangle "CSEc 加密引擎" as CSEC <<purple>>
+  rectangle "FTFC (Flash + FlexNVM)" as FTFC <<blue>>
+  FTM --> PDB : 触发
+  PDB --> ADC1 : 延时触发
+  PORT1 -[hidden]down- CSEC
+  CSEC -[hidden]down- FTFC
+  FTM -[hidden]right- PORT1
+}
+
+package "S32K3xx（Cortex-M7 体系）" {
+  rectangle "SIUL2 引脚复用" as SIUL2 <<blue>>
+  rectangle "HSE 安全引擎" as HSE <<purple>>
+  rectangle "C40 Flash (无硬件 EEE)" as C40 <<blue>>
+  rectangle "eMIOS 定时器" as EMIOS <<orange>>
+  rectangle "TRGMUX 触发多路复用" as TRG3 <<orange>>
+  rectangle "BCTU 交叉触发" as BCTU <<orange>>
+  rectangle "SAR_ADC (12-bit SAR)" as ADC3 <<green>>
+  SIUL2 -[hidden]down- HSE
+  HSE -[hidden]down- C40
+  EMIOS --> TRG3 : 触发源
+  TRG3 --> BCTU : 路由
+  BCTU --> ADC3 : 队列化触发
+  SIUL2 -[hidden]right- EMIOS
+}
+
+CSEC .right.> HSE : 安全能力代际替代\n（SHE级→独立安全核）
+@enduml

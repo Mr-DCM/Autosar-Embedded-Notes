@@ -9,25 +9,7 @@
 
 每条故障记录 = **DTC（3 字节编号）+ statusOfDTC（1 字节状态位图）**。DTC 高 2 位是组别：P 动力总成、C 底盘、B 车身、U 网络（如 `01 21 03` = P012103 类）。账本的记账人、清账人分别是 Dem 与 [SID14](SID14-清DTC.md)，19 只负责"读"。
 
-```plantuml
-@startuml
-autonumber on
-participant "诊断仪" as TESTER
-participant "Dcm" as DCM
-participant "Dem\n(故障账本)" as DEM
-
-TESTER -> DCM : 19 02 09（按 mask=09 读状态）
-note right of DCM : mask 过滤：\nbit0 testFailed 或 bit3 confirmed
-DCM -> DEM : Dem_GetStatusOfDTC...
-DEM --> DCM : 命中的 DTC+status 列表
-DCM --> TESTER : 59 02 FF <count> [DTC 3B + status 1B]...
-note over TESTER : 屏幕上逐条显示：\nP0121 当前故障 / P0234 历史故障
-TESTER -> DCM : 19 04 02（读快照，单 DTC）
-DCM -> DEM : Dem_GetFreezeFrameData
-DEM --> DCM : 事发瞬间的环境数据
-DCM --> TESTER : 59 04 ...（快照记录）
-@enduml
-```
+![0x19 读 DTC 状态与快照链路](../../_assets/svg/UDS协议-SID19-读DTC-01.svg)
 
 ### statusMask 8 位逐位表（14229 口径）
 
@@ -67,16 +49,15 @@ DCM --> TESTER : 59 04 ...（快照记录）
 | 2 | 0x02 | 子功能 |
 | 3 | 0x09 | statusMask（仅 01/02 需要；04/06 跟 DTC 号+记录号） |
 
-**正响应（02）：** `59 02 FF 02 [01 21 03 09] [01 22 04 08]`
+**正响应（02）：** `59 02 FF [01 21 03 09] [01 22 04 08]`（注：0x19 02 正响应紧跟 `statusAvailabilityMask` 后直接排列 `[DTC+status]` 列表，无 `DTCCount` 字节，仅 0x19 01 携带计数；依据：项目手册第8章，[来源](../../../../AutoSAR%20CP开发学习资料_2026_12_04.html#第-8-章-诊断)）
 
 | 字节 | 值 | 含义 |
 |---|---|---|
 | 1 | 0x59 | SID+0x40 |
 | 2 | 0x02 | 回显子功能 |
 | 3 | 0xFF | statusAvailabilityMask：本 ECU 支持哪些状态位 |
-| 4 | 0x02 | 命中条数 |
-| 5~8 | 01 21 03 09 | DTC P0121 + status 0x09（bit0+bit3：当前且确认） |
-| 9~12 | 01 22 04 08 | DTC P0220 + status 0x08（仅确认：历史故障） |
+| 4~7 | 01 21 03 09 | DTC P0121-03 + status 0x09（bit0+bit3：当前且确认） |
+| 8~11 | 01 22 04 08 | DTC P0122-04 + status 0x08（仅确认：历史故障） |
 
 **负响应 `7F 19 NRC`：**
 
@@ -96,12 +77,16 @@ DCM --> TESTER : 59 04 ...（快照记录）
 - DTC 的确认阈值、老化循环数、快照记录数、扩展数据种类是 **Dem 事件配置**的核心参数，决定 19 读出来什么——见 [Dem配置](../../2-L2进阶/Dem配置/README.md)；
 - statusAvailabilityMask 第三字节如实反映实现：不支持某状态位就别在 mask 里要求它。
 
+![0x19读DTC调用栈](../../../12-项目实战/2-L2进阶/AUTOSAR-CP项目手册/assets/ch08-8.svg)
+
+> 图：展示 Dcm_Svc19 经 Dcm_DemIf 封装按子服务调用 Dem 过滤、快照与扩展数据接口族的调用栈（来源：[《AutoSAR CP开发学习资料》第8章](../../../../AutoSAR%20CP开发学习资料_2026_12_04.html#第-8-章-诊断)）
+
 ## 易错点与陷阱
 
 1. **现象：清码后回读 status 变 0x50 而不是 0x00。原因：bit4/bit6 置位表示"清后没测过"，不是故障。对策：清码后至少跑一个完整操作循环再判断"修好"**；
 2. **现象：19 02 明明有故障却回 0 条。原因：statusMask 过滤条件不含该故障当前状态。对策：用 19 0A（全部支持）或 mask=0xFF 兜底看全貌**；
 3. **现象：多 ECU 各自读到不同 DTC 列表。原因：19 是 ECU 级账本，网关聚合需另行实现。对策：整车读码按 ECU 逐个轮询，或用网关路由聚合（OEM 定义）**；
-4. **现象：快照数据看着"不合理"。原因：快照在故障确认瞬间抓取，字段取的是当时值；Dem 配置的抓取时机/触发源不对。对策：核对 Dem 冻结帧触发配置（confirmation 时 or first failed 时）**；
+4. **现象：快照数据看着"不合理"。原因：若 Dem 快照触发被配置为 `DEM_TRIGGER_ON_CONFIRMED`（故障确认瞬间抓取）而非 `DEM_TRIGGER_ON_TEST_FAILED`（首次失败沿抓取），字段取的是延迟后的当时值。对策：核对 Dem 冻结帧触发配置（`DemFreezeFrameRecordTrigger` 优先选 `DEM_TRIGGER_ON_TEST_FAILED`）**；
 5. **现象：扩展数据记录号报 0x31。原因：请求的 record number 超出该 DTC 配置的扩展数据条目。对策：按 CDD 的 Extended Data 表逐条读**；
 6. **现象：诊断仪显示 DTC 号与 3 字节对不上。原因：工具做了 P/C/B/U 前缀与高低位的换算，字节序填错。对策：用十六进制原始报文核对 3 字节 DTC 的换算规则（首字节高 2 bit→组别字母）**。
 
@@ -117,7 +102,7 @@ DCM --> TESTER : 59 04 ...（快照记录）
 答：pending：本循环首次失败、尚未达确认门槛的"疑似"；confirmed：连续失败达阈值正式立案的"实锤"——OBD 用两步确认防误报。
 
 **Q4：快照与扩展数据的区别？**
-答：快照是确认瞬间的环境值冻结帧（车速/电压），扩展数据是累计统计（计数/老化）——都由 Dem 记账、19 的 04/06 子功能读出。
+答：快照是故障触发瞬间的环境值冻结帧（车速/电压，通常由 Dem 配置为 `DEM_TRIGGER_ON_TEST_FAILED` 在首次失败沿抓取，也可按需配为 `DEM_TRIGGER_ON_CONFIRMED`），扩展数据是累计统计（发生计数/老化计数）——都由 Dem 记账、19 的 04/06 子功能读出。
 
 ## 延伸
 
@@ -128,4 +113,4 @@ DCM --> TESTER : 59 04 ...（快照记录）
 
 ---
 
-维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图用 PlantUML 内嵌正文，规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。
+维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图统一以静态 SVG 存于本区 `_assets/svg/`（PlantUML 源码存 `_assets/puml/`），规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。

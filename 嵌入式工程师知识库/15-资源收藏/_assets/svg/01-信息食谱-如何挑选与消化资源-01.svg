@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="700" viewBox="0 0 1060 700" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+  <defs>
+    <marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 z" fill="#5A6B84"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1060" height="700" fill="#FFFFFF"/>
+  <text x="530" y="34" text-anchor="middle" font-size="20" font-weight="bold" fill="#1F3A5F">信息食谱金字塔：吃什么、吃多少（份额 ≈ 每周阅读时间占比）</text>
+
+  <!-- 左侧纵轴：可信度 -->
+  <line x1="54" y1="80" x2="54" y2="530" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+  <text x="34" y="300" text-anchor="middle" font-size="14" font-weight="bold" fill="#1F3A5F" transform="rotate(-90,34,300)">可信度（越往下越高 · 官方文档最高）</text>
+
+  <!-- 右侧纵轴：消化成本 -->
+  <line x1="1006" y1="80" x2="1006" y2="530" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+  <text x="1026" y="300" text-anchor="middle" font-size="14" font-weight="bold" fill="#1F3A5F" transform="rotate(90,1026,300)">消化成本与阅读权重（越往下越厚重）</text>
+
+  <!-- 第1层：调味 ≤10% -->
+  <g id="elem_seasoning">
+    <rect x="250" y="62" width="560" height="92" rx="12" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+    <text x="530" y="88" text-anchor="middle" font-size="15" font-weight="bold" fill="#8A6100">调味 · ≤10%（碎片、开胃，不可当饭 · 可信度 ★★~★★★）</text>
+    <text x="530" y="114" text-anchor="middle" font-size="13" fill="#7A5A10">博客 / 公众号文章（★★）  ·  视频课程 B站 / YouTube（★★~★★★）</text>
+    <text x="530" y="138" text-anchor="middle" font-size="13" fill="#7A5A10">论坛问答 知乎 / CSDN / StackOverflow（★★）</text>
+  </g>
+
+  <!-- 第2层：肉 ~20% -->
+  <g id="elem_meat">
+    <rect x="190" y="172" width="680" height="92" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+    <text x="530" y="198" text-anchor="middle" font-size="15" font-weight="bold" fill="#2F4B6E">肉 · ~20%（成体系、长知识“肌肉” · 可信度 ★★★★）</text>
+    <text x="530" y="224" text-anchor="middle" font-size="13" fill="#3D4E66">经典书：《C和指针》《嵌入式系统原理》、ISO 26262 读物、SWS 陪读</text>
+    <text x="530" y="248" text-anchor="middle" font-size="13" fill="#3D4E66">成体系的英文技术专栏  →  阅读方法与书架归档见 13 区</text>
+  </g>
+
+  <!-- 第3层：骨架 ~30% -->
+  <g id="elem_skeleton">
+    <rect x="135" y="282" width="790" height="102" rx="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+    <text x="530" y="309" text-anchor="middle" font-size="15" font-weight="bold" fill="#5B3E96">骨架 · ~30%（条文式、定结构，查证用 · 可信度 ★★★★★）</text>
+    <text x="530" y="336" text-anchor="middle" font-size="13" fill="#4E387A">AUTOSAR SWS / RS / TR / EXP（模块行为与配置语义唯一权威）</text>
+    <text x="530" y="362" text-anchor="middle" font-size="13" fill="#4E387A">ISO 11898 / 14229 / 15765 / 26262 / 21434 · ASAM ODX / A2L · CiA CAN 规范</text>
+  </g>
+
+  <!-- 第4层：主食 ~40% -->
+  <g id="elem_staple">
+    <rect x="80" y="402" width="900" height="134" rx="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+    <text x="530" y="430" text-anchor="middle" font-size="16" font-weight="bold" fill="#3F6F35">主食 · ~40%（每日能量、排障与配置首选 · 可信度 ★★★★★）</text>
+    <rect x="104" y="446" width="272" height="72" rx="8" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.2"/>
+    <text x="240" y="474" text-anchor="middle" font-size="13" font-weight="bold" fill="#3F6F35">芯片官方手册</text>
+    <text x="240" y="498" text-anchor="middle" font-size="12" fill="#3D4E66">TC3xx UM / S32K RM / DS / Errata</text>
+    <rect x="394" y="446" width="272" height="72" rx="8" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.2"/>
+    <text x="530" y="474" text-anchor="middle" font-size="13" font-weight="bold" fill="#3F6F35">工具官方手册</text>
+    <text x="530" y="498" text-anchor="middle" font-size="12" fill="#3D4E66">EB tresos / CANoe / CANdela / TRACE32</text>
+    <rect x="684" y="446" width="272" height="72" rx="8" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.2"/>
+    <text x="820" y="474" text-anchor="middle" font-size="13" font-weight="bold" fill="#3F6F35">版本与专题补丁</text>
+    <text x="820" y="498" text-anchor="middle" font-size="12" fill="#3D4E66">Release Notes 与 Application Note</text>
+  </g>
+
+  <!-- 底部要点总结栏 -->
+  <g id="elem_note">
+    <rect x="80" y="560" width="900" height="106" rx="12" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.5"/>
+    <text x="102" y="590" font-size="15" font-weight="bold" fill="#4A5A72">食谱双轴判读与铁律</text>
+    <text x="102" y="618" font-size="13" fill="#3D4E66">1. 双轴判读：自上而下可信度递增（官方手册 / 标准 ★★★★★），消化成本递增（条文与寄存器手册需三遍法消化）。</text>
+    <text x="102" y="644" font-size="13" fill="#3D4E66">2. 份额原则：可信度越低的源（博客 / 视频 / 论坛 / AI），只允许“提线索”，绝不允许直接“下结论”。</text>
+  </g>
+</svg>

@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="546" viewBox="0 0 1100 546">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .sec-title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; }
+      .node-title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 13px; font-weight: 700; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+      .badge { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; font-weight: 700; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.2 L 9.2 5 L 1 8.8 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.2 L 9.2 5 L 1 8.8 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.2 L 9.2 5 L 1 8.8 z" fill="#D9534F"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1100" height="546" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="550" y="34" text-anchor="middle" class="title">核 — MPU / Cache / TCM — 总线 — DMA 与外设访问路径及保护点</text>
+  <text x="550" y="54" text-anchor="middle" class="subtitle">平面化数据与指令双通路：区分紧耦合零等待直达、Cache 未命中走总线，以及 DMA 绕过 Cache 的一致性风险</text>
+
+  <!-- Col 1: CPU Core Panel -->
+  <rect x="24" y="76" width="144" height="378" rx="12" fill="#F7F9FC" stroke="#7A96BC" stroke-width="1.3"/>
+  <rect x="38" y="88" width="116" height="22" rx="11" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.1"/>
+  <text x="96" y="103" text-anchor="middle" class="badge" fill="#2F4B6E">CPU 核</text>
+
+  <rect x="38" y="206" width="116" height="118" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="96" y="242" text-anchor="middle" class="node-title" fill="#2F4B6E">执行单元</text>
+  <text x="96" y="266" text-anchor="middle" class="body">取指 / 译码</text>
+  <text x="96" y="286" text-anchor="middle" class="body">Load / Store</text>
+  <text x="96" y="308" text-anchor="middle" class="muted">发起物理地址访问</text>
+
+  <!-- Col 2 + 3: Core-side Protection & Cache Panel -->
+  <rect x="186" y="76" width="356" height="378" rx="12" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.3"/>
+  <rect x="202" y="88" width="180" height="22" rx="11" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.1"/>
+  <text x="292" y="103" text-anchor="middle" class="badge" fill="#5B3E96">核侧保护与加速（MPU + Cache）</text>
+
+  <!-- Arrow CPU -> MPU (drawn above Col 2 border) -->
+  <line x1="154" y1="265" x2="196" y2="265" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- MPU Box -->
+  <rect x="200" y="206" width="126" height="118" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.6"/>
+  <text x="263" y="238" text-anchor="middle" class="node-title" fill="#A12F2B">MPU 检查</text>
+  <text x="263" y="260" text-anchor="middle" class="body">R / W / X 权限</text>
+  <text x="263" y="279" text-anchor="middle" class="body">Cacheable / Device</text>
+  <text x="263" y="298" text-anchor="middle" class="body">越权触发 Fault/Trap</text>
+
+  <!-- Planar split from MPU to I-Cache (top) and D-Cache (bottom) -->
+  <path d="M 326 244 L 352 244 L 352 190 L 380 190" fill="none" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arr)"/>
+  <path d="M 326 286 L 352 286 L 352 340 L 380 340" fill="none" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arr)"/>
+
+  <!-- I-Cache -->
+  <rect x="384" y="148" width="144" height="84" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <text x="456" y="176" text-anchor="middle" class="node-title" fill="#5B3E96">I-Cache / 预取</text>
+  <text x="456" y="198" text-anchor="middle" class="body">指令侧缓存缓冲</text>
+  <text x="456" y="216" text-anchor="middle" class="muted">加速 Flash 顺序取指</text>
+
+  <!-- D-Cache -->
+  <rect x="384" y="298" width="144" height="84" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <text x="456" y="326" text-anchor="middle" class="node-title" fill="#5B3E96">D-Cache</text>
+  <text x="456" y="348" text-anchor="middle" class="body">数据侧缓存缓冲</text>
+  <text x="456" y="366" text-anchor="middle" class="muted">Write-Back / Through</text>
+
+  <!-- Col 4: TCM (Top & Bottom) + System Bus (Middle) -->
+  <!-- PSPR / ITCM -->
+  <rect x="598" y="88" width="166" height="72" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="681" y="114" text-anchor="middle" class="node-title" fill="#3F6F35">PSPR / ITCM</text>
+  <text x="681" y="134" text-anchor="middle" class="body">核私有指令紧耦合内存</text>
+  <text x="681" y="151" text-anchor="middle" class="muted">软件显式映射 · 零等待</text>
+
+  <!-- System Bus / Matrix -->
+  <rect x="598" y="198" width="166" height="134" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.7"/>
+  <text x="681" y="236" text-anchor="middle" class="node-title" fill="#8A6100">系统总线 / 矩阵</text>
+  <text x="681" y="260" text-anchor="middle" class="body">SRI / SPB / AHB / AXI</text>
+  <text x="681" y="282" text-anchor="middle" class="body">多主控交叉仲裁</text>
+  <text x="681" y="306" text-anchor="middle" class="muted">共享带宽 · 存在等待状态</text>
+
+  <!-- DSPR / DTCM -->
+  <rect x="598" y="370" width="166" height="72" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="681" y="396" text-anchor="middle" class="node-title" fill="#3F6F35">DSPR / DTCM</text>
+  <text x="681" y="416" text-anchor="middle" class="body">核私有数据紧耦合内存</text>
+  <text x="681" y="433" text-anchor="middle" class="muted">栈 / CSA / 热点变量零等待</text>
+
+  <!-- Planar connectors between Col 3 and Col 4 (ZERO crossings) -->
+  <!-- I-Cache upper port -> PSPR/ITCM -->
+  <path d="M 528 168 L 560 168 L 560 124 L 594 124" fill="none" stroke="#5B9A4D" stroke-width="1.7" marker-end="url(#arr-green)"/>
+  <text x="562" y="114" text-anchor="middle" class="badge" fill="#3F6F35">TCM 零等待</text>
+
+  <!-- I-Cache lower port -> SysBus upper port -->
+  <path d="M 528 210 L 552 210 L 552 236 L 594 236" fill="none" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arr)"/>
+  <text x="574" y="229" text-anchor="middle" class="muted">miss</text>
+
+  <!-- D-Cache upper port -> SysBus lower port -->
+  <path d="M 528 320 L 552 320 L 552 294 L 594 294" fill="none" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arr)"/>
+  <text x="574" y="311" text-anchor="middle" class="muted">miss</text>
+
+  <!-- D-Cache lower port -> DSPR/DTCM -->
+  <path d="M 528 362 L 560 362 L 560 406 L 594 406" fill="none" stroke="#5B9A4D" stroke-width="1.7" marker-end="url(#arr-green)"/>
+  <text x="562" y="424" text-anchor="middle" class="badge" fill="#3F6F35">TCM 零等待</text>
+
+  <!-- Col 5: Slaves & DMA Panel -->
+  <rect x="816" y="76" width="260" height="378" rx="12" fill="#F7F9FC" stroke="#E07B39" stroke-width="1.3"/>
+  <rect x="832" y="88" width="166" height="22" rx="11" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.1"/>
+  <text x="915" y="103" text-anchor="middle" class="badge" fill="#B3541E">系统从设备与 DMA 主控</text>
+
+  <!-- Flash -->
+  <rect x="836" y="122" width="224" height="50" rx="9" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+  <text x="948" y="144" text-anchor="middle" class="node-title" fill="#B3541E">Flash（PFlash / DFlash）</text>
+  <text x="948" y="162" text-anchor="middle" class="muted">非易失存储 · 需预取与等待状态</text>
+
+  <!-- SFR -->
+  <rect x="836" y="186" width="224" height="50" rx="9" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+  <text x="948" y="208" text-anchor="middle" class="node-title" fill="#B3541E">外设 SFR 寄存器</text>
+  <text x="948" y="226" text-anchor="middle" class="muted">须配置为 Device / 非缓存强序</text>
+
+  <!-- Shared SRAM -->
+  <rect x="836" y="250" width="224" height="58" rx="9" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="948" y="274" text-anchor="middle" class="node-title" fill="#B3541E">共享 SRAM（DLMU / DAM0）</text>
+  <text x="948" y="294" text-anchor="middle" class="body">CPU 与 DMA 共同读写缓冲区</text>
+
+  <!-- DMA Engine -->
+  <rect x="836" y="380" width="224" height="58" rx="9" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.6"/>
+  <text x="948" y="404" text-anchor="middle" class="node-title" fill="#A12F2B">DMA 引擎（总线主控）</text>
+  <text x="948" y="424" text-anchor="middle" class="body">直接访存搬运 · 不经过 CPU 核</text>
+
+  <!-- Planar fan-out from SysBus right edge (x=764) to 4 slaves (x=832), ZERO crossings -->
+  <path d="M 764 218 L 792 218 L 792 147 L 832 147" fill="none" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr)"/>
+  <path d="M 764 246 L 804 246 L 804 211 L 832 211" fill="none" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr)"/>
+  <path d="M 764 279 L 832 279" fill="none" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr)"/>
+  <path d="M 764 312 L 792 312 L 792 409 L 832 409" fill="none" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- DMA -> Shared SRAM direct coherence risk arrow (planar vertical arrow inside Col 5) -->
+  <line x1="948" y1="380" x2="948" y2="312" stroke="#D9534F" stroke-width="2.0" stroke-dasharray="5,3" marker-end="url(#arr-red)"/>
+  <rect x="848" y="330" width="200" height="32" rx="7" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.1"/>
+  <text x="948" y="344" text-anchor="middle" class="badge" fill="#A12F2B">绕过 CPU D-Cache 直接访存</text>
+  <text x="948" y="357" text-anchor="middle" class="muted" style="fill:#A12F2B;">（Cache 一致性头号风险点）</text>
+
+  <!-- Bottom Engineering Callout -->
+  <rect x="24" y="472" width="1052" height="54" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.3"/>
+  <text x="550" y="494" text-anchor="middle" class="sec-title" fill="#1F3A5F">工程防护三要点：① 外设 SFR 与 DMA 共享缓冲须配 Non-Cacheable / Uncached 视图（MPU + 链接段协同）</text>
+  <text x="550" y="514" text-anchor="middle" class="body">② 若 DMA 缓冲位于 Cacheable 区：发送前 Clean（回写刷脏），接收后 Invalidate（失效重载） · ③ 热点 ISR/栈放 PSPR/DSPR 锁定确定性</text>
+</svg>

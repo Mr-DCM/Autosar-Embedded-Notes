@@ -1,0 +1,14 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title ADC 转换链路：模拟进、数字出（MCAL 视角）
+
+start
+:引脚电压 Vin\n(经前端调理：分压/滤波，见03区); <<yellow>>
+:多路选择器 MUX\n选出本次要转换的通道; <<green>>
+:采样保持 S/H\n采样开关闭合给电容充电\n(采样时间不足=精度杀手); <<green>>
+:量化\n比较器逐位逼近(SAR)得数字码; <<green>>
+:编码/对齐\n生成结果(左/右对齐、有效位宽); <<blue>>
+:写入结果寄存器/结果FIFO\n(或经 DMA 搬到内存缓冲); <<orange>>
+:置完成标志/触发中断\n(组完成→Adc Group Notification); <<purple>>
+stop
+@enduml

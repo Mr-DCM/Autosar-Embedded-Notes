@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="430" viewBox="0 0 1020 430">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4A78B8"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1020" height="430" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="510" y="34" text-anchor="middle" class="title" font-size="18">传感器分压进 ADC 的 KVL 闭合回路分析与软件码值换算</text>
+  <text x="510" y="54" text-anchor="middle" class="subtitle" font-size="12">基尔霍夫电压定律（KVL）：绕回路一周，电源电动势升降之和恒为零（+5.00 V − V_R1 − V_R2 = 0）</text>
+
+  <!-- LEFT PANEL: KVL Closed Loop Circuit -->
+  <rect x="24" y="72" width="548" height="332" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="86" width="290" height="24" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="185" y="102" text-anchor="middle" class="label-blue" font-size="12">① 闭合回路 KVL 绕行与各元件压降</text>
+
+  <rect x="40" y="120" width="516" height="268" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- Closed Loop Wires: Source on Left (x=122), Resistors on Right (x=318), Top y=156, Bottom y=344 -->
+  <line x1="122" y1="156" x2="318" y2="156" stroke="#E07B39" stroke-width="2.4"/>
+  <line x1="122" y1="344" x2="318" y2="344" stroke="#5A6B84" stroke-width="2.4"/>
+  <line x1="122" y1="156" x2="122" y2="222" stroke="#E07B39" stroke-width="2.4"/>
+  <line x1="122" y1="278" x2="122" y2="344" stroke="#5A6B84" stroke-width="2.4"/>
+
+  <!-- Voltage Source +5V Circle (cx=122, cy=250) -->
+  <circle cx="122" cy="250" r="28" fill="#FDF0E3" stroke="#E07B39" stroke-width="2.0"/>
+  <text x="122" y="242" text-anchor="middle" class="label-red" font-size="14">+</text>
+  <text x="122" y="256" text-anchor="middle" class="label-orange" font-size="11.5">5.0 V</text>
+  <text x="122" y="272" text-anchor="middle" class="label-blue" font-size="14">−</text>
+  <text x="74" y="246" text-anchor="middle" class="small" font-size="10.5">传感器</text>
+  <text x="74" y="262" text-anchor="middle" class="small" font-size="10.5">供电轨</text>
+
+  <!-- Clockwise KVL Loop Arrow inside loop (center x=220, y=250) -->
+  <path d="M 184 226 A 38 38 0 1 1 196 286" fill="none" stroke="#D9534F" stroke-width="2.0" stroke-dasharray="5,3" marker-end="url(#arr-red)"/>
+  <text x="218" y="246" text-anchor="middle" class="label-red" font-size="11.5">KVL 绕行</text>
+  <text x="218" y="264" text-anchor="middle" class="small-muted" font-size="10.5">I = 340 μA</text>
+
+  <!-- R1 = 10 kΩ (top right vertical, x=318, y=176..226) -->
+  <line x1="318" y1="156" x2="318" y2="176" stroke="#E07B39" stroke-width="2.4"/>
+  <rect x="274" y="176" width="88" height="46" rx="4" ry="4" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="318" y="196" text-anchor="middle" class="label-yellow" font-size="11">R1 = 10 kΩ</text>
+  <text x="318" y="213" text-anchor="middle" class="label-orange" font-size="10.5">−3.40 V</text>
+
+  <!-- Mid Node V_ADC (x=318, y=248) -->
+  <line x1="318" y1="222" x2="318" y2="274" stroke="#4A78B8" stroke-width="2.4"/>
+  <circle cx="318" cy="248" r="4.8" fill="#4A78B8"/>
+  <line x1="318" y1="248" x2="424" y2="248" stroke="#4A78B8" stroke-width="2.4" marker-end="url(#arr-blue)"/>
+  <rect x="428" y="220" width="116" height="56" rx="8" ry="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="486" y="242" text-anchor="middle" class="label-blue" font-size="12">V_ADC ≈ 1.60V</text>
+  <text x="486" y="260" text-anchor="middle" class="small-muted" font-size="10">进 MCU SAR ADC</text>
+
+  <!-- R2 = 4.7 kΩ (Sensor Variable Resistance, x=318, y=274..320) -->
+  <rect x="274" y="274" width="88" height="46" rx="4" ry="4" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="318" y="294" text-anchor="middle" class="label-green" font-size="11">R2 = 4.7 kΩ</text>
+  <text x="318" y="311" text-anchor="middle" class="label-green" font-size="10.5">−1.60 V</text>
+  <line x1="318" y1="320" x2="318" y2="344" stroke="#5A6B84" stroke-width="2.4"/>
+  <text x="426" y="302" text-anchor="middle" class="small-muted" font-size="10">位置传感器电阻</text>
+
+  <!-- GND Symbol on bottom rail -->
+  <circle cx="220" cy="344" r="3.6" fill="#5A6B84"/>
+  <line x1="220" y1="344" x2="220" y2="360" stroke="#5A6B84" stroke-width="2.0"/>
+  <line x1="206" y1="360" x2="234" y2="360" stroke="#5A6B84" stroke-width="2.0"/>
+  <line x1="211" y1="366" x2="229" y2="366" stroke="#5A6B84" stroke-width="1.6"/>
+  <line x1="216" y1="372" x2="224" y2="372" stroke="#5A6B84" stroke-width="1.4"/>
+  <text x="256" y="370" text-anchor="start" class="small-muted" font-size="10">0 V 参考地</text>
+
+  <!-- RIGHT PANEL: KVL Derivation & Software Mapping -->
+  <rect x="590" y="72" width="406" height="332" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="606" y="86" width="278" height="24" rx="12" ry="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="745" y="102" text-anchor="middle" class="label-green" font-size="12">② KVL 方程求解与 12-bit ADC 换算链</text>
+
+  <!-- Step 1 Card -->
+  <rect x="606" y="120" width="374" height="76" rx="10" ry="10" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.3"/>
+  <text x="622" y="142" class="label-blue" font-size="12">Step 1：列 KVL 回路方程求唯一电流</text>
+  <text x="622" y="164" class="small" font-size="11.5">5.0 V − I · R1 − I · R2 = 0</text>
+  <text x="622" y="184" class="label-orange" font-size="11.5">I = 5 V / (10 kΩ + 4.7 kΩ) ≈ 340 μA</text>
+
+  <!-- Step 2 Card -->
+  <rect x="606" y="206" width="374" height="80" rx="10" ry="10" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.3"/>
+  <text x="622" y="228" class="label-green" font-size="12">Step 2：求各元件压降并验算闭合守恒</text>
+  <text x="622" y="250" class="small" font-size="11">V_R1 = 340μA × 10kΩ = 3.40 V；V_R2 = 1.60 V</text>
+  <text x="622" y="270" class="label-green" font-size="11">KVL 验算：V_R1 + V_R2 = 3.40 + 1.60 = 5.00 V ✓</text>
+
+  <!-- Step 3 Card -->
+  <rect x="606" y="296" width="374" height="92" rx="10" ry="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+  <text x="622" y="318" class="label-purple" font-size="12">Step 3：软件 12-bit ADC 码值映射（V_ref = 3.3 V）</text>
+  <text x="622" y="341" class="label-blue" font-size="12">ADC_Raw ≈ (1.60 V / 3.30 V) × 4095 ≈ 1985</text>
+  <text x="622" y="362" class="small" font-size="10.5">换算链：物理转角 → R2 → KVL 分压 → ADC 码值 → 标定值</text>
+  <text x="622" y="378" class="small-muted" font-size="10">任一层系数遗漏，都会造成全量程系统性偏差！</text>
+</svg>

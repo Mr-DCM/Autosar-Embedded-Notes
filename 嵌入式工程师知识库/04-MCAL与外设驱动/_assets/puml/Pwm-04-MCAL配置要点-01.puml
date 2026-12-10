@@ -1,0 +1,21 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 运行期改占空比：立即生效 vs 周期边界生效
+autonumber
+
+participant "应用层" as APP <<blue>>
+participant "Pwm\n(MCAL)" as PWM <<orange>>
+participant "硬件比较 / 影子寄存器" as HW <<green>>
+
+APP -> PWM : Pwm_SetDutyCycle(Ch, 0x2000)
+PWM -> HW : 新比较值写入影子寄存器
+alt 采用"周期边界更新"（双平台常见默认）
+  HW -> HW : 当前周期跑完，边界处装载新值
+  note over HW : 波形无缝：本周期完整，下周期即新占空比
+else 采用"立即更新"
+  HW -> HW : 即刻装载，输出当场变化
+  note over HW : 可能在半周期切换 → 毛刺风险，慎用
+end
+APP -> PWM : Pwm_SetPeriodAndDuty(Ch, Period, Duty)
+note right of PWM : 仅 VARIABLE_PERIOD 通道合法
+@enduml

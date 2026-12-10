@@ -1,0 +1,29 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title AUTOSAR 文档五类分工：你要查什么 → 查哪类文档
+
+left to right direction
+skinparam nodesep 28
+skinparam ranksep 90
+
+package "你要查的问题" {
+  rectangle "某模块某行为 / API\n（Dem 何时置 DTC?）" as Q1 <<blue>>
+  rectangle "配置参数语义\n（CanSM 参数啥意思?）" as Q2 <<blue>>
+  rectangle "需求来源与设计动机\n（为什么规定该行为?）" as Q3 <<blue>>
+  rectangle "ARXML 结构 / 模板\n（容器怎么组织?）" as Q4 <<orange>>
+  rectangle "整体概念科普\n（什么是 RTE / E2E?）" as Q5 <<purple>>
+}
+
+package "AUTOSAR 文档类型" {
+  rectangle "SWS（最常查）\n软件规格：模块 API + 行为\n+ 配置类定义" as SWS <<green>>
+  rectangle "RS\n需求规格：功能需求条目" as RS <<blue>>
+  rectangle "TPS\n模板规格：ARXML 元模型" as TPS <<orange>>
+  rectangle "EXP / TR\n解释性文档 / 技术报告\n（科普与背景）" as EXP <<purple>>
+}
+
+Q1 --> SWS
+Q2 --> SWS
+Q3 --> RS
+Q4 --> TPS
+Q5 --> EXP
+@enduml

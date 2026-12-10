@@ -7,45 +7,10 @@
 
 ### 分工模型：造钟的 SCG、发钟的 PCC
 
-```plantuml
-@startuml
-title S32K1 时钟链路骨架（SCG 造钟 → PCC 发钟，数值查 RM/DS）
-skinparam defaultFontName "Microsoft YaHei"
-package "时钟源（SCG 内）" {
-  [SOSC\n系统外部晶振]
-  [FIRC\n快速内部RC]
-  [SIRC\n慢速内部RC]
-  [SPLL\n系统锁相环]
-}
-package "SCG 分频输出" {
-  [SOSCDIV1/2]
-  [FIRCDIV1/2]
-  [SIRCDIV1/2]
-  [SPLLDIV1/2]
-}
-package "系统时钟配置\n(RUN/SLOW/HSRUN/低功耗) " {
-  [CORE/BUS/SLOW/FLASH\n系统时钟树]
-}
-package "PCC 外设门控" {
-  [PCC_LPUARTx]
-  [PCC_LPSPIx]
-  [PCC_LPIT ...]
-}
-SOSC --> [SOSCDIV1/2]
-FIRC --> [FIRCDIV1/2]
-SIRC --> [SIRCDIV1/2]
-SPLL --> [SPLLDIV1/2]
-SPLL --> [CORE/BUS/SLOW/FLASH\n系统时钟树]
-[SOSCDIV1/2] ..> [PCC_LPUARTx] : 作功能时钟源\n(PCS 选择)
-[FIRCDIV1/2] ..> [PCC_LPUARTx]
-[SPLLDIV1/2] ..> [PCC_LPIT ...]
-[PCC_LPUARTx] --> LPUART : 门控使能(CGC)+源选择(PCS)
-[PCC_LPIT ...] --> LPIT
-@enduml
-```
+![S32K1 时钟链路骨架（SCG 造钟 → PCC 发钟）](../../../_assets/svg/S32K平台-时钟系统-01-SCG与PCC-01.svg)
 
 - **SCG 管四类源**：SOSC（外部晶振，频率由板级决定，常见 8 MHz 量级以原理图为准）、FIRC（快速内部 RC，48 MHz 量级，查 RM）、SIRC（慢速内部 RC，低功耗/看门狗类用途）、SPLL（System PLL，系统主频来源）；每个源带独立分频输出（DIV1/DIV2），供外设挑用；
-- **SCG 还管系统时钟配置（System Clock Config）**：按电源模式（RUN/SLOW/HSRUN/低功耗模式）整组切换 CORE/BUS/SLOW/FLASH 各域频率——切模式=整组换档，不是单点改频；
+- **SCG 还管系统时钟配置（System Clock Config）**：按电源模式（`RUN`/`VLPR`/`HSRUN`）整组切换 CORE/BUS/SLOW/FLASH 各域频率——切模式=整组换档，不是单点改频；
 - **PCC 每外设一条目**：典型如 PCC_LPUARTx/PCC_LPSPIx/PCC_LPIT，含两大要素——CGC（时钟门控使能，不开=外设无时钟=读写寄存器无效）与 PCS（部分外设的时钟源选择，从 SCG 各 DIV 输出中挑一个）。
 
 ### 一条典型链路（符号化，频率以 DS/RM 为准）
@@ -68,8 +33,8 @@ SPLL --> [CORE/BUS/SLOW/FLASH\n系统时钟树]
 
 ### 时钟安全监控（概念）
 
-- SCG 支持对时钟源的监控（Loss of Clock/Stuck at 检测类机制，具体位与行为查 RM SCG 章节）：晶振停振/PLL 失锁时可触发中断或复位，而非系统无声死掉；
-- 另有独立时钟监视单元（CMU，Clock Monitoring Unit）对关键源做频率窗口监视（阈值与寄存器查 RM）；
+- SCG 内置对时钟源的监控（`SCG_SOSCCSR[SOSCCM]` 失振检测、`SCG_SPLLCSR[SPLLCM]` 失锁检测，具体位与行为查 RM SCG 章节）：晶振停振/PLL 失锁时可触发中断或复位，而非系统无声死掉；
+- 注：S32K1xx 无独立 CMU 外设（监控内置于 SCG）；到 S32K3xx 才引入独立的时钟监视单元（CMU_FC，对关键时钟做频率窗口监视）；
 - 功能安全相关项目必须回答"晶振坏了系统怎么表现"——把时钟失效告警接到复位/安全状态路径，并实测验证（与 TC377 的 SMU 安全链路对照见下表）。
 
 ## 寄存器与位表
@@ -83,14 +48,14 @@ SPLL --> [CORE/BUS/SLOW/FLASH\n系统时钟树]
 | 系统时钟配置寄存器（RCCR 类） | 各模式系统时钟域组 | 切模式整组换档 | RM SCG 章节 |
 | PCC_xxx：CGC 位 | 外设时钟门控 | 先开钟后配寄存器 | RM PCC 章节 |
 | PCC_xxx：PCS 位 | 外设功能时钟源选择 | 仅部分外设支持，查表 | RM PCC 章节 |
-| 时钟监控（SCG 内/CMU） | 失振/失锁/频率窗口检测 | 告警路由到复位或安全动作 | RM SCG/CMU 章节 |
+| 时钟监控（`SCG_SOSCCSR`/`SPLLCSR`） | 失振（LOC）/失锁（LOL）检测 | 告警路由到复位或中断（K3 另有独立 CMU_FC） | RM SCG 章节 |
 
 ## 双平台对照（S32K vs TC377）
 
 | 维度 | S32K1（SCG+PCC） | TC377（CCU 体系） |
 |---|---|---|
 | 造钟单元 | SCG（SOSC/FIRC/SIRC/SPLL） | CCU 管辖的 OSC/PLL/后备时钟 |
-| 系统域切换 | RUN/SLOW/HSRUN 整组配置 | CCU 分频器组多域输出 |
+| 系统域切换 | RUN/VLPR/HSRUN 整组配置 | CCU 分频器组多域输出 |
 | 外设门控 | PCC 每外设 CGC 位 | CCUCON* 每模块一位（+模块 CLC） |
 | 外设源选择 | PCC 的 PCS 位（部分外设） | 模块自身/分频挂载关系决定 |
 | 失效兜底 | SCG 监控+复位/中断（查 RM） | 自动切后备时钟+SMU 安全状态 |
@@ -103,14 +68,14 @@ TC377 侧全景见 [01-CCU与时钟树](../../../2-L2进阶/TC377平台/时钟�
 - SDK（K1）时钟初始化由 Config Tools 生成 `clock_config.c` 一类文件（命名以生成器为准），运行时切换用 SDK 时钟 API（名称以版本为准）；
 - AUTOSAR 工程：以上全部收口到 MCAL 的 Mcu 模块（Mcu_Init/Mcu_DistributePllClock 等标准接口，见 [Mcu模块](../../../../04-MCAL与外设驱动/2-L2进阶/Mcu模块/README.md)）；外设门控/源选择随各 MCAL 驱动初始化完成；
 - 排障三板斧（S32K 版）：①读 PCC 确认目标外设 CGC 开了没；②读 SCG 各 DIV 确认候选频率真的在跑；③有条件用时钟输出引脚+示波器实测（引脚复用支持查 DS）；
-- 低功耗模式进出：VLPR/VLHS 等模式切换=系统时钟配置整组换档+外设时钟受影响清单核对，恢复路径与初始化对称（模式切换细节查 RM SCG 章节）。
+- 低功耗模式进出：VLPR/HSRUN/VLPS 等模式切换=系统时钟配置整组换档+外设时钟受影响清单核对，恢复路径与初始化对称（模式切换细节查 RM SCG 章节）。
 
 ## 易错点与陷阱
 
 1. **先配外设后开 CGC**：配置静默丢失/读回全 0，"新外设不工作"第一查 PCC；
 2. **PCS 选了没使能的分频输出**：源配置了但 DIV 输出没开/分频为 0，外设时钟实际没有——两级都要核对；
 3. **PLL 没等锁定就切系统时钟**：短暂跑飞后复位，现象"初始化途中偶发重启"；
-4. **HSRUN 提频忘了 Flash 等待状态**：与 [01-FTFC机制](../存储器与Flash/01-FTFC机制.md) 联动，高频下取指错乱；
+4. **HSRUN 提频忘了同步调大 `DIVSLOW`**：S32K1xx FTFC 无软件 Wait-State 寄存器，必须通过 `DIVSLOW` 限制 `FLASH_CLK`（RUN ≤ 26.67 MHz / HSRUN ≤ 28 MHz），见 [01-FTFC机制](../存储器与Flash/01-FTFC机制.md)，超标会导致高频下取指错乱；
 5. **波特率/超时按核频心算**：外设功能时钟来自所选 DIV 源（可能 48M/8M），不是 CORE 频率，按错基准整体偏差；
 6. **时钟失效告警没接处理**：晶振坏了系统"无声死"，功能安全评审必修项；
 7. **低功耗进出不对称**：进低功耗关了一堆门控，出来没全开，部分外设复活失败；

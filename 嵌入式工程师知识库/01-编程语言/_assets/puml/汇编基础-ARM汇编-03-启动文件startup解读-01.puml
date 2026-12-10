@@ -1,0 +1,17 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title Cortex-M 上电到 main 的启动流程
+
+start
+:硬件上电取值\n• 向量表[0] → 装入 MSP\n• 向量表[1] → 跳 Reset_Handler;
+:C 运行时内存初始化\n• 拷贝 .data（Flash → RAM，源 = LOADADDR）\n• 清零 .bss;
+:SystemInit（时钟 / SCG 分频 / FPU / VTOR 等）;
+:__libc_init_array（C 库 / C++ 全局构造）;
+#EAF4E4:bl main（进入应用主入口）;
+if (main 返回?) then (是，不应发生)
+  #FCEAEA:死循环兜底（while(1)）;
+else (否，正常调度)
+  #EAF4E4:持续运行主循环 / OS 调度（永不返回）;
+endif
+stop
+@enduml

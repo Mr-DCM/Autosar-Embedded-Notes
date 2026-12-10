@@ -7,22 +7,7 @@
 
 打印日志的本质是"把芯片内部状态低成本地漏给 PC"。UART 走专用引脚按波特率逐位发；RTT（Real-Time Transfer）则只让目标程序往一块 **RAM 环形缓冲区**写指针级数据，"搬运工"是调试探针——它经 DAP/JTAG 在后台周期性读走缓冲，目标 CPU 全程不停、不进中断服务级耗时。
 
-```plantuml
-@startuml
-title 两条日志通路：UART vs RTT
-skinparam defaultFontName "Microsoft YaHei"
-participant "应用代码\nprintf(\"x=%d\", x)" as APP
-participant "UART 驱动\n(TC377 ASCLIN / S32K LPUART)" as UART
-participant "RTT 缓冲\nDSRAM 环形 buffer" as RTT
-participant "PC 端" as PC
-
-APP -> UART : 逐字节阻塞/DMA发送
-UART -> PC : TX 引脚 → USB 转串口 → 终端\n代价：字节级耗时，误配波特率即乱码
-
-APP -> RTT : memcpy 进环形缓冲(微秒级)
-RTT -> PC : 探针经 DAP 后台轮询读走\nTRACE32/J-Link Viewer 显示，目标不停核
-@enduml
-```
+![两条日志通路：UART vs RTT](../../_assets/svg/调试器-03-串口与RTT-01.svg)
 
 ## 详解
 
@@ -35,8 +20,8 @@ RTT -> PC : 探针经 DAP 后台轮询读走\nTRACE32/J-Link Viewer 显示，目
 ### 2. RTT：结构与开销
 
 - SEGGER RTT 提供**上行缓冲**（target→host，日志主通道）与**下行缓冲**（host→target，可当命令通道）；
-- 写入端是普通内存写 + 环形指针更新，**关中断窗口纳秒级**；读端由探针后台轮询，`RTT_ControlBlock` 放固定地址（链接段指定），工具按符号找缓冲；
-- 不只是 J-Link 专属：TRACE32 也有 RTT 支持（`TOOL.rttdump` 类命令/RTT 窗口），AURIX 上探针经 DAP 读同一块 RAM 即可。
+- 写入端是普通内存写 + 环形指针更新，**关中断窗口纳秒级**；读端由探针后台轮询，控制块符号 `_SEGGER_RTT` 放固定地址（链接段指定），工具按符号找缓冲；
+- 不只是 J-Link 专属：TRACE32 同样原生支持 SEGGER RTT（配置 `TERM.METHOD SEGGER` 后用 `TERM.VIEW` 打开 RTT 终端窗口），AURIX 上探针经 DAP 读同一块 RAM 即可。
 
 ### 3. 三通道对比（什么时候用哪个）
 
@@ -57,14 +42,14 @@ RTT -> PC : 探针经 DAP 后台轮询读走\nTRACE32/J-Link Viewer 显示，目
 ### 1. UART bring-up 步骤（TC377 + ASCLIN）
 
 1. 确认引脚：ASCLIN 选型 + IOCR 配置输出方向（如 P14.1/P14.0）；
-2. 配置 115200-8-N-1：`ASCLIN_x_FBGR` 分频按内核时钟算（算错波特率=乱码第一嫌疑人）；
+2. 配置 115200-8-N-1：按模块输入时钟计算分数分频寄存器 `ASCLINx_BRG`（`NUMERATOR`/`DENOMINATOR`）并配合 `ASCLINx_BITCON`（算错波特率=乱码第一嫌疑人）；
 3. 先裸发 `dbg_puts("boot ok")` 验证物理链路，再挂 printf；
 4. PC 端终端工具（Tera Term/putty）同参数打开 USB 串口。
 
 ### 2. RTT 集成步骤
 
 1. 工程(开发主机侧)拉入 `SEGGER_RTT.c/h`；
-2. 链接脚本把 `__SEGGER_RTT` 放固定地址段（可选但利于工具快速定位）；
+2. 链接脚本把 `_SEGGER_RTT` 放固定地址段（可选但利于工具快速定位）；
 3. `SEGGER_RTT_ConfigUpBuffer(0, "Term", buf, 2048, SEGGER_RTT_MODE_NO_BLOCK_SKIP)`；
 4. 常用 API 速查：
 
@@ -83,7 +68,7 @@ RTT -> PC : 探针经 DAP 后台轮询读走\nTRACE32/J-Link Viewer 显示，目
 |---|---|
 | Tera Term | 日志回滚查看、时间戳插件、自动保存到文件 |
 | J-Link RTT Viewer | Terminal 0/1 切换、缓冲大小设置、快照保存 |
-| TRACE32 | RTT 窗口持续滚动；配合 `Data.SAVE` 导整段缓冲 |
+| TRACE32 | `TERM.METHOD SEGGER` + `TERM.VIEW` 持续滚动；配合 `Data.SAVE` 导整段缓冲 |
 
 ## 易错点与陷阱
 
@@ -100,7 +85,7 @@ RTT -> PC : 探针经 DAP 后台轮询读走\nTRACE32/J-Link Viewer 显示，目
 答：printf 串口每个字节都要走外设按波特率逐位移出（115200 下 1KB 日志约 90ms），阻塞或占中断；RTT 只把数据 memcpy 进 RAM 环形缓冲（微秒级），搬运由探针经调试口后台完成，CPU 全程不停核不占外设，适合时序敏感路径。
 
 **Q2：调试时加打印问题就消失，怎么办？**
-答：典型的"观察者效应"——打印耗时改变了竞态时序。对策：一是把打印换成更低开销的 RTT 或纯计数器 + 停机后 dump；二是用硬件观察点（`Break.Set /ACCESS WRITE`）代替打印抓写现场；三是打印内容改写地址到固定内存区，事后一次性导出。
+答：典型的"观察者效应"——打印耗时改变了竞态时序。对策：一是把打印换成更低开销的 RTT 或纯计数器 + 停机后 dump；二是用硬件观察点（`Break.Set <变量> /Write`）代替打印抓写现场；三是打印内容改写地址到固定内存区，事后一次性导出。
 
 **Q3：UART、RTT、TRACE32 各自的适用场景？**
 答：UART——量产/无探针环境的长期日志与现场排障；RTT——开发期高频状态观测、时序敏感代码；TRACE32——需要看变量/栈/寄存器精确现场、抓 Trap 与内存踩踏。三者互补，成熟项目三个都留。

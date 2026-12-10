@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060px" height="360px" viewBox="0 0 1060 360" style="background:#FFFFFF;">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", sans-serif; font-size: 18px; font-weight: bold; fill: #1F3A5F; }
+      .row-lbl { font-family: "Microsoft YaHei", sans-serif; font-size: 13px; font-weight: bold; fill: #1F3A5F; }
+      .phase-lbl { font-family: "Microsoft YaHei", sans-serif; font-size: 12px; font-weight: bold; fill: #3D4E66; }
+      .box-txt-blue { font-family: "Microsoft YaHei", sans-serif; font-size: 13px; font-weight: bold; fill: #2F4B6E; }
+      .box-txt-green { font-family: "Microsoft YaHei", sans-serif; font-size: 13px; font-weight: bold; fill: #3F6F35; }
+      .box-txt-orange { font-family: "Microsoft YaHei", sans-serif; font-size: 13px; font-weight: bold; fill: #B3541E; }
+      .box-txt-purple { font-family: "Microsoft YaHei", sans-serif; font-size: 13px; font-weight: bold; fill: #5B3E96; }
+      .box-txt-yellow { font-family: "Microsoft YaHei", sans-serif; font-size: 13px; font-weight: bold; fill: #8A6100; }
+      .box-txt-muted { font-family: "Microsoft YaHei", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .axis-txt { font-family: "Microsoft YaHei", sans-serif; font-size: 12px; fill: #4A5A72; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#5A6B84"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1060" height="360" fill="#FFFFFF"/>
+
+  <!-- 标题 -->
+  <text x="530" y="34" text-anchor="middle" class="title">ECU 项目全景时间线（RFQ 到 SOP）</text>
+
+  <!-- 阶段跨度标尺 -->
+  <rect x="238" y="54" width="162" height="28" rx="7" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+  <text x="319" y="73" text-anchor="middle" class="box-txt-blue" style="font-size:12px;">概念阶段 · 需求/架构</text>
+  <line x1="238" y1="90" x2="400" y2="90" stroke="#5A6B84" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+
+  <rect x="410" y="54" width="335" height="28" rx="7" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+  <text x="577.5" y="73" text-anchor="middle" class="box-txt-orange" style="font-size:12px;">开发阶段 · BSW配置 / CDD编码 / 集成测试</text>
+  <line x1="410" y1="90" x2="745" y2="90" stroke="#5A6B84" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+
+  <rect x="755" y="54" width="277" height="28" rx="7" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+  <text x="893.5" y="73" text-anchor="middle" class="box-txt-green" style="font-size:12px;">验证与量产 · 联调 / 闭环 / SOP</text>
+  <line x1="755" y1="90" x2="1032" y2="90" stroke="#5A6B84" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+
+  <!-- 背景泳道 -->
+  <rect x="16" y="108" width="1028" height="82" rx="10" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.2"/>
+  <rect x="16" y="202" width="1028" height="82" rx="10" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.2"/>
+
+  <!-- 泳道标签 -->
+  <text x="64" y="154" text-anchor="middle" class="row-lbl">整车节点</text>
+  <text x="64" y="248" text-anchor="middle" class="row-lbl">软件阶段</text>
+  <line x1="112" y1="116" x2="112" y2="276" stroke="#AAB8CC" stroke-width="1.2"/>
+
+  <!-- 时间刻度虚线 -->
+  <g stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3,4">
+    <line x1="175" y1="108" x2="175" y2="306"/>
+    <line x1="290" y1="94"  x2="290" y2="306"/>
+    <line x1="405" y1="94"  x2="405" y2="306"/>
+    <line x1="520" y1="108" x2="520" y2="306"/>
+    <line x1="635" y1="108" x2="635" y2="306"/>
+    <line x1="750" y1="94"  x2="750" y2="306"/>
+    <line x1="865" y1="108" x2="865" y2="306"/>
+    <line x1="980" y1="108" x2="980" y2="306"/>
+  </g>
+
+  <!-- 整车节点行 (y=124..174, center y=149) -->
+  <g>
+    <rect x="124" y="124" width="102" height="50" rx="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+    <text x="175" y="154" text-anchor="middle" class="box-txt-yellow">RFQ / 定点</text>
+
+    <rect x="239" y="124" width="102" height="50" rx="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+    <text x="290" y="154" text-anchor="middle" class="box-txt-yellow">需求冻结</text>
+
+    <rect x="354" y="124" width="102" height="50" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+    <text x="405" y="154" text-anchor="middle" class="box-txt-blue">架构评审</text>
+
+    <rect x="469" y="124" width="102" height="50" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+    <text x="520" y="154" text-anchor="middle" class="box-txt-orange">A 样</text>
+
+    <rect x="584" y="124" width="102" height="50" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+    <text x="635" y="154" text-anchor="middle" class="box-txt-orange">B 样</text>
+
+    <rect x="699" y="124" width="102" height="50" rx="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+    <text x="750" y="154" text-anchor="middle" class="box-txt-purple">C 样 / PPAP</text>
+
+    <rect x="814" y="124" width="102" height="50" rx="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+    <text x="865" y="154" text-anchor="middle" class="box-txt-purple">整车验证</text>
+
+    <rect x="929" y="124" width="102" height="50" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+    <text x="980" y="154" text-anchor="middle" class="box-txt-green">SOP 量产</text>
+  </g>
+
+  <!-- 软件阶段行 (y=218..268, center y=243) -->
+  <g>
+    <rect x="124" y="218" width="102" height="50" rx="8" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.4" stroke-dasharray="4,3"/>
+    <text x="175" y="248" text-anchor="middle" class="box-txt-muted">售前评估</text>
+
+    <rect x="239" y="218" width="102" height="50" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+    <text x="290" y="248" text-anchor="middle" class="box-txt-blue">项目启动</text>
+
+    <rect x="354" y="218" width="102" height="50" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+    <text x="405" y="248" text-anchor="middle" class="box-txt-blue">BSW 配置</text>
+
+    <rect x="469" y="218" width="102" height="50" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+    <text x="520" y="248" text-anchor="middle" class="box-txt-orange">CDD 开发</text>
+
+    <rect x="584" y="218" width="102" height="50" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+    <text x="635" y="248" text-anchor="middle" class="box-txt-orange">集成测试</text>
+
+    <rect x="699" y="218" width="102" height="50" rx="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+    <text x="750" y="248" text-anchor="middle" class="box-txt-purple">台架联调</text>
+
+    <rect x="814" y="218" width="102" height="50" rx="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+    <text x="865" y="248" text-anchor="middle" class="box-txt-purple">问题闭环</text>
+
+    <rect x="929" y="218" width="102" height="50" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+    <text x="980" y="248" text-anchor="middle" class="box-txt-green">量产维护</text>
+  </g>
+
+  <!-- 底部时间轴 -->
+  <line x1="124" y1="306" x2="1034" y2="306" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <g class="axis-txt" text-anchor="middle">
+    <text x="175" y="328">T0 定点</text>
+    <text x="290" y="328">T1 冻需</text>
+    <text x="405" y="328">T2 架构</text>
+    <text x="520" y="328">T3 A样</text>
+    <text x="635" y="328">T4 B样</text>
+    <text x="750" y="328">T5 C样</text>
+    <text x="865" y="328">T6 整车</text>
+    <text x="980" y="328">T7 SOP</text>
+  </g>
+</svg>

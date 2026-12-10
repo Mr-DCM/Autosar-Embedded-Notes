@@ -63,45 +63,7 @@ MCU 上要的是 MPU 的"**防呆**"：错误访问当场触发 fault（快失�
 - **背景区域（Background Region）**：未命中任何已定义区域时的默认属性——通常映射整个地址空间的默认访问规则；把背景区域关掉可以做到"白名单"式防护（默认全禁止，仅定义的区域可访问），但漏配哪个区哪里就 fault。
 - ECU 上的典型用法：OS/内核区只读（防跑飞改写）、每任务栈限界（栈溢出当场 fault）、外设区按任务授权、代码区 XN 之外全只读。
 
-```plantuml
-@startuml
-title 核-Cache/TCM-总线-DMA-外设的访问路径与保护点
-skinparam defaultFontName "Microsoft YaHei"
-package "CPU 核" {
-  [执行单元]
-}
-package "核侧加速与保护" {
-  [I-Cache / 预取] as IC
-  [D-Cache] as DC
-  [MPU 检查] as MPU
-}
-package "紧耦合内存(私有)" {
-  [PSPR / ITCM] as PSPR
-  [DSPR / DTCM] as DSPR
-}
-package "系统互联" {
-  [系统总线/矩阵]
-}
-package "从设备" {
-  [共享SRAM]
-  [Flash]
-  [DMA引擎]
-  [外设 SFR]
-}
-[执行单元] --> MPU
-MPU --> IC
-MPU --> DC
-IC --> PSPR : 命中TCM零等待
-DC --> DSPR : 命中TCM零等待
-IC --> 系统总线 : miss
-DC --> 系统总线 : miss
-系统总线 --> 共享SRAM
-系统总线 --> Flash
-系统总线 --> DMA引擎
-系统总线 --> 外设 SFR
-DMA引擎 --> 共享SRAM : 绕过CPU cache\n(一致性风险点)
-@enduml
-```
+![核—Cache/TCM—总线—DMA—外设的访问路径与保护点](../../_assets/svg/体系结构通用-03-Cache与MPU-01.svg)
 
 ## 寄存器与位表
 
@@ -119,18 +81,18 @@ AP 权限编码（特权/非特权 × 读/写）与 SIZE 编码表**查 ARMv7-M 
 
 ### TriCore（TC377）
 
-TC1.6P 核内是否有 MPU/范围保护（Range Protection）单元、其寄存器组名称与位定义：**查 TC377 UM 的内存保护相关章节**（TC3xx 体系下保护机制与 Cortex-M 的区域式 MPU 模型不同，不能照搬 M 核的配置思路）。通用结论可先记住：AURIX 的确定性主要靠 DSPR/PSPR 私有性 + lockstep，而不是"给共享存储配权限"这条路。
+TC377（`TC1.6.2P`）核内同样具备**硬件内存保护单元（MPU）**：由 `SYSCON.PROTEN` 总开关控制，提供多组保护寄存器集（`PRS0..5`）及数据/代码范围保护寄存器（`DPR0..17`、`CPR0..9` 与 `DPRE`/`DPWE`/`CPXE` 权限位图），用于支撑 AUTOSAR OS 内存保护（Memory Protection）与外设隔离——其范围式（下界+上界地址对）模型与 Cortex-M 的 2 的幂次方 Region 模型不同，具体位定义**查 TC3xx Architecture Manual 与 TC377 UM 内存保护章节**。
 
 ## 双平台对照
 
-| 维度 | TC377（TriCore TC1.6P） | S32K（Cortex-M4 / M7） |
+| 维度 | TC377（TriCore TC1.6.2P） | S32K（Cortex-M4 / M7） |
 |---|---|---|
-| 指令缓存 | 无传统 I-cache，靠 PFLASH 缓冲/PSPR（以 UM 为准） | M4 无 I-cache（Flash 预取/加速）；M7 带 I-cache（S32K3，容量查 RM） |
-| 数据缓存 | 无传统 D-cache，DSPR 充当"显式 D-cache" | M4 无 D-cache；M7 带 D-cache（S32K3） |
-| 一致性风险 | 低（DMA 多与 CPU 分区而治，不经过核内 cache） | M7 上 DMA × D-cache 是经典坑点 |
-| 内存保护 | 保护机制查 UM（非 Cortex-M 区域模型） | MPU 区域式：M4 可选 8 区、M7 可配 16 区（具体以型号 RM 为准） |
-| 栈保护手段 | 软件限界/OS 检查为主（手段查 UM/OS 手册） | MPU 区域做栈护栏，溢出即 fault |
-| 典型工程结论 | 功能代码进 PSPR/DSPR，天然确定性 | M7 上对 DMA 缓冲设非缓存区或手动 clean/invalidate |
+| 指令缓存 | 每核 **32 KB P-Cache**（2 路组相联，缓存 PFlash 取指；PSPR 不经过 Cache） | S32K1 (M4) 无 I-Cache（靠 Flash 预取缓冲）；S32K3 (M7) 带 I-Cache（容量查 RM） |
+| 数据缓存 | 每核 **16 KB D-Cache**（缓存经 `0x8/0x9` 段的远端访存；DSPR 与 `0xA/0xB` 段绕过 Cache） | S32K1 (M4) 无 D-Cache；S32K3 (M7) 带 D-Cache |
+| 一致性风险 | 核私有 DSPR 零 Cache 风险；若 DMA 与 CPU 共享 DLMU/DAM0，建议映射至非缓存段（`0xB`/`0xA`） | S32K3 (M7) 上 DMA × D-Cache 是经典坑点，需 clean/invalidate 或配 Non-cacheable MPU 区域 |
+| 内存保护 | 硬件范围式 MPU（`DPRx`/`CPRx` + `PRS`，`SYSCON.PROTEN` 使能） | S32K1 (M4) 无核内 ARM MPU，采用总线交叉开关上的 **System MPU（`SYSMPU`）**；S32K3 (M7) 带 16 区 ARM MPU + XRDC |
+| 栈保护手段 | OS 栈监控 + DSPR 范围保护（`DPRx`） | MPU 区域做栈护栏（溢出触及低地址禁区即 MemManage Fault） |
+| 典型工程结论 | 热点数据/代码放 DSPR/PSPR 天然免 Cache；共享 DMA 缓冲走非缓存地址段 | S32K3 上对 DMA 缓冲设非缓存区或手动 clean/invalidate |
 
 ## 代码/实操
 
@@ -164,8 +126,8 @@ MPU 配置步骤（CMSIS 风格概念示例，寄存器名以厂商头文件为�
    答：MMU 做虚拟地址转换 + 页粒度保护，支撑多进程；MPU 只做区域式权限检查，无转换、低延迟低功耗。MCU 无虚拟内存需求，要的是任务隔离、栈护栏、外设授权的快失败。
 4. **什么是背景区域？**
    答：访问未命中任何已配置区域时使用的默认属性（由使能位控制），相当于兜底规则；白名单式配置即关闭背景区域，未定义即禁止。
-5. **为什么 TC377 上很少讨论 cache 一致性？**
-   答：TC3xx 核以私有 DSPR/PSPR 为主要工作存储，固定地址、不经 cache、单周期访问，没有副本就没有一致性问题；共享资源问题转化为总线带宽与分区规划问题。
+5. **为什么 TC377 上较容易规避 Cache 一致性问题？**
+   答：虽然 TC377 核内带 32 KB P-Cache 与 16 KB D-Cache，但每核私有 DSPR/PSPR 根本不经过 Cache，且地址空间明确区分了可缓存段（`0x8/0x9`）与非缓存段（`0xA/0xB`）；把共享/DMA 缓冲放到非缓存段或本核 DSPR，即可从地址映射上免除一致性风险。
 6. **如何在 ECU 上用 MPU 保护任务栈？**
    答：给每个任务栈尾部（低地址端）设一小块"禁止写"区域作为护栏，溢出触及护栏立即 fault，handler 里定位任务；比 OS 轮询水印更及时。
 

@@ -1,0 +1,18 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 以 DID/RID 设计表为中心的三表同源流转
+top to bottom direction
+
+database "DID/RID 设计表\n(唯一事实源：编号/布局/权限/换算/异常值)" as DESIGN <<yellow>>
+rectangle "Dcm 配置\n(DcmDspDid/会话/安全/回调)" as DCM <<green>>
+rectangle "CDD/ODX 数据库\n(诊断仪侧解读)" as CDD <<blue>>
+rectangle "应用代码\n(数据提供/打包函数)" as APP <<orange>>
+rectangle "测试用例\n(验收：已知值双向核对)" as TEST <<purple>>
+
+DESIGN --> DCM : 生成/核对
+DESIGN --> CDD : 生成/核对
+DESIGN --> APP : 布局与换算依据
+DCM <..> CDD : 版本对齐验收
+APP --> TEST : 打包实现
+DESIGN --> TEST : 期望值来源
+@enduml

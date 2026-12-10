@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="505" viewBox="0 0 1060 505">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4A78B8"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1060" height="505" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="530" y="34" text-anchor="middle" class="title">感性负载（继电器 / 电磁阀）低边开关驱动与续流二极管保护回路</text>
+  <text x="530" y="54" text-anchor="middle" class="subtitle">电感电流不能突变（V = L·di/dt）· 续流二极管 D1 反向并联在线圈两端（阴极朝 +12V），关断时钳位尖峰并泄放磁能</text>
+
+  <!-- ==================== LEFT PANEL: SWITCH ON (ENERGIZING) ==================== -->
+  <rect x="24" y="72" width="496" height="348" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="86" width="290" height="24" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="185" y="102" text-anchor="middle" class="label-blue">① 导通态：低边开关闭合，线圈储能</text>
+
+  <rect x="40" y="120" width="464" height="284" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- +12V Supply -->
+  <rect x="210" y="130" width="96" height="24" rx="6" ry="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+  <text x="258" y="146" text-anchor="middle" class="label-orange">+12V (KL30)</text>
+  <line x1="258" y1="154" x2="258" y2="174" stroke="#E07B39" stroke-width="2.2"/>
+  <circle cx="258" cy="174" r="3.8" fill="#E07B39"/>
+
+  <!-- Parallel branches top horizontal -->
+  <line x1="178" y1="174" x2="338" y2="174" stroke="#4A78B8" stroke-width="2.2"/>
+
+  <!-- Left branch: Coil L + R -->
+  <line x1="178" y1="174" x2="178" y2="194" stroke="#4A78B8" stroke-width="2.2"/>
+  <rect x="140" y="194" width="76" height="62" rx="8" ry="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="178" y="218" text-anchor="middle" class="label-yellow">线圈 L+R</text>
+  <text x="178" y="236" text-anchor="middle" class="small-muted" style="font-size:10px;">+ 上端</text>
+  <text x="178" y="250" text-anchor="middle" class="small-muted" style="font-size:10px;">− 下端</text>
+  <line x1="178" y1="256" x2="178" y2="278" stroke="#4A78B8" stroke-width="2.2"/>
+
+  <!-- Blue Current Arrow (Down through Coil) -->
+  <line x1="124" y1="196" x2="124" y2="256" stroke="#4A78B8" stroke-width="2.4" marker-end="url(#arr-blue)"/>
+  <text x="86" y="222" text-anchor="middle" class="label-blue" style="font-size:11px;">I_L 建立</text>
+  <text x="86" y="238" text-anchor="middle" class="small-muted" style="font-size:10px;">E = ½LI²</text>
+
+  <!-- Right branch: Freewheeling Diode D1 (Cathode UP to +12V, OFF) -->
+  <line x1="338" y1="174" x2="338" y2="210" stroke="#94A3B8" stroke-width="2.0"/>
+  <line x1="324" y1="210" x2="352" y2="210" stroke="#5A6B84" stroke-width="2.6"/>
+  <polygon points="338,210 324,238 352,238" fill="#F1F5F9" stroke="#5A6B84" stroke-width="1.8"/>
+  <line x1="338" y1="238" x2="338" y2="278" stroke="#94A3B8" stroke-width="2.0"/>
+  <text x="418" y="214" text-anchor="middle" class="small" style="font-weight:700;">D1 续流二极管</text>
+  <text x="418" y="230" text-anchor="middle" class="small-muted">阴极朝 +12V</text>
+  <text x="418" y="246" text-anchor="middle" class="small-muted">导通态反偏截止</text>
+
+  <!-- Parallel branches bottom junction -->
+  <line x1="178" y1="278" x2="338" y2="278" stroke="#4A78B8" stroke-width="2.2"/>
+  <circle cx="258" cy="278" r="3.8" fill="#4A78B8"/>
+  <line x1="258" y1="278" x2="258" y2="306" stroke="#4A78B8" stroke-width="2.2"/>
+
+  <!-- Low-Side Switch (CLOSED) -->
+  <rect x="172" y="306" width="172" height="44" rx="8" ry="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="258" y="325" text-anchor="middle" class="label-green">低边开关（NPN / NMOS）</text>
+  <text x="258" y="342" text-anchor="middle" class="small" style="font-size:10.5px;">闭合导通（驱动 = ON）</text>
+
+  <!-- Driver arrow to Low-Side Switch -->
+  <rect x="52" y="314" width="84" height="28" rx="6" ry="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.3"/>
+  <text x="94" y="332" text-anchor="middle" class="label-blue" style="font-size:10.5px;">MCU / 驱动</text>
+  <line x1="136" y1="328" x2="168" y2="328" stroke="#4A78B8" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+
+  <!-- Switch to GND -->
+  <line x1="258" y1="350" x2="258" y2="372" stroke="#4A78B8" stroke-width="2.2"/>
+  <line x1="242" y1="372" x2="274" y2="372" stroke="#5A6B84" stroke-width="2.2"/>
+  <line x1="248" y1="378" x2="268" y2="378" stroke="#5A6B84" stroke-width="1.7"/>
+  <line x1="253" y1="384" x2="263" y2="384" stroke="#5A6B84" stroke-width="1.4"/>
+  <text x="294" y="382" text-anchor="middle" class="small-muted" style="font-size:10.5px;">GND</text>
+  <text x="416" y="332" text-anchor="middle" class="label-green" style="font-size:11px;">V_SW ≈ 0.1~0.2 V</text>
+
+  <!-- ==================== RIGHT PANEL: SWITCH OFF (FREEWHEELING) ==================== -->
+  <rect x="540" y="72" width="496" height="348" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="556" y="86" width="322" height="24" rx="12" ry="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.2"/>
+  <text x="717" y="102" text-anchor="middle" class="label-orange">② 关断态：开关断开，D1 导通形成续流环路</text>
+
+  <rect x="556" y="120" width="464" height="284" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- +12V Supply -->
+  <rect x="726" y="130" width="96" height="24" rx="6" ry="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+  <text x="774" y="146" text-anchor="middle" class="label-orange">+12V (KL30)</text>
+  <line x1="774" y1="154" x2="774" y2="174" stroke="#E07B39" stroke-width="2.2"/>
+  <circle cx="774" cy="174" r="3.8" fill="#E07B39"/>
+
+  <!-- Freewheeling Loop Highlight (Orange dashed loop) -->
+  <rect x="676" y="164" width="196" height="124" rx="14" ry="14" fill="#FDF0E3" fill-opacity="0.35" stroke="#E07B39" stroke-width="1.5" stroke-dasharray="5,3"/>
+
+  <!-- Parallel branches top horizontal -->
+  <line x1="694" y1="174" x2="854" y2="174" stroke="#E07B39" stroke-width="2.4"/>
+
+  <!-- Left branch: Coil L + R (polarity flipped: bottom +, top -) -->
+  <line x1="694" y1="174" x2="694" y2="194" stroke="#E07B39" stroke-width="2.4"/>
+  <rect x="656" y="194" width="76" height="62" rx="8" ry="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.8"/>
+  <text x="694" y="218" text-anchor="middle" class="label-yellow">线圈 L+R</text>
+  <text x="694" y="235" text-anchor="middle" class="label-red" style="font-size:10px;">− (上端 12V)</text>
+  <text x="694" y="250" text-anchor="middle" class="label-red" style="font-size:10px;">+ (下端 12.7V)</text>
+  <line x1="694" y1="256" x2="694" y2="278" stroke="#E07B39" stroke-width="2.4"/>
+
+  <!-- Orange Current Arrows (Counter-clockwise loop: down coil -> right -> up D1 -> left) -->
+  <line x1="640" y1="196" x2="640" y2="256" stroke="#E07B39" stroke-width="2.6" marker-end="url(#arr-orange)"/>
+  <line x1="886" y1="256" x2="886" y2="196" stroke="#E07B39" stroke-width="2.6" marker-end="url(#arr-orange)"/>
+  <text x="602" y="220" text-anchor="middle" class="label-orange" style="font-size:11px;">续流环流</text>
+  <text x="602" y="236" text-anchor="middle" class="small-muted" style="font-size:10px;">τ = L / R</text>
+  <text x="602" y="250" text-anchor="middle" class="small-muted" style="font-size:10px;">指数衰减</text>
+
+  <!-- Right branch: Freewheeling Diode D1 (FORWARD CONDUCTING!) -->
+  <line x1="854" y1="174" x2="854" y2="210" stroke="#E07B39" stroke-width="2.4"/>
+  <line x1="840" y1="210" x2="868" y2="210" stroke="#B3541E" stroke-width="2.8"/>
+  <polygon points="854,210 840,238 868,238" fill="#FDF0E3" stroke="#B3541E" stroke-width="2.0"/>
+  <line x1="854" y1="238" x2="854" y2="278" stroke="#E07B39" stroke-width="2.4"/>
+  <text x="952" y="214" text-anchor="middle" class="label-orange" style="font-size:11px;">D1 正向导通!</text>
+  <text x="952" y="230" text-anchor="middle" class="small">V_F ≈ 0.7 V</text>
+  <text x="952" y="246" text-anchor="middle" class="small-muted">提供泄洪通道</text>
+
+  <!-- Bottom junction -->
+  <line x1="694" y1="278" x2="854" y2="278" stroke="#E07B39" stroke-width="2.4"/>
+  <circle cx="774" cy="278" r="3.8" fill="#E07B39"/>
+  <line x1="774" y1="278" x2="774" y2="306" stroke="#94A3B8" stroke-width="2.0" stroke-dasharray="4,3"/>
+
+  <!-- Low-Side Switch (OPEN) -->
+  <rect x="688" y="306" width="172" height="44" rx="8" ry="8" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.6"/>
+  <text x="774" y="325" text-anchor="middle" class="label-red">低边开关（NPN / NMOS）</text>
+  <text x="774" y="342" text-anchor="middle" class="small" style="font-size:10.5px;">已关断（驱动 = OFF）</text>
+
+  <!-- Clamp Voltage Callout Badge -->
+  <rect x="876" y="294" width="134" height="58" rx="8" ry="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+  <text x="943" y="313" text-anchor="middle" class="label-green" style="font-size:11px;">V_SW 安全钳位</text>
+  <text x="943" y="330" text-anchor="middle" class="small" style="font-weight:700;">≈ 12V + 0.7V</text>
+  <text x="943" y="345" text-anchor="middle" class="small-muted" style="font-size:9.5px;">无 D1 则飙升至上百 V</text>
+
+  <!-- Switch to GND -->
+  <line x1="774" y1="350" x2="774" y2="372" stroke="#94A3B8" stroke-width="2.0"/>
+  <line x1="758" y1="372" x2="790" y2="372" stroke="#5A6B84" stroke-width="2.2"/>
+  <line x1="764" y1="378" x2="784" y2="378" stroke="#5A6B84" stroke-width="1.7"/>
+  <line x1="769" y1="384" x2="779" y2="384" stroke="#5A6B84" stroke-width="1.4"/>
+  <text x="810" y="382" text-anchor="middle" class="small-muted" style="font-size:10.5px;">GND</text>
+  <text x="622" y="332" text-anchor="middle" class="small-muted" style="font-size:10.5px;">回路电流 = 0</text>
+
+  <!-- ==================== BOTTOM RULE BAR ==================== -->
+  <rect x="24" y="436" width="1012" height="52" rx="10" ry="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.3"/>
+  <text x="530" y="458" text-anchor="middle" class="label-red">两条铁律：① 接在负载与 GND 之间的是低边开关（NPN/NMOS），切勿误称高边开关；② D1 阴极必须接 +12V，接反则闭合瞬间短路烧管</text>
+  <text x="530" y="476" text-anchor="middle" class="small">加速退磁进阶：单纯二极管钳位在 0.7 V 退磁较慢（3~5τ）；喷油嘴/高频电磁阀常改用 RCD 或稳压管+二极管提升钳位电压以加速释放</text>
+</svg>

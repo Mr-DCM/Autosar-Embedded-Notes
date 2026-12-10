@@ -26,8 +26,8 @@
             </PARAMETER-VALUES>
             <REFERENCE-VALUES>               <!-- 引用：指向别的容器，子容器再递归 -->
               <ECUC-REFERENCE-VALUE>
-                <DEFINITION-REF .../NvMTargetBlockRef</DEFINITION-REF>
-                <VALUE>/NvM/NvmBlock_Lcfg</VALUE>
+                <DEFINITION-REF DEST="ECUC-REFERENCE-DEF">/Vendor/NvM/NvMBlockCfg/NvMTargetBlockRef</DEFINITION-REF>
+                <VALUE-REF DEST="ECUC-CONTAINER-VALUE">/NvM/NvmBlock_Lcfg</VALUE-REF>
               </ECUC-REFERENCE-VALUE>
             </REFERENCE-VALUES>
             <SUB-CONTAINERS>...</SUB-CONTAINERS>
@@ -90,12 +90,12 @@ def get_param(container, want, default=""):
     return default
 
 def get_ref(container, want):
-    """按引用定义短名取引用目标的尾段（如被引用的 Pdu 名）"""
+    """按引用定义短名取引用目标的尾段（AUTOSAR R4 ECUC 引用使用 VALUE-REF / TARGET-REF）"""
     for e in container.iter():
         if local(e.tag) in ("ECUC-REFERENCE-VALUE", "ECUC-INSTANCE-REFERENCE-VALUE") \
            and def_name(e) == want:
-            for v in e:
-                if local(v.tag) == "VALUE":
+            for v in e.iter():
+                if local(v.tag) in ("VALUE-REF", "TARGET-REF", "VALUE"):
                     return (v.text or "").rstrip('/').rsplit('/', 1)[-1]
     return ""
 ```

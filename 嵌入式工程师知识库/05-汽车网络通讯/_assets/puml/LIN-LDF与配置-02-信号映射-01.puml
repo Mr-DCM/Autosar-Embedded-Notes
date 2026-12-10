@@ -1,0 +1,16 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 信号从 LDF 到总线位的配置链路
+
+rectangle "LDF\nsignals + frames 节" as LDF <<green>>
+rectangle "系统描述 ARXML" as SYS <<blue>>
+rectangle "Com (ECU 配置)" as COM <<purple>>
+rectangle "LinIf" as LIF <<orange>>
+rectangle "LinDrv" as DRV <<yellow>>
+
+LDF --> SYS : 工具导出为 ISignalGroup / ISignal\n(网络语义，含端序与位偏移)
+SYS --> COM : ECU 提取: ISignal → Com Signal\nSignalToPduMapping 定座位
+SYS --> LIF : frame → LinIfFrame\n(PID / 长度 / 校验)
+COM --> DRV : 发送链: PduR → LinIf → LinDrv
+note right of COM : Com 只认“Signal 在 PDU 里的\n起始位 / 长度 / 端序”，\n不直接解析 LDF
+@enduml

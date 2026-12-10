@@ -1,0 +1,23 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title TC377 非易失存储与 AUTOSAR 软件承接（骨架）
+
+package "AUTOSAR BSW" {
+  rectangle "NvM 块管理" as NVM <<blue>>
+  rectangle "Fee 逻辑块/磨损均衡" as FEE <<purple>>
+  rectangle "Fls 擦写作业" as FLS <<orange>>
+}
+package "TC377 非易失存储" {
+  rectangle "DMU 擦写命令/保护" as DMU <<yellow>>
+  rectangle "PFlash Bank0" as PF0 <<green>>
+  rectangle "PFlash Bank1" as PF1 <<green>>
+  rectangle "DFlash0 / DFlash1" as DF <<green>>
+}
+
+NVM --> FEE
+FEE --> FLS
+FLS --> DMU
+DMU --> PF0
+DMU --> PF1
+DMU --> DF
+@enduml

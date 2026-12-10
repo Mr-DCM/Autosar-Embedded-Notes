@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="2230" viewBox="0 0 1900 2230" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444444"/></marker></defs>
+<rect x="0" y="0" width="1900" height="2230" fill="#FFFFFF"/>
+<text x="950" y="40" text-anchor="middle" font-size="30.4" fill="#1F3A5F" font-weight="bold">UDS 诊断请求全链路：接收 → 处理 → 响应 → 确认</text>
+<text x="950" y="78" text-anchor="middle" font-size="22.8" fill="#666666">Can → CanIf → PduR → CanTp → Dcm 单帧/多帧全调用栈；Tx Confirmation 后的会话切换与收尾</text>
+<rect x="40" y="130" width="1820" height="560" rx="12" fill="#F4F8FD" stroke="#7A96BC" stroke-width="1.8" stroke-dasharray="7,4"/>
+<text x="70" y="168" text-anchor="start" font-size="22.8" fill="#2F4B6E" font-weight="bold">① 接收链：CAN 总线 → CanIf → PduR → CanTp（物理请求 0x7xx 为例）</text>
+<rect x="70" y="195" width="324" height="130" rx="8" fill="#F2F2F2" stroke="#999999" stroke-width="1.4"/>
+<text x="232" y="225" text-anchor="middle" font-size="20.3" fill="#4D4D4D" font-weight="bold">CAN 总线</text>
+<text x="232" y="252" text-anchor="middle" font-size="17.7" fill="#4D4D4D">物理请求（如 0x7E0）</text>
+<text x="232" y="277" text-anchor="middle" font-size="17.7" fill="#4D4D4D">功能请求（0x7DF）</text>
+<text x="232" y="302" text-anchor="middle" font-size="17.7" fill="#4D4D4D">SF / FF / CF / FC 帧</text>
+<rect x="434" y="195" width="324" height="130" rx="8" fill="#F2F2F2" stroke="#999999" stroke-width="1.4"/>
+<text x="596" y="225" text-anchor="middle" font-size="20.3" fill="#4D4D4D" font-weight="bold">Can：接收中断</text>
+<text x="596" y="252" text-anchor="middle" font-size="17.7" fill="#4D4D4D">Can ISR 从 Rx FIFO 取帧</text>
+<text x="596" y="277" text-anchor="middle" font-size="17.7" fill="#4D4D4D">（诊断报文配独立</text>
+<text x="596" y="302" text-anchor="middle" font-size="17.7" fill="#4D4D4D">HardwareObject + Rx FIFO）</text>
+<rect x="798" y="195" width="324" height="130" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="960" y="225" text-anchor="middle" font-size="20.3" fill="#2F4B6E" font-weight="bold">CanIf：CanIf_RxIndication</text>
+<text x="960" y="252" text-anchor="middle" font-size="17.7" fill="#2F4B6E">Can → CanIf 统一入口</text>
+<text x="960" y="277" text-anchor="middle" font-size="17.7" fill="#2F4B6E">软件滤波 + DLC 校验</text>
+<text x="960" y="302" text-anchor="middle" font-size="17.7" fill="#2F4B6E">RxIndicationFctList 分发</text>
+<rect x="1162" y="195" width="324" height="130" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="1324" y="225" text-anchor="middle" font-size="20.3" fill="#2F4B6E" font-weight="bold">PduR：PduR_CanIfRxIndication</text>
+<text x="1324" y="252" text-anchor="middle" font-size="17.7" fill="#2F4B6E">UDSPHY_REQ 路由条目</text>
+<text x="1324" y="277" text-anchor="middle" font-size="17.7" fill="#2F4B6E">TP_UNBUFFERED_RX</text>
+<text x="1324" y="302" text-anchor="middle" font-size="17.7" fill="#2F4B6E">（"第一公里"过滤点）</text>
+<rect x="1526" y="195" width="324" height="130" rx="8" fill="#E6F7F7" stroke="#4FB3B3" stroke-width="1.4"/>
+<text x="1688" y="238" text-anchor="middle" font-size="20.3" fill="#267575" font-weight="bold">CanTp：CanTp_RxIndication</text>
+<text x="1688" y="265" text-anchor="middle" font-size="17.7" fill="#267575">解析 N_PCI 帧类型</text>
+<text x="1688" y="290" text-anchor="middle" font-size="17.7" fill="#267575">分流 SF / FF / CF / FC</text>
+<line x1="394" y1="260" x2="434" y2="260" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="758" y1="260" x2="798" y2="260" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="1122" y1="260" x2="1162" y2="260" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="1486" y1="260" x2="1526" y2="260" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+<polyline points="1688,325 1688,360 510,360 510,400" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+<polyline points="1688,325 1688,360 1425,360 1425,400" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+<text x="700" y="350" text-anchor="middle" font-size="19.0" fill="#444444" font-weight="bold">SF</text>
+<text x="1600" y="350" text-anchor="middle" font-size="19.0" fill="#444444" font-weight="bold">FF + CF</text>
+<rect x="70" y="400" width="880" height="265" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="510" y="484" text-anchor="middle" font-size="22.8" fill="#3F6F35" font-weight="bold">单帧 SF（请求 ≤ 7 字节）——一次完成</text>
+<text x="510" y="512" text-anchor="middle" font-size="19.0" fill="#3F6F35">解析 PCI（低半字节 = 0）取长度，同一次调用链内完成：</text>
+<text x="510" y="538" text-anchor="middle" font-size="19.0" fill="#3F6F35">PduR_DcmStartOfReception → Dcm_StartOfReception（协商 Dcm 缓冲）</text>
+<text x="510" y="564" text-anchor="middle" font-size="19.0" fill="#3F6F35">→ PduR_DcmTpRxIndication → Dcm_TpRxIndication（请求即刻完整到达 Dcm）</text>
+<text x="510" y="590" text-anchor="middle" font-size="19.0" fill="#3F6F35">单帧请求不经流控、无需等待——收到即触发 Dcm 处理</text>
+<rect x="990" y="400" width="870" height="265" rx="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+<text x="1425" y="471" text-anchor="middle" font-size="22.8" fill="#5B3E96" font-weight="bold">多帧 FF + CF（请求 &gt; 7 字节）——分段接收</text>
+<text x="1425" y="499" text-anchor="middle" font-size="19.0" fill="#5B3E96">首帧 FF：解析 FF_DL → Dcm_StartOfReception 协商缓冲（可缩窗）</text>
+<text x="1425" y="525" text-anchor="middle" font-size="19.0" fill="#5B3E96">→ CanTp 组流控帧 FC（BS/STmin）→ CanIf_Transmit 发往总线</text>
+<text x="1425" y="551" text-anchor="middle" font-size="19.0" fill="#5B3E96">连续帧 CF 循环：SN 逐帧递增校验 → PduR_DcmCopyRxData</text>
+<text x="1425" y="577" text-anchor="middle" font-size="19.0" fill="#5B3E96">→ Dcm_CopyRxData 逐段拷入；累计达 FF_DL → Dcm_TpRxIndication</text>
+<text x="1425" y="603" text-anchor="middle" font-size="19.0" fill="#5B3E96">（N_Cr 超时则复位 Rx 连接，请求作废）</text>
+<rect x="40" y="720" width="1820" height="470" rx="12" fill="#F8F4FD" stroke="#9B7ABC" stroke-width="1.8" stroke-dasharray="7,4"/>
+<text x="70" y="758" text-anchor="start" font-size="22.8" fill="#5B3B7E" font-weight="bold">② Dcm 处理：任务调度（Dcm_Tsk.c，Dcm_MainFunction 周期驱动）</text>
+<rect x="70" y="785" width="520" height="150" rx="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+<text x="330" y="813" text-anchor="middle" font-size="20.3" fill="#5B3E96" font-weight="bold">Dcm_MainFunction（周期任务）</text>
+<text x="330" y="840" text-anchor="middle" font-size="17.7" fill="#5B3E96">Tsk 微内核按事件表调度任务：</text>
+<text x="330" y="865" text-anchor="middle" font-size="17.7" fill="#5B3E96">Dcm_TpRxIndication 置</text>
+<text x="330" y="890" text-anchor="middle" font-size="17.7" fill="#5B3E96">DCM_TSK_EV_DIAG_RX_NEW_REQ</text>
+<text x="330" y="915" text-anchor="middle" font-size="17.7" fill="#5B3E96">触发接收任务起跑</text>
+<line x1="590" y1="860" x2="620" y2="860" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="620" y="785" width="590" height="150" rx="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+<text x="915" y="825" text-anchor="middle" font-size="20.3" fill="#5B3E96" font-weight="bold">Dcm_DiagTaskRx（接收任务，高优先级）</text>
+<text x="915" y="852" text-anchor="middle" font-size="17.7" fill="#5B3E96">登记新请求、协议/连接管理、</text>
+<text x="915" y="877" text-anchor="middle" font-size="17.7" fill="#5B3E96">P2 定时器起算；</text>
+<text x="915" y="902" text-anchor="middle" font-size="17.7" fill="#5B3E96">请求完整后交 Worker 处理</text>
+<line x1="1210" y1="860" x2="1240" y2="860" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="1240" y="785" width="590" height="150" rx="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+<text x="1535" y="825" text-anchor="middle" font-size="20.3" fill="#5B3E96" font-weight="bold">Dcm_DiagTaskWorker（服务执行）</text>
+<text x="1535" y="852" text-anchor="middle" font-size="17.7" fill="#5B3E96">Dcm_StatCheck：会话/安全/长度三维检查</text>
+<text x="1535" y="877" text-anchor="middle" font-size="17.7" fill="#5B3E96">（不过 → NRC 决策）→ Dcm_SvcXX 服务处理；</text>
+<text x="1535" y="902" text-anchor="middle" font-size="17.7" fill="#5B3E96">耗时操作回 NRC 0x78 挂起（P2* 预算内续命）</text>
+<line x1="1535" y1="935" x2="1535" y2="960" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="70" y="960" width="1760" height="100" rx="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+<text x="950" y="1000" text-anchor="middle" font-size="20.3" fill="#5B3E96" font-weight="bold">Dcm_DiagTaskTx（响应任务，高优先级）</text>
+<text x="950" y="1027" text-anchor="middle" font-size="19.0" fill="#5B3E96">组装正/负响应 → 发起 TP 发送；期间可发 RCRRP（0x78）；P2/S3 定时器在此管理</text>
+<rect x="70" y="1085" width="1760" height="80" rx="9" fill="#FFF9E6" stroke="#BF9000" stroke-width="1.4"/>
+<text x="950" y="1115" text-anchor="middle" font-size="19.0" fill="#7F6000" font-weight="bold">Dcm 连接状态推进：等请求 → 接收中（SF 即完 / FF+CF 分段收）→ 处理中（可能 0x78 循环）→ 响应待发 → 发送中 → 已确认 → 回等请求</text>
+<text x="950" y="1148" text-anchor="middle" font-size="17.7" fill="#7F6000">会话状态独立维护（默认/扩展/编程）——切换发生在 Tx Confirmation 之后（见④）："正响应已发出 ≠ 会话已切换"</text>
+<rect x="40" y="1215" width="1820" height="480" rx="12" fill="#F2FBF4" stroke="#5FA878" stroke-width="1.8" stroke-dasharray="7,4"/>
+<text x="70" y="1253" text-anchor="start" font-size="22.8" fill="#2E6B47" font-weight="bold">③ 响应发送链：Dcm → CanTp → CanIf → Can（响应 ID 如 0x7E8）</text>
+<rect x="70" y="1280" width="400" height="130" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="270" y="1323" text-anchor="middle" font-size="20.3" fill="#3F6F35" font-weight="bold">Dcm_DiagTaskTx</text>
+<text x="270" y="1350" text-anchor="middle" font-size="17.7" fill="#3F6F35">响应就绪（缓冲内）</text>
+<text x="270" y="1375" text-anchor="middle" font-size="17.7" fill="#3F6F35">经 PduR 发起 TP 发送</text>
+<rect x="500" y="1280" width="400" height="130" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="700" y="1310" text-anchor="middle" font-size="20.3" fill="#3F6F35" font-weight="bold">PduR_DcmTransmit</text>
+<text x="700" y="1337" text-anchor="middle" font-size="17.7" fill="#3F6F35">查 PduR_MmRom 路由：</text>
+<text x="700" y="1362" text-anchor="middle" font-size="17.7" fill="#3F6F35">LoTpTransmitFctPtr</text>
+<text x="700" y="1387" text-anchor="middle" font-size="17.7" fill="#3F6F35">= CanTp_Transmit</text>
+<rect x="930" y="1280" width="400" height="130" rx="8" fill="#E6F7F7" stroke="#4FB3B3" stroke-width="1.4"/>
+<text x="1130" y="1310" text-anchor="middle" font-size="20.3" fill="#267575" font-weight="bold">CanTp_Transmit</text>
+<text x="1130" y="1337" text-anchor="middle" font-size="17.7" fill="#267575">按响应总长分流：</text>
+<text x="1130" y="1362" text-anchor="middle" font-size="17.7" fill="#267575">≤ 7B → 单帧 SF</text>
+<text x="1130" y="1387" text-anchor="middle" font-size="17.7" fill="#267575">&gt; 7B → FF + CF</text>
+<rect x="1360" y="1280" width="500" height="130" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="1610" y="1310" text-anchor="middle" font-size="20.3" fill="#3F6F35" font-weight="bold">CanIf_Transmit → Can 邮箱</text>
+<text x="1610" y="1337" text-anchor="middle" font-size="17.7" fill="#3F6F35">PduR_CanIfTransmit</text>
+<text x="1610" y="1362" text-anchor="middle" font-size="17.7" fill="#3F6F35">→ CanIf_Transmit 写邮箱</text>
+<text x="1610" y="1387" text-anchor="middle" font-size="17.7" fill="#3F6F35">→ 总线发出</text>
+<line x1="470" y1="1345" x2="500" y2="1345" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="900" y1="1345" x2="930" y2="1345" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="1330" y1="1345" x2="1360" y2="1345" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+<polyline points="1130,1410 1130,1445 510,1445 510,1485" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+<polyline points="1130,1410 1130,1445 1425,1445 1425,1485" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+<text x="760" y="1436" text-anchor="middle" font-size="19.0" fill="#444444" font-weight="bold">SF</text>
+<text x="1600" y="1436" text-anchor="middle" font-size="19.0" fill="#444444" font-weight="bold">FF + CF</text>
+<rect x="70" y="1485" width="880" height="150" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="510" y="1537" text-anchor="middle" font-size="20.3" fill="#3F6F35" font-weight="bold">单帧（响应 ≤ 7 字节）</text>
+<text x="510" y="1564" text-anchor="middle" font-size="19.0" fill="#3F6F35">CanTp 组 SF（PCI 含长度）一次发出——正响应 50 03 / 67 02 / 54</text>
+<text x="510" y="1590" text-anchor="middle" font-size="19.0" fill="#3F6F35">均走此路；发完即等 Tx Confirmation（见④）</text>
+<rect x="990" y="1485" width="870" height="150" rx="8" fill="#E6F7F7" stroke="#4FB3B3" stroke-width="1.4"/>
+<text x="1425" y="1525" text-anchor="middle" font-size="20.3" fill="#267575" font-weight="bold">多帧（FF + CF）</text>
+<text x="1425" y="1552" text-anchor="middle" font-size="17.7" fill="#267575">发 FF（FF_DL = 响应总长）→ 等请求方 FC（N_Bs 计时）→</text>
+<text x="1425" y="1577" text-anchor="middle" font-size="17.7" fill="#267575">收到 FC 后按 BS/STmin 逐帧发 CF，每段经 PduR_DcmCopyTxData</text>
+<text x="1425" y="1602" text-anchor="middle" font-size="17.7" fill="#267575">→ Dcm_CopyTxData 从 Dcm 缓冲取数；帧间隔遵守 STmin</text>
+<text x="950" y="1672" text-anchor="middle" font-size="17.7" fill="#A12F2B">N_As 教训：N_As 预算（50ms）&lt; 首条指令慢响应（约 90ms）→ CanTp 重置 Tx 连接 → Tx Confirmation 失败 → 会话不切换（表象 NRC 0x7F）</text>
+<rect x="40" y="1720" width="1820" height="450" rx="12" fill="#FDF6EF" stroke="#C08A3E" stroke-width="1.8" stroke-dasharray="7,4"/>
+<text x="70" y="1758" text-anchor="start" font-size="22.8" fill="#8A5A1E" font-weight="bold">④ Tx Confirmation：确认回传与状态收尾（自下而上逐层回调）</text>
+<rect x="70" y="1780" width="400" height="130" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<text x="270" y="1823" text-anchor="middle" font-size="20.3" fill="#B3541E" font-weight="bold">Can 发送完成中断</text>
+<text x="270" y="1850" text-anchor="middle" font-size="17.7" fill="#B3541E">邮箱成功发出（TXOK）</text>
+<text x="270" y="1875" text-anchor="middle" font-size="17.7" fill="#B3541E">Can ISR 上报 CanIf</text>
+<rect x="500" y="1780" width="400" height="130" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<text x="700" y="1823" text-anchor="middle" font-size="20.3" fill="#B3541E" font-weight="bold">CanIf_TxConfirmation</text>
+<text x="700" y="1850" text-anchor="middle" font-size="17.7" fill="#B3541E">按 TxPduId 分发</text>
+<text x="700" y="1875" text-anchor="middle" font-size="17.7" fill="#B3541E">（经 PduR_CanIfTxConfirmation）</text>
+<rect x="930" y="1780" width="400" height="130" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<text x="1130" y="1810" text-anchor="middle" font-size="20.3" fill="#B3541E" font-weight="bold">CanTp_TxConfirmation</text>
+<text x="1130" y="1837" text-anchor="middle" font-size="17.7" fill="#B3541E">SF：单帧即确认</text>
+<text x="1130" y="1862" text-anchor="middle" font-size="17.7" fill="#B3541E">多帧：末帧 CF 后确认</text>
+<text x="1130" y="1887" text-anchor="middle" font-size="17.7" fill="#B3541E">N_As/N_Bs 监视终点</text>
+<rect x="1360" y="1780" width="500" height="130" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<text x="1610" y="1823" text-anchor="middle" font-size="20.3" fill="#B3541E" font-weight="bold">Dcm_TpTxConfirmation</text>
+<text x="1610" y="1850" text-anchor="middle" font-size="17.7" fill="#B3541E">经 PduR_DcmTpTxConfirmation</text>
+<text x="1610" y="1875" text-anchor="middle" font-size="17.7" fill="#B3541E">响应真正送达对端</text>
+<line x1="470" y1="1845" x2="500" y2="1845" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="900" y1="1845" x2="930" y2="1845" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="1330" y1="1845" x2="1360" y2="1845" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="1610" y1="1910" x2="1610" y2="1945" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="70" y="1955" width="1760" height="185" rx="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+<text x="950" y="2012" text-anchor="middle" font-size="22.8" fill="#8A6100" font-weight="bold">Dcm_TpTxConfirmation 之后：PostProcessor 收尾</text>
+<text x="950" y="2040" text-anchor="middle" font-size="19.0" fill="#8A6100">① Dcm_Service10PostProcessor → Dcm_StateSetSession：会话此刻才真正切换（"响应-确认-切换"三段式的最后一环）</text>
+<text x="950" y="2066" text-anchor="middle" font-size="19.0" fill="#8A6100">② S3 定时器刷新（非默认会话续命）；③ 释放 Dcm 缓冲，连接回 IDLE 等待下一请求</text>
+<text x="950" y="2092" text-anchor="middle" font-size="19.0" fill="#8A6100">0x11 ECU Reset（BEFORE_RESET 配置）：正响应确认后再执行复位动作——复位前完成数据存储</text>
+</svg>

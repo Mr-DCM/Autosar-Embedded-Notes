@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="470" viewBox="0 0 1080 470">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4A78B8"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1080" height="470" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="540" y="34" text-anchor="middle" class="title">ADC 模数转换三步流水线：采样保持（S/H）→ 量化比较 → 二进制编码</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle">连续模拟电压 Vin 经时间离散化、幅值台阶化（1 LSB = Vref / 2^N）与寄存器锁存，输出 N-bit 数字码</text>
+
+  <!-- Main Pipeline Container -->
+  <rect x="24" y="72" width="1032" height="232" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- Stage 1 Box: Sample & Hold -->
+  <rect x="44" y="92" width="320" height="192" rx="12" ry="12" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.5"/>
+  <rect x="60" y="102" width="194" height="24" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="157" y="118" text-anchor="middle" class="label-blue">① 采样保持（S/H）</text>
+
+  <!-- Vin Badge -->
+  <rect x="58" y="158" width="44" height="26" rx="6" ry="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+  <text x="80" y="175" text-anchor="middle" class="label-orange">Vin</text>
+  <line x1="102" y1="171" x2="140" y2="171" stroke="#E07B39" stroke-width="2.2"/>
+
+  <!-- Sampling Switch SW -->
+  <circle cx="140" cy="171" r="3.5" fill="#4A78B8"/>
+  <line x1="140" y1="171" x2="178" y2="154" stroke="#4A78B8" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="182" cy="171" r="3.5" fill="#4A78B8"/>
+  <text x="161" y="146" text-anchor="middle" class="label-blue" style="font-size:11px;">SW 采样开关</text>
+  <!-- Clock Control Dashed Arrow -->
+  <line x1="161" y1="196" x2="161" y2="168" stroke="#7B5FB5" stroke-width="1.4" stroke-dasharray="3,2" marker-end="url(#arr-purple)"/>
+  <text x="161" y="210" text-anchor="middle" class="small-muted">采样时钟 fs</text>
+
+  <!-- Hold Node + Ch Capacitor to GND -->
+  <line x1="185" y1="171" x2="344" y2="171" stroke="#4A78B8" stroke-width="2.2"/>
+  <circle cx="248" cy="171" r="4" fill="#4A78B8"/>
+  <line x1="248" y1="171" x2="248" y2="198" stroke="#4A78B8" stroke-width="2.0"/>
+  <!-- Capacitor Plates -->
+  <line x1="232" y1="198" x2="264" y2="198" stroke="#4A78B8" stroke-width="2.4"/>
+  <line x1="232" y1="206" x2="264" y2="206" stroke="#4A78B8" stroke-width="2.4"/>
+  <line x1="248" y1="206" x2="248" y2="232" stroke="#5A6B84" stroke-width="2.0"/>
+  <!-- GND Symbol -->
+  <line x1="234" y1="232" x2="262" y2="232" stroke="#5A6B84" stroke-width="2.0"/>
+  <line x1="239" y1="237" x2="257" y2="237" stroke="#5A6B84" stroke-width="1.6"/>
+  <line x1="244" y1="242" x2="252" y2="242" stroke="#5A6B84" stroke-width="1.3"/>
+  <text x="272" y="200" text-anchor="start" class="label-blue" style="font-size:11px;">Ch 保持电容</text>
+  <text x="272" y="215" text-anchor="start" class="small-muted">约 5~15 pF</text>
+  <text x="204" y="268" text-anchor="middle" class="small">开关闭合跟踪 Vin · 断开瞬间冻结电压</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="364" y1="171" x2="404" y2="171" stroke="#5B9A4D" stroke-width="2.4" marker-end="url(#arr-green)"/>
+  <text x="384" y="162" text-anchor="middle" class="small-muted">V_hold</text>
+
+  <!-- Stage 2 Box: Quantization -->
+  <rect x="410" y="92" width="290" height="192" rx="12" ry="12" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.5"/>
+  <rect x="426" y="102" width="194" height="24" rx="12" ry="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="523" y="118" text-anchor="middle" class="label-green">② 量化比较（台阶化）</text>
+
+  <!-- Mini Staircase Transfer Curve -->
+  <line x1="444" y1="236" x2="564" y2="236" stroke="#5A6B84" stroke-width="1.5"/>
+  <line x1="444" y1="236" x2="444" y2="144" stroke="#5A6B84" stroke-width="1.5"/>
+  <!-- Ideal line -->
+  <line x1="444" y1="236" x2="556" y2="152" stroke="#AAB8CC" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <!-- Staircase steps -->
+  <polyline points="444,236 462,236 462,216 490,216 490,196 518,196 518,176 546,176 546,156 560,156" fill="none" stroke="#5B9A4D" stroke-width="2.2"/>
+  <text x="564" y="250" text-anchor="end" class="small-muted">Vin (0~Vref)</text>
+  <text x="438" y="150" text-anchor="end" class="small-muted">k</text>
+  <!-- 1 LSB Bracket -->
+  <line x1="490" y1="224" x2="518" y2="224" stroke="#E07B39" stroke-width="1.5"/>
+  <text x="504" y="233" text-anchor="middle" class="label-orange" style="font-size:9.5px;">1 LSB</text>
+
+  <!-- Vref & Quantization Info -->
+  <rect x="576" y="140" width="110" height="44" rx="8" ry="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.3"/>
+  <text x="631" y="158" text-anchor="middle" class="label-yellow" style="font-size:11px;">参考基准 Vref</text>
+  <text x="631" y="174" text-anchor="middle" class="small">切分 2^N 档</text>
+
+  <rect x="576" y="194" width="110" height="44" rx="8" ry="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="631" y="212" text-anchor="middle" class="label-green" style="font-size:11px;">固有误差</text>
+  <text x="631" y="228" text-anchor="middle" class="small">± ½ LSB</text>
+
+  <text x="555" y="268" text-anchor="middle" class="small">SAR 逐次逼近：N 拍二分查找匹配台阶 k</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="700" y1="171" x2="740" y2="171" stroke="#7B5FB5" stroke-width="2.4" marker-end="url(#arr-purple)"/>
+  <text x="720" y="162" text-anchor="middle" class="small-muted">台阶 k</text>
+
+  <!-- Stage 3 Box: Binary Encoding -->
+  <rect x="746" y="92" width="290" height="192" rx="12" ry="12" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.5"/>
+  <rect x="762" y="102" width="214" height="24" rx="12" ry="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.2"/>
+  <text x="869" y="118" text-anchor="middle" class="label-purple">③ 二进制编码（寄存器锁存）</text>
+
+  <!-- Binary Register Cells (example 12-bit / 4-bit illustration) -->
+  <rect x="766" y="142" width="250" height="54" rx="8" ry="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.3"/>
+  <text x="891" y="160" text-anchor="middle" class="label-purple" style="font-size:11px;">ADC_DR 结果寄存器（N-bit raw）</text>
+  <!-- Bit boxes -->
+  <rect x="780" y="168" width="32" height="20" rx="4" ry="4" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.1"/>
+  <text x="796" y="182" text-anchor="middle" class="label-purple" style="font-size:11px;">b11</text>
+  <rect x="816" y="168" width="32" height="20" rx="4" ry="4" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.1"/>
+  <text x="832" y="182" text-anchor="middle" class="label-purple" style="font-size:11px;">b10</text>
+  <rect x="852" y="168" width="76" height="20" rx="4" ry="4" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.1"/>
+  <text x="890" y="182" text-anchor="middle" class="small-muted">... MSB → LSB</text>
+  <rect x="932" y="168" width="32" height="20" rx="4" ry="4" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.1"/>
+  <text x="948" y="182" text-anchor="middle" class="label-purple" style="font-size:11px;">b1</text>
+  <rect x="968" y="168" width="32" height="20" rx="4" ry="4" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.1"/>
+  <text x="984" y="182" text-anchor="middle" class="label-purple" style="font-size:11px;">b0</text>
+
+  <!-- Output Badge -->
+  <rect x="766" y="206" width="250" height="40" rx="8" ry="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="891" y="223" text-anchor="middle" class="label-blue" style="font-size:11px;">软件换算：V = raw × Vref / 2^N</text>
+  <text x="891" y="239" text-anchor="middle" class="small-muted">例 12bit/3.3V：0~4095，1 LSB ≈ 0.806 mV</text>
+
+  <text x="891" y="268" text-anchor="middle" class="small">转换完成触发 EOC 中断 / DMA 搬运</text>
+
+  <!-- Bottom 3 Key Formula / Rule Cards -->
+  <rect x="24" y="320" width="332" height="72" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.3"/>
+  <text x="40" y="342" class="label-blue">分辨率公式：LSB = Vref / 2^N</text>
+  <text x="40" y="361" class="small">分母必须是 2^N（如 4096），绝非 2^N − 1；</text>
+  <text x="40" y="378" class="small">满码 4095 对应 4095×LSB ≈ 3.2992 V（非 3.3 V）</text>
+
+  <rect x="374" y="320" width="332" height="72" rx="10" ry="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.3"/>
+  <text x="390" y="342" class="label-green">采样率约束：fs ≥ 2·f_max（工程取 ≥ 10×）</text>
+  <text x="390" y="361" class="small">奈奎斯特下限防频谱混叠折叠；工程留足余量</text>
+  <text x="390" y="378" class="small">给前级 RC 抗混叠滤波器滚降与波形重建</text>
+
+  <rect x="724" y="320" width="332" height="72" rx="10" ry="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.3"/>
+  <text x="740" y="342" class="label-orange">读数抖动排查三步法</text>
+  <text x="740" y="361" class="small">① ±1~2 LSB 正常（±½LSB 量化边界+本底噪声）</text>
+  <text x="740" y="378" class="small">② 多通道同抖查 Vref/地 · 单通道偏低查源阻抗</text>
+
+  <!-- Bottom Summary Strip -->
+  <rect x="24" y="406" width="1032" height="44" rx="10" ry="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.3"/>
+  <text x="540" y="425" text-anchor="middle" class="label-yellow">MCU 片上主流架构：SAR（逐次逼近，速度/功耗/面积均衡）· 超高精度慢信号用 Σ-Δ · 超高速通信用 Pipeline</text>
+  <text x="540" y="441" text-anchor="middle" class="small">软件均值滤波可压随机噪声，但无法消除 Offset / Gain / INL 等系统性误差，须配合校准</text>
+</svg>

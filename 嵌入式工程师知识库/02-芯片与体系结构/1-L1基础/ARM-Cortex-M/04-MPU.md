@@ -15,7 +15,7 @@ Cortex-M 用 **PMSA（Protected Memory System Architecture）**，与 A 核的 *
 
 ### 2. 区域机制：编号、基址、2 的幂、子区域
 
-MPU 提供最多 16 个编号区域（region 0~15，实际区域数读 MPU_TYPE.DREGION，S32K1xx/S32K3xx 的实配查 RM）。每区域三要素：
+MPU 提供最多 16 个编号区域（region 0~15，实际区域数读 `MPU_TYPE.DREGION`；注意 **S32K1xx 未实现 ARM 核内 MPU（`DREGION=0`）**，而是采用总线交叉开关上的 **System MPU（SYSMPU）**，该硬件可约束 DMA 等所有总线主设备；S32K3xx 则实现 Cortex-M7 核内 MPU + XRDC）。每区域三要素：
 
 - **基址（RBAR.ADDR）**：必须对齐到区域大小（配 64KB 区域，基址就要 64KB 对齐）；
 - **大小（RASR.SIZE）**：**2 的幂**字节，最小 32B、最大 4GB，按 `大小=2^(SIZE+1)` 编码；
@@ -35,7 +35,8 @@ MPU 提供最多 16 个编号区域（region 0~15，实际区域数读 MPU_TYPE.
 | 011 | RW | RW | 共享缓冲 |
 | 101 | 只读 | 无 | 只读寄存器 |
 | 110 | 只读 | 只读 | 常量表 |
-| 100/111 | — | — | 保留，勿用 |
+| 100 | — | — | 保留，勿用 |
+| 111 | 只读 | 只读 | 已废弃（Deprecated），建议改用 110 |
 
 XN=1 时该区域任何态取指都触发 MemManage Fault——把数据区（尤其外设/通信缓冲）设 XN 是防代码注入攻击溢出的标准动作。
 
@@ -48,41 +49,13 @@ MPU_CTRL.PRIVDEFENA=1 时，**未命中任何区域**的访问按默认内存映
 
 ### 5. 检查流程与典型用法
 
-```plantuml
-@startuml
-title MPU 访问检查流程（特权/非特权 × 区域命中）
-skinparam defaultFontName "Microsoft YaHei"
-start
-:CPU 发起取指/数据访问（特权或非特权态）;
-if (命中某个区域? 按最高编号区域) then (命中)
-  if (AP 允许该特权级读写?) then (允许)
-    if (取指 且 XN=1?) then (是)
-      :MemManage Fault（MSTKERR/MUNSKERR 类错误标志）;
-      stop
-    else (否)
-      :放行;
-      stop
-    endif
-  else (不允许)
-    :MemManage Fault（权限错误）;
-    stop
-  endif
-else (未命中任何区域)
-  if (PRIVDEFENA=1 且 当前特权态?) then (是)
-    :按默认内存映射放行（背景区域）;
-  else (否)
-    :MemManage Fault（背景区域不兜非特权）;
-  endif
-  stop
-endif
-@enduml
-```
+![MPU 访问检查流程（特权/非特权 × 区域命中）](../../_assets/svg/ARM-Cortex-M-04-MPU-01.svg)
 
 三大典型用法：
 
 | 用法 | 做法 | 收益 |
 |---|---|---|
-| **栈溢出守卫** | 在栈底（增长方向的反端）放一个 32B 或更小的全禁（AP=000）区域 | 溢出第一笔写即 MemManage Fault，代替"静默踩相邻变量几小时后才崩" |
+| **栈溢出守卫** | 在栈增长方向的末端（即满递减栈的低地址边界 `__STACK_LIMIT`）放一个 **32B**（MPU 最小区域）全禁（AP=000）区域 | 溢出第一笔写即 MemManage Fault，代替"静默踩相邻变量几小时后才崩" |
 | **任务隔离** | 每任务自己的代码/数据/栈区域，上下文切换时整组重配 | 任务 A 的野指针写不进任务 B 的数据（配合 [01-编程模型与寄存器](01-编程模型与寄存器.md) 的非特权模式） |
 | **DMA 缓冲/描述符保护** | 把 DMA 描述符表所在内存设为"仅特权 RW"（AP=001） | 防止非特权任务代码误改描述符——注意这是约束 **CPU 侧**的写，DMA 本身不受 MPU 管，DMA 越权要靠芯片级方案（查 RM） |
 
@@ -108,7 +81,7 @@ M4 vs M7（本系内部）：
 |---|---|---|
 | 有无 | 可选实现 | 可选实现 |
 | 区域数上限 | 16 | 16 |
-| 实配差异 | S32K1xx 查 RM | S32K3xx 查 RM |
+| 实配差异 | S32K1xx 核内无 MPU（DREGION=0），改用总线 SYSMPU（可管 DMA） | S32K3xx 实现 16 区域 M7 核内 MPU（配合 XRDC 管总线主设备） |
 | Cache 属性位 | 意义有限（无 L1 Cache） | TEX/S/C/B 直接影响 I/D Cache 与写缓冲行为，配置更讲究 |
 
 Cortex-M vs TriCore（跨架构，概念对照）：
@@ -117,7 +90,7 @@ Cortex-M vs TriCore（跨架构，概念对照）：
 |---|---|---|
 | 模型 | 全局一组编号区域，RTOS 软件重配 | **每核一套保护寄存器集**（protection register set：数据/代码/栈范围寄存器等） |
 | 任务切换 | 上下文切换时内核逐条重写 RBAR/RASR | 支持**多套保护集**，可随任务上下文硬件切换保护集指针 |
-| 越权后果 | MemManage Fault（错误地址可从 MMAR 读出） | Memory Protection Trap（trap 类，TIN 区分原因） |
+| 越权后果 | MemManage Fault（错误地址在 MMARVALID=1 时可从 MMFAR 读出） | Memory Protection Trap（trap 类，TIN 区分原因） |
 | 细节 | 见本文 | 字段/套数查 TriCore 架构手册，不编造 |
 
 TriCore "多套保护集随任务硬件切换"与 M 核"软件重配区域"是两种工程取舍：前者切换快但套数固定，后者无限灵活但切换耗时段。
@@ -139,14 +112,16 @@ ARM_MPU_SetRegion(ARM_MPU_RBAR(7u, (uint32_t)&__STACK_LIMIT),
                                0u,          /* SRD：子区域全使能 */
                                4u));        /* SIZE=4 → 32B */
 
-/* 2. 任务代码区：特权 RW、非特权只读、可执行 */
+/* 2. 任务代码区：特权 RW、非特权只读、可执行（如 64KB → SIZE=15） */
 ARM_MPU_SetRegion(ARM_MPU_RBAR(8u, TASK_CODE_BASE),
                   ARM_MPU_RASR(0u,          /* XN=0 */
                                0x2u,        /* AP=010 */
-                               ...));       /* TEX/S/C/B/SRD/SIZE 按区域补全 */
+                               0u, 0u, 1u, 0u, /* TEX/S/C/B 按存储区属性补全 */
+                               0u,          /* SRD */
+                               15u));       /* SIZE=15 → 64KB */
 
 /* 3. 使能：开背景区域，HardFault/NMI 期间保持生效 */
-ARM_MPU_Enable(ARM_MPU_CTRL_PRIVDEFENA | ARM_MPU_CTRL_HFNMIENA);
+ARM_MPU_Enable(MPU_CTRL_PRIVDEFENA_Msk | MPU_CTRL_HFNMIENA_Msk);
 ```
 
 > CMSIS 原型为 `ARM_MPU_RASR(XN, AP, TEX, S, C, B, SUBDISABLE, SIZE)`——各参数按位域入位、ENABLE 位由宏内部置 1（ARMv8-M 侧另有 `ARM_MPU_RASR_EX`+`ARM_MPU_Attrib` 组合）。实际工程用 CMSIS 提供的 `ARM_MPU_Load()/ARM_MPU_SetRegion()` 宏按表驱动配置；FreeRTOS-MPU 版本在任务切换钩子里自动换区域组。
@@ -156,11 +131,12 @@ ARM_MPU_Enable(ARM_MPU_CTRL_PRIVDEFENA | ARM_MPU_CTRL_HFNMIENA);
 ```c
 void MemManage_Handler(void)
 {
-    /* SCB->CFSR 的 DACCVIOL/MSTKERR 置位 + SCB->MMAR 给出违规地址 */
-    if ((SCB->CFSR & SCB_CFSR_DACCVIOL_Msk) != 0u)
+    /* 先检查 DACCVIOL，且读取 SCB->MMFAR 前必须确认 MMARVALID 有效 */
+    if (((SCB->CFSR & SCB_CFSR_DACCVIOL_Msk) != 0u) &&
+        ((SCB->CFSR & SCB_CFSR_MMARVALID_Msk) != 0u))
     {
-        /* MMAR 落在栈守卫区域 → 判定栈溢出，记录任务名/栈水位 */
-        Handle_StackOverflow(SCB->MMAR);
+        /* MMFAR 落在栈守卫区域 → 判定栈溢出，记录任务名/栈水位 */
+        Handle_StackOverflow(SCB->MMFAR);
     }
     /* 其余按权限/取指违规分流，见 异常与Trap 篇 */
 }
@@ -173,7 +149,7 @@ void MemManage_Handler(void)
 3. **漏开 PRIVDEFENA 全员 fault**：特权代码访问未映射区（如新外设地址）直接 MemManage，以为 MPU"坏了"。
 4. **区域重叠忘了优先级**：低号区域"配了没用"，被高号区域覆盖，检查两区域重叠时按"高号赢"推演。
 5. **基址没对齐到区域大小**：RBAR 写入无效或区域从对齐边界生效，保护范围与预期错位。
-6. **XN 误设到 RAM 函数区**：跳转到 RAM 里跑的代码（bootloader 搬运、OTA 校验）立即 INVSTATE/MemManage，RAM 代码区必须可执行。
+6. **XN 误设到 RAM 函数区**：跳转到 RAM 里跑的代码（bootloader 搬运、OTA 校验）立即触发 MemManage Fault（`IACCVIOL`），RAM 代码区必须可执行。
 7. **上下文切换不重配区域**：RTOS 集成 MPU 时只在初始化配一次，任务切换后沿用上一个任务的区域组——隔离形同虚设；切换钩子里整组更新。
 8. **SRD 位序搞反**：SRD bit0 对应**最低地址**子区域，从高位往低位数会禁错段。
 
@@ -189,13 +165,13 @@ void MemManage_Handler(void)
 答：MPU_CTRL 的 bit2。置 1 时特权态访问"未命中任何区域"的地址按默认内存映射放行，非特权态则不兜底。等于给内核一个"默认可访问一切"的退路，只对任务做白名单。
 
 **Q4：怎么用 MPU 做栈溢出检测？**
-答：栈增长方向的反端放一个小（如 32B）AP=000 全禁区域，正常永远不触；一旦溢出，第一笔越界写触发 MemManage Fault，从 SCB->CFSR 的 DACCVIOL 与 MMAR 读出违规地址，把"静默踩内存"变成"即时带现场报警"。
+答：在栈增长方向的末端（满递减栈即低地址边界 `__STACK_LIMIT`）放一个 **32B**（MPU 最小区域）AP=000 全禁区域，正常永远不触；一旦溢出，第一笔越界写触发 MemManage Fault，从 `SCB->CFSR` 的 `DACCVIOL` 与 `SCB->MMFAR`（确认 `MMARVALID=1` 后）读出违规地址，把"静默踩内存"变成"即时带现场报警"。
 
 **Q5：两个 MPU 区域重叠，按谁算？**
 答：编号大的优先。利用这一点：低号区域铺大范围默认属性，高号区域针对特定地址段覆盖例外。
 
 **Q6：Cortex-M MPU 与 TriCore 保护机制的主要差异？**
-答：M 核一组全局区域、RTOS 切换任务时软件重写区域寄存器；TriCore 每核带保护寄存器集且支持多套保护集随任务上下文硬件切换；越权后果分别是 MemManage Fault 与 Memory Protection Trap。两者都不约束 DMA。
+答：M 核一组全局区域、RTOS 切换任务时软件重写区域寄存器；TriCore 每核带保护寄存器集且支持多套保护集随任务上下文硬件切换；越权后果分别是 MemManage Fault 与 Memory Protection Trap。两者核内 MPU 都不约束 DMA，DMA 保护需依赖芯片级机制（如 S32K1 SYSMPU、S32K3 XRDC、TC377 ACCEN）。
 
 ## 延伸
 
@@ -204,4 +180,4 @@ void MemManage_Handler(void)
 - [异常与Trap](../../3-L3高级/异常与Trap/README.md)：MemManage/BusFault 的 CFSR 位段解读与定位决策树。
 - [多核架构](../../3-L3高级/多核架构/README.md)：多主设备（CPU×n+DMA）下"MPU 管不到的总线"如何防。
 - [TriCore架构](../../3-L3高级/TriCore架构/README.md)：保护寄存器集的 TriCore 侧展开。
-- [S32K平台](../S32K平台/README.md)：S32K1xx/S32K3xx 的 MPU 区域数与 SDK 使能入口。
+- [S32K平台](../S32K平台/README.md)：S32K1xx（SYSMPU）/ S32K3xx（M7 MPU + XRDC）的具体实现差异。

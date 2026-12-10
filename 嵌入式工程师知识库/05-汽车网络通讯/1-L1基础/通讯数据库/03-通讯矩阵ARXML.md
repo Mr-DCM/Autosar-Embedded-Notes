@@ -7,27 +7,7 @@
 
 通讯矩阵（Communication Matrix）是一张四维总表：**ECU × 报文 × 信号 × 周期/属性**——哪个 ECU 发布哪个报文、报文里装哪些信号、每个信号什么类型与换算、收方是谁、多久更新一次。DBC/LDF 是它的"单总线条带"，ARXML 是它的"整车正本"。层级结构用 component 图一眼看清：
 
-```plantuml
-@startuml
-title 通讯矩阵 ARXML 的层级结构（System→Cluster→ECU→PDU→Signal）
-skinparam defaultFontName "Microsoft YaHei"
-package "System（整车网络系统）" {
-  package "Cluster（网段：PT_CAN / Body_CAN / ChassisLIN）" {
-    package "ECU-Instance（某 ECU 在本网的身份）" {
-      [PDU（报文）\nCom/IPdu 层载体]
-      package "Signal（信号）" {
-        [SystemSignal\n类型/长度/换算]
-        [ISignal\nPDU 内的排布]
-      }
-    }
-  }
-}
-[矩阵工具(PREEvision/Systemdesk)] ..> "System ARXML\n（全车正本）" : 编辑维护
-"System ARXML（全车正本）" ..> "EcuExtract\n（按 ECU 裁剪的子集）" : 拆分下发
-"EcuExtract（按 ECU 裁剪的子集）" ..> "EB tresos 等配置工具" : 导入生成
-"EB tresos 等配置工具" ..> "Com/CanIf/PduR\n基础配置" : 自动生成大半
-@enduml
-```
+![通讯矩阵 ARXML 的层级结构与工程生成流](../../_assets/svg/通讯数据库-03-通讯矩阵ARXML-01.svg)
 
 ## 详解
 
@@ -54,13 +34,13 @@ package "System（整车网络系统）" {
     <CONNECTORS>...</CONNECTORS>
     <PDUS>                      <!-- 本 ECU 的报文 -->
       <ISIGNAL-I-PDU>
-        <LENGTH>64</LENGTH>    <!-- bit 或 Byte 按工具约定 -->
+        <LENGTH>8</LENGTH>    <!-- I-PDU 长度单位为 Byte（经典 CAN=8，FD=64） -->
         <I-PDU-TIMING-SPECIFICATION>
           <TRANSMISSION-MODE-DECLARATION>
             <CYCLIC-TIMING><TIME-OFFSET>...</TIME-OFFSET>
               <TIME-PERIOD>0.1</TIME-PERIOD>   <!-- 周期 100ms -->
             </CYCLIC-TIMING>
-          </TRANSMISSION-DECLARATION>
+          </TRANSMISSION-MODE-DECLARATION>
         </I-PDU-TIMING-SPECIFICATION>
         <I-SIGNAL-TO-PDU-MAPPINGS>   <!-- 信号在 PDU 内的排布 -->
           <I-SIGNAL-TO-I-PDU-MAPPING>
@@ -134,4 +114,4 @@ package "System（整车网络系统）" {
 
 ---
 
-维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图用 PlantUML 内嵌正文，规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。
+维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图统一以静态 SVG 存于本区 `_assets/svg/`（PlantUML 源码存 `_assets/puml/`），规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。

@@ -1,0 +1,20 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 定时器生成 PWM：计数器与比较值（左对齐，高有效）
+autonumber
+
+participant "配置 / 应用" as CFG <<blue>>
+participant "定时器硬件" as TIM <<green>>
+
+CFG -> TIM : 装载周期值 Period（计数上限）
+CFG -> TIM : 装载比较值 Compare
+loop 每个周期
+  TIM -> TIM : 计数器 0 → Period 递增
+  alt 计数值 < Compare
+    TIM -> TIM : 输出有效电平（高）
+  else 计数值 ≥ Compare
+    TIM -> TIM : 输出无效电平（低）
+  end
+end
+note over CFG, TIM : Duty = Compare ÷ Period\n改 Compare 即改占空比；改 Period 即改频率\n双值写影子寄存器时，下一周期边界一起无缝生效
+@enduml

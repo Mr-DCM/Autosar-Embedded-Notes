@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1404" height="881" viewBox="0 0 1404 881" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444444"/></marker></defs>
+<rect x="0" y="0" width="1404" height="881" fill="#FFFFFF"/>
+<text x="547" y="31" text-anchor="middle" font-size="22.5" fill="#1F3A5F" font-weight="bold">两类唤醒源的入口：本地走 EcuM 事件，报文走 ComM 通道</text>
+<text x="547" y="60" text-anchor="middle" font-size="16.8" fill="#666666">左列每一跳都是"别人调我"，右列每一跳都是"我调下一家"——两条链最后汇进 ESH 的同一个输入</text>
+<rect x="46" y="98" width="647" height="35" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="370" y="120" text-anchor="middle" font-size="16.8" fill="#3F6F35" font-weight="bold">① 本地唤醒（KL15）：EcuM 事件 + 当场验证</text>
+<rect x="70" y="148" width="600" height="45" rx="4" fill="#FFFFFF" stroke="#9BB0C8" stroke-width="1.4"/>
+<text x="82" y="175" text-anchor="start" font-size="14.0" fill="#1F3A5F">Check_Local_WkSrc（BswM Rule，仅四态仲裁）</text>
+<rect x="70" y="213" width="600" height="45" rx="4" fill="#FFFFFF" stroke="#9BB0C8" stroke-width="1.4"/>
+<text x="82" y="240" text-anchor="start" font-size="14.0" fill="#1F3A5F">AL_Check_Local_WkSrc（Rule 的 ActionList）</text>
+<rect x="70" y="279" width="600" height="45" rx="4" fill="#FFFFFF" stroke="#9BB0C8" stroke-width="1.4"/>
+<text x="82" y="306" text-anchor="start" font-size="14.0" fill="#1F3A5F">Action_Check_Local_WkSrc（项目实现的 Callout）</text>
+<rect x="70" y="344" width="600" height="45" rx="4" fill="#FFFFFF" stroke="#9BB0C8" stroke-width="1.4"/>
+<text x="82" y="371" text-anchor="start" font-size="14.0" fill="#1F3A5F">ESM_CheckLocalWkSrc()</text>
+<rect x="70" y="410" width="600" height="45" rx="4" fill="#FFFFFF" stroke="#9BB0C8" stroke-width="1.4"/>
+<text x="82" y="437" text-anchor="start" font-size="14.0" fill="#1F3A5F">EcuM_SetWakeupEvent(ECUM_WKSOURCE_KL15)</text>
+<line x1="370" y1="455" x2="370" y2="478" fill="none" stroke="#5A6B80" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="70" y="478" width="600" height="45" rx="4" fill="#F2F8F2" stroke="#7FAF7F" stroke-width="1.4"/>
+<text x="82" y="505" text-anchor="start" font-size="14.0" fill="#2F5E2F">ValidationTime = 0 → 内部直接 EcuM_ValidateWakeupEvent</text>
+<line x1="370" y1="524" x2="370" y2="547" fill="none" stroke="#5A6B80" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="70" y="547" width="600" height="45" rx="4" fill="#E6F2E6" stroke="#4F8A4F" stroke-width="1.4"/>
+<text x="82" y="574" text-anchor="start" font-size="14.0" fill="#1F4F1F">结果：Validated |= KL15（当场生效，不进 Pending）</text>
+<text x="70" y="628" text-anchor="start" font-size="13.1" fill="#4D4D4D">同时请求主 CAN 通信；这条 Rule 只在 WAKEUP / POST_RUN / PREP_SHUTDOWN /</text>
+<text x="70" y="648" text-anchor="start" font-size="13.1" fill="#4D4D4D">WAIT_FOR_NVM 四态仲裁——RUN 与 SHUTDOWN 里没有它。</text>
+<rect x="709" y="98" width="647" height="35" rx="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<text x="1033" y="120" text-anchor="middle" font-size="16.8" fill="#B3541E" font-weight="bold">② 被动唤醒（NM 报文）：ComM 通道请求 + Nm_PassiveStartUp</text>
+<rect x="733" y="148" width="600" height="45" rx="4" fill="#FFFFFF" stroke="#9BB0C8" stroke-width="1.4"/>
+<text x="745" y="175" text-anchor="start" font-size="14.0" fill="#1F3A5F">CanNm_RxIndication（只把报文挂成 MsgIndicationFlag）</text>
+<rect x="733" y="213" width="600" height="45" rx="4" fill="#FFFFFF" stroke="#9BB0C8" stroke-width="1.4"/>
+<text x="745" y="240" text-anchor="start" font-size="14.0" fill="#1F3A5F">CanNm_MainFunction（判到 NM_STATE_BUS_SLEEP）</text>
+<rect x="733" y="279" width="600" height="45" rx="4" fill="#FFFFFF" stroke="#9BB0C8" stroke-width="1.4"/>
+<text x="745" y="306" text-anchor="start" font-size="14.0" fill="#1F3A5F">Nm_NetworkStartIndication</text>
+<rect x="733" y="344" width="600" height="45" rx="4" fill="#FFFFFF" stroke="#9BB0C8" stroke-width="1.4"/>
+<text x="745" y="371" text-anchor="start" font-size="14.0" fill="#1F3A5F">ComM_Nm_NetworkStartIndication</text>
+<rect x="733" y="410" width="600" height="45" rx="4" fill="#FFFFFF" stroke="#9BB0C8" stroke-width="1.4"/>
+<text x="745" y="437" text-anchor="start" font-size="14.0" fill="#1F3A5F">ComM_ProcessPassiveWakeUp（bus 侧请求置 FULL_COM）</text>
+<rect x="733" y="475" width="600" height="45" rx="4" fill="#FFFFFF" stroke="#9BB0C8" stroke-width="1.4"/>
+<text x="745" y="502" text-anchor="start" font-size="14.0" fill="#1F3A5F">ComM_MainFunction → Nm_PassiveStartUp</text>
+<rect x="733" y="541" width="600" height="45" rx="4" fill="#FFFFFF" stroke="#9BB0C8" stroke-width="1.4"/>
+<text x="745" y="568" text-anchor="start" font-size="14.0" fill="#1F3A5F">CanNm_PassiveStartUp → Repeat Message / Network Mode</text>
+<rect x="733" y="606" width="600" height="45" rx="4" fill="#FFFFFF" stroke="#9BB0C8" stroke-width="1.4"/>
+<text x="745" y="633" text-anchor="start" font-size="14.0" fill="#1F3A5F">ComM_Nm_NetworkMode（通道请求转正式状态）</text>
+<rect x="733" y="675" width="600" height="45" rx="4" fill="#FDF4E7" stroke="#C79A5A" stroke-width="1.4"/>
+<text x="745" y="702" text-anchor="start" font-size="14.0" fill="#7A4E12">结果：通道 FULL_COM，本工程不需要 Nm_NetworkRequest</text>
+<rect x="46" y="769" width="1310" height="92" rx="7" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="702" y="797" text-anchor="middle" font-size="16.8" fill="#2F4B6E" font-weight="bold">两条链在 ESH 这里汇合：判据统一成"通信有没有请求"</text>
+<text x="702" y="825" text-anchor="middle" font-size="14.0" fill="#2F4B6E">ESH_ComM_CheckPendingRequests() → BSWM_GENERIC_ESH_CommPendingRequests = ESH_COMM_PENDING_REQUEST</text>
+<text x="702" y="847" text-anchor="middle" font-size="14.0" fill="#2F4B6E">→ 参与 WakeupToRun 的"Validated≠0 或 ComM=PENDING"判据，也参与 Wait 态的两条互斥 Rule</text>
+</svg>

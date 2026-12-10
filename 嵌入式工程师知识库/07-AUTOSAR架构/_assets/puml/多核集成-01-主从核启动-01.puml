@@ -1,0 +1,24 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 多核启动序列（TC377 三核，Core0 为主核）
+participant "硬件\n（复位）" as HW <<yellow>>
+participant "Core0\n（主核）" as C0 <<blue>>
+participant "Core1\n（从核）" as C1 <<green>>
+participant "Core2\n（从核）" as C2 <<green>>
+HW -> C0 : 复位，仅 Core0 从入口跑起\n（从核停在硬件等待态）
+C0 -> C0 : 启动代码：时钟 / 栈 / 段拷贝\nEcuM_Init（早期驱动初始化）
+C0 -> C1 : StartCore(Core1, &status) 释放核 1
+C1 -> C1 : 从核局部初始化 → EcuM_Init()
+C0 -> C2 : StartCore(Core2, &status) 释放核 2
+C2 -> C2 : 从核局部初始化 → EcuM_Init()
+C0 -> C0 : StartOS(AppMode)
+C1 -> C1 : StartOS(DONOTCARE)
+C2 -> C2 : StartOS(DONOTCARE)
+note over C0,C2
+  StartOS 内部两道全局同步屏障（AUTOSAR_SWS_OS）：
+  ① SyncPoint 1 [SWS_Os_00580]：全核对齐后才跑 StartupHook
+  ② SyncPoint 2 [SWS_Os_00579]：全核对齐后才放开调度器
+  OS 之外的 BSW 初始化同步由 EcuM_StartupTwo 负责
+end note
+C0 -> C0 : StartupTwo → 各核并行任务调度
+@enduml

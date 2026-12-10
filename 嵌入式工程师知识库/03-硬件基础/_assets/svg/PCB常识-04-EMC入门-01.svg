@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="510" viewBox="0 0 1080 510">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4A78B8"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1080" height="510" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="540" y="34" text-anchor="middle" class="title">汽车电子 EMC 三要素模型与软硬件协同整改阶梯</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle">EMC = EMI 发射不吵别人（CISPR 25）+ EMS 抗扰扛得住（ISO 11452 / ISO 7637-2）· 整改三刀：压源头 / 断路径 / 提抗扰</text>
+
+  <!-- ==================== TOP PANEL: EMC TRIANGLE / 3-ELEMENT MODEL ==================== -->
+  <rect x="24" y="72" width="1032" height="248" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="84" width="286" height="24" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="183" y="100" text-anchor="middle" class="label-blue">① EMC 三要素：干扰源 → 耦合路径 → 敏感体</text>
+
+  <!-- Element 1: Source (Left) -->
+  <rect x="40" y="122" width="240" height="182" rx="12" ry="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.8"/>
+  <text x="160" y="146" text-anchor="middle" class="label-orange" style="font-size:13px;">干扰源（Source）</text>
+  <rect x="54" y="158" width="212" height="36" rx="7" ry="7" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.1"/>
+  <text x="160" y="174" text-anchor="middle" class="label-orange" style="font-size:11px;">DCDC 开关节点 / 电感</text>
+  <text x="160" y="188" text-anchor="middle" class="small-muted">基频与谐波易撞 AM 频段</text>
+
+  <rect x="54" y="202" width="212" height="36" rx="7" ry="7" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.1"/>
+  <text x="160" y="218" text-anchor="middle" class="label-orange" style="font-size:11px;">快边沿 IO / CAN 差分失衡</text>
+  <text x="160" y="232" text-anchor="middle" class="small-muted">陡峭边沿含极强高频谐波</text>
+
+  <rect x="54" y="246" width="212" height="44" rx="7" ry="7" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.1"/>
+  <text x="160" y="264" text-anchor="middle" class="label-orange" style="font-size:11px;">主时钟 / 晶振 / 感性负载</text>
+  <text x="160" y="280" text-anchor="middle" class="small-muted">窄带单峰辐射 &amp; 瞬态脉冲</text>
+
+  <!-- Element 2: Three Coupling Paths (Center) -->
+  <!-- Path 1: Conducted -->
+  <line x1="280" y1="154" x2="334" y2="154" stroke="#4A78B8" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <rect x="340" y="124" width="398" height="54" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <text x="539" y="144" text-anchor="middle" class="label-blue">通道 ① 传导耦合（Conducted：电源线 / 信号线束）</text>
+  <text x="539" y="164" text-anchor="middle" class="small">对策在“入口”：LC/π 滤波 · 共模电感 · TVS · X/Y 电容</text>
+  <line x1="738" y1="154" x2="794" y2="154" stroke="#4A78B8" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+
+  <!-- Path 2: Radiated -->
+  <line x1="280" y1="214" x2="334" y2="214" stroke="#7B5FB5" stroke-width="2.2" marker-end="url(#arr-purple)"/>
+  <rect x="340" y="186" width="398" height="54" rx="10" ry="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+  <text x="539" y="206" text-anchor="middle" class="label-purple">通道 ② 辐射耦合（Radiated：空间电磁场 / 天线效应）</text>
+  <text x="539" y="226" text-anchor="middle" class="small">差模 ∝ I·A·f² · 共模 ∝ I_cm·L·f → 缩环路 / 完整地 / 金属壳屏蔽</text>
+  <line x1="738" y1="214" x2="794" y2="214" stroke="#7B5FB5" stroke-width="2.2" marker-end="url(#arr-purple)"/>
+
+  <!-- Path 3: Near-Field -->
+  <line x1="280" y1="274" x2="334" y2="274" stroke="#E07B39" stroke-width="2.2" marker-end="url(#arr-orange)"/>
+  <rect x="340" y="248" width="398" height="54" rx="10" ry="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+  <text x="539" y="268" text-anchor="middle" class="label-yellow">通道 ③ 近场耦合（板上容性电场 / 感性磁场互串）</text>
+  <text x="539" y="288" text-anchor="middle" class="small">对策在“隔离”：功能分区拉开距离 · 3W 间距 · 关键线包地</text>
+  <line x1="738" y1="274" x2="794" y2="274" stroke="#E07B39" stroke-width="2.2" marker-end="url(#arr-orange)"/>
+
+  <!-- Element 3: Victim (Right) -->
+  <rect x="800" y="122" width="240" height="182" rx="12" ry="12" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.8"/>
+  <text x="920" y="146" text-anchor="middle" class="label-red" style="font-size:13px;">敏感体（Victim）</text>
+  <rect x="814" y="158" width="212" height="36" rx="7" ry="7" fill="#FFFFFF" stroke="#D9534F" stroke-width="1.1"/>
+  <text x="920" y="174" text-anchor="middle" class="label-red" style="font-size:11px;">MCU 核心与复位电路</text>
+  <text x="920" y="188" text-anchor="middle" class="small-muted">受扰触发死机或异常复位</text>
+
+  <rect x="814" y="202" width="212" height="36" rx="7" ry="7" fill="#FFFFFF" stroke="#D9534F" stroke-width="1.1"/>
+  <text x="920" y="218" text-anchor="middle" class="label-red" style="font-size:11px;">模拟 ADC / 传感器前端</text>
+  <text x="920" y="232" text-anchor="middle" class="small-muted">小信号易漂移、折叠混叠</text>
+
+  <rect x="814" y="246" width="212" height="44" rx="7" ry="7" fill="#FFFFFF" stroke="#D9534F" stroke-width="1.1"/>
+  <text x="920" y="264" text-anchor="middle" class="label-red" style="font-size:11px;">CAN / LIN 收发器 &amp; 广播接收</text>
+  <text x="920" y="280" text-anchor="middle" class="small-muted">BCI 注入易致总线丢帧/Bus-Off</text>
+
+  <!-- ==================== BOTTOM PANEL: SW + HW REMEDIATION LADDER ==================== -->
+  <rect x="24" y="336" width="1032" height="156" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="348" width="356" height="24" rx="12" ry="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="218" y="364" text-anchor="middle" class="label-green">② 车规 EMC 整改优先级阶梯（先软后硬，从源头到受体）</text>
+
+  <!-- Step 1: Suppress Source (SW First!) -->
+  <rect x="40" y="384" width="320" height="94" rx="10" ry="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+  <text x="56" y="405" class="label-green">第 1 步：压源头（软件可零成本先行）</text>
+  <text x="56" y="424" class="small">• 放缓 IO Slew Rate / CAN 斜率控制</text>
+  <text x="56" y="441" class="small">• 主时钟扩频 SSC（摊窄带峰值，CAN 慎用）</text>
+  <text x="56" y="458" class="small">• DCDC 开关频率规划避开 AM 广播频段</text>
+
+  <line x1="360" y1="431" x2="392" y2="431" stroke="#4A78B8" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+
+  <!-- Step 2: Cut Path (HW Filtering / Grounding / Shielding) -->
+  <rect x="398" y="384" width="320" height="94" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <text x="414" y="405" class="label-blue">第 2 步：断路径（硬件滤波 / 屏蔽 / 接地）</text>
+  <text x="414" y="424" class="small">• 电源入口 LC / 共模电感 + 端接 120 Ω 复核</text>
+  <text x="414" y="441" class="small">• 完整参考地（无跨槽）、缩小回流面积</text>
+  <text x="414" y="458" class="small">• ECU 铝壳接地 + 屏蔽层 360° 环接</text>
+
+  <line x1="718" y1="431" x2="750" y2="431" stroke="#4A78B8" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+
+  <!-- Step 3: Harden Victim (SW Recovery for Class B!) -->
+  <rect x="756" y="384" width="284" height="94" rx="10" ry="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+  <text x="772" y="405" class="label-purple">第 3 步：提敏感体（支撑 EMS Class B）</text>
+  <text x="772" y="424" class="small">• 硬件：就近去耦、输入 RC 抗毛刺</text>
+  <text x="772" y="441" class="small">• 软件：看门狗、Bus-Off / 外设自动重初始化</text>
+  <text x="772" y="458" class="small">• 送测版软件必开满负载（CAN/PWM/DCDC）</text>
+</svg>

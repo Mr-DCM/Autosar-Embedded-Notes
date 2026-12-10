@@ -1,0 +1,11 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title CanNm 在 AUTOSAR 通信栈中的位置
+[ComM] as C <<yellow>>
+[Nm\n(通用接口+协调)] as N <<purple>>
+[CanNm\n(NM协议实现)] as K <<blue>>
+[CanIf] as I <<orange>>
+C --> N
+N --> K
+K --> I : NM PDU 收发\n(经 CanIf_Transmit；UserData 可选经 PduR 取自 Com)
+@enduml

@@ -1,0 +1,25 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 上电时序：从复位到 RUN（SWS EcuM 通用骨架参考）
+autonumber
+participant "电源/复位" as HW <<orange>>
+participant "main()/EcuM" as EM <<blue>>
+participant OS <<purple>>
+participant "各栈/NvM" as BSW <<green>>
+participant BswM <<yellow>>
+
+HW -> EM : 上电/复位，进入入口代码
+EM -> EM : 阶段一（DriverInitListZero / One）\nMCU / 时钟 / 看门狗先开
+EM -> OS : StartOS(AppMode)
+OS -> OS : StartupHook
+OS -> BSW : 启动 Autostart 任务（含 Init 任务）
+EM -> BSW : Startup II（阶段二初始化）\nEcuM_StartupTwo / NvM_ReadAll / 各栈初始化
+EM -> EM : 唤醒源检查（复位源/唤醒事件判定）
+alt 有效唤醒 / 正常上电
+  EM -> BSW : 阶段三（DriverInitListThree）：起 Com/Dem 等服务
+  EM -> BswM : 进入 RUN，交棒（模式指示）
+  BswM -> BswM : 首轮规则仲裁（后续策略全归 BswM）
+else 判定无唤醒且不需运行
+  EM -> EM : 直接转 SHUTDOWN / 回睡
+end
+@enduml

@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="440" viewBox="0 0 1080 440">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1080" height="440" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="540" y="34" text-anchor="middle" class="title" font-size="18">二极管与 TVS 在汽车 ECU 中的三大典型防护拓扑</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle" font-size="12">核心审图要点：核对每只二极管的阳极(A)与阴极(K)方向——反接续流管会直接短路烧板！</text>
+
+  <!-- ==================== CARD 1: Reverse Polarity Protection ==================== -->
+  <rect x="24" y="72" width="332" height="344" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="86" width="300" height="26" rx="12" ry="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.2"/>
+  <text x="190" y="103" text-anchor="middle" class="label-orange" font-size="12">① 防反接（串联肖特基二极管）</text>
+
+  <rect x="40" y="122" width="300" height="196" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <!-- KL30 -->
+  <rect x="52" y="192" width="58" height="28" rx="6" ry="6" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.4"/>
+  <text x="81" y="210" text-anchor="middle" class="label-red" font-size="11.5">KL30</text>
+  <line x1="110" y1="206" x2="160" y2="206" stroke="#E07B39" stroke-width="2.4"/>
+
+  <!-- Schottky Diode Symbol (pointing RIGHT: A on left x=160, K on right x=188) -->
+  <polygon points="160,190 160,222 188,206" fill="#FFF2CC" stroke="#B3541E" stroke-width="2.0"/>
+  <!-- Schottky hooked cathode bar -->
+  <path d="M 184 190 L 188 190 L 188 222 L 192 222" fill="none" stroke="#B3541E" stroke-width="2.4"/>
+  <text x="150" y="182" text-anchor="middle" class="small-muted" font-size="10">A(+)</text>
+  <text x="196" y="182" text-anchor="middle" class="small-muted" font-size="10">K(−)</text>
+  <text x="174" y="242" text-anchor="middle" class="label-orange" font-size="11.5">SS34 (肖特基)</text>
+  <text x="174" y="258" text-anchor="middle" class="small-muted" font-size="10">V_F ≈ 0.35 V</text>
+
+  <!-- To Downstream -->
+  <line x1="188" y1="206" x2="238" y2="206" stroke="#E07B39" stroke-width="2.4" marker-end="url(#arr-orange)"/>
+  <rect x="242" y="186" width="84" height="40" rx="8" ry="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+  <text x="284" y="203" text-anchor="middle" class="label-blue" font-size="11">后级电源</text>
+  <text x="284" y="219" text-anchor="middle" class="small-muted" font-size="9.5">DCDC / 负载</text>
+
+  <text x="190" y="294" text-anchor="middle" class="label-green" font-size="10.5">电瓶反接 (−12V) → 二极管反偏截止保后级</text>
+
+  <rect x="40" y="328" width="300" height="74" rx="8" ry="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.2"/>
+  <text x="54" y="348" class="label-orange" font-size="11.5">工程权衡：</text>
+  <text x="54" y="366" class="small" font-size="10.5">• 肖特基压降低于普通硅管（0.35V vs 0.7V）</text>
+  <text x="54" y="384" class="small" font-size="10.5">• 大电流场景压降发热仍可观 → 改用理想二极管 MOS</text>
+
+  <!-- ==================== CARD 2: TVS Shunt Clamping ==================== -->
+  <rect x="374" y="72" width="332" height="344" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="390" y="86" width="300" height="26" rx="12" ry="12" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.2"/>
+  <text x="540" y="103" text-anchor="middle" class="label-red" font-size="12">② 电源入口 TVS 瞬态并联钳位</text>
+
+  <rect x="390" y="122" width="300" height="196" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <!-- KL30 Rail -->
+  <rect x="402" y="146" width="54" height="26" rx="6" ry="6" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.4"/>
+  <text x="429" y="163" text-anchor="middle" class="label-red" font-size="11">KL30</text>
+  <line x1="456" y1="159" x2="594" y2="159" stroke="#E07B39" stroke-width="2.4" marker-end="url(#arr-orange)"/>
+  <circle cx="512" cy="159" r="4.2" fill="#E07B39"/>
+
+  <!-- Downstream DCDC -->
+  <rect x="598" y="140" width="80" height="38" rx="8" ry="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+  <text x="638" y="156" text-anchor="middle" class="label-blue" font-size="11">后级 DCDC</text>
+  <text x="638" y="171" text-anchor="middle" class="small-muted" font-size="9.5">耐压 ≥ 40V</text>
+
+  <!-- Unidirectional TVS pointing UP (Cathode at top KL30, Anode at bottom GND -> reverse biased in normal op!) -->
+  <line x1="512" y1="159" x2="512" y2="196" stroke="#D9534F" stroke-width="2.2"/>
+  <!-- Zener/TVS cathode zigzag bar on TOP (y=196) -->
+  <path d="M 494 202 L 498 196 L 526 196 L 530 190" fill="none" stroke="#A12F2B" stroke-width="2.4"/>
+  <!-- Triangle pointing UP (tip at y=196, base at y=224) -->
+  <polygon points="512,196 496,224 528,224" fill="#FCEAEA" stroke="#A12F2B" stroke-width="2.0"/>
+  <line x1="512" y1="224" x2="512" y2="262" stroke="#D9534F" stroke-width="2.2"/>
+  <!-- GND -->
+  <line x1="498" y1="262" x2="526" y2="262" stroke="#5A6B84" stroke-width="2.0"/>
+  <line x1="503" y1="268" x2="521" y2="268" stroke="#5A6B84" stroke-width="1.6"/>
+  <line x1="508" y1="274" x2="516" y2="274" stroke="#5A6B84" stroke-width="1.4"/>
+  <text x="512" y="290" text-anchor="middle" class="small-muted" font-size="10">GND</text>
+
+  <!-- TVS Annotations -->
+  <text x="598" y="206" text-anchor="middle" class="label-red" font-size="11.5">单向 TVS（反偏）</text>
+  <text x="598" y="223" text-anchor="middle" class="small" font-size="10.5">K 接 KL30 · A 接 GND</text>
+  <text x="598" y="241" text-anchor="middle" class="small-muted" font-size="10">常态 &lt; V_RWM 截止</text>
+  <text x="598" y="257" text-anchor="middle" class="small-muted" font-size="10">抛负载雪崩钳位在 V_C</text>
+
+  <rect x="390" y="328" width="300" height="74" rx="8" ry="8" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.2"/>
+  <text x="404" y="348" class="label-red" font-size="11.5">单向 vs 双向铁律：</text>
+  <text x="404" y="366" class="small" font-size="10.5">• 直流电源入口（防反接后）可用单向 TVS</text>
+  <text x="404" y="384" class="small" font-size="10.5">• CAN 差分与 LIN 总线（须耐 −12V）必须用双向 TVS</text>
+
+  <!-- ==================== CARD 3: Inductive Freewheeling Diode ==================== -->
+  <rect x="724" y="72" width="332" height="344" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="740" y="86" width="300" height="26" rx="12" ry="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="890" y="103" text-anchor="middle" class="label-green" font-size="12">③ 感性负载续流（继电器线圈反并）</text>
+
+  <rect x="740" y="122" width="300" height="196" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <!-- +12V Supply Top -->
+  <rect x="850" y="130" width="68" height="22" rx="6" ry="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.3"/>
+  <text x="884" y="145" text-anchor="middle" class="label-orange" font-size="11">+12 V</text>
+  <line x1="884" y1="152" x2="884" y2="168" stroke="#E07B39" stroke-width="2.2"/>
+  <circle cx="884" cy="168" r="4" fill="#E07B39"/>
+
+  <!-- Parallel Rails (x=832 Coil, x=936 Freewheeling Diode) -->
+  <line x1="832" y1="168" x2="936" y2="168" stroke="#E07B39" stroke-width="2.0"/>
+  <line x1="832" y1="252" x2="936" y2="252" stroke="#4A78B8" stroke-width="2.0"/>
+  <circle cx="884" cy="252" r="4" fill="#4A78B8"/>
+
+  <!-- Left Branch: Relay Coil (Inductor) -->
+  <line x1="832" y1="168" x2="832" y2="184" stroke="#4A78B8" stroke-width="2.0"/>
+  <rect x="802" y="184" width="60" height="52" rx="6" ry="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="832" y="207" text-anchor="middle" class="label-blue" font-size="11">继电器</text>
+  <text x="832" y="223" text-anchor="middle" class="small-muted" font-size="10">线圈 L</text>
+  <line x1="832" y1="236" x2="832" y2="252" stroke="#4A78B8" stroke-width="2.0"/>
+
+  <!-- Right Branch: Freewheeling Diode pointing UP (Cathode to +12V, Anode to Low-Side Switch!) -->
+  <line x1="936" y1="168" x2="936" y2="196" stroke="#3F6F35" stroke-width="2.0"/>
+  <line x1="920" y1="196" x2="952" y2="196" stroke="#3F6F35" stroke-width="2.6"/>
+  <polygon points="936,196 922,224 950,224" fill="#EAF4E4" stroke="#3F6F35" stroke-width="2.0"/>
+  <line x1="936" y1="224" x2="936" y2="252" stroke="#3F6F35" stroke-width="2.0"/>
+  <text x="984" y="205" text-anchor="middle" class="label-green" font-size="11">续流管</text>
+  <text x="984" y="221" text-anchor="middle" class="small-muted" font-size="10">K 接 +12V</text>
+  <text x="984" y="236" text-anchor="middle" class="small-muted" font-size="10">A 接驱动</text>
+
+  <!-- Circular Freewheeling Current Arrow (Counter-clockwise: down coil -> right -> up diode -> left) -->
+  <path d="M 870 238 L 912 238 L 912 184 L 872 184" fill="none" stroke="#D9534F" stroke-width="1.8" stroke-dasharray="4,2" marker-end="url(#arr-red)"/>
+  <rect x="866" y="201" width="52" height="18" rx="4" ry="4" fill="#FFFFFF" stroke="#D9534F" stroke-width="0.9"/>
+  <text x="892" y="214" text-anchor="middle" class="label-red" font-size="9.5">关断续流</text>
+
+  <!-- Bottom Low-side MOS Driver -->
+  <line x1="884" y1="252" x2="884" y2="270" stroke="#4A78B8" stroke-width="2.0"/>
+  <rect x="814" y="270" width="140" height="34" rx="7" ry="7" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+  <text x="884" y="291" text-anchor="middle" class="label-purple" font-size="11">低边驱动管 → GND</text>
+
+  <rect x="740" y="328" width="300" height="74" rx="8" ry="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="754" y="348" class="label-green" font-size="11.5">反电动势泄放机理：</text>
+  <text x="754" y="366" class="small" font-size="10.5">• 关断瞬间线圈产生反向高压，经续流管形成回路泄放</text>
+  <text x="754" y="384" class="label-red" font-size="10.5">• ⚠ 极性反接 = 导通即把 +12V 直短到地，必烧管！</text>
+</svg>

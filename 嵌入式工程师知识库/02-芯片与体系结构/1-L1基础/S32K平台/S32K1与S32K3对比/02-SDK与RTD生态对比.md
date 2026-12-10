@@ -24,35 +24,7 @@ RTD（Real-Time Drivers，实时驱动）是 NXP 面向 S32K3（及后续平台�
 
 ### 两个时代的工具链分工
 
-```plantuml
-@startuml
-title SDK 时代 vs RTD 时代：驱动包与配置工具分工（骨架）
-skinparam defaultFontName "Microsoft YaHei"
-package "S32K1xx（SDK 时代）" {
-  [S32 Design Studio for ARM] as DS1
-  [S32 Config Tools\n(引脚/时钟/外设)] as CT1
-  [S32K1xx SDK 基础驱动] as SDK1
-  [S32K1xx MCAL\n(独立发行)] as MCAL1
-  [EB tresos] as EB1
-  DS1 --> CT1 : 生成初始化代码
-  CT1 --> SDK1
-  EB1 --> MCAL1 : MCAL 配置
-}
-package "S32K3xx（RTD 时代）" {
-  [S32 Design Studio for S32 Platform] as DS2
-  [S32 Config Tools\n(引脚/时钟/外设)] as CT2
-  [RTD 基础驱动 *_Ip] as BASE2
-  [RTD 内含 MCAL] as MCAL2
-  [EB tresos] as EB2
-  [HSE 固件镜像\n(单独管理)] as HSEFW
-  DS2 --> CT2 : 生成基础驱动配置
-  CT2 --> BASE2
-  EB2 --> MCAL2 : MCAL 配置
-  MCAL2 --> BASE2 : 同包配套\n共享底层
-  HSEFW ..> DS2 : 随工程加载
-}
-@enduml
-```
+![SDK 时代 vs RTD 时代：驱动包与配置工具分工（骨架）](../../../_assets/svg/S32K平台-S32K1与S32K3对比-02-SDK与RTD生态对比-01.svg)
 
 配置工具分工要点：
 

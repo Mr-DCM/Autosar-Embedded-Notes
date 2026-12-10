@@ -1,0 +1,25 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title Fee 双扇区追加写与交换（直觉图）
+package "扇区 A（活动）" {
+  rectangle "blk3 #1" as a1 <<blue>>
+  rectangle "blk7 #4" as a2 <<green>>
+  rectangle "blk3 #2（新）" as a3 <<orange>>
+  rectangle "空闲尾部" as a4
+}
+package "扇区 B（备用 / 已擦除）" {
+  rectangle "（空，已擦除待命）" as b1 <<purple>>
+}
+a1 -[hidden]right- a2
+a2 -[hidden]right- a3
+a3 -[hidden]right- a4
+a2 -[hidden]down- b1
+note bottom of a2
+  每次写块 = 追加新记录（块头：块号+长度+序号+CRC）
+  读同块号取「最新有效序号」；Flash 只能 1→0，不改原位
+end note
+note bottom of b1
+  活动扇区将满时：有效最新块搬入 B → A 整扇区擦除变备用
+  两扇区角色互换 = 磨损均衡
+end note
+@enduml

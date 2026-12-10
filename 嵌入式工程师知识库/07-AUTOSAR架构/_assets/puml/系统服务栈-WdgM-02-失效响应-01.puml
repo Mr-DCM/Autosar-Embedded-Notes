@@ -1,0 +1,27 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title SE 本地监督状态机（AUTOSAR SWS_WdgM）
+[*] --> DEACTIVATED : WdgM_Init\n（若当前模式未启用该 SE）
+state DEACTIVATED <<purple>>
+state OK <<green>>
+state FAILED <<yellow>>
+state EXPIRED <<red>>
+
+DEACTIVATED --> OK : WdgM_SetMode 启用该 SE
+OK --> FAILED : Alive 违规（且容差 Tol > 0）
+FAILED --> OK : 下轮恢复（Alive 按时打卡）
+FAILED --> EXPIRED : Alive 连续违规超容差\n或 Deadline/Logical 违规
+OK --> EXPIRED : Deadline/Logical 违规\n（或 Alive 违规且 Tol == 0）
+OK --> DEACTIVATED : 模式切换停用该 SE
+FAILED --> DEACTIVATED : 模式切换停用该 SE
+note right of FAILED
+  FAILED 是"黄牌"：
+  仅 Alive 监督经黄牌缓冲，
+  恢复即回 OK——勿直接当复位依据
+end note
+note right of EXPIRED
+  EXPIRED 是"红牌"（锁存态）：
+  不可恢复至 OK/DEACTIVATED，
+  推升全局状态触发系统反应
+end note
+@enduml

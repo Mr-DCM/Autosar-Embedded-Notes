@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="430" viewBox="0 0 1800 430" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444444"/></marker></defs>
+<rect x="0" y="0" width="1800" height="430" fill="#FFFFFF"/>
+<text x="900" y="40" text-anchor="middle" font-size="28.8" fill="#1F3A5F" font-weight="bold">0x2E WriteDataByIdentifier 调用栈</text>
+<text x="900" y="78" text-anchor="middle" font-size="21.6" fill="#666666">与 0x22 同构，WriteFunction 末端——每个 DID 一个写回调</text>
+<rect x="70" y="150" width="380" height="150" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="260" y="202" text-anchor="middle" font-size="21.6" fill="#3F6F35" font-weight="bold">Dcm_Svc2E</text>
+<text x="260" y="230" text-anchor="middle" font-size="18.0" fill="#3F6F35">0x2E 请求入口</text>
+<text x="260" y="256" text-anchor="middle" font-size="18.0" fill="#3F6F35">SID 分发至写数据服务</text>
+<rect x="490" y="150" width="380" height="150" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="680" y="202" text-anchor="middle" font-size="21.6" fill="#3F6F35" font-weight="bold">DcmDspDidAccess</text>
+<text x="680" y="230" text-anchor="middle" font-size="18.0" fill="#3F6F35">按 DID 查写访问配置</text>
+<text x="680" y="256" text-anchor="middle" font-size="18.0" fill="#3F6F35">（WriteFunction）</text>
+<rect x="910" y="150" width="380" height="150" rx="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+<text x="1100" y="202" text-anchor="middle" font-size="21.6" fill="#5B3E96" font-weight="bold">RTE Service Port</text>
+<text x="1100" y="230" text-anchor="middle" font-size="18.0" fill="#5B3E96">跨 SWC 边界调用</text>
+<text x="1100" y="256" text-anchor="middle" font-size="18.0" fill="#5B3E96">（RTE 生成端口）</text>
+<rect x="1330" y="150" width="470" height="150" rx="8" fill="#E6F7F7" stroke="#4FB3B3" stroke-width="1.4"/>
+<text x="1565" y="202" text-anchor="middle" font-size="19.2" fill="#267575" font-weight="bold">DataServices_Data_Finger_Print_
+Data_WriteData</text>
+<text x="1565" y="230" text-anchor="middle" font-size="18.0" fill="#267575">写 F190（指纹 DID）时</text>
+<text x="1565" y="256" text-anchor="middle" font-size="18.0" fill="#267575">调用至此写回调</text>
+<line x1="450" y1="225" x2="490" y2="225" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="870" y1="225" x2="910" y2="225" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="1290" y1="225" x2="1330" y2="225" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+<text x="900" y="370" text-anchor="middle" font-size="18.0" fill="#666666">不同 DID 调用至不同的处理函数（写 VIN、清学习值、写指纹……各归各的回调）</text>
+</svg>

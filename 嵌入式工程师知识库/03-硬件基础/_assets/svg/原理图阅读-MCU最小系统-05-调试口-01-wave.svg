@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="380" viewBox="0 0 720 380" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+  <rect x="0" y="0" width="720" height="380" fill="#FFFFFF"/>
+  <text x="360.0" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#1F3A5F">调试器 attach（简化）：先供电、按住复位再发起 SWD 通信</text>
+  <line x1="148.8" y1="84.0" x2="148.8" y2="342.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="170.2" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">0</text>
+  <line x1="191.5" y1="84.0" x2="191.5" y2="342.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="212.8" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">1</text>
+  <line x1="234.1" y1="84.0" x2="234.1" y2="342.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="255.4" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">2</text>
+  <line x1="276.7" y1="84.0" x2="276.7" y2="342.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="298.0" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">3</text>
+  <line x1="319.3" y1="84.0" x2="319.3" y2="342.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="340.7" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">4</text>
+  <line x1="362.0" y1="84.0" x2="362.0" y2="342.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="383.3" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">5</text>
+  <line x1="404.6" y1="84.0" x2="404.6" y2="342.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="425.9" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">6</text>
+  <line x1="447.2" y1="84.0" x2="447.2" y2="342.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="468.5" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">7</text>
+  <line x1="489.8" y1="84.0" x2="489.8" y2="342.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="511.2" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">8</text>
+  <line x1="532.5" y1="84.0" x2="532.5" y2="342.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="553.8" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">9</text>
+  <line x1="575.1" y1="84.0" x2="575.1" y2="342.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <rect x="16" y="92.0" width="688" height="50.0" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="134.8" y="122.0" text-anchor="end" font-size="13.5" font-weight="bold" fill="#2F4B6E">VTref(目标供电)</text>
+  <line x1="148.8" y1="134.0" x2="234.1" y2="134.0" stroke="#2F4B6E" stroke-width="2"/>
+  <line x1="234.1" y1="134.0" x2="234.1" y2="100.0" stroke="#2F4B6E" stroke-width="2"/>
+  <line x1="234.1" y1="100.0" x2="575.1" y2="100.0" stroke="#2F4B6E" stroke-width="2"/>
+  <rect x="16" y="158.0" width="688" height="50.0" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="134.8" y="188.0" text-anchor="end" font-size="13.5" font-weight="bold" fill="#2F4B6E">nRST</text>
+  <line x1="148.8" y1="166.0" x2="234.1" y2="166.0" stroke="#2F4B6E" stroke-width="2"/>
+  <line x1="234.1" y1="166.0" x2="234.1" y2="200.0" stroke="#2F4B6E" stroke-width="2"/>
+  <line x1="234.1" y1="200.0" x2="447.2" y2="200.0" stroke="#2F4B6E" stroke-width="2"/>
+  <line x1="447.2" y1="200.0" x2="447.2" y2="166.0" stroke="#2F4B6E" stroke-width="2"/>
+  <line x1="447.2" y1="166.0" x2="575.1" y2="166.0" stroke="#2F4B6E" stroke-width="2"/>
+  <rect x="16" y="224.0" width="688" height="50.0" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="134.8" y="254.0" text-anchor="end" font-size="13.5" font-weight="bold" fill="#2F4B6E">SWCLK</text>
+  <line x1="148.8" y1="266.0" x2="276.7" y2="266.0" stroke="#2F4B6E" stroke-width="2"/>
+  <polyline points="276.7,266.0 276.7,232.0 298.0,232.0 298.0,266.0 319.3,266.0 319.3,266.0 319.3,232.0 340.7,232.0 340.7,266.0 362.0,266.0 362.0,266.0 362.0,232.0 383.3,232.0 383.3,266.0 404.6,266.0 404.6,266.0 404.6,232.0 425.9,232.0 425.9,266.0 447.2,266.0 447.2,266.0 447.2,232.0 468.5,232.0 468.5,266.0 489.8,266.0 489.8,266.0 489.8,232.0 511.2,232.0 511.2,266.0 532.5,266.0 532.5,266.0 532.5,232.0 553.8,232.0 553.8,266.0 575.1,266.0" fill="none" stroke="#5A6B84" stroke-width="1.8"/>
+  <rect x="16" y="290.0" width="688" height="50.0" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="134.8" y="320.0" text-anchor="end" font-size="13.5" font-weight="bold" fill="#2F4B6E">SWDIO</text>
+  <polygon points="148.8,315.0 154.8,298.0 270.7,298.0 276.7,315.0 270.7,332.0 154.8,332.0" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="3,2"/>
+  <polygon points="276.7,315.0 282.7,298.0 356.0,298.0 362.0,315.0 356.0,332.0 282.7,332.0" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="319.3" y="319.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#8A6100">JTAG→SWD</text>
+  <polygon points="362.0,315.0 368.0,298.0 441.2,298.0 447.2,315.0 441.2,332.0 368.0,332.0" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="404.6" y="319.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#3F6F35">读IDCODE</text>
+  <polygon points="447.2,315.0 453.2,298.0 569.1,298.0 575.1,315.0 569.1,332.0 453.2,332.0" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="511.2" y="319.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#B3541E">attach内核</text>
+</svg>

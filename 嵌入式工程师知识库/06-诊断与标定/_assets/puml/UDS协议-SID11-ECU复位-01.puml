@@ -1,0 +1,25 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 0x11 ECU 复位时序：先回正响应再重启
+autonumber
+participant "诊断仪" as TESTER <<blue>>
+participant "Dcm" as DCM <<green>>
+participant "EcuM/BswM" as ECUM <<orange>>
+participant "硬件 (MCU)" as HW <<red>>
+
+TESTER -> DCM : 11 01（硬复位）
+DCM --> TESTER : 51 01（先回正响应，再动手）
+DCM -> ECUM : RTE ModeSwitch / 复位请求
+ECUM -> HW : 断外设电 / Mcu_PerformReset
+note right of HW
+  掉电级重启：
+  RAM 可能丢失，
+  所有状态从零初始化
+end note
+HW --> ECUM : 重启，走完整启动序列
+ECUM --> DCM : Dcm 重新初始化
+note over DCM
+  会话=默认，安全=锁定，
+  一切回到上电原点
+end note
+@enduml

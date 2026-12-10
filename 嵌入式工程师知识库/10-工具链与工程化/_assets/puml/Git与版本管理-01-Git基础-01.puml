@@ -1,0 +1,16 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title Git 三区 + 远端：一次提交的旅程
+top to bottom direction
+rectangle "工作区 Working Tree\n(正在编辑的文件)" as WT <<blue>>
+rectangle "暂存区 Index\n(下次提交的草稿)" as IDX <<green>>
+rectangle "本地版本库 Local Repo\n(.git 里的不可变历史)" as LOC <<purple>>
+rectangle "远端 Origin\n(私有 GitLab 服务器)" as REM <<orange>>
+
+WT --> IDX : git add
+IDX --> LOC : git commit
+LOC --> REM : git push
+REM --> LOC : git fetch / pull
+IDX --> WT : git restore
+LOC --> WT : git restore --source=HEAD
+@enduml

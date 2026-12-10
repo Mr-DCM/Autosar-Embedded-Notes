@@ -1,0 +1,24 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title FreeRTOS 调度决策流程
+start
+:SysTick 到期 / 任务阻塞 / 任务让出 / ISR 结束;
+if (configUSE_PREEMPTION == 1 ?) then (是)
+  if (有比当前任务更高优先级的就绪任务 ?) then (是)
+    :触发 PendSV\n立即切换;
+  else (否)
+    if (同优先级就绪队列还有别人\n且 configUSE_TIME_SLICING == 1 ?) then (是)
+      :tick 到点，轮转到队尾\n触发 PendSV;
+    else (否)
+      :继续跑当前任务;
+    endif
+  endif
+else (否，协作式)
+  if (当前任务主动阻塞 / 让出 ?) then (是)
+    :调度器挑最高优先级就绪任务;
+  else (否)
+    :继续跑（低优先级饿死也认）;
+  endif
+endif
+stop
+@enduml

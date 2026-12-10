@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="750" viewBox="0 0 1160 750" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+  <defs>
+    <marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 z" fill="#5A6B84"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1160" height="750" fill="#FFFFFF"/>
+  <text x="580" y="36" text-anchor="middle" font-size="20" font-weight="bold" fill="#1F3A5F">一帧 CAN 报文的一生：发送端信号打包 → 总线传输 → 接收端解包</text>
+
+  <!-- Left container: 发送 ECU -->
+  <rect x="40" y="64" width="440" height="540" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.5"/>
+  <text x="260" y="92" text-anchor="middle" font-size="16" font-weight="bold" fill="#4A5A72">发送 ECU（推：应用触发逐层下行）</text>
+
+  <!-- Right container: 接收 ECU -->
+  <rect x="640" y="64" width="480" height="540" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.5"/>
+  <text x="880" y="92" text-anchor="middle" font-size="16" font-weight="bold" fill="#4A5A72">接收 ECU（拉：中断触发逐层上抛）</text>
+
+  <!-- Left Stack Boxes -->
+  <rect x="80" y="112" width="360" height="60" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="260" y="137" text-anchor="middle" font-size="15" font-weight="bold" fill="#3F6F35">应用 SW-C（写信号）</text>
+  <text x="260" y="159" text-anchor="middle" font-size="12.5" fill="#4A6B3F">写入车速信号 VehSpd = 88</text>
+
+  <rect x="80" y="210" width="360" height="60" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="260" y="235" text-anchor="middle" font-size="15" font-weight="bold" fill="#2F4B6E">Com（信号打包）</text>
+  <text x="260" y="257" text-anchor="middle" font-size="12.5" fill="#41546E">按通讯矩阵将信号装入 Tx I-PDU 数据位</text>
+
+  <rect x="80" y="308" width="360" height="60" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <text x="260" y="333" text-anchor="middle" font-size="15" font-weight="bold" fill="#5B3E96">PduR（PDU 路由）</text>
+  <text x="260" y="355" text-anchor="middle" font-size="12.5" fill="#52416E">查路由表：决定该 PDU 走哪条总线与目标接口</text>
+
+  <rect x="80" y="406" width="360" height="60" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="260" y="431" text-anchor="middle" font-size="15" font-weight="bold" fill="#B3541E">CanIf（接口包装）</text>
+  <text x="260" y="453" text-anchor="middle" font-size="12.5" fill="#7A4A22">选定发送硬件对象 (HTH) 并管理发送缓冲/队列</text>
+
+  <rect x="80" y="504" width="360" height="60" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="260" y="529" text-anchor="middle" font-size="15" font-weight="bold" fill="#8A6100">CanDrv（MCAL 驱动）</text>
+  <text x="260" y="551" text-anchor="middle" font-size="12.5" fill="#7A5A10">Can_Write() 操作 CAN 控制器硬件报文邮箱</text>
+
+  <!-- Right Stack Boxes (Bottom-Up order matches layers horizontally) -->
+  <rect x="680" y="112" width="360" height="60" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="860" y="137" text-anchor="middle" font-size="15" font-weight="bold" fill="#3F6F35">应用 SW-C（读信号）</text>
+  <text x="860" y="159" text-anchor="middle" font-size="12.5" fill="#4A6B3F">收到通知回调或周期读取 VehSpd = 88</text>
+
+  <rect x="680" y="210" width="360" height="60" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="860" y="235" text-anchor="middle" font-size="15" font-weight="bold" fill="#2F4B6E">Com（信号解包）</text>
+  <text x="860" y="257" text-anchor="middle" font-size="12.5" fill="#41546E">按字节序/位偏移从 Rx I-PDU 提取信号并校验超时</text>
+
+  <rect x="680" y="308" width="360" height="60" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <text x="860" y="333" text-anchor="middle" font-size="15" font-weight="bold" fill="#5B3E96">PduR（PDU 路由）</text>
+  <text x="860" y="355" text-anchor="middle" font-size="12.5" fill="#52416E">按 RxPduId 上交 Com 或路由至其他总线/Tp</text>
+
+  <rect x="680" y="406" width="360" height="60" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="860" y="431" text-anchor="middle" font-size="15" font-weight="bold" fill="#B3541E">CanIf（接口归一化）</text>
+  <text x="860" y="453" text-anchor="middle" font-size="12.5" fill="#7A4A22">CanIf_RxIndication() 滤波并映射为上层 RxPduId</text>
+
+  <rect x="680" y="504" width="360" height="60" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="860" y="529" text-anchor="middle" font-size="15" font-weight="bold" fill="#8A6100">CanDrv（MCAL 驱动）</text>
+  <text x="860" y="551" text-anchor="middle" font-size="12.5" fill="#7A5A10">Rx 中断 / 轮询读取 HRH 邮箱数据并上抛</text>
+
+  <!-- Bottom: CAN Bus -->
+  <rect x="140" y="644" width="840" height="74" rx="12" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.8"/>
+  <text x="560" y="675" text-anchor="middle" font-size="16" font-weight="bold" fill="#A12F2B">CAN 物理总线（收发器差分电平 + 双绞线 + 两端 120Ω 终端电阻）</text>
+  <text x="560" y="699" text-anchor="middle" font-size="13" fill="#7A2A27">⑤ 帧上总线：[SOF | 仲裁 ID | DLC | DATA | CRC | ACK | EOF] 广播传输，所有节点监听并做硬件/软件过滤</text>
+
+  <!-- Left arrows (top down) -->
+  <polyline points="260,172 260,210" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+  <text x="274" y="196" font-size="12.5" font-weight="bold" fill="#3D4E66">① Com_SendSignal()</text>
+
+  <polyline points="260,270 260,308" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+  <text x="274" y="294" font-size="12.5" font-weight="bold" fill="#3D4E66">② PduR_ComTransmit()</text>
+
+  <polyline points="260,368 260,406" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+  <text x="274" y="392" font-size="12.5" font-weight="bold" fill="#3D4E66">③ CanIf_Transmit()</text>
+
+  <polyline points="260,466 260,504" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+  <text x="274" y="490" font-size="12.5" font-weight="bold" fill="#3D4E66">④ Can_Write(HTH, PduInfo)</text>
+
+  <!-- Send Drv to Bus -->
+  <polyline points="260,564 260,644" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+  <text x="274" y="625" font-size="12.5" font-weight="bold" fill="#3D4E66">⑤ TXD → 收发器驱动总线</text>
+
+  <!-- Bus to Receive Drv -->
+  <polyline points="860,644 860,564" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+  <text x="874" y="625" font-size="12.5" font-weight="bold" fill="#3D4E66">⑥ 收发器采样 → RXD 入控制器</text>
+
+  <!-- Right arrows (bottom up) -->
+  <polyline points="860,504 860,466" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+  <text x="874" y="490" font-size="12.5" font-weight="bold" fill="#3D4E66">⑦ CanIf_RxIndication()</text>
+
+  <polyline points="860,406 860,368" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+  <text x="874" y="392" font-size="12.5" font-weight="bold" fill="#3D4E66">⑧ PduR_CanIfRxIndication()</text>
+
+  <polyline points="860,308 860,270" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+  <text x="874" y="294" font-size="12.5" font-weight="bold" fill="#3D4E66">⑨ Com_RxIndication()</text>
+
+  <polyline points="860,210 860,172" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+  <text x="874" y="196" font-size="12.5" font-weight="bold" fill="#3D4E66">⑩ 信号通知 / Com_ReceiveSignal</text>
+</svg>

@@ -1,0 +1,24 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 一块传统 ECU 的芯片邻座（谁挨着谁、软件从哪看它们）
+
+left to right direction
+
+rectangle "KL30 车电" as K <<red>>
+rectangle "类5：DCDC / LDO\n电源树" as PWR <<orange>>
+rectangle "类4：SBC\n供电 + 复位 + WDT + 唤醒" as SBC <<yellow>>
+rectangle "类1：MCU\n（你的主战场）" as MCU <<blue>>
+rectangle "类3：收发器\nTJA / TCAN / TLE" as TRC <<purple>>
+rectangle "总线\nCAN / LIN / ETH" as BUS <<green>>
+rectangle "类5：高边 / 栅驱\n负载驱动" as DRV <<orange>>
+rectangle "负载\n电机 / 灯 / 阀" as LOAD <<green>>
+
+K --> PWR
+K --> SBC
+PWR --> MCU : 各轨供电
+SBC --> MCU : 复位/喂狗/唤醒
+MCU --> TRC : TXD/RXD/STB\n(CanTrcv 管)
+TRC <--> BUS
+MCU --> DRV : PWM/GPIO/ADC 诊断
+DRV --> LOAD
+@enduml

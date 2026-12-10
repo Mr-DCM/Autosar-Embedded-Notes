@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1596" height="882" viewBox="0 0 1596 882" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444444"/></marker></defs>
+<rect x="0" y="0" width="1596" height="882" fill="#FFFFFF"/>
+<text x="670" y="33" text-anchor="middle" font-size="25.5" fill="#1F3A5F" font-weight="bold">无效块恢复链：NvM_ActRestoreRomDefaults</text>
+<text x="670" y="65" text-anchor="middle" font-size="19.2" fill="#666666">读 Job 结果无效时按两条路径填充默认值，并置 ROM_RESTORED 标志</text>
+<rect x="403" y="100" width="789" height="70" rx="6" fill="#F2F2F2" stroke="#999999" stroke-width="1.4"/>
+<text x="798" y="128" text-anchor="middle" font-size="19.2" fill="#4D4D4D" font-weight="bold">NvM_Fsm（读 Job 结果无效）</text>
+<text x="798" y="152" text-anchor="middle" font-size="17.0" fill="#4D4D4D"> </text>
+<rect x="403" y="208" width="789" height="70" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="798" y="235" text-anchor="middle" font-size="19.2" fill="#2F4B6E" font-weight="bold">NvM_ActRestoreRomDefaults</text>
+<text x="798" y="259" text-anchor="middle" font-size="17.0" fill="#2F4B6E"> </text>
+<line x1="798" y1="171" x2="798" y2="208" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<rect x="100" y="352" width="672" height="201" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="436" y="400" text-anchor="middle" font-size="19.2" fill="#3F6F35" font-weight="bold">路径 A：配置了 ROM 默认数据</text>
+<text x="436" y="424" text-anchor="middle" font-size="17.0" fill="#3F6F35">RomBlockDataAddr_pt != NULL</text>
+<text x="436" y="447" text-anchor="middle" font-size="17.0" fill="#3F6F35">→ NvM_InternalCopyBufferedData(...)</text>
+<text x="436" y="469" text-anchor="middle" font-size="17.0" fill="#3F6F35">把 ROM Block（const 默认值表）直接</text>
+<text x="436" y="492" text-anchor="middle" font-size="17.0" fill="#3F6F35">memcpy 进 RAM Mirror</text>
+<text x="436" y="515" text-anchor="middle" font-size="17.0" fill="#3F6F35">——"ROM Init Data 填充"</text>
+<rect x="831" y="352" width="672" height="201" rx="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<text x="1167" y="400" text-anchor="middle" font-size="19.2" fill="#B3541E" font-weight="bold">路径 B：无 ROM 默认，配了 Init Callback</text>
+<text x="1167" y="424" text-anchor="middle" font-size="17.0" fill="#B3541E">NvM_QryIsInitCallbackConfigured == TRUE</text>
+<text x="1167" y="447" text-anchor="middle" font-size="17.0" fill="#B3541E">→ 优先 InitCbkExtFunc_pt(BlockId, RamAddr, Len)</text>
+<text x="1167" y="469" text-anchor="middle" font-size="17.0" fill="#B3541E">（带参扩展版——应用拿到块号/地址自行填）</text>
+<text x="1167" y="492" text-anchor="middle" font-size="17.0" fill="#B3541E">否则 InitCbkFunc_pt（无参版）</text>
+<text x="1167" y="515" text-anchor="middle" font-size="17.0" fill="#B3541E">——"Init Function 填充"</text>
+<polyline points="588,241 588,352" fill="none" stroke="#3F6F35" stroke-width="2.4" marker-end="url(#arrow)"/>
+<polyline points="1008,241 1008,352" fill="none" stroke="#B3541E" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="403" y="621" width="789" height="100" rx="6" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+<text x="798" y="652" text-anchor="middle" font-size="19.2" fill="#5B3E96" font-weight="bold">共同收尾</text>
+<text x="798" y="677" text-anchor="middle" font-size="17.0" fill="#5B3E96">InternalFlags |= NVM_INTFLAG_ROM_RESTORED_SET（标记"数据来自恢复而非 NV"）</text>
+<text x="798" y="699" text-anchor="middle" font-size="17.0" fill="#5B3E96">ReadAll 场景的回调受 InvokeCallbacksForReadAllEnabled 门控</text>
+<polyline points="436,554 436,621" fill="none" stroke="#3F6F35" stroke-width="2.4" marker-end="url(#arrow)"/>
+<polyline points="1167,554 1167,588 798,588 798,621" fill="none" stroke="#B3541E" stroke-width="2.4" marker-end="url(#arrow)"/>
+</svg>

@@ -18,33 +18,13 @@
 
 ### 三步模型：start / stop / requestResult
 
-```plantuml
-@startuml
-autonumber on
-participant "诊断仪" as TESTER
-participant "Dcm" as DCM
-participant "例程实现\n(SWC/Bootloader)" as APP
-
-TESTER -> DCM : 31 01 02 03（start：RID 0203 + 输入参数）
-DCM -> APP : 启动例程，带参数
-APP --> DCM : 已受理
-DCM --> TESTER : 71 01 02 03 <routineStatus+初始结果>
-note over APP : 异步执行中（长例程）...
-TESTER -> DCM : 31 03 02 03（requestResult：查结果）
-DCM -> APP : 取执行结果
-APP --> DCM : 结果数据（如自检码/校验值）
-DCM --> TESTER : 71 03 02 03 <结果>
-note right of TESTER : 长例程执行期间\n可轮询 31 03，或按 OEM 用 0x78 等待
-TESTER -> DCM : 31 02 02 03（stop：可选中止）
-DCM --> TESTER : 71 02 02 03
-@enduml
-```
+![0x31 例程控制三步模型](../../_assets/svg/UDS协议-SID31-例程控制-01.svg)
 
 三个子功能共用同一报文骨架，`01 start / 02 stop / 03 requestResult`。短例程（毫秒级）start 响应里直接带结果；长例程靠 03 轮询或 0x78 挂起。
 
-### RID 编号惯例：0x02xx 段
+### RID 编号惯例：0x02xx 与 0xFFxx 段
 
-车规惯例把 RID 空间与 DID 空间分区编号，`0x0200~0x02FF` 是最常见的例程序号段（OEM 定义），另有 `0xFF00` 段约定俗成给"闪写校验/完整性检查"这类通用例程（`31 01 FF 00` 校验签名/CRC 就是刷写流程的固定角色，见 [SID34-37](SID34-37-刷写下载.md)）。
+车规惯例把 RID 空间与 DID 空间分区编号：`0x0200~0x02FF` 是最常见的 OEM 例程号段（如 `0x0202`/`0x0203` 校验/预检），而 ISO 14229-1 Annex D.4 定义了标准通用 RID：`0xFF00` 为 **`eraseMemory`**（擦除内存）、`0xFF01` 为 **`checkProgrammingDependencies`**（编程依赖/完整性检查，刷写中常配套 OEM 校验 RID 使用，见 [SID34-37](SID34-37-刷写下载.md)）。
 
 ### 典型例程三件套
 
@@ -94,16 +74,20 @@ NRC 只表达"请求被拒"；**例程执行了但没成功，走的是正响应
 
 ## 配置层
 
-- Dcm 中每个 RID 一行 **DcmDspRoutine**：会话/安全、start/stop/result 三个回调（`DspRoutineStart` 等）、输入输出长度——接线见 [Dcm配置](../../2-L2进阶/Dcm配置/README.md)；
+- Dcm 中每个 RID 一行 **DcmDspRoutine**：会话/安全、Start/Stop/RequestResults 三个回调（或 RTE `RoutineServices` Port）、输入输出长度——接线见 [Dcm配置](../../2-L2进阶/Dcm配置/README.md)；
 - 例程本体的实现（自检项表、擦除流程、校验算法）在应用/Bootloader 侧，Dcm 只透传参数与结果——RID 的输入输出结构与 CDD 同步，见 [DID与RID设计](../../2-L2进阶/DID与RID设计/README.md)；
 - 刷写相关例程（擦除、校验、一致性检查）与 34-37 的协作时序在 [Bootloader](../../3-L3高级/Bootloader/README.md) 展开。
+
+![0x31例程控制调用栈](../../../12-项目实战/2-L2进阶/AUTOSAR-CP项目手册/assets/ch08-11.svg)
+
+> 图：展示 Dcm_Svc31 查 DcmDspRoutines 按 Start/Stop/Result 经 RTE Service Port 分派到对应 RID 例程回调的调用栈（来源：[《AutoSAR CP开发学习资料》第8章](../../../../AutoSAR%20CP开发学习资料_2026_12_04.html#第-8-章-诊断)）
 
 ## 易错点与陷阱
 
 1. **现象：收到 71 却当成功，例程其实失败。原因：结果藏在 routineStatusRecord 的结果码里。对策：脚本按 CDD 解析结果字段，禁止只判首字节 71**；
 2. **现象：31 03 报 0x24。原因：例程未 start 或已结束就查结果。对策：严格 01→（等待/轮询）→03 的时序，start 被拒就别发 03**；
 3. **现象：长例程 start 后 0x78 一路刷屏。原因：例程同步执行超出 P2。对策：实现改异步（start 立即受理，03 取结果），或诊断仪按 P2\* 容忍 0x78**；
-4. **现象：刷写时 31 01 FF 00 校验报 0x72。原因：镜像 CRC 与 ECU 计算不一致（工具算法/初值/范围不同）。对策：两端对齐算法参数（CRC32 初值、覆盖区间含不含向量表）**；
+4. **现象：刷写时 `31 01 FF 01`（或 OEM 校验 RID）报 0x72。原因：镜像 CRC 与 ECU 计算不一致（工具算法/初值/范围不同）。对策：两端对齐算法参数（CRC32 初值、覆盖区间含不含向量表）**；
 5. **现象：EOL 自检例程在扩展会话报 0x7E。原因：例程只在特定会话（如默认会话或专用 EOL 会话）开放。对策：查 CDD 的例程会话矩阵，EOL 流程按序切会话**；
 6. **现象：同一 RID 在两家 ECU 输入格式不同。原因：RID 是 OEM/供应商自定义空间，无强制统一。对策：永远按各 ECU 的 CDD 写脚本，不复用参数模板**。
 
@@ -115,8 +99,8 @@ NRC 只表达"请求被拒"；**例程执行了但没成功，走的是正响应
 **Q2：31 的三个子功能？**
 答：01 start（带输入参数启动）、02 stop（中止）、03 requestResult（取执行结果）；短例程 start 直接回结果。
 
-**Q3：`31 01 FF 00` 是干什么的？**
-答：按惯例是刷写后的校验例程：ECU 对新固件算 CRC/验签，Bootloader 据此决定是否放行启动——刷写闭环的关键一步。
+**Q3：`31 01 FF 00` 和 `31 01 FF 01` 通常分别干什么？**
+答：按 ISO 14229-1 Annex D.4 标准定义，`0xFF00` 为 `eraseMemory`（刷写前擦除目标 Flash），`0xFF01` 为 `checkProgrammingDependencies`（刷写后校验镜像完整性与依赖关系），通过后才允许激活新程序。
 
 **Q4：例程执行失败会回负响应吗？**
 答：不一定：请求被拒回 NRC（0x22/0x31/0x72 等）；例程执行了但结果失败，走正响应 71 + 结果码——判成败要看结果字段。
@@ -131,4 +115,4 @@ NRC 只表达"请求被拒"；**例程执行了但没成功，走的是正响应
 
 ---
 
-维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图用 PlantUML 内嵌正文，规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。
+维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图统一以静态 SVG 存于本区 `_assets/svg/`（PlantUML 源码存 `_assets/puml/`），规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。

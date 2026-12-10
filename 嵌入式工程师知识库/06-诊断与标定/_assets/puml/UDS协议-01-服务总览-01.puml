@@ -1,0 +1,18 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 一次典型 UDS 诊断交互全景
+autonumber
+participant "诊断仪" as TESTER <<blue>>
+participant "ECU\n(Dcm)" as ECU <<green>>
+
+TESTER -> ECU : 10 03（切扩展会话）
+ECU --> TESTER : 50 03 00 32 01 F4（正响应，含 P2/P2* 参数）
+TESTER -> ECU : 27 01（请求种子）
+ECU --> TESTER : 67 01 <seed>
+TESTER -> ECU : 27 02 <key>
+ECU --> TESTER : 67 02（解锁成功）
+TESTER -> ECU : 22 F1 90（读 VIN DID）
+ECU --> TESTER : 62 F1 90 <17 字节 VIN>（正响应）
+TESTER -> ECU : 2E F1 87 <配置值>（写 DID，条件不满足）
+ECU --> TESTER : 7F 2E 22（负响应：conditionsNotCorrect）
+@enduml

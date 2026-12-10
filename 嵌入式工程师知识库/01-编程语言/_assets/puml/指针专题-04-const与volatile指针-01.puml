@@ -1,0 +1,23 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 这份数据该不该加 volatile
+start
+:评估变量的真实读写者;
+if (是外设寄存器映射?) then (是)
+  if (软件会写它?) then (是，控制寄存器)
+    :volatile T*;
+  else (否，状态寄存器)
+    :const volatile T*;
+  endif
+else (普通 RAM 变量)
+  if (ISR/DMA/另一核会在编译器视野外改它?) then (是)
+    :变量声明为 volatile;
+    note right
+      典型：任务与 ISR 共享的 rxPending 标志
+    end note
+  else (否)
+    :不加，滥用 volatile 会白白阻止优化;
+  endif
+endif
+stop
+@enduml

@@ -9,48 +9,25 @@
 
 seed-key 的三个软肋：**算法静态可逆向**（逆向固件即破防）、**可重放**（无时间因子，同一对 seed/key 可重用）、**密钥全车型共享**（一把钥匙开全城）。2020 版为 OTA 云端刷写、远程诊断场景引入 29 Authentication：基于 **X.509 证书 + 非对称签名**，ECU 只存证书公钥不存秘密，诊断仪用私钥证明身份。
 
-### 两种验证模式
+### 两种验证模式（APCE 与 ACR）
 
-```plantuml
-@startuml
-autonumber on
-participant "诊断仪\n(持私钥+证书)" as TESTER
-participant "ECU\n(存信任根证书)" as ECU
+![0x29 认证服务（APCE 与 ACR 两种验证模式）](../../_assets/svg/UDS协议-SID29-认证-01.svg)
 
-== 模式 A：证书验证（verifyCertificate）==
-TESTER -> ECU : 29 01（verifyCertificateUnconditional）
-ECU --> TESTER : 69 01 <challenge（随机挑战值）>
-TESTER -> TESTER : 用私钥对 challenge 签名
-TESTER -> ECU : 29 06 <证书+签名>（proveIdentity）
-note right of ECU : 验证书链（对信任根）→\n验签名（对 challenge）
-ECU --> TESTER : 69 06 <verificationResult>（通过即认证成功）
+核心都是**挑战-应答**：一方出随机数（challenge），另一方用私钥签名或共享密钥计算 MAC 作答——随机数保证不可重放，证书链或预置密钥保证身份可溯。
 
-== 模式 B：挑战验证（ECU 持证书，双向）==
-TESTER -> ECU : 29 07（getChallenge）
-ECU --> TESTER : 69 07 <challenge>
-TESTER -> ECU : 29 05 <诊断仪的 challenge>（sendChallenge）
-ECU --> TESTER : 69 05 <ECU 证书+签名>（ECU 自证身份）
-note over TESTER : 验证 ECU 证书——防假 ECU
-TESTER -> ECU : 29 06 <签名>（proveIdentity，双向闭合）
-ECU --> TESTER : 69 06（认证完成）
-@enduml
-```
-
-核心都是**挑战-应答**：一方出随机数（challenge），另一方用私钥签名作答——随机数保证不可重放，证书链保证身份可溯。
-
-### 子功能一览（14229-1:2020 口径）
+### 子功能一览（ISO 14229-1:2020 §9.6 Table 57 口径）
 
 | 子功能 | 名称 | 干什么 |
 |---|---|---|
-| 0x00 | deAuthenticate | 主动退出认证（类似重新上锁） |
-| 0x01 | verifyCertificateUnconditional | 无条件证书验证：总要走一遍完整验证 |
-| 0x02 | verifyCertificateConditional | 条件证书验证：证书已在有效期/未变更时可走捷径 |
-| 0x03 | authenticationConfiguration | 读取认证配置（支持哪些角色/算法） |
-| 0x04 | sendCertificate | 发送证书（含证据，如 PKI 时间证据） |
-| 0x05 | sendChallenge | 诊断仪向 ECU 发挑战（ECU 持证书场景） |
-| 0x06 | proveIdentity | 提交身份证明（证书+对挑战的签名） |
-| 0x07 | getChallenge | 获取 ECU 挑战值 |
-| 0x08 / 0x0D | sendTime / sendCertPartial | 发送时间证据 / 部分证书（离线场景补件） |
+| 0x00 | deAuthenticate | 主动退出认证（撤销已授予的认证角色） |
+| 0x01 | verifyCertificateUnidirectional | 单向 PKI 证书验证（APCE）：诊断仪提交证书，ECU 校验后返回随机 `challengeServer` |
+| 0x02 | verifyCertificateBidirectional | 双向 PKI 证书验证（APCE）：互验证书与挑战值 |
+| 0x03 | proofOfOwnership | 提交所有权证明（APCE）：诊断仪用私钥对挑战签名，验证通过即完成认证 |
+| 0x04 | transmitCertificate | 离线/预置传递证书（如 CA 证书或附加证书链） |
+| 0x05 | requestChallengeForAuthentication | 请求认证挑战（ACR）：无证书现场传输模式下向 ECU 请求挑战值 |
+| 0x06 | verifyProofOfOwnershipUnidirectional | 单向验证所有权（ACR）：对 `0x05` 挑战值返回签名/MAC 证明 |
+| 0x07 | verifyProofOfOwnershipBidirectional | 双向验证所有权（ACR）：双向挑战-应答所有权证明 |
+| 0x08 | authenticationConfiguration | 读取认证配置（查询 ECU 支持 APCE/ACR 及密码算法能力） |
 
 认证结果按**角色（Role）**授予权限：证书里带角色标识（如"诊断工程师/产线工位/云端服务"），ECU 按角色映射到对应解锁等级——比 27 的"N 级解锁"表达力强得多。
 
@@ -72,46 +49,49 @@ ECU --> TESTER : 69 06（认证完成）
 
 ### 报文格式逐字节
 
-**请求（以 getChallenge 为例）：** `29 07`
+**请求（以 `0x05` requestChallengeForAuthentication 为例）：** `29 05 <communicationConfiguration> <algorithmIndicator(16B)>`
 
 | 字节 | 值 | 含义 |
 |---|---|---|
 | 1 | 0x29 | SID：Authentication |
-| 2 | 0x07 | 子功能（+0x80 可抑制，但认证链不建议抑制） |
-| 3~n | — | 该子功能的参数（challenge/证书为变长数据） |
+| 2 | 0x05 | 子功能（+0x80 可抑制，但认证链不建议抑制） |
+| 3~n | — | 该子功能的参数（配置字节、16B 算法标识、证书或 `proofOfOwnership` 等） |
 
-**正响应：** `69 07 + challenge`
+**正响应：** `69 05 <returnValue> <algorithmIndicator(16B)> <challengeServer> ...`
 
 | 字节 | 值 | 含义 |
 |---|---|---|
 | 1 | 0x69 | SID+0x40 |
-| 2 | 0x07 | 回显 |
-| 3~n | challenge | 随机挑战值（算法相关长度） |
+| 2 | 0x05 | 回显子功能 |
+| 3 | returnValue | 认证结果码（如 `0x11` 证书已验证待验所有权、`0x12` 认证完成等） |
+| 4~n | challengeServer 等 | 算法标识、随机挑战值及可选参数 |
 
-**proveIdentity 正响应末尾的 verificationResult**：按 2020 版口径含认证状态与剩余尝试等信息——**与 27 一样有尝试计数与延时机制**，超限报 NRC 0x36/0x37。
+**`proofOfOwnership`（`0x03`/`0x06`/`0x07`）正响应的 `returnValue`**：按 ISO 14229-1:2020 口径返回 `0x12`（`ownershipVerified_AuthenticationComplete`）及可选 `sessionKeyInfo`；证书与所有权校验失败统一使用 `0x50`~`0x5D` 认证专属 NRC（不使用 `0x27` 的 `0x35/0x36/0x37`）。
 
 **负响应 `7F 29 NRC`：**
 
 | NRC | 场景 |
 |---|---|
-| 0x12/0x13 | 子功能不支持/长度错 |
-| 0x22 | 前置条件不满足（如需先满足会话/时间条件） |
-| 0x31 | 证书格式/角色不被支持 |
-| 0x35/0x36/0x37 | 验签失败（invalidKey）/尝试超限/延时未到（复用 27 家族的码） |
+| 0x12/0x13 | 子功能不支持/长度或格式错 |
+| 0x22/0x24 | 前置条件不满足 / 请求序列错（未取挑战先交签名） |
+| 0x31 | 请求参数/算法标识不被支持 |
+| 0x50~0x57 | 证书校验失败（如 `0x50` 有效期无效、`0x51` 证书签名无效、`0x52` 信任链无效、`0x57` 证书已吊销） |
+| 0x58 | `ownershipVerificationFailed`（挑战签名/MAC 验证失败） |
+| 0x59~0x5D | 挑战计算/角色授权/会话密钥派生/配置或去认证失败 |
 | 0x7E/0x7F | 会话不支持 |
 
 ## 配置层
 
-- 29 的落地是 Dcm 与 **Crypto Stack（CSM/CryIf/Crypto）** 协作：证书解析、ECC 验签走 Crypto 驱动——TC377 的 SHE/HSS 硬件加速器在此发挥作用，接线见 [Dcm配置](../../2-L2进阶/Dcm配置/README.md)；
+- 29 的落地是 Dcm 与 **Crypto Stack（CSM/CryIf/Crypto）** 协作：证书解析、ECC 验签走 Crypto 驱动——TC377 的 **HSM（含 SHE/ECC 硬件加速）** 在此发挥作用，接线见 [Dcm配置](../../2-L2进阶/Dcm配置/README.md)；
 - 信任根证书的存放（安全 Flash 区/OTP）、证书更新流程属安全启动与密钥管理范畴，与 [Bootloader](../../3-L3高级/Bootloader/README.md) 的安全启动篇强关联；
 - 29 与 27 的等级映射（认证角色→解锁等级）是 OEM 诊断安全规范的核心条目，CDD 中两套机制都要登记。
 
 ## 易错点与陷阱
 
 1. **现象：以为 29 全面替代 27，老件上发 29 报 0x11。原因：14229-1:2020 之前的服务实现没有 29。对策：先读 CDD 确认支持性，量产排障默认从 27 开始**；
-2. **现象：验证总在 proveIdentity 失败（0x35）。原因：证书过期、不在有效期（ECU 时间错乱）、证书链不完整。对策：先 sendTime 对时，核对证书链与 ECU 时钟源**；
+2. **现象：证书验证在 `29 01` / `29 03` 分别报 `0x50`/`0x52` 或 `0x58`。原因：证书过期/ECU 时间错乱（`0x50`）、证书链未挂到信任根 CA（`0x52`）或挑战签名不匹配（`0x58`）。对策：核对证书链、ECU 时钟源与私钥签名原文**；
 3. **现象：认证成功但 2E 仍 0x33。原因：角色映射没配置或角色权限不含该操作。对策：查 29 角色→安全等级映射表，确认证书角色串**；
-4. **现象：挑战值复用第二次认证被拒。原因：挑战必须一次性使用，重放即拒——正是设计目标。对策：每次认证完整走 getChallenge→proveIdentity**；
+4. **现象：挑战值复用第二次认证被拒。原因：挑战必须一次性使用，重放即拒——正是设计目标。对策：每次认证完整走挑战→所有权证明流程**；
 5. **现象：验签耗时长，诊断仪超时。原因：软实现 ECC 验签上百毫秒级。对策：启用硬件加密单元，诊断仪按 P2\*/0x78 处理长响应**。
 
 ## 面试高频题
@@ -120,13 +100,13 @@ ECU --> TESTER : 69 06（认证完成）
 答：27 的 seed-key 静态、可重放、密钥全车型共享，无法支撑 OTA/远程诊断的安全要求；29 用证书+非对称签名+随机挑战补齐身份认证强度。
 
 **Q2：29 的核心流程是什么？**
-答：挑战-应答：ECU 出随机 challenge，诊断仪用私钥签名（proveIdentity），ECU 用证书公钥验签+校验证书链，按证书角色授予权限。
+答：APCE 模式下发 `29 01`（`verifyCertificateUnidirectional`）提交证书、ECU 校验后下发挑战值，再用 `29 03`（`proofOfOwnership`）提交私钥签名；ACR 模式下先 `29 05` 取挑战，再用 `29 06` 提交签名/MAC。两者都按角色授予权限。
 
 **Q3：29 和 27 怎么选？**
-答：传统物理接触的产线/售后：27 足够且成本低；OTA/远程诊断/有 PKI 的新平台：29（可并存，29 认证后映射 27 的解锁等级）。
+答：传统物理接触的产线/售后：27 足够且成本低；OTA/远程诊断/有 PKI 的新平台：29（可并存，29 认证后映射 27 的解锁等级或 Role 权限）。
 
-**Q4：29 有尝试限制吗？**
-答：有：与 27 同族——验签失败 0x35、超次 0x36、延时 0x37，防暴力尝试。
+**Q4：29 校验失败用哪些 NRC？**
+答：ISO 14229-1:2020 为 `0x29` 定义了专属 NRC `0x50`~`0x5D`（如 `0x50` 证书过期、`0x51` 证书签名无效、`0x52` 信任链无效、`0x57` 吊销、`0x58` `ownershipVerificationFailed`），不混用 `0x27` 的 `0x35/0x36/0x37`。
 
 ## 延伸
 
@@ -137,4 +117,4 @@ ECU --> TESTER : 69 06（认证完成）
 
 ---
 
-维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图用 PlantUML 内嵌正文，规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。
+维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图统一以静态 SVG 存于本区 `_assets/svg/`（PlantUML 源码存 `_assets/puml/`），规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。

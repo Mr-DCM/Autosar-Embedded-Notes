@@ -1,0 +1,21 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 仲裁时序：0x121 与 0x123 竞争（高位在先，ID 小者胜）
+autonumber
+
+participant "节点A\nID=0x123 (001 0010 0011)" as A
+participant "CAN 总线 (线与)" as BUS
+participant "节点B\nID=0x121 (001 0010 0001)" as B
+
+A -> BUS : bit10..2: 001 0010 00（前9位相同）
+B -> BUS : bit10..2: 001 0010 00
+note over A, B : 高 9 位逐位相同，总线电平一致，双方均继续发送
+A -> BUS : 第10位 (bit1) 发 1（隐性）
+B -> BUS : 第10位 (bit1) 发 0（显性）
+BUS --> A : 回读=0，与自己发送的 1 不一致
+BUS --> B : 回读=0，与自己发送的 0 一致
+note over A : 在仲裁域内回读不一致 = 仲裁丢失\n不算错误、不发错误帧，立即静默转接收
+A -> BUS : （静默，转接收方收完 B 的帧）
+B -> BUS : bit0=1 ... 控制域 / 数据 / CRC / EOF 成功完成
+note over A : 帧间隔(IFS)后总线空闲，A 自动重发 0x123
+@enduml

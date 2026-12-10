@@ -1,30 +1,13 @@
 # 03-ISR与任务交互
 
 > 一句话定位：ISR 是"借来的执行流"——本文用一张能做/不能做表划清它与任务的边界，再给出从二值信号量、FromISR 队列到任务通知的三条递货通道，以及共享裸数据时的保护要领。
-> 等级：L2 ｜ 前置：[02-临界区](02-临界区.md)
+> 等级：L1 ｜ 前置：[02-临界区](02-临界区.md)
 
 ## 核心概念
 
 ISR 没有自己的任务身份：它借被打断者的现场执行、借（任务栈或中断）栈用、不能"等任何东西"。**ISR 的本职是"登记"，任务的本职是"处理"**——两者之间需要一个 OS 提供的安全通道。
 
-```plantuml
-@startuml
-title ISR→任务：登记-递交-处理 主通道
-skinparam defaultFontName "Microsoft YaHei"
-participant "CAN 外设" as HW
-participant "ISR\n(类别2 / FromISR)" as ISR
-participant "OS 内核" as OS
-participant "处理任务" as T
-HW -> ISR : 报文到达，触发中断
-ISR -> ISR : 读寄存器/搬数据（快）
-ISR -> OS : xQueueSendFromISR(q, &msg,\n&xWoken) 或 SetEvent(EV_RX)
-OS -> OS : 入队；若有更高优任务被解锁\nxWoken = pdTRUE
-ISR -> OS : portYIELD_FROM_ISR(xWoken)
-OS -> T : 退出 ISR 即切上下文，不回被打断者
-T -> T : 取消息，慢慢处理
-note over ISR, T : 全程 ISR 不睡眠、不持锁久等；\n重活全部留在任务侧
-@enduml
-```
+![ISR→任务：登记-递交-处理 主通道](../../../_assets/svg/RTOS通用原理-中断管理-03-ISR与任务交互-01.svg)
 
 ## 详解
 
@@ -34,16 +17,16 @@ note over ISR, T : 全程 ISR 不睡眠、不持锁久等；\n重活全部留在
 |---|---|---|---|
 | 置标志/读写外设寄存器 | 可以 | 可以 | 纯内存/寄存器操作 |
 | 唤醒任务 | FromISR API / 任务通知 | `SetEvent` / `ActivateTask` | 内核提供的 ISR 安全入口 |
-| 传数据 | `xQueueSendFromISR` | Ioc_Send / 全局缓冲 | 不阻塞、短临界区实现 |
+| 传数据 | `xQueueSendFromISR` | `IocSend_<IocId>` / 全局缓冲 | 不阻塞、短临界区实现 |
 | 阻塞等待 | **禁止** | **禁止**（服务返回 E_OS_CALLEVEL 或阻塞类服务非法） | ISR 无阻塞语义，等=卡死所有人 |
 | `vTaskDelay`/`WaitEvent`/`Sleep` | **禁止** | **禁止** | 同上 |
 | `malloc`/`printf`/文件 IO | **禁止** | **禁止** | 堆非重入、耗时不可控 |
 | `TerminateTask`/`ChainTask` | — | **禁止**（任务级服务） | E_OS_CALLEVEL |
-| 非任务版内核 API（`xQueueSend` 等） | **禁止** | — | 内部可能阻塞/临界区假设不同 |
+| 任务版内核 API（`xQueueSend` 等，不带 FromISR） | **禁止** | — | 内部可能阻塞/临界区假设不同 |
 
 ### 2. FromISR 语义三件套
 
-1. **API 名带 FromISR**：内部用"锁调度+短关中断"保护队列，且绝不把调用者挂起；
+1. **API 名带 FromISR**：内部仅使用短时中断屏蔽（`portSET_INTERRUPT_MASK_FROM_ISR()`，不调用锁调度器），若队列正被任务侧加锁则递增 `cTxLock`/`cRxLock` 锁计数由任务侧解锁时补唤醒，且绝不把调用者挂起；
 2. **`pxHigherPriorityTaskWoken`**：本次递交若解锁了比"被打断任务"更高优的任务则置 pdTRUE——内核借它告诉 ISR "外面有人比你当前更急"；
 3. **`portYIELD_FROM_ISR(x)`**：ISR 退出前请求 PendSV 立即切换。不调用它也能工作，但唤醒会推迟到下一个调度点（最坏一个 tick），实时指标直接劣化。
 
@@ -62,14 +45,14 @@ note over ISR, T : 全程 ISR 不睡眠、不持锁久等；\n重活全部留在
 
 ### 4. 共享裸变量：能不碰就不碰
 
-ISR 与任务共享一个 `volatile uint32` 仍不够——`volatile` 只保证"每次都真读内存"，不保证读-改-写原子。任务侧要改它时必须进短临界区（`taskENTER_CRITICAL` / `SuspendAllInterrupts`），或干脆用原子操作；更彻底的做法是"ISR 只写、任务只读"的单向数据 + 序号校验（详见 [02-竞态排查](../死锁与竞态分析/02-竞态排查.md)）。
+ISR 与任务共享一个 `volatile uint32_t` 仍不够——`volatile` 只保证"每次都真读内存"，不保证读-改-写原子。任务侧要改它时必须进短临界区（`taskENTER_CRITICAL` / `SuspendAllInterrupts`），或干脆用原子操作；更彻底的做法是"ISR 只写、任务只读"的单向数据 + 序号校验（详见 [02-竞态排查](../死锁与竞态分析/02-竞态排查.md)）。
 
 ### 5. 一段标准骨架（FreeRTOS 版）
 
 ```c
 volatile uint32_t g_rx_count = 0;          /* ISR 写、任务读 */
 
-void CAN_RX_IRQHandler(void)               /* 优先级数值 >= configMAX_SYSCALL_INTERRUPT_PRIORITY */
+void CAN_RX_IRQHandler(void)               /* Cortex-M NVIC 下优先级数值 >= configMAX_SYSCALL_INTERRUPT_PRIORITY（数值越大逻辑优先级越低） */
 {
     BaseType_t woken = pdFALSE;
     Can_Msg_t msg;
@@ -93,6 +76,12 @@ void Task_CanProc(void *arg)               /* 处理侧：所有重活在这 */
 ```
 
 对照 AUTOSAR 版：ISR 换成类别 2，`xQueueSendFromISR` 换成 `SetEvent(Task_CanProc, EV_CAN_RX)`（数据放全局环形缓冲）或 `IocSend_Can(msg)`，其余结构完全同构——**登记在 ISR，处理在任务**。
+
+以 Vector MICROSAR OS（TriCore 端口）为例，在 AUTOSAR OS 内核中，“中断借走 CPU、退出时决定原路返还还是顺路切换”的底层执行链如下（经 CSA 保存 Upper Context、`Os_IsrRun` 压入被打断线程栈、执行用户 ISR 后经 `Os_IsrEpilogue` 与 `Os_TaskReturnToTaskLevel` 判别 `Os_SchedulerTaskSwitchIsNeeded`）：
+
+![硬件中断打断与任务恢复内核链（TriCore CSA + AUTOSAR OS）](../../../../12-项目实战/2-L2进阶/AUTOSAR-CP项目手册/assets/ch15-3.svg)
+
+> 图：结合 TriCore CSA 与 Os_IsrRun/Os_TaskReturnToTaskLevel 展示“借 CPU”原路 rfe 返回与高优先级就绪顺路切换的分叉（来源：[《AutoSAR CP开发学习资料》第15章](../../../../../AutoSAR%20CP开发学习资料_2026_12_04.html#第-15-章-OS-调度)）
 
 ## 易错点与陷阱
 1. **现象：偶发 HardFault，栈里指向队列函数**——原因：ISR 里调了任务版 `xQueueSend`，其内部可能阻塞——对策：换 FromISR 版本；打开 `configASSERT` 让它在开发期就炸出来。

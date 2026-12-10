@@ -1,0 +1,28 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 两级复用：PORT 选引脚、SIM 选模块级路由（S32K1 概念）
+
+package "板级引脚" {
+  rectangle "物理引脚 PTAx" as PIN <<green>>
+}
+
+package "PORT 模块（引脚级）" {
+  rectangle "PCR: MUX / 上下拉 / 滤波" as PCR <<blue>>
+}
+
+package "SIM（模块级路由）" {
+  rectangle "时钟源分发选择" as CLKSEL <<orange>>
+  rectangle "触发/输入源选择\n(定时器输入/外设触发等)" as TRGSEL <<orange>>
+}
+
+package "外设" {
+  rectangle "LPTMR" as LPTMR <<purple>>
+  rectangle "FTM" as FTM <<purple>>
+  rectangle "LPIT" as LPIT <<purple>>
+}
+
+PIN --> PCR : 引脚映射
+PCR --> FTM : 输入捕获信号进外设
+CLKSEL --> LPTMR : 模块时钟源选择
+TRGSEL --> FTM : 触发源路由
+@enduml

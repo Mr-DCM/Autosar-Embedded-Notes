@@ -8,23 +8,23 @@
 一份最小可用 LDF 的骨架（LIN 2.1 口径，节选自车门电机场景）：
 
 ```
-lin_description_file;
+LIN_description_file;
+LIN_protocol_version = "2.1";
 LIN_language_version = "2.1";
-protocol_version = "2.1";
-speed = 19.2 kbps;                          /* 全网波特率锚点 */
+LIN_speed = 19.2 kbps;                      /* 全网波特率锚点 */
 
-nodes {                                     /* ① 拓扑：一个主，若干从 */
-  master: CEM, 0 ms, 0 ms ;
-  slaves: LSM, RSM ;
+Nodes {                                     /* ① 拓扑：一个主，若干从 */
+  Master: CEM, 5 ms, 0.1 ms ;
+  Slaves: LSM, RSM ;
 }
 
-signals {                                   /* ② 信号目录：位宽/初值/发布者/订阅者 */
+Signals {                                   /* ② 信号目录：位宽/初值/发布者/订阅者 */
   MotorRequest: 8, 0, CEM, LSM ;
   MotorPos: 16, 0, LSM, CEM ;
   MotorError: 1, 0, LSM, CEM ;
 }
 
-frames {                                    /* ③ 帧：ID/发布者/长度 + 信号排布 */
+Frames {                                    /* ③ 帧：ID/发布者/长度 + 信号排布 */
   MotorControl: 0x10, CEM, 2 {              /*   每字节 10 位见帧结构篇 */
     MotorRequest, 0 ;                       /*   offset=从字节0位0起的 bit 序号 */
   }
@@ -34,9 +34,9 @@ frames {                                    /* ③ 帧：ID/发布者/长度 + �
   }
 }
 
-node_attributes {                           /* ④ 从机属性：诊断/超时/响应错误 */
+Node_attributes {                           /* ④ 从机属性：诊断/超时/响应错误 */
   LSM {
-    protocol = "2.1";
+    LIN_protocol = "2.1";
     configured_NAD = 0x02;
     response_error = MotorError;            /*   从机把响应错误写进这个信号 */
     P2_min = 50 ms; ST_min = 0 ms;
@@ -44,47 +44,34 @@ node_attributes {                           /* ④ 从机属性：诊断/超时/
   }
 }
 
-schedule_tables {                           /* ⑤ 调度表：主节点的时间表 */
+Schedule_tables {                           /* ⑤ 调度表：主节点的时间表 */
   MotorSchedule {
     MotorControl delay 10 ms ;
     MotorStatus delay 10 ms ;
   }
-  GoToSleep {                               /*   表尾睡眠是行业惯例 */
+  DiagSchedule {                            /*   诊断调度表（0x3C/0x3D） */
     MasterReq delay 10 ms ;
-    GoToSleepCmd delay 10 ms ;
+    SlaveResp delay 10 ms ;
   }
 }
 
-diagnostics { }                             /* ⑥ 诊断：NAD 表/帧 ID 60/61 配置 */
-signal_encoding_types { }                   /* ⑦ 物理值换算(可选) */
+Diagnostic_signals { }                      /* ⑥ 诊断信号：MasterReqB0..7 / SlaveRespB0..7 */
+Diagnostic_frames { }                       /*    诊断帧：MasterReq(0x3C) / SlaveResp(0x3D) */
+Signal_encoding_types { }                   /* ⑦ 物理值换算(可选) */
 ```
 
 各节区的作用与去处：
 
 | 节区 | 管什么 | 在 AUTOSAR 侧落到哪 |
 |---|---|---|
-| nodes | 主从角色与拓扑 | LinIf 通道、LinSM 网络 |
-| signals | 信号目录（位宽/初值/发布订阅） | Com 的 Signal/ISignal |
-| frames | 帧 ID/发布者/长度/信号 offset | LinIfFrame + PDU 位排布 |
-| node_attributes | NAD、超时（P2_min 等）、response_error | LinIf 从机参数、Dcm 诊断会话 |
-| schedule_tables | 槽序列与槽延时 | LinIfScheduleTable + LinSM 表索引 |
-| diagnostics / encoding | 诊断配置 / 物理换算 | LinIf 诊断支持 / Com 换算 |
+| Nodes | 主从角色与拓扑（含 timebase/jitter） | LinIf 通道、LinSM 网络 |
+| Signals | 信号目录（位宽/初值/发布订阅） | Com 的 Signal/ISignal |
+| Frames | 帧 ID/发布者/长度/信号 offset | LinIfFrame + PDU 位排布 |
+| Node_attributes | `LIN_protocol`、NAD、超时（P2_min 等）、response_error | LinIf 从机参数、Dcm 诊断会话 |
+| Schedule_tables | 槽序列与槽延时 | LinIfScheduleTable + LinSM 表索引 |
+| Diagnostic_signals / Diagnostic_frames / Signal_encoding_types | 诊断帧（0x3C/0x3D）与信号 / 物理换算 | LinIf 诊断支持 / Com 换算 |
 
-```plantuml
-@startuml
-title LDF 节区 → AUTOSAR 配置的搬运路线
-skinparam defaultFontName "Microsoft YaHei"
-card "LDF\n(nodes/frames/signals/\nschedule_tables/node_attributes)" as LDF #98FB98
-card "LinIf" as LIF
-card "LinSM" as LSM
-card "Com/PduR" as COM
-card "Dcm" as DCM
-LDF --> LIF : frames→LinIfFrame\nschedule_tables→LinIfScheduleTable\nNAD/超时→从机参数
-LDF --> LSM : 表索引→LinSM ScheduleTable
-LDF --> COM : signals→Signal/PDU 布局\nencoding→换算
-LDF --> DCM : NAD/诊断帧→诊断寻址
-@enduml
-```
+![LDF 节区 → AUTOSAR 配置的搬运路线](../../../_assets/svg/LIN-LDF与配置-01-LDF结构-01.svg)
 
 ## 详解
 
@@ -105,9 +92,9 @@ LDF --> DCM : NAD/诊断帧→诊断寻址
 ## 配置层/工程关联
 
 - 工程流：Vector LDF Explorer / OEM 下发 LDF → 工具导出 ARXML → EB tresos 里 LinIf/LinSM/Com 各模块导入比对；主节点侧还要配置主任务与表切换策略（见 [主从与调度表](../协议原理/01-主从与调度表.md)）。
-- `speed` 必须与主从两侧 LinDrv 配置一致，容差口径见 [波特率与同步](../协议原理/03-波特率与同步.md)。
+- `LIN_speed` 必须与主从两侧 LinDrv 配置一致，容差口径见 [波特率与同步](../协议原理/03-波特率与同步.md)。
 - `response_error` 是从机错误上报通道：从机检测帧头/响应错误置位该信号，主节点轮询到 MotorStatus 即可拿到从机健康度——排障时先看它（见 [01-帧超时](../排障/01-帧超时.md)）。
-- 表切换与网络管理：GoToSleep 表由 LinSM 的睡眠流程触发，配合 LinNm 的睡眠请求，别在 BswM 里绕开 LinSM 手切。
+- 表切换与网络管理：睡眠流程由 `ComM → LinSM → LinIf` 协同触发（`LinSM_RequestComMode(COMM_NO_COMMUNICATION)` 下发 Go-to-Sleep 命令并切至睡眠态；注：`LinNm` 已在 AUTOSAR CP R4.4.0 中废弃/移除），别在 BswM 里绕开 LinSM 手切调度表。
 
 ## 易错点与陷阱
 
@@ -120,7 +107,7 @@ LDF --> DCM : NAD/诊断帧→诊断寻址
 ## 面试高频题
 
 1. **问：LDF 有哪几个核心节区？各自作用？**
-   答：nodes（主从拓扑）、signals（信号目录）、frames（帧与信号排布）、node_attributes（NAD/超时/response_error）、schedule_tables（槽序列）、diagnostics（诊断配置）——前四者描述"静态结构"，调度表描述"动态行为"。
+   答：`Nodes`（主从拓扑）、`Signals`（信号目录）、`Frames`（帧与信号排布）、`Node_attributes`（`LIN_protocol`/NAD/超时/`response_error`）、`Schedule_tables`（槽序列）、`Diagnostic_signals`/`Diagnostic_frames`（诊断信号与 0x3C/0x3D 诊断帧）——前四者描述"静态结构"，调度表描述"动态行为"。
 2. **问：LDF 与 DBC 的本质区别？**
    答：DBC 是平面报文目录，发送时机交给各 ECU；LDF 除帧/信号外还内置主从角色、调度表与从机诊断属性——因为 LIN 的时序行为由主节点集中决定，必须把"剧本"写进数据库。
 3. **问：LDF 如何映射到 AUTOSAR 配置？**

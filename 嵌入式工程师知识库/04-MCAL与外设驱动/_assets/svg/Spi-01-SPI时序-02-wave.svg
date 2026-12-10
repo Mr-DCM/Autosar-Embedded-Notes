@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="428" viewBox="0 0 720 428" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+  <rect x="0" y="0" width="720" height="428" fill="#FFFFFF"/>
+  <text x="360.0" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#1F3A5F">SPI 模式 3（CPOL=1, CPHA=1）：第1边沿(下降)切换，第2边沿(上升)采样</text>
+  <line x1="140.0" y1="84.0" x2="140.0" y2="342.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="161.0" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">0</text>
+  <line x1="182.0" y1="84.0" x2="182.0" y2="342.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="203.0" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">1</text>
+  <line x1="224.0" y1="84.0" x2="224.0" y2="342.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="245.0" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">2</text>
+  <line x1="266.0" y1="84.0" x2="266.0" y2="342.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="287.0" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">3</text>
+  <line x1="308.0" y1="84.0" x2="308.0" y2="342.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="329.0" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">4</text>
+  <line x1="350.0" y1="84.0" x2="350.0" y2="342.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="371.0" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">5</text>
+  <line x1="392.0" y1="84.0" x2="392.0" y2="342.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="413.0" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">6</text>
+  <line x1="434.0" y1="84.0" x2="434.0" y2="342.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="455.0" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">7</text>
+  <line x1="476.0" y1="84.0" x2="476.0" y2="342.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="497.0" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">8</text>
+  <line x1="518.0" y1="84.0" x2="518.0" y2="342.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="539.0" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">9</text>
+  <line x1="560.0" y1="84.0" x2="560.0" y2="342.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="581.0" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">10</text>
+  <line x1="602.0" y1="84.0" x2="602.0" y2="342.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="623.0" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">11</text>
+  <line x1="644.0" y1="84.0" x2="644.0" y2="342.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <rect x="16" y="92.0" width="688" height="50.0" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="126.0" y="122.0" text-anchor="end" font-size="13.5" font-weight="bold" fill="#2F4B6E">CS</text>
+  <line x1="140.0" y1="100.0" x2="182.0" y2="100.0" stroke="#2F4B6E" stroke-width="2"/>
+  <line x1="182.0" y1="100.0" x2="182.0" y2="134.0" stroke="#2F4B6E" stroke-width="2"/>
+  <line x1="182.0" y1="134.0" x2="602.0" y2="134.0" stroke="#2F4B6E" stroke-width="2"/>
+  <line x1="602.0" y1="134.0" x2="602.0" y2="100.0" stroke="#2F4B6E" stroke-width="2"/>
+  <line x1="602.0" y1="100.0" x2="644.0" y2="100.0" stroke="#2F4B6E" stroke-width="2"/>
+  <rect x="16" y="158.0" width="688" height="50.0" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="126.0" y="188.0" text-anchor="end" font-size="13.5" font-weight="bold" fill="#2F4B6E">SCK(模式3)</text>
+  <line x1="140.0" y1="166.0" x2="224.0" y2="166.0" stroke="#2F4B6E" stroke-width="2"/>
+  <line x1="224.0" y1="166.0" x2="224.0" y2="200.0" stroke="#2F4B6E" stroke-width="2"/>
+  <line x1="224.0" y1="200.0" x2="266.0" y2="200.0" stroke="#2F4B6E" stroke-width="2"/>
+  <line x1="266.0" y1="200.0" x2="266.0" y2="166.0" stroke="#2F4B6E" stroke-width="2"/>
+  <line x1="266.0" y1="166.0" x2="308.0" y2="166.0" stroke="#2F4B6E" stroke-width="2"/>
+  <line x1="308.0" y1="166.0" x2="308.0" y2="200.0" stroke="#2F4B6E" stroke-width="2"/>
+  <line x1="308.0" y1="200.0" x2="350.0" y2="200.0" stroke="#2F4B6E" stroke-width="2"/>
+  <line x1="350.0" y1="200.0" x2="350.0" y2="166.0" stroke="#2F4B6E" stroke-width="2"/>
+  <line x1="350.0" y1="166.0" x2="392.0" y2="166.0" stroke="#2F4B6E" stroke-width="2"/>
+  <line x1="392.0" y1="166.0" x2="392.0" y2="200.0" stroke="#2F4B6E" stroke-width="2"/>
+  <line x1="392.0" y1="200.0" x2="434.0" y2="200.0" stroke="#2F4B6E" stroke-width="2"/>
+  <line x1="434.0" y1="200.0" x2="434.0" y2="166.0" stroke="#2F4B6E" stroke-width="2"/>
+  <line x1="434.0" y1="166.0" x2="476.0" y2="166.0" stroke="#2F4B6E" stroke-width="2"/>
+  <line x1="476.0" y1="166.0" x2="476.0" y2="200.0" stroke="#2F4B6E" stroke-width="2"/>
+  <line x1="476.0" y1="200.0" x2="518.0" y2="200.0" stroke="#2F4B6E" stroke-width="2"/>
+  <line x1="518.0" y1="200.0" x2="518.0" y2="166.0" stroke="#2F4B6E" stroke-width="2"/>
+  <line x1="518.0" y1="166.0" x2="560.0" y2="166.0" stroke="#2F4B6E" stroke-width="2"/>
+  <line x1="560.0" y1="166.0" x2="644.0" y2="166.0" stroke="#2F4B6E" stroke-width="2"/>
+  <rect x="16" y="224.0" width="688" height="50.0" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="126.0" y="254.0" text-anchor="end" font-size="13.5" font-weight="bold" fill="#2F4B6E">MOSI</text>
+  <polygon points="140.0,249.0 146.0,232.0 218.0,232.0 224.0,249.0 218.0,266.0 146.0,266.0" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="3,2"/>
+  <polygon points="224.0,249.0 230.0,232.0 302.0,232.0 308.0,249.0 302.0,266.0 230.0,266.0" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="266.0" y="253.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#8A6100">B7</text>
+  <polygon points="308.0,249.0 314.0,232.0 386.0,232.0 392.0,249.0 386.0,266.0 314.0,266.0" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="350.0" y="253.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#3F6F35">B6</text>
+  <polygon points="392.0,249.0 398.0,232.0 470.0,232.0 476.0,249.0 470.0,266.0 398.0,266.0" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="434.0" y="253.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#B3541E">B5</text>
+  <polygon points="476.0,249.0 482.0,232.0 554.0,232.0 560.0,249.0 554.0,266.0 482.0,266.0" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <text x="518.0" y="253.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#5B3E96">B4</text>
+  <polygon points="560.0,249.0 566.0,232.0 638.0,232.0 644.0,249.0 638.0,266.0 566.0,266.0" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="3,2"/>
+  <rect x="16" y="290.0" width="688" height="50.0" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="126.0" y="320.0" text-anchor="end" font-size="13.5" font-weight="bold" fill="#2F4B6E">MISO</text>
+  <polygon points="140.0,315.0 146.0,298.0 218.0,298.0 224.0,315.0 218.0,332.0 146.0,332.0" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="3,2"/>
+  <polygon points="224.0,315.0 230.0,298.0 302.0,298.0 308.0,315.0 302.0,332.0 230.0,332.0" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.6"/>
+  <text x="266.0" y="319.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#A12F2B">B7</text>
+  <polygon points="308.0,315.0 314.0,298.0 386.0,298.0 392.0,315.0 386.0,332.0 314.0,332.0" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="350.0" y="319.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#2F4B6E">B6</text>
+  <polygon points="392.0,315.0 398.0,298.0 470.0,298.0 476.0,315.0 470.0,332.0 398.0,332.0" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="434.0" y="319.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#3F6F35">B5</text>
+  <polygon points="476.0,315.0 482.0,298.0 554.0,298.0 560.0,315.0 554.0,332.0 482.0,332.0" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="518.0" y="319.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#2F4B6E">B4</text>
+  <polygon points="560.0,315.0 566.0,298.0 638.0,298.0 644.0,315.0 638.0,332.0 566.0,332.0" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="3,2"/>
+  <circle cx="276.5" cy="183.0" r="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+  <text x="276.5" y="187.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#8A6100">a</text>
+  <rect x="24" y="362.0" width="672" height="38" rx="8" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <text x="360.0" y="386.0" text-anchor="middle" font-size="13" fill="#3D4E66">空闲高电平；上升沿（如 a 处）稳态采样</text>
+</svg>

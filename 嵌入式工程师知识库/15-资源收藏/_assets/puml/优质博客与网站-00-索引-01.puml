@@ -1,0 +1,36 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 调味层信息的可信度传导链：离一手越远，越只当线索
+
+top to bottom direction
+
+package "一手（★★★★★）" as T1 {
+  rectangle "厂商官方社区\ncommunity.infineon.com\ncommunity.nxp.com" as C1 <<green>>
+  rectangle "CiA CAN Newsletter\n(can-newsletter.org)" as C2 <<green>>
+  rectangle "Vector 官网技术文章\nKnowledgeBase" as C3 <<green>>
+}
+
+package "二手 · 专业（★★★~★★★★）" as T2 {
+  rectangle "CSS Electronics\nCAN 总线教程" as S1 <<blue>>
+  rectangle "Kvaser CAN Academy" as S2 <<blue>>
+  rectangle "embedded.com /\nInterrupt (Memfault)" as S3 <<blue>>
+  rectangle "Beningo Embedded Group" as S4 <<blue>>
+}
+
+package "三手 · 社区（★★）" as T3 {
+  rectangle "知乎 汽车电子话题" as R1 <<orange>>
+  rectangle "CSDN / 博客园" as R2 <<orange>>
+  rectangle "汽车电子类公众号\n(搜索订阅，版本滞后)" as R3 <<orange>>
+}
+
+package "通用问答（★★~★★★）" as T4 {
+  rectangle "Stack Overflow" as G1 <<purple>>
+  rectangle "Electronics StackExchange" as G2 <<purple>>
+  rectangle "Wikipedia（背景概念）" as G3 <<purple>>
+}
+
+T1 -down-> T2 : 内容常引用 / 转述官方
+T2 -down-> T3 : 中文平台再转述
+T3 -[hidden]down- T4
+T4 .up.> T1 : 好答案会回链一手
+@enduml

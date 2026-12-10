@@ -5,11 +5,11 @@
 
 ## 太长不看
 
-- **人话直觉**：HardFault 是"总闸"——分错误没使能时什么错都升级到它；栈帧里的 PC 是案发现场地址，CFSR 三组位域回答"哪种错"，BFAR/MMFAR 回答"错在哪"。
-- **本篇解决**：HardFault 之后十分钟内该看哪些寄存器？为什么现场只有 HardFault 拿不到细分信息？
+- **人话直觉**：HardFault 是"总闸"——分错误没使能时异常升级到它（但 `CFSR` 仍会忠实记录具体细分标志！）；栈帧里的 PC 是案发现场地址，CFSR 三组位域回答"哪种错"，BFAR/MMFAR 回答"错在哪"。
+- **本篇解决**：HardFault 之后十分钟内该看哪些寄存器？分错误未使能升级到 HardFault 时如何继续细分排查？
 - **赶时间记住 3 条**：
-  1. 出错 PC 在栈帧 SP+0x18，拿去 map/addr2line 直接反查源码行；
-  2. 开发期务必在 SHCSR 使能 MemManage/BusFault/UsageFault 分错误，否则全升级成 HardFault；
+  1. 依据 `EXC_RETURN[2]`（`TST LR, #4`）区分 MSP/PSP 后取栈帧 `SP+0x18` 的出错 PC，拿去 map/addr2line 反查源码行；
+  2. 即使 `SHCSR` 未使能分错误导致升级到 HardFault（`HFSR.FORCED=1`），**硬件仍会置位 `CFSR` 并锁存 `MMFAR`/`BFAR`**；在 `SHCSR` 中使能分错误的作用是让其进入各自独立 Handler 而非升级；
   3. handler 只做"存五元组 + 停机等复位"——跑复杂 C 逻辑会二次异常直接 LOCKUP。
 
 ARM 寄存器/模式背景见 [01 区 ARM 汇编](../../../01-编程语言/2-L2进阶/汇编基础/ARM汇编/README.md)；S32K 复位与 LOCKUP 的关系见 [../启动流程/02-S32K复位流程](../../2-L2进阶/启动流程/02-S32K复位流程.md)；TriCore 侧对照方法见 [02-Trap定位方法](02-Trap定位方法.md)。
@@ -31,7 +31,7 @@ ARM 寄存器/模式背景见 [01 区 ARM 汇编](../../../01-编程语言/2-L2�
 | SP+0x18 | **PC（出错指令地址）** |
 | SP+0x1C | xPSR |
 
-拿到 PC → map/addr2line 反查源码行；LR 常指向调用者，是"谁调进来的"线索。（使用 FPU 且惰性压栈关闭时还有扩展帧，细则查 ARMv7-M ARM。）
+拿到 PC → map/addr2line 反查源码行；LR 常指向调用者，是"谁调进来的"线索。（只要 `CONTROL.FPCA == 1`，即使开启了 FPU 惰性压栈 `FPCCR.LSPEN == 1`，硬件在入栈时仍会分配完整的 FPU 扩展栈帧空间 `EXC_RETURN[4] == 0`，仅延迟对 `S0..S15`/`FPSCR` 的实际写入，细则查 ARMv7-M ARM。）
 
 ### CFSR：三组错误状态位域
 
@@ -52,39 +52,14 @@ SCB 的 CFSR（Configurable Fault Status Register）由三段组成（**位定�
 
 ### 升级机制：为什么"没开分错误"全是 HardFault
 
-MemManage/BusFault/UsageFault 若**未使能**（SHCSR 相应 ENABLE 位为 0），触发时直接**升级（escalate）为 HardFault**，HFSR 的 FORCED 位标记"这是升级来的"。工程含义：开发期主动使能三个分错误，定位粒度立刻细化；现场只有 HardFault 也能靠 FORCED 判断走升级路径。
+MemManage/BusFault/UsageFault 若**未使能**（`SHCSR` 相应 ENABLE 位为 0），触发时直接**升级（escalate）为 HardFault**，`HFSR.FORCED` 置 1 标记"这是升级来的"。**重要事实：即使未使能 `SHCSR` 导致升级到 HardFault，硬件依然会如实置位 `CFSR`（`MMFSR`/`BFSR`/`UFSR`）对应细分标志，并在有效时锁存 `MMFAR`/`BFAR`**；开启 `SHCSR` 的意义在于进入各自的独立 Handler（便于分层处置），而不是“不开就读不到 `CFSR`”。
 
-```plantuml
-@startuml
-title HardFault 定位决策（升级路径与三步取证）
-skinparam defaultFontName "Microsoft YaHei"
-start
-:进入 HardFault;
-:从栈帧取 PC / LR / xPSR;
-if (HFSR.FORCED = 1?) then (是，分错误升级)
-  :读 CFSR 定位到\nMemManage/BusFault/UsageFault;
-  :读 MMFAR/BFAR 得错误地址;
-else (否)
-  :向量表/取指级错误\n（查向量表与入口合法性）;
-endif
-:PC → map/addr2line 反查源码行;
-if (错误地址离谱?) then (是)
-  :野指针/未初始化指针方向;
-else (否)
-  if (地址合法但访问失败?) then (是)
-    :外设时钟未开/MPU 禁区方向;
-  else (否)
-    :非对齐/未定义指令/除零方向;
-  endif
-endif
-stop
-@enduml
-```
+![HardFault 定位决策](../../_assets/svg/异常与Trap-03-HardFault定位-01.svg)
 
 ### 三个典型触发
 
 - **除零**：UDIV/SDIV 除数为 0，DIV_0_TRP 使能时 UsageFault，否则结果填 0（静默）；
-- **未对齐**：LDR/STR 访问未对齐地址，UNALIGN_TRP 使能时 UsageFault；
+- **未对齐**：`LDR`/`STR` 等访问未对齐地址在 `UNALIGN_TRP` 使能时触发 UsageFault；而 `LDM`/`STM`/`LDRD`/`STRD`/`PUSH`/`POP` 等多字/双字指令的非对齐访问**无视 `UNALIGN_TRP` 恒触发 UsageFault**；
 - **未定义指令**：跳进数据区/损坏代码执行——等价 TriCore 的野指针函数调用场景。
 
 ## 寄存器与位表
@@ -116,12 +91,13 @@ stop
 ```c
 typedef struct { uint32 r0, r1, r2, r3, r12, lr, pc, xpsr; } Frame_T;
 
-void HardFault_Handler_C(Frame_T *f)      /* 汇编序言取当前 SP 传入 */
+/* 汇编入口先用 TST LR, #4 判 EXC_RETURN[2]：0=取 MSP，非0=取 PSP，再传入 C 处理函数 */
+void HardFault_Handler_C(Frame_T *f)
 {
-    volatile uint32 cfsr = SCB->CFSR;
-    volatile uint32 hfsr = SCB->HFSR;
-    volatile uint32 bfar = SCB->BFAR;
-    volatile uint32 mmfar = SCB->MMFAR;
+    uint32 cfsr  = SCB->CFSR;
+    uint32 hfsr  = SCB->HFSR;
+    uint32 bfar  = ((cfsr & SCB_CFSR_BFARVALID_Msk) != 0u) ? SCB->BFAR  : 0u;
+    uint32 mmfar = ((cfsr & SCB_CFSR_MMARVALID_Msk) != 0u) ? SCB->MMFAR : 0u;
     /* 五元组入 NoInit：f->pc + cfsr + hfsr + bfar + mmfar */
     for (;;) { /* 等看门狗/复位，复位后上报 DTC */ }
 }
@@ -136,8 +112,8 @@ void HardFault_Handler_C(Frame_T *f)      /* 汇编序言取当前 SP 传入 */
 
 **TRACE32 实操步骤清单**：
 
-1. 断点挂 HardFault 入口（` Break.Set <HardFault向量地址>`）；
-2. 停下后 `d.dump sp()++0x20` 解压栈帧，取 SP+0x18 的 PC；
+1. 断点挂 HardFault 入口（`Break.Set <HardFault向量地址>`）；
+2. 停下后先看 `LR`（`EXC_RETURN[2]`：0 为 `MSP`，1 为 `PSP`），再 `d.dump <msp() 或 psp()>++0x20` 解压栈帧，取 `+0x18` 的 PC；
 3. `d.l <PC> -20 ++40` 反看出错指令及前后文；
 4. `per.dump SCB` 或直接读 CFSR/BFAR 地址，对位域表归因；
 5. 源码级：把 PC 抄回 ELF，用 addr2line（`arm-none-eabi-addr2line -e app.elf <pc>`）得到文件行号。
@@ -145,7 +121,7 @@ void HardFault_Handler_C(Frame_T *f)      /* 汇编序言取当前 SP 传入 */
 ## 易错点与陷阱
 
 - **在 handler 里跑复杂 C 逻辑**：二次异常直接 LOCKUP，取证窗口消失——handler 只做"存五元组 + 停机等复位"。
-- **忘开分错误就抱怨"只有 HardFault 没信息"**：SHCSR 使能 MemManage/BusFault/UsageFault 后，CFSR 才能细分，开发期固件务必打开。
+- **误以为"不开 SHCSR 分错误就读不到 CFSR 细分标志"**：即使 `SHCSR` 未使能分错误而升级到 HardFault，**`CFSR` 依然会记录完整的 `MMFSR`/`BFSR`/`UFSR` 错误标志**（且有效时锁存 `MMFAR`/`BFAR`）；使能 `SHCSR` 只是为了进入独立 Handler 而非升级进 HardFault。
 - **CFSR 读后不清**：CFSR 为写 1 清除（查 ARM），不清除会污染下一次判读。
 - **BFAR/MMFAR 无脑信**：先看对应 VALID 位，无效时内容是旧值。
 - **把 xPSR 里的 EPSR 丢了**：Thumb 状态位（EPSR.T）为 0 也是经典死法（BLX 跳转地址最低位错），xPSR 要一并留存。

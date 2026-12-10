@@ -1,0 +1,21 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+skinparam nodesep 36
+skinparam ranksep 38
+title A2L 文件在标定工具链中的位置
+
+rectangle "C 源码\n(标定/测量变量定义)" as SRC <<blue>>
+rectangle "编译器 + 链接器\n(生成 .map / .elf 符号表)" as CC <<orange>>
+rectangle "地址提取脚本 / ASAP2\n(解析符号地址)" as GEN <<purple>>
+rectangle "ECU\n(XCP 从机)" as ECU <<green>>
+rectangle "CANape\n(XCP 主机)" as CAPE <<green>>
+rectangle "A2L 文件\n(地址 + 类型 + 换算)" as A2L <<yellow>>
+
+SRC -right-> CC : 编译链接
+CC -right-> GEN : 符号名 → 地址
+GEN -down-> A2L : 生成 ECU_ADDRESS
+ECU <-right-> CAPE : XCP 读写\n(地址来自 A2L)
+CAPE <-right- A2L : 导入数据库
+SRC -[hidden]down-> ECU
+CC -[hidden]down-> CAPE
+@enduml

@@ -1,0 +1,19 @@
+@startmindmap
+!include ../../../../tools/puml-theme-kb.iuml
+title 位操作笔试考点地图
+* 位操作笔试
+** 计数与判定
+*** 统计 1 的个数 (popcount, Brian Kernighan)
+*** 判断 2 的幂
+** 位的重排
+*** 交换相邻位
+*** 位反转 (reverse bits)
+** 字节序
+*** 16/32 位字节序翻转
+*** 大端↔小端
+** 位段与宏
+*** 置位第 n 位宏
+*** 提取连续位段
+** 技巧型
+*** 不用临时变量交换 (XOR swap)
+@endmindmap

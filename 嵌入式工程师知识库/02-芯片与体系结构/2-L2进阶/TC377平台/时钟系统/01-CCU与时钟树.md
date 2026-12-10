@@ -17,41 +17,9 @@
 
 CCU（Central Clock Unit，中央时钟单元）负责：源选择、PLL 管理（见 [02-PLL配置](02-PLL配置.md)）、分频产生各时钟域、按模块分发与使能（见 [03-外设时钟门控](03-外设时钟门控.md)）、时钟失效检测。
 
-```plantuml
-@startuml
-title TC377 时钟树骨架（数值以 DS/UM 为准）
-skinparam defaultFontName "Microsoft YaHei"
-package "时钟源" {
-  [外部晶振 OSC]
-  [内部 RC]
-  [后备时钟]
-}
-package "CCU" {
-  [源选择/失效检测]
-  [PLL 倍频]
-  [分频器组]
-  [模块时钟使能 CCUCON*]
-}
-package "时钟域" {
-  [fCPU0/1/2 内核]
-  [fSPB 系统外设总线]
-  [fGTM 定时器]
-  [其他外设时钟]
-}
-[外部晶振 OSC] --> [源选择/失效检测]
-[内部 RC] --> [源选择/失效检测]
-[后备时钟] --> [源选择/失效检测]
-[源选择/失效检测] --> [PLL 倍频]
-[PLL 倍频] --> [分频器组]
-[分频器组] --> [fCPU0/1/2 内核]
-[分频器组] --> [fSPB 系统外设总线]
-[分频器组] --> [fGTM 定时器]
-[分频器组] --> [其他外设时钟]
-[模块时钟使能 CCUCON*] ..> [其他外设时钟] : 每模块一位开关
-@enduml
-```
+![TC377 时钟树骨架](../../../_assets/svg/TC377平台-时钟系统-01-CCU与时钟树-01.svg)
 
-典型链路（概念示例，各频率上限与分频档位查 DS/UM）：晶振 f_osc → PLL → f_PLL（内核主频规划值，TC377 常见规划在 200 MHz 量级，以 DS 为准）→ 分频出 fCPU0/1/2（三核同源）、fSPB（外设总线，有独立上限）、fGTM（定时器专用）等。
+典型链路（概念示例，各频率上限与分频档位查 DS/UM）：晶振 f_osc → PLL → f_PLL（内核主频典型配置 200~300 MHz 量级，TC377 最高主频 300 MHz，以 DS 为准）→ 分频出 fCPU0/1/2（三核同源）、fSPB（外设总线，有独立上限）、fGTM（定时器专用）等。
 
 ### 时钟失效检测 → 安全状态（AURIX 特色）
 
@@ -72,7 +40,7 @@ package "时钟域" {
 
 ### 各模块独立时钟使能
 
-- 每个外设模块有独立时钟开关（CCU 的模块使能寄存器，每位对应一个模块，位定义查 UM CCU 章节）；
+- **CCU 分频/源选择 + 外设 `CLC` 模块门控**：`SCU_CCUCON*` 控制各时钟域的分频比与时钟源选择（部分外设族如 MCAN/ASCLIN/QSPI 含源选位）；而每个外设模块的独立时钟开关位于**该模块自身的 `CLC`（Clock Control）寄存器**（清 `DISR=0` 请求开钟并轮询 `DISS==0` 确认生效），并非 `CCUCON*` 里“每个外设占一位开关”；
 - 关闭未用模块时钟是低功耗基本手段，也是"外设无响应"的头号嫌疑（坑与排障见 03 篇）；
 - 各时钟域并非同频：fSPB 通常低于 fCPU，挂在其上的外设寄存器访问节奏与内核不同，驱动里的延时/超时计算要用对应域的频率。
 
@@ -84,8 +52,8 @@ package "时钟域" {
 |---|---|---|---|
 | 振荡器控制 | 晶振使能与监测 | 起振稳定窗口 | UM CCU/OSC 章节 |
 | PLL 控制 | 倍频参数与锁定状态 | 见 02 篇 | UM PLL 章节 |
-| 分频寄存器 | 各时钟域分频值 | 与上限联动约束 | UM CCU 章节 |
-| 模块使能（CCUCON*） | 每模块时钟开关 | 位↔模块映射表 | UM CCU 章节 |
+| 分频与源选择（`CCUCON*`） | 各时钟域分频与源选 | 与上限联动约束 | UM CCU 章节 |
+| 外设模块时钟门控（`xxx_CLC`） | 每模块自身 `DISR`/`DISS` 位 | 先清 `DISR` 开钟，读 `DISS==0` 后再配外设 | UM 各外设章节 |
 | 失效检测状态 | 振荡器/PLL 告警标志 | 告警→SMU | UM SMU 章节 |
 
 ## 双平台对照（AURIX vs S32K）
@@ -95,7 +63,7 @@ package "时钟域" {
 | 时钟管理单元 | CCU 集中管理 | SCG（System Clock Generator）+ SIM 分发 |
 | 源 | 晶振/内部 RC/后备时钟 | SOSC/SPLL/SIRC/FIRC |
 | 失效兜底 | 自动切后备时钟 + SMU 安全状态 | 时钟监视器告警/复位（CMU/LOS 类机制，查 RM） |
-| 模块门控 | CCUCON* 每模块一位 + 模块 CLC | PCC（Peripheral Clock Control）每外设一位 |
+| 模块门控 | 外设自身 `CLC.DISR/DISS` + `CCUCON*` 域时钟选通 | PCC（Peripheral Clock Control）每外设一位 |
 | 时钟域 | fCPU/fSPB/fGTM 等多域 | CORE/SLOW/BUS/FLASH 等域 |
 
 ## 代码/实操

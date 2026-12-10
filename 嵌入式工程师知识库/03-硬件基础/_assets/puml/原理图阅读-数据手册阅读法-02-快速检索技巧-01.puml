@@ -1,0 +1,22 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 数据手册快速检索决策路径
+start
+:提出需求（如“该脚能否 5V 容忍”）; <<blue>>
+:判断参数属性：\n电气极限 → DS；寄存器配置 → RM/UM; <<blue>>
+if (目录 30 秒能定位章节?) then (能)
+  :直接跳转目标章节\n定位关键参数表; <<green>>
+else (不能)
+  :索引/术语表查官方叫法\n（缩写 FT、tSU 等定义）; <<orange>>
+  :PDF 全文搜索\n（寄存器名/位名/报错原文/展开词）; <<orange>>
+endif
+:定位到表格 → 必读表后 Note\n（条件：电压/负载/驱动档位）; <<purple>>
+if (数字与条件对得上?) then (是)
+  :记录三件套：数值 + 条件 + 页码; <<green>>
+  stop
+else (否 / 搜不中)
+  :换官方词汇再搜（≤5 分钟）\n→ 换手册 DS↔RM↔UM\n→ 查 Errata → Application Note; <<yellow>>
+  :全落空 → 向 FAE/社区提问（附已查路径）; <<red>>
+  stop
+endif
+@enduml

@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="440" viewBox="0 0 1060 440">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1060" height="440" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="530" y="34" text-anchor="middle" class="title">EB tresos / AUTOSAR Os 调度表 ECUC 容器层级与引用关系</text>
+  <text x="530" y="54" text-anchor="middle" class="subtitle">读懂 Os 配置只需紧盯三条线：表挂哪个 Counter · Duration 与 ExpPoint 偏移 · Action 指向哪个 Task / Event</text>
+
+  <!-- Main Panel -->
+  <rect x="24" y="70" width="1012" height="296" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- Root: Os Module -->
+  <rect x="44" y="168" width="132" height="96" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.8"/>
+  <text x="110" y="204" text-anchor="middle" class="label-blue" style="font-size:15px;">Os 模块</text>
+  <text x="110" y="226" text-anchor="middle" class="small">OS 根容器</text>
+  <text x="110" y="245" text-anchor="middle" class="small-muted">按核独立实例</text>
+
+  <!-- Trunk from Os to 3 major containers -->
+  <line x1="176" y1="216" x2="218" y2="216" stroke="#7A96BC" stroke-width="2.0"/>
+  <line x1="218" y1="118" x2="218" y2="318" stroke="#7A96BC" stroke-width="2.0"/>
+
+  <!-- Container 1: OsCounter (Top) -->
+  <line x1="218" y1="118" x2="254" y2="118" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <rect x="260" y="88" width="304" height="60" rx="10" ry="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+  <text x="276" y="109" class="label-yellow">① OsCounter（表针 / 时基源）</text>
+  <text x="276" y="129" class="small">绑定硬件定时器（STM / GPT），定 ticks-per-base</text>
+
+  <!-- Container 2: OsScheduleTable (Middle) -->
+  <line x1="218" y1="216" x2="254" y2="216" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <rect x="260" y="166" width="304" height="100" rx="10" ry="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="276" y="188" class="label-orange">② OsScheduleTable（调度表主体）</text>
+  <text x="276" y="208" class="small">• OsScheduleTableDuration（总周期长度）</text>
+  <text x="276" y="227" class="small" style="font-size:10.5px;">• OsScheduleTableRepeating（ONESHOT | REPEATING）</text>
+  <text x="276" y="246" class="label-yellow" style="font-size:10.5px;">• OsScheduleTableCounterRef → 引用 OsCounter</text>
+
+  <!-- Reference Arrow: OsScheduleTable -> OsCounter -->
+  <path d="M 412 166 L 412 152" fill="none" stroke="#BF9000" stroke-width="1.8" stroke-dasharray="4,2" marker-end="url(#arr-orange)"/>
+
+  <!-- Container 3: OsTask (Bottom) -->
+  <line x1="218" y1="318" x2="254" y2="318" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <rect x="260" y="286" width="304" height="64" rx="10" ry="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+  <text x="276" y="308" class="label-green">③ OsTask（如 TaskEt_10ms）</text>
+  <text x="276" y="328" class="small">配置优先级、栈大小、Activation 上限及等待 Event</text>
+
+  <!-- Right Column: OsScheduleTableExpPoint × N -->
+  <line x1="564" y1="216" x2="606" y2="216" stroke="#E07B39" stroke-width="2.0" marker-end="url(#arr-orange)"/>
+
+  <rect x="612" y="114" width="402" height="172" rx="12" ry="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <rect x="628" y="126" width="370" height="24" rx="12" ry="12" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.1"/>
+  <text x="813" y="142" text-anchor="middle" class="label-purple">OsScheduleTableExpPoint × N（多重子容器）</text>
+
+  <rect x="628" y="162" width="370" height="46" rx="8" ry="8" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.1"/>
+  <text x="644" y="181" class="label-purple">OsScheduleTblExpPointOffset</text>
+  <text x="644" y="198" class="small">到期点在时间轴上的 tick 位置（必须 ≤ Duration）</text>
+
+  <rect x="628" y="218" width="370" height="54" rx="8" ry="8" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="644" y="238" class="label-green">OsScheduleTblExpPointAction</text>
+  <text x="644" y="256" class="small">配置 ActivateTask / SetEvent，引用目标 OsTask 与 OsEvent</text>
+
+  <!-- Arrow from ExpPointAction down-left to OsTask -->
+  <path d="M 813 286 L 813 318 L 572 318" fill="none" stroke="#5B9A4D" stroke-width="2.0" stroke-dasharray="5,3" marker-end="url(#arr-green)"/>
+  <text x="692" y="311" text-anchor="middle" class="label-green" style="font-size:11px;">唤醒目标 Task / 置位 Event</text>
+
+  <!-- Bottom Bar -->
+  <rect x="24" y="380" width="1012" height="44" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="530" y="399" text-anchor="middle" class="label-blue">工程排障速查：休眠前务必调用 StopScheduleTable（未停表会卡住 EcuM PrepareSleep）；BASIC 任务禁止挂 SetEvent</text>
+  <text x="530" y="415" text-anchor="middle" class="small-muted">Counter tick 粒度建议取最小任务周期的 1/5 ~ 1/10，兼顾相位精度与硬件定时中断开销</text>
+</svg>

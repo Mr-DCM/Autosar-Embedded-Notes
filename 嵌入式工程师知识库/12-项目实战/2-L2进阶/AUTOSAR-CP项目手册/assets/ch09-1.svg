@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1476" height="812" viewBox="0 0 1476 812" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444444"/></marker></defs>
+<rect x="0" y="0" width="1476" height="812" fill="#FFFFFF"/>
+<text x="605" y="32" text-anchor="middle" font-size="23.6" fill="#1F3A5F" font-weight="bold">DAQ 测量层级：Event Channel → DAQ List → ODT → Entry</text>
+<text x="605" y="63" text-anchor="middle" font-size="17.7" fill="#666666">1 个 Event → 1 个 DAQList → n 个 ODT → n 条数据帧</text>
+<rect x="459" y="98" width="557" height="139" rx="6" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+<text x="738" y="149" text-anchor="middle" font-size="17.7" fill="#5B3E96" font-weight="bold">Event Channel（事件通道）</text>
+<text x="738" y="173" text-anchor="middle" font-size="15.7" fill="#5B3E96">触发源，绑定采样周期（1ms / 10ms …）</text>
+<text x="738" y="195" text-anchor="middle" font-size="15.7" fill="#5B3E96">ECU 代码调 Xcp_Event(ch) 激活</text>
+<rect x="459" y="287" width="557" height="155" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="738" y="334" text-anchor="middle" font-size="17.7" fill="#2F4B6E" font-weight="bold">DAQ List（可挂多个）</text>
+<text x="738" y="358" text-anchor="middle" font-size="15.7" fill="#2F4B6E">决定该事件触发时上传多少数据</text>
+<text x="738" y="380" text-anchor="middle" font-size="15.7" fill="#2F4B6E">（每个 Event 配一个 List）</text>
+<text x="738" y="403" text-anchor="middle" font-size="15.7" fill="#2F4B6E">时间戳只随各 List 的首 ODT 上传</text>
+<line x1="738" y1="237" x2="738" y2="287" fill="none" stroke="#444444" stroke-width="2.8" marker-end="url(#arrow)"/>
+<rect x="122" y="491" width="385" height="114" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="315" y="530" text-anchor="middle" font-size="17.7" fill="#3F6F35" font-weight="bold">ODT #0</text>
+<text x="315" y="554" text-anchor="middle" font-size="15.7" fill="#3F6F35">最小发送单元 = 一个传输层帧</text>
+<text x="315" y="576" text-anchor="middle" font-size="15.7" fill="#3F6F35">（首 ODT：含时间戳）</text>
+<line x1="738" y1="442" x2="315" y2="491" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="541" y="491" width="385" height="114" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="733" y="530" text-anchor="middle" font-size="17.7" fill="#3F6F35" font-weight="bold">ODT #1</text>
+<text x="733" y="554" text-anchor="middle" font-size="15.7" fill="#3F6F35">结构与 ODT #0 相同</text>
+<text x="733" y="576" text-anchor="middle" font-size="15.7" fill="#3F6F35">（按 List 容量配置）</text>
+<line x1="738" y1="442" x2="733" y2="491" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="959" y="491" width="385" height="114" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="1152" y="530" text-anchor="middle" font-size="17.7" fill="#3F6F35" font-weight="bold">ODT #n</text>
+<text x="1152" y="554" text-anchor="middle" font-size="15.7" fill="#3F6F35">最后一个 ODT</text>
+<text x="1152" y="576" text-anchor="middle" font-size="15.7" fill="#3F6F35">（Entry 可不满配）</text>
+<line x1="738" y1="442" x2="1152" y2="491" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="147" y="664" width="336" height="82" rx="6" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+<text x="315" y="697" text-anchor="middle" font-size="17.7" fill="#8A6100" font-weight="bold">ODT Entry 0 / 1 / …</text>
+<text x="315" y="721" text-anchor="middle" font-size="15.7" fill="#8A6100">一个测量量（地址 + 长度）</text>
+<line x1="315" y1="606" x2="315" y2="664" fill="none" stroke="#444444" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="565" y="664" width="336" height="82" rx="6" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+<text x="733" y="697" text-anchor="middle" font-size="17.7" fill="#8A6100" font-weight="bold">ODT Entry 0 / 1 / …</text>
+<text x="733" y="721" text-anchor="middle" font-size="15.7" fill="#8A6100">一个测量量（地址 + 长度）</text>
+<line x1="733" y1="606" x2="733" y2="664" fill="none" stroke="#444444" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="983" y="664" width="336" height="82" rx="6" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+<text x="1152" y="697" text-anchor="middle" font-size="17.7" fill="#8A6100" font-weight="bold">ODT Entry 0 / 1 / …</text>
+<text x="1152" y="721" text-anchor="middle" font-size="15.7" fill="#8A6100">一个测量量（地址 + 长度）</text>
+<line x1="1152" y1="606" x2="1152" y2="664" fill="none" stroke="#444444" stroke-width="2.2" marker-end="url(#arrow)"/>
+</svg>

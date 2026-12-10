@@ -20,32 +20,14 @@ EB tresos 里 Pwm 模块的主容器叫 **PwmChannelConfigSet**——所有通�
 
 ### 占空比/周期修改的合法路径与时序
 
-```plantuml
-@startuml
-title 运行期改占空比：立即生效 vs 周期边界生效
-skinparam defaultFontName "Microsoft YaHei"
-participant "应用" as APP
-participant "Pwm\n(MCAL)" as PWM
-participant "硬件比较/影子寄存器" as HW
-APP -> PWM : Pwm_SetDutyCycle(Ch, 0x2000)
-PWM -> HW : 新比较值写入影子寄存器
-alt 实现采用"周期边界更新"（双平台常见默认）
-  HW -> HW : 当前周期跑完，边界处装载新值
-  note over HW : 波形无缝：本周期完整，下周期即新占空比
-else 实现/配置采用"立即更新"
-  HW -> HW : 即刻装载，输出当场变化
-  note over HW : 可能在半周期切换→毛刺风险，慎用
-end
-APP -> PWM : Pwm_SetPeriodAndDuty(Ch, ...)\nnote right: 仅 VARIABLE_PERIOD 通道合法
-@enduml
-```
+![运行期改占空比：立即生效 vs 周期边界生效](../../_assets/svg/Pwm-04-MCAL配置要点-01.svg)
 
 **"何时生效"没有放之四海的答案**：SWS 对相关条款的要求与各驱动实现（TC377 GTM 影子装载策略、S32K eMIOS 通道更新策略）存在细节差异——工程上以**两点收敛**：① 假设默认在周期边界生效（安全预期）；② 关键路径用示波器实测一次"改值→波形变化"延迟，写进集成记录。对"本周期必须生效"的强需求，去驱动文档里找立即更新选项，找不到就别硬扛。
 
 ### IdleState 与通知
 
 - **IdleState**：`Pwm_SetOutputToIdle` 后引脚进入的电平，以及未启动时的默认输出。它的语义是**安全态**——停机、故障、DeInit 都落到这里。配错方向=停机时执行器反而全开（见易错点）。
-- **通知类（Notification）**：`Pwm_EnableNotification(Ch, PWM_PERIOD / PWM_RISING_EDGE / PWM_FALLING_EDGE / PWM_BOTH_EDGES)`——到点/到沿回调。最典型用途：**与 PWM 周期同步触发电流采样**（或更进一步由硬件触发链直达 Adc，见 [Adc/03-S32K-ADC-BCTU](../Adc/03-S32K-ADC-BCTU.md)）。与 [Gpt](../Gpt与Icu/01-Gpt定时器.md) 一样：Enable 是独立开关，且通知在中断上下文执行。
+- **通知类（Notification）**：`Pwm_EnableNotification(Ch, PWM_RISING_EDGE / PWM_FALLING_EDGE / PWM_BOTH_EDGES)`（AUTOSAR `Pwm_EdgeNotificationType` 仅定义这三种边沿枚举，无 `PWM_PERIOD`）——到沿回调。典型用途：辅助边沿事件同步（注意电机电流同步采样首选硬件触发链直达 Adc，见 [Adc/03-S32K-ADC-BCTU](../Adc/03-S32K-ADC-BCTU.md)）。与 [Gpt](../Gpt与Icu/01-Gpt定时器.md) 一样：Enable 是独立开关，且通知在中断上下文执行。
 
 ## 双平台硬件单元对照
 
@@ -65,7 +47,7 @@ APP -> PWM : Pwm_SetPeriodAndDuty(Ch, ...)\nnote right: 仅 VARIABLE_PERIOD 通�
 | PwmPeriod | 周期（tick） | 按 tick 频率换算 | VARIABLE 通道运行时上限=计数器位宽 |
 | PwmDutycycleDefault | 初始占空比 | 0（安全） | 非 0 初值，上电执行器瞬间动作 |
 | PwmIdleState | 空闲电平 | 执行器关断侧 | 与极性联动想清楚，两处都要审 |
-| PwmNotification | 通知类型+回调 | PWM_PERIOD | 只配了回调没写 Enable 逻辑，通知静默 |
+| PwmNotification | 通知类型+回调 | `PWM_RISING_EDGE` / `PWM_BOTH_EDGES` | 只配了回调没写 Enable 逻辑，通知静默（注意无 `PWM_PERIOD` 枚举） |
 | Pwm_SetDutyCycle（API） | 改占空比（0~0x8000） | 运行时 | 单位不是百分比；并发上下文调用要加锁策略 |
 | Pwm_SetPeriodAndDuty（API） | 改周期+占空比 | 仅 VARIABLE 类 | 对 FIXED 通道调用=配置错误（DEV_ERROR） |
 | Pwm_SetOutputToIdle（API） | 切空闲态 | 故障/停机路径 | 用"设 0 占空比"替代它——慢一步且不改变状态语义 |
@@ -77,11 +59,12 @@ APP -> PWM : Pwm_SetPeriodAndDuty(Ch, ...)\nnote right: 仅 VARIABLE_PERIOD 通�
 void App_FanSet(uint16 freqHz, uint8 dutyPercent)
 {
     uint16 period; uint16 duty;
-    if (freqHz == 0u) { return; }
+    if ((freqHz == 0u) || (dutyPercent > 100u)) { return; }
 
-    /* 周期 tick = 通道tick频率 / 目标频率（数值以配置为准，这里假设 1MHz） */
+    /* 周期 tick = 通道 tick 频率 / 目标频率（假设 tick=1MHz） */
     period = (uint16)(1000000u / freqHz);
-    duty   = (uint16)(((uint32)dutyPercent * period) / 100u * 2u);  /* 换算成满量程 0x8000 语义，以SWS为据 */
+    /* AUTOSAR Pwm 占空比固定为 0x0000(0%)~0x8000(100%)，与 Period 数值解耦 */
+    duty   = (uint16)(((uint32)dutyPercent * 0x8000u) / 100u);
 
     Pwm_SetPeriodAndDuty(PwmConf_PwmChannel_FanVar, period, duty); /* 合法：该通道配了 VARIABLE_PERIOD */
 }
@@ -126,7 +109,7 @@ void PwmNotification_FanVar(void)
 答：占空比 0 仍处于"运行态"语义——经过装载路径可能慢半拍，且电平归属不确定；SetOutputToIdle 是显式的安全态切换，停机/故障/DeInit 都应落到 IdleState。IdleState 本身要配成执行器关断侧电平（与极性组合联审），配反了就是"停机后风扇满转/灯全亮"。
 
 **Q4：配了 Pwm 通知回调却从不进，先查什么？**
-答：先查有没有调 Pwm_EnableNotification——Pwm 没有"Init 即开通知"的默认，Enable 是独立开关，要在启动流程显式调用（与 Gpt 同源同解）。其次看回调是否只做轻量标记（通知在中断上下文执行，重活回任务层），以及通道是否遵循单 owner 原则（多上下文并发 SetDutyCycle 会偶发占空比跳变）。典型正用：PWM_PERIOD 通知与周期同步触发电流采样，更好的做法是硬件触发链直达 Adc（BCTU）。
+答：先查有没有调 Pwm_EnableNotification——Pwm 没有"Init 即开通知"的默认，Enable 是独立开关，要在启动流程显式调用（与 Gpt 同源同解）；参数传 `PWM_RISING_EDGE` / `PWM_FALLING_EDGE` / `PWM_BOTH_EDGES`。其次看回调是否只做轻量标记（通知在中断上下文执行，重活回任务层），以及通道是否遵循单 owner 原则（多上下文并发 SetDutyCycle 会偶发占空比跳变）。电流采样同步更推荐硬件触发链直达 Adc（如 S32K3 eMIOS `OPWMT` → BCTU）。
 
 ## 延伸
 

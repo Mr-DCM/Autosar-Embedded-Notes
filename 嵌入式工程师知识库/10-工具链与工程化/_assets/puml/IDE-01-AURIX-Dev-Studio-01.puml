@@ -1,0 +1,12 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title ADS 一条龙：从空工程到板上运行
+start
+:File > New > AURIX Development Project\n选器件(TC377TP)与板卡;
+:向导勾选 iLLD 驱动与外设示例\n(GPIO/CAN/ADC 模板代码拷贝进工程);
+:写应用 / ConfigWizard 改外设配置;
+:Ctrl+B 编译\nTASKING 产出 .elf/.hex + .map;
+:Run > Debug\n经 DAP miniWiggler 擦写 Flash、下断点;
+:板上验证\n不对就回到第三步;
+stop
+@enduml

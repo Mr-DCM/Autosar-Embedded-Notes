@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4A78B8"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1000" height="420" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="500" y="34" text-anchor="middle" class="title" font-size="18">多路开漏（OD）输出并联构成"线与（Wired-AND）"总线</text>
+  <text x="500" y="54" text-anchor="middle" class="subtitle" font-size="12">整条共享线只需一只上拉电阻 R_pu：任意器件拉低即全线为 0（显性），全部释放才为 1（隐性）</text>
+
+  <!-- Left Panel: Circuit Schematic -->
+  <rect x="24" y="72" width="596" height="324" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="86" width="290" height="24" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="185" y="102" text-anchor="middle" class="label-blue" font-size="12">① 双 OD 器件并联线与原理图</text>
+
+  <rect x="40" y="120" width="564" height="260" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- Shared Bus Line (y=214) -->
+  <line x1="112" y1="214" x2="578" y2="214" stroke="#4A78B8" stroke-width="3.0" marker-end="url(#arr-blue)"/>
+  <circle cx="152" cy="214" r="4.5" fill="#4A78B8"/>
+  <circle cx="322" cy="214" r="4.5" fill="#4A78B8"/>
+  <circle cx="448" cy="214" r="4.5" fill="#4A78B8"/>
+  <rect x="490" y="180" width="98" height="24" rx="6" ry="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="539" y="196" text-anchor="middle" class="label-blue" font-size="11.5">Y = A AND B</text>
+
+  <!-- Device A (OD) -->
+  <rect x="74" y="242" width="156" height="82" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="152" y="264" text-anchor="middle" class="label-blue" font-size="12.5">器件 A（OD 输出）</text>
+  <rect x="114" y="276" width="76" height="34" rx="6" ry="6" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="152" y="297" text-anchor="middle" class="small" font-size="11">NMOS_A</text>
+  <line x1="152" y1="214" x2="152" y2="242" stroke="#4A78B8" stroke-width="2.2"/>
+  <!-- GND under A -->
+  <line x1="152" y1="324" x2="152" y2="344" stroke="#5A6B84" stroke-width="2.0"/>
+  <line x1="138" y1="344" x2="166" y2="344" stroke="#5A6B84" stroke-width="2.0"/>
+  <line x1="143" y1="350" x2="161" y2="350" stroke="#5A6B84" stroke-width="1.6"/>
+  <line x1="148" y1="356" x2="156" y2="356" stroke="#5A6B84" stroke-width="1.4"/>
+  <text x="152" y="370" text-anchor="middle" class="small-muted" font-size="10">GND</text>
+
+  <!-- Device B (OD) -->
+  <rect x="244" y="242" width="156" height="82" rx="10" ry="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="322" y="264" text-anchor="middle" class="label-green" font-size="12.5">器件 B（OD 输出）</text>
+  <rect x="284" y="276" width="76" height="34" rx="6" ry="6" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="322" y="297" text-anchor="middle" class="small" font-size="11">NMOS_B</text>
+  <line x1="322" y1="214" x2="322" y2="242" stroke="#5B9A4D" stroke-width="2.2"/>
+  <!-- GND under B -->
+  <line x1="322" y1="324" x2="322" y2="344" stroke="#5A6B84" stroke-width="2.0"/>
+  <line x1="308" y1="344" x2="336" y2="344" stroke="#5A6B84" stroke-width="2.0"/>
+  <line x1="313" y1="350" x2="331" y2="350" stroke="#5A6B84" stroke-width="1.6"/>
+  <line x1="318" y1="356" x2="326" y2="356" stroke="#5A6B84" stroke-width="1.4"/>
+  <text x="322" y="370" text-anchor="middle" class="small-muted" font-size="10">GND</text>
+
+  <!-- Shared Pull-up Rpu -> +3.3V -->
+  <rect x="412" y="128" width="72" height="24" rx="6" ry="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+  <text x="448" y="144" text-anchor="middle" class="label-orange" font-size="11.5">+3.3 V</text>
+  <line x1="448" y1="152" x2="448" y2="164" stroke="#E07B39" stroke-width="2.0"/>
+  <rect x="420" y="164" width="56" height="34" rx="4" ry="4" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="448" y="185" text-anchor="middle" class="label-yellow" font-size="11">R_pu</text>
+  <line x1="448" y1="198" x2="448" y2="214" stroke="#4A78B8" stroke-width="2.0"/>
+
+  <!-- Callout Box inside schematic -->
+  <rect x="424" y="254" width="166" height="96" rx="8" ry="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
+  <text x="507" y="275" text-anchor="middle" class="label-yellow" font-size="11.5">灌电流安全核对</text>
+  <text x="507" y="294" text-anchor="middle" class="small" font-size="10.5">当仅有一路导通拉低时，</text>
+  <text x="507" y="311" text-anchor="middle" class="small" font-size="10.5">该器件独自承受全部</text>
+  <text x="507" y="328" text-anchor="middle" class="label-orange" font-size="11">I_OL = V_DD / R_pu</text>
+
+  <!-- Right Panel: Logic & ECU Scenarios -->
+  <rect x="638" y="72" width="338" height="324" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="654" y="86" width="234" height="24" rx="12" ry="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.2"/>
+  <text x="771" y="102" text-anchor="middle" class="label-purple" font-size="12">② 线与真值与车规典型应用</text>
+
+  <!-- Truth table visual cards -->
+  <rect x="654" y="122" width="306" height="122" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="670" y="143" class="label-blue" font-size="11.5">A 输出</text>
+  <text x="738" y="143" class="label-green" font-size="11.5">B 输出</text>
+  <text x="810" y="143" class="label-purple" font-size="11.5">总线 Y</text>
+  <text x="874" y="143" class="small-muted" font-size="11">物理状态</text>
+  <line x1="664" y1="151" x2="950" y2="151" stroke="#CBD5E1" stroke-width="1"/>
+
+  <text x="670" y="170" class="small" font-size="11">1 (截止)</text>
+  <text x="738" y="170" class="small" font-size="11">1 (截止)</text>
+  <text x="822" y="170" class="label-green" font-size="11.5">1</text>
+  <text x="870" y="170" class="small" font-size="10.5">上拉胜出</text>
+
+  <text x="670" y="192" class="small" font-size="11">1 (截止)</text>
+  <text x="738" y="192" class="small" font-size="11">0 (导通)</text>
+  <text x="822" y="192" class="label-red" font-size="11.5">0</text>
+  <text x="870" y="192" class="small" font-size="10.5">B 强制拉低</text>
+
+  <text x="670" y="214" class="small" font-size="11">0 (导通)</text>
+  <text x="738" y="214" class="small" font-size="11">1 (截止)</text>
+  <text x="822" y="214" class="label-red" font-size="11.5">0</text>
+  <text x="870" y="214" class="small" font-size="10.5">A 强制拉低</text>
+
+  <text x="670" y="235" class="small" font-size="11">0 (导通)</text>
+  <text x="738" y="235" class="small" font-size="11">0 (导通)</text>
+  <text x="822" y="235" class="label-red" font-size="11.5">0</text>
+  <text x="870" y="235" class="small" font-size="10.5">共同拉低</text>
+
+  <!-- ECU Applications -->
+  <rect x="654" y="258" width="306" height="122" rx="10" ry="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.3"/>
+  <text x="670" y="280" class="label-green" font-size="12">ECU 典型线与场景</text>
+  <text x="670" y="302" class="small" font-size="11">• I2C 总线（SDA / SCL 仲裁与时钟拉伸）</text>
+  <text x="670" y="322" class="small" font-size="11">• 多源共享复位线 nRESET（SBC+WDT+SWD）</text>
+  <text x="670" y="342" class="small" font-size="11">• 多 ECU 共享急停/互锁线（任一拉低即触发）</text>
+  <text x="670" y="362" class="small-muted" font-size="10.5">注：负逻辑视角下"任一拉低即有效"等效线或</text>
+</svg>

@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="545" viewBox="0 0 1080 545">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+      .pin { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #1F3A5F; }
+    </style>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1080" height="545" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="540" y="34" text-anchor="middle" class="title">MOSFET 开关拓扑：NMOS 低边驱动 vs PMOS 高边驱动与栅极外围电路</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle">体二极管方向由器件物理结构固定（NMOS：S→D；PMOS：D→S）· 正常极性接法下关断态体二极管均反偏截止</text>
+
+  <!-- ==================== PANEL 1: NMOS LOW-SIDE ==================== -->
+  <rect x="24" y="72" width="340" height="390" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="86" width="236" height="24" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="158" y="102" text-anchor="middle" class="label-blue">① NMOS 低边开关（S 接 GND）</text>
+
+  <rect x="40" y="120" width="308" height="266" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- +12V Rail -->
+  <rect x="190" y="130" width="90" height="22" rx="6" ry="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+  <text x="235" y="145" text-anchor="middle" class="label-orange" style="font-size:11px;">+12V (KL30)</text>
+  <line x1="235" y1="152" x2="235" y2="168" stroke="#E07B39" stroke-width="2.2"/>
+
+  <!-- Load R_L -->
+  <rect x="197" y="168" width="76" height="34" rx="6" ry="6" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="235" y="189" text-anchor="middle" class="label-yellow">负载 R_L</text>
+  <line x1="235" y1="202" x2="235" y2="250" stroke="#4A78B8" stroke-width="2.2"/>
+  <text x="223" y="232" text-anchor="end" class="pin">D</text>
+
+  <!-- NMOS Symbol (Gate bar at x=196, Channel segments at x=204, D at y=250, S at y=300) -->
+  <circle cx="218" cy="275" r="34" fill="#F7F9FC" stroke="#7A96BC" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <!-- Gate vertical plate -->
+  <line x1="196" y1="248" x2="196" y2="302" stroke="#1F3A5F" stroke-width="2.4"/>
+  <!-- Channel 3 segments -->
+  <line x1="205" y1="246" x2="205" y2="258" stroke="#1F3A5F" stroke-width="2.4"/>
+  <line x1="205" y1="268" x2="205" y2="282" stroke="#1F3A5F" stroke-width="2.4"/>
+  <line x1="205" y1="292" x2="205" y2="304" stroke="#1F3A5F" stroke-width="2.4"/>
+  <!-- D lead to top channel -->
+  <line x1="205" y1="252" x2="235" y2="252" stroke="#1F3A5F" stroke-width="2.0"/>
+  <!-- Body + S lead (arrow pointing IN to channel for NMOS) -->
+  <line x1="205" y1="275" x2="235" y2="275" stroke="#1F3A5F" stroke-width="1.8"/>
+  <polygon points="206,275 215,270 215,280" fill="#1F3A5F"/>
+  <line x1="205" y1="298" x2="235" y2="298" stroke="#1F3A5F" stroke-width="2.0"/>
+  <line x1="235" y1="275" x2="235" y2="354" stroke="#4A78B8" stroke-width="2.2"/>
+  <circle cx="235" cy="298" r="3.2" fill="#1F3A5F"/>
+  <text x="223" y="324" text-anchor="end" class="pin">S</text>
+
+  <!-- Body Diode inside NMOS (x=276, parallel D-S: pointing UP S->D, Cathode at D) -->
+  <line x1="235" y1="252" x2="276" y2="252" stroke="#D9534F" stroke-width="1.5"/>
+  <line x1="235" y1="298" x2="276" y2="298" stroke="#D9534F" stroke-width="1.5"/>
+  <line x1="276" y1="252" x2="276" y2="266" stroke="#D9534F" stroke-width="1.5"/>
+  <line x1="268" y1="266" x2="284" y2="266" stroke="#A12F2B" stroke-width="2.2"/>
+  <polygon points="276,266 268,283 284,283" fill="#FCEAEA" stroke="#A12F2B" stroke-width="1.5"/>
+  <line x1="276" y1="283" x2="276" y2="298" stroke="#D9534F" stroke-width="1.5"/>
+  <text x="310" y="271" text-anchor="middle" class="label-red" style="font-size:10px;">体二极管</text>
+  <text x="310" y="285" text-anchor="middle" class="small-muted" style="font-size:10px;">S → D</text>
+  <text x="310" y="298" text-anchor="middle" class="small-muted" style="font-size:9.5px;">(关断反偏)</text>
+
+  <!-- Gate Drive Path: Driver -> Rg -> G, Rgs to GND -->
+  <rect x="48" y="262" width="52" height="26" rx="6" ry="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+  <text x="74" y="279" text-anchor="middle" class="label-green" style="font-size:10.5px;">驱动</text>
+  <line x1="100" y1="275" x2="114" y2="275" stroke="#5B9A4D" stroke-width="2.0"/>
+  <rect x="114" y="265" width="38" height="20" rx="4" ry="4" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+  <text x="133" y="279" text-anchor="middle" class="label-yellow" style="font-size:10px;">Rg</text>
+  <line x1="152" y1="275" x2="196" y2="275" stroke="#5B9A4D" stroke-width="2.0"/>
+  <circle cx="166" cy="275" r="3.4" fill="#5B9A4D"/>
+  <text x="184" y="268" text-anchor="middle" class="pin" style="font-size:11px;">G</text>
+
+  <!-- Rgs pull-down (x=166 -> down to GND) -->
+  <line x1="166" y1="275" x2="166" y2="300" stroke="#7B5FB5" stroke-width="1.6"/>
+  <rect x="147" y="300" width="38" height="34" rx="4" ry="4" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+  <text x="166" y="321" text-anchor="middle" class="label-purple" style="font-size:10px;">Rgs</text>
+  <line x1="166" y1="334" x2="166" y2="354" stroke="#7B5FB5" stroke-width="1.6"/>
+  <line x1="166" y1="354" x2="235" y2="354" stroke="#5A6B84" stroke-width="1.8"/>
+  <circle cx="235" cy="354" r="3.2" fill="#5A6B84"/>
+  <!-- GND Symbol -->
+  <line x1="221" y1="364" x2="249" y2="364" stroke="#5A6B84" stroke-width="2.0"/>
+  <line x1="235" y1="354" x2="235" y2="364" stroke="#5A6B84" stroke-width="2.0"/>
+  <line x1="226" y1="370" x2="244" y2="370" stroke="#5A6B84" stroke-width="1.6"/>
+  <line x1="231" y1="376" x2="239" y2="376" stroke="#5A6B84" stroke-width="1.4"/>
+  <text x="270" y="374" text-anchor="middle" class="small-muted" style="font-size:10px;">GND</text>
+
+  <!-- Panel 1 Summary Box -->
+  <rect x="40" y="396" width="308" height="54" rx="8" ry="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="52" y="416" class="label-green" style="font-size:11px;">导通：Vgs &gt; Vgs(th)（完全导通看 4.5V/10V）</text>
+  <text x="52" y="435" class="small">S 接地驱动简单；体二极管阳极在 S、阴极在 D。</text>
+
+  <!-- ==================== PANEL 2: PMOS HIGH-SIDE ==================== -->
+  <rect x="382" y="72" width="340" height="390" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="398" y="86" width="246" height="24" rx="12" ry="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.2"/>
+  <text x="521" y="102" text-anchor="middle" class="label-orange">② PMOS 高边开关（S 接 +12V）</text>
+
+  <rect x="398" y="120" width="308" height="266" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- +12V Rail -> S (Source at top!) -->
+  <rect x="548" y="130" width="90" height="22" rx="6" ry="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+  <text x="593" y="145" text-anchor="middle" class="label-orange" style="font-size:11px;">+12V (KL30)</text>
+  <line x1="593" y1="152" x2="593" y2="218" stroke="#E07B39" stroke-width="2.2"/>
+  <circle cx="593" cy="166" r="3.4" fill="#E07B39"/>
+  <text x="605" y="182" text-anchor="start" class="pin">S</text>
+
+  <!-- PMOS Symbol (Gate bar at x=554, Channel segments at x=563, S at y=196, D at y=242) -->
+  <circle cx="576" cy="219" r="34" fill="#F7F9FC" stroke="#E07B39" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <!-- Gate vertical plate -->
+  <line x1="554" y1="192" x2="554" y2="246" stroke="#1F3A5F" stroke-width="2.4"/>
+  <!-- Channel 3 segments -->
+  <line x1="563" y1="190" x2="563" y2="202" stroke="#1F3A5F" stroke-width="2.4"/>
+  <line x1="563" y1="212" x2="563" y2="226" stroke="#1F3A5F" stroke-width="2.4"/>
+  <line x1="563" y1="236" x2="563" y2="248" stroke="#1F3A5F" stroke-width="2.4"/>
+  <!-- S lead (top) & Body arrow pointing OUT of channel for PMOS -->
+  <line x1="563" y1="196" x2="593" y2="196" stroke="#1F3A5F" stroke-width="2.0"/>
+  <circle cx="593" cy="196" r="3.2" fill="#1F3A5F"/>
+  <line x1="563" y1="219" x2="593" y2="219" stroke="#1F3A5F" stroke-width="1.8"/>
+  <polygon points="586,219 577,214 577,224" fill="#1F3A5F"/>
+  <!-- D lead (bottom) -->
+  <line x1="563" y1="242" x2="593" y2="242" stroke="#1F3A5F" stroke-width="2.0"/>
+  <line x1="593" y1="242" x2="593" y2="294" stroke="#4A78B8" stroke-width="2.2"/>
+  <text x="581" y="274" text-anchor="end" class="pin">D</text>
+
+  <!-- Body Diode inside PMOS (x=634, parallel D-S: pointing UP D->S, Cathode at S (+12V)!) -->
+  <line x1="593" y1="196" x2="634" y2="196" stroke="#D9534F" stroke-width="1.5"/>
+  <line x1="593" y1="242" x2="634" y2="242" stroke="#D9534F" stroke-width="1.5"/>
+  <line x1="634" y1="196" x2="634" y2="210" stroke="#D9534F" stroke-width="1.5"/>
+  <line x1="626" y1="210" x2="642" y2="210" stroke="#A12F2B" stroke-width="2.2"/>
+  <polygon points="634,210 626,227 642,227" fill="#FCEAEA" stroke="#A12F2B" stroke-width="1.5"/>
+  <line x1="634" y1="227" x2="634" y2="242" stroke="#D9534F" stroke-width="1.5"/>
+  <text x="668" y="214" text-anchor="middle" class="label-red" style="font-size:10px;">体二极管</text>
+  <text x="668" y="228" text-anchor="middle" class="small-muted" style="font-size:10px;">D → S</text>
+  <text x="668" y="241" text-anchor="middle" class="small-muted" style="font-size:9.5px;">(关断反偏)</text>
+
+  <!-- Gate Drive Path for PMOS: Level-Shift Driver -> Rg -> G, Rgs pull-UP to S (+12V)! -->
+  <rect x="406" y="206" width="54" height="26" rx="6" ry="6" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+  <text x="433" y="223" text-anchor="middle" class="label-purple" style="font-size:10px;">移位驱动</text>
+  <line x1="460" y1="219" x2="474" y2="219" stroke="#7B5FB5" stroke-width="2.0"/>
+  <rect x="474" y="209" width="38" height="20" rx="4" ry="4" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+  <text x="493" y="223" text-anchor="middle" class="label-yellow" style="font-size:10px;">Rg</text>
+  <line x1="512" y1="219" x2="554" y2="219" stroke="#7B5FB5" stroke-width="2.0"/>
+  <circle cx="524" cy="219" r="3.4" fill="#7B5FB5"/>
+  <text x="542" y="212" text-anchor="middle" class="pin" style="font-size:11px;">G</text>
+
+  <!-- Rgs pull-UP between G and S (+12V) -->
+  <line x1="524" y1="219" x2="524" y2="196" stroke="#7B5FB5" stroke-width="1.6"/>
+  <rect x="505" y="166" width="38" height="30" rx="4" ry="4" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+  <text x="524" y="185" text-anchor="middle" class="label-purple" style="font-size:10px;">Rgs</text>
+  <line x1="524" y1="166" x2="524" y2="158" stroke="#7B5FB5" stroke-width="1.6"/>
+  <line x1="524" y1="158" x2="593" y2="158" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="462" y="185" text-anchor="middle" class="small-muted" style="font-size:9.5px;">上拉至 S</text>
+  <text x="462" y="197" text-anchor="middle" class="small-muted" style="font-size:9.5px;">默认关断</text>
+
+  <!-- Load R_L below D -->
+  <rect x="555" y="294" width="76" height="34" rx="6" ry="6" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="593" y="315" text-anchor="middle" class="label-yellow">负载 R_L</text>
+  <line x1="593" y1="328" x2="593" y2="364" stroke="#5A6B84" stroke-width="2.0"/>
+  <!-- GND Symbol -->
+  <line x1="579" y1="364" x2="607" y2="364" stroke="#5A6B84" stroke-width="2.0"/>
+  <line x1="584" y1="370" x2="602" y2="370" stroke="#5A6B84" stroke-width="1.6"/>
+  <line x1="589" y1="376" x2="597" y2="376" stroke="#5A6B84" stroke-width="1.4"/>
+  <text x="628" y="374" text-anchor="middle" class="small-muted" style="font-size:10px;">GND</text>
+
+  <!-- Panel 2 Summary Box -->
+  <rect x="398" y="396" width="308" height="54" rx="8" ry="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.2"/>
+  <text x="410" y="416" class="label-orange" style="font-size:11px;">导通：Vsg &gt; |Vgs(th)|（G 相对 S 拉低导通）</text>
+  <text x="410" y="435" class="small">S 接 +12V、D 接负载；3.3V MCU 需经电平移位驱动。</text>
+
+  <!-- ==================== PANEL 3: GATE DRIVE & BODY DIODE NOTES ==================== -->
+  <rect x="740" y="72" width="316" height="390" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="756" y="86" width="234" height="24" rx="12" ry="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.2"/>
+  <text x="873" y="102" text-anchor="middle" class="label-purple">③ 栅极驱动与体二极管关键认知</text>
+
+  <!-- Card 1: Gate Charge -->
+  <rect x="756" y="122" width="284" height="96" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.3"/>
+  <text x="770" y="143" font-size="12" class="label-blue">1. 栅极是电容：t_sw ≈ Qg / I_drive</text>
+  <text x="770" y="163" font-size="11" class="small">· MCU GPIO（±4 mA）直驱 50 nC 管：</text>
+  <text x="770" y="180" font-size="11" class="small">  t_sw ≈ 12.5 μs → 线性区发烫，禁做 PWM</text>
+  <text x="770" y="199" font-size="11" class="small">· 专用驱动（±2 A）：t_sw ≈ 25 ns ✓</text>
+
+  <!-- Card 2: Rg & Rgs -->
+  <rect x="756" y="230" width="284" height="98" rx="10" ry="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.3"/>
+  <text x="770" y="251" font-size="12" class="label-yellow">2. 栅极外围两电阻（必配）</text>
+  <text x="770" y="271" font-size="11" class="small">· 串联 Rg（10~100 Ω）：抑振铃、限峰值电流，</text>
+  <text x="770" y="287" font-size="11" class="small">  折中开关损耗与 EMC 边沿斜率</text>
+  <text x="770" y="307" font-size="11" class="small">· 并联 Rgs（10k~100k Ω）：防浮空误导通</text>
+
+  <!-- Card 3: Body Diode Truth -->
+  <rect x="756" y="340" width="284" height="110" rx="10" ry="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.3"/>
+  <text x="770" y="361" font-size="12" class="label-red">3. 高边 NMOS 体二极管真相（避坑）</text>
+  <text x="770" y="381" font-size="11" class="small">· 正常高边 NMOS（D=+12V, S=负载）：关断时</text>
+  <text x="770" y="397" font-size="11" class="small">  体二极管 S→D 反偏截止，可完全关断负载 ✓</text>
+  <text x="770" y="417" font-size="11" class="small">· 仅当 D/S 接反或电瓶反接时，体二极管才会</text>
+  <text x="770" y="433" font-size="11" class="small">  正向导通导致“关不住”（防反接需背靠背管）</text>
+
+  <!-- ==================== BOTTOM RULE BAR ==================== -->
+  <rect x="24" y="478" width="1032" height="48" rx="10" ry="10" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.4"/>
+  <text x="540" y="499" text-anchor="middle" class="label-blue">核心工程结论：高边 NMOS 的真正驱动难点是导通时源极 S 浮升至 +12V，必须靠自举/电荷泵把栅极抬高到 V_bat + Vgs（约 22V）</text>
+  <text x="540" y="516" text-anchor="middle" class="small-muted">选型铁律：Vgs(th) 仅是“开始出现沟道”的门槛，算导通损耗 P = I²·Rds(on) 必须查实际驱动电压（3.3V / 5V / 10V）下的手册曲线</text>
+</svg>

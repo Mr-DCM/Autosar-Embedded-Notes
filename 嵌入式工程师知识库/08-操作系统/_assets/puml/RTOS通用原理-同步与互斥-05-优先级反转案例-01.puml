@@ -1,0 +1,25 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+
+title 火星探路者 1997：一次代价高昂的优先级反转
+autonumber
+
+participant "高优：总线管理任务\n(周期访问总线)" as H <<red>>
+participant "中优：ASI/MET 气象任务\n(长计算)" as M <<orange>>
+participant "低优：信息管理任务\n(持管道互斥锁)" as L <<blue>>
+
+L -> L : 获得管道 (select) 互斥锁，准备写数据
+H -> H : 周期到，抢占 L
+H -> L : 访问同一管道 → 等锁，H 阻塞
+M -> M : 气象科学数据到来，长时间抢占 L
+
+note over L, M
+  互斥锁未启用优先级继承
+  M 持续运行 → L 无法释放锁
+  → H 长期得不到总线 → 系统整机复位
+end note
+
+M -> M : 长任务结束，L 恢复并释放锁
+H -> H : 终于运行（但复位已经发生）
+note over H : 现象：着陆后间歇性整机复位\n复位后暂恢复，之后反复重现
+@enduml

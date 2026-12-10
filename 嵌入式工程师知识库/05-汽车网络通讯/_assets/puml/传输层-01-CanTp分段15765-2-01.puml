@@ -1,0 +1,19 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title CanTp 分段重组全时序（多帧诊断响应，例：读长 DID）
+autonumber
+
+participant "诊断仪\n(请求方 / 收货员)" as T
+participant "ECU CanTp\n(响应方 / 打包员)" as E
+
+T -> E : SF 单帧 [03 22 F1 89] (≤7 字节一帧搞定)
+note over E : 响应总长 25 字节 (3B 响应头 + 22B 数据)\n需走 FF + 3 个 CF
+E --> T : FF 首帧 [10 19] + 前 6 字节\n(0x019 = 25 字节总长，余 19 字节)
+T -> E : FC 流控帧 [30 02 0A]\nFS=0(CTS)，BS=2，STmin=10ms
+loop 直到发满 BS=2 个 CF
+  E --> T : CF 连续帧 [21]/[22] + 各 7 字节 (共 14B)\n相邻间隔 ≥ STmin (10ms)
+end
+T -> E : FC 流控帧 [30 01 0A]\n(FS=0 CTS，还差 5B，配额 BS=1)
+E --> T : CF 连续帧 [23] + 末 5 字节 + 2B 填充\n(总计 6+14+5=25B；长包 SN 0x2F 后回绕 0x20)
+note over T, E : 发送方等 FC 用 N_Bs 计时；接收方等下一 CF 用 N_Cr 计时\n任一超时 → 中止传输
+@enduml

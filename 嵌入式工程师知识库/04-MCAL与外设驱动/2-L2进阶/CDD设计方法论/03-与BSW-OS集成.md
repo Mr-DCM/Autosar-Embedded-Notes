@@ -19,37 +19,7 @@
 
 选型一句话：**给 BSW 打工/纯后台 → 形态 A；直接面向应用、端口语义清晰 → 形态 B**；两者都合法，但一个 CDD 只选一种，别两头挂。
 
-```plantuml
-@startuml
-title CDD 两种集成形态在调度链上的位置
-skinparam defaultFontName "Microsoft YaHei"
-rectangle "OS 任务\n(Task_10ms 等)" as task
-rectangle "BSW Scheduler\n(SchM 生成)" as schm
-rectangle "RTE" as rte
-rectangle "形态A：Cdd_Xxx\n(BSW 模块)" as cdda #LightYellow
-rectangle "形态B：Cdd_Yyy\n(SWC)" as cddb #LightGreen
-rectangle "MCAL" as mcal
-rectangle "硬件" as hw
-
-task --> schm : 周期到期
-schm --> cdda : Cdd_Xxx_MainFunction()
-cdda --> mcal
-mcal --> hw
-task --> rte : Runnable 映射
-rte --> cddb : Rte_Event → Runnable
-cddb --> mcal
-note bottom of cdda
-  形态A：主函数签名固定、
-  由 SchM 周期表驱动；
-  可被其他 BSW 直接函数调用
-end note
-note bottom of cddb
-  形态B：端口+事件驱动；
-  与应用同层，
-  只经 RTE 对外交际
-end note
-@enduml
-```
+![CDD 两种集成形态在调度链上的位置](../../_assets/svg/CDD设计方法论-03-与BSW-OS集成-01.svg)
 
 ### MainFunction 挂接方式：周期任务表
 
@@ -59,6 +29,14 @@ end note
 - 任务体内按序调用：`Cdd_Xxx_MainFunction_10ms()` 与其他 BSW MainFunction（NvM/Fee/Fls…）并列；
 - 周期选择直觉：状态推进 10ms/20ms 够用，硬件紧密轮询别靠 MainFunction（那是中断的活）；
 - 形态 B 则没有独立 MainFunction——Runnable 由 RTE 事件（含 TimingEvent）触发，周期写在 SWC 的 RTE 事件配置里。
+
+![CAN Rx 中断上下文调用 Cdd_StartOfReception 调试栈](../../../12-项目实战/2-L2进阶/AUTOSAR-CP项目手册/assets/ch16-51.png)
+
+> 图：实车调试调用栈显示 `CanFullInterruptRx` 中断经 `CanIf`、`CanTp` 直接回调 `Cdd_StartOfReception`，验证接收通知运行在 ISR 上下文而非周期任务中（来源：[《AutoSAR CP开发学习资料》第16章](../../../../AutoSAR%20CP开发学习资料_2026_12_04.html#第-16-章-诊断报文路由配置)）
+
+![BSW 周期任务 Os_Task_BswTask_Core0 调用 Cdd_TpTxConfirmation 调试栈](../../../12-项目实战/2-L2进阶/AUTOSAR-CP项目手册/assets/ch16-57.png)
+
+> 图：发送完成回调 `Cdd_TpTxConfirmation` 由 `Os_Task_BswTask_Core0` 内的 `CanTp_MainFunctionTx` 经 `PduR` 触发，体现 Core0 BSW 周期任务驱动状态推进与资源释放的集成上下文（来源：[《AutoSAR CP开发学习资料》第16章](../../../../AutoSAR%20CP开发学习资料_2026_12_04.html#第-16-章-诊断报文路由配置)）
 
 ### 初始化顺序：EcuM 阶段表
 
@@ -86,6 +64,14 @@ CDD 的 Init 不是想什么时候调就什么时候调，要排进 EcuM 启动�
 - **关闭序列**：Shutdown 时 CDD 的去初始化步骤与超时预算；
 - **MemMap 与段**：代码/变量进 CDD 专用段，链接脚本有据可查（大缓冲区单独段便于放非缓存区）；
 - **跨核登记**：外设归属核、中断归属核、跨核接口清单。
+
+![DaVinci Configurator 新增 MICROSAR Cdd 模块](../../../12-项目实战/2-L2进阶/AUTOSAR-CP项目手册/assets/ch16-16.png)
+
+> 图：在 DaVinci Configurator 的 `Additional Definitions` 中添加 `/MICROSAR/Cdd_AsrCdd/Cdd`（Complex Driver 域），作为 BSW 形态 CDD 接入工具链的配置入口（来源：[《AutoSAR CP开发学习资料》第16章](../../../../AutoSAR%20CP开发学习资料_2026_12_04.html#第-16-章-诊断报文路由配置)）
+
+![CDD 模块配置 CddPduRUpperLayerContribution 容器](../../../12-项目实战/2-L2进阶/AUTOSAR-CP项目手册/assets/ch16-17.png)
+
+> 图：BSW CDD 接入 AUTOSAR 通信栈时在 `CddComStackContribution` 下建立 `CddPduRUpperLayerContribution` 容器，声明上下行 PDU 与 PduR 回调接口（来源：[《AutoSAR CP开发学习资料》第16章](../../../../AutoSAR%20CP开发学习资料_2026_12_04.html#第-16-章-诊断报文路由配置)）
 
 ## 代码示例
 

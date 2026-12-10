@@ -1,0 +1,17 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title ISO 26262 功能安全驯化流水线
+start
+:案例：刹车助力概率性失效;
+:HARA 分析\n暴露度 E × 可控性 C × 严重度 S;
+:ASIL 定级（例：ASIL D）;
+:安全目标 SG\n"失效也必须保住减速度";
+:功能安全需求 → 安全机制\n检测 / 通信保护 / 冗余 / 监控;
+:验证\n故障注入 + 失效率计算;
+note right
+  驯化的本质：
+  把"会不会出事"的担忧
+  变成可写、可测、可算的工程对象
+end note
+stop
+@enduml

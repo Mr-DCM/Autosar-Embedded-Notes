@@ -1,0 +1,20 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title Dlt 日志管道：从代码到上位机
+[SWC / BSW 模块] as APP <<green>>
+[Dlt API\nDlt_SendLogMessage 等] as API <<blue>>
+[Dlt 缓冲与过滤\n(按 AppID/Context/Level)] as BUF <<yellow>>
+[协议封装\nAppID+CtxID+Level+时间戳] as PKG <<purple>>
+[传输：DoIP/以太网\n或 CAN 诊断通道] as NET <<orange>>
+[CANoe / DLT Viewer] as PC <<blue>>
+APP --> API : 带级别的日志调用
+API --> BUF
+BUF --> PKG : 过滤通过的日志
+PKG --> NET
+NET --> PC : 标准 DLT 协议帧\n可远程抓取与分级过滤
+note right of BUF
+  过滤在 ECU 内完成：
+  低级别日志根本不上总线，
+  不占用诊断带宽
+end note
+@enduml

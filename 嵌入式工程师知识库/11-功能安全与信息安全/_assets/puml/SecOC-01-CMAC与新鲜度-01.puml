@@ -1,0 +1,21 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title SecOC 接收端 CMAC 与新鲜度值（FV）校验流程
+autonumber
+participant "发送端 Sender" as sender
+participant "接收端 Receiver" as receiver
+sender -> receiver : Secured I-PDU\n[Authentic I-PDU | FV截断 | MAC截断]
+receiver -> receiver : 从 FvM 取本端完整 FV\n（需严格大于上次已验证 FV）
+receiver -> receiver : 用共享密钥对\n(DataID || Authentic I-PDU || 完整FV) 重算 CMAC
+receiver -> receiver : 截断比对 Authenticator
+alt MAC 匹配
+  receiver -> receiver : 认证通过\n更新 FV，数据上交 Com 层
+else MAC 不匹配
+  receiver -> receiver : 仅向前推进候选 FV 重试\n(FV_cand > FV_last_verified，按 SyncAttempts 步进)
+  alt 前向候选值匹配
+    receiver -> receiver : 通过并同步推进 FV
+  else 全部失败
+    receiver -> receiver : 丢弃，认证失败计数 +1\n按策略上报 / 使用替代值
+  end
+end
+@enduml

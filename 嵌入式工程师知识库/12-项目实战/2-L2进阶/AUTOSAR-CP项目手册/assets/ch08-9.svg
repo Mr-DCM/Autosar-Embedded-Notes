@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="565" viewBox="0 0 1800 565" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444444"/></marker></defs>
+<rect x="0" y="0" width="1800" height="565" fill="#FFFFFF"/>
+<text x="900" y="40" text-anchor="middle" font-size="28.8" fill="#1F3A5F" font-weight="bold">0x14 ClearDTC 调用链</text>
+<text x="900" y="78" text-anchor="middle" font-size="21.6" fill="#666666">清除经 Dcm_DemIf 转 Dem；策略决定"何时回正响应"</text>
+<rect x="250" y="120" width="1300" height="84" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="900" y="152" text-anchor="middle" font-size="21.6" fill="#2F4B6E" font-weight="bold">Dcm_Svc14 →（经 Dcm_DemIf）→ Dem_ClearDTC</text>
+<text x="900" y="181" text-anchor="middle" font-size="19.2" fill="#2F4B6E"> </text>
+<rect x="250" y="246" width="1300" height="138" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<text x="900" y="292" text-anchor="middle" font-size="21.6" fill="#B3541E" font-weight="bold">按 DemClearDTCBehavior 策略分流</text>
+<text x="900" y="321" text-anchor="middle" font-size="19.2" fill="#B3541E">NON_VOLATILE_FINISH：等 NvM 清完 Data Flash 才回正响应（期间多次 NRC 0x78 续命）</text>
+<text x="900" y="348" text-anchor="middle" font-size="19.2" fill="#B3541E">其余策略：清 RAM 副本即回</text>
+<rect x="250" y="426" width="1300" height="111" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="900" y="472" text-anchor="middle" font-size="21.6" fill="#3F6F35" font-weight="bold">五步验证（素材实录）</text>
+<text x="900" y="501" text-anchor="middle" font-size="19.2" fill="#3F6F35">19 02 定位 → 读 RAM symbol → 19 04 读快照 → 14 F0 03 A2 清除 → 19 04 确认空 + Data Flash 已更新</text>
+<line x1="900" y1="204" x2="900" y2="246" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<line x1="900" y1="384" x2="900" y2="426" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+</svg>

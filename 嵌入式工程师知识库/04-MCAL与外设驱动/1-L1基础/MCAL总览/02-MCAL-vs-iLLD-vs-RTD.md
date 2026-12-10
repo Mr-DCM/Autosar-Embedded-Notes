@@ -20,40 +20,7 @@
 
 一句话总纲：**iLLD/RTD 是 MCAL 的地基，不是替代**——MCAL 的标准接口之下，最终总要有人去写那颗芯片的寄存器，这个人就是厂商库（或与之同思路的厂商实现）。
 
-```plantuml
-@startuml
-title 地基与门面：厂商库在下、MCAL 在上（CDD 可旁路直取地基）
-skinparam defaultFontName "Microsoft YaHei"
-package "应用 / RTE / BSW 服务层" {
-  [SWC 与上层 BSW\n只认标准接口]
-}
-package "MCAL（标准门面）" {
-  [Port / Dio / Adc / Pwm / Spi ...\nEB tresos 生成配置 + 厂商实现]
-}
-package "CDD（扩展点）" {
-  [复杂驱动\n标准覆盖不了的功能]
-}
-package "厂商工具箱（地基）" {
-  [iLLD（TC377）]
-  [RTD / SDK（S32K）]
-}
-[芯片外设寄存器] as HW
-
-[SWC 与上层 BSW\n只认标准接口] --> [Port / Dio / Adc / Pwm / Spi ...\nEB tresos 生成配置 + 厂商实现]
-[CDD 复杂驱动\n标准覆盖不了的功能] ..> [SWC 与上层 BSW\n只认标准接口] : 经 RTE 提供接口
-[Port / Dio / Adc / Pwm / Spi ...\nEB tresos 生成配置 + 厂商实现] --> HW
-[CDD 复杂驱动\n标准覆盖不了的功能] --> [iLLD（TC377）]
-[CDD 复杂驱动\n标准覆盖不了的功能] --> [RTD / SDK（S32K）]
-[iLLD（TC377）] --> HW
-[RTD / SDK（S32K）] --> HW
-note bottom of [Port / Dio / Adc / Pwm / Spi ...\nEB tresos 生成配置 + 厂商实现]
-  依赖关系因平台而异：
-  S32K3 MCAL 构建于 RTD 之上；
-  TC377 英飞凌 MCAL 与 iLLD 同厂
-  同思路但实现相互独立
-end note
-@enduml
-```
+![地基与门面：厂商库在下、MCAL 在上](../../_assets/svg/MCAL总览-02-MCAL-vs-iLLD-vs-RTD-01.svg)
 
 两条到达硬件的路：**标准路（经 MCAL）与近路（CDD 直取厂商库）**。近路快但不可移植，且要管住资源 owner（谁初始化、谁拥有哪个外设），否则"后写的赢、先配的坏"。
 
@@ -73,7 +40,7 @@ end note
 
 | 层 | TC377 写法 | S32K 写法 | 换板时改哪 |
 |---|---|---|---|
-| 裸寄存器 | 写 `P10_IOCR0` 的 PCx 字段选输出档，再写 `P10_OMR` | 写 `PORTA_PCR3` 的 MUX/DSE，再写 `PDOR/PSOR` | 重写全部，位定义全换 |
+| 裸寄存器 | 写 `P10_IOCR4` 的 PC4 字段（bit[7:3]）选输出档，再写 `P10_OMR` 低半字 `PS4` 置位 | 写 `PORTA_PCR3` 的 MUX/DSE，再写 `PDOR/PSOR` | 重写全部，位定义全换 |
 | 厂商库 | `IfxPort_setPinModeOutput(...)` | `PORT_SetPinMux(...)` + `GPIO_PinWrite(...)`（SDK）；RTD 经 Pins 工具生成 | 重写调用，API 名全换 |
 | MCAL | tresos 里把 P10.4 分配给 Dio 通道 LED0，代码只留 `Port_Init` + `Dio_WriteChannel` | 同左（S32K 侧配 PTA3） | 只改配置不动代码 |
 
@@ -83,7 +50,7 @@ end note
 |---|---|---|
 | 厂商库名 | iLLD（随 ADS 交付，按外设分包 IfxPort/IfxGtm/IfxEvadc…） | S32K1：SDK（老生态）；S32K3：RTD（Real-Time Drivers） |
 | GPIO 库 API 代表 | `IfxPort_setPinModeOutput()`、`IfxPort_setPinState()` | K1 SDK：`PORT_SetPinMux()`、`GPIO_PinWrite()`；K3 RTD：`Siul2_Port_Ip_*`（Pins 工具生成配置） |
-| MCAL 与厂商库关系 | 英飞凌 MCAL 与 iLLD 同厂同思路、实现相互独立 | S32K3 MCAL 直接构建于 RTD 之上；S32K1 MCAL 基于 SDK |
+| MCAL 与厂商库关系 | 英飞凌 MCAL 与 iLLD 同厂同思路、实现相互独立 | S32K3 MCAL 直接构建于 RTD 之上；S32K1 MCAL 与 S32 SDK 为两套独立实现（仅 S32K3 RTD 统一） |
 | 配置工具 | EB tresos（MCAL）；ADS（裸驱例程） | EB tresos（MCAL）；S32 Config Tools（裸驱/Pins） |
 | 例程生态 | ADS 官方例程全是 iLLD 裸驱 | S32DS 官方例程全是 SDK/RTD 裸驱 |
 | 学习建议顺序 | 先 ADS 点灯→再进 tresos | 先 S32CT 点灯→再进 tresos |
@@ -94,9 +61,10 @@ end note
 
 ```c
 /* ── 第 0 层：裸写寄存器（TC377 示意，位定义以 UM 为准）── */
-MODULE_P10.IOCR0 &= ~(0x1Fu << 8);            /* P10.2 对应 PCx 字段清零 */
-MODULE_P10.IOCR0 |=  (0x10u << 8);            /* 选通用推挽输出档 */
-MODULE_P10.OMR     =  (1u << 4) << 16;        /* OMR 高半字=置位第 4 位（原子置 1） */
+/* 注：IOCR0 管 P10.0~P10.3（PC2 在 bit[23:19]）；P10.4 位于 IOCR4 的 PC4（bit[7:3]） */
+MODULE_P10.IOCR0.U &= ~(0x1Fu << 19);         /* P10.2 对应 PC2（bit[23:19]）清零 */
+MODULE_P10.IOCR0.U |=  (0x10u << 19);         /* 选通用推挽输出档 */
+MODULE_P10.OMR.U    =  (1UL << 2);            /* OMR 低半字 PSx=置位（原子置 1）；高半字 PCLx（<< 16）为清零 */
 
 /* ── 第 1 层：厂商库（两平台 API 名完全不同，不可移植）── */
 IfxPort_setPinModeOutput(&MODULE_P10, 4,
@@ -141,4 +109,4 @@ Dio_WriteChannel(DioConf_DioChannel_LED0, STD_HIGH);  /* 通道名是生成的�
 
 ---
 
-维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图用 PlantUML 内嵌正文，规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。
+维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图统一以静态 SVG 存于本区 `_assets/svg/`（PlantUML 源码存 `_assets/puml/`），规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。

@@ -1,0 +1,22 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title CanTrcv 三档模式与切换触发者
+[*] --> NORMAL : 上电初始化\n（经 CanIf_SetTrcvMode 切至 NORMAL）
+state NORMAL <<green>>
+state STANDBY <<yellow>>
+state SLEEP <<purple>>
+
+NORMAL : 总线收发全通，功耗最高
+STANDBY : 唤醒检测开，不驱动总线
+SLEEP : INH 释放（关外部稳压/MCU），仅监听唤醒源（整机 µA 级）
+
+NORMAL --> STANDBY : CanIf_SetTrcvMode(STANDBY)\n（控制器停、收发器守候）
+NORMAL --> SLEEP : CanIf_SetTrcvMode(SLEEP)\n（NOCOM 序列，经 SPI 下命令）
+STANDBY --> NORMAL : 唤醒后恢复（SetTrcvMode NORMAL）
+SLEEP --> NORMAL : 唤醒事件（总线显性/本地脚）\n+ CanIf_SetTrcvMode(NORMAL)
+note right of SLEEP
+  TJA1145 无外部晶振（Standby/Sleep 芯片电流均为 µA 级）；
+  Sleep 释放 INH 切断外部稳压供电，唤醒后须待 Vcc/Vio
+  稳压建立与模式切换完成再执行 SPI 读写
+end note
+@enduml

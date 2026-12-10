@@ -10,11 +10,11 @@
 | 版本 | 年份 | 变化 |
 |---|---|---|
 | MISRA C:2012 原版 | 2013 | 16 指令 + 143 规则，支持 C90/C99 |
-| Amendment 1 | 2016 | 新增 14 条规则，并做技术澄清 |
-| Amendment 2 | 2020 | 追加少量安全强化条目（外部输入校验、浮点 NaN、多线程数据竞争/死锁等主题） |
-| Amendment 3 | 2023 | 与 MISRA Compliance:2020 对齐，部分条目重新分级、编号重排，出版为 MISRA C:2023 |
+| Amendment 1 | 2016 | 新增 Dir 4.14（外部输入校验）及 14 条安全强化规则，并做技术澄清 |
+| Amendment 2 | 2020 | 补充 C11 新兴特性与标准库安全规则（Rule 1.4、Rule 21.21） |
+| Amendment 3 / 4 & MISRA C:2023 | 2022–2023 | A3/A4 补齐 C11/C18 特性与多线程/原子操作（Dir 5.x 等）；MISRA C:2023 将 C:2012 + TC1/2 + A1~A4 与 Compliance:2020 合并成单册（沿用原编号体系） |
 
-本知识库引用条目号以 **MISRA-C:2012（含 Amendments）** 为准；A3 重排过编号，翻新手册时注意新旧对照。
+本知识库引用条目号以 **MISRA-C:2012（含 Amendments）** 为准；MISRA C:2023 为增量汇总（保留既有规则编号未重排），新增了并发与 C11/C18 相关条目。
 
 ### 2. 三级分类：决定"你能不能偏差"
 
@@ -38,32 +38,7 @@ MISRA Compliance:2020 定义了三层偏差机制：
 
 偏差记录五要素：**条目号、触发场景、技术理由、风险与缓解措施、批准人与日期**。有记录、有批准才叫偏差；没有就叫违规（violation）。
 
-```plantuml
-@startuml
-title 静态分析报出违规后的处置决策
-skinparam defaultFontName "Microsoft YaHei"
-start
-:静态分析器报出一条 MISRA 违规;
-if (是误报 / 工具能力局限?) then (是)
-  :按工具机制抑制告警\n并留下复现条件与理由;
-  stop
-else (否)
-endif
-if (能通过改代码 / 改设计消除?) then (是)
-  :改写代码（首选，见 04 案例）;
-  stop
-else (否)
-  if (该条目是 Mandatory?) then (是)
-    :不可偏差——必须重新设计;
-    stop
-  else (否，Required / Advisory)
-    :登记偏差：\n逐条 Deviation / 项目偏差 / 偏差许可;
-    :记录五要素并获批准;
-  endif
-endif
-stop
-@enduml
-```
+![静态分析报出违规后的处置决策](../../_assets/svg/代码规范与MISRA-C-02-MISRA-C规则分类导读-01.svg)
 
 ### 4. 规则编号分区地图
 
@@ -132,7 +107,7 @@ volatile uint32 *const Dev_StatusRegPtr =
     (volatile uint32 *)DEV_STATUS_REG_ADDR;      /* 仅此一处走 DP-REG-001 */
 
 /* ② 项目偏差：同类情况项目内统一批准，代码处只引用编号 */
-(void)Det_ReportError(STORAGE_SID, 0x01u);        /* PD-VoidCast-01：显式忽略返回值 */
+(void)Det_ReportError(STORAGE_MODULE_ID, STORAGE_INSTANCE_ID, STORAGE_SID, 0x01u); /* PD-VoidCast-01：显式忽略返回值 */
 ```
 
 ```c
@@ -141,7 +116,7 @@ volatile uint32 *const Dev_StatusRegPtr =
 Std_ReturnType ret = NvM_ReadBlock(NVM_BLOCK_LED, &Led_Cfg);
 if (ret != E_OK)
 {
-    (void)Det_ReportError(NVM_SID, 0x02u);        /* 错误路径有处理，才是完整闭环 */
+    (void)Det_ReportError(NVM_MODULE_ID, NVM_INSTANCE_ID, NVM_SID, 0x02u); /* 错误路径有处理，才是完整闭环 */
 }
 ```
 
@@ -153,7 +128,7 @@ if (ret != E_OK)
 4. **工具零告警 ≠ MISRA 合规**：指令区、Undecidable 条目、被抑制的告警都需要流程证据；合规是流程结论，不是工具截图。
 5. **只对子集文件跑工具**：合规范围声明（哪些目录、哪些工具版本、哪个标准版本）必须与实际扫描范围一致，否则报告自相矛盾。
 6. **三种偏差机制混用**：Deviation Permit 跨项目复用、Project Deviation 项目内统一、逐条 Deviation 点对点——适用层级写错，审计时全部重做。
-7. **标准升级后旧偏差失配**：A3（MISRA C:2023）重排了编号，升级工具前先做新旧条目映射表，否则历史偏差登记集体"失联"。
+7. **混用 MISRA C:2012 基线与新增修正案条目**：升级到 MISRA C:2023 时原有规则编号保留未重排，但新增了多线程/原子操作与 C11/C18 条目且部分指南升级了 Compliance:2020 要求，升级工具前需更新 GCS 矩阵覆盖范围。
 8. **把 MISRA 当风格指南**：它防的是缺陷类别（未定义行为、隐式转换、失控指针），排版风格只是顺带约束。
 
 ## 工具视角

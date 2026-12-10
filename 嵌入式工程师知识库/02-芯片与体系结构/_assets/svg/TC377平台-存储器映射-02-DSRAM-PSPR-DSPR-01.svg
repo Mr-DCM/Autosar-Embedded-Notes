@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="564" viewBox="0 0 980 564">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#5B9A4D"/>
+    </marker>
+    <style>
+      text { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; }
+      .title { font-size: 18px; font-weight: bold; fill: #1F3A5F; }
+      .sec-title { font-size: 13.5px; font-weight: bold; fill: #4A5A72; }
+      .box-title { font-size: 13.5px; font-weight: bold; }
+      .box-sub { font-size: 11.5px; }
+      .lbl-bold { font-size: 11.5px; font-weight: bold; }
+    </style>
+  </defs>
+
+  <rect width="980" height="564" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="490" y="34" text-anchor="middle" class="title">TC377 核—存储器连接路径（概念图）</text>
+
+  <!-- Tier 1: Per-core Private TCM -->
+  <rect x="36" y="56" width="690" height="106" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.5"/>
+  <text x="54" y="80" class="sec-title">每核私有（本地紧耦合端口，零等待）</text>
+
+  <!-- Tier 2: Masters -->
+  <rect x="36" y="206" width="908" height="102" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.5"/>
+  <text x="926" y="229" text-anchor="end" class="sec-title">主设备（内核 / DMA）</text>
+
+  <!-- Tier 4: Shared Slaves -->
+  <rect x="36" y="446" width="908" height="104" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.5"/>
+  <text x="54" y="539" class="sec-title">共享从设备（经 SRI 交叉矩阵访问）</text>
+
+  <!-- Tier 1 Boxes -->
+  <rect x="64" y="94" width="180" height="52" rx="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.7"/>
+  <text x="154" y="125" text-anchor="middle" class="box-title" fill="#3F6F35">DSPR0 / PSPR0</text>
+
+  <rect x="292" y="94" width="180" height="52" rx="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.7"/>
+  <text x="382" y="125" text-anchor="middle" class="box-title" fill="#3F6F35">DSPR1 / PSPR1</text>
+
+  <rect x="520" y="94" width="180" height="52" rx="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.7"/>
+  <text x="610" y="125" text-anchor="middle" class="box-title" fill="#3F6F35">DSPR2 / PSPR2</text>
+
+  <!-- Tier 2 Boxes -->
+  <rect x="64" y="242" width="180" height="50" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.7"/>
+  <text x="154" y="272" text-anchor="middle" class="box-title" fill="#2F4B6E">CPU0</text>
+
+  <rect x="292" y="242" width="180" height="50" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.7"/>
+  <text x="382" y="272" text-anchor="middle" class="box-title" fill="#2F4B6E">CPU1</text>
+
+  <rect x="520" y="242" width="180" height="50" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.7"/>
+  <text x="610" y="272" text-anchor="middle" class="box-title" fill="#2F4B6E">CPU2</text>
+
+  <rect x="748" y="242" width="170" height="50" rx="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.7"/>
+  <text x="833" y="272" text-anchor="middle" class="box-title" fill="#B3541E">DMA 等主设备</text>
+
+  <!-- Tier 3: SRI Bus Bar -->
+  <rect x="36" y="350" width="908" height="60" rx="14" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="2"/>
+  <text x="490" y="376" text-anchor="middle" class="box-title" fill="#5B3E96">SRI 总线（Shared Resource Interconnect）</text>
+  <text x="490" y="397" text-anchor="middle" class="box-sub" fill="#5B3E96">交叉互连矩阵（支持多主并发路由，跨核访问 DSPR/PSPR 亦经此总线）</text>
+
+  <!-- Tier 4 Boxes -->
+  <rect x="64" y="462" width="274" height="56" rx="12" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.7"/>
+  <text x="201" y="486" text-anchor="middle" class="box-title" fill="#8A6100">DLMU0/1/2 (各 64KB)</text>
+  <text x="201" y="506" text-anchor="middle" class="box-sub" fill="#8A6100">+ DAM0 (32KB)</text>
+
+  <rect x="378" y="462" width="234" height="56" rx="12" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.7"/>
+  <text x="495" y="495" text-anchor="middle" class="box-title" fill="#8A6100">PFlash / DFlash</text>
+
+  <rect x="652" y="462" width="266" height="56" rx="12" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.7"/>
+  <text x="785" y="495" text-anchor="middle" class="box-title" fill="#8A6100">SPB 外设</text>
+
+  <!-- Direct zero-wait vertical arrows (CPU -> Private DSPR/PSPR) -->
+  <line x1="154" y1="242" x2="154" y2="150" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <line x1="382" y1="242" x2="382" y2="150" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <line x1="610" y1="242" x2="610" y2="150" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <text x="164" y="189" class="lbl-bold" fill="#3F6F35">本地直连</text>
+  <text x="392" y="189" class="lbl-bold" fill="#3F6F35">本地直连</text>
+  <text x="620" y="189" class="lbl-bold" fill="#3F6F35">本地直连</text>
+
+  <!-- Vertical arrows down from Masters to SRI Bus -->
+  <line x1="154" y1="292" x2="154" y2="346" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="382" y1="292" x2="382" y2="346" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="610" y1="292" x2="610" y2="346" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="833" y1="292" x2="833" y2="346" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Vertical arrows down from SRI Bus to Shared Slaves -->
+  <line x1="201" y1="410" x2="201" y2="458" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="495" y1="410" x2="495" y2="458" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="785" y1="410" x2="785" y2="458" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arrow)"/>
+</svg>

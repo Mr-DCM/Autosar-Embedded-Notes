@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="440" viewBox="0 0 1040 440">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1040" height="440" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="520" y="34" text-anchor="middle" class="title" font-size="18">I2C 总线电气本质：全节点开漏（OD）挂接 + 单组外部上拉电阻</text>
+  <text x="520" y="54" text-anchor="middle" class="subtitle" font-size="12">SDA / SCL 均为开漏线与结构：显性 0（任一拉低，下降沿陡）· 隐性 1（全员释放，R_pu 对 C_bus 指数充电）</text>
+
+  <!-- Main Panel -->
+  <rect x="24" y="72" width="992" height="296" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="86" width="380" height="24" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="230" y="102" text-anchor="middle" class="label-blue" font-size="12">I2C 双线开漏共享总线（SDA + SCL 同构，以双线示意）</text>
+
+  <!-- Right Badge: Total Bus Cap -->
+  <rect x="602" y="86" width="398" height="24" rx="12" ry="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.2"/>
+  <text x="801" y="102" text-anchor="middle" class="label-purple" font-size="11.5">C_bus = ΣC_pin + C_trace（400kHz：R_pu ≈ 2.2~4.7 kΩ）</text>
+
+  <!-- Schematic White Box -->
+  <rect x="40" y="120" width="960" height="234" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- +3.3V Rail & Dual Pull-Up Resistors (Right Side) -->
+  <rect x="786" y="130" width="170" height="24" rx="6" ry="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+  <text x="871" y="146" text-anchor="middle" class="label-orange" font-size="11.5">+3.3 V（常电/同域上拉）</text>
+
+  <!-- Rpu_SDA (x=822) -->
+  <line x1="822" y1="154" x2="822" y2="168" stroke="#E07B39" stroke-width="2.0"/>
+  <rect x="794" y="168" width="56" height="32" rx="4" ry="4" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="822" y="188" text-anchor="middle" class="label-yellow" font-size="10.5">R_pu</text>
+  <line x1="822" y1="200" x2="822" y2="220" stroke="#4A78B8" stroke-width="2.0"/>
+  <circle cx="822" cy="220" r="4.2" fill="#4A78B8"/>
+
+  <!-- Rpu_SCL (x=920) -->
+  <line x1="920" y1="154" x2="920" y2="168" stroke="#E07B39" stroke-width="2.0"/>
+  <rect x="892" y="168" width="56" height="32" rx="4" ry="4" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="920" y="188" text-anchor="middle" class="label-yellow" font-size="10.5">R_pu</text>
+  <line x1="920" y1="200" x2="920" y2="254" stroke="#5B9A4D" stroke-width="2.0"/>
+  <circle cx="920" cy="254" r="4.2" fill="#5B9A4D"/>
+  <text x="871" y="212" text-anchor="middle" class="small-muted" font-size="10">2.2k~4.7kΩ</text>
+
+  <!-- SDA & SCL Bus Lines -->
+  <rect x="56" y="209" width="56" height="22" rx="5" ry="5" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="84" y="224" text-anchor="middle" class="label-blue" font-size="11.5">SDA</text>
+  <line x1="112" y1="220" x2="972" y2="220" stroke="#4A78B8" stroke-width="2.8"/>
+
+  <rect x="56" y="243" width="56" height="22" rx="5" ry="5" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="84" y="258" text-anchor="middle" class="label-green" font-size="11.5">SCL</text>
+  <line x1="112" y1="254" x2="972" y2="254" stroke="#5B9A4D" stroke-width="2.8"/>
+
+  <!-- Node 1: Master MCU (x=210) -->
+  <circle cx="192" cy="220" r="4" fill="#4A78B8"/>
+  <circle cx="228" cy="254" r="4" fill="#5B9A4D"/>
+  <line x1="192" y1="220" x2="192" y2="282" stroke="#4A78B8" stroke-width="2.0"/>
+  <line x1="228" y1="254" x2="228" y2="282" stroke="#5B9A4D" stroke-width="2.0"/>
+  <rect x="134" y="282" width="152" height="60" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="210" y="303" text-anchor="middle" class="label-blue" font-size="12.5">主 MCU（LPI2C）</text>
+  <text x="210" y="320" text-anchor="middle" class="small" font-size="10.5">SDA / SCL 开漏 + 回读</text>
+  <text x="210" y="335" text-anchor="middle" class="small-muted" font-size="10">发数据 + 仲裁 + 测时钟拉伸</text>
+
+  <!-- Node 2: Sensor A (x=420) -->
+  <circle cx="402" cy="220" r="4" fill="#4A78B8"/>
+  <circle cx="438" cy="254" r="4" fill="#5B9A4D"/>
+  <line x1="402" y1="220" x2="402" y2="282" stroke="#4A78B8" stroke-width="2.0"/>
+  <line x1="438" y1="254" x2="438" y2="282" stroke="#5B9A4D" stroke-width="2.0"/>
+  <rect x="344" y="282" width="152" height="60" rx="10" ry="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+  <text x="420" y="303" text-anchor="middle" class="label-green" font-size="12">传感器 A（从机）</text>
+  <text x="420" y="320" text-anchor="middle" class="small" font-size="10.5">OD 输出 · ~10 pF</text>
+  <text x="420" y="335" text-anchor="middle" class="small-muted" font-size="10">可拉低 SDA 回 ACK</text>
+
+  <!-- Node 3: EEPROM / PMIC (x=630) -->
+  <circle cx="612" cy="220" r="4" fill="#4A78B8"/>
+  <circle cx="648" cy="254" r="4" fill="#5B9A4D"/>
+  <line x1="612" y1="220" x2="612" y2="282" stroke="#4A78B8" stroke-width="2.0"/>
+  <line x1="648" y1="254" x2="648" y2="282" stroke="#5B9A4D" stroke-width="2.0"/>
+  <rect x="554" y="282" width="152" height="60" rx="10" ry="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+  <text x="630" y="303" text-anchor="middle" class="label-purple" font-size="12">EEPROM / PMIC</text>
+  <text x="630" y="320" text-anchor="middle" class="small" font-size="10.5">OD 输出 · ~10 pF</text>
+  <text x="630" y="335" text-anchor="middle" class="small-muted" font-size="10">忙时拉低 SCL 时钟拉伸</text>
+
+  <!-- Parasitic Bus Capacitance Cbus Visual (Right bottom) -->
+  <circle cx="762" cy="220" r="3.5" fill="#7B5FB5"/>
+  <line x1="762" y1="220" x2="762" y2="294" stroke="#7B5FB5" stroke-width="1.6" stroke-dasharray="3,2"/>
+  <line x1="750" y1="294" x2="774" y2="294" stroke="#7B5FB5" stroke-width="2.2"/>
+  <line x1="750" y1="300" x2="774" y2="300" stroke="#7B5FB5" stroke-width="2.2"/>
+  <line x1="762" y1="300" x2="762" y2="322" stroke="#7B5FB5" stroke-width="1.6"/>
+  <line x1="752" y1="322" x2="772" y2="322" stroke="#5A6B84" stroke-width="1.8"/>
+  <line x1="755" y1="327" x2="769" y2="327" stroke="#5A6B84" stroke-width="1.4"/>
+  <line x1="758" y1="332" x2="766" y2="332" stroke="#5A6B84" stroke-width="1.2"/>
+  <text x="794" y="299" text-anchor="start" class="label-purple" font-size="11">等效 C_bus</text>
+  <text x="794" y="315" text-anchor="start" class="small-muted" font-size="10">决定上升时间 t_r</text>
+  <text x="794" y="331" text-anchor="start" class="small-muted" font-size="10">≈ 0.8473 · R_pu · C_bus</text>
+
+  <!-- Dominant vs Recessive Top Note inside schematic -->
+  <rect x="134" y="132" width="286" height="58" rx="8" ry="8" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.2"/>
+  <text x="277" y="153" text-anchor="middle" class="label-red" font-size="12">显性（Dominant）= 0</text>
+  <text x="277" y="173" text-anchor="middle" class="small" font-size="10.5">任一节点 NMOS 导通拉低 · 强驱动下降陡</text>
+
+  <rect x="444" y="132" width="298" height="58" rx="8" ry="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="593" y="153" text-anchor="middle" class="label-green" font-size="12">隐性（Recessive）= 1</text>
+  <text x="593" y="173" text-anchor="middle" class="small" font-size="10.5">全员释放高阻 · R_pu 充电呈指数上升沿</text>
+
+  <!-- Bottom Mechanism Strip -->
+  <rect x="24" y="380" width="992" height="44" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.3"/>
+  <text x="520" y="407" text-anchor="middle" class="label-blue" font-size="12">一条线与支撑全部 I2C 协议机制：① START/STOP 边沿定义 · ② 多主无损仲裁（显性 0 胜）· ③ 从机拉低 SCL 时钟拉伸 · ④ 整线仅需一组外部上拉</text>
+</svg>

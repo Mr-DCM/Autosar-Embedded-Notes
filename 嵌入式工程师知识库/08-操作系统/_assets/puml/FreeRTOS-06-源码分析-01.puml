@@ -1,0 +1,12 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title xPortPendSVHandler 任务切换现场（Cortex-M）
+start
+:硬件已自动压 R0-R3, R12, LR, PC, xPSR\n（进入 PendSV 前，压在被切任务的 PSP 栈）;
+:读 PSP，手工压 R4-R11\n（若带 FPU 且 EXC_RETURN[4]==0，同步压 S16-S31 与 R14）;
+:把最新 PSP 写回 pxCurrentTCB->pxTopOfStack\n（TCB 第一个字段，偏移 0，汇编直达）;
+:调 vTaskSwitchContext()\ntaskSELECT_HIGHEST_PRIORITY_TASK:\nuxTopReadyPriority 位图 -> CLZ 前导零\nO(1) 锁定最高就绪优先级\npxCurrentTCB = 该优先级链表头任务;
+:从新 pxCurrentTCB->pxTopOfStack 取栈顶\n弹 R4-R11（按需弹 S16-S31/R14），更新 PSP;
+:BX LR 异常返回（EXC_RETURN bit2=1 表示 PSP）\n硬件自动弹 R0-R3/R12/LR/PC/xPSR 切入新任务;
+stop
+@enduml

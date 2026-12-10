@@ -1,6 +1,6 @@
 # DSRAM、PSPR、DSPR：RAM 的三六九等
 
-> 一句话定位：DSPR/PSPR 是每核私有的紧耦合 RAM（本核访问零等待），DSRAM/LMU 是挂在 SRI 总线上的共享 RAM——放对位置是性能问题，放错位置是多核踩内存问题。
+> 一句话定位：DSPR/PSPR 是每核私有的紧耦合 RAM（本核访问零等待），DLMU/DAM0 是挂在 SRI 总线上的共享 RAM（注：工程上常泛称共享 SRAM 为 DSRAM，TC377 并无名为 DSRAM 的硬件模块，独立全局 LMU 仅见于 TC38x/TC39x）——放对位置是性能问题，放错位置是多核踩内存问题。
 > 等级：L2 ｜ 前置：[01-PFlash与DFlash](01-PFlash与DFlash.md)
 
 ## 原理
@@ -11,62 +11,19 @@ TC377（三核 TriCore）的易失存储不是"一大块 SRAM"，而是一个按
 
 - DSPR（Data Scratchpad RAM，数据紧耦合存储）：每核一块（DSPR0/1/2），本核数据访问零等待，常放每核栈与热点数据；
 - PSPR（Program Scratchpad RAM，程序紧耦合存储）：每核一块（PSPR0/1/2），本核取指零等待，是放关键 ISR 代码的首选；
-- DSRAM（Data SRAM，共享数据存储）：全芯片共享，任何核、DMA 都能经 SRI 总线访问；
-- LMU（Local Memory Unit，本地存储单元）：共享系统 RAM，部分区域有系统级特殊用途（具体保留区查 UM）。
+- DLMU（Distributed Local Memory Unit，分布式本地存储，每核 64 KB：`DLMU0/1/2`）与 DAM0（Default Application Memory，32 KB）：TC377 上实际承担"共享/分布式系统 SRAM"的硬件实体（工程中常被口头泛称为共享 DSRAM；需注意 TC377 并无名为 `DSRAM` 的硬件单元，而独立的全局 `LMU0..2` 仅见于 TC38x/TC39x）。
 
 以上 RAM 均带 ECC：上电后从未初始化的 RAM 直接读，可能触发 ECC 错误——启动代码必须先清 RAM 再交给应用。
 
 ### 核到内存的连接路径
 
-```plantuml
-@startuml
-title TC377 核—存储器连接路径（骨架）
-skinparam defaultFontName "Microsoft YaHei"
-package "内核" {
-  [CPU0]
-  [CPU1]
-  [CPU2]
-  [DMA 等主设备]
-}
-package "每核私有（本地紧耦合端口）" {
-  [DSPR0]
-  [PSPR0]
-  [DSPR1]
-  [PSPR1]
-  [DSPR2]
-  [PSPR2]
-}
-package "SRI 总线（Shared Resource Interconnect）" {
-  [交叉互连矩阵]
-}
-package "共享从设备" {
-  [DSRAM]
-  [LMU]
-  [PFlash/DFlash]
-  [外设]
-}
-[CPU0] --> [DSPR0]
-[CPU0] --> [PSPR0]
-[CPU1] --> [DSPR1]
-[CPU1] --> [PSPR1]
-[CPU2] --> [DSPR2]
-[CPU2] --> [PSPR2]
-[CPU0] --> [交叉互连矩阵]
-[CPU1] --> [交叉互连矩阵]
-[CPU2] --> [交叉互连矩阵]
-[DMA 等主设备] --> [交叉互连矩阵]
-[交叉互连矩阵] --> [DSRAM]
-[交叉互连矩阵] --> [LMU]
-[交叉互连矩阵] --> [PFlash/DFlash]
-[交叉互连矩阵] --> [外设]
-@enduml
-```
+![TC377 核—存储器连接路径](../../../_assets/svg/TC377平台-存储器映射-02-DSRAM-PSPR-DSPR-01.svg)
 
 要点：
 
 - 每核访问"自己的"DSPR/PSPR 走本地紧耦合端口，不经 SRI 仲裁，延迟固定且最低；
 - DSPR/PSPR 同时也作为 SRI 从设备暴露给其他主设备（他核/DMA 可访问，但要跨总线、与本核竞争，性能和一致性都要额外考虑；各从设备的可访问性以 UM 总线章节为准）；
-- 共享 DSRAM/LMU 的访问延迟受 SRI 仲裁影响——多主设备抢同一从设备时延迟抖动，硬实时数据尽量别放在共享区。
+- 共享区（DLMU0/1/2、DAM0 等）的访问延迟受 SRI 仲裁影响——多主设备抢同一从设备时延迟抖动，硬实时数据尽量别放在共享区。
 
 ### 放什么数据到哪里的决策表
 
@@ -74,8 +31,8 @@ package "共享从设备" {
 |---|---|---|---|
 | 关键 ISR 代码（如电流环） | 本核 PSPR | 取指零等待、不受 Flash 等待状态与 SRI 争用影响 | 放 PFlash：等待状态+总线争用，抖动放大 |
 | 每核栈、热点变量 | 本核 DSPR | 本地端口零等待 | 放共享区：每次访问都仲裁，栈操作高频受害 |
-| 多核共享缓冲（如核间队列） | DSRAM/LMU | 各核访问路径对称 | 放某核 DSPR：他核/经 SRI 访问慢且挤占本地带宽 |
-| DMA 大缓冲 | DSRAM/LMU | DMA 与 CPU 并行度高 | 放 PSPR：DMA 访问受限/低效（以 UM 总线拓扑为准） |
+| 多核共享缓冲（如核间队列） | DLMU / DAM0 共享区 | 各核访问路径对称 | 放某核 DSPR：他核/经 SRI 访问慢且挤占本地带宽 |
+| DMA 大缓冲 | DLMU / DAM0 共享区 | DMA 与 CPU 并行度高 | 放 PSPR：DMA 访问受限/低效（以 UM 总线拓扑为准） |
 | 大体积只读表 | PFlash（.rodata） | 省宝贵的 RAM | — |
 
 ### 与 MemMap/链接脚本的联动
@@ -104,14 +61,14 @@ AUTOSAR 的 MemMap 机制（通过 `#pragma section` 等编译指示把代码/�
 |---|---|---|---|---|
 | DSPR0/1/2 | 每核私有 | 本地端口，零等待 | 经 SRI，受仲裁 | DS/UM |
 | PSPR0/1/2 | 每核私有 | 本地端口，零等待 | 经 SRI，受限情况以 UM 为准 | DS/UM |
-| DSRAM | 全局共享 | 经 SRI | 经 SRI | DS/UM |
-| LMU | 全局共享 | 经 SRI | 经 SRI，注意系统保留区 | DS/UM |
+| DLMU0/1/2 (各 64 KB) | 分布式可共享 | 本地/SRI | 经 SRI | DS/UM |
+| DAM0 (32 KB) | 全局共享 SRAM | 经 SRI | 经 SRI（独立全局 LMU 仅见于 TC38x/TC39x） | DS/UM |
 
 ## 双平台对照（AURIX vs S32K）
 
 | 维度 | TC377（AURIX TC3xx） | S32K1xx（Cortex-M4） |
 |---|---|---|
-| 拓扑 | 三核各自 DSPR/PSPR + 共享 DSRAM/LMU | 单核统一 SRAM，无紧耦合 RAM（TCM）划分 |
+| 拓扑 | 三核各自 DSPR/PSPR + 共享 DLMU0..2 / DAM0 | 单核统一 SRAM，无紧耦合 RAM（TCM）划分 |
 | 放置决策 | 必答题：栈/ISR/共享数据要分区放置 | 基本不用决策，统一地址空间 |
 | 访问差异 | 本地端口 vs SRI 仲裁，延迟差明显 | 统一总线矩阵，差异小 |
 | 多核一致性 | 软件负责（共享区+同步原语） | 单核无此问题 |
@@ -138,8 +95,8 @@ AUTOSAR 的 MemMap 机制（通过 `#pragma section` 等编译指示把代码/�
 1. **为什么关键 ISR 要放 PSPR？**
    答：PSPR 本核取指零等待，不受 PFlash 等待状态、擦写阻塞和 SRI 总线争用影响，执行时间确定，适合硬实时中断。
 
-2. **DSPR 和 DSRAM 的本质区别？**
-   答：归属与路径。DSPR 每核私有、本核走本地端口零等待；DSRAM 全局共享、所有主设备经 SRI 仲裁访问。前者快但独占，后者通用但有争用。
+2. **DSPR 和 DLMU/DAM0（共享 SRAM）的本质区别？**
+   答：归属与路径。DSPR 每核私有、本核走本地端口零等待；DLMU/DAM0（常被泛称为共享 DSRAM）可经 SRI 供所有主设备仲裁访问（独立 LMU 仅见于 TC38x/TC39x）。前者快但独占，后者通用但有争用。
 
 3. **每核栈应该放哪？为什么？**
    答：本核 DSPR。栈访问频率极高且对延迟敏感，放私有紧耦合 RAM 收益最大；放共享区会被 DMA/他核流量拖慢。

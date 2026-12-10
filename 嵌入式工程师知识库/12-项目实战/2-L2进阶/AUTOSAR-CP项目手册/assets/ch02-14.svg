@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1050" viewBox="0 0 1800 1050" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444444"/></marker></defs>
+<rect x="0" y="0" width="1800" height="1050" fill="#FFFFFF"/>
+<text x="900" y="40" text-anchor="middle" font-size="28.8" fill="#1F3A5F" font-weight="bold">BusOff 阶段二：恢复函数调用链</text>
+<text x="900" y="78" text-anchor="middle" font-size="21.6" fill="#666666">按 ①—⑮ 蛇形阅读；红色虚线表示 BusOff 定时器到期</text>
+<rect x="40" y="100" width="540" height="150" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="310" y="150" text-anchor="middle" font-size="21.6" fill="#2F4B6E" font-weight="bold">① CanSM_MainFunction</text>
+<text x="310" y="179" text-anchor="middle" font-size="21.6" fill="#2F4B6E">CanSM_NetworkStatemachine</text>
+<text x="310" y="208" text-anchor="middle" font-size="21.6" fill="#2F4B6E">状态：CANSM_SU_CC_STARTED</text>
+<rect x="620" y="100" width="540" height="150" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<text x="890" y="150" text-anchor="middle" font-size="21.6" fill="#B3541E" font-weight="bold">② CanIf_SetControllerMode</text>
+<text x="890" y="179" text-anchor="middle" font-size="21.6" fill="#B3541E">参数：CANIF_CS_STARTED</text>
+<text x="890" y="208" text-anchor="middle" font-size="21.6" fill="#B3541E">请求控制器进入 STARTED</text>
+<rect x="1200" y="100" width="540" height="150" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<text x="1470" y="150" text-anchor="middle" font-size="21.6" fill="#B3541E" font-weight="bold">③ CanIf_SetControllerModeSubSwitch</text>
+<text x="1470" y="179" text-anchor="middle" font-size="21.6" fill="#B3541E">CanIf_SetControllerModeSubStarted</text>
+<text x="1470" y="208" text-anchor="middle" font-size="21.6" fill="#B3541E">选择 STARTED 迁移分支</text>
+<rect x="1200" y="270" width="540" height="150" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="1470" y="320" text-anchor="middle" font-size="21.6" fill="#2F4B6E" font-weight="bold">④ Can_SetControllerMode</text>
+<text x="1470" y="349" text-anchor="middle" font-size="21.6" fill="#2F4B6E">参数：CAN_T_START</text>
+<text x="1470" y="378" text-anchor="middle" font-size="21.6" fill="#2F4B6E">BusOff 标志仍有效</text>
+<rect x="620" y="270" width="540" height="150" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="890" y="320" text-anchor="middle" font-size="21.6" fill="#2F4B6E" font-weight="bold">⑤ CanHL_ModeTransition</text>
+<text x="890" y="349" text-anchor="middle" font-size="21.6" fill="#2F4B6E">kCanModeResetBusOffEnd</text>
+<text x="890" y="378" text-anchor="middle" font-size="21.6" fill="#2F4B6E">CanLL_ModeTransition：退出 INIT</text>
+<rect x="40" y="270" width="540" height="150" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="310" y="320" text-anchor="middle" font-size="21.6" fill="#2F4B6E" font-weight="bold">⑥ CanHL_NotifyTransition</text>
+<text x="310" y="349" text-anchor="middle" font-size="21.6" fill="#2F4B6E">CANIF_CS_STARTED</text>
+<text x="310" y="378" text-anchor="middle" font-size="21.6" fill="#2F4B6E">CanIf_ControllerModeIndication</text>
+<rect x="40" y="440" width="540" height="150" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="310" y="490" text-anchor="middle" font-size="21.6" fill="#3F6F35" font-weight="bold">⑦ CanSM_ControllerModeIndication</text>
+<text x="310" y="519" text-anchor="middle" font-size="21.6" fill="#3F6F35">CanSM_CtrlStartedIndicated</text>
+<text x="310" y="548" text-anchor="middle" font-size="21.6" fill="#3F6F35">接收 STARTED 确认</text>
+<rect x="620" y="440" width="540" height="150" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="890" y="476" text-anchor="middle" font-size="21.6" fill="#3F6F35" font-weight="bold">⑧ CanSM_CtrlStartedIndicated</text>
+<text x="890" y="505" text-anchor="middle" font-size="21.6" fill="#3F6F35">CanIf_SetPduMode(TX_OFFLINE)</text>
+<text x="890" y="534" text-anchor="middle" font-size="21.6" fill="#3F6F35">状态：CANSM_BO_TX_OFFLINE</text>
+<text x="890" y="563" text-anchor="middle" font-size="21.6" fill="#3F6F35">Timer = BorTimeL1 或 BorTimeL2</text>
+<rect x="1200" y="440" width="540" height="150" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="1470" y="461" text-anchor="middle" font-size="21.6" fill="#2F4B6E" font-weight="bold">⑨ L1/L2 定时到期</text>
+<text x="1470" y="490" text-anchor="middle" font-size="21.6" fill="#2F4B6E">CanSM_MainFunction</text>
+<text x="1470" y="519" text-anchor="middle" font-size="21.6" fill="#2F4B6E">NetworkStatemachine</text>
+<text x="1470" y="548" text-anchor="middle" font-size="21.6" fill="#2F4B6E">CanSM_FullComReached</text>
+<text x="1470" y="577" text-anchor="middle" font-size="21.6" fill="#2F4B6E">RequestedComMode 保持 FULL</text>
+<rect x="1200" y="610" width="540" height="150" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="1470" y="631" text-anchor="middle" font-size="21.6" fill="#3F6F35" font-weight="bold">⑩ 恢复发送准备</text>
+<text x="1470" y="660" text-anchor="middle" font-size="21.6" fill="#3F6F35">CanSM_StartController</text>
+<text x="1470" y="689" text-anchor="middle" font-size="21.6" fill="#3F6F35">ToBusOffCheck</text>
+<text x="1470" y="718" text-anchor="middle" font-size="21.6" fill="#3F6F35">BswMNewState = FULL_COMMUNICATION</text>
+<text x="1470" y="747" text-anchor="middle" font-size="21.6" fill="#3F6F35">NewComMode = FULL_COMMUNICATION</text>
+<rect x="620" y="610" width="540" height="150" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="890" y="660" text-anchor="middle" font-size="21.6" fill="#3F6F35" font-weight="bold">⑪ CanSM_SetCanIfPduModeFullCom</text>
+<text x="890" y="689" text-anchor="middle" font-size="21.6" fill="#3F6F35">CanIf_SetPduMode(CANIF_SET_ONLINE)</text>
+<text x="890" y="718" text-anchor="middle" font-size="21.6" fill="#3F6F35">恢复发送路径</text>
+<rect x="40" y="610" width="540" height="150" rx="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+<text x="310" y="646" text-anchor="middle" font-size="21.6" fill="#8A6100" font-weight="bold">⑫ 进入稳定观察窗</text>
+<text x="310" y="675" text-anchor="middle" font-size="21.6" fill="#8A6100">状态：CANSM_BO_BUS_OFF_CHECK</text>
+<text x="310" y="704" text-anchor="middle" font-size="21.6" fill="#8A6100">Timer = BorTimeTxEnsured</text>
+<text x="310" y="733" text-anchor="middle" font-size="21.6" fill="#8A6100">观察是否再次 BusOff</text>
+<rect x="40" y="780" width="540" height="150" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="310" y="830" text-anchor="middle" font-size="21.6" fill="#2F4B6E" font-weight="bold">⑬ TxEnsured 定时到期</text>
+<text x="310" y="859" text-anchor="middle" font-size="21.6" fill="#2F4B6E">CanSM_MainFunction</text>
+<text x="310" y="888" text-anchor="middle" font-size="21.6" fill="#2F4B6E">CanSM_NetworkStatemachine</text>
+<rect x="620" y="780" width="540" height="150" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="890" y="830" text-anchor="middle" font-size="21.6" fill="#3F6F35" font-weight="bold">⑭ CanSM_BusOffCheckToNoBusOff</text>
+<text x="890" y="859" text-anchor="middle" font-size="21.6" fill="#3F6F35">状态：CANSM_S_NO_BUS_OFF</text>
+<text x="890" y="888" text-anchor="middle" font-size="21.6" fill="#3F6F35">BusOffCounter = CANSM_BOR_NONE</text>
+<rect x="1200" y="780" width="540" height="150" rx="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+<text x="1470" y="816" text-anchor="middle" font-size="21.6" fill="#5B3E96" font-weight="bold">⑮ CanSM_CheckModeIndication</text>
+<text x="1470" y="845" text-anchor="middle" font-size="21.6" fill="#5B3E96">BswM_CanSM_CurrentState</text>
+<text x="1470" y="874" text-anchor="middle" font-size="21.6" fill="#5B3E96">ComM_BusSM_ModeIndication</text>
+<text x="1470" y="903" text-anchor="middle" font-size="21.6" fill="#5B3E96">通知 FULL_COMMUNICATION</text>
+<line x1="580" y1="175" x2="620" y2="175" fill="none" stroke="#555555" stroke-width="2.8" marker-end="url(#arrow)"/>
+<line x1="1160" y1="175" x2="1200" y2="175" fill="none" stroke="#555555" stroke-width="2.8" marker-end="url(#arrow)"/>
+<line x1="580" y1="855" x2="620" y2="855" fill="none" stroke="#555555" stroke-width="2.8" marker-end="url(#arrow)"/>
+<line x1="1160" y1="855" x2="1200" y2="855" fill="none" stroke="#555555" stroke-width="2.8" marker-end="url(#arrow)"/>
+<line x1="1200" y1="345" x2="1160" y2="345" fill="none" stroke="#555555" stroke-width="2.8" marker-end="url(#arrow)"/>
+<line x1="620" y1="345" x2="580" y2="345" fill="none" stroke="#555555" stroke-width="2.8" marker-end="url(#arrow)"/>
+<line x1="1200" y1="685" x2="1160" y2="685" fill="none" stroke="#555555" stroke-width="2.8" marker-end="url(#arrow)"/>
+<line x1="620" y1="685" x2="580" y2="685" fill="none" stroke="#555555" stroke-width="2.8" marker-end="url(#arrow)"/>
+<line x1="1160" y1="515" x2="1200" y2="515" fill="none" stroke="#A12F2B" stroke-width="2.8" stroke-dasharray="7,4" marker-end="url(#arrow)"/>
+<line x1="1470" y1="250" x2="1470" y2="270" fill="none" stroke="#555555" stroke-width="2.8" marker-end="url(#arrow)"/>
+<line x1="310" y1="420" x2="310" y2="440" fill="none" stroke="#555555" stroke-width="2.8" marker-end="url(#arrow)"/>
+<line x1="1470" y1="590" x2="1470" y2="610" fill="none" stroke="#555555" stroke-width="2.8" marker-end="url(#arrow)"/>
+<line x1="310" y1="760" x2="310" y2="780" fill="none" stroke="#A12F2B" stroke-width="2.8" stroke-dasharray="7,4" marker-end="url(#arrow)"/>
+<polyline points="40,685 20,685 20,975 40,975" fill="none" stroke="#A12F2B" stroke-width="2.6" stroke-dasharray="7,4" marker-end="url(#arrow)"/>
+<rect x="40" y="945" width="1720" height="60" rx="8" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.4"/>
+<text x="60" y="983" text-anchor="start" font-size="21.6" fill="#A12F2B" font-weight="bold">再次 BusOff 的去向</text>
+<text x="330" y="983" text-anchor="start" font-size="21.6" fill="#A12F2B">CanHL_ErrorHandling 重新进入阶段一；BusOffCounter 达 L1→L2 阈值后，下次恢复改用 BorTimeL2</text>
+<text x="900" y="1034" text-anchor="middle" font-size="21.6" fill="#4D4D4D">恢复完成：控制器 ONLINE、CanIf Tx ONLINE、ComM FULL，且 TxEnsured 窗内无新 BusOff。</text>
+</svg>

@@ -5,26 +5,9 @@
 
 ## 核心概念
 
-Makefile 直接描述规则，CMake 多套一层：**你描述"要构建什么"，CMake 决定"在哪个生成器下怎么落地""。价值在工程规模化：多目录、多目标（应用+CDD+测试）、多平台（TC377 工具侧 / S32K 目标侧 / PC 单元测试）共用一份描述。
+Makefile 直接描述规则，CMake 多套一层：**你描述"要构建什么"，CMake 决定"在哪个生成器下怎么落地"**。价值在工程规模化：多目录、多目标（应用+CDD+测试）、多平台（TC377 工具侧 / S32K 目标侧 / PC 单元测试）共用一份描述。
 
-```plantuml
-@startuml
-title CMake 两段式：配置期生成，构建期执行
-skinparam defaultFontName "Microsoft YaHei"
-file "CMakeLists.txt\n(工程描述)" as CM
-file "toolchain.cmake\n(交叉编译定义)" as TC
-rectangle "CMake 配置期\n读描述+探测工具链\n生成构建系统" as GEN
-file "Makefile / build.ninja\n/ IDE 工程" as MK
-rectangle "make / ninja\n实际编译链接" as BUILD
-file "elf/hex + map" as OUT
-
-CM --> GEN
-TC --> GEN : -DCMAKE_TOOLCHAIN_FILE=
-GEN --> MK
-MK --> BUILD
-BUILD --> OUT
-@enduml
-```
+![CMake 两段式：配置期生成，构建期执行](../../_assets/svg/构建系统-02-CMake-01.svg)
 
 两个关键直觉：
 
@@ -59,7 +42,7 @@ add_executable(app.elf
 
 target_include_directories(app.elf PRIVATE inc ${BSW_GENERATED_INC})
 target_compile_options(app.elf PRIVATE
-    -mcpu=cortex-m4 -mthumb -Os -g3 -Wall -Wextra -MMD -MP)
+    -mcpu=cortex-m4 -mthumb -Os -g3 -Wall -Wextra) # 注：CMake 默认自动管理头文件 depfile 依赖，手动传 -MMD -MP 通常冗余
 target_link_options(app.elf PRIVATE
     -T ${CMAKE_SOURCE_DIR}/ld/app.ld
     -Wl,--gc-sections -ffreestanding -nostdlib)

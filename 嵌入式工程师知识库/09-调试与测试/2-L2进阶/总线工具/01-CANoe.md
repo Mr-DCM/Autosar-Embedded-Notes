@@ -7,24 +7,7 @@
 
 CANoe 工程的本质是**在 PC 上重建一条虚拟总线**：真实 ECU（被测件）经 VN1630/VN7640 等硬件接口卡接入，缺席的 ECU 由 PC 上的**仿真节点**（CAPL/模型）扮演，两者在 CANoe 内部总线里混跑。于是你能"缺谁补谁"——只挂一块被测 ECU，其余全网用仿真节点搭起来做台架。
 
-```plantuml
-@startuml
-title CANoe 工程数据流（真实 ECU + 仿真节点混跑）
-skinparam defaultFontName "Microsoft YaHei"
-rectangle "被测 ECU\n(真实, TC377 样件)" as ECU
-rectangle "Vector 硬件\nVN1630 通道1" as VN
-rectangle "CANoe 总线内核\nChannel 1 (虚拟总线)" as BUS
-rectangle "仿真节点A\n(CAPL, 扮演网关)" as NODEA
-rectangle "仿真节点B\n(扮演其余 ECU)" as NODEB
-rectangle "分析窗口\nTrace / Graphic / Statistics" as WIN
-
-ECU <--> VN : 真实物理 CAN
-VN <--> BUS
-NODEA <--> BUS : 仿真报文
-NODEB <--> BUS : 仿真报文
-BUS --> WIN : 报文/信号/错误帧 全量分发
-@enduml
-```
+![CANoe 工程数据流（真实 ECU + 仿真节点混跑）](../../_assets/svg/总线工具-01-CANoe-01.svg)
 
 三个关键对象先记住：**Channel**（逻辑通道，映射到硬件通道或纯虚拟）、**Database**（DBC/ARXML，把裸字节翻译成信号）、**Node**（挂在通道上的参与者，真实或仿真）。
 
@@ -56,7 +39,7 @@ BUS --> WIN : 报文/信号/错误帧 全量分发
 ### 4. 诊断与标定入口（工具间关系）
 
 - **诊断控制台（Diagnostic Console）**：加载 CDD/ODX 后可手发 UDS 请求，配合 06 区 [DSL-DSD-DSP分层](../../../06-诊断与标定/2-L2进阶/Dcm配置/01-DSL-DSD-DSP分层.md) 排 Dcm 配置问题；
-- **CANape 干标定**：见本区 [CANape](03-CANape.md)，走 XCP 不占 CANoe 通道也可共存；
+- **CANape 干标定**：见本区 [CANape](03-CANape.md)，两者可通过 Vector Hardware Config 共享同一 VN 硬件通道并存（注意总总线负载预算）；
 - 工具角色一句话：**CANoe 管"总线上的行为"，CANape 管"ECU 内部参数"，CANdela/ODX 管"诊断描述数据"**。
 
 ## 实操/配置
@@ -67,18 +50,28 @@ BUS --> WIN : 报文/信号/错误帧 全量分发
 2. `Hardware → Channel Mapping`：把 Channel 1 映射到 VN1630 的 Channel 1（驱动先装 Vector Driver Setup）；
 3. Databases 页加 DBC 并绑 Channel 1；
 4. Simulation Setup 里右键 Channel 1 → Insert Network Node，指派 CAPL（见 [CAPL](02-CAPL.md)）；
-5. `Home → Start`（Ctrl+Alt+S / F9 按版本）起测量，Trace 窗口应看到报文滚动。
+5. `Home → Start`（标准快捷键 `F9` 启动 / `Esc` 停止）起测量，Trace 窗口应看到报文滚动。
 
 ### 2. Trace 窗口高频操作
 
 | 操作 | 路径/快捷键 |
 |---|---|
-| 起停测量 | Start/Stop 按钮（快捷键见状态栏提示，不同版本 F9/Ctrl+Alt+S） |
+| 起停测量 | Start/Stop 按钮（`F9` 启动 / `Esc` 停止） |
 | 单步暂停 | Step 按钮（只进一拍事件） |
 | 过滤某 ID | 右键报文 → Activate Filter |
 | 看原始字节 | View 切 Raw/Interpreted；列配置加 DLC/Data |
 | 保存日志 | Trace → Log（.asc/.blf），离线可回灌分析 |
 | 游标量时差 | Graphic 窗口放两个 Cursor，Δt 直接显示 |
+
+**实测 Trace 案例**：
+
+![CANoe Trace 查看原始字节：LMCSSU_FD/LMCSSU_25A 的 E2E Rolling Counter 逐帧 +1 实测](../../../12-项目实战/2-L2进阶/AUTOSAR-CP项目手册/assets/ch04-22.png)
+
+> 图：Raw 字节视图下可直接按字节核对周期报文的 Rolling Counter 逐帧递增与回绕、CRC 同步变化（来源：[《AutoSAR CP开发学习资料》第4章](../../../../AutoSAR%20CP开发学习资料_2026_12_04.html#第-4-章-E2E-端到端保护)）
+
+![CANoe Trace 信号展开与错误事件捕捉：LIN 响应数据干扰触发 RcvError](../../../12-项目实战/2-L2进阶/AUTOSAR-CP项目手册/assets/ch07-32.png)
+
+> 图：Interpreted 信号展开与错误事件混排视图，可同步定位触发帧信号值与 `RcvError` / `Disturbance event` 异常标记（来源：[《AutoSAR CP开发学习资料》第7章](../../../../AutoSAR%20CP开发学习资料_2026_12_04.html#第-7-章-LIN-通信)）
 
 ### 3. 常用配置开关
 
@@ -97,7 +90,7 @@ BUS --> WIN : 报文/信号/错误帧 全量分发
 3. **现象：busoff 时 CANoe 一片绿，以为天下太平。原因：默认视图不显错误帧/错误计数。对策：Trace 过滤里勾上 Error Frames；Statistics 看 bus load 与 error 统计；配合 [busoff恢复策略](../../../05-汽车网络通讯/1-L1基础/CAN/总线错误与恢复/02-busoff恢复策略.md) 分析。**
 4. **现象：周期报文偶发超时但 Graphic 看不出。原因：窗口分辨率/采样设置粗，短毛刺被平滑掉。对策：Graphic 改插值 None、加触发条件；Statistics 窗口直接看 min/max 周期。**
 5. **现象：仿真节点发的信号 ECU 收不到。原因：DBC 里该报文 Tx 节点与仿真节点不匹配，或信号字节序/缩放配错。对策：在 Trace 里核对仿真发出的原始字节 vs DBC 定义；IG 里对字节序。**
-6. **现象：一台电脑能跑另一台不能。原因：CANoe 版本/DSP 与 license、DBC 编码差异。对策：工程随 Git 管版本，注明 CANoe 版本；demo 版有通道/节点数限制要提前声明。**
+6. **现象：一台电脑能跑另一台不能。原因：CANoe 版本/Service Pack (SP) 与 license、DBC 编码差异。对策：工程随 Git 管版本，注明 CANoe 版本；demo 版有通道/节点数限制要提前声明。**
 
 ## 面试高频题
 
@@ -111,7 +104,7 @@ BUS --> WIN : 报文/信号/错误帧 全量分发
 答：让被测 ECU 以为全网都在：其余 ECU 的周期/事件报文由 CANoe 仿真节点按 DBC 发出。搭法是 DBC 里每个 Tx 节点建对应仿真节点（或直接右键节点 → Set node as simulated），节点带 CAPL 循环发送；优点是单件台架即可测网络交互（如 NM 报文、丢失检测）。
 
 **Q4：台架上 NM 不睡眠/假醒，CANoe 怎么配合？**
-答：用 Trace/Graphic 观察 NM 报文的发送源与周期；把无关仿真节点的 NM 报文停发做变量隔离（Panel 开关控制）；对照 [睡眠与假醒](../../../05-汽车网络通讯/2-L2进阶/网络管理/03-睡眠与假醒.md) 的状态机逐个排查谁在发 User Data 阻止睡眠、谁在反复发 Ring。
+答：用 Trace/Graphic 观察 NM 报文的发送源与周期；把无关仿真节点的 NM 报文停发做变量隔离（Panel 开关控制）；对照 [睡眠与假醒](../../../05-汽车网络通讯/2-L2进阶/网络管理/03-睡眠与假醒.md) 的状态机逐个排查哪个节点持续持有网络请求（`CanNm_NetworkRequest`）发送 NM PDU 或在 CBV 中置位 Repeat Message Request（注：Ring 报文属于早期 OSEK NM，AUTOSAR CanNm 为无中心广播状态机，无 Ring 报文）。
 
 ## 延伸
 

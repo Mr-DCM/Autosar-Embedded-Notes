@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1404" height="460" viewBox="0 0 1404 460" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444444"/></marker></defs>
+<rect x="0" y="0" width="1404" height="460" fill="#FFFFFF"/>
+<text x="702" y="34" text-anchor="middle" font-size="22.5" fill="#1F3A5F" font-weight="bold">默认唤醒源 RESET 的完整生命线</text>
+<text x="702" y="65" text-anchor="middle" font-size="16.8" fill="#666666"></text>
+<rect x="31" y="84" width="156" height="68" rx="6" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.4"/>
+<text x="109" y="123" text-anchor="middle" font-size="14.0" fill="#A12F2B" font-weight="bold">① EcuM_Init</text>
+<rect x="199" y="84" width="920" height="68" rx="6" fill="#F8FAFD" stroke="#C9D6E6" stroke-width="1.4"/>
+<text x="218" y="123" text-anchor="start" font-size="14.0" fill="#333333">EcuM_ValidatedWakeups |= ECUM_WKSOURCE_RESET —— 复位被当成"默认有效唤醒源"写进去</text>
+<rect x="1132" y="84" width="240" height="68" rx="6" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.4"/>
+<text x="1252" y="123" text-anchor="middle" font-size="14.0" fill="#A12F2B" font-weight="bold">Validated = RESET</text>
+<rect x="31" y="171" width="156" height="68" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="109" y="210" text-anchor="middle" font-size="14.0" fill="#3F6F35" font-weight="bold">② BswM_Init 第一条</text>
+<rect x="199" y="171" width="920" height="68" rx="6" fill="#F8FAFD" stroke="#C9D6E6" stroke-width="1.4"/>
+<text x="218" y="210" text-anchor="start" font-size="14.0" fill="#333333">INIT_AL_Initialize_BswMConfig 的第一句：EcuM_ClearValidatedWakeupEvent(ECUM_WKSOURCE_ALL_SOURCES)</text>
+<rect x="1132" y="171" width="240" height="68" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="1252" y="210" text-anchor="middle" font-size="14.0" fill="#3F6F35" font-weight="bold">Validated = 0</text>
+<line x1="109" y1="154" x2="109" y2="170" fill="none" stroke="#666666" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="31" y="258" width="156" height="68" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="109" y="297" text-anchor="middle" font-size="14.0" fill="#3F6F35" font-weight="bold">③ ESH Rule 首次仲裁</text>
+<rect x="199" y="258" width="920" height="68" rx="6" fill="#F8FAFD" stroke="#C9D6E6" stroke-width="1.4"/>
+<text x="218" y="297" text-anchor="start" font-size="14.0" fill="#333333">ESH_InitToWakeup 命中 → ESH_WAKEUP：此时 Validated 仍是 0，启动 WakeupEventValidationTimer</text>
+<rect x="1132" y="258" width="240" height="68" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="1252" y="297" text-anchor="middle" font-size="14.0" fill="#3F6F35" font-weight="bold">Validated = 0</text>
+<line x1="109" y1="241" x2="109" y2="257" fill="none" stroke="#666666" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="31" y="346" width="156" height="68" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="109" y="385" text-anchor="middle" font-size="14.0" fill="#3F6F35" font-weight="bold">④ ESH 退出 RUN 状态</text>
+<rect x="199" y="346" width="920" height="68" rx="6" fill="#F8FAFD" stroke="#C9D6E6" stroke-width="1.4"/>
+<text x="218" y="385" text-anchor="start" font-size="14.0" fill="#333333">ESH_AL_RunToPostRun 第一条再清一次：防止历史事件把下一轮 PostRun 误判成"又有唤醒"</text>
+<rect x="1132" y="346" width="240" height="68" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="1252" y="385" text-anchor="middle" font-size="14.0" fill="#3F6F35" font-weight="bold">Validated = 0</text>
+<line x1="109" y1="329" x2="109" y2="344" fill="none" stroke="#666666" stroke-width="2.4" marker-end="url(#arrow)"/>
+</svg>

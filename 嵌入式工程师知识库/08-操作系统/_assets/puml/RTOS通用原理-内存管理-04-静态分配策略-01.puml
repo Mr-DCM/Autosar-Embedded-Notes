@@ -1,0 +1,26 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+
+title 静态内存布局（链接视角）：每一段都有名有姓有边界
+
+package "Flash" {
+  rectangle ".text 代码段\n(按 MemMap 分区)" as TEXT <<blue>>
+  rectangle ".rodata 常量" as RODATA <<green>>
+  rectangle "标定段 CALIB\n(独立段，可单独刷写)" as CALIB <<yellow>>
+}
+
+package "RAM" {
+  rectangle ".data 初值非零" as DATA <<blue>>
+  rectangle ".bss 零初始化" as BSS <<blue>>
+  rectangle "NOINIT 段\n(复位不清零)" as NOINIT <<orange>>
+  rectangle "各 OS-Application 分区\n(MPU 各自发通行证)" as APP <<purple>>
+  rectangle "任务栈 / 中断栈" as STACK <<green>>
+}
+
+TEXT -[hidden]down- RODATA
+RODATA -[hidden]down- CALIB
+DATA -[hidden]down- BSS
+BSS -[hidden]down- NOINIT
+NOINIT -[hidden]down- APP
+APP -[hidden]down- STACK
+@enduml

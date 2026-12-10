@@ -7,29 +7,7 @@
 
 ### seed-key 完整时序
 
-```plantuml
-@startuml
-autonumber on
-participant "诊断仪" as TESTER
-participant "Dcm (ECU)" as ECU
-
-TESTER -> ECU : 10 03（先切对会话）
-ECU --> TESTER : 50 03
-TESTER -> ECU : 27 01（奇数子功能：请求种子）
-note right of ECU : 生成随机 seed，\n同时保存"等待密钥"状态
-ECU --> TESTER : 67 01 45 A3 7C 92（seed 4 字节）
-TESTER -> TESTER : key = F(seed)（本地算钥匙）
-TESTER -> ECU : 27 02 + key（偶数子功能：交钥匙）
-alt 密钥正确
-  ECU --> TESTER : 67 02（解锁成功，安全等级=1）
-else 密钥错误
-  ECU --> TESTER : 7F 27 35（invalidKey，失败计数+1）
-else 已解锁还再发 27 01
-  ECU --> TESTER : 67 01 00 00 00 00（seed 全 0 = 已解锁）
-end
-note over ECU : 切会话(10)/复位(11)/S3 超时\n都会把解锁状态清零
-@enduml
-```
+![0x27 安全访问 Seed-Key 完整时序](../../_assets/svg/UDS协议-SID27-安全访问-01.svg)
 
 ### 奇偶子功能成对出现
 
@@ -43,10 +21,10 @@ note over ECU : 切会话(10)/复位(11)/S3 超时\n都会把解锁状态清零
 
 | NRC | 触发 | 机制直觉 |
 |---|---|---|
-| 0x36 exceedNumberOfAttempts | 错误 key 次数达上限（典型 3 次） | 计数器满，锁死；常需断电或正确解锁流程才能清零 |
-| 0x37 requiredTimeDelayNotExpired | 惩罚延时未到（典型 10s） | 每次失败（含成功后）启动延时计时，期间再发 27 直接拒绝 |
+| 0x36 exceededNumberOfAttempts | 错误 key 次数达上限（典型 3 次） | 计数器满，触发锁定；常需等待惩罚延时或按规范复位/正确解锁后恢复 |
+| 0x37 requiredTimeDelayNotExpired | 惩罚延时未到（典型 10s） | 失败次数超限（或配置了上电延时 `DelayTimeOnBoot`）启动延时计时，期间再发 27 直接拒绝 |
 
-两个计数常一起用：前几次错是 0x35（invalidKey），达到上限后一律 0x36；延时期间连种子都不给。**产线脚本最怕 0x37**——机械重试只会不断重置惩罚计时，越试越久。
+两个计数常一起用：前几次错是 0x35（`invalidKey`），第 N 次错达上限当次返回 0x36；随后惩罚延时期间再请求（连种子都不给）返回 0x37，**成功解锁会清零失败计数且不启动惩罚延时**。**产线脚本最怕 0x37**——机械重试或重发错误 key 会延长惩罚状态，越试越久。
 
 ### 密钥算法设计原则（不涉及真实算法）
 
@@ -89,9 +67,13 @@ note over ECU : 切会话(10)/复位(11)/S3 超时\n都会把解锁状态清零
 
 ## 配置层
 
-- Dcm 中每个安全等级是一组 **DcmSecurityRow**（seed 长度、key 长度、尝试上限、延时时间、所属会话），算法实现在 `Dcm_GetSeed`/`Dcm_CompareKey`（或 OEM 命名）两个回调里挂接——配置侧见 [Dcm配置](../../2-L2进阶/Dcm配置/README.md)；
+- Dcm 中每个安全等级是一组 **DcmDspSecurityRow**（seed 长度、key 长度、尝试上限、延时时间、所属会话），算法实现在 `GetSeed` / `CompareKey`（经 RTE C/S 端口或 Dcm 回调）里挂接——配置侧见 [Dcm配置](../../2-L2进阶/Dcm配置/README.md)；
 - **哪些 DID/RID/服务需要哪级解锁**，登记在各自数据行的 Security 引用上；CDD 与 Dcm 两边必须一致，不一致在产线表现为"工具显示可写、ECU 报 0x33"；
 - 解锁状态的生命周期与会话/复位/S3 联动（见 [SID10](SID10-会话控制.md)、[SID11](SID11-ECU复位.md)）。
+
+![0x27安全访问调用链](../../../12-项目实战/2-L2进阶/AUTOSAR-CP项目手册/assets/ch08-5.svg)
+
+> 图：展示 Dcm_Svc27 经 RTE Service Port 调用 DcmDspSecurityRow 绑定的 GetSeed/CompareKey 回调与错误码返回链（来源：[《AutoSAR CP开发学习资料》第8章](../../../../AutoSAR%20CP开发学习资料_2026_12_04.html#第-8-章-诊断)）
 
 ## 易错点与陷阱
 
@@ -126,4 +108,4 @@ note over ECU : 切会话(10)/复位(11)/S3 超时\n都会把解锁状态清零
 
 ---
 
-维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图用 PlantUML 内嵌正文，规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。
+维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图统一以静态 SVG 存于本区 `_assets/svg/`（PlantUML 源码存 `_assets/puml/`），规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。

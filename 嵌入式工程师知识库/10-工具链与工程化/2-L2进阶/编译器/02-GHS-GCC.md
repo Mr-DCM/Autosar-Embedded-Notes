@@ -7,30 +7,7 @@
 
 上一篇把 TASKING 当"主场机床"讲透了，这一篇换视角：**把编译器当成一个可替换的部件来看，哪些东西换得动、哪些换不动**。TriCore 侧可选的是 GHS（Green Hills，MULTI IDE + 编译器）与 GCC TriCore（HighTec 发行版为代表）；S32K 侧主力是 arm-none-eabi GCC（S32DS 自带）。
 
-```plantuml
-@startuml
-title 同一工程，三台机床：换编译器换的是什么
-skinparam defaultFontName "Microsoft YaHei"
-file "手写 C 代码\n(标准 C + MemMap 声明)" as APP
-file "BSW 生成代码\n(tresos/DaVinci 产出)" as BSW
-rectangle "TASKING\n(AURIX 主流)" as T1
-rectangle "GHS MULTI\n(安全量产常客)" as T2
-rectangle "GCC\n(HighTec/S32DS)" as T3
-file "ELF + MAP\n(各家格式细节不同)" as OUT
-file "HEX/SREC\n(烧录格式统一)" as HEX
-
-APP --> T1
-APP --> T2
-APP --> T3
-BSW --> T1
-BSW --> T2
-BSW --> T3
-T1 --> OUT : .lsl 链接脚本
-T2 --> OUT :自有链接器+lnk 文件
-T3 --> OUT :GNU ld 链接脚本
-OUT --> HEX :殊途同归
-@enduml
-```
+![同一工程，三台机床：换编译器换的是什么](../../_assets/svg/编译器-02-GHS-GCC-01.svg)
 
 一句话总纲：**源码层尽量编译器中立（标准 C + 少量条件编译），差异集中在链接脚本、选项体系、诊断与认证材料三处**。
 
@@ -40,18 +17,18 @@ OUT --> HEX :殊途同归
 
 | 维度 | TASKING | GHS（MULTI） | GCC |
 |---|---|---|---|
-| 生态位 | Infineon AURIX 御用，AURIX DS 免费集成 | 多架构商用，功能安全量产项目常客 | 开源免费，评估/工具侧/S32K 主力 |
-| 强项 | TriCore 专用优化、`.lsl` 精细放置 | 代码密度、优化稳定性、认证包（IEC/ISO 26262 工具置信度材料） | 免费、跨平台、脚本化好、生态大 |
-| 链接 | 自家链接器 + `.lsl` | 自家链接器 + 链接命令文件 | GNU ld + `ld` 脚本 |
+| 生态位 | Infineon AURIX 生态主力（ADS 集成非商业评估版） | 多架构商用，功能安全量产项目常客 | S32K 主力为开源免费 `arm-none-eabi-gcc`；TriCore 车规量产侧（HighTec）为商业收费 |
+| 强项 | TriCore 专用优化、`.lsl` 精细放置 | 代码密度、优化稳定性、认证包（IEC/ISO 26262 工具置信度材料） | GNU 生态通用、跨平台、脚本化好 |
+| 链接 | 自家链接器 + `.lsl` | 自家链接器 `elxr` + `.ld` 指令文件 | GNU ld + `.ld` 脚本 |
 | 诊断 | 内置 MISRA 检查 | 编译器诊断 + 配套检查工具 | 警告体系丰富（`-Wall -Wextra`），MISRA 靠外挂静态分析 |
-| 成本 | 商用（AURIX DS 内免费版受限） | 商用，价格高 | 免费 |
+| 成本 | 商用（ADS 内置版仅限非商业评估） | 商用，价格高 | `arm-none-eabi-gcc` 开源免费；HighTec TriCore 商用收费（仅早年受限 Free Entry 评估版免费且不可量产） |
 
 ### 2. GCC 在两个平台上的两副面孔
 
-- **TC377 侧（GCC TriCore/HighTec）**：内核是 TriCore 专用的 GCC 后端，选项体系是 GNU 风（`-mcpu=...` 选派系、`-O2`、`-ffreestanding`）；早期项目评估、内部工具、CI 里跑的脚本化构建常用它；
-- **S32K 侧（arm-none-eabi-gcc）**：S32DS 的默认工具链，ARM Cortex-M 后端，`-mcpu=cortex-m4` 之类指定核；NXP SDK/RTD 的示例工程默认按 GCC 组织。
+- **TC377 侧（HighTec TriCore GCC）**：内核是 TriCore 专用的 GCC 后端，选项体系是 GNU 风（`-mcpu=...` 选派系、`-O2`、`-ffreestanding`）；注意车规量产使用的 HighTec TriCore 工具链（含 ASIL-D Safety Kit）属于商业收费产品，早年受限的 Free Entry 评估版仅限非商业评估；
+- **S32K 侧（arm-none-eabi-gcc）**：S32DS 的默认工具链（开源免费），ARM Cortex-M 后端，`-mcpu=cortex-m4` 之类指定核；NXP SDK/RTD 的示例工程默认按 GCC 组织。
 
-同一个你，两副肌肉记忆会打架——**记住共性：GNU 选项体系 + ld 脚本 + ELF 产物是同一套**，换目标只是换 `--target`。
+同一个你，两副肌肉记忆会打架——**记住共性：GNU 选项体系 + ld 脚本 + ELF 产物是同一套**，换目标架构需切换对应前缀的交叉编译器二进制（如 `arm-none-eabi-gcc` vs `tricore-elf-gcc`；GCC 不像 Clang 支持运行时 `--target=` 切后端）。
 
 ### 3. GCC 常用选项族（S32K 视角）
 
@@ -68,7 +45,7 @@ OUT --> HEX :殊途同归
 ### 4. "可换性"清单：换编译器前先对一遍
 
 - **换得动**：标准 C 源码、AUTOSAR 生成代码（厂商通常提供多家编译器适配的 MemMap/编译器抽象层）；
-- **要改**：链接脚本（`.lsl`/lnk/`.ld` 三种语言各写一遍）、优化选项映射、警告治理基线、map 文件解析脚本；
+- **要改**：链接脚本（TASKING `.lsl` / GHS `.ld` / GNU `.ld` 三种方言各写一遍）、优化选项映射、警告治理基线、map 文件解析脚本；
 - **要重做**：安全认证材料（功能安全项目里编译器是"工具置信度"评估对象，换编译器 = 重新评估）、代码尺寸/性能回归验证。
 
 这解释了为什么量产项目不轻易换编译器，而评估期可以随便换——**换的是机床，重验的是整条质检线**。
@@ -84,7 +61,7 @@ OUT --> HEX :殊途同归
 ## 面试高频题
 
 **Q：编译器方言怎么管理，才能让工程在多家编译器间可移植？**
-答：三层收口——业务代码只写标准 C；编译器差异（pragma、内联汇编、关键字）收进编译器抽象头，用预定义宏（`__TASKING__`/`__GNUC__`/`__ghs__`）条件展开；AUTOSAR 侧依赖 MemMap 与编译器抽象层（Comp/Csm 类生成代码）适配。链接脚本单独维护一套一份。CI 上有条件就双编译器各编一遍，方言早暴露。
+答：三层收口——业务代码只写标准 C；编译器差异（pragma、内联汇编、关键字）收进编译器抽象头，用预定义宏（`__TASKING__`/`__GNUC__`/`__ghs__`）条件展开；AUTOSAR 侧依赖 MemMap 与编译器抽象层（`Compiler.h` / `Compiler_Cfg.h`，即 AUTOSAR Compiler Abstraction，提供 `FUNC`/`P2VAR`/`AUTOMATIC` 等宏）适配。链接脚本单独维护各自一份。CI 上有条件就双编译器各编一遍，方言早暴露。
 
 **Q：GCC 的 `-Os` 和 `-O2` 有什么区别，嵌入式怎么选？**
 答：`-O2` 优先速度（展开、内联更激进），`-Os` 在优化同时以代码尺寸为目标、避免膨胀类优化。Flash 紧张的量产工程常选 `-Os`；对时序敏感的个别模块可以按文件单独提优化等级。决策依据是 map 的体积对比与实测性能，不是感觉。

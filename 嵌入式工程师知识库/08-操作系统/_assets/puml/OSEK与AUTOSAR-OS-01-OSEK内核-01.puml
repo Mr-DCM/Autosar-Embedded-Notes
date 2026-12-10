@@ -1,0 +1,23 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 立即优先级天花板协议（IPCP）：既防反转也防死锁
+participant "低优先级 TaskL (prio 2)" as L <<blue>>
+participant "内核调度器" as OS <<purple>>
+participant "高优先级 TaskH (prio 8)" as H <<green>>
+
+L -> OS : GetResource(ResCan)\n优先级 2 -> 天花板 8
+note right of L
+  ResCan 天花板 = 8
+  （访问该资源的最高任务优先级）
+end note
+OS -> L : 继续跑（<= prio 8 均不能抢占）
+H -> OS : ActivateTask（prio 8 == 当前天花板 8）
+OS -> H : 就绪但不抢占！挂入 prio 8 就绪队列
+L -> L : 访问共享数据（无竞争窗口）
+L -> OS : ReleaseResource(ResCan)\n优先级回落到 2
+OS -> H : 立刻抢占，TaskH 上 CPU
+note over H
+  TaskH 拿资源时必然无竞争
+  ——TaskL 早已退出临界区
+end note
+@enduml

@@ -1,0 +1,27 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title CDD 在 AUTOSAR 分层中的位置（本知识库口径）
+
+rectangle "应用层 SWC\n(业务逻辑)" as swc <<blue>>
+rectangle "RTE\n(端口 / 事件总线)" as rte <<blue>>
+rectangle "BSW\n服务层(NvM/Com/Os…)\nECU抽象层(IoHwAb/CanIf…)" as bsw <<purple>>
+rectangle "CDD 复杂驱动\nDMA 封装 / 专有外设 / 特殊时序控制" as cdd <<yellow>>
+rectangle "MCAL\n(标准寄存器门面)" as mcal <<orange>>
+rectangle "MCU 硬件外设" as hw <<green>>
+
+swc --> rte
+rte --> bsw
+rte --> cdd : CDD 可经 RTE 暴露端口
+bsw --> mcal
+cdd --> mcal : 可调用标准 MCAL 模块
+cdd --> hw : 也可直接操作寄存器
+mcal --> hw
+
+note right of cdd
+  两条纪律：
+  1) 对上：SWC 只经 RTE 调 CDD
+     （禁 SWC 直接裸调 Cdd_ 函数）
+  2) 对下：能复用 MCAL 就复用
+     （如 GPIO 走 Dio，不重写寄存器）
+end note
+@enduml

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="480" viewBox="0 0 1060 480">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .addr { font-family: "Consolas", "Courier New", monospace; font-size: 11px; font-weight: 700; fill: #2F4B6E; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #5A6B84; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1060" height="480" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="530" y="34" text-anchor="middle" class="title">Bootloader 与 Flash 分区布局契约（TC377 风格地址段示意）</text>
+  <text x="530" y="54" text-anchor="middle" class="subtitle">BL 区与数据区钉死不动 · 应用 Bank A/B 对称可换 · 标定区独立成区 · 分区表必须与链接脚本同源生成</text>
+
+  <!-- Left Panel: PFlash (0xA000_0000 segment) -->
+  <rect x="24" y="72" width="528" height="332" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="86" width="350" height="24" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="215" y="102" text-anchor="middle" class="label-blue">① PFlash 程序与常量区（0xA000_0000 段示意）</text>
+
+  <!-- Block 1: BL Region -->
+  <text x="40" y="138" class="addr">0xA008_0000</text>
+  <text x="40" y="168" class="addr" style="fill:#5A6B84;">0xA00F_FFFF</text>
+  <rect x="134" y="122" width="400" height="54" rx="8" ry="8" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.6"/>
+  <text x="150" y="144" class="label-red">BL 区（含诊断栈 + Flash 驱动）</text>
+  <text x="150" y="163" class="small">0x34 地址合法性表严格禁写；擦写驱动常驻此独立区或搬至 RAM</text>
+
+  <!-- Block 2: App Bank A -->
+  <text x="40" y="206" class="addr">0xA010_0000</text>
+  <text x="40" y="236" class="addr" style="fill:#5A6B84;">0xA02F_FFFF</text>
+  <rect x="134" y="188" width="400" height="58" rx="8" ry="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="150" y="210" class="label-green">应用 Bank A（镜像头 + 应用程序）</text>
+  <text x="150" y="230" class="small">镜像头含版本 / 大小 / CRC32 / 入口地址 · 0x34 允许下载</text>
+
+  <!-- Block 3: App Bank B -->
+  <text x="40" y="276" class="addr">0xA030_0000</text>
+  <text x="40" y="306" class="addr" style="fill:#5A6B84;">0xA04F_FFFF</text>
+  <rect x="134" y="258" width="400" height="58" rx="8" ry="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="150" y="280" class="label-blue">应用 Bank B（备用镜像分区）</text>
+  <text x="150" y="300" class="small">双分区 OTA 与失败回滚备区 · 擦写期间互不阻塞运行 Bank</text>
+
+  <!-- Block 4: Calibration Region -->
+  <text x="40" y="346" class="addr">0xA050_0000</text>
+  <text x="40" y="376" class="addr" style="fill:#5A6B84;">0xA057_FFFF</text>
+  <rect x="134" y="328" width="400" height="58" rx="8" ry="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="150" y="350" class="label-yellow">标定区（Calibration Flash Page）</text>
+  <text x="150" y="370" class="small">XCP 固化目标，独立扇区升级；升级应用时不误擦标定参数</text>
+
+  <!-- Right Panel: DFlash (0xAF00_0000 segment) + Rules -->
+  <rect x="572" y="72" width="464" height="332" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="588" y="86" width="388" height="24" rx="12" ry="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.2"/>
+  <text x="782" y="102" text-anchor="middle" class="label-purple">② DFlash 独立数据区（0xAF00_0000；S32K 为 FlexNVM）</text>
+
+  <text x="588" y="140" class="addr">0xAF00_0000</text>
+  <!-- DFlash Block 1: Fee/NvM -->
+  <rect x="682" y="122" width="336" height="68" rx="8" ry="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <text x="698" y="144" class="label-purple">DFlash0：Fee / NvM 逻辑扇区</text>
+  <text x="698" y="164" class="small">应用掉电数据（DTC、里程、标定计数等）</text>
+  <text x="698" y="181" class="small-muted">物理独立于 PFlash，应用擦写绝不波及</text>
+
+  <!-- DFlash Block 2: BL Small Sector -->
+  <rect x="682" y="200" width="336" height="68" rx="8" ry="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="698" y="222" class="label-orange">DFlash0：BL 独立小扇区（裸 Fls 读写）</text>
+  <text x="698" y="242" class="small">激活标志、27 安全失败计数、刷写标志</text>
+  <text x="698" y="259" class="small-muted">不挂 Fee/NvM 栈，杜绝与 App 抢扇区</text>
+
+  <!-- Right Bottom Box: Fls Core Constraints -->
+  <rect x="588" y="284" width="430" height="104" rx="10" ry="10" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.3"/>
+  <text x="604" y="305" class="label-blue">BL 对 Fls 驱动的 4 条核心硬约束</text>
+  <text x="604" y="325" class="small">1. 擦除粒度：Fls_Erase 必须按芯片物理扇区边界向上对齐</text>
+  <text x="604" y="343" class="small">2. 擦除态口径：TC377 为 0x00（0→1）；S32K 为 0xFF（1→0）</text>
+  <text x="604" y="361" class="small">3. RAM 执行：擦写目标 Bank 时驱动 PC 必须落在 RAM 或独立 Bank</text>
+  <text x="604" y="379" class="small">4. 同源生成：C 分区表与链接脚本由同一份描述生成，严禁手抄</text>
+
+  <!-- Bottom Summary Bar -->
+  <rect x="24" y="420" width="1012" height="44" rx="10" ry="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="530" y="439" text-anchor="middle" class="label-green">设计总原则：BL 区 + DFlash 钉死不动，应用 Bank A/B 对称互备，标定区独立只许向后扩展不许挪位</text>
+  <text x="530" y="455" text-anchor="middle" class="small-muted">37 退出后必须从 Flash 读回真实存储内容计算 CRC32（非 RAM 缓冲），用硬件级读回校验兜底非原子掉电</text>
+</svg>

@@ -1,0 +1,22 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title LPSPI 一次异步传输：水线中断搬运，TCF 判 Job 结束
+autonumber
+
+participant "上层\n(Spi 用户)" as UP <<blue>>
+participant "Spi (MCAL)" as MCAL <<orange>>
+participant "LPSPI 硬件" as HW <<green>>
+participant "OS 中断" as ISR <<purple>>
+
+UP -> MCAL : Spi_AsyncTransmit(Seq)
+MCAL -> HW : 写命令字(帧长/PCS/CONT) + 前几个字
+MCAL --> UP : 返回 E_OK（不阻塞）
+loop 直到序列发完
+  HW -> ISR : TDF（TX FIFO 低于水线）
+  ISR -> HW : MCAL 续写数据进 TX FIFO
+  HW -> ISR : RDF（RX FIFO 超过水线）
+  ISR -> MCAL : 搬 RX 数据到用户缓冲
+end
+HW -> ISR : TCF（一条命令整体完成，CS 已释放）
+ISR -> UP : SpiSeqEndNotification 回调\n（序列结束，通知上层）
+@enduml

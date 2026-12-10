@@ -1,0 +1,28 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 整机睡眠与唤醒握手：ComM / CanNm / CanSM / EcuM 协同链
+autonumber
+
+participant "应用\nSW-C" as APP
+participant "ComM\nBswM" as COMM
+participant "CanNm" as NM
+participant "CanSM\nCanIf" as SM
+participant "EcuM" as ECU
+participant "CanTrcv\nMCU" as HW
+
+APP -> COMM : ComM_RequestComMode\n(NO_COMMUNICATION)
+COMM -> NM : Nm_NetworkRelease\n→ CanNm_NetworkRelease
+NM -> NM : Ready Sleep 停发 NM\nTimeout→PBSM→Bus-Sleep
+NM -> COMM : Nm_BusSleepMode\n→ ComM_Nm_BusSleepMode
+COMM -> SM : CanSM_RequestComMode\n(NO_COMMUNICATION)
+SM -> HW : Can_SetControllerMode(STOPPED)\nCanTrcv_SetOpMode(STANDBY)
+ECU -> APP : RUN / POST_RUN 收尾\n(NvM 落盘 / 关外设)
+ECU -> HW : Mcu_SetMode(低功耗)\n保留收发器 RX 唤醒检测
+note over HW : 静态电流：单颗常电 ECU < 100 µA\n整车总计 10~30 mA 级
+== 硬件总线唤醒 ==
+HW --> ECU : 显性位触发唤醒中断\nEcuM_SetWakeupEvent / Validate
+ECU -> HW : 恢复时钟与外设初始化
+ECU -> COMM : ComM_EcuM_\nWakeUpIndication()
+COMM -> SM : 请求 FULL_COM
+COMM -> NM : CanNm_PassiveStartUp()\n进 RMS
+@enduml

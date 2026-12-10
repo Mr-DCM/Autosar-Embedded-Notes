@@ -1,0 +1,26 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 休眠与唤醒全流程（TJA1145 类 + AUTOSAR）
+autonumber
+
+participant "EcuM / CanSM\n(BSW 栈)" as ECU
+participant "MCU 硬件\n(低功耗 / 电源)" as MCU
+participant "收发器\n(TJA1145)" as TRC
+participant "CAN 总线" as BUS
+
+== 进入休眠 ==
+ECU -> MCU : 网络已释放 (NM Bus-Sleep、应用无请求)
+ECU -> TRC : CanTrcv_SetOpMode(SLEEP) (经 SPI 下发)
+TRC -> TRC : 进 Sleep，INH 变高阻
+note right of TRC : 外部稳压器断电 → MCU 下电\nBAT 支路 µA 级留守，监听总线
+== 唤醒（总线唤醒） ==
+BUS -> TRC : 唤醒图案（显-隐-显）或选择性唤醒帧
+TRC -> TRC : 置唤醒标志，进 Standby\n(Sleep 下拉高 INH 上电；Standby 下拉低 RXD)
+MCU -> MCU : 上电 / 复位释放，跑启动流程
+MCU -> TRC : SPI 读状态（唤醒原因）+ 置 Normal
+== 唤醒（局部唤醒） ==
+TRC -> TRC : WAKE 引脚边沿 → 同上拉高 INH 进 Standby
+MCU -> TRC : SPI 读唤醒原因(=本地) + 置 Normal
+== 恢复通信 ==
+ECU -> ECU : EcuM 校验唤醒源 → ComM / CanSM 起网 → NM 恢复发送
+@enduml

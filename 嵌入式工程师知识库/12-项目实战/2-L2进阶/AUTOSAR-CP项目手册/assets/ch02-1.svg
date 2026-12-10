@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="610" viewBox="0 0 1680 610" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444444"/></marker></defs>
+<rect x="0" y="0" width="1680" height="610" fill="#FFFFFF"/>
+<text x="840" y="32" text-anchor="middle" font-size="26.9" font-weight="bold" fill="#1F3A5F">经典 CAN 数据帧（标准格式，11-bit ID）</text>
+<text x="840" y="66" text-anchor="middle" font-size="17.9" fill="#666666">字段宽度为示意； recessive=1，dominant=0</text>
+<text x="40" y="76" text-anchor="start" font-size="17.9" fill="#1F3A5F" font-weight="bold">Complete Classic CAN Frame</text>
+<rect x="40" y="120" width="81" height="145" rx="0" fill="#F2F2F2" stroke="#999999" stroke-width="1.5"/>
+<text x="80" y="150" text-anchor="middle" font-size="17.9" fill="#4D4D4D" font-weight="bold">SOF</text>
+<text x="80" y="178" text-anchor="middle" font-size="17.9" fill="#4D4D4D">1 位</text>
+<text x="80" y="199" text-anchor="middle" font-size="17.9" fill="#4D4D4D">显性 0</text>
+<rect x="121" y="120" width="326" height="145" rx="0" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+<text x="284" y="150" text-anchor="middle" font-size="17.9" fill="#2F4B6E" font-weight="bold">仲裁段</text>
+<text x="284" y="178" text-anchor="middle" font-size="17.9" fill="#2F4B6E">ID(11) + RTR(1)</text>
+<text x="284" y="199" text-anchor="middle" font-size="17.9" fill="#2F4B6E">RTR=0：数据帧</text>
+<rect x="447" y="120" width="261" height="145" rx="0" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+<text x="577" y="150" text-anchor="middle" font-size="17.9" fill="#B3541E" font-weight="bold">控制段</text>
+<text x="577" y="178" text-anchor="middle" font-size="17.9" fill="#B3541E">IDE(1)=0 + r0(1)=0</text>
+<text x="577" y="199" text-anchor="middle" font-size="17.9" fill="#B3541E">DLC(4)：0~8 字节</text>
+<rect x="708" y="120" width="293" height="145" rx="0" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+<text x="854" y="150" text-anchor="middle" font-size="17.9" fill="#3F6F35" font-weight="bold">数据段</text>
+<text x="854" y="178" text-anchor="middle" font-size="17.9" fill="#3F6F35">0~8 字节</text>
+<text x="854" y="199" text-anchor="middle" font-size="17.9" fill="#3F6F35">真实载荷</text>
+<rect x="1001" y="120" width="228" height="145" rx="0" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+<text x="1115" y="150" text-anchor="middle" font-size="17.9" fill="#5B3E96" font-weight="bold">CRC 段</text>
+<text x="1115" y="178" text-anchor="middle" font-size="17.9" fill="#5B3E96">CRC(15) + Delimiter(1)</text>
+<text x="1115" y="199" text-anchor="middle" font-size="17.9" fill="#5B3E96">Delimiter=1</text>
+<rect x="1229" y="120" width="155" height="145" rx="0" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+<text x="1306" y="150" text-anchor="middle" font-size="17.9" fill="#8A6100" font-weight="bold">ACK 段</text>
+<text x="1306" y="178" text-anchor="middle" font-size="17.9" fill="#8A6100">Slot(1) + Delimiter(1)</text>
+<text x="1306" y="199" text-anchor="middle" font-size="17.9" fill="#8A6100">Slot 可被接收方填 0</text>
+<rect x="1384" y="120" width="122" height="145" rx="0" fill="#F2F2F2" stroke="#999999" stroke-width="1.5"/>
+<text x="1445" y="150" text-anchor="middle" font-size="17.9" fill="#4D4D4D" font-weight="bold">EOF</text>
+<text x="1445" y="178" text-anchor="middle" font-size="17.9" fill="#4D4D4D">7 位</text>
+<text x="1445" y="199" text-anchor="middle" font-size="17.9" fill="#4D4D4D">全隐性 1</text>
+<rect x="1506" y="120" width="130" height="145" rx="0" fill="#E6F7F7" stroke="#4FB3B3" stroke-width="1.5"/>
+<text x="1571" y="150" text-anchor="middle" font-size="17.9" fill="#267575" font-weight="bold">Intermission</text>
+<text x="1571" y="178" text-anchor="middle" font-size="17.9" fill="#267575">3 位</text>
+<text x="1571" y="199" text-anchor="middle" font-size="17.9" fill="#267575">全隐性 1</text>
+<line x1="40" y1="102" x2="1636" y2="102" fill="none" stroke="#5A6B84" stroke-width="1.5"/>
+<line x1="40" y1="102" x2="40" y2="114" fill="none" stroke="#5A6B84" stroke-width="1.5"/>
+<line x1="1636" y1="102" x2="1636" y2="114" fill="none" stroke="#5A6B84" stroke-width="1.5"/>
+<rect x="70" y="330" width="720" height="105" rx="8" fill="#FAFBFD" stroke="#C9D4E4" stroke-width="1.4"/>
+<text x="92" y="362" text-anchor="start" font-size="17.9" fill="#2F4B6E" font-weight="bold">ACK 的正确读法</text>
+<text x="92" y="392" text-anchor="start" font-size="17.9" fill="#3D4E66">ACK Slot 只有 1 位；ACK Delimiter 另占 1 位。</text>
+<text x="92" y="416" text-anchor="start" font-size="17.9" fill="#3D4E66">发送方发隐性 1，正确接收方可在 Slot 填显性 0。</text>
+<rect x="840" y="330" width="770" height="105" rx="8" fill="#FFF9E6" stroke="#D6B656" stroke-width="1.4"/>
+<text x="862" y="362" text-anchor="start" font-size="17.9" fill="#8A6100" font-weight="bold">固定格式字段</text>
+<text x="862" y="392" text-anchor="start" font-size="17.9" fill="#6B5A25">CRC Delimiter、ACK Delimiter、EOF、Intermission 均为隐性。</text>
+<text x="862" y="416" text-anchor="start" font-size="17.9" fill="#6B5A25">这些字段出现显性位会被判为格式错误。</text>
+<rect x="70" y="485" width="26" height="18" rx="0" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.4"/>
+<text x="108" y="500" text-anchor="start" font-size="17.9" fill="#4D4D4D">显性 Dominant = 逻辑 0</text>
+<rect x="420" y="485" width="26" height="18" rx="0" fill="#E6F7F7" stroke="#4FB3B3" stroke-width="1.4"/>
+<text x="458" y="500" text-anchor="start" font-size="17.9" fill="#4D4D4D">隐性 Recessive = 逻辑 1</text>
+</svg>

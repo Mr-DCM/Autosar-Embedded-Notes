@@ -1,0 +1,24 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title MCU 复位后 BOOT 采样与启动分支流程
+start
+:复位释放（POR / 外部复位）;
+:锁存窗口内采样 BOOT 引脚电平\n（几十 μs~ms 级，之后引脚可复用为 GPIO）;
+if (BOOT0 = 0 ?) then (是)
+  :从用户 Flash 启动\n（向量表基址 → main，量产常态）;
+else (否)
+  if (BOOT0 = 1 且 BOOT1 = 0 ?) then (是)
+    :系统 ROM Bootloader\n（串口/CAN/USB 下载模式）;
+  else (BOOT1 = 1)
+    :RAM 调试模式\n（部分型号支持）;
+  endif
+endif
+:执行第一条指令;
+note right
+  S32K1xx（FTFC_FOPT）无独立 BOOT 脚，
+  复位时直接从 Flash 配置区（0x40D）加载；
+  TC3xx 由 UCB_BMHD0..3 的 BMI 与硬件脚
+  HWCFG[3..5]（PINDIS=0 时采样）共同决定
+end note
+stop
+@enduml

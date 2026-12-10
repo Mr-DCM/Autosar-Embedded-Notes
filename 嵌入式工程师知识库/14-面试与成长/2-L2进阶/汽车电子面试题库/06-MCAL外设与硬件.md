@@ -11,7 +11,7 @@
 
 **Q：MCAL 是什么？它在 AUTOSAR 里的位置？**
 
-答：MCAL = Microcontroller Abstraction Layer，微控制器抽象层，AUTOSAR BSW 最底层：直接操作寄存器，向上给 ECU 抽象层提供标准化 API（Mcu/Port/Dio/Adc/Pwm/Gpt/Icu/Spi/Can/Lin/Fls/Fee/Wdg…）。价值：换芯片只换 MCAL 配置与供应商包，上层不动。
+答：MCAL = Microcontroller Abstraction Layer，微控制器抽象层，AUTOSAR BSW 最底层：直接操作寄存器，向上给 ECU 抽象层提供标准化 API（Mcu/Port/Dio/Adc/Pwm/Gpt/Icu/Spi/Can/Lin/Fls/Wdg…；注：`Fee` 属 ECUAL 内存抽象层，位于 MCAL `Fls` 之上、`MemIf` 之下，不属于 MCAL）。价值：换芯片只换 MCAL 配置与供应商包，上层不动。
 
 一句话人设：MCAL 工程师=懂 AUTOSAR 合同（SWS 接口）+ 懂芯片手册（寄存器）的双语者。
 
@@ -63,13 +63,13 @@
 
 **Q：TC377 的 GTM 是什么架构？TOM/ATOM 干什么用？**
 
-答：GTM（Generic Timer Module）是英飞凌 TC3xx 的大一统定时器矩阵：时钟分发（CMU）→ 各种通道模块（TOM/ATOM/ARU/ADC 触发/SPE 等）→ 输出映射（OUTSEL/IOCM）到引脚。**TOM** 常规模块够做普通 PWM；**ATOM** 增强版支持硬件死区、故障时的输出强制（安全态）、更精细的并行加载——电机/安全相关 PWM 用 ATOM。MCAL 的 Pwm 模块底层就是映射到 GTM 通道。
+答：GTM（Generic Timer Module）是英飞凌 TC3xx 的大一统定时器矩阵：时钟分发（CMU）→ 各种通道模块（TOM/ATOM/ARU/DTM/CDTM/ADC 触发/SPE 等）→ 输出映射（OUTSEL/IOCM）到引脚。**TOM** 为 16 位计数通道，适合常规 PWM；**ATOM** 相对 TOM 的核心架构差异在于 **24 位计数**、可接入 **ARU（高级路由单元）** 及更丰富的 **SOMx 模式**（SOMP/SOMC/SOMS/SOMI），适合电机控制与复杂高精度波形输出；而硬件死区插入与故障安全态关断由独立的 **DTM/CDTM（死区模块）** 提供（TOM 与 ATOM 均可接入）。MCAL 的 Pwm 模块底层就是映射到 GTM 通道。
 
 出处：[GTM 架构概览](../../../02-芯片与体系结构/2-L2进阶/TC377平台/GTM/01-GTM架构概览.md)、[TOM 与 ATOM](../../../02-芯片与体系结构/2-L2进阶/TC377平台/GTM/02-TOM与ATOM.md)、[与 MCAL Pwm 的关系](../../../02-芯片与体系结构/2-L2进阶/TC377平台/GTM/03-与MCAL-Pwm的关系.md)
 
 **Q：S32K 的 PWM 用什么硬件？eMIOS 和 FTM 有什么区别？**
 
-答：S32K3 用 eMIOS（增强型模块化 IO 子系统，统一计数器总线 UC、支持 OPWFMB/SAIC 等多种模式），S32K1 常用 FTM（FlexTimer，源自电机控制场景）。区别：eMIOS 通道模式更丰富、可跨通道硬件联动；FTM 简单直接、双通道互补输出+硬件死区。MCAL Pwm 配置时映射到对应硬件通道。
+答：S32K3 用 eMIOS（增强型模块化 IO 子系统，包含多个 Unified Channel 统一通道 UC，并通过 Counter Bus A~E 共享计数总线，支持 OPWFMB/SAIC 等多种模式），S32K1 常用 FTM（FlexTimer，源自电机控制场景）。区别：eMIOS 通道模式更丰富、可跨通道硬件联动；FTM 简单直接、双通道互补输出+硬件死区。MCAL Pwm 配置时映射到对应硬件通道。
 
 出处：[S32K eMIOS FTM](../../../04-MCAL与外设驱动/2-L2进阶/Pwm/02-S32K-eMIOS-FTM.md)、[TC377 GTM](../../../04-MCAL与外设驱动/2-L2进阶/Pwm/03-TC377-GTM.md)
 
@@ -107,7 +107,7 @@
 
 **Q：S32K 的 BCTU 是什么？它和 ADC、PWM 怎么组成触发链？**
 
-答：BCTU = Back-to-Back 转换触发单元：硬件级联动"PWM 输出某相位 → 触发指定 ADC 通道组转换 → 转完直接 DMA 搬走"整条链零软件参与。价值：采样点精确对齐电机控制角度（FOC 电流采样必须在特定 PWM 相位），软件触发做不到这个确定性。TC377 对应 EVADC 的硬件触发源路由（GTM→EVADC）。能画出"PWM→BCTU/EVADC→DMA→内存"的图就是满分答案。
+答：BCTU = Body Cross Triggering Unit（车身交叉触发单元）：硬件级联动"PWM 输出某相位 → 触发指定 ADC 通道组转换 → 转完直接 DMA 搬走"整条链零软件参与。价值：采样点精确对齐电机控制角度（FOC 电流采样必须在特定 PWM 相位），软件触发做不到这个确定性。TC377 对应 EVADC 的硬件触发源路由（GTM→EVADC）。能画出"PWM→BCTU/EVADC→DMA→内存"的图就是满分答案。
 
 出处：[S32K ADC-BCTU](../../../04-MCAL与外设驱动/2-L2进阶/Adc/03-S32K-ADC-BCTU.md)、[TC377 EVADC](../../../04-MCAL与外设驱动/2-L2进阶/Adc/02-TC377-EVADC.md)
 
@@ -124,7 +124,7 @@
 - 示波器量引脚：有波形但不对 → 参数/时钟问题；没波形 → 引脚配置或模块使能问题；
 - 查时钟：模块输入时钟是否使能（时钟门控）、分频是否按预期（GTM CMU/ eMIOS 全局分频）；
 - 查映射：通道到引脚的复用（Port ALT）与 GTM OUTSEL 输出映射是否接上；
-- 查参数：周期/占空比寄存器的计数值换算、安全模式下是否被强制输出（ATOM 故障态）；
+- 查参数：周期/占空比寄存器的计数值换算、安全模式下是否被强制输出（如 DTM/CDTM 故障关断态）；
 - 查软件：MCAL Pwm 的通道配置（idle 状态、极性）与 SetDutyCycle 调用是否生效。
 
 按这个顺序讲，展示的是"先物理后寄存器、先时钟后参数"的确定性方法论。
@@ -150,4 +150,4 @@
 
 ---
 
-维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图用 PlantUML 内嵌正文，规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。
+维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图统一以静态 SVG 存于本区 `_assets/svg/`（PlantUML 源码存 `_assets/puml/`），规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。

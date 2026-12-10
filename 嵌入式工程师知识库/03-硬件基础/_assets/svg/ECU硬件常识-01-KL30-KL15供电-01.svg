@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="440" viewBox="0 0 1060 440">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4A78B8"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1060" height="440" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="530" y="34" text-anchor="middle" class="title">汽车电源网络拓扑与 ECU 四大关键电源端子（KL30 / KL15 / KL31 / KL50）</text>
+  <text x="530" y="54" text-anchor="middle" class="subtitle">发动机拖动发电机为 12 V 蓄电池充电，经熔丝盒与车身搭铁构成全车配电母线，各 ECU 按功能接入不同端子</text>
+
+  <!-- Top Panel: Vehicle Power Network -->
+  <rect x="24" y="72" width="1012" height="196" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="86" width="260" height="24" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="170" y="102" text-anchor="middle" class="label-blue">① 整车电源配电网络（12 V 系统）</text>
+
+  <!-- Engine -->
+  <rect x="44" y="140" width="126" height="58" rx="10" ry="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+  <text x="107" y="164" text-anchor="middle" class="label-yellow">发动机</text>
+  <text x="107" y="182" text-anchor="middle" class="small-muted">皮带机械拖动</text>
+
+  <!-- Arrow Engine -> Alternator -->
+  <line x1="170" y1="169" x2="210" y2="169" stroke="#5A6B84" stroke-width="2.0" stroke-dasharray="4,2" marker-end="url(#arr-slate)"/>
+
+  <!-- Alternator -->
+  <rect x="216" y="136" width="146" height="66" rx="10" ry="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="289" y="160" text-anchor="middle" class="label-orange">发电机 (Alternator)</text>
+  <text x="289" y="178" text-anchor="middle" class="small">调节器稳压 ~14.2 V</text>
+  <text x="289" y="193" text-anchor="middle" class="small-muted">断电池时触发抛负载</text>
+
+  <!-- Arrow Alternator -> Battery -->
+  <line x1="362" y1="169" x2="412" y2="169" stroke="#E07B39" stroke-width="2.4" marker-end="url(#arr-orange)"/>
+  <circle cx="388" cy="169" r="3.8" fill="#E07B39"/>
+
+  <!-- Battery 12V -->
+  <rect x="418" y="136" width="150" height="66" rx="10" ry="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="493" y="160" text-anchor="middle" class="label-green">12 V 蓄电池</text>
+  <text x="493" y="178" text-anchor="middle" class="small">大电容 + 电压钳位池</text>
+  <text x="493" y="193" text-anchor="middle" class="small-muted">熄火后独自供电</text>
+
+  <!-- Arrow Battery -> Fuse Box -->
+  <line x1="568" y1="169" x2="622" y2="169" stroke="#E07B39" stroke-width="2.4" marker-end="url(#arr-orange)"/>
+  <text x="595" y="160" text-anchor="middle" class="label-orange" style="font-size:10.5px;">+BATT</text>
+
+  <!-- Fuse Box -->
+  <rect x="628" y="136" width="140" height="66" rx="10" ry="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <text x="698" y="160" text-anchor="middle" class="label-purple">前舱 / 车内熔丝盒</text>
+  <text x="698" y="178" text-anchor="middle" class="small">分路保险丝 + 继电器</text>
+  <text x="698" y="193" text-anchor="middle" class="small-muted">分出 KL30 / KL15 支路</text>
+
+  <!-- Arrow Fuse Box -> ECUs -->
+  <line x1="768" y1="154" x2="824" y2="154" stroke="#E07B39" stroke-width="2.2" marker-end="url(#arr-orange)"/>
+  <text x="796" y="146" text-anchor="middle" class="label-orange" style="font-size:10px;">KL30</text>
+  <line x1="768" y1="184" x2="824" y2="184" stroke="#4A78B8" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <text x="796" y="176" text-anchor="middle" class="label-blue" style="font-size:10px;">KL15</text>
+
+  <!-- ECU Cluster -->
+  <rect x="830" y="128" width="188" height="82" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="924" y="152" text-anchor="middle" class="label-blue">整车各 ECU 节点</text>
+  <text x="924" y="170" text-anchor="middle" class="small">动力域 / 底盘域 / 车身域</text>
+  <text x="924" y="186" text-anchor="middle" class="small">网关 / 智驾域控制器</text>
+  <text x="924" y="201" text-anchor="middle" class="small-muted">单节点睡眠预算 μA~mA 级</text>
+
+  <!-- Chassis Ground Bus (KL31) -->
+  <line x1="289" y1="202" x2="289" y2="238" stroke="#5A6B84" stroke-width="2.0"/>
+  <line x1="493" y1="202" x2="493" y2="238" stroke="#5A6B84" stroke-width="2.0"/>
+  <line x1="924" y1="210" x2="924" y2="238" stroke="#5A6B84" stroke-width="2.0"/>
+  <line x1="250" y1="238" x2="960" y2="238" stroke="#5A6B84" stroke-width="2.8"/>
+  <circle cx="289" cy="238" r="3.6" fill="#5A6B84"/>
+  <circle cx="493" cy="238" r="3.6" fill="#5A6B84"/>
+  <circle cx="924" cy="238" r="3.6" fill="#5A6B84"/>
+  <rect x="460" y="226" width="320" height="24" rx="12" ry="12" fill="#FFFFFF" stroke="#5A6B84" stroke-width="1.2"/>
+  <text x="620" y="242" text-anchor="middle" class="small" style="font-weight:700; fill:#1F3A5F;">KL31 全车电气地（蓄电池负极 / 车身搭铁 Chassis GND）</text>
+
+  <!-- Bottom Section: 4 Terminal Definition Cards -->
+  <rect x="24" y="284" width="1012" height="136" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="296" width="248" height="22" rx="11" ry="11" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
+  <text x="164" y="311" text-anchor="middle" class="label-yellow" style="font-size:11.5px;">② ECU 侧四大关键端子定义（DIN 72552）</text>
+
+  <!-- Card 1: KL30 -->
+  <rect x="40" y="328" width="236" height="78" rx="10" ry="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+  <text x="158" y="348" text-anchor="middle" class="label-orange">KL30 · 常火（常电）</text>
+  <text x="158" y="366" text-anchor="middle" class="small">蓄电池正极直供，不受钥匙控制</text>
+  <text x="158" y="382" text-anchor="middle" class="small-muted">用途：睡眠/唤醒电路、常记存储</text>
+  <text x="158" y="397" text-anchor="middle" class="small-muted">约束：严格守住静态电流预算</text>
+
+  <!-- Card 2: KL15 -->
+  <rect x="288" y="328" width="236" height="78" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <text x="406" y="348" text-anchor="middle" class="label-blue">KL15 · 点火信号（IGN）</text>
+  <text x="406" y="366" text-anchor="middle" class="small">由钥匙开关 / 启动按钮控制通断</text>
+  <text x="406" y="382" text-anchor="middle" class="small-muted">用途：“用户要用车了”的本地唤醒</text>
+  <text x="406" y="397" text-anchor="middle" class="small-muted">处理：经分压滤波进 MCU 并去抖</text>
+
+  <!-- Card 3: KL31 -->
+  <rect x="536" y="328" width="236" height="78" rx="10" ry="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+  <text x="654" y="348" text-anchor="middle" class="label-green">KL31 · 电源地（GND）</text>
+  <text x="654" y="366" text-anchor="middle" class="small">蓄电池负极与车身金属搭铁参考</text>
+  <text x="654" y="382" text-anchor="middle" class="small-muted">要点：大电流地与模拟地单点汇接</text>
+  <text x="654" y="397" text-anchor="middle" class="small-muted">风险：地线阻抗过大引发地偏移</text>
+
+  <!-- Card 4: KL50 -->
+  <rect x="784" y="328" width="236" height="78" rx="10" ry="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.5"/>
+  <text x="902" y="348" text-anchor="middle" class="label-red">KL50 · 起动机控制线</text>
+  <text x="902" y="366" text-anchor="middle" class="small">Cranking 起动瞬间接通起动机</text>
+  <text x="902" y="382" text-anchor="middle" class="small-muted">危害：数百 A 冲击拉低全车电压</text>
+  <text x="902" y="397" text-anchor="middle" class="small-muted">后果：冷启动 KL30 跌至 ~6 V 级</text>
+</svg>

@@ -13,31 +13,7 @@ C++ 相对 C 的增量特性可以分成三类：
 
 **AUTOSAR 现实分工**：Classic Platform（CP）标准语言是 C（C99 起），BSW/CDD 全部是 C；Adaptive Platform（AP）使用 C++14/17（Guidelines 强制禁异常、限制动态内存），运行在高性能 SoC（座舱、域控、网关）上。所以典型工程师画像：主业 C 写 CP，了解 AP 的 C++14/17 写法即可。MCU（Cortex-M/R 级别、无 MMU）上用 C++，就是取第 1 类 + 谨慎用第 2 类。
 
-```plantuml
-@startuml
-title MCU 上 C++ 特性取舍决策
-skinparam defaultFontName "Microsoft YaHei"
-start
-:评估一个 C++ 特性;
-if (需要堆或运行时库支持?\n(异常/RTTI/new/delete/动态容器)) then (是)
-  :❌ 禁用\n-fno-exceptions -fno-rtti;
-  stop
-else (否)
-endif
-if (编译期展开?\n(constexpr/模板/enum class/重载)) then (是)
-  :✅ 放心用\n零运行时开销;
-  stop
-else (否)
-endif
-if (有可预测的小额运行时成本?\n(虚函数/引用)) then (是)
-  :⚠️ 评估后用\n接口层允许,热路径禁止;
-  stop
-else (否)
-  :回到 C 子集;
-  stop
-endif
-@enduml
-```
+![MCU 上 C++ 特性取舍决策](../../../_assets/svg/Cpp-嵌入式C++实践-01-哪些特性适合MCU-01.svg)
 
 ## 代码示例
 
@@ -115,7 +91,7 @@ private:
 
 ## 易错点与陷阱
 
-- **以为不用 `new` 就没堆**：`printf` 浮点格式化、部分 C 库函数（`strtok`、`rand`）内部可能有静态/动态分配，链接 `.bss`/heap 段要逐一核对。
+- **以为不用 `new` 就没堆**：`printf` 浮点格式化在部分 libc（如 newlib）下可能触发堆分配（`_sbrk`），而 `strtok`/`rand` 等函数内部依赖全局静态状态带来重入风险，链接 `.bss`/heap 段及 map 符号需逐一核对。
 - **静态对象构造顺序陷阱**：跨编译单元的全局对象构造顺序未定义，`GpioPin g{...}` 若在构造函数里读寄存器，而时钟还没使能，直接 HardFault。构造函数只赋值，硬件初始化放 `Init()`，由 main 显式调用。详见 [02-开销分析](02-开销分析.md)。
 - **`enum class` 底层类型要显式给**：不给时编译器自选 `int`/`unsigned`，AUTOSAR 通信矩阵里按字节排布时必须写 `enum class X : uint8_t`。
 - **模板实例化膨胀**：同一个模板对 `uint8_t/uint16_t/uint32_t` 实例化三份代码，Flash 翻倍。控制实例化种类数，见 [02-开销分析](02-开销分析.md)。

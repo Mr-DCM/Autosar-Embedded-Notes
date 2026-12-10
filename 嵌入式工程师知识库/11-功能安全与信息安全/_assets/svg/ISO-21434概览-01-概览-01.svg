@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="515" viewBox="0 0 960 515">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#5A6B84"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="515" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="480" y="34" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="18" font-weight="bold" fill="#1F3A5F">ISO 26262 与 ISO/SAE 21434：同构不同问的分析流水线</text>
+
+  <!-- Top Root -->
+  <rect x="345" y="56" width="270" height="48" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.8"/>
+  <text x="480" y="85" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="14" font-weight="bold" fill="#2F4B6E">V 模型左翼：分析与定级</text>
+
+  <!-- Clean orthogonal branch to top border of both containers -->
+  <path d="M 480,104 L 480,126 L 250,126 L 250,148" fill="none" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <path d="M 480,126 L 710,126 L 710,148" fill="none" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+
+  <!-- Left Container: ISO 26262 -->
+  <rect x="45" y="150" width="410" height="270" rx="12" fill="#F7F9FC" stroke="#5B9A4D" stroke-width="1.5"/>
+  <rect x="45" y="150" width="410" height="36" rx="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+  <rect x="46" y="172" width="408" height="14" fill="#EAF4E4"/>
+  <line x1="45" y1="186" x2="455" y2="186" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="250" y="174" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="14" font-weight="bold" fill="#3F6F35">ISO 26262（防失效）</text>
+
+  <rect x="80" y="204" width="340" height="46" rx="9" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="250" y="232" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#3F6F35">HARA：危害分析与风险评估</text>
+
+  <line x1="250" y1="250" x2="250" y2="274" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+
+  <rect x="80" y="276" width="340" height="56" rx="9" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="250" y="309" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#3F6F35">S × E × C → ASIL A ~ D</text>
+
+  <line x1="250" y1="332" x2="250" y2="356" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+
+  <rect x="80" y="358" width="340" height="46" rx="9" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="250" y="386" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#3F6F35">安全目标 (SG) → 安全机制</text>
+
+  <!-- Right Container: ISO/SAE 21434 -->
+  <rect x="505" y="150" width="410" height="270" rx="12" fill="#F7F9FC" stroke="#E07B39" stroke-width="1.5"/>
+  <rect x="505" y="150" width="410" height="36" rx="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+  <rect x="506" y="172" width="408" height="14" fill="#FDF0E3"/>
+  <line x1="505" y1="186" x2="915" y2="186" stroke="#E07B39" stroke-width="1.2"/>
+  <text x="710" y="174" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="14" font-weight="bold" fill="#B3541E">ISO/SAE 21434（防攻击）</text>
+
+  <rect x="540" y="204" width="340" height="46" rx="9" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="710" y="232" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#B3541E">TARA：威胁分析与风险评估</text>
+
+  <line x1="710" y1="250" x2="710" y2="274" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+
+  <rect x="540" y="276" width="340" height="56" rx="9" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="710" y="299" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#B3541E">影响 (SFOP) × 攻击可行性</text>
+  <text x="710" y="320" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#B3541E">→ 风险值与处理决策（可选 CAL 1~4）</text>
+
+  <line x1="710" y1="332" x2="710" y2="356" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+
+  <rect x="540" y="358" width="340" height="46" rx="9" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="710" y="386" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#B3541E">网络安全目标 (CG) → 安全机制</text>
+
+  <!-- Bottom Summary Note -->
+  <rect x="45" y="438" width="870" height="58" rx="10" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.5"/>
+  <text x="480" y="462" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" font-weight="bold" fill="#1F3A5F">同构不同问：</text>
+  <text x="480" y="484" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" fill="#3D4E66"><tspan font-weight="bold" fill="#3F6F35">ISO 26262</tspan> 问"坏了伤多重、多常见"　｜　<tspan font-weight="bold" fill="#B3541E">ISO/SAE 21434</tspan> 问"被攻破影响多大、攻击多可行"</text>
+</svg>

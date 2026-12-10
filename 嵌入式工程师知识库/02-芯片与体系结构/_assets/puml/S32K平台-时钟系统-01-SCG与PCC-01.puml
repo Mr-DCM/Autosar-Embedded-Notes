@@ -1,0 +1,42 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title S32K1 时钟链路骨架（SCG 造钟 → PCC 发钟，数值查 RM/DS）
+
+package "时钟源（SCG 内）" {
+  rectangle "SOSC\n系统外部晶振" as SOSC <<yellow>>
+  rectangle "FIRC\n快速内部RC" as FIRC <<blue>>
+  rectangle "SIRC\n慢速内部RC" as SIRC <<blue>>
+  rectangle "SPLL\n系统锁相环" as SPLL <<purple>>
+}
+
+package "SCG 分频输出" {
+  rectangle "SOSCDIV1/2" as SOSCD <<blue>>
+  rectangle "FIRCDIV1/2" as FIRCD <<blue>>
+  rectangle "SIRCDIV1/2" as SIRCD <<blue>>
+  rectangle "SPLLDIV1/2" as SPLLD <<blue>>
+}
+
+package "系统时钟配置 (RUN/VLPR/HSRUN)" {
+  rectangle "CORE / BUS / SLOW / FLASH\n系统时钟树" as SYSTREE <<purple>>
+}
+
+package "PCC 外设门控" {
+  rectangle "PCC_LPUARTx" as PCC_UART <<orange>>
+  rectangle "PCC_LPSPIx" as PCC_SPI <<orange>>
+  rectangle "PCC_LPIT ..." as PCC_LPIT <<orange>>
+}
+
+rectangle "LPUART" as LPUART <<green>>
+rectangle "LPIT" as LPIT <<green>>
+
+SOSC --> SOSCD
+FIRC --> FIRCD
+SIRC --> SIRCD
+SPLL --> SPLLD
+SPLL --> SYSTREE
+SOSCD ..> PCC_UART : PCS 选择
+FIRCD ..> PCC_UART
+SPLLD ..> PCC_LPIT
+PCC_UART --> LPUART : 门控使能(CGC) + 源选择(PCS)
+PCC_LPIT --> LPIT
+@enduml

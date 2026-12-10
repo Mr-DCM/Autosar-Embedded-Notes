@@ -1,0 +1,25 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 冻结帧全链：拍照 → 占槽 → 19 04 读出
+autonumber
+participant "监控 SWC" as MON <<blue>>
+participant "Dem" as DEM <<purple>>
+database "快照槽池\n(每事件N槽/Primary 存储)" as SLOT <<yellow>>
+participant "Dcm" as DCM <<green>>
+participant "诊断仪" as T <<blue>>
+
+MON -> DEM : FAILED（testFailed 沿）
+DEM -> DEM : 按 DemFreezeFrameClass\n收集约定 DID 当前值
+DEM -> SLOT : 写入该事件的快照槽
+note right of SLOT
+  槽满置换优先级：
+  ① 仅存 Aging 槽 / 已老化事件
+  ② 低优先级事件（数值较大）
+  ③ 同优先级被动/未测事件或兜底丢弃
+end note
+T -> DCM : 19 04 [DTC 3B] [RecordNumber]
+DCM -> DEM : Dem_SelectFreezeFrameData +\nDem_GetNextFreezeFrameData
+SLOT --> DEM : 记录号 + DID 数据集
+DEM --> DCM : 快照记录
+DCM --> T : 59 04 + DTC + status + record# +\nNumberOfIdentifiers + (DID + data)*
+@enduml

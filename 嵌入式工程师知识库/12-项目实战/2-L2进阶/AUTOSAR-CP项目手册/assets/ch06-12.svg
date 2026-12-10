@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1602" height="810" viewBox="0 0 1602 810" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444444"/></marker></defs>
+<rect x="0" y="0" width="1602" height="810" fill="#FFFFFF"/>
+<text x="712" y="35" text-anchor="middle" font-size="25.6" fill="#1F3A5F" font-weight="bold">本地唤醒完整调用链（KL15）</text>
+<text x="712" y="69" text-anchor="middle" font-size="19.2" fill="#666666">本地源无需总线 Validation；EcuM 事件确认与 ComM 主动通信请求并行推进</text>
+<rect x="9" y="111" width="249" height="164" rx="7" fill="#F2F2F2" stroke="#999999" stroke-width="1.4"/>
+<text x="134" y="173" text-anchor="middle" font-size="19.2" fill="#4D4D4D" font-weight="bold">1. KL15 硬线</text>
+<text x="134" y="198" text-anchor="middle" font-size="17.1" fill="#4D4D4D">ESM 采样电压</text>
+<text x="134" y="222" text-anchor="middle" font-size="17.1" fill="#4D4D4D">高于 ignition 阈值</text>
+<rect x="294" y="111" width="338" height="164" rx="7" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+<text x="463" y="173" text-anchor="middle" font-size="19.2" fill="#5B3E96" font-weight="bold">2. BswM Rule</text>
+<text x="463" y="198" text-anchor="middle" font-size="17.1" fill="#5B3E96">BswMRule_Check_Local_WkSrc</text>
+<text x="463" y="222" text-anchor="middle" font-size="17.1" fill="#5B3E96">（IMMEDIATE 执行）</text>
+<rect x="668" y="111" width="272" height="164" rx="7" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="804" y="173" text-anchor="middle" font-size="19.2" fill="#2F4B6E" font-weight="bold">3. ActionList</text>
+<text x="804" y="198" text-anchor="middle" font-size="17.1" fill="#2F4B6E">AL_Check_Local_WkSrc</text>
+<text x="804" y="222" text-anchor="middle" font-size="17.1" fill="#2F4B6E">调用用户 Callout</text>
+<rect x="976" y="111" width="315" height="164" rx="7" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<text x="1134" y="173" text-anchor="middle" font-size="19.2" fill="#B3541E" font-weight="bold">4. User Callout</text>
+<text x="1134" y="198" text-anchor="middle" font-size="17.1" fill="#B3541E">Action_Check_Local_WkSrc</text>
+<text x="1134" y="222" text-anchor="middle" font-size="17.1" fill="#B3541E">调用 ESM_CheckLocalWkSrc</text>
+<rect x="1327" y="111" width="263" height="164" rx="7" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="1459" y="173" text-anchor="middle" font-size="19.2" fill="#3F6F35" font-weight="bold">5. ESM 判定</text>
+<text x="1459" y="198" text-anchor="middle" font-size="17.1" fill="#3F6F35">KL15 有效</text>
+<text x="1459" y="222" text-anchor="middle" font-size="17.1" fill="#3F6F35">同时触发两条支路</text>
+<line x1="258" y1="193" x2="294" y2="193" fill="none" stroke="#444444" stroke-width="2.8" marker-end="url(#arrow)"/>
+<line x1="632" y1="193" x2="668" y2="193" fill="none" stroke="#444444" stroke-width="2.8" marker-end="url(#arrow)"/>
+<line x1="940" y1="193" x2="976" y2="193" fill="none" stroke="#444444" stroke-width="2.8" marker-end="url(#arrow)"/>
+<line x1="1292" y1="193" x2="1327" y2="193" fill="none" stroke="#444444" stroke-width="2.8" marker-end="url(#arrow)"/>
+<line x1="1459" y1="275" x2="1459" y2="315" fill="none" stroke="#444444" stroke-width="2.8"/>
+<line x1="422" y1="315" x2="1459" y2="315" fill="none" stroke="#444444" stroke-width="2.8"/>
+<line x1="422" y1="315" x2="422" y2="351" fill="none" stroke="#2F4B6E" stroke-width="2.8" marker-end="url(#arrow)"/>
+<line x1="1197" y1="315" x2="1197" y2="351" fill="none" stroke="#3F6F35" stroke-width="2.8" marker-end="url(#arrow)"/>
+<text x="801" y="302" text-anchor="middle" font-size="19.2" fill="#2F4B6E" font-weight="bold">A. EcuM 事件支路</text>
+<text x="1352" y="302" text-anchor="middle" font-size="19.2" fill="#3F6F35" font-weight="bold">B. ComM 通信支路</text>
+<rect x="53" y="351" width="738" height="293" rx="10" fill="#F7F9FC" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="80" y="388" text-anchor="start" font-size="25.6" fill="#2F4B6E" font-weight="bold">A. EcuM 唤醒事件确认</text>
+<rect x="89" y="413" width="667" height="64" rx="7" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="422" y="437" text-anchor="middle" font-size="19.2" fill="#2F4B6E" font-weight="bold">EcuM_SetWakeupEvent</text>
+<text x="422" y="463" text-anchor="middle" font-size="17.1" fill="#2F4B6E">事件源：WKSOURCE_KL15</text>
+<rect x="89" y="495" width="667" height="64" rx="7" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="422" y="519" text-anchor="middle" font-size="19.2" fill="#2F4B6E" font-weight="bold">内联 Validate</text>
+<text x="422" y="545" text-anchor="middle" font-size="17.1" fill="#2F4B6E">Validation Timeout = 0，直接确认（无总线验证）</text>
+<rect x="89" y="577" width="667" height="64" rx="7" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="422" y="601" text-anchor="middle" font-size="19.2" fill="#2F4B6E" font-weight="bold">通知 BswM</text>
+<text x="422" y="627" text-anchor="middle" font-size="17.1" fill="#2F4B6E">CurrentWakeup(VALIDATED) → WakeupToRun</text>
+<line x1="422" y1="470" x2="422" y2="495" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<line x1="422" y1="552" x2="422" y2="577" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<rect x="827" y="351" width="738" height="293" rx="10" fill="#F7F9FC" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="854" y="388" text-anchor="start" font-size="25.6" fill="#3F6F35" font-weight="bold">B. ComM 主动唤醒网络</text>
+<rect x="863" y="413" width="667" height="64" rx="7" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="1197" y="437" text-anchor="middle" font-size="19.2" fill="#3F6F35" font-weight="bold">ComM_RequestComMode</text>
+<text x="1197" y="463" text-anchor="middle" font-size="17.1" fill="#3F6F35">主CAN → COMM_FULL_COMMUNICATION</text>
+<rect x="863" y="495" width="667" height="64" rx="7" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="1197" y="519" text-anchor="middle" font-size="19.2" fill="#3F6F35" font-weight="bold">Nm / CanNm</text>
+<text x="1197" y="545" text-anchor="middle" font-size="17.1" fill="#3F6F35">NetworkRequest → CanNm 进入 RMS</text>
+<rect x="863" y="577" width="667" height="64" rx="7" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="1197" y="601" text-anchor="middle" font-size="19.2" fill="#3F6F35" font-weight="bold">CanSM</text>
+<text x="1197" y="627" text-anchor="middle" font-size="17.1" fill="#3F6F35">启动 Controller，Trcv 切 Normal</text>
+<line x1="1197" y1="470" x2="1197" y2="495" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<line x1="1197" y1="552" x2="1197" y2="577" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<line x1="422" y1="645" x2="422" y2="685" fill="none" stroke="#2F4B6E" stroke-width="2.6" marker-end="url(#arrow)"/>
+<line x1="1197" y1="645" x2="1197" y2="685" fill="none" stroke="#3F6F35" stroke-width="2.6" marker-end="url(#arrow)"/>
+<rect x="53" y="685" width="1495" height="93" rx="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+<text x="801" y="719" text-anchor="middle" font-size="19.2" fill="#8A6100" font-weight="bold">结果：MCU 进入 RUN，网络进入 FULL_COMMUNICATION</text>
+<text x="801" y="752" text-anchor="middle" font-size="17.1" fill="#8A6100">主动唤醒的 NM 报文置 AWB=1；被动唤醒节点不把自己误判为发起者。</text>
+</svg>

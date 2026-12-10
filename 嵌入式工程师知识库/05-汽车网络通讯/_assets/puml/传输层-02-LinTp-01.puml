@@ -1,0 +1,20 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title LinTp 多帧交互：诊断请求下发与响应回收（主节点视角）
+autonumber
+
+participant "诊断仪\n(CAN 侧)" as T
+participant "LIN 主节点\n(网关 / 域控)" as M
+participant "LIN 从节点\n(如车窗 ECU)" as S
+
+T -> M : 2E xx xx + 多字节数据 (CanTp 重组后)
+M -> S : MRF(0x3C) FF [NAD][0x10|len_hi][len_lo][D1..D5]
+note right of M : FF 装 5 字节数据\n(NAD + 2B PCI 占 3B，比 CAN 少 1B)
+note over M, S : LIN 2.2A & ISO 17987-2 无 FC 流控帧\n发送节奏完全由主节点调度表轮询周期决定
+M -> S : MRF(0x3C) CF SN=1 [NAD][0x21][D6..D11]
+M -> S : MRF(0x3C) CF SN=2 [NAD][0x22][D12..]
+note over M, S : 请求收齐，从节点执行诊断
+S --> M : SRF(0x3D) SF [NAD][0x03][6E xx xx]
+M --> T : 转发回 CAN 侧 (单帧或再走 CanTp)
+note over M : 每一帧 MRF/SRF 都要先发帧头\n(Break+Sync+PID)，多帧节奏 = 调度表轮询节奏
+@enduml

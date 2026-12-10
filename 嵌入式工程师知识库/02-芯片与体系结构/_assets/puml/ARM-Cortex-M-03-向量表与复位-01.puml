@@ -1,0 +1,20 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title Bootloader 跳转 App 的标准顺序（顺序错了 = 偶发 HardFault）
+
+start
+:关总中断（PRIMASK=1）\n并停掉已开的外设中断源;
+:（可选）把 App 向量表拷到 RAM 对齐地址;
+:SCB->VTOR = App 向量表基址（或 RAM 副本）;
+:__DSB(); __ISB();（屏障，确保新基址生效）;
+:MSP = *(uint32_t *)App_Base;（读表第 0 项）;
+:跳转 ((void(*)(void))(*(uint32_t *)(App_Base+4)))();
+note right
+  目标地址 bit0 必须 = 1（Thumb）
+  App 侧建议再执行
+  Cache 维护与外设反初始化
+end note
+:App 的 Reset_Handler 正常启动;
+:App 初始化完成后开总中断;
+stop
+@enduml

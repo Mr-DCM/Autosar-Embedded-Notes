@@ -1,0 +1,41 @@
+@startmindmap
+!include ../../../../tools/puml-theme-kb.iuml
+title 汽车电子面试题库：七大领域地图（128 题）
+
+* 汽车电子面试题库\n（128 题）
+** 03 诊断 UDS 与标定\n18 题
+*** 会话 / 安全访问
+*** DID / DTC
+*** Dcm / Dem 配置
+*** 刷写 / XCP / A2L
+** 06 MCAL 外设与硬件\n18 题
+*** MCAL 分层 / CDD
+*** ADC / PWM / SPI / Wdg
+*** GTM / DMA / 时钟
+*** 硬件常识
+** 07 调试工具与开放问题\n16 题
+*** TRACE32 / CANoe / CAPL
+*** 复位 / Trap / busoff 排障
+*** STAR 项目叙事
+*** 反问环节
+-- 01 C 语言与嵌入式基础\n20 题
+--- 指针 / const / static
+--- volatile / 原子性
+--- 对齐 / 大小端 / 五大区
+--- ISR 禁忌
+-- 02 汽车网络 CAN 与 LIN\n20 题
+--- 帧格式 / 仲裁 / 位时序
+--- 错误帧 / busoff
+--- CAN-FD / CanTp / NM
+--- LIN 调度与 checksum
+-- 04 AUTOSAR 架构与 BSW\n18 题
+--- 分层 / RTE / 端口
+--- Com-PduR-CanIf
+--- EcuM / BswM / SchM
+--- ARXML / 多核
+-- 05 操作系统与 RTOS\n18 题
+--- 调度 / 上下文切换
+--- 信号量 / 互斥锁
+--- 优先级反转
+--- OSEK / AUTOSAR OS
+@endmindmap

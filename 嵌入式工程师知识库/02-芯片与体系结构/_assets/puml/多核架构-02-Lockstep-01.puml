@@ -1,0 +1,17 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 锁步比对失败的安全链路（工程视角）
+
+participant "锁步对" as L <<blue>>
+participant "SMU" as S <<red>>
+participant "安全状态\n（复位/引脚）" as F <<orange>>
+
+L -> S : 输出比对不一致\n（或内部故障检出）
+S -> S : 按报警配置分级判定
+alt 可恢复（依配置）
+  S -> L : 报警中断（软件处置窗口）
+else 不可恢复/超时
+  S -> F : 请求安全状态（复位等）
+  F --> L : 芯片复位\n（复位原因留痕）
+end
+@enduml

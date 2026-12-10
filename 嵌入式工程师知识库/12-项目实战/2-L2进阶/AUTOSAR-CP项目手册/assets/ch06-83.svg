@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1360" viewBox="0 0 1700 1360" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444444"/></marker></defs>
+<rect x="0" y="0" width="1700" height="1360" fill="#FFFFFF"/>
+<text x="850" y="40" text-anchor="middle" font-size="27.2" fill="#1F3A5F" font-weight="bold">CanNm PN 过滤算法（收到 NM 报文后）</text>
+<text x="850" y="78" text-anchor="middle" font-size="20.4" fill="#666666">PNI 位 → 按 Offset/Length 取 Pn Info → 与 FilterMaskBytes 逐字节位与——任一非 0 才与本节点相关</text>
+<text x="430" y="130" text-anchor="start" font-size="18.1" fill="#2F4B6E" font-weight="bold">收到一帧 NM 报文（示例）</text>
+<rect x="60" y="150" width="180" height="90" rx="0" fill="#F7F9FC" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="150" y="190" text-anchor="middle" font-size="15.9" fill="#4D4D4D">Byte0</text>
+<text x="150" y="220" text-anchor="middle" font-size="17.0" fill="#2F4B6E">NID=0x09</text>
+<rect x="250" y="150" width="150" height="90" rx="0" fill="#FFF4E5" stroke="#B3541E" stroke-width="1.4"/>
+<text x="325" y="190" text-anchor="middle" font-size="15.9" fill="#4D4D4D">Byte1</text>
+<text x="325" y="220" text-anchor="middle" font-size="17.0" fill="#8A4E1C" font-weight="bold">CBV=0x40</text>
+<rect x="410" y="150" width="150" height="90" rx="0" fill="#F7F9FC" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="485" y="190" text-anchor="middle" font-size="15.9" fill="#4D4D4D">Byte2</text>
+<text x="485" y="220" text-anchor="middle" font-size="17.0" fill="#2F4B6E">0xFF</text>
+<rect x="570" y="150" width="150" height="90" rx="0" fill="#F7F9FC" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="645" y="190" text-anchor="middle" font-size="15.9" fill="#4D4D4D">Byte3</text>
+<text x="645" y="220" text-anchor="middle" font-size="17.0" fill="#2F4B6E">0xFF</text>
+<rect x="730" y="150" width="190" height="90" rx="0" fill="#FFF4E5" stroke="#B3541E" stroke-width="1.4"/>
+<text x="825" y="190" text-anchor="middle" font-size="15.9" fill="#4D4D4D">Byte4</text>
+<text x="825" y="220" text-anchor="middle" font-size="17.0" fill="#8A4E1C" font-weight="bold">Pn Info</text>
+<rect x="930" y="150" width="190" height="90" rx="0" fill="#FFF4E5" stroke="#B3541E" stroke-width="1.4"/>
+<text x="1025" y="190" text-anchor="middle" font-size="15.9" fill="#4D4D4D">Byte5</text>
+<text x="1025" y="220" text-anchor="middle" font-size="17.0" fill="#8A4E1C" font-weight="bold">Pn Info</text>
+<rect x="1130" y="150" width="150" height="90" rx="0" fill="#F7F9FC" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="1205" y="190" text-anchor="middle" font-size="15.9" fill="#4D4D4D">Byte6</text>
+<text x="1205" y="220" text-anchor="middle" font-size="17.0" fill="#2F4B6E">0xFF</text>
+<rect x="1290" y="150" width="150" height="90" rx="0" fill="#F7F9FC" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="1365" y="190" text-anchor="middle" font-size="15.9" fill="#4D4D4D">Byte7</text>
+<text x="1365" y="220" text-anchor="middle" font-size="17.0" fill="#2F4B6E">0xFF</text>
+<line x1="850" y1="240" x2="850" y2="300" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<rect x="430" y="300" width="640" height="130" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="750" y="355" text-anchor="middle" font-size="20.4" fill="#2F4B6E" font-weight="bold">判定①：CBV 的 PNI 位 = 1？</text>
+<text x="750" y="384" text-anchor="middle" font-size="18.1" fill="#2F4B6E">PNI=0 → 不携带 PN 请求信息，不做 PN 过滤（按普通 NM 报文处理）</text>
+<line x1="850" y1="430" x2="850" y2="486" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<text x="895" y="465" text-anchor="middle" font-size="18.1" fill="#3F6F35" font-weight="bold">是</text>
+<rect x="430" y="486" width="640" height="130" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="750" y="541" text-anchor="middle" font-size="20.4" fill="#2F4B6E" font-weight="bold">判定②：提取 Pn Info 字节</text>
+<text x="750" y="570" text-anchor="middle" font-size="18.1" fill="#2F4B6E">按 Offset=4 / Length=2 取出 Byte4~Byte5 → 0x12 0x8E</text>
+<line x1="850" y1="616" x2="850" y2="672" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<rect x="240" y="672" width="1020" height="180" rx="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+<text x="750" y="739" text-anchor="middle" font-size="20.4" fill="#5B3E96" font-weight="bold">判定③：与 CanNmPnFilterMaskByteValue 逐字节位与</text>
+<text x="750" y="768" text-anchor="middle" font-size="18.1" fill="#5B3E96">MaskByte0=0x01：0x12 &amp; 0x01 = 0x00</text>
+<text x="750" y="795" text-anchor="middle" font-size="18.1" fill="#5B3E96">MaskByte1=0x97：0x8E &amp; 0x97 = 0x86</text>
+<line x1="850" y1="852" x2="850" y2="908" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<rect x="430" y="908" width="640" height="130" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="750" y="963" text-anchor="middle" font-size="20.4" fill="#2F4B6E" font-weight="bold">判定④：任一字节结果 ≠ 0？</text>
+<text x="750" y="992" text-anchor="middle" font-size="18.1" fill="#2F4B6E">（0x86 ≠ 0——本帧与本节点相关）</text>
+<polyline points="430,973 350,973 350,1100" fill="none" stroke="#3F6F35" stroke-width="2.8" marker-end="url(#arrow)"/>
+<text x="240" y="950" text-anchor="middle" font-size="18.1" fill="#3F6F35" font-weight="bold">是：与本节点相关</text>
+<polyline points="1070,973 1350,973 1350,1100" fill="none" stroke="#A12F2B" stroke-width="2.8" marker-end="url(#arrow)"/>
+<text x="1210" y="950" text-anchor="middle" font-size="18.1" fill="#A12F2B" font-weight="bold">否：全部为 0</text>
+<rect x="150" y="1100" width="480" height="150" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="390" y="1152" text-anchor="middle" font-size="20.4" fill="#3F6F35" font-weight="bold">接收 / 唤醒</text>
+<text x="390" y="1181" text-anchor="middle" font-size="18.1" fill="#3F6F35">报文与本节点相关：正常接收</text>
+<text x="390" y="1208" text-anchor="middle" font-size="18.1" fill="#3F6F35">节点在睡则按 PN 信息唤醒</text>
+<rect x="1080" y="1100" width="480" height="150" rx="8" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.4"/>
+<text x="1320" y="1152" text-anchor="middle" font-size="20.4" fill="#A12F2B" font-weight="bold">丢弃（不唤醒）</text>
+<text x="1320" y="1181" text-anchor="middle" font-size="18.1" fill="#A12F2B">报文与本节点无关：CanNm 直接丢弃</text>
+<text x="1320" y="1208" text-anchor="middle" font-size="18.1" fill="#A12F2B">睡着的节点不会被这帧吵醒</text>
+</svg>

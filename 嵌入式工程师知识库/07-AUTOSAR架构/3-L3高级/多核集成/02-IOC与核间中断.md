@@ -7,7 +7,7 @@
 
 > - 人话直觉：核 A 给核 B 送东西——IOC 是放门口的储物柜（B 有空自己取），核间中断是按门铃（"东西到了，现在来拿"）；只放柜不按铃，B 可能很久才发现。
 > - 本篇解决：两机制的分工对比、AURIX/S32K 平台的中断落地、典型组合模式。
-> - 赶时间记住：①IOC=被动数据通道（轮询语义），核间中断=主动事件通知（微秒级）；②"IOC 传数据+中断做信号量"是黄金组合；③OS 的跨核 ActivateTask/SetEvent 底层就是核间中断。
+> - 赶时间记住：①IOC=跨核数据通道（支持被动轮询，也可配 `OsIocReceiverPullCB` 回调通知），核间中断=主动事件通知（微秒级）；②"IOC 传数据+中断做门铃"是黄金组合；③OS 的跨核 ActivateTask/SetEvent 底层就是核间中断。
 
 ## 原理
 
@@ -16,8 +16,8 @@
 | 维度 | IOC（Inter-OS-App Communicator） | 核间中断（Cross-Core Interrupt） |
 |---|---|---|
 | 本质 | OS 提供的数据通道（缓冲+互斥） | 硬件中断信号跨核投递 |
-| 语义 | 被动：读方轮询/周期取数 | 主动：对方核立刻被打断执行 ISR |
-| 时延 | 取决于读方周期（毫秒级常见） | 微秒级（中断响应） |
+| 语义 | 默认被动轮询（`IocRead`/`IocReceive`），也支持配置接收回调 `OsIocReceiverPullCB` 主动通知 | 主动：对方核立刻被打断执行 ISR |
+| 时延 | 轮询下取决于读方周期（配接收回调+核间中断可达微秒级） | 微秒级（中断响应） |
 | 载荷 | 数据（结构体/信号） | 几乎无载荷（就是个"铃"），数据另行取 |
 | 典型用途 | 状态量/周期数据搬运 | 事件通知、跨核任务激活、握手 |
 | 用它传什么 | 数据本体 | "有事发生"的信号 |
@@ -26,11 +26,11 @@
 
 ### AURIX（TC377）核间中断机制：中断路由器
 
-TC377 没有核间直连中断线，靠**中断路由器（Interrupt Router，IR）+ 服务请求节点（SRC）**：某核写对方核的 SRC 寄存器触发服务请求，IR 按配置把请求路由到目标核的中断服务——这就是 AURIX 的"核间门铃"。OS 的跨核 `ActivateTask`/`SetEvent`、SpinLock 实现里的让渡通知，底层都经 IR 投递。SRC/IR 寄存器与中断机制详见 [Trap与中断机制](../../../02-芯片与体系结构/3-L3高级/TriCore架构/03-Trap与中断机制.md)。
+TC377 没有核间直连中断线，靠**中断路由器（Interrupt Router，IR）+ 通用服务请求节点 `GPSR`（`SRC_GPSRxy`）**：某核写 `SRC_GPSRxy` 寄存器（配置 `TOS` 指定目标核并置位 `SETR=1`）触发服务请求，IR 按配置把请求路由到目标核的中断服务——这就是 AURIX 的"核间门铃"。OS 的跨核 `ActivateTask`/`SetEvent`、SpinLock 实现里的让渡通知，底层都经 IR 投递。SRC/IR 寄存器与中断机制详见 [Trap与中断机制](../../../02-芯片与体系结构/3-L3高级/TriCore架构/03-Trap与中断机制.md)。
 
 ### S32K 侧一句话
 
-S32K3 双核（锁步对+可能的 HSM 内核）平台的核间通知走芯片的核间通信外设（如 MU/INTC 类模块产生的核间中断），AUTOSAR OS 同样在其上实现跨核 ActivateTask——机制思想与 AURIX 一致：写寄存器、触发对方核中断。
+S32K3 多逻辑核型号（如 S32K324 双独立 Cortex-M7 核、S32K358/388 三/四核；注：单个锁步对如 S32K344 对外仅算 1 个逻辑核）的 CPU 间中断走 **MSCM（Miscellaneous System Control Module）的 `IRCPnIGRm` 寄存器 → 目标核 NVIC**（而 **MU** 专用于 Host CPU 与 **HSE** 安全核通信，非 CPU-to-CPU 核间中断），AUTOSAR OS 同样在其上实现跨核 ActivateTask——机制思想与 AURIX 一致：写寄存器、触发对方核中断。
 
 ### OS 视角：你通常不直接碰中断
 
@@ -44,25 +44,7 @@ AUTOSAR OS 把核间中断包装成 API（不必手写 ISR）：
 
 ### 典型组合模式：IOC 传数据 + 核间中断做信号量
 
-```plantuml
-@startuml
-title 黄金组合：核0 算完数据立刻通知核1 处理
-skinparam defaultFontName "Microsoft YaHei"
-participant "核0\n(通讯栈收数)" as C0
-participant "共享缓冲\n(IOC 通道)" as BUF
-participant "核1\n(算法 Task)" as C1
-C0 -> BUF : IocSend(载荷)  ① 数据入柜
-C0 -> C1 : 跨核 ActivateTask\n(内核间中断)  ② 按铃
-C1 -> C1 : 中断投递→Task 就绪→被调度
-C1 -> BUF : IocReceive()  ③ 取货
-BUF --> C1 : 载荷（last-is-best/队列）
-note over C0,C1
-  只做①：核1 下个周期才发现——慢
-  只做②：ISR 里裸拿共享数据——竞态
-  ①+②：数据有柜（互斥靠 IOC）、事件有铃（时延靠中断）
-end note
-@enduml
-```
+![黄金组合：核 0 算完数据立刻通知核 1 处理](../../_assets/svg/多核集成-02-IOC与核间中断-01.svg)
 
 这套组合在 SWC 层由 RTE 自动生成（跨核 S/R + 事件映射），BSW/CDD 层需自己按此模式拼装（IOC 语义详见 [03-IOC](../RTE/03-IOC.md)）。
 
@@ -85,8 +67,8 @@ ISR 跨核直接写对方核的变量：数据撕裂（读写不同步）、缓�
 ## 配置层/工程关联
 
 - IOC 通道配置（IocGroup：数据、队列深度、收发 OS-Application）与 SWC 跨核端口自动生成——见 [03-IOC](../RTE/03-IOC.md)；
-- 跨核 ActivateTask 无需特殊配置（OS 多核支持自带），但**目标 Task 必须在目标核**——配错核激活返回错误；
-- 手写门铃（CDD 场景）：AURIX 上配 SRC 归属与服务优先级（中断系统见 [Trap与中断机制](../../../02-芯片与体系结构/3-L3高级/TriCore架构/03-Trap与中断机制.md)），S32K 上配 MU/INTC 触发源；
+- 跨核 `ActivateTask(TaskID)` 无需额外核号参数（API 仅传 `TaskID`，OS 按配置期静态核映射自动路由）；跨核激活须为目标 Task 配置 **`OsTaskAccessingApplication`** 跨应用访问授权（缺权限返回 **`E_OS_ACCESS`**），且目标核须已启动 AUTOSAR OS（否则返回 **`E_OS_CORE`**）；
+- 手写门铃（CDD 场景）：AURIX 上配 IR 的 `GPSR` 服务请求节点（`SRC_GPSRxy` 的 `TOS`/`SETR` 位，中断系统见 [Trap与中断机制](../../../02-芯片与体系结构/3-L3高级/TriCore架构/03-Trap与中断机制.md)），S32K3 上配 MSCM `IRCPnIGRm` 触发源（Host↔HSE 才用 MU）；
 - 中断优先级纪律：门铃 ISR 越短越好（置标志/激活任务即走），重活留给 Task；
 - 共享缓冲的内存屏障：核间时序敏感的标志位读写要屏障护体（见 [读写时序与屏障](../../../01-编程语言/2-L2进阶/寄存器编程/04-读写时序与屏障.md)）。
 
@@ -102,11 +84,11 @@ ISR 跨核直接写对方核的变量：数据撕裂（读写不同步）、缓�
 ## 面试高频题
 
 1. IOC 和核间中断各自的定位？为什么常组合使用？
-   答：IOC 是被动数据通道（缓冲+互斥，读方轮询取件，毫秒级），核间中断是主动事件通知（微秒级打断对方核，几乎不带载荷）。只用 IOC，事件可能躺一个周期才被发现；只用中断，ISR 里裸拿共享数据有撕裂/竞态。黄金组合：IOC 传载荷+跨核 ActivateTask/SetEvent 按铃——数据有柜、事件有铃，事件通道与数据通道解耦。
+   答：IOC 是 OS 数据通道（缓冲+互斥，默认读方轮询取件，也支持配 `OsIocReceiverPullCB` 接收回调通知），核间中断是主动事件通知（微秒级打断对方核，几乎不带载荷）。只用纯轮询 IOC，事件可能躺一个周期才被发现；只用中断，ISR 里裸拿共享数据有撕裂/竞态。黄金组合：IOC 传载荷+跨核 ActivateTask/SetEvent 按铃——数据有柜、事件有铃，事件通道与数据通道解耦。
 2. AURIX 上核间中断如何实现？（中断路由器/SRC）
-   答：TC377 无核间直连中断线，走中断路由器（IR）+ 服务请求节点（SRC）：某核写对方核的 SRC 寄存器触发服务请求，IR 按配置把请求路由到目标核的中断服务。OS 的跨核 ActivateTask/SetEvent 与 SpinLock 让渡通知，底层都经 IR 投递；S32K3 侧思想一致（MU/INTC 类外设写寄存器触发对方核中断）。
+   答：TC377 无核间直连中断线，走中断路由器（IR）+ `GPSR` 服务请求节点（`SRC_GPSRxy`）：某核写 `SRC_GPSRxy`（设 `TOS` 为目标核并置 `SETR=1`）触发服务请求，IR 按配置把请求路由到目标核的中断服务。OS 的跨核 ActivateTask/SetEvent 与 SpinLock 让渡通知，底层都经 IR 投递；S32K3 多逻辑核侧思想一致（写 MSCM `IRCPnIGRm` 触发目标核 NVIC 中断；注：S32K3 锁步对仅算单逻辑核，MU 专用于 Host↔HSE 通信）。
 3. AUTOSAR OS 里哪些 API 底层用了核间中断？跨核 ActivateTask 的语义边界？
-   答：跨核 ActivateTask、SetEvent（及部分实现的 SpinLock 让渡通知）底层都是核间中断投递。语义边界：跨核激活只表示"请求已受理并投递到目标核排队"，不是"对方已执行"——它是异步的，紧跟其后读对方写的数据会读到旧值；且目标 Task 必须真的在目标核，配错核激活直接返回错误。
+   答：跨核 ActivateTask、SetEvent（及部分实现的 SpinLock 让渡通知）底层都是核间中断投递。语义边界：跨核激活只表示"请求已受理并投递到目标核排队"，不是"对方已执行"——它是异步的，紧跟其后读对方写的数据会读到旧值；`ActivateTask(TaskID)` 无 CoreID 参数，由 OS 按静态配置路由至目标核，须为目标 Task 配置 `OsTaskAccessingApplication` 跨应用授权（否则返 `E_OS_ACCESS`）且目标核已启动（否则返 `E_OS_CORE`）。
 4. 核间事件通知的端到端延迟由哪些因素决定？如何优化？
    答：三段之和：IOC 写入（微秒级）+ 中断投递（微秒级）+ 目标核调度延迟（取决于目标核负载与 Task 优先级）——大头几乎总在目标核调度。优化：提被通知 Task 的优先级（铃按了要有人接）；ISR 只置标志+激活任务；批量/合并高频通知防中断风暴；量法用三段时间戳 trace（发送 Task、ISR 进入、目标 Task 首行）；超高频场景先回到"该不该同核"的架构问题。
 

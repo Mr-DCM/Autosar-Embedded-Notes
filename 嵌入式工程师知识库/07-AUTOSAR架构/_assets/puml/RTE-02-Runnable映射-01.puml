@@ -1,0 +1,16 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title RteEvent 到 OS 激活的落地链（周期事件为例）
+participant "调度表 / Alarm\n（Os 配置）" as OS <<orange>>
+participant "Os Task\nTaskEt_10ms（核 0）" as TASK <<green>>
+participant "RTE 生成层\nRte.c / Rte_<Swc>.h" as RTE <<blue>>
+participant "用户 Runnable\nRE_Cyclic10ms" as RUN <<purple>>
+OS -> TASK : 到点 SetEvent / ActivateTask
+TASK -> RTE : 进入 Task 体（生成代码）
+RTE -> RTE : 生成的事件检查 / 包装
+RTE -> RUN : Runnable_RE_Cyclic10ms()
+RUN -> RUN : Rte_Read → 算法 → Rte_Write
+RUN --> RTE : 返回
+RTE --> TASK : Task 体结束，等下次激活
+note over RTE : L2 篇（SchM/02）从 SchM 视角讲同一链路\n本篇强调：RteEvent 是映射的「锚点」——\n没有事件的 Runnable 映射器直接报错
+@enduml

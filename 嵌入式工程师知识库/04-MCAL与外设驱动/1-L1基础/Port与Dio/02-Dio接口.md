@@ -37,30 +37,10 @@
 
 ### 4. 两个运行期真相：读的是输入寄存器；翻转是原子的
 
-- **Dio_ReadChannel 读的是引脚实际电平**（TC377 `Pn_IN` / S32K `PDIR`），不是你写进输出锁存的值——开漏脚、复用脚、被负载拉低的脚，读回值 ≠ 写入值。这是排查"写了 1 读出 0"的第一直觉。
-- **Dio_FlipChannel 在两平台都落在原子翻转寄存器上**（TC377 `OMR` / S32K `PTOR`），单脚翻转不需要临界区；但 `Dio_WritePort` 这类整组读改写不是处处原子，并发写同一端口要靠调用方互斥（漏泄问题详见 [02-抽象与移植性](../驱动分层思想/02-抽象与移植性.md)）。
+- **Dio_ReadChannel 读的是引脚实际电平**（TC377 `Pn_IN` / S32K1xx `PDIR` / S32K3xx SIUL2 `GPDI`，注：S32K3 需配 `MSCR.IBE = 1` 才能回读输出引脚电平），不是你写进输出锁存的值——开漏脚、复用脚、被负载拉低的脚，读回值 ≠ 写入值。这是排查"写了 1 读出 0"的第一直觉。
+- **Dio_FlipChannel 在 TC377 / S32K1 上均落在原子操作寄存器上**（TC377 `Pn_OMR` 同时置位 `PSx=1` 与 `PCLx=1` / S32K1 `PTOR`；S32K3 SIUL2 无独立 `PTOR`，经 `GPDO`/`MPGPDO` 实现），单脚翻转在支持硬件原子改写的平台上不需要临界区；但 `Dio_WritePort` 这类整组读改写不是处处原子，并发写同一端口要靠调用方互斥（漏泄问题详见 [02-抽象与移植性](../驱动分层思想/02-抽象与移植性.md)）。
 
-```plantuml
-@startuml
-title Dio 一次翻转调用的落地路径（两平台同为原子）
-skinparam defaultFontName "Microsoft YaHei"
-participant "应用/IoHwAb" as APP
-participant "Dio 模块\n(MCAL)" as DIO
-participant "TC377 IO 寄存器" as TC
-participant "S32K IO 寄存器" as SK
-
-APP -> DIO : Dio_FlipChannel(LED0)
-DIO -> DIO : 查生成映射表: LED0 → P10.4 / PTA3
-alt TC377 实现
-  DIO -> TC : 写 P10_OMR：翻转位段置位\n(一条写完成，原子)
-  note right of TC : OMR 高半字=置位/清零\n另有翻转语义位段
-else S32K 实现
-  DIO -> SK : 写 PTOR：对应位写 1 即翻转\n(一条写完成，原子)
-end
-DIO --> APP : 返回
-note over APP,SK : 单通道置/清/翻两平台均可原子；\n整组读写(WritePort)并发时仍需调用方加锁
-@enduml
-```
+![Dio 一次翻转调用的落地路径](../../_assets/svg/Port与Dio-02-Dio接口-01.svg)
 
 ## 接口与配置详解
 
@@ -70,7 +50,7 @@ note over APP,SK : 单通道置/清/翻两平台均可原子；\n整组读写(Wr
 |---|---|---|
 | `Dio_WriteChannel` | (ChannelId, Level)→void | 写单脚电平；电平≠"开"（有效电平翻译放 IoHwAb） |
 | `Dio_ReadChannel` | (ChannelId)→Level | 读**引脚实际电平**（输入寄存器），非输出锁存 |
-| `Dio_FlipChannel` | (ChannelId)→Level（翻转后） | 原子翻转（OMR/PTOR），返回新电平 |
+| `Dio_FlipChannel` | (ChannelId)→Level（翻转后） | 原子翻转（TC377 `OMR` / S32K1 `PTOR`），返回新电平 |
 | `Dio_WritePort` | (PortId, Level)→void | 整端口写；并发写同端口需互斥 |
 | `Dio_ReadPort` | (PortId)→Level | 整端口快照读 |
 | `Dio_WriteChannelGroup` | (*ChannelGroupIdPtr, Level)→void | 只写组内位（按 mask），组须为连续位段 |
@@ -83,8 +63,8 @@ note over APP,SK : 单通道置/清/翻两平台均可原子；\n整组读写(Wr
 
 | 维度 | TC377 | S32K |
 |---|---|---|
-| 输出寄存器 | `P10_OMR`（一条写含置位/清零位段） | `PDOR` + 专用 `PSOR/PCOR/PTOR`（置/清/翻） |
-| 输入寄存器 | `P10_IN` | `PDIR` |
+| 输出寄存器 | `P10_OMR`（低 16 位 `PSx` 置位、高 16 位 `PCLx` 清零；同位同置 1 原子翻转） | S32K1xx：`PDOR` + 专用 `PSOR/PCOR/PTOR`；S32K3xx：SIUL2 `GPDO/MPGPDO`（无 `PSOR/PCOR/PTOR`） |
+| 输入寄存器 | `P10_IN` | S32K1xx：`PDIR`；S32K3xx：SIUL2 `GPDI`（回读输出引脚需配置 `MSCR.IBE = 1`） |
 | Dio API | SWS 标准（上表全部同名同参） | 同左 |
 | 通道宏 | `DioConf_DioChannel_LED0`（tresos 生成） | 同左（生成规则一致） |
 | ChannelGroup 限制 | 连续位段（offset+mask），宽度按实现 | 同左，宽度上限查各自驱动包 |
@@ -117,8 +97,8 @@ void App_KeyAndLeds(void)
         debounce = 0u;
     }
 
-    /* Group：只写组内 4 位，其余脚不受影响 */
-    Dio_WriteChannelGroup(&DioConf_DioChannelGroup_SEG, (Dio_PortLevelType)0x05u);
+    /* Group：只写组内 4 位，其余脚不受影响；DioConf_DioChannelGroup_* 本身已是 const Dio_ChannelGroupType * 指针宏，勿再取 & */
+    Dio_WriteChannelGroup(DioConf_DioChannelGroup_SEG, (Dio_PortLevelType)0x05u);
 }
 ```
 
@@ -140,7 +120,7 @@ void App_KeyAndLeds(void)
 答：Channel 是单脚逻辑名（最常用）；Port 是整个端口整组读写（并行输出/快照，但耦合全部位）；Group 是端口内连续几位（offset+mask，段选类场景）。粒度与耦合之间的折中，按"要动几个脚"选。
 
 **Q3：Dio_FlipChannel 是原子的吗？为什么要在意？**
-答：在 TC377/S32K 上都落到原子翻转寄存器（OMR/PTOR），一条写完成，无需关中断。在意的原因：若实现退化成"读-改-写"，ISR 与任务并发翻转会丢动作——这是典型的抽象漏泄点，标准没承诺原子性，靠的是平台实现。
+答：在 TC377（`Pn_OMR` 同时置位 `PSx` 与 `PCLx`）与 S32K1（`PTOR`）上都落到单次硬件写指令，无需关中断；而在 S32K3 SIUL2（无独立 `PTOR`）或无原子寄存器的平台上若退化成"读-改-写"，ISR 与任务并发翻转会丢动作（需依赖驱动内部临界区保护）——这是典型的抽象漏泄点，SWS 没承诺底层硬件原子性，靠的是平台实现。
 
 **Q4：为什么写了 STD_HIGH 读回来却是 STD_LOW？**
 答：Dio_ReadChannel 读的是引脚实际电平（输入寄存器），不是输出锁存：开漏脚没上拉读回 0、脚被复用给外设、负载把电平拉塌都会如此。排查看电路与复用状态，而不是怀疑 Dio。
@@ -155,4 +135,4 @@ void App_KeyAndLeds(void)
 
 ---
 
-维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图用 PlantUML 内嵌正文，规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。
+维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图统一以静态 SVG 存于本区 `_assets/svg/`（PlantUML 源码存 `_assets/puml/`），规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。

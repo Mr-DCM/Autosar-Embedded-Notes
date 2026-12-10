@@ -1,0 +1,22 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title BswM_MainFunction：一轮 DEFERRED 规则评估
+start
+:BswM_MainFunction 被周期调度;
+:读取各 ModeRequestPort 已缓存的模式值\n(由各源经 CurrentState / RequestMode 推入);
+repeat
+  :取下一条 DEFERRED 规则;
+  :评估 LogicalExpression\n(引用的各 ModeCondition);
+  if (触发条件满足?\n如结果变化或 CONDITION 策略) then (是)
+    if (配了对应分支 ActionList?) then (是)
+      :执行 ActionList\n(逐条 Action，可含排他区请求);
+    else (否)
+      :无对应 ActionList，跳过执行;
+    endif
+    :更新规则历史结果;
+  else (否)
+    :条件未满足，保持现状;
+  endif
+repeat while (还有未评估规则?) is (是) not (否)
+stop
+@enduml

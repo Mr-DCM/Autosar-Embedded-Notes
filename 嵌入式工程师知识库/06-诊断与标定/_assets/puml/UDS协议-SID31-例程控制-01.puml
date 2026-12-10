@@ -1,0 +1,24 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 0x31 例程控制三步模型（start / requestResult / stop）
+autonumber
+participant "诊断仪" as TESTER <<blue>>
+participant "Dcm" as DCM <<green>>
+participant "例程实现\n(SWC/Bootloader)" as APP <<orange>>
+
+TESTER -> DCM : 31 01 02 03（start：RID 0203 + 输入参数）
+DCM -> APP : 启动例程，带参数
+APP --> DCM : 已受理
+DCM --> TESTER : 71 01 02 03 <routineStatus+初始结果>
+note over APP : 异步执行中（长例程）...
+TESTER -> DCM : 31 03 02 03（requestResult：查结果）
+DCM -> APP : 取执行结果
+APP --> DCM : 结果数据（如自检码/校验值）
+DCM --> TESTER : 71 03 02 03 <结果>
+note right of TESTER
+  长例程执行期间
+  可轮询 31 03，或按 OEM 用 0x78 等待
+end note
+TESTER -> DCM : 31 02 02 03（stop：可选中止）
+DCM --> TESTER : 71 02 02 03
+@enduml

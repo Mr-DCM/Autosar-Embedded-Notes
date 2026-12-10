@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="980" viewBox="0 0 1500 980" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#5A6B84"/></marker></defs>
+<rect x="0" y="0" width="1500" height="980" fill="#FFFFFF"/>
+<text x="750" y="28" text-anchor="middle" font-size="24" font-weight="bold" fill="#1F3A5F">BSW 模块地图（按功能域聚类）</text>
+<rect x="60" y="70" width="620" height="900" rx="10" fill="#FDF6EE" stroke="#E8A066" stroke-width="1.5"/>
+<text x="76" y="96" font-size="18" font-weight="bold" fill="#B3541E">【通信域】</text>
+<rect x="85" y="122" width="280" height="76" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+<text x="225" y="151" text-anchor="middle" font-size="18" font-weight="bold" fill="#B3541E">Can</text>
+<text x="225" y="180" text-anchor="middle" font-size="16" fill="#7A4A22">MCAL 驱动 · HRH 硬件滤波</text>
+<rect x="375" y="122" width="280" height="76" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+<text x="515" y="151" text-anchor="middle" font-size="18" font-weight="bold" fill="#B3541E">CanIf</text>
+<text x="515" y="180" text-anchor="middle" font-size="16" fill="#7A4A22">统一收发 · 软件滤波</text>
+<rect x="85" y="212" width="280" height="76" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+<text x="225" y="241" text-anchor="middle" font-size="18" font-weight="bold" fill="#B3541E">CanTp</text>
+<text x="225" y="270" text-anchor="middle" font-size="16" fill="#7A4A22">多帧传输 FF / FC / CF</text>
+<rect x="375" y="212" width="280" height="76" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+<text x="515" y="241" text-anchor="middle" font-size="18" font-weight="bold" fill="#B3541E">CanNm</text>
+<text x="515" y="270" text-anchor="middle" font-size="16" fill="#7A4A22">网络管理 · 协同睡眠</text>
+<rect x="85" y="302" width="280" height="76" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+<text x="225" y="331" text-anchor="middle" font-size="18" font-weight="bold" fill="#B3541E">CanSM</text>
+<text x="225" y="360" text-anchor="middle" font-size="16" fill="#7A4A22">总线状态 · BusOff 恢复</text>
+<rect x="375" y="302" width="280" height="76" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+<text x="515" y="331" text-anchor="middle" font-size="18" font-weight="bold" fill="#B3541E">CanTrcv</text>
+<text x="515" y="360" text-anchor="middle" font-size="16" fill="#7A4A22">收发器模式控制</text>
+<rect x="85" y="392" width="280" height="76" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+<text x="225" y="421" text-anchor="middle" font-size="18" font-weight="bold" fill="#B3541E">Com</text>
+<text x="225" y="450" text-anchor="middle" font-size="13" fill="#7A4A22">信号打包 · 周期/事件发送 · 超时监控</text>
+<rect x="375" y="392" width="280" height="76" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+<text x="515" y="421" text-anchor="middle" font-size="18" font-weight="bold" fill="#B3541E">PduR</text>
+<text x="515" y="450" text-anchor="middle" font-size="16" fill="#7A4A22">PDU 静态路由枢纽 · 四类路径</text>
+<rect x="85" y="482" width="280" height="76" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+<text x="225" y="511" text-anchor="middle" font-size="18" font-weight="bold" fill="#B3541E">ComM</text>
+<text x="225" y="540" text-anchor="middle" font-size="16" fill="#7A4A22">通信请求统一管理</text>
+<text x="85" y="950" text-anchor="start" font-size="16" fill="#7A4A22">NM 报文不参与网关路由——CanNm 自治收发，收到他节点 NM 报文仅提取信息</text>
+<rect x="700" y="70" width="420" height="530" rx="10" fill="#F2F8EC" stroke="#A3C293" stroke-width="1.5"/>
+<text x="716" y="96" font-size="18" font-weight="bold" fill="#3F6F35">【系统域】</text>
+<rect x="720" y="118" width="380" height="70" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+<text x="910" y="144" text-anchor="middle" font-size="18" font-weight="bold" fill="#3F6F35">EcuM</text>
+<text x="910" y="173" text-anchor="middle" font-size="16" fill="#4A6B3F">ECU 状态 · 上电序列 / 睡眠唤醒决策</text>
+<rect x="720" y="198" width="380" height="70" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+<text x="910" y="224" text-anchor="middle" font-size="18" font-weight="bold" fill="#3F6F35">BswM</text>
+<text x="910" y="253" text-anchor="middle" font-size="16" fill="#4A6B3F">BSW 模式管理 · 规则引擎</text>
+<rect x="720" y="278" width="380" height="70" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+<text x="910" y="304" text-anchor="middle" font-size="18" font-weight="bold" fill="#3F6F35">Os</text>
+<text x="910" y="333" text-anchor="middle" font-size="16" fill="#4A6B3F">任务调度 / 中断 / 计数器</text>
+<rect x="720" y="358" width="380" height="70" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+<text x="910" y="384" text-anchor="middle" font-size="18" font-weight="bold" fill="#3F6F35">WdgM</text>
+<text x="910" y="413" text-anchor="middle" font-size="16" fill="#4A6B3F">Alive / Deadline / Flow 三监督</text>
+<rect x="720" y="438" width="380" height="70" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+<text x="910" y="464" text-anchor="middle" font-size="18" font-weight="bold" fill="#3F6F35">WdgIf</text>
+<text x="910" y="493" text-anchor="middle" font-size="16" fill="#4A6B3F">看门狗驱动抽象</text>
+<rect x="720" y="518" width="380" height="70" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+<text x="910" y="544" text-anchor="middle" font-size="18" font-weight="bold" fill="#3F6F35">Det</text>
+<text x="910" y="573" text-anchor="middle" font-size="16" fill="#4A6B3F">开发错误追踪（联调利器）</text>
+<rect x="1140" y="70" width="320" height="300" rx="10" fill="#EDF6EA" stroke="#8FBB80" stroke-width="1.5"/>
+<text x="1156" y="96" font-size="18" font-weight="bold" fill="#3F6F35">【诊断域】</text>
+<rect x="1160" y="116" width="272" height="72" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+<text x="1296" y="143" text-anchor="middle" font-size="18" font-weight="bold" fill="#3F6F35">Dcm</text>
+<text x="1296" y="172" text-anchor="middle" font-size="13" fill="#4A6B3F">UDS 服务调度（0x10/0x27/0x22…）</text>
+<rect x="1160" y="200" width="272" height="72" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+<text x="1296" y="227" text-anchor="middle" font-size="18" font-weight="bold" fill="#3F6F35">Dem</text>
+<text x="1296" y="256" text-anchor="middle" font-size="16" fill="#4A6B3F">DTC 记录 / 快照 / 老化</text>
+<rect x="1160" y="284" width="272" height="72" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+<text x="1296" y="311" text-anchor="middle" font-size="18" font-weight="bold" fill="#3F6F35">FiM</text>
+<text x="1296" y="340" text-anchor="middle" font-size="16" fill="#4A6B3F">故障时功能抑制</text>
+<rect x="1140" y="390" width="320" height="260" rx="10" fill="#F6F3FB" stroke="#A795CE" stroke-width="1.5"/>
+<text x="1156" y="416" font-size="18" font-weight="bold" fill="#5B3E96">【存储域】</text>
+<rect x="1160" y="436" width="272" height="76" rx="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+<text x="1296" y="465" text-anchor="middle" font-size="18" font-weight="bold" fill="#5B3E96">NvM</text>
+<text x="1296" y="494" text-anchor="middle" font-size="15" fill="#52416E">块管理 · CRC 校验 / 上下电同步</text>
+<rect x="1160" y="532" width="272" height="76" rx="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+<text x="1296" y="561" text-anchor="middle" font-size="18" font-weight="bold" fill="#5B3E96">MemIf / Fee</text>
+<text x="1296" y="590" text-anchor="middle" font-size="14" fill="#52416E">存储抽象 · Flash 仿真 EEPROM</text>
+<rect x="700" y="610" width="420" height="180" rx="10" fill="#F2F8EC" stroke="#A3C293" stroke-width="1.5"/>
+<text x="716" y="636" font-size="18" font-weight="bold" fill="#3F6F35">【标定域】</text>
+<rect x="720" y="660" width="380" height="90" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+<text x="910" y="696" text-anchor="middle" font-size="18" font-weight="bold" fill="#3F6F35">Xcp</text>
+<text x="910" y="725" text-anchor="middle" font-size="16" fill="#4A6B3F">标定测量协议——CANape 经 XCP 读写变量</text>
+</svg>

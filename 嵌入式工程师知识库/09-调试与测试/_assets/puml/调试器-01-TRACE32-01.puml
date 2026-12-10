@@ -1,0 +1,17 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title TRACE32 一次典型调试会话的操作流
+start
+:连探针与目标板\n（JTAG / DAP 线 + 独立供电检查）;
+:加载 .cmm 初始化脚本\n（时钟 / DDR / 外设 bring-up）;
+:加载 ELF\n（Data.LOAD.Elf xxx.elf /NoCODE\n仅关联符号与源码）;
+if (能停核吗？) then (能)
+  :设断点 / 观察点\n（Break.Set /ReadWrite）;
+  :Go 运行 → 断点命中停核;
+  :看变量 / 内存 / 寄存器 / 调用栈\n（Var.View / Data.dump / PER.view / Var.Frame）;
+  :单步 / 条件执行 → 收敛根因\n（Step / Step.Over）;
+else (不能)
+  :按"连不上排查表"逐项检查\n（驱动 / 线序 / 供电 / 复位脚 / 降速）;
+endif
+stop
+@enduml

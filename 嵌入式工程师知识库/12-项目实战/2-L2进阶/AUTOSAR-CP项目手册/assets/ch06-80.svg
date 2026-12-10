@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1300" viewBox="0 0 1800 1300" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444444"/></marker></defs>
+<rect x="0" y="0" width="1800" height="1300" fill="#FFFFFF"/>
+<text x="900" y="40" text-anchor="middle" font-size="28.8" fill="#1F3A5F" font-weight="bold">PNC 配置基础知识（一）：参与模块与请求链架构</text>
+<text x="900" y="78" text-anchor="middle" font-size="21.6" fill="#666666">ComM 翻译 PNC 请求 → NmIf → CanNm（PNC 位随 NM User Data 收发）；I-PDU 组启停由 BswM 协调</text>
+<rect x="60" y="140" width="1090" height="150" rx="0" fill="#F2F2F2" stroke="#9AA7B8" stroke-width="1.4"/>
+<text x="88" y="172" text-anchor="start" font-size="18.0" fill="#4A5A72">Application Layer（应用层）</text>
+<rect x="60" y="300" width="1090" height="56" rx="0" fill="#FDEBD9" stroke="#D8843D" stroke-width="1.4"/>
+<rect x="60" y="366" width="1090" height="480" rx="0" fill="#EFEBF7" stroke="#8A76B8" stroke-width="1.4"/>
+<rect x="60" y="862" width="1090" height="190" rx="0" fill="#E8F3E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<rect x="90" y="195" width="280" height="80" rx="8" fill="#F2F2F2" stroke="#999999" stroke-width="1.4"/>
+<text x="230" y="225" text-anchor="middle" font-size="21.6" fill="#4D4D4D" font-weight="bold">SW-C</text>
+<text x="230" y="254" text-anchor="middle" font-size="19.2" fill="#4D4D4D">应用组件</text>
+<rect x="620" y="195" width="280" height="80" rx="8" fill="#F2F2F2" stroke="#999999" stroke-width="1.4"/>
+<text x="760" y="225" text-anchor="middle" font-size="21.6" fill="#4D4D4D" font-weight="bold">SW-C</text>
+<text x="760" y="254" text-anchor="middle" font-size="19.2" fill="#4D4D4D">应用组件</text>
+<rect x="90" y="420" width="240" height="110" rx="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+<text x="210" y="452" text-anchor="middle" font-size="21.6" fill="#5B3E96" font-weight="bold">BswM</text>
+<text x="210" y="481" text-anchor="middle" font-size="19.2" fill="#5B3E96">模式管理</text>
+<text x="210" y="508" text-anchor="middle" font-size="19.2" fill="#5B3E96">规则引擎</text>
+<rect x="370" y="420" width="240" height="110" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<text x="490" y="452" text-anchor="middle" font-size="21.6" fill="#B3541E" font-weight="bold">ComM</text>
+<text x="490" y="481" text-anchor="middle" font-size="19.2" fill="#B3541E">通信管理</text>
+<text x="490" y="508" text-anchor="middle" font-size="19.2" fill="#B3541E">PNC 请求翻译</text>
+<rect x="930" y="420" width="180" height="110" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<text x="1020" y="452" text-anchor="middle" font-size="21.6" fill="#B3541E" font-weight="bold">CanSM</text>
+<text x="1020" y="481" text-anchor="middle" font-size="19.2" fill="#B3541E">总线状态机</text>
+<text x="1020" y="508" text-anchor="middle" font-size="19.2" fill="#B3541E">（CAN）</text>
+<rect x="90" y="560" width="240" height="110" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="210" y="592" text-anchor="middle" font-size="21.6" fill="#3F6F35" font-weight="bold">COM</text>
+<text x="210" y="621" text-anchor="middle" font-size="19.2" fill="#3F6F35">信号 / I-PDU</text>
+<text x="210" y="648" text-anchor="middle" font-size="19.2" fill="#3F6F35">组管理</text>
+<rect x="370" y="560" width="240" height="110" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="490" y="605" text-anchor="middle" font-size="21.6" fill="#3F6F35" font-weight="bold">NmIf</text>
+<text x="490" y="634" text-anchor="middle" font-size="19.2" fill="#3F6F35">NM 接口抽象</text>
+<rect x="90" y="700" width="240" height="110" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="210" y="745" text-anchor="middle" font-size="21.6" fill="#3F6F35" font-weight="bold">PduR</text>
+<text x="210" y="774" text-anchor="middle" font-size="19.2" fill="#3F6F35">PDU 路由器</text>
+<rect x="370" y="700" width="240" height="110" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="490" y="732" text-anchor="middle" font-size="21.6" fill="#2F4B6E" font-weight="bold">CanNm</text>
+<text x="490" y="761" text-anchor="middle" font-size="19.2" fill="#2F4B6E">CAN 网络管理</text>
+<text x="490" y="788" text-anchor="middle" font-size="19.2" fill="#2F4B6E">（PNC 过滤）</text>
+<rect x="370" y="900" width="240" height="100" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="490" y="940" text-anchor="middle" font-size="21.6" fill="#3F6F35" font-weight="bold">CanIf</text>
+<text x="490" y="969" text-anchor="middle" font-size="19.2" fill="#3F6F35">CAN 接口抽象</text>
+<rect x="650" y="900" width="240" height="100" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="770" y="927" text-anchor="middle" font-size="21.6" fill="#3F6F35" font-weight="bold">CanTrcv</text>
+<text x="770" y="956" text-anchor="middle" font-size="19.2" fill="#3F6F35">收发器驱动</text>
+<text x="770" y="983" text-anchor="middle" font-size="19.2" fill="#3F6F35">（PNDM）</text>
+<line x1="230" y1="275" x2="230" y2="420" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+<text x="320" y="341" text-anchor="middle" font-size="18.0" fill="#4D4D4D">Mode request</text>
+<text x="320" y="358" text-anchor="middle" font-size="18.0" fill="#4D4D4D">（模式请求）</text>
+<polyline points="760,275 760,340 490,340 490,420" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+<text x="660" y="313" text-anchor="middle" font-size="18.0" fill="#4D4D4D">ComM User Request</text>
+<text x="660" y="330" text-anchor="middle" font-size="18.0" fill="#4D4D4D">（用户通信请求）</text>
+<line x1="330" y1="465" x2="370" y2="465" fill="none" stroke="#444444" stroke-width="2.2" marker-end="url(#arrow)"/>
+<line x1="370" y1="495" x2="330" y2="495" fill="none" stroke="#444444" stroke-width="2.2" marker-end="url(#arrow)"/>
+<text x="950" y="408" text-anchor="middle" font-size="16.8" fill="#4D4D4D">BswM ⇄ ComM：ComM_UserRequest / PNC states</text>
+<line x1="210" y1="530" x2="210" y2="560" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+<text x="322" y="547" text-anchor="middle" font-size="16.8" fill="#4D4D4D">I-PDU Group Switch</text>
+<line x1="490" y1="530" x2="490" y2="560" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+<text x="610" y="548" text-anchor="middle" font-size="18.0" fill="#4D4D4D">Network Request</text>
+<line x1="490" y1="670" x2="490" y2="700" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="370" y1="620" x2="330" y2="620" fill="none" stroke="#444444" stroke-width="2.2" marker-end="url(#arrow)"/>
+<text x="350" y="688" text-anchor="middle" font-size="16.8" fill="#4D4D4D">PNC 请求 / 释放信息</text>
+<line x1="370" y1="760" x2="330" y2="760" fill="none" stroke="#444444" stroke-width="2.2" marker-end="url(#arrow)"/>
+<text x="350" y="800" text-anchor="middle" font-size="16.8" fill="#4D4D4D">Trigger Transmit</text>
+<line x1="210" y1="670" x2="210" y2="700" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="610" y1="475" x2="930" y2="475" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+<text x="770" y="455" text-anchor="middle" font-size="18.0" fill="#4D4D4D">Request ComMode</text>
+<line x1="490" y1="810" x2="490" y2="900" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+<polyline points="1020,530 1020,854 590,854 590,900" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+<text x="800" y="838" text-anchor="middle" font-size="18.0" fill="#4D4D4D">Bus Mode（总线模式控制）</text>
+<line x1="610" y1="950" x2="650" y2="950" fill="none" stroke="#444444" stroke-width="2.2" marker-end="url(#arrow)"/>
+<line x1="650" y1="975" x2="610" y2="975" fill="none" stroke="#444444" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="88" y="318" width="176" height="24" rx="0" fill="#FDEBD9" stroke="#FDEBD9" stroke-width="1.4"/>
+<text x="96" y="336" text-anchor="start" font-size="19.2" fill="#8A4E1C" font-weight="bold">RTE（运行时环境）</text>
+<rect x="80" y="382" width="730" height="24" rx="0" fill="#EFEBF7" stroke="#EFEBF7" stroke-width="1.4"/>
+<text x="88" y="400" text-anchor="start" font-size="18.0" fill="#4A3E6E">System Services / Communication Services（系统服务 / 通信服务）</text>
+<rect x="80" y="878" width="470" height="24" rx="0" fill="#E8F3E4" stroke="#E8F3E4" stroke-width="1.4"/>
+<text x="88" y="896" text-anchor="start" font-size="18.0" fill="#3F6F35">Communication Hardware Abstraction（通信硬件抽象层）</text>
+<text x="268" y="454" text-anchor="start" font-size="21.6" fill="#B3541E" font-weight="bold">①</text>
+<text x="548" y="454" text-anchor="start" font-size="21.6" fill="#B3541E" font-weight="bold">②</text>
+<text x="268" y="594" text-anchor="start" font-size="21.6" fill="#B3541E" font-weight="bold">③</text>
+<text x="548" y="734" text-anchor="start" font-size="21.6" fill="#B3541E" font-weight="bold">④</text>
+<rect x="1210" y="140" width="530" height="220" rx="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+<text x="1475" y="227" text-anchor="middle" font-size="21.6" fill="#8A6100" font-weight="bold">① BswM——I-PDU 组切换协调</text>
+<text x="1475" y="256" text-anchor="middle" font-size="19.2" fill="#8A6100">按静态规则启动 / 停止 I-PDU Group</text>
+<text x="1475" y="283" text-anchor="middle" font-size="19.2" fill="#8A6100">把 PNC 请求映射到组切换动作</text>
+<rect x="1210" y="420" width="530" height="220" rx="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+<text x="1475" y="493" text-anchor="middle" font-size="21.6" fill="#8A6100" font-weight="bold">② ComM——PNC 管理与翻译</text>
+<text x="1475" y="522" text-anchor="middle" font-size="19.2" fill="#8A6100">用户请求 → PNC → 通道的转换</text>
+<text x="1475" y="549" text-anchor="middle" font-size="19.2" fill="#8A6100">PNC 的请求 / 释放管理</text>
+<text x="1475" y="576" text-anchor="middle" font-size="19.2" fill="#8A6100">PN 状态指示</text>
+<rect x="1210" y="700" width="530" height="220" rx="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+<text x="1475" y="773" text-anchor="middle" font-size="21.6" fill="#8A6100" font-weight="bold">③ COM——I-PDU 组与 PNC 信息</text>
+<text x="1475" y="802" text-anchor="middle" font-size="19.2" fill="#8A6100">经 NM User Data 与 NM / ComM</text>
+<text x="1475" y="829" text-anchor="middle" font-size="19.2" fill="#8A6100">交换 PNC 请求 / 释放信息</text>
+<text x="1475" y="856" text-anchor="middle" font-size="19.2" fill="#8A6100">启用 / 禁用 I-PDU Group</text>
+<rect x="1210" y="990" width="530" height="250" rx="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+<text x="1475" y="1065" text-anchor="middle" font-size="21.6" fill="#8A6100" font-weight="bold">④ CanNm——PN 报文过滤与收集</text>
+<text x="1475" y="1094" text-anchor="middle" font-size="19.2" fill="#8A6100">过滤接收的 NM 报文（PNI 位）</text>
+<text x="1475" y="1121" text-anchor="middle" font-size="19.2" fill="#8A6100">收集内部 / 外部 PNC 请求</text>
+<text x="1475" y="1148" text-anchor="middle" font-size="19.2" fill="#8A6100">在 NM User Data 中发送 PNC 请求</text>
+<text x="1475" y="1175" text-anchor="middle" font-size="19.2" fill="#8A6100">PNC 启动时自发发送 NM 报文</text>
+<rect x="60" y="1190" width="1680" height="76" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="900" y="1222" text-anchor="middle" font-size="19.2" fill="#2F4B6E" font-weight="bold">PNC 请求链：SW-C →（RTE）→ ComM（PNC 翻译）→ NmIf → CanNm（PNC 位随 NM User Data 发到总线）。</text>
+<text x="900" y="1250" text-anchor="middle" font-size="18.0" fill="#2F4B6E">I-PDU 组的启停由 BswM 协调完成——"网络唤醒"与"报文组收发"两条线并行。</text>
+</svg>

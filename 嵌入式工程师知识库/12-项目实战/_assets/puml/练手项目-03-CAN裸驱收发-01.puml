@@ -1,0 +1,29 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 练手项目 03：CAN 裸驱收发时序（绕开 Com / PduR）
+autonumber
+
+box "你的 ECU（无 Com / PduR 裸驱路径）"
+  participant "按键/LED 任务\n（20ms 周期）" as Task
+  participant "Can 模块\n（MCAL）" as Can
+  participant "FlexCAN / MCAN\n硬件控制器" as Hw
+  participant "接收回调\nCanIf_RxIndication" as Rx
+end box
+participant "CANoe /\n对端测试板" as Peer
+
+== 发送链路：按键状态上报 ==
+Task -> Can : Can_Write(Hth, Pdu{ID=0x123, DLC=2, {01, 00}})
+Can -> Hw : 装入空闲发送邮箱（MB）
+Hw -> Peer : CAN 帧上总线：0x123 [2] 01 00
+
+== 接收链路：指令点灯 ==
+Peer -> Hw : 下发测试帧：0x456 [1] 01
+Hw -> Can : 硬件过滤命中，触发 Rx 中断
+Can -> Rx : CanIf_RxIndication（回调内仅拷贝数据 + 置标志）
+Rx --> Task : 下周期任务读标志并控制 LED
+
+note over Task, Rx
+  全程不经过 Com / PduR——这就是“裸驱”的含义；
+  回调只拷贝+置标志，业务逻辑放任务里执行（顶半/底半原则）。
+end note
+@enduml

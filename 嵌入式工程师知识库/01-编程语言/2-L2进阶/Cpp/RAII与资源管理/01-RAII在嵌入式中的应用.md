@@ -5,7 +5,7 @@
 
 ## 原理
 
-RAII 的核心契约：**把资源生命周期绑定到对象生命周期**。构造函数获取资源，析构函数释放资源；C++ 保证栈对象在离开作用域时（正常走完、提前 return、甚至 longjmp/异常展开）析构函数**必定被调用**，顺序与构造严格相反。
+RAII 的核心契约：**把资源生命周期绑定到对象生命周期**。构造函数获取资源，析构函数释放资源；C++ 保证栈对象在离开作用域时（正常走完、提前 return、或异常栈展开）析构函数**必定被调用**，顺序与构造严格相反（注：`longjmp` 会直接跳过栈展开而不调用局部对象的析构函数，在 C++ 中跳越非平凡析构对象属于未定义行为，嵌入式禁与 RAII 混用）。
 
 嵌入式的特殊性在于：`-fno-exceptions` 环境下 RAII 依然成立——因为"栈展开时调用析构"只是 RAII 收益的一种，日常代码里 99% 的收益来自**普通 return 路径的自动清理**，这完全不需要异常机制。经典对照是 C 的 `goto cleanup` 模式：每个出口手工跳到清理标签，出口一多就漏；RAII 把这件事交给编译器，漏不掉。
 
@@ -15,25 +15,7 @@ RAII 的核心契约：**把资源生命周期绑定到对象生命周期**。�
 2. **看门狗喂狗守卫**：进入长计算前构造"暂停看门狗"，作用域结束恢复；
 3. **外设句柄守卫**：构造时占用 SPI 片选/锁，析构时释放，防并发访问。
 
-```plantuml
-@startuml
-title 临界区守卫对象生命周期（含提前 return 路径）
-skinparam defaultFontName "Microsoft YaHei"
-participant "业务函数" as F
-participant "CriticalGuard\n(栈对象)" as G
-participant "硬件中断状态" as IRQ
-F -> G : 构造（作用域开头）
-G -> IRQ : __disable_irq() 关中断
-F -> F : 正常逻辑...
-alt 检查失败，提前 return
-  F ->> G : 栈展开，析构函数被调用
-else 正常走到作用域结尾
-  F ->> G : 析构函数被调用
-end
-G -> IRQ : 恢复原中断状态
-note over F,IRQ : 无论哪条路径离开作用域，\n编译器保证析构执行——不依赖异常
-@enduml
-```
+![临界区守卫对象生命周期](../../../_assets/svg/Cpp-RAII与资源管理-01-RAII在嵌入式中的应用-01.svg)
 
 ## 代码示例
 
@@ -62,8 +44,13 @@ bool Buffer_Pop(RingType* r, uint8_t* out) {
 // ===== 2) 看门狗喂狗作用域守卫 =====
 class WatchdogSuspend {
 public:
-    WatchdogSuspend()  { Iwdg->KR = 0x5555u; Iwdg->RLR = 0xFFFu; } // 暂停/放宽
-    ~WatchdogSuspend() { Iwdg->KR = 0xAAAAu; }                     // 退出即喂狗
+    WatchdogSuspend()  {
+        Iwdg->KR = 0x5555u;
+        while ((Iwdg->SR & IWDG_SR_RVU) != 0u) {}   // 等重载更新完成
+        Iwdg->RLR = 0xFFFu;
+        Iwdg->KR = 0xAAAAu;                         // 立即生效新窗口
+    }
+    ~WatchdogSuspend() { Iwdg->KR = 0xAAAAu; }      // 退出即喂狗
     WatchdogSuspend(const WatchdogSuspend&)            = delete;
     WatchdogSuspend& operator=(const WatchdogSuspend&) = delete;
 };
@@ -90,23 +77,35 @@ uint8_t ReadSensor(GpioPin& cs) {
     return Spi_Transfer(0xFFu);
 }                             // 无论成败，片选必然拉高释放
 
-// ===== 4) ScopeGuard 简化实现（C++14，无异常环境可用） =====
+// ===== 4) ScopeGuard 简化实现（C++14，无异常环境可编译） =====
 template <typename F>
 class ScopeGuard {
 public:
     explicit ScopeGuard(F f) : f_{static_cast<F&&>(f)} {}
-    ~ScopeGuard() { if (f_) { f_(); } }
-    void Dismiss() { f_ = nullptr; }         // 中途决定不清理时调用
+    ScopeGuard(ScopeGuard&& other) noexcept
+        : f_{static_cast<F&&>(other.f_)}, active_{other.active_} {
+        other.active_ = false;
+    }
+    ~ScopeGuard() { if (active_) { f_(); } }
+    void Dismiss() { active_ = false; }    // 中途决定不清理时调用
     ScopeGuard(const ScopeGuard&)            = delete;
     ScopeGuard& operator=(const ScopeGuard&) = delete;
 private:
-    F f_;
+    F    f_;
+    bool active_{true};
 };
-// 用 lambda 现场指定清理动作：
-void Demo(uint8_t* shared) {
-    auto g = ScopeGuard([&]{ shared = nullptr; });
-    if (Process(shared) < 0) { return; }     // 提前 return 也会执行清理
-    g.Dismiss();                             // 成功路径显式取消清理
+
+template <typename F>
+ScopeGuard<F> MakeScopeGuard(F f) {
+    return ScopeGuard<F>(static_cast<F&&>(f));
+}
+
+// 用 lambda 现场指定清理动作（如释放占用标志/模拟句柄）：
+void Demo(bool& busBusy, const uint8_t* payload) {
+    busBusy = true;
+    auto g = MakeScopeGuard([&]{ busBusy = false; });
+    if (Process(payload) < 0) { return; }    // 提前 return 也会自动清 busBusy
+    g.Dismiss();                             // 成功路径由异步回调清除，此处取消
 }
 
 /* ===== 对照：C 语言的 goto cleanup 模式 =====

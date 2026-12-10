@@ -1,0 +1,22 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title SOME/IP-SD：Offer → Find → Subscribe → 事件推送
+autonumber
+
+participant "服务端\n(提供雷达目标服务)" as S
+participant "客户端\n(智驾域消费目标数据)" as C
+
+note over S : 上电等待初始延迟后周期多播 Offer
+S -> C : [UDP 多播 30490] OfferService\n(ServiceID=0x1001, Instance=1, Entry 内含 TTL=3s, Endpoint Option)
+alt 客户端先于 Offer 上线
+  C -> S : [UDP 多播 30490] FindService(0x1001)
+  S -> C : OfferService (单播或等待周期多播应答)
+end
+C -> S : [UDP 单播 30490] SubscribeEventgroup\n(0x1001, Eventgroup=1, TTL=3s, 接收 Endpoint)
+S --> C : [UDP 单播 30490] SubscribeEventgroupAck(TTL=3s)
+S -> C : Notification 事件帧 (Message Type=0x02)\n(目标列表, Client ID=0x0000, Session ID 递增)
+loop TTL 到期前周期重申 Offer / 重订阅续租
+  S -> C : [UDP 多播 30490] OfferService 续租 (防“静默下线”)
+end
+note over S, C : 服务端重启：所有 SD 报文 Reboot=1 直至 Session ID 回绕清 0\n客户端识别 Reboot=1（或 Session 回退）后清空旧订阅并重订阅
+@enduml

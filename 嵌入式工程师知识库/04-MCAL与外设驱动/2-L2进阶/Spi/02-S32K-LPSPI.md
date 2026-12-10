@@ -14,28 +14,7 @@ S32K1 的 LPSPI 有 **TX/RX 各 4 字（32bit）FIFO**。水线是一个可编�
 - TX 水线：FIFO 里的字数 **≤ 水线**时触发 TDF 标志/中断，提醒"该续货了"；
 - RX 水线：FIFO 里的字数 **> 水线**时触发 RDF 标志/中断，提醒"该取货了"。
 
-```plantuml
-@startuml
-title LPSPI 一次异步传输：水线中断搬运，TCF 判 Job 结束
-skinparam defaultFontName "Microsoft YaHei"
-participant "上层\n(Spi 用户)" as UP
-participant "Spi (MCAL)" as MCAL
-participant "LPSPI 硬件" as HW
-participant "OS 中断" as ISR
-
-UP -> MCAL : Spi_AsyncTransmit(Seq)
-MCAL -> HW : 写命令字(帧长/PCS/CONT) + 前几个字
-MCAL --> UP : 返回 E_OK（不阻塞）
-loop 直到序列发完
-  HW -> ISR : TDF（TX FIFO 低于水线）
-  ISR -> HW : MCAL 续写数据进 TX FIFO
-  HW -> ISR : RDF（RX FIFO 超过水线）
-  ISR -> MCAL : 搬 RX 数据到用户缓冲
-end
-HW -> ISR : TCF（一条命令整体完成，CS 已释放）
-ISR -> UP : Spi_EndFunctionalCall 回调\n（序列结束，通知上层）
-@enduml
-```
+![LPSPI 一次异步传输：水线中断搬运，TCF 判 Job 结束](../../_assets/svg/Spi-02-S32K-LPSPI-01.svg)
 
 ### 完成标志的层级直觉
 
@@ -65,14 +44,14 @@ LPSPI 的 CS 时序在时钟配置寄存器里由三个延迟控制（名字以 
 
 ## 双平台硬件单元对照
 
-| 对照项 | S32K（LPSPI） | TC377（ASCLIN-SPI） |
+| 对照项 | S32K（LPSPI） | TC377（`QSPI0~4` 主力 / `ASCLIN-SPI` 补充） |
 |---|---|---|
-| FIFO 深度 | TX/RX 各 4×32bit（S32K1） | TX/RX 各 16 字（组合成组） |
-| 水线机制 | 有，寄存器编程阈值 | 有，以"组"为单位挂起/唤醒 |
-| 完成判定 | TCF（命令完成）+ FIFO 标志 | 模块级标志+组 FIFO 空 |
-| 片选时序 | CCR 类寄存器给 CS 建立保持延迟 | Tcsc/Tast/Tidat 等参数 |
-| 时钟源 | 功能时钟来自 PCC 分配，整数分频 | 快/慢双时钟源，按位粒度 |
-| 多 CS 支持 | 命令字 PCS 位选 4 个 CS，硬件自动 | 硬件 CS 有限，多用 GPIO |
+| FIFO 深度 | TX/RX 各 4×32bit | QSPI：4×32bit FIFO；ASCLIN：TX/RX 各 16B FIFO |
+| 水线机制 | 有，寄存器编程阈值 | 有，支持水线中断与 DMA 搬运 |
+| 完成判定 | `TCF`（命令完成）+ FIFO 标志 | QSPI：`PT`/`PHASE` 标志；ASCLIN：帧传输完成标志 |
+| 片选时序 | `CCR` 寄存器给 CS 建立/保持/帧间延迟 | QSPI：`BACON` 控制字（LEAD/TRAIL/IDLE）；ASCLIN：`FRAMECON` |
+| 时钟源 | K1xx 来自 `SCG`/`PCC`；K3xx 来自 `MC_CGM`/`MC_ME` | `fQSPI` / `fASCLIN` 经 CCU 分频（按位/整数分频） |
+| 多 CS 支持 | 命令字 PCS 位选多路硬件 CS | QSPI 多路 SLSO 矩阵 / ASCLIN 硬件 SLSO 或 GPIO |
 
 ## MCAL 配置要点
 
@@ -99,7 +78,7 @@ void Read_JedecId(void)
     (void)Spi_AsyncTransmit(SpiConf_SpiSequence_Seq_FlashRead);
 }
 
-/* 序列完成回调（中断上下文，只做轻量动作） */
+/* 序列完成回调（对应配置中的 SpiSeqEndNotification，中断上下文执行） */
 void Spi_EndFunctionalCall(void)
 {
     /* 读回数据：此刻 TCF 已到，CS 已释放，数据可靠 */
@@ -138,4 +117,4 @@ void Spi_EndFunctionalCall(void)
 
 ---
 
-维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图用 PlantUML 内嵌正文，规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。
+维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图统一以静态 SVG 存于本区 `_assets/svg/`（PlantUML 源码存 `_assets/puml/`），规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。

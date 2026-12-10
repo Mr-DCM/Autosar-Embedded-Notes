@@ -63,19 +63,7 @@ CPU 不再死等，转圈很快，谁的时间到了就伺候谁。这就是**�
 
 但需求里还有"按一下停 500ms 再恢复"——这是一个**有记忆的行为**：LED 现在"正常闪"，按键后进入"暂停态"，500ms 后回到"正常闪"。硬写在循环里会到处插 `if`，越写越乱。更清醒的做法是把 LED 的行为画成状态机：
 
-```plantuml
-@startuml
-state "正常闪烁态" as blink
-state "暂停态（灭500ms）" as pause
-
-[*] --> blink
-blink : 每100ms翻转一次
-pause : 保持熄灭，计时500ms
-
-blink --> pause : 按键按下
-pause --> blink : 500ms 到
-@enduml
-```
+![LED 状态机（第二次进化：事件驱动）](../_assets/svg/01-从前后台到RTOS-操作系统全景-01.svg)
 
 **事件驱动状态机**：状态只有几个，事件只有几类，任何时刻程序"在哪个状态、收到什么事件、做什么动作、去哪个状态"一张表说清。这是裸机世界的顶点——**不加 OS 也能把复杂逻辑管得明明白白**。
 
@@ -96,8 +84,15 @@ void Task_LED(void *arg)      /* 优先级低 */
 {
     for (;;)
     {
-        LED_Toggle();
-        Osal_Delay(100);      /* 延时让出 CPU，不是死等 */
+        if (Take_Semaphore(&sem_key_pause, 100))   /* 等按键通知，超时 100ms 即闪烁周期 */
+        {
+            LED_Off();
+            Osal_Delay(500);                       /* 收到通知：停 500ms 再恢复 */
+        }
+        else
+        {
+            LED_Toggle();                          /* 100ms 未按键：正常翻转 */
+        }
     }
 }
 
@@ -106,8 +101,8 @@ void Task_Key(void *arg)      /* 优先级高 */
     for (;;)
     {
         if (Key_Pressed())
-            Take_Mutex(&led_ctrl);   /* 告诉 LED：暂停 500ms */
-        Osal_Delay(10);
+            Give_Semaphore(&sem_key_pause);        /* 释放信号量通知 LED 任务 */
+        Osal_Delay(10);                            /* 延时让出 CPU，不是死等 */
     }
 }
 ```
@@ -142,23 +137,7 @@ CPU 只有一颗（先说单核），任务有很多个。调度器就是那个�
 
 三大件拧在一起的全景：
 
-```plantuml
-@startuml
-package "OS 内核三大件" {
-    [调度器\n（排队上 CPU）] as Sched
-    [同步与通信\n（排队拿钥匙/等事件）] as Sync
-    [中断管理\n（打断与让位）] as Isr
-}
-
-[任务A] ..> Sched
-[任务B] ..> Sched
-[任务C] ..> Sched
-Sched ..> CPU : 喊号换人\n（上下文切换）
-Sync <.. Sched : 任务阻塞时\n挂去等待队列
-Isr --> Sync : ISR 只登记事件\n递给任务
-Isr ..> Sched : 事件到达\n触发重调度
-@enduml
-```
+![OS 内核三大件全景关系](../_assets/svg/01-从前后台到RTOS-操作系统全景-02.svg)
 
 看懂这张图，任何一本 RTOS 书的前三章你都可以快速略读——它们都是在讲这三件事的某一面。
 
@@ -182,4 +161,4 @@ Isr ..> Sched : 事件到达\n触发重调度
 
 ---
 
-维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图用 PlantUML 内嵌正文，规范见 [图表规范与模板](../../00-总览/图表规范与模板.md)。
+维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图统一以静态 SVG 存于本区 `_assets/svg/`（PlantUML 源码存 `_assets/puml/`），规范见 [图表规范与模板](../../00-总览/图表规范与模板.md)。

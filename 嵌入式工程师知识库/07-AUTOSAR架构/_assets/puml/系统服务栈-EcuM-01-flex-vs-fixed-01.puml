@@ -1,0 +1,23 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title Fixed 与 Flexible：睡眠/唤醒流程的主导权差异
+package "Fixed EcuM" {
+  [EcuM 内建状态机] as FS <<blue>>
+  note bottom of FS
+    WAKEUP/UP(RUN/POST_RUN)/SLEEP 等状态
+    由 EcuM 自己推进，用户仅填少量回调
+  end note
+}
+package "Flexible EcuM" {
+  [BswM 规则 + 用户 Callout\n(CheckWakeup/GoHalt/GoDown)] as UF <<green>>
+  note bottom of UF
+    唤醒校验、回睡、Halt/Poll 与下电时机
+    由 BswM 与 Callout 编排，EcuM 提供机制 API
+  end note
+}
+[唤醒/睡眠执行结果] as RES <<yellow>>
+[BswM / ComM] as BSWM <<purple>>
+FS --> RES : 固定状态机路径
+UF --> RES : 灵活编排路径
+RES --> BSWM : RUN / POST_RUN 期间的模式仲裁
+@enduml

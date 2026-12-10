@@ -7,33 +7,7 @@
 
 AUTOSAR 工程动辄几百个 .c、几千个头文件，全量重编 20 分钟、增量重编 20 秒，差别不在机器快慢，在**依赖关系管没管好**。make 的世界观：一切都是文件，谁旧谁重做。
 
-```plantuml
-@startuml
-title 增量编译的依赖判定：改一个 .c，链上动多少
-skinparam defaultFontName "Microsoft YaHei"
-file "app.c" as C1 #FFE0E0
-file "app.h" as H1 #FFE0E0
-file "bsw_can.c" as C2
-file "app.o" as O1 #FFE0E0
-file "bsw_can.o" as O2
-file "app.elf" as E #FFE0E0
-file "app.hex" as X #FFE0E0
-
-C1 --> O1 : 目标=app.o 依赖=app.c app.h
-H1 --> O1
-C2 --> O2
-O1 --> E : 目标=elf 依赖=所有 .o
-O2 --> E
-E --> X : hex 依赖 elf
-
-note right of O1 #FFFBE0
-  只有 app.c 变了：
-  app.o 过期 → 重编
-  bsw_can.o 新 → 跳过
-  elf/hex 过期 → 重新链接
-end note
-@enduml
-```
+![增量编译的依赖判定：改一个 .c，链上动多少](../../_assets/svg/构建系统-01-Makefile-01.svg)
 
 ## 详解
 
@@ -60,7 +34,7 @@ OBJS := $(SRCS:.c=.o)               # 换后缀
 -include $(OBJS:.o=.d)              # 吃进头文件依赖
 ```
 
-`-MMD -MP` 让编译器顺手生成 `.d` 依赖文件（记录"这个 .o 还依赖哪些头文件"），`-include` 吃回来——**头文件改动触发的重编全靠它**，没有这两行，改 .h 不重编是定时炸弹（机制见 [01-TASKING](../编译器/01-TASKING.md) 的诊断/选项篇与 GCC 侧 [02-GHS-GCC](../编译器/02-GHS-GCC.md)）。
+`-MMD -MP` 是 GCC/Clang 的依赖生成选项，让编译器顺手生成 `.d` 依赖文件（记录"这个 .o 还依赖哪些头文件"），`-include` 吃回来——**头文件改动触发的重编全靠它**，没有这两行，改 .h 不重编是定时炸弹（注：TASKING `cctc` 需用 `--dep-file`，GHS 用 `-MD`，不可直接照搬 `-MMD -MP`；GCC 侧选项见 [02-GHS-GCC](../编译器/02-GHS-GCC.md)）。
 
 ### 3. 嵌入式 Makefile 的典型骨架
 
@@ -84,10 +58,10 @@ tresos/DaVinci 生成代码后，最终编译仍落在 Makefile/IDE 工程上；
 ## 易错点与陷阱
 
 1. **现象：改了头文件，make 说"无事可做"。原因：没生成/没包含 .d 依赖文件，make 只看见 .c。对策：编译选项加 `-MMD -MP`，Makefile 加 `-include $(OBJS:.o=.d)`；验证：touch 一个 .h，对应 .o 应重编。**
-2. **现象：偶尔编出"半新半旧"的 hex，重编全量才好。原因：依赖缺失+串行掩盖；或生成代码目录在编译中途被 tresos 重生成。对策：先修依赖（`make -j` 体检），生成步骤与编译步骤在 Makefile 里用伪目标串行化，别让 IDE 后台生成与 make 并发。**
+2. **现象：偶尔编出"半新半旧"的 hex，重编全量才好。原因：依赖缺失+串行掩盖；或生成代码目录在编译中途被 tresos 重生成。对策：先修依赖（`make -j` 体检），让编译目标（或其 `.o` 依赖）显式依赖生成步骤/生成物清单，别让 IDE 后台生成与 make 并发。**
 3. **现象：make clean 后一切正常，增量编译必报怪错。原因：头文件依赖、生成代码、.o 不同步（依赖图有洞）。对策：把 clean 当"重启大法"是症状缓解；根治靠补依赖与隔离生成物目录。**
-4. **现象：换个目录检出代码就编不过。原因：Makefile 里写死绝对路径（工具链、SDK 位置）。对策：路径全部变量化+环境变量/顶层层覆盖，README 写清最小环境；CI 机器照此配置。**
-5. **现象：make -j 随机失败，串行正常。原因：规则并行不安全（多规则写同一文件、生成步骤无依赖声明）。对策：给共享产物补依赖；确实要串行的步骤用伪目标顺序依赖串起来。**
+4. **现象：换个目录检出代码就编不过。原因：Makefile 里写死绝对路径（工具链、SDK 位置）。对策：路径全部变量化+环境变量/顶层覆盖，README 写清最小环境；CI 机器照此配置。**
+5. **现象：make -j 随机失败，串行正常。原因：规则并行不安全（多规则写同一文件、生成步骤无依赖声明）。对策：给共享产物补依赖；确实要串行的步骤须让下游目标显式以生成物或上游目标为前置依赖（注意写成 `all: gen build` 在 `make -j` 下仍会并发执行 `gen` 与 `build`，需写 `build: gen` 或使用 GNU Make 4.4+ 的 `.WAIT`）。**
 
 ## 面试高频题
 

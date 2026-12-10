@@ -1,0 +1,27 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+left to right direction
+skinparam nodesep 28
+skinparam ranksep 28
+title WdgM 分层：打卡-判定-喂狗
+package "被监督对象" {
+  [SE1：Task_10ms\nCP: INIT → RUN → END] as S1 <<green>>
+  [SE2：Task_Init\nCP: BOOT → VALID] as S2 <<green>>
+  [SE3：主循环\nCP: A → B → C（合法顺序）] as S3 <<green>>
+}
+package "BSW 服务层" {
+  [WdgM 监督引擎\nWdgM_MainFunction\n周期检查] as WDGM <<blue>>
+}
+package "MCAL / 抽象层" {
+  [WdgIf / Wdg\n驱动] as WDG <<purple>>
+}
+[硬件 WDT] as HW <<orange>>
+S1 --> WDGM : CheckpointReached\n(SE, CP)
+S2 --> WDGM : 打卡
+S3 --> WDGM : 打卡
+WDGM --> WDG : 全体健康 →\nSetTriggerCondition
+WDG --> HW : 喂狗
+legend bottom
+  任一 SE 违规 → 本地状态 FAILED / EXPIRED；全局 EXPIRED / STOPPED → 停止喂狗 / 触发失效反应
+endlegend
+@enduml

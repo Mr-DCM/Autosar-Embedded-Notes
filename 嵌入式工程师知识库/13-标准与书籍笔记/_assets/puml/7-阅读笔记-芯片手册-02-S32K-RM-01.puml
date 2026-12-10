@@ -1,0 +1,35 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title S32K1xx RM 结构地图：三大区
+
+top to bottom direction
+
+package "系统配置区（先读）" {
+  rectangle "Chip Configuration\n模块实例清单 / 差异表" as A1 <<blue>>
+  rectangle "时钟：SCG + PCC + SIM\nSOSC/SIRC/FIRC/SPLL\n外设时钟门控" as A2 <<yellow>>
+  rectangle "低功耗：SMC + PMC + AWIC\nHSRUN/RUN/VLPR/STOP1/STOP2/VLPS" as A3 <<purple>>
+  rectangle "引脚与复用：PORT\nmux / 上下拉 / 滤波" as A4 <<green>>
+  A1 -[hidden]right- A2
+  A3 -[hidden]right- A4
+  A1 -[hidden]down- A3
+}
+
+package "外设区（按需进）" {
+  rectangle "通讯\nFlexCAN / LPUART / LPSPI / LPI2C" as B1 <<orange>>
+  rectangle "定时与 PWM\nFTM / PDB / LPTMR / PIT" as B2 <<green>>
+  rectangle "模拟\nADC / CMP / DAC" as B3 <<green>>
+  B1 -[hidden]right- B2
+  B2 -[hidden]right- B3
+}
+
+package "存储与系统服务区" {
+  rectangle "Flash：FTFC\n编程 / 擦除 / EEE 仿真" as C1 <<blue>>
+  rectangle "DMA：eDMA + DMAMUX" as C2 <<orange>>
+  rectangle "监控：WDOG / EWM / CRC / 复位" as C3 <<red>>
+  C1 -[hidden]right- C2
+  C2 -[hidden]right- C3
+}
+
+A3 -[hidden]down- B1
+B1 -[hidden]down- C1
+@enduml

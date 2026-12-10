@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="486" viewBox="0 0 960 486" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+  <defs>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5A6B84"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="486" fill="#FFFFFF"/>
+  <text x="480" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#1F3A5F">事件搬运的两条路：中断直报 vs MainFunction 轮询收割</text>
+
+  <!-- Top Event Source -->
+  <rect x="310" y="58" width="340" height="58" rx="12" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.8"/>
+  <text x="480" y="83" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#8A6100">CAN / LIN 硬件事件</text>
+  <text x="480" y="103" text-anchor="middle" font-size="12.5" fill="#8A6100">(TX 完成 / RX 到达 / BusOff)</text>
+
+  <!-- Path A Container (Left) -->
+  <rect x="44" y="176" width="404" height="284" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.5"/>
+  <rect x="58" y="188" width="160" height="28" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.2"/>
+  <text x="138" y="207" text-anchor="middle" font-size="13" font-weight="bold" fill="#B3541E">路径 A：中断模式</text>
+
+  <!-- Path A Inner Box -->
+  <rect x="96" y="236" width="300" height="72" rx="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.8"/>
+  <text x="246" y="266" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#B3541E">ISR 中断服务函数</text>
+  <text x="246" y="289" text-anchor="middle" font-size="12.5" fill="#B3541E">(直接回调 CanIf / LinIf)</text>
+
+  <!-- Path A Summary Box -->
+  <rect x="76" y="348" width="340" height="86" rx="10" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <text x="246" y="373" text-anchor="middle" font-size="13" font-weight="bold" fill="#2F4B6E">工程特征</text>
+  <text x="246" y="396" text-anchor="middle" font-size="12" fill="#3D4E66">延迟极低（µs 级），适合高实时关键帧；</text>
+  <text x="246" y="417" text-anchor="middle" font-size="12" fill="#A12F2B">高负载总线若无滤波/限流易引发中断风暴</text>
+
+  <!-- Path B Container (Right) -->
+  <rect x="512" y="176" width="404" height="284" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.5"/>
+  <rect x="526" y="188" width="160" height="28" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="606" y="207" text-anchor="middle" font-size="13" font-weight="bold" fill="#3F6F35">路径 B：轮询模式</text>
+
+  <!-- Path B Inner Box 1 -->
+  <rect x="564" y="236" width="300" height="52" rx="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.8"/>
+  <text x="714" y="267" text-anchor="middle" font-size="14" font-weight="bold" fill="#3F6F35">硬件事件挂起标志（Status Flag）</text>
+
+  <!-- Branch Arrows drawn ON TOP of containers, well clear of left-aligned header pills! -->
+  <polyline points="380,116 380,142 246,142 246,232" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <rect x="148" y="128" width="164" height="24" rx="12" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.1"/>
+  <text x="230" y="144" text-anchor="middle" font-size="12" font-weight="bold" fill="#B3541E">触发中断，µs 级响应</text>
+
+  <polyline points="580,116 580,142 714,142 714,232" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <rect x="648" y="128" width="160" height="24" rx="12" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.1"/>
+  <text x="728" y="144" text-anchor="middle" font-size="12" font-weight="bold" fill="#3F6F35">仅置位硬件挂起标志</text>
+
+  <!-- Arrow from MainFunction UP to Flag -->
+  <line x1="714" y1="330" x2="714" y2="292" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text x="726" y="316" text-anchor="start" font-size="12" font-weight="bold" fill="#2F4B6E">周期扫描读取并清标志</text>
+
+  <!-- Path B Inner Box 2 -->
+  <rect x="546" y="332" width="336" height="60" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.8"/>
+  <text x="714" y="357" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#2F4B6E">Can_MainFunction_Read/Write/BusOff</text>
+  <text x="714" y="378" text-anchor="middle" font-size="12" fill="#2F4B6E">(周期任务里统一收割事件)</text>
+
+  <!-- Path B Bottom Note -->
+  <text x="714" y="422" text-anchor="middle" font-size="12" fill="#3D4E66">延迟 = 任务周期（ms 级），但 CPU 时刻可预测、无中断风暴</text>
+  <text x="714" y="442" text-anchor="middle" font-size="11.5" fill="#4A5A72">常用于高频率常规报文接收或 BusOff 状态轮询</text>
+</svg>

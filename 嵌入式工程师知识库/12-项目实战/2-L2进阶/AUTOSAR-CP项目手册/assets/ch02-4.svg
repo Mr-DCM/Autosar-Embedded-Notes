@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1120" viewBox="0 0 2000 1120" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444444"/></marker></defs>
+<rect x="0" y="0" width="2000" height="1120" fill="#FFFFFF"/>
+<text x="1000" y="32" text-anchor="middle" font-size="32.0" font-weight="bold" fill="#1F3A5F">CAN 位流与物理波形的关系</text>
+<text x="1000" y="66" text-anchor="middle" font-size="21.3" fill="#666666">逻辑位流 → CAN RX → CAN_H / CAN_L → 差分电压 Vdiff</text>
+<rect x="280" y="118" width="24" height="52" rx="0" fill="#F2F2F2" stroke="#999999" stroke-width="1.2"/>
+<text x="292" y="102" text-anchor="middle" font-size="21.3" fill="#4D4D4D" font-weight="bold">SOF</text>
+<line x1="292" y1="108" x2="292" y2="116" fill="none" stroke="#999999" stroke-width="1.2"/>
+<line x1="280" y1="176" x2="280" y2="790" fill="none" stroke="#D9D9D9" stroke-width="1" stroke-dasharray="7,4"/>
+<rect x="304" y="118" width="336" height="52" rx="0" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+<text x="472" y="102" text-anchor="middle" font-size="21.3" fill="#2F4B6E" font-weight="bold">仲裁段</text>
+<line x1="472" y1="108" x2="472" y2="116" fill="none" stroke="#7A96BC" stroke-width="1.2"/>
+<line x1="304" y1="176" x2="304" y2="790" fill="none" stroke="#D9D9D9" stroke-width="1" stroke-dasharray="7,4"/>
+<rect x="640" y="118" width="168" height="52" rx="0" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.2"/>
+<text x="724" y="102" text-anchor="middle" font-size="21.3" fill="#B3541E" font-weight="bold">控制段</text>
+<line x1="724" y1="108" x2="724" y2="116" fill="none" stroke="#E07B39" stroke-width="1.2"/>
+<line x1="640" y1="176" x2="640" y2="790" fill="none" stroke="#D9D9D9" stroke-width="1" stroke-dasharray="7,4"/>
+<rect x="808" y="118" width="408" height="52" rx="0" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+<text x="1012" y="102" text-anchor="middle" font-size="21.3" fill="#3F6F35" font-weight="bold">数据段</text>
+<line x1="1012" y1="108" x2="1012" y2="116" fill="none" stroke="#5B9A4D" stroke-width="1.2"/>
+<line x1="808" y1="176" x2="808" y2="790" fill="none" stroke="#D9D9D9" stroke-width="1" stroke-dasharray="7,4"/>
+<rect x="1216" y="118" width="360" height="52" rx="0" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.2"/>
+<text x="1396" y="102" text-anchor="middle" font-size="21.3" fill="#5B3E96" font-weight="bold">CRC 序列</text>
+<line x1="1396" y1="108" x2="1396" y2="116" fill="none" stroke="#7B5FB5" stroke-width="1.2"/>
+<line x1="1216" y1="176" x2="1216" y2="790" fill="none" stroke="#D9D9D9" stroke-width="1" stroke-dasharray="7,4"/>
+<rect x="1576" y="118" width="24" height="52" rx="0" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.2"/>
+<text x="1548" y="76" text-anchor="middle" font-size="21.3" fill="#5B3E96" font-weight="bold">界定符</text>
+<line x1="1554" y1="82" x2="1588" y2="116" fill="none" stroke="#7B5FB5" stroke-width="1.2"/>
+<line x1="1576" y1="176" x2="1576" y2="790" fill="none" stroke="#D9D9D9" stroke-width="1" stroke-dasharray="7,4"/>
+<rect x="1600" y="118" width="48" height="52" rx="0" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
+<text x="1624" y="102" text-anchor="middle" font-size="21.3" fill="#8A6100" font-weight="bold">ACK</text>
+<line x1="1624" y1="108" x2="1624" y2="116" fill="none" stroke="#BF9000" stroke-width="1.2"/>
+<line x1="1600" y1="176" x2="1600" y2="790" fill="none" stroke="#D9D9D9" stroke-width="1" stroke-dasharray="7,4"/>
+<rect x="1648" y="118" width="240" height="52" rx="0" fill="#E6F7F7" stroke="#4FB3B3" stroke-width="1.2"/>
+<text x="1768" y="102" text-anchor="middle" font-size="21.3" fill="#267575" font-weight="bold">EOF + IFS</text>
+<line x1="1768" y1="108" x2="1768" y2="116" fill="none" stroke="#4FB3B3" stroke-width="1.2"/>
+<line x1="1648" y1="176" x2="1648" y2="790" fill="none" stroke="#D9D9D9" stroke-width="1" stroke-dasharray="7,4"/>
+<line x1="1888" y1="176" x2="1888" y2="790" fill="none" stroke="#D9D9D9" stroke-width="1" stroke-dasharray="7,4"/>
+<text x="508" y="182" text-anchor="middle" font-size="17.3" fill="#8A6100" font-weight="bold">S</text>
+<text x="700" y="182" text-anchor="middle" font-size="17.3" fill="#8A6100" font-weight="bold">S</text>
+<text x="892" y="182" text-anchor="middle" font-size="17.3" fill="#8A6100" font-weight="bold">S</text>
+<text x="45" y="205" text-anchor="start" font-size="21.3" fill="#1F3A5F" font-weight="bold">CAN bitstream</text>
+<text x="45" y="229" text-anchor="start" font-size="21.3" fill="#666666">总线逻辑位</text>
+<rect x="280" y="186" width="24" height="44" rx="0" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.0"/>
+<text x="292" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">0</text>
+<rect x="304" y="186" width="24" height="44" rx="0" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.0"/>
+<text x="316" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">0</text>
+<rect x="328" y="186" width="24" height="44" rx="0" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.0"/>
+<text x="340" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">0</text>
+<rect x="352" y="186" width="24" height="44" rx="0" fill="#E6F7F7" stroke="#4FB3B3" stroke-width="1.0"/>
+<text x="364" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">1</text>
+<rect x="376" y="186" width="24" height="44" rx="0" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.0"/>
+<text x="388" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">0</text>
+<rect x="400" y="186" width="24" height="44" rx="0" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.0"/>
+<text x="412" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">0</text>
+<rect x="424" y="186" width="24" height="44" rx="0" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.0"/>
+<text x="436" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">0</text>
+<rect x="448" y="186" width="24" height="44" rx="0" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.0"/>
+<text x="460" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">0</text>
+<rect x="472" y="186" width="24" height="44" rx="0" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.0"/>
+<text x="484" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">0</text>
+<rect x="496" y="186" width="24" height="44" rx="0" fill="#E6F7F7" stroke="#4FB3B3" stroke-width="1.0"/>
+<text x="508" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">1</text>
+<rect x="520" y="186" width="24" height="44" rx="0" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.0"/>
+<text x="532" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">0</text>
+<rect x="544" y="186" width="24" height="44" rx="0" fill="#E6F7F7" stroke="#4FB3B3" stroke-width="1.0"/>
+<text x="556" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">1</text>
+<rect x="568" y="186" width="24" height="44" rx="0" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.0"/>
+<text x="580" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">0</text>
+<rect x="592" y="186" width="24" height="44" rx="0" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.0"/>
+<text x="604" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">0</text>
+<rect x="616" y="186" width="24" height="44" rx="0" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.0"/>
+<text x="628" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">0</text>
+<rect x="640" y="186" width="24" height="44" rx="0" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.0"/>
+<text x="652" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">0</text>
+<rect x="664" y="186" width="24" height="44" rx="0" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.0"/>
+<text x="676" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">0</text>
+<rect x="688" y="186" width="24" height="44" rx="0" fill="#E6F7F7" stroke="#4FB3B3" stroke-width="1.0"/>
+<text x="700" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">1</text>
+<rect x="712" y="186" width="24" height="44" rx="0" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.0"/>
+<text x="724" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">0</text>
+<rect x="736" y="186" width="24" height="44" rx="0" fill="#E6F7F7" stroke="#4FB3B3" stroke-width="1.0"/>
+<text x="748" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">1</text>
+<rect x="760" y="186" width="24" height="44" rx="0" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.0"/>
+<text x="772" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">0</text>
+<rect x="784" y="186" width="24" height="44" rx="0" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.0"/>
+<text x="796" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">0</text>
+<rect x="808" y="186" width="24" height="44" rx="0" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.0"/>
+<text x="820" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">0</text>
+<rect x="832" y="186" width="24" height="44" rx="0" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.0"/>
+<text x="844" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">0</text>
+<rect x="856" y="186" width="24" height="44" rx="0" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.0"/>
+<text x="868" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">0</text>
+<rect x="880" y="186" width="24" height="44" rx="0" fill="#E6F7F7" stroke="#4FB3B3" stroke-width="1.0"/>
+<text x="892" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">1</text>
+<rect x="904" y="186" width="24" height="44" rx="0" fill="#E6F7F7" stroke="#4FB3B3" stroke-width="1.0"/>
+<text x="916" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">1</text>
+<rect x="928" y="186" width="24" height="44" rx="0" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.0"/>
+<text x="940" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">0</text>
+<rect x="952" y="186" width="24" height="44" rx="0" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.0"/>
+<text x="964" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">0</text>
+<rect x="976" y="186" width="24" height="44" rx="0" fill="#E6F7F7" stroke="#4FB3B3" stroke-width="1.0"/>
+<text x="988" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">1</text>
+<rect x="1000" y="186" width="24" height="44" rx="0" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.0"/>
+<text x="1012" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">0</text>
+<rect x="1024" y="186" width="24" height="44" rx="0" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.0"/>
+<text x="1036" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">0</text>
+<rect x="1048" y="186" width="24" height="44" rx="0" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.0"/>
+<text x="1060" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">0</text>
+<rect x="1072" y="186" width="24" height="44" rx="0" fill="#E6F7F7" stroke="#4FB3B3" stroke-width="1.0"/>
+<text x="1084" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">1</text>
+<rect x="1096" y="186" width="24" height="44" rx="0" fill="#E6F7F7" stroke="#4FB3B3" stroke-width="1.0"/>
+<text x="1108" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">1</text>
+<rect x="1120" y="186" width="24" height="44" rx="0" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.0"/>
+<text x="1132" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">0</text>
+<rect x="1144" y="186" width="24" height="44" rx="0" fill="#E6F7F7" stroke="#4FB3B3" stroke-width="1.0"/>
+<text x="1156" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">1</text>
+<rect x="1168" y="186" width="24" height="44" rx="0" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.0"/>
+<text x="1180" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">0</text>
+<rect x="1192" y="186" width="24" height="44" rx="0" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.0"/>
+<text x="1204" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">0</text>
+<rect x="1216" y="186" width="24" height="44" rx="0" fill="#E6F7F7" stroke="#4FB3B3" stroke-width="1.0"/>
+<text x="1228" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">1</text>
+<rect x="1240" y="186" width="24" height="44" rx="0" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.0"/>
+<text x="1252" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">0</text>
+<rect x="1264" y="186" width="24" height="44" rx="0" fill="#E6F7F7" stroke="#4FB3B3" stroke-width="1.0"/>
+<text x="1276" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">1</text>
+<rect x="1288" y="186" width="24" height="44" rx="0" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.0"/>
+<text x="1300" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">0</text>
+<rect x="1312" y="186" width="24" height="44" rx="0" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.0"/>
+<text x="1324" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">0</text>
+<rect x="1336" y="186" width="24" height="44" rx="0" fill="#E6F7F7" stroke="#4FB3B3" stroke-width="1.0"/>
+<text x="1348" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">1</text>
+<rect x="1360" y="186" width="24" height="44" rx="0" fill="#E6F7F7" stroke="#4FB3B3" stroke-width="1.0"/>
+<text x="1372" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">1</text>
+<rect x="1384" y="186" width="24" height="44" rx="0" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.0"/>
+<text x="1396" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">0</text>
+<rect x="1408" y="186" width="24" height="44" rx="0" fill="#E6F7F7" stroke="#4FB3B3" stroke-width="1.0"/>
+<text x="1420" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">1</text>
+<rect x="1432" y="186" width="24" height="44" rx="0" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.0"/>
+<text x="1444" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">0</text>
+<rect x="1456" y="186" width="24" height="44" rx="0" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.0"/>
+<text x="1468" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">0</text>
+<rect x="1480" y="186" width="24" height="44" rx="0" fill="#E6F7F7" stroke="#4FB3B3" stroke-width="1.0"/>
+<text x="1492" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">1</text>
+<rect x="1504" y="186" width="24" height="44" rx="0" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.0"/>
+<text x="1516" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">0</text>
+<rect x="1528" y="186" width="24" height="44" rx="0" fill="#E6F7F7" stroke="#4FB3B3" stroke-width="1.0"/>
+<text x="1540" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">1</text>
+<rect x="1552" y="186" width="24" height="44" rx="0" fill="#E6F7F7" stroke="#4FB3B3" stroke-width="1.0"/>
+<text x="1564" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">1</text>
+<rect x="1576" y="186" width="24" height="44" rx="0" fill="#E6F7F7" stroke="#4FB3B3" stroke-width="1.0"/>
+<text x="1588" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">1</text>
+<rect x="1600" y="186" width="24" height="44" rx="0" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.0"/>
+<text x="1612" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">0</text>
+<rect x="1624" y="186" width="24" height="44" rx="0" fill="#E6F7F7" stroke="#4FB3B3" stroke-width="1.0"/>
+<text x="1636" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">1</text>
+<rect x="1648" y="186" width="24" height="44" rx="0" fill="#E6F7F7" stroke="#4FB3B3" stroke-width="1.0"/>
+<text x="1660" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">1</text>
+<rect x="1672" y="186" width="24" height="44" rx="0" fill="#E6F7F7" stroke="#4FB3B3" stroke-width="1.0"/>
+<text x="1684" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">1</text>
+<rect x="1696" y="186" width="24" height="44" rx="0" fill="#E6F7F7" stroke="#4FB3B3" stroke-width="1.0"/>
+<text x="1708" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">1</text>
+<rect x="1720" y="186" width="24" height="44" rx="0" fill="#E6F7F7" stroke="#4FB3B3" stroke-width="1.0"/>
+<text x="1732" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">1</text>
+<rect x="1744" y="186" width="24" height="44" rx="0" fill="#E6F7F7" stroke="#4FB3B3" stroke-width="1.0"/>
+<text x="1756" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">1</text>
+<rect x="1768" y="186" width="24" height="44" rx="0" fill="#E6F7F7" stroke="#4FB3B3" stroke-width="1.0"/>
+<text x="1780" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">1</text>
+<rect x="1792" y="186" width="24" height="44" rx="0" fill="#E6F7F7" stroke="#4FB3B3" stroke-width="1.0"/>
+<text x="1804" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">1</text>
+<rect x="1816" y="186" width="24" height="44" rx="0" fill="#E6F7F7" stroke="#4FB3B3" stroke-width="1.0"/>
+<text x="1828" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">1</text>
+<rect x="1840" y="186" width="24" height="44" rx="0" fill="#E6F7F7" stroke="#4FB3B3" stroke-width="1.0"/>
+<text x="1852" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">1</text>
+<rect x="1864" y="186" width="24" height="44" rx="0" fill="#E6F7F7" stroke="#4FB3B3" stroke-width="1.0"/>
+<text x="1876" y="213" text-anchor="middle" font-size="21.3" fill="#333333" font-weight="bold">1</text>
+<text x="45" y="330" text-anchor="start" font-size="21.3" fill="#1F3A5F" font-weight="bold">CAN RX</text>
+<text x="45" y="354" text-anchor="start" font-size="21.3" fill="#666666">控制器逻辑电平</text>
+<polyline points="232,300 280,300 280,365 304,365 304,365 328,365 328,365 352,365 352,365 352,300 376,300 376,300 376,365 400,365 400,365 424,365 424,365 448,365 448,365 472,365 472,365 496,365 496,365 496,300 520,300 520,300 520,365 544,365 544,365 544,300 568,300 568,300 568,365 592,365 592,365 616,365 616,365 640,365 640,365 664,365 664,365 688,365 688,365 688,300 712,300 712,300 712,365 736,365 736,365 736,300 760,300 760,300 760,365 784,365 784,365 808,365 808,365 832,365 832,365 856,365 856,365 880,365 880,365 880,300 904,300 904,300 928,300 928,300 928,365 952,365 952,365 976,365 976,365 976,300 1000,300 1000,300 1000,365 1024,365 1024,365 1048,365 1048,365 1072,365 1072,365 1072,300 1096,300 1096,300 1120,300 1120,300 1120,365 1144,365 1144,365 1144,300 1168,300 1168,300 1168,365 1192,365 1192,365 1216,365 1216,365 1216,300 1240,300 1240,300 1240,365 1264,365 1264,365 1264,300 1288,300 1288,300 1288,365 1312,365 1312,365 1336,365 1336,365 1336,300 1360,300 1360,300 1384,300 1384,300 1384,365 1408,365 1408,365 1408,300 1432,300 1432,300 1432,365 1456,365 1456,365 1480,365 1480,365 1480,300 1504,300 1504,300 1504,365 1528,365 1528,365 1528,300 1552,300 1552,300 1576,300 1576,300 1600,300 1600,300 1600,365 1624,365 1624,365 1624,300 1648,300 1648,300 1672,300 1672,300 1696,300 1696,300 1720,300 1720,300 1744,300 1744,300 1768,300 1768,300 1792,300 1792,300 1816,300 1816,300 1840,300 1840,300 1864,300 1864,300 1888,300 1936,300" fill="none" stroke="#2F4B6E" stroke-width="4.0"/>
+<text x="264" y="305" text-anchor="end" font-size="21.3" fill="#666666">1</text>
+<text x="264" y="370" text-anchor="end" font-size="21.3" fill="#666666">0</text>
+<text x="45" y="470" text-anchor="start" font-size="21.3" fill="#A12F2B" font-weight="bold">CAN_H</text>
+<text x="45" y="495" text-anchor="start" font-size="21.3" fill="#666666">显性 3.5V</text>
+<text x="45" y="518" text-anchor="start" font-size="21.3" fill="#666666">隐性 2.5V</text>
+<polyline points="232,480 280,480 280,420 304,420 304,420 328,420 328,420 352,420 352,420 352,480 376,480 376,480 376,420 400,420 400,420 424,420 424,420 448,420 448,420 472,420 472,420 496,420 496,420 496,480 520,480 520,480 520,420 544,420 544,420 544,480 568,480 568,480 568,420 592,420 592,420 616,420 616,420 640,420 640,420 664,420 664,420 688,420 688,420 688,480 712,480 712,480 712,420 736,420 736,420 736,480 760,480 760,480 760,420 784,420 784,420 808,420 808,420 832,420 832,420 856,420 856,420 880,420 880,420 880,480 904,480 904,480 928,480 928,480 928,420 952,420 952,420 976,420 976,420 976,480 1000,480 1000,480 1000,420 1024,420 1024,420 1048,420 1048,420 1072,420 1072,420 1072,480 1096,480 1096,480 1120,480 1120,480 1120,420 1144,420 1144,420 1144,480 1168,480 1168,480 1168,420 1192,420 1192,420 1216,420 1216,420 1216,480 1240,480 1240,480 1240,420 1264,420 1264,420 1264,480 1288,480 1288,480 1288,420 1312,420 1312,420 1336,420 1336,420 1336,480 1360,480 1360,480 1384,480 1384,480 1384,420 1408,420 1408,420 1408,480 1432,480 1432,480 1432,420 1456,420 1456,420 1480,420 1480,420 1480,480 1504,480 1504,480 1504,420 1528,420 1528,420 1528,480 1552,480 1552,480 1576,480 1576,480 1600,480 1600,480 1600,420 1624,420 1624,420 1624,480 1648,480 1648,480 1672,480 1672,480 1696,480 1696,480 1720,480 1720,480 1744,480 1744,480 1768,480 1768,480 1792,480 1792,480 1816,480 1816,480 1840,480 1840,480 1864,480 1864,480 1888,480 1936,480" fill="none" stroke="#C0392B" stroke-width="4.0"/>
+<text x="264" y="425" text-anchor="end" font-size="21.3" fill="#A12F2B">3.5V</text>
+<text x="264" y="485" text-anchor="end" font-size="21.3" fill="#A12F2B">2.5V</text>
+<text x="45" y="570" text-anchor="start" font-size="21.3" fill="#267575" font-weight="bold">CAN_L</text>
+<text x="45" y="595" text-anchor="start" font-size="21.3" fill="#666666">显性 1.5V</text>
+<text x="45" y="618" text-anchor="start" font-size="21.3" fill="#666666">隐性 2.5V</text>
+<polyline points="232,560 280,560 280,620 304,620 304,620 328,620 328,620 352,620 352,620 352,560 376,560 376,560 376,620 400,620 400,620 424,620 424,620 448,620 448,620 472,620 472,620 496,620 496,620 496,560 520,560 520,560 520,620 544,620 544,620 544,560 568,560 568,560 568,620 592,620 592,620 616,620 616,620 640,620 640,620 664,620 664,620 688,620 688,620 688,560 712,560 712,560 712,620 736,620 736,620 736,560 760,560 760,560 760,620 784,620 784,620 808,620 808,620 832,620 832,620 856,620 856,620 880,620 880,620 880,560 904,560 904,560 928,560 928,560 928,620 952,620 952,620 976,620 976,620 976,560 1000,560 1000,560 1000,620 1024,620 1024,620 1048,620 1048,620 1072,620 1072,620 1072,560 1096,560 1096,560 1120,560 1120,560 1120,620 1144,620 1144,620 1144,560 1168,560 1168,560 1168,620 1192,620 1192,620 1216,620 1216,620 1216,560 1240,560 1240,560 1240,620 1264,620 1264,620 1264,560 1288,560 1288,560 1288,620 1312,620 1312,620 1336,620 1336,620 1336,560 1360,560 1360,560 1384,560 1384,560 1384,620 1408,620 1408,620 1408,560 1432,560 1432,560 1432,620 1456,620 1456,620 1480,620 1480,620 1480,560 1504,560 1504,560 1504,620 1528,620 1528,620 1528,560 1552,560 1552,560 1576,560 1576,560 1600,560 1600,560 1600,620 1624,620 1624,620 1624,560 1648,560 1648,560 1672,560 1672,560 1696,560 1696,560 1720,560 1720,560 1744,560 1744,560 1768,560 1768,560 1792,560 1792,560 1816,560 1816,560 1840,560 1840,560 1864,560 1864,560 1888,560 1936,560" fill="none" stroke="#247E7E" stroke-width="4.0"/>
+<text x="264" y="565" text-anchor="end" font-size="21.3" fill="#267575">2.5V</text>
+<text x="264" y="625" text-anchor="end" font-size="21.3" fill="#267575">1.5V</text>
+<text x="45" y="735" text-anchor="start" font-size="21.3" fill="#8A6100" font-weight="bold">Vdiff</text>
+<text x="45" y="759" text-anchor="start" font-size="21.3" fill="#666666">CAN_H − CAN_L</text>
+<polyline points="232,760 280,760 280,700 304,700 304,700 328,700 328,700 352,700 352,700 352,760 376,760 376,760 376,700 400,700 400,700 424,700 424,700 448,700 448,700 472,700 472,700 496,700 496,700 496,760 520,760 520,760 520,700 544,700 544,700 544,760 568,760 568,760 568,700 592,700 592,700 616,700 616,700 640,700 640,700 664,700 664,700 688,700 688,700 688,760 712,760 712,760 712,700 736,700 736,700 736,760 760,760 760,760 760,700 784,700 784,700 808,700 808,700 832,700 832,700 856,700 856,700 880,700 880,700 880,760 904,760 904,760 928,760 928,760 928,700 952,700 952,700 976,700 976,700 976,760 1000,760 1000,760 1000,700 1024,700 1024,700 1048,700 1048,700 1072,700 1072,700 1072,760 1096,760 1096,760 1120,760 1120,760 1120,700 1144,700 1144,700 1144,760 1168,760 1168,760 1168,700 1192,700 1192,700 1216,700 1216,700 1216,760 1240,760 1240,760 1240,700 1264,700 1264,700 1264,760 1288,760 1288,760 1288,700 1312,700 1312,700 1336,700 1336,700 1336,760 1360,760 1360,760 1384,760 1384,760 1384,700 1408,700 1408,700 1408,760 1432,760 1432,760 1432,700 1456,700 1456,700 1480,700 1480,700 1480,760 1504,760 1504,760 1504,700 1528,700 1528,700 1528,760 1552,760 1552,760 1576,760 1576,760 1600,760 1600,760 1600,700 1624,700 1624,700 1624,760 1648,760 1648,760 1672,760 1672,760 1696,760 1696,760 1720,760 1720,760 1744,760 1744,760 1768,760 1768,760 1792,760 1792,760 1816,760 1816,760 1840,760 1840,760 1864,760 1864,760 1888,760 1936,760" fill="none" stroke="#BF9000" stroke-width="4.0"/>
+<text x="264" y="705" text-anchor="end" font-size="21.3" fill="#8A6100">+2V</text>
+<text x="264" y="765" text-anchor="end" font-size="21.3" fill="#8A6100">0V</text>
+<rect x="80" y="850" width="500" height="118" rx="8" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.4"/>
+<text x="104" y="884" text-anchor="start" font-size="21.3" fill="#A12F2B" font-weight="bold">显性 Dominant = 逻辑 0</text>
+<text x="104" y="918" text-anchor="start" font-size="21.3" fill="#A12F2B">CAN_H ≈ 3.5V，CAN_L ≈ 1.5V</text>
+<text x="104" y="946" text-anchor="start" font-size="21.3" fill="#A12F2B">Vdiff ≈ +2V；CAN RX 读到 0</text>
+<rect x="620" y="850" width="500" height="118" rx="8" fill="#E6F7F7" stroke="#4FB3B3" stroke-width="1.4"/>
+<text x="644" y="884" text-anchor="start" font-size="21.3" fill="#267575" font-weight="bold">隐性 Recessive = 逻辑 1</text>
+<text x="644" y="918" text-anchor="start" font-size="21.3" fill="#267575">CAN_H ≈ 2.5V，CAN_L ≈ 2.5V</text>
+<text x="644" y="946" text-anchor="start" font-size="21.3" fill="#267575">Vdiff ≈ 0V；CAN RX 读到 1</text>
+<rect x="1160" y="850" width="760" height="118" rx="8" fill="#FAFBFD" stroke="#C9D4E4" stroke-width="1.4"/>
+<text x="1184" y="884" text-anchor="start" font-size="21.3" fill="#2F4B6E" font-weight="bold">示例边界</text>
+<text x="1184" y="918" text-anchor="start" font-size="21.3" fill="#3D4E66">标准帧 ID=0x102、2 字节数据；字段宽度非等比；CRC 为示意。</text>
+<text x="1184" y="946" text-anchor="start" font-size="21.3" fill="#3D4E66">S 为位填充位（连续 5 个同电平后插入反电平）——作用于 SOF 至 CRC 序列；</text>
+<text x="1184" y="972" text-anchor="start" font-size="21.3" fill="#3D4E66">CRC 界定符及其后不填充；ACK Slot 显示已应答。</text>
+<text x="1000" y="1030" text-anchor="middle" font-size="21.3" fill="#4D4D4D">关键：CAN_H、CAN_L 是两根物理线，Vdiff 才是承载显性/隐性逻辑的差分电压。</text>
+</svg>

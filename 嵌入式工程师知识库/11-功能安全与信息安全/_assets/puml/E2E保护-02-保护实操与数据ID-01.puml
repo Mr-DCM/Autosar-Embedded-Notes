@@ -1,0 +1,26 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 保护端 vs 检查端：Data ID 与计数器的交互（以 P05 为例）
+participant "发送 SWC" as TX
+participant "E2E Transformer\n(保护端 Protector)" as P
+participant "Com / PduR / 总线" as BUS
+participant "E2E Transformer\n(检查端 Checker)" as C
+participant "接收 SWC" as RX
+TX -> P : 原始数据 UserData
+P -> P : 读取固定 16-bit DataID\n+ 本地 8-bit Counter +1 (0..255)
+P -> P : CRC-16 = f(UserData, Counter, DataID)\n(P05 无随帧 Length 字段)
+P -> BUS : 受保护 I-PDU [CRC-16 | Counter | Data]\n(16-bit DataID **不上总线**)
+BUS -> C : I-PDU
+C -> C : 用**本地配置**的 16-bit DataID\n重算 CRC-16
+C -> C : 计算 DeltaCounter = (Rx - Last) mod 256\n与 MaxDeltaCounter 窗口比对
+alt 检查通过 (OK / OKSOMELOST)
+  C -> RX : 数据 + E2E_P05STATUS_OK\n(或 E2E_P05STATUS_OKSOMELOST)
+else CRC / 计数器 / 周期异常
+  C -> RX : E2E_P05STATUS_ERROR / WRONGSEQUENCE 等\n→ 替代值 / 冻结值策略
+end
+note over P, C
+  P05 的 16-bit Data ID 是收发双方的"暗号"：
+  隐式参与 CRC-16-CCITT 却从不传输，
+  路由错 / 错插帧因暗号对不上必然 CRC 失败
+end note
+@enduml

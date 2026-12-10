@@ -9,21 +9,7 @@
 
 AFE（Analog Front End，模拟前端）= 专用调理电路 + 高精度 ADC + 数字接口。它把某个垂直领域的物理量（电池电压、雷达回波、声压）变成 MCU 能读的数字量——**"专用"体现在前端电路与算法是领域知识，不在你的 MCU 上**：
 
-```plantuml
-@startuml
-title AFE 通用形态：以 BMS 电池监控为例
-skinparam defaultFontName "Microsoft YaHei"
-rectangle "电池包\n(几十~上百节电芯)" as CELL
-rectangle "AFE 芯片\n(专用前端)\n通道 ADC + 均衡 + 诊断" as AFE
-rectangle "菊花链/隔离通信\n(如 isoSPI/daisy-chain)" as DAISY
-rectangle "主控 MCU\n(BMC, AUTOSAR CP)\nTC377/S32K/RH850" as MCU
-rectangle "整车 CAN" as CAN
-CELL --> AFE : 每节电压/温度\n(高压域)
-AFE --> DAISY : 数字化后逐级回传
-DAISY --> MCU : 隔离侧接口\n(SPI/CAN 类)
-MCU --> CAN : SOC/SOH/故障上报
-@enduml
-```
+![AFE 通用形态：以 BMS 电池监控为例](../../_assets/svg/芯片行业版图-06-AFE与专用传感器-01.svg)
 
 ### 三大专用领域地图（家族级）
 
@@ -106,4 +92,4 @@ AFE 与主控 MCU 解耦，但驱动落在哪个平台、形态不同：
 
 ---
 
-维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图用 PlantUML 内嵌正文，规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。
+维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图统一以静态 SVG 存于本区 `_assets/svg/`（PlantUML 源码存 `_assets/puml/`），规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。

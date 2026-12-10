@@ -1,0 +1,10 @@
+{
+  "signal": [
+    {"name": "CS", "wave": "10.........1"},
+    {"name": "SCK(模式3)", "wave": "1.lhlhlhlh1.", "node": "...a"},
+    {"name": "MOSI", "wave": "x.3.4.5.6.x.", "data": ["B7", "B6", "B5", "B4"]},
+    {"name": "MISO", "wave": "x.7.8.9.2.x.", "data": ["B7", "B6", "B5", "B4"]}
+  ],
+  "head": {"text": "SPI 模式 3（CPOL=1, CPHA=1）：第1边沿(下降)切换，第2边沿(上升)采样", "tick": 0},
+  "foot": {"text": "空闲高电平；上升沿（如 a 处）稳态采样"}
+}

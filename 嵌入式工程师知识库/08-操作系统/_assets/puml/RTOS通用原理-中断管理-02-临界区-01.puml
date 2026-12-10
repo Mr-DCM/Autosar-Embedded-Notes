@@ -1,0 +1,27 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+
+title 临界区选型决策树：先问"防谁"，再问"多长"
+
+start
+:要挡住的对手是谁？;
+if (只挡任务？) then (是)
+  if (临界区很短？) then (是)
+    :锁调度\nGetResource(RES_SCHEDULER)\nvTaskSuspendAll();
+  else (否，可能较长)
+    :互斥量 / 信号量\n（可阻塞，让等待者让出 CPU）;
+  endif
+else (任务 + ISR 都要挡)
+  if (临界区极短（几 µs 级）？) then (是)
+    :关中断\nSuspendAllInterrupts()\ntaskENTER_CRITICAL();
+  else (否)
+    :重构：缩短临界区\n或改"ISR 只登记，任务串行处理";
+  endif
+endif
+if (跑在多核上？) then (是)
+  :关本核中断挡不住他核\n需换用原子操作或核间自旋锁;
+else (否，单核)
+  :采用上述单核临界区方案即可;
+endif
+stop
+@enduml

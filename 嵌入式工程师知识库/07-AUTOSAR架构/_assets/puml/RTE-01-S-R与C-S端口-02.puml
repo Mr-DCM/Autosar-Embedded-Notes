@@ -1,0 +1,16 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 传感器 SWC → RTE → 控制 SWC：一个 S/R 通道的完整链路
+left to right direction
+rectangle "Swc_Sensor\n（提供方 SWC）" as S <<blue>>
+package "RTE 运行时环境" {
+  rectangle "Rte_VehSpd 通道\n（生成缓冲 + 读写宏）" as RTE <<green>>
+}
+rectangle "Swc_Ctrl\n（需求方 SWC）" as C <<orange>>
+S --> RTE : P 端口\nRte_Write_VehSpd()
+RTE --> C : R 端口\nRte_Read_VehSpd()
+legend bottom
+  生成物：每端口一组 Rte_Read / Rte_Write 宏
+  同核 = 直接内存搬运；跨核 = 底层自动换 IOC 通道（见 03-IOC）
+endlegend
+@enduml

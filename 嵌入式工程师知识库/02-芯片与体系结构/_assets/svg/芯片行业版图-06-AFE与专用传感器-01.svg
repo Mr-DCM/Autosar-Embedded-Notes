@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="470" viewBox="0 0 1080 470">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1080" height="470" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="540" y="34" text-anchor="middle" class="title">AFE 通用形态：以 BMS 电池监控主链路为例</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle">AFE（模拟前端）= 专用调理电路 + 高精度 ADC + 诊断 + 数字接口，负责把高压/垂直物理量安全翻译给主控 MCU</text>
+
+  <!-- Main Domain Background Containers -->
+  <!-- High Voltage Domain -->
+  <rect x="24" y="72" width="414" height="222" rx="14" ry="14" fill="#FFF8F5" stroke="#E07B39" stroke-width="1.3" stroke-dasharray="6,4"/>
+  <rect x="40" y="84" width="212" height="24" rx="12" ry="12" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.2"/>
+  <text x="146" y="100" text-anchor="middle" class="label-red" style="font-size:11.5px;">高压域（High-Voltage Domain）</text>
+
+  <!-- Isolation Barrier Column -->
+  <rect x="464" y="72" width="166" height="222" rx="14" ry="14" fill="#F8F6FD" stroke="#7B5FB5" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <rect x="482" y="84" width="130" height="24" rx="12" ry="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.2"/>
+  <text x="547" y="100" text-anchor="middle" class="label-purple" style="font-size:11.5px;">电气隔离边界</text>
+
+  <!-- Low Voltage Domain -->
+  <rect x="656" y="72" width="400" height="222" rx="14" ry="14" fill="#F7F9FC" stroke="#7A96BC" stroke-width="1.3"/>
+  <rect x="672" y="84" width="228" height="24" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="786" y="100" text-anchor="middle" class="label-blue" style="font-size:11.5px;">低压控制域（Low-Voltage Domain）</text>
+
+  <!-- Node 1: Battery Pack (Red) -->
+  <rect x="38" y="128" width="140" height="120" rx="12" ry="12" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.6"/>
+  <text x="108" y="154" text-anchor="middle" class="label-red">电池包</text>
+  <text x="108" y="174" text-anchor="middle" class="small">几十 ~ 上百节电芯</text>
+  <text x="108" y="194" text-anchor="middle" class="small-muted">串并联高压模组</text>
+  <text x="108" y="212" text-anchor="middle" class="small-muted">单体电压 + NTC</text>
+  <text x="108" y="232" text-anchor="middle" class="small" style="font-weight:700; fill:#A12F2B;">400 V / 800 V 平台</text>
+
+  <!-- Arrow 1 -> 2 (gap 62px: 178..240) -->
+  <line x1="178" y1="188" x2="236" y2="188" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text x="207" y="174" text-anchor="middle" class="small-muted" style="font-size:10px;">每节电压</text>
+  <text x="207" y="206" text-anchor="middle" class="small-muted" style="font-size:10px;">与温度采样</text>
+
+  <!-- Node 2: AFE Chip (Orange) -->
+  <rect x="240" y="128" width="184" height="120" rx="12" ry="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="332" y="152" text-anchor="middle" class="label-orange">AFE 芯片（专用前端）</text>
+  <text x="332" y="173" text-anchor="middle" class="small">多通道同步 ADC 采集</text>
+  <text x="332" y="191" text-anchor="middle" class="small">被动均衡 + 线束开路诊断</text>
+  <text x="332" y="209" text-anchor="middle" class="small">冗余测量 + 内部看门狗</text>
+  <text x="332" y="232" text-anchor="middle" class="small-muted">BQ796xx / LTC681x / MC3377x</text>
+
+  <!-- Arrow 2 -> 3 (gap 56px: 424..480) -->
+  <line x1="424" y1="188" x2="476" y2="188" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text x="450" y="174" text-anchor="middle" class="small-muted" style="font-size:10px;">数字化</text>
+  <text x="450" y="206" text-anchor="middle" class="small-muted" style="font-size:10px;">级联回传</text>
+
+  <!-- Node 3: Daisy-Chain / Isolation (Purple) -->
+  <rect x="480" y="128" width="134" height="120" rx="12" ry="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <text x="547" y="154" text-anchor="middle" class="label-purple">菊花链 / 隔离</text>
+  <text x="547" y="176" text-anchor="middle" class="small">isoSPI / 链式</text>
+  <text x="547" y="196" text-anchor="middle" class="small-muted">变压器/容耦隔离</text>
+  <text x="547" y="214" text-anchor="middle" class="small-muted">多颗 AFE 串联</text>
+  <text x="547" y="232" text-anchor="middle" class="small" style="font-weight:700; fill:#5B3E96;">CRC + 帧计数</text>
+
+  <!-- Arrow 3 -> 4 (gap 58px: 614..672) -->
+  <line x1="614" y1="188" x2="668" y2="188" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text x="641" y="174" text-anchor="middle" class="small-muted" style="font-size:10px;">隔离侧</text>
+  <text x="641" y="206" text-anchor="middle" class="small-muted" style="font-size:10px;">SPI 接口</text>
+
+  <!-- Node 4: Main MCU (Blue) -->
+  <rect x="672" y="128" width="184" height="120" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="764" y="152" text-anchor="middle" class="label-blue">主控 MCU（BMC）</text>
+  <text x="764" y="172" text-anchor="middle" class="small">TC377 / S32K / RH850 (CP)</text>
+  <text x="764" y="191" text-anchor="middle" class="small">接口层：QSPI / LPSPI MCAL</text>
+  <text x="764" y="209" text-anchor="middle" class="small">协议层 CDD：解包 / CRC / 均衡</text>
+  <text x="764" y="229" text-anchor="middle" class="small-muted">诊断映射到 Dem + WdgM 喂狗</text>
+
+  <!-- Arrow 4 -> 5 (gap 60px: 856..916) -->
+  <line x1="856" y1="188" x2="912" y2="188" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text x="884" y="174" text-anchor="middle" class="small-muted" style="font-size:10px;">SOC/SOH</text>
+  <text x="884" y="206" text-anchor="middle" class="small-muted" style="font-size:10px;">故障上报</text>
+
+  <!-- Node 5: Vehicle CAN (Green) -->
+  <rect x="916" y="128" width="126" height="120" rx="12" ry="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="979" y="156" text-anchor="middle" class="label-green">整车 CAN</text>
+  <text x="979" y="179" text-anchor="middle" class="small">电池状态广播</text>
+  <text x="979" y="198" text-anchor="middle" class="small">热失控/绝缘告警</text>
+  <text x="979" y="218" text-anchor="middle" class="small-muted">VCU / 仪表 / 充电</text>
+
+  <!-- Bottom Role & Architecture Split Panel -->
+  <rect x="24" y="310" width="666" height="140" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="322" width="336" height="24" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="208" y="338" text-anchor="middle" class="label-blue" style="font-size:11.5px;">主控 MCU 侧软件分层与职责边界（跨平台复用架构）</text>
+
+  <!-- 4 Mini Cards inside bottom left -->
+  <rect x="40" y="358" width="150" height="78" rx="8" ry="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.3"/>
+  <text x="115" y="378" text-anchor="middle" class="label-blue" style="font-size:11.5px;">① 接口层 MCAL</text>
+  <text x="115" y="396" text-anchor="middle" class="small">Spi 时序/片选/波特率</text>
+  <text x="115" y="413" text-anchor="middle" class="small-muted">平台相关（TC377/S32K）</text>
+  <text x="115" y="428" text-anchor="middle" class="small-muted">★ 嵌入式主责</text>
+
+  <rect x="202" y="358" width="150" height="78" rx="8" ry="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.3"/>
+  <text x="277" y="378" text-anchor="middle" class="label-purple" style="font-size:11.5px;">② 协议层 CDD</text>
+  <text x="277" y="396" text-anchor="middle" class="small">组包解包 / CRC / 重试</text>
+  <text x="277" y="413" text-anchor="middle" class="small-muted">菊花链寻址（平台无关）</text>
+  <text x="277" y="428" text-anchor="middle" class="small-muted">★ 嵌入式主责</text>
+
+  <rect x="364" y="358" width="150" height="78" rx="8" ry="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.3"/>
+  <text x="439" y="378" text-anchor="middle" class="label-yellow" style="font-size:11.5px;">③ 诊断与安全层</text>
+  <text x="439" y="396" text-anchor="middle" class="small">开路/过温映射 Dem</text>
+  <text x="439" y="413" text-anchor="middle" class="small-muted">AFE 看门狗纳入 WdgM</text>
+  <text x="439" y="428" text-anchor="middle" class="small-muted">★ 嵌入式主责</text>
+
+  <rect x="526" y="358" width="148" height="78" rx="8" ry="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.3"/>
+  <text x="600" y="378" text-anchor="middle" class="label-green" style="font-size:11.5px;">④ 应用算法层</text>
+  <text x="600" y="396" text-anchor="middle" class="small">SOC / SOH / SOP 估算</text>
+  <text x="600" y="413" text-anchor="middle" class="small-muted">电化学 / 算法团队主导</text>
+  <text x="600" y="428" text-anchor="middle" class="small-muted">跨专业协作边界</text>
+
+  <!-- Bottom Right Card: Other Dedicated AFE Domains -->
+  <rect x="706" y="310" width="350" height="140" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="722" y="322" width="246" height="24" rx="12" ry="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.2"/>
+  <text x="845" y="338" text-anchor="middle" class="label-orange" style="font-size:11.5px;">举一反三：其他垂直专用前端</text>
+
+  <text x="724" y="368" class="small"><tspan style="font-weight:700; fill:#2F4B6E;">• 毫米波雷达</tspan>：TI AWR（射频+DSP → ETH/CAN）</text>
+  <text x="724" y="390" class="small"><tspan style="font-weight:700; fill:#5B3E96;">• 车载音频</tspan>：ADI A2B 菊花链 + 音频 DSP</text>
+  <text x="724" y="412" class="small"><tspan style="font-weight:700; fill:#3F6F35;">• 电流 / MEMS</tspan>：霍尔/压力（SENT 走 Icu 或 SPI）</text>
+  <text x="724" y="435" class="small-muted">心法：懂接口、懂诊断、懂链路，不重造垂直专业</text>
+</svg>

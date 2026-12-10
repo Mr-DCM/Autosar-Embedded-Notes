@@ -7,41 +7,7 @@
 
 你在应用里写了一个变量：`车速 = 88`。半毫秒后，另一颗 ECU 的应用读到了它。中间发生了什么？
 
-```plantuml
-@startuml
- autonumber on
- box "发送 ECU" #F8F8F8
- participant "应用 SWC\n(车速信号)" as APP1
- participant "Com" as COM1
- participant "PduR" as PDUR1
- participant "CanIf" as CANIF1
- participant "CanDrv\n(MCAL)" as DRV1
- end box
- participant "CAN 总线\n(双绞线)" as BUS
- box "接收 ECU" #F8F8F8
- participant "CanDrv\n(MCAL)" as DRV2
- participant "CanIf" as CANIF2
- participant "PduR" as PDUR2
- participant "Com" as COM2
- participant "应用 SWC\n(读车速)" as APP2
- end box
-
- APP1 -> COM1 : 写信号 VehSpd = 88
- note right of COM1 : Com 按通讯矩阵把信号\n装配进 PDU 的数据位
- COM1 -> PDUR1 : 发送 PDU
- note right of PDUR1 : PduR 是"路由表"：\n这个 PDU 走哪条总线、哪个 ID
- PDUR1 -> CANIF1 : 转交 CanIf
- note right of CANIF1 : CanIf 做通用包装：\n选硬件对象(Hth)、管理发送队列
- CANIF1 -> DRV1 : Can_Write()
- note right of DRV1 : MCAL 驱动真正碰\nCAN 控制器寄存器
- DRV1 -> BUS : 帧上总线（含 ID、DLC、数据、CRC）
- BUS -> DRV2 : 收发器拾取电平 → 控制器收帧
- DRV2 -> CANIF2 : 接收中断 + CanIf 归一化
- CANIF2 -> PDUR2 : 按接收 PDU ID 上交
- PDUR2 -> COM2 : 路由到 Com 的接收 PDU
- COM2 -> APP2 : 信号通知（或应用轮询读取）
-@enduml
-```
+![一帧 CAN 报文的一生：发送端信号打包 → 总线传输 → 接收端解包](../_assets/svg/01-从一帧CAN报文说起-车载网络全景-01.svg)
 
 五个直觉要点：
 
@@ -118,4 +84,4 @@ CAN 与 LIN 整目录归入 L1 带是"归带从主"：它们的协议原理是�
 
 ---
 
-维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图用 PlantUML 内嵌正文，规范见 [图表规范与模板](../../00-总览/图表规范与模板.md)。
+维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图统一以静态 SVG 存于本区 `_assets/svg/`（PlantUML 源码存 `_assets/puml/`），规范见 [图表规范与模板](../../00-总览/图表规范与模板.md)。

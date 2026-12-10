@@ -1,0 +1,23 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+skinparam nodesep 34
+skinparam ranksep 40
+title CDD / ODX / Dcm 配置生成链路
+
+rectangle "OEM 诊断模板\n(Template .cdd)" as TPL <<blue>>
+rectangle "CANdela Studio\n(ECU 变体编辑)" as CDS <<blue>>
+rectangle "CDD 工程文件\n(.cdd)" as CDD <<yellow>>
+rectangle "ODX 导出\n(.odx / .pdx)" as ODX <<yellow>>
+rectangle "配置生成器\n(DaVinci / EB tresos)" as GEN <<purple>>
+rectangle "Dcm 配置\n(DcmDsp 服务/DID)" as DCM <<green>>
+rectangle "CANoe.DiVa\n等测试工具" as TEST <<orange>>
+
+TPL -right-> CDS : 基于模板创建
+CDS -right-> CDD : 保存工程
+CDD -down-> ODX : 导出标准格式
+ODX -left-> GEN : 导入诊断描述
+GEN -left-> DCM : 生成服务/DID/会话配置
+ODX -right-> TEST : 一致性/回归测试
+TPL -[hidden]down-> DCM
+CDS -[hidden]down-> GEN
+@enduml

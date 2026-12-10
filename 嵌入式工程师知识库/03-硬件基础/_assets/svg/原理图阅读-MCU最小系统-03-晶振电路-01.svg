@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="470" viewBox="0 0 1040 470">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4A78B8"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1040" height="470" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="520" y="34" text-anchor="middle" class="title" font-size="18">MCU 皮尔斯（Pierce）石英晶体振荡电路与负载电容拓扑</text>
+  <text x="520" y="54" text-anchor="middle" class="subtitle" font-size="12">片内反相放大器提供 180° 相移 + 外部 π 型晶体谐振网络提供另 180° 相移 → 满足巴克豪森起振条件</text>
+
+  <!-- Left Panel: Pierce Circuit Schematic -->
+  <rect x="24" y="72" width="652" height="328" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="86" width="320" height="24" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="200" y="102" text-anchor="middle" class="label-blue" font-size="12">① 皮尔斯振荡电路标准原理图（片内 + 片外）</text>
+
+  <rect x="40" y="120" width="620" height="264" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- MCU Internal Box (Top) -->
+  <rect x="136" y="130" width="428" height="94" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6" stroke-dasharray="5,3"/>
+  <text x="146" y="146" class="label-blue" font-size="10">MCU 片内振荡器</text>
+
+  <!-- Inverter Symbol inside MCU (center x=346, y=184) -->
+  <line x1="208" y1="184" x2="314" y2="184" stroke="#4A78B8" stroke-width="2.2"/>
+  <polygon points="314,164 314,204 362,184" fill="#FFFFFF" stroke="#2F4B6E" stroke-width="2.0"/>
+  <circle cx="368" cy="184" r="5" fill="#FFFFFF" stroke="#2F4B6E" stroke-width="2.0"/>
+  <line x1="373" y1="184" x2="492" y2="184" stroke="#4A78B8" stroke-width="2.2"/>
+  <text x="342" y="216" text-anchor="middle" class="small-muted" font-size="10">片内反相放大器（线性偏置）</text>
+
+  <!-- Feedback Resistor Rf across Inverter (y=148) -->
+  <circle cx="244" cy="184" r="3.8" fill="#4A78B8"/>
+  <circle cx="446" cy="184" r="3.8" fill="#4A78B8"/>
+  <line x1="244" y1="184" x2="244" y2="152" stroke="#BF9000" stroke-width="1.8"/>
+  <line x1="244" y1="152" x2="306" y2="152" stroke="#BF9000" stroke-width="1.8"/>
+  <rect x="306" y="140" width="84" height="22" rx="4" ry="4" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+  <text x="348" y="155" text-anchor="middle" class="label-yellow" font-size="10.5">Rf ≈ 1 MΩ</text>
+  <line x1="390" y1="152" x2="446" y2="152" stroke="#BF9000" stroke-width="1.8"/>
+  <line x1="446" y1="152" x2="446" y2="184" stroke="#BF9000" stroke-width="1.8"/>
+  <text x="488" y="154" text-anchor="middle" class="small-muted" font-size="10">常在片内</text>
+
+  <!-- Output to Internal PLL / Clock Tree -->
+  <line x1="492" y1="184" x2="554" y2="184" stroke="#4A78B8" stroke-width="2.0" marker-end="url(#arr-blue)"/>
+  <text x="526" y="175" text-anchor="middle" class="label-blue" font-size="10">至 PLL</text>
+
+  <!-- MCU Pins XTAL_IN (x=208) and XTAL_OUT (x=492) -->
+  <line x1="208" y1="184" x2="208" y2="274" stroke="#4A78B8" stroke-width="2.2"/>
+  <rect x="166" y="212" width="84" height="22" rx="5" ry="5" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.4"/>
+  <text x="208" y="227" text-anchor="middle" class="label-blue" font-size="10.5">XTAL_IN</text>
+
+  <line x1="492" y1="184" x2="492" y2="274" stroke="#4A78B8" stroke-width="2.2"/>
+  <rect x="448" y="212" width="88" height="22" rx="5" ry="5" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.4"/>
+  <text x="492" y="227" text-anchor="middle" class="label-blue" font-size="10.5">XTAL_OUT</text>
+
+  <!-- Optional Series Damping Resistor Rs (between XTAL_OUT and X1/CL2 node) -->
+  <rect x="404" y="262" width="66" height="24" rx="4" ry="4" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+  <text x="437" y="278" text-anchor="middle" class="label-orange" font-size="10.5">Rs(可选)</text>
+  <line x1="470" y1="274" x2="492" y2="274" stroke="#4A78B8" stroke-width="2.2"/>
+
+  <!-- Quartz Crystal X1 Symbol (center x=300, y=274) -->
+  <line x1="208" y1="274" x2="280" y2="274" stroke="#4A78B8" stroke-width="2.2"/>
+  <!-- Left plate -->
+  <line x1="280" y1="258" x2="280" y2="290" stroke="#3F6F35" stroke-width="2.6"/>
+  <!-- Crystal rectangle -->
+  <rect x="288" y="256" width="24" height="36" rx="2" ry="2" fill="#EAF4E4" stroke="#3F6F35" stroke-width="2.0"/>
+  <!-- Right plate -->
+  <line x1="320" y1="258" x2="320" y2="290" stroke="#3F6F35" stroke-width="2.6"/>
+  <line x1="320" y1="274" x2="404" y2="274" stroke="#4A78B8" stroke-width="2.2"/>
+  <text x="300" y="249" text-anchor="middle" class="label-green" font-size="11.5">石英晶体 X1</text>
+  <text x="300" y="307" text-anchor="middle" class="small-muted" font-size="10">8 / 16 / 20 MHz</text>
+
+  <!-- Load Cap CL1 (x=208 -> GND) -->
+  <circle cx="208" cy="274" r="4.2" fill="#4A78B8"/>
+  <line x1="208" y1="274" x2="208" y2="314" stroke="#7B5FB5" stroke-width="2.0"/>
+  <line x1="192" y1="314" x2="224" y2="314" stroke="#7B5FB5" stroke-width="2.4"/>
+  <line x1="192" y1="321" x2="224" y2="321" stroke="#7B5FB5" stroke-width="2.4"/>
+  <line x1="208" y1="321" x2="208" y2="348" stroke="#7B5FB5" stroke-width="2.0"/>
+  <text x="150" y="320" text-anchor="middle" class="label-purple" font-size="11.5">CL1 (C0G)</text>
+  <text x="150" y="336" text-anchor="middle" class="small-muted" font-size="10">例 16 pF</text>
+  <!-- GND under CL1 -->
+  <line x1="194" y1="348" x2="222" y2="348" stroke="#5A6B84" stroke-width="2.0"/>
+  <line x1="199" y1="354" x2="217" y2="354" stroke="#5A6B84" stroke-width="1.6"/>
+  <line x1="204" y1="360" x2="212" y2="360" stroke="#5A6B84" stroke-width="1.4"/>
+  <text x="208" y="374" text-anchor="middle" class="small-muted" font-size="10">GND</text>
+
+  <!-- Load Cap CL2 (x=378 -> GND, on crystal side of Rs) -->
+  <circle cx="378" cy="274" r="4.2" fill="#4A78B8"/>
+  <line x1="378" y1="274" x2="378" y2="314" stroke="#7B5FB5" stroke-width="2.0"/>
+  <line x1="362" y1="314" x2="394" y2="314" stroke="#7B5FB5" stroke-width="2.4"/>
+  <line x1="362" y1="321" x2="394" y2="321" stroke="#7B5FB5" stroke-width="2.4"/>
+  <line x1="378" y1="321" x2="378" y2="348" stroke="#7B5FB5" stroke-width="2.0"/>
+  <text x="444" y="320" text-anchor="middle" class="label-purple" font-size="11.5">CL2 (C0G)</text>
+  <text x="444" y="336" text-anchor="middle" class="small-muted" font-size="10">例 16 pF</text>
+  <!-- GND under CL2 -->
+  <line x1="364" y1="348" x2="392" y2="348" stroke="#5A6B84" stroke-width="2.0"/>
+  <line x1="369" y1="354" x2="387" y2="354" stroke="#5A6B84" stroke-width="1.6"/>
+  <line x1="374" y1="360" x2="382" y2="360" stroke="#5A6B84" stroke-width="1.4"/>
+  <text x="378" y="374" text-anchor="middle" class="small-muted" font-size="10">GND</text>
+
+  <!-- Rs Callout -->
+  <text x="568" y="274" text-anchor="middle" class="small-muted" font-size="10">Rs 限幅防过驱</text>
+  <text x="568" y="290" text-anchor="middle" class="small-muted" font-size="10">（典型 0~几百 Ω）</text>
+
+  <!-- Right Panel: Formula & Component Roles -->
+  <rect x="694" y="72" width="322" height="328" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="710" y="86" width="234" height="24" rx="12" ry="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.2"/>
+  <text x="827" y="102" text-anchor="middle" class="label-purple" font-size="12">② 负载电容匹配与元件职责</text>
+
+  <!-- Formula Card -->
+  <rect x="710" y="120" width="290" height="106" rx="10" ry="10" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.4"/>
+  <text x="855" y="142" text-anchor="middle" class="label-purple" font-size="12">负载电容匹配公式</text>
+  <text x="855" y="164" text-anchor="middle" class="label-blue" font-size="12">C_L = (CL1 × CL2)/(CL1 + CL2) + C_stray</text>
+  <line x1="726" y1="175" x2="984" y2="175" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="855" y="194" text-anchor="middle" class="small" font-size="10.5">例：标称 CL=12pF、杂散 C_stray≈4pF</text>
+  <text x="855" y="213" text-anchor="middle" class="label-green" font-size="11">→ 取 CL1 = CL2 = 16 pF（串联 8pF ✓）</text>
+
+  <!-- Component Roles Card -->
+  <rect x="710" y="238" width="290" height="146" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="724" y="260" class="label-yellow" font-size="11.5">• Rf（1 MΩ 反馈电阻）：</text>
+  <text x="734" y="276" class="small" font-size="10.5">将反相器直流偏置在线性高增益放大区</text>
+
+  <text x="724" y="299" class="label-purple" font-size="11.5">• CL1 / CL2（必须 C0G/NP0）：</text>
+  <text x="734" y="315" class="small" font-size="10.5">CL 偏大 → 频率偏低；CL 偏小 → 频率偏高</text>
+
+  <text x="724" y="338" class="label-orange" font-size="11.5">• Rs（可选串联阻尼电阻）：</text>
+  <text x="734" y="354" class="small" font-size="10.5">限制驱动功率，防晶体过驱老化或停振</text>
+  <text x="734" y="372" class="small-muted" font-size="10">布局：紧贴 MCU 引脚，下方铺净地屏蔽</text>
+
+  <!-- Bottom Warning Strip -->
+  <rect x="24" y="414" width="992" height="40" rx="10" ry="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.3"/>
+  <text x="520" y="439" text-anchor="middle" class="label-red" font-size="12">实测防坑：普通示波器探头电容（~10 pF）直接压在 XTAL 引脚会严重拉偏频率甚至停振！请用低容探头或测 MCU 时钟输出脚</text>
+</svg>

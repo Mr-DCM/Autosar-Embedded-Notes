@@ -1,0 +1,26 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 练手项目 04：LIN 严格主从通信时序（CANoe 主站 + 板端从站）
+autonumber
+
+participant "主节点\n（CANoe + LDF 调度表）" as M
+participant "LIN 单线总线\n（12V / 19200 bps）" as B
+participant "从节点\n（你的 ECU · LinDrv）" as S
+
+== 场景 A：帧 ID 0x10（PID = 0x50）· 从机发布（按键状态，2 字节） ==
+M -> B : 发送帧头：Break(≥13位显性) + Sync(0x55) + PID(0x50)
+B -> S : 从节点测 Sync 对齐波特率，识别 PID = 0x50
+S -> B : 规定时隙内回传响应：Data[2] + Enhanced Checksum
+B -> M : 主节点校验通过并接收按键状态（LIN 无 ACK 应答帧）
+
+== 场景 B：帧 ID 0x11（PID = 0x11）· 主机发布 / 从机订阅（LED 命令，1 字节） ==
+M -> B : 发送帧头：Break + Sync(0x55) + PID(0x11)
+M -> B : 主节点紧接着发送响应：Data[1] + Enhanced Checksum
+B -> S : 从节点接收帧头与数据，校验通过
+S -> S : 回调拷贝并置标志，任务控制 LED
+
+note over M, S
+  LIN 调度表由主节点按固定时隙循环点名：从节点永不主动发帧头；
+  “发布(Publish)”=发数据方，“订阅(Subscribe)”=收数据方。
+end note
+@enduml

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="514" viewBox="0 0 720 514" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+  <rect x="0" y="0" width="720" height="514" fill="#FFFFFF"/>
+  <text x="360.0" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#1F3A5F">CAN 网络唤醒时序：报文→收发器检测→RXD 拉低→MCU 唤醒→软件接管</text>
+  <line x1="140.0" y1="84.0" x2="140.0" y2="408.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="161.0" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">0</text>
+  <line x1="182.0" y1="84.0" x2="182.0" y2="408.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="203.0" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">1</text>
+  <line x1="224.0" y1="84.0" x2="224.0" y2="408.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="245.0" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">2</text>
+  <line x1="266.0" y1="84.0" x2="266.0" y2="408.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="287.0" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">3</text>
+  <line x1="308.0" y1="84.0" x2="308.0" y2="408.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="329.0" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">4</text>
+  <line x1="350.0" y1="84.0" x2="350.0" y2="408.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="371.0" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">5</text>
+  <line x1="392.0" y1="84.0" x2="392.0" y2="408.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="413.0" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">6</text>
+  <line x1="434.0" y1="84.0" x2="434.0" y2="408.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="455.0" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">7</text>
+  <line x1="476.0" y1="84.0" x2="476.0" y2="408.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="497.0" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">8</text>
+  <line x1="518.0" y1="84.0" x2="518.0" y2="408.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="539.0" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">9</text>
+  <line x1="560.0" y1="84.0" x2="560.0" y2="408.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="581.0" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">10</text>
+  <line x1="602.0" y1="84.0" x2="602.0" y2="408.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="623.0" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">11</text>
+  <line x1="644.0" y1="84.0" x2="644.0" y2="408.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <rect x="16" y="92.0" width="688" height="50.0" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="126.0" y="122.0" text-anchor="end" font-size="13.5" font-weight="bold" fill="#2F4B6E">CAN 总线</text>
+  <line x1="140.0" y1="100.0" x2="266.0" y2="100.0" stroke="#2F4B6E" stroke-width="2"/>
+  <line x1="266.0" y1="100.0" x2="266.0" y2="134.0" stroke="#2F4B6E" stroke-width="2"/>
+  <line x1="266.0" y1="134.0" x2="350.0" y2="134.0" stroke="#2F4B6E" stroke-width="2"/>
+  <polygon points="350.0,117.0 356.0,100.0 470.0,100.0 476.0,117.0 470.0,134.0 356.0,134.0" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="3,2"/>
+  <polygon points="476.0,117.0 482.0,100.0 638.0,100.0 644.0,117.0 638.0,134.0 482.0,134.0" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="560.0" y="121.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#2F4B6E">总线通信</text>
+  <rect x="16" y="158.0" width="688" height="50.0" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="126.0" y="188.0" text-anchor="end" font-size="13.5" font-weight="bold" fill="#2F4B6E">RXD</text>
+  <line x1="140.0" y1="166.0" x2="308.0" y2="166.0" stroke="#2F4B6E" stroke-width="2"/>
+  <line x1="308.0" y1="166.0" x2="308.0" y2="200.0" stroke="#2F4B6E" stroke-width="2"/>
+  <line x1="308.0" y1="200.0" x2="644.0" y2="200.0" stroke="#2F4B6E" stroke-width="2"/>
+  <rect x="16" y="224.0" width="688" height="50.0" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="126.0" y="254.0" text-anchor="end" font-size="13.5" font-weight="bold" fill="#2F4B6E">MCU 电源域</text>
+  <polygon points="140.0,249.0 146.0,232.0 344.0,232.0 350.0,249.0 344.0,266.0 146.0,266.0" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="245.0" y="253.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#8A6100">睡眠(常电域)</text>
+  <polygon points="350.0,249.0 356.0,232.0 638.0,232.0 644.0,249.0 638.0,266.0 356.0,266.0" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="497.0" y="253.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#3F6F35">唤醒</text>
+  <rect x="16" y="290.0" width="688" height="50.0" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="126.0" y="320.0" text-anchor="end" font-size="13.5" font-weight="bold" fill="#2F4B6E">软件动作</text>
+  <polygon points="140.0,315.0 146.0,298.0 386.0,298.0 392.0,315.0 386.0,332.0 146.0,332.0" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="3,2"/>
+  <polygon points="392.0,315.0 398.0,298.0 638.0,298.0 644.0,315.0 638.0,332.0 398.0,332.0" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="518.0" y="319.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#B3541E">时钟+收发器初始化</text>
+  <rect x="16" y="356.0" width="688" height="50.0" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="126.0" y="386.0" text-anchor="end" font-size="13.5" font-weight="bold" fill="#2F4B6E">收发器模式</text>
+  <polygon points="140.0,381.0 146.0,364.0 470.0,364.0 476.0,381.0 470.0,398.0 146.0,398.0" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="308.0" y="385.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#8A6100">待机(Standby)</text>
+  <polygon points="476.0,381.0 482.0,364.0 638.0,364.0 644.0,381.0 638.0,398.0 482.0,398.0" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="560.0" y="385.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#3F6F35">正常</text>
+  <circle cx="276.5" cy="117.0" r="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+  <text x="276.5" y="121.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#8A6100">a</text>
+  <circle cx="318.5" cy="183.0" r="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+  <text x="318.5" y="187.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#8A6100">c</text>
+  <circle cx="402.5" cy="315.0" r="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+  <text x="402.5" y="319.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#8A6100">d</text>
+  <rect x="24" y="424.0" width="672" height="26" rx="6" fill="#FFF2CC" stroke="#BF9000" stroke-width="1"/>
+  <text x="38" y="441.5" text-anchor="start" font-size="12.5" font-weight="bold" fill="#8A6100">时序约束 [a~c 总线显性位被待机检测器捕获并拉低 RXD]</text>
+  <rect x="24" y="456.0" width="672" height="26" rx="6" fill="#FFF2CC" stroke="#BF9000" stroke-width="1"/>
+  <text x="38" y="473.5" text-anchor="start" font-size="12.5" font-weight="bold" fill="#8A6100">时序约束 [c~d 唤醒中断里初始化时钟与收发器后接管总线]</text>
+</svg>

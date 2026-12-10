@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="744" viewBox="0 0 1440 744" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444444"/></marker></defs>
+<rect x="0" y="0" width="1440" height="744" fill="#FFFFFF"/>
+<text x="576" y="32" text-anchor="middle" font-size="23.0" fill="#1F3A5F" font-weight="bold">Startup Sequence：从 InitTask 到 RUN</text>
+<text x="576" y="62" text-anchor="middle" font-size="17.3" fill="#666666">EcuM Flex：模块初始化、NvM_ReadAll 与 Rte_Start 均在 BswM_Init 内完成</text>
+<rect x="8" y="100" width="292" height="140" rx="6" fill="#F2F2F2" stroke="#999999" stroke-width="1.4"/>
+<text x="154" y="140" text-anchor="middle" font-size="17.3" fill="#4D4D4D" font-weight="bold">1. Default_Init_Task</text>
+<text x="154" y="164" text-anchor="middle" font-size="15.4" fill="#4D4D4D">DriverInitOne Callout</text>
+<text x="154" y="185" text-anchor="middle" font-size="15.4" fill="#4D4D4D">MCAL 基础模块初始化</text>
+<text x="154" y="207" text-anchor="middle" font-size="15.4" fill="#4D4D4D">进入 EcuM_StartupTwo</text>
+<rect x="330" y="100" width="268" height="140" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="464" y="140" text-anchor="middle" font-size="17.3" fill="#2F4B6E" font-weight="bold">2. EcuM_StartupTwo</text>
+<text x="464" y="164" text-anchor="middle" font-size="15.4" fill="#2F4B6E">SchM_Start</text>
+<text x="464" y="185" text-anchor="middle" font-size="15.4" fill="#2F4B6E">SchM_Init</text>
+<text x="464" y="207" text-anchor="middle" font-size="15.4" fill="#2F4B6E">调用 BswM_Init</text>
+<rect x="628" y="100" width="240" height="140" rx="6" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+<text x="748" y="140" text-anchor="middle" font-size="17.3" fill="#5B3E96" font-weight="bold">3. BswM_Init</text>
+<text x="748" y="164" text-anchor="middle" font-size="15.4" fill="#5B3E96">初始化各分区变量</text>
+<text x="748" y="185" text-anchor="middle" font-size="15.4" fill="#5B3E96">执行初始化 ActionList</text>
+<text x="748" y="207" text-anchor="middle" font-size="15.4" fill="#5B3E96">内部顺序见下方</text>
+<rect x="897" y="100" width="280" height="140" rx="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<text x="1037" y="151" text-anchor="middle" font-size="17.3" fill="#B3541E" font-weight="bold">4. SchM_StartTiming</text>
+<text x="1037" y="174" text-anchor="middle" font-size="15.4" fill="#B3541E">BswM_Init 返回后</text>
+<text x="1037" y="196" text-anchor="middle" font-size="15.4" fill="#B3541E">启动调度时基</text>
+<rect x="1207" y="100" width="224" height="140" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="1319" y="151" text-anchor="middle" font-size="17.3" fill="#3F6F35" font-weight="bold">5. RUN</text>
+<text x="1319" y="174" text-anchor="middle" font-size="15.4" fill="#3F6F35">EcuM Flex</text>
+<text x="1319" y="196" text-anchor="middle" font-size="15.4" fill="#3F6F35">置 ECUM_STATE_RUN</text>
+<line x1="300" y1="169" x2="330" y2="169" fill="none" stroke="#444444" stroke-width="2.8" marker-end="url(#arrow)"/>
+<line x1="598" y1="169" x2="628" y2="169" fill="none" stroke="#444444" stroke-width="2.8" marker-end="url(#arrow)"/>
+<line x1="868" y1="169" x2="897" y2="169" fill="none" stroke="#444444" stroke-width="2.8" marker-end="url(#arrow)"/>
+<line x1="1177" y1="169" x2="1207" y2="169" fill="none" stroke="#444444" stroke-width="2.8" marker-end="url(#arrow)"/>
+<rect x="32" y="276" width="1376" height="444" rx="9" fill="#F8F9FC" stroke="#7A96BC" stroke-width="1.8" stroke-dasharray="7,4"/>
+<text x="56" y="308" text-anchor="start" font-size="22.1" fill="#2F4B6E" font-weight="bold">BswM_Init 内部：主分区初始化 ActionList（按生成代码顺序）</text>
+<rect x="56" y="336" width="416" height="336" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="264" y="431" text-anchor="middle" font-size="17.3" fill="#2F4B6E" font-weight="bold">A. 看门狗与通信栈</text>
+<text x="264" y="454" text-anchor="middle" font-size="15.4" fill="#2F4B6E">EcuM_ClearValidatedWakeupEvent</text>
+<text x="264" y="476" text-anchor="middle" font-size="15.4" fill="#2F4B6E">WdgM_Init</text>
+<text x="264" y="498" text-anchor="middle" font-size="15.4" fill="#2F4B6E">CanTrcv_30_Tja1145_Init</text>
+<text x="264" y="519" text-anchor="middle" font-size="15.4" fill="#2F4B6E">Can_Init → CanIf_Init → Com_Init</text>
+<text x="264" y="541" text-anchor="middle" font-size="15.4" fill="#2F4B6E">PduR_Init</text>
+<text x="264" y="562" text-anchor="middle" font-size="15.4" fill="#2F4B6E">CanSM_Init → CanNm_Init → Nm_Init</text>
+<text x="264" y="584" text-anchor="middle" font-size="15.4" fill="#2F4B6E">CanTp_Init → CanXcp_Init → Xcp_Init</text>
+<rect x="512" y="336" width="416" height="336" rx="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<text x="720" y="431" text-anchor="middle" font-size="17.3" fill="#B3541E" font-weight="bold">B. 存储、诊断与系统服务</text>
+<text x="720" y="454" text-anchor="middle" font-size="15.4" fill="#B3541E">NvM_Init</text>
+<text x="720" y="476" text-anchor="middle" font-size="15.4" fill="#B3541E">BswM_INIT_NvMReadAll</text>
+<text x="720" y="498" text-anchor="middle" font-size="15.4" fill="#B3541E">BswM_AL_SetProgrammableInterrupts</text>
+<text x="720" y="519" text-anchor="middle" font-size="15.4" fill="#B3541E">ComM_Init</text>
+<text x="720" y="541" text-anchor="middle" font-size="15.4" fill="#B3541E">Dcm_Init → Dem_Init</text>
+<text x="720" y="562" text-anchor="middle" font-size="15.4" fill="#B3541E">Rtm_Init_0 / 1 / 2</text>
+<text x="720" y="584" text-anchor="middle" font-size="15.4" fill="#B3541E">VDem42_Init</text>
+<rect x="968" y="336" width="416" height="336" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="1176" y="420" text-anchor="middle" font-size="17.3" fill="#3F6F35" font-weight="bold">C. RTE 启动与多分区次序</text>
+<text x="1176" y="444" text-anchor="middle" font-size="15.4" fill="#3F6F35">主分区收尾：</text>
+<text x="1176" y="465" text-anchor="middle" font-size="15.4" fill="#3F6F35">ComM_PostInit → Nm_PostInit</text>
+<text x="1176" y="487" text-anchor="middle" font-size="15.4" fill="#3F6F35">Rte_Start</text>
+<text x="1176" y="508" text-anchor="middle" font-size="15.4" fill="#3F6F35"></text>
+<text x="1176" y="530" text-anchor="middle" font-size="15.4" fill="#3F6F35">Core1 / Core2 分区：</text>
+<text x="1176" y="552" text-anchor="middle" font-size="15.4" fill="#3F6F35">WdgM_Init → Rte_Start</text>
+<text x="1176" y="573" text-anchor="middle" font-size="15.4" fill="#3F6F35"></text>
+<text x="1176" y="595" text-anchor="middle" font-size="15.4" fill="#3F6F35">InitSyncCallout 提供分区同步点</text>
+<line x1="472" y1="504" x2="512" y2="504" fill="none" stroke="#444444" stroke-width="2.8" marker-end="url(#arrow)"/>
+<line x1="928" y1="504" x2="968" y2="504" fill="none" stroke="#444444" stroke-width="2.8" marker-end="url(#arrow)"/>
+</svg>

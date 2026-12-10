@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="540" viewBox="0 0 1100 540">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #5A6B84; }
+      .num { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11.5px; font-weight: 700; fill: #FFFFFF; }
+      .role { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; font-weight: 700; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1100" height="540" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="550" y="34" text-anchor="middle" class="title">从源码到板子：一次嵌入式构建的完整旅程</text>
+  <text x="550" y="54" text-anchor="middle" class="subtitle">以“把一条 CAN 报文周期从 20ms 改为 10ms”为例，串起工具链 8 大角色与静态分析全流程护航</text>
+
+  <!-- Outer Main Pipeline Container -->
+  <rect x="24" y="72" width="1052" height="346" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- Row 1: Steps 1 -> 2 -> 3 -> 4 (y=92..216) -->
+  <!-- Step 1 -->
+  <rect x="42" y="92" width="228" height="124" rx="11" ry="11" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <circle cx="64" cy="115" r="12" fill="#4A78B8"/>
+  <text x="64" y="119" text-anchor="middle" class="num">1</text>
+  <text x="84" y="119" class="label-blue">修改一行源码</text>
+  <text x="56" y="148" class="body">改动业务参数或配置</text>
+  <text x="56" y="170" class="body" style="font-weight:700; fill:#2F4B6E;">例：报文周期 20ms → 10ms</text>
+  <text x="56" y="194" class="muted">变更进入本地工作区</text>
+
+  <line x1="270" y1="154" x2="296" y2="154" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- Step 2 -->
+  <rect x="304" y="92" width="228" height="124" rx="11" ry="11" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+  <circle cx="326" cy="115" r="12" fill="#7B5FB5"/>
+  <text x="326" y="119" text-anchor="middle" class="num">2</text>
+  <text x="346" y="119" class="label-purple">git commit</text>
+  <rect x="456" y="104" width="62" height="20" rx="10" ry="10" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.1"/>
+  <text x="487" y="118" text-anchor="middle" class="role" fill="#5B3E96">时光机</text>
+  <text x="318" y="148" class="body">精准记录变更历史快照</text>
+  <text x="318" y="170" class="body">记下“谁在何时改了什么”</text>
+  <text x="318" y="194" class="muted">支持随时回滚与分支协作</text>
+
+  <line x1="532" y1="154" x2="558" y2="154" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- Step 3 -->
+  <rect x="566" y="92" width="228" height="124" rx="11" ry="11" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <circle cx="588" cy="115" r="12" fill="#4A78B8"/>
+  <text x="588" y="119" text-anchor="middle" class="num">3</text>
+  <text x="608" y="119" class="label-blue">IDE 点下编译</text>
+  <rect x="718" y="104" width="62" height="20" rx="10" ry="10" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.1"/>
+  <text x="749" y="118" text-anchor="middle" class="role" fill="#2F4B6E">驾驶舱</text>
+  <text x="580" y="148" class="body">IDE 本身不直接编译代码</text>
+  <text x="580" y="170" class="body">只是喊了一嗓子发出指令</text>
+  <text x="580" y="194" class="muted">真正干活的是后台构建系统</text>
+
+  <line x1="794" y1="154" x2="820" y2="154" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- Step 4 -->
+  <rect x="828" y="92" width="230" height="124" rx="11" ry="11" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+  <circle cx="850" cy="115" r="12" fill="#E07B39"/>
+  <text x="850" y="119" text-anchor="middle" class="num">4</text>
+  <text x="870" y="119" class="label-orange">Make / CMake</text>
+  <rect x="982" y="104" width="62" height="20" rx="10" ry="10" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.1"/>
+  <text x="1013" y="118" text-anchor="middle" class="role" fill="#B3541E">调度员</text>
+  <text x="842" y="148" class="body">解析文件依赖图与时间戳</text>
+  <text x="842" y="170" class="body">决定谁先编译、谁不用重编</text>
+  <text x="842" y="194" class="muted">大幅加速增量构建效率</text>
+
+  <!-- Clean S-Channel Connector: Step 4 bottom -> Step 5 top (0 Crossings) -->
+  <path d="M 943 216 L 943 242 L 156 242 L 156 264" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- Row 2: Steps 5 -> 6 -> 7 -> 8 (y=272..396) -->
+  <!-- Step 5 -->
+  <rect x="42" y="272" width="228" height="124" rx="11" ry="11" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+  <circle cx="64" cy="295" r="12" fill="#7B5FB5"/>
+  <text x="64" y="299" text-anchor="middle" class="num">5</text>
+  <text x="84" y="299" class="label-purple">编译器加工</text>
+  <rect x="200" y="284" width="56" height="20" rx="10" ry="10" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.1"/>
+  <text x="228" y="298" text-anchor="middle" class="role" fill="#5B3E96">机床</text>
+  <text x="56" y="328" class="body">TASKING / GHS / GCC</text>
+  <text x="56" y="350" class="body">把 .c 源码加工成 .o 目标文件</text>
+  <text x="56" y="374" class="muted">预处理 → 词法语法 → 优化汇编</text>
+
+  <line x1="270" y1="334" x2="296" y2="334" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- Step 6 -->
+  <rect x="304" y="272" width="228" height="124" rx="11" ry="11" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+  <circle cx="326" cy="295" r="12" fill="#E07B39"/>
+  <text x="326" y="299" text-anchor="middle" class="num">6</text>
+  <text x="346" y="299" class="label-orange">链接器 + 脚本</text>
+  <rect x="456" y="284" width="62" height="20" rx="10" ry="10" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.1"/>
+  <text x="487" y="298" text-anchor="middle" class="role" fill="#B3541E">装配工</text>
+  <text x="318" y="328" class="body">按 .lsl / .ld 分配 Flash/RAM</text>
+  <text x="318" y="350" class="body">把全部 .o 与库拼成 .elf / .hex</text>
+  <text x="318" y="374" class="muted">解析符号引用并定位绝对地址</text>
+
+  <line x1="532" y1="334" x2="558" y2="334" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- Step 7 -->
+  <rect x="566" y="272" width="228" height="124" rx="11" ry="11" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+  <circle cx="588" cy="295" r="12" fill="#BF9000"/>
+  <text x="588" y="299" text-anchor="middle" class="num">7</text>
+  <text x="608" y="299" class="label-yellow">.map 映射文件</text>
+  <rect x="718" y="284" width="62" height="20" rx="10" ry="10" fill="#FFFFFF" stroke="#BF9000" stroke-width="1.1"/>
+  <text x="749" y="298" text-anchor="middle" class="role" fill="#8A6100">装箱单</text>
+  <text x="580" y="328" class="body">记下每个函数与变量住在哪</text>
+  <text x="580" y="350" class="body">精确统计 Flash / RAM 占用</text>
+  <text x="580" y="374" class="muted">查栈溢出、段越界的必备清单</text>
+
+  <line x1="794" y1="334" x2="820" y2="334" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- Step 8 -->
+  <rect x="828" y="272" width="230" height="124" rx="11" ry="11" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <circle cx="850" cy="295" r="12" fill="#5B9A4D"/>
+  <text x="850" y="299" text-anchor="middle" class="num">8</text>
+  <text x="870" y="299" class="label-green">烧录与上板验证</text>
+  <text x="842" y="328" class="body">烧录工具将 .hex 写进 Flash</text>
+  <text x="842" y="350" class="body">板子复位运行，接上 CANoe</text>
+  <text x="842" y="374" class="body" style="font-weight:700; fill:#3F6F35;">实测报文周期 = 10ms，闭环！</text>
+
+  <!-- Parallel Quality Guard Banner (Bottom) -->
+  <rect x="24" y="438" width="1052" height="82" rx="12" ry="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <rect x="42" y="452" width="154" height="24" rx="12" ry="12" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="119" y="468" text-anchor="middle" class="role" fill="#3F6F35" style="font-size:11.5px;">旁路安检员 · 全程扫描</text>
+  <text x="212" y="469" class="label-green">质量工具（静态分析：MISRA C / Polyspace / Coverity / QAC）全程在旁巡检</text>
+  <text x="42" y="500" class="body">在代码提交（Step 2）、本地编译（Step 5）与 CI 构建节点自动扫描空指针、数组越界、未初始化变量与编码规范违例，把 Bug 拦在烧录之前</text>
+</svg>

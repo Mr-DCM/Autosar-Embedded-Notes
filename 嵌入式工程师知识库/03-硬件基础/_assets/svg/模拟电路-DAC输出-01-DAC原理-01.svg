@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="495" viewBox="0 0 1080 495">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4A78B8"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1080" height="495" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="540" y="34" text-anchor="middle" class="title">4-bit 电压型 R-2R 梯形 DAC 电路原理与戴维南等效输出阻抗</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle">仅需 R 与 2R 两种阻值（片上工艺易匹配、温漂跟踪一致）· 末端 2R 接地，LSB (b0) 在左 → MSB (b3) 在右接 Vout</text>
+
+  <!-- Main Panel -->
+  <rect x="24" y="72" width="1032" height="314" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="86" width="374" height="24" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="227" y="102" text-anchor="middle" class="label-blue">① 电压型 R-2R 梯形网络（每级支路 2R + 级间串联 R）</text>
+
+  <rect x="698" y="86" width="342" height="24" rx="12" ry="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="869" y="102" text-anchor="middle" class="label-green">从梯形输出向左看：戴维南等效阻抗恒等于 R</text>
+
+  <!-- White Schematic Box -->
+  <rect x="40" y="118" width="1000" height="254" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- Left Termination 2R to GND (x=96, horizontal into Node 0 at x=196) -->
+  <line x1="96" y1="176" x2="112" y2="176" stroke="#5A6B84" stroke-width="2.0"/>
+  <rect x="112" y="165" width="48" height="22" rx="4" ry="4" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <text x="136" y="180" text-anchor="middle" class="label-purple" style="font-size:11px;">2R</text>
+  <line x1="160" y1="176" x2="196" y2="176" stroke="#4A78B8" stroke-width="2.2"/>
+  <!-- Left GND -->
+  <line x1="96" y1="176" x2="96" y2="226" stroke="#5A6B84" stroke-width="2.0"/>
+  <line x1="82" y1="226" x2="110" y2="226" stroke="#5A6B84" stroke-width="2.2"/>
+  <line x1="87" y1="232" x2="105" y2="232" stroke="#5A6B84" stroke-width="1.7"/>
+  <line x1="92" y1="238" x2="100" y2="238" stroke="#5A6B84" stroke-width="1.4"/>
+  <text x="96" y="254" text-anchor="middle" font-size="10" class="small-muted">末端接地</text>
+  <text x="136" y="202" text-anchor="middle" font-size="10" class="small-muted">端接电阻</text>
+
+  <!-- Top Horizontal Series Resistors R between Node 0(196), Node 1(356), Node 2(516), Node 3(676) -->
+  <!-- Node 0 -> R -> Node 1 -->
+  <line x1="196" y1="176" x2="252" y2="176" stroke="#4A78B8" stroke-width="2.2"/>
+  <rect x="252" y="165" width="48" height="22" rx="4" ry="4" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="276" y="180" text-anchor="middle" class="label-yellow" style="font-size:11px;">R</text>
+  <line x1="300" y1="176" x2="356" y2="176" stroke="#4A78B8" stroke-width="2.2"/>
+
+  <!-- Node 1 -> R -> Node 2 -->
+  <line x1="356" y1="176" x2="412" y2="176" stroke="#4A78B8" stroke-width="2.2"/>
+  <rect x="412" y="165" width="48" height="22" rx="4" ry="4" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="436" y="180" text-anchor="middle" class="label-yellow" style="font-size:11px;">R</text>
+  <line x1="460" y1="176" x2="516" y2="176" stroke="#4A78B8" stroke-width="2.2"/>
+
+  <!-- Node 2 -> R -> Node 3 -->
+  <line x1="516" y1="176" x2="572" y2="176" stroke="#4A78B8" stroke-width="2.2"/>
+  <rect x="572" y="165" width="48" height="22" rx="4" ry="4" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="596" y="180" text-anchor="middle" class="label-yellow" style="font-size:11px;">R</text>
+  <line x1="620" y1="176" x2="676" y2="176" stroke="#4A78B8" stroke-width="2.2"/>
+
+  <!-- Node 3 -> Unity-Gain Output Buffer Op-Amp -> Vout -->
+  <line x1="676" y1="176" x2="800" y2="176" stroke="#4A78B8" stroke-width="2.2"/>
+  <text x="738" y="165" text-anchor="middle" class="label-blue" style="font-size:10.5px;">V_ladder</text>
+  <text x="738" y="192" text-anchor="middle" class="small-muted" style="font-size:10px;">R_out = R</text>
+
+  <!-- Op-Amp Buffer Triangle (x=800..872, center y=188) -->
+  <polygon points="800,154 800,222 872,188" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="2.0"/>
+  <text x="812" y="180" class="label-green" style="font-size:13px;">+</text>
+  <text x="812" y="207" class="label-green" style="font-size:14px;">−</text>
+  <text x="836" y="242" text-anchor="middle" class="label-green" style="font-size:10.5px;">电压跟随缓冲</text>
+  <text x="836" y="256" text-anchor="middle" class="small-muted" style="font-size:9.5px;">消除负载分压</text>
+  <!-- Buffer Output & Unity Feedback -->
+  <line x1="872" y1="188" x2="938" y2="188" stroke="#3F6F35" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <circle cx="894" cy="188" r="3.5" fill="#3F6F35"/>
+  <polyline points="894,188 894,228 784,228 784,202 800,202" fill="none" stroke="#5B9A4D" stroke-width="1.8"/>
+  <!-- Vout Badge -->
+  <rect x="944" y="174" width="76" height="28" rx="8" ry="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="982" y="192" text-anchor="middle" class="label-green">Vout</text>
+
+  <!-- 4 Ladder Nodes + Weight Badges Above -->
+  <!-- Node 0 (b0 LSB) -->
+  <circle cx="196" cy="176" r="4.2" fill="#4A78B8"/>
+  <rect x="150" y="130" width="92" height="22" rx="6" ry="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.1"/>
+  <text x="196" y="145" text-anchor="middle" class="label-blue" style="font-size:10.5px;">b0(LSB) · 1/16</text>
+
+  <!-- Node 1 (b1) -->
+  <circle cx="356" cy="176" r="4.2" fill="#4A78B8"/>
+  <rect x="314" y="130" width="84" height="22" rx="6" ry="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.1"/>
+  <text x="356" y="145" text-anchor="middle" class="label-blue" style="font-size:10.5px;">b1 · 1/8</text>
+
+  <!-- Node 2 (b2) -->
+  <circle cx="516" cy="176" r="4.2" fill="#4A78B8"/>
+  <rect x="474" y="130" width="84" height="22" rx="6" ry="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.1"/>
+  <text x="516" y="145" text-anchor="middle" class="label-blue" style="font-size:10.5px;">b2 · 1/4</text>
+
+  <!-- Node 3 (b3 MSB) -->
+  <circle cx="676" cy="176" r="4.2" fill="#4A78B8"/>
+  <rect x="628" y="130" width="96" height="22" rx="6" ry="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.2"/>
+  <text x="676" y="145" text-anchor="middle" class="label-orange" style="font-size:10.5px;">b3(MSB) · 1/2</text>
+
+  <!-- 4 Vertical 2R Branches + SPDT Switches (b0..b3) -->
+  <!-- Branch 0 (x=196) -->
+  <line x1="196" y1="176" x2="196" y2="202" stroke="#7B5FB5" stroke-width="2.0"/>
+  <rect x="180" y="202" width="32" height="44" rx="4" ry="4" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <text x="196" y="228" text-anchor="middle" class="label-purple" style="font-size:11px;">2R</text>
+  <line x1="196" y1="246" x2="196" y2="274" stroke="#7B5FB5" stroke-width="2.0"/>
+  <circle cx="196" cy="276" r="3.4" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.8"/>
+  <!-- Switch arm to GND (0) or Vref (1) -->
+  <line x1="196" y1="276" x2="180" y2="308" stroke="#1F3A5F" stroke-width="2.2"/>
+  <circle cx="178" cy="312" r="3.2" fill="#E07B39"/>
+  <circle cx="214" cy="312" r="3.2" fill="#5A6B84"/>
+  <line x1="178" y1="312" x2="178" y2="328" stroke="#E07B39" stroke-width="1.8"/>
+  <line x1="214" y1="312" x2="214" y2="352" stroke="#5A6B84" stroke-width="1.8"/>
+  <text x="150" y="294" text-anchor="middle" class="small" style="font-weight:700;">SW b0</text>
+
+  <!-- Branch 1 (x=356) -->
+  <line x1="356" y1="176" x2="356" y2="202" stroke="#7B5FB5" stroke-width="2.0"/>
+  <rect x="340" y="202" width="32" height="44" rx="4" ry="4" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <text x="356" y="228" text-anchor="middle" class="label-purple" style="font-size:11px;">2R</text>
+  <line x1="356" y1="246" x2="356" y2="274" stroke="#7B5FB5" stroke-width="2.0"/>
+  <circle cx="356" cy="276" r="3.4" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.8"/>
+  <line x1="356" y1="276" x2="372" y2="308" stroke="#1F3A5F" stroke-width="2.2"/>
+  <circle cx="338" cy="312" r="3.2" fill="#E07B39"/>
+  <circle cx="374" cy="312" r="3.2" fill="#5A6B84"/>
+  <line x1="338" y1="312" x2="338" y2="328" stroke="#E07B39" stroke-width="1.8"/>
+  <line x1="374" y1="312" x2="374" y2="352" stroke="#5A6B84" stroke-width="1.8"/>
+  <text x="310" y="294" text-anchor="middle" class="small" style="font-weight:700;">SW b1</text>
+
+  <!-- Branch 2 (x=516) -->
+  <line x1="516" y1="176" x2="516" y2="202" stroke="#7B5FB5" stroke-width="2.0"/>
+  <rect x="500" y="202" width="32" height="44" rx="4" ry="4" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <text x="516" y="228" text-anchor="middle" class="label-purple" style="font-size:11px;">2R</text>
+  <line x1="516" y1="246" x2="516" y2="274" stroke="#7B5FB5" stroke-width="2.0"/>
+  <circle cx="516" cy="276" r="3.4" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.8"/>
+  <line x1="516" y1="276" x2="500" y2="308" stroke="#1F3A5F" stroke-width="2.2"/>
+  <circle cx="498" cy="312" r="3.2" fill="#E07B39"/>
+  <circle cx="534" cy="312" r="3.2" fill="#5A6B84"/>
+  <line x1="498" y1="312" x2="498" y2="328" stroke="#E07B39" stroke-width="1.8"/>
+  <line x1="534" y1="312" x2="534" y2="352" stroke="#5A6B84" stroke-width="1.8"/>
+  <text x="470" y="294" text-anchor="middle" class="small" style="font-weight:700;">SW b2</text>
+
+  <!-- Branch 3 (x=676) -->
+  <line x1="676" y1="176" x2="676" y2="202" stroke="#7B5FB5" stroke-width="2.0"/>
+  <rect x="660" y="202" width="32" height="44" rx="4" ry="4" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <text x="676" y="228" text-anchor="middle" class="label-purple" style="font-size:11px;">2R</text>
+  <line x1="676" y1="246" x2="676" y2="274" stroke="#7B5FB5" stroke-width="2.0"/>
+  <circle cx="676" cy="276" r="3.4" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="1.8"/>
+  <line x1="676" y1="276" x2="660" y2="308" stroke="#1F3A5F" stroke-width="2.2"/>
+  <circle cx="658" cy="312" r="3.2" fill="#E07B39"/>
+  <circle cx="694" cy="312" r="3.2" fill="#5A6B84"/>
+  <line x1="658" y1="312" x2="658" y2="328" stroke="#E07B39" stroke-width="1.8"/>
+  <line x1="694" y1="312" x2="694" y2="352" stroke="#5A6B84" stroke-width="1.8"/>
+  <text x="630" y="294" text-anchor="middle" class="small" style="font-weight:700;">SW b3</text>
+
+  <!-- Bottom Rails: Vref (logic 1) & GND (logic 0) -->
+  <rect x="56" y="317" width="88" height="20" rx="5" ry="5" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.2"/>
+  <text x="100" y="331" text-anchor="middle" class="label-orange" style="font-size:10.5px;">Vref (位=1)</text>
+  <line x1="144" y1="328" x2="730" y2="328" stroke="#E07B39" stroke-width="2.4"/>
+
+  <rect x="56" y="342" width="88" height="20" rx="5" ry="5" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="100" y="356" text-anchor="middle" class="label-blue" style="font-size:10.5px;">GND (位=0)</text>
+  <line x1="144" y1="352" x2="730" y2="352" stroke="#5A6B84" stroke-width="2.4"/>
+
+  <!-- Rail legend on right -->
+  <rect x="752" y="302" width="272" height="58" rx="8" ry="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
+  <text x="888" y="322" text-anchor="middle" class="label-yellow" style="font-size:11px;">开关语义（如示例码 1101 = 13/16）</text>
+  <text x="888" y="340" text-anchor="middle" class="small">位 = 1 拨向 Vref；位 = 0 拨向 GND</text>
+  <text x="888" y="354" text-anchor="middle" class="small-muted" style="font-size:10px;">无论开关位置如何，节点对参考地等效阻抗不变</text>
+
+  <!-- ==================== BOTTOM FORMULA & THEVENIN CARDS ==================== -->
+  <rect x="24" y="402" width="504" height="74" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+  <text x="276" y="426" text-anchor="middle" class="label-blue">4-bit 电压型 R-2R 输出公式（无负载 / 经缓冲）</text>
+  <text x="276" y="447" text-anchor="middle" class="small" style="font-weight:700; font-size:12px;">Vout = Vref × (b3/2 + b2/4 + b1/8 + b0/16) = Vref × Code / 2^N</text>
+  <text x="276" y="465" text-anchor="middle" class="small-muted">满码 Code = 2^N − 1（12-bit 为 4095），最高输出 Vref × (4095/4096)</text>
+
+  <rect x="546" y="402" width="510" height="74" rx="12" ry="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+  <text x="801" y="426" text-anchor="middle" font-size="12" class="label-green">戴维南等效验证（为何必须加电压跟随缓冲）</text>
+  <text x="801" y="447" text-anchor="middle" font-size="11" class="small">b0 端：2R∥2R = R → 串 R 得 2R → b1 端 2R∥2R = R → … → 输出 R_out = R</text>
+  <text x="801" y="465" text-anchor="middle" font-size="10.5" class="small-muted">片内 R 常达 10~50 kΩ，不加缓冲直带负载会严重分压：Vout' = Vout·R_L/(R_L+R)</text>
+</svg>

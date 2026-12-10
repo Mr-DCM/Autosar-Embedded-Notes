@@ -27,32 +27,7 @@ tick 频率来自 Mcu 的时钟参考点经预分频（见 [Mcu/01-时钟初始�
 
 ### 一次周期通知的时序
 
-```plantuml
-@startuml
-title Gpt 通道生命周期：启动→到点→通知→（连续模式自动重装）
-skinparam defaultFontName "Microsoft YaHei"
-participant "应用/BSW" as APP
-participant "Gpt\n(MCAL)" as GPT
-participant "硬件定时器" as HW
-APP -> GPT : Gpt_Init(配置)
-APP -> GPT : Gpt_StartTimer(Ch, 1000)\nnote right:装周期并启动计数
-loop 每个周期到点
-  HW -> GPT : 计数器匹配/溢出中断
-  GPT -> GPT : 读通道通知开关
-  alt Gpt_EnableNotification 已调用
-    GPT -> APP : GptNotification_Ch()\n(回调里做事要快)
-  else 通知未使能
-    GPT -> GPT : 事件丢弃
-  end
-  alt 连续模式
-    HW -> HW : 硬件自动重装，继续下一轮
-  else 单次模式
-    HW -> HW : 停止，需重新 StartTimer
-  end
-end
-APP -> GPT : Gpt_StopTimer(Ch)（可选）
-@enduml
-```
+![Gpt 通道生命周期：启动 → 到点 → 通知 →（连续模式自动重装）](../../_assets/svg/Gpt与Icu-01-Gpt定时器-01.svg)
 
 ### 典型用途
 
@@ -64,11 +39,11 @@ APP -> GPT : Gpt_StopTimer(Ch)（可选）
 
 | 通用概念 | TC377（AURIX TC3xx） | S32K |
 |---|---|---|
-| 通用定时器资源 | GTM 的 TOM/ATOM 通道（MCAL Gpt 映射到 GTM），另 STM 常作系统 tick | eMIOS 统一通道（MCB/OPWMB 等）、FTM、LPTMR（低功耗） |
-| 时钟来源 | GTM CMU 输出的固定频率时钟簇（见 [01-GTM架构概览](../../../02-芯片与体系结构/2-L2进阶/TC377平台/GTM/01-GTM架构概览.md)） | PCC 选源（SPLL/FIRC 分频） |
-| 低功耗域 | GTM 在特定睡眠模式下可保持运行 | LPTMR 可在低功耗模式跑 |
-| 中断路径 | GTM 中断经 SRC 节点进 CPU（见 [01-SRC模块](../../../02-芯片与体系结构/2-L2进阶/TC377平台/中断系统/01-SRC模块.md)） | eMIOS/FTM 中断走 NVIC |
-| 资源冲突 | 与 Pwm/Icu 共享 GTM 通道，配置工具做互斥检查 | eMIOS 通道同理，Pwm/Gpt/Icu 分通道分配 |
+| 通用定时器资源 | GTM 的 TOM/ATOM 通道（MCAL Gpt 映射到 GTM），另 STM 常作系统 tick | S32K3xx：eMIOS 统一通道 / PIT / STM；S32K1xx：FTM / LPIT / LPTMR（低功耗） |
+| 时钟来源 | GTM CMU 输出的固定频率时钟簇（见 [01-GTM架构概览](../../../02-芯片与体系结构/2-L2进阶/TC377平台/GTM/01-GTM架构概览.md)） | S32K1xx `SCG`/`PCC` 选源；S32K3xx `MC_CGM`/`MC_ME` 分频门控 |
+| 低功耗域 | GTM 在特定睡眠模式下可保持运行 | LPTMR（K1）/ RTC·RTI（K3）可在低功耗模式运行 |
+| 中断路径 | GTM 中断经 SRC 节点进 CPU（见 [01-SRC模块](../../../02-芯片与体系结构/2-L2进阶/TC377平台/中断系统/01-SRC模块.md)） | eMIOS/FTM/PIT 中断走 NVIC |
+| 资源冲突 | **与 Pwm 共享 GTM TOM/ATOM 通道**（Icu 独立占用 TIM，仅共享 CMU/引脚） | eMIOS 通道（K3）/ FTM（K1）在 Pwm/Gpt/Icu 间互斥分配 |
 
 ## MCAL 配置要点
 

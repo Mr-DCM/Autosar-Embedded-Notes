@@ -1,0 +1,18 @@
+@startmindmap
+!include ../../../../tools/puml-theme-kb.iuml
+title 六维技能雷达（0~5 级）
+
+* 技能雷达六维\n（0~5 级）
+** OS 与驱动
+*** 调度 / MCAL / CDD
+** 调试与排障
+*** 工具链 / 方法论 / 复盘
+** 工程化与协作
+*** Git / CI / 文档 / 跨部门
+-- 语言与代码质量
+--- C 功底 / MISRA / 评审
+-- 架构与 AUTOSAR
+--- 分层 / RTE / 集成配置
+-- 总线与诊断
+--- CAN(FD)/LIN / UDS / XCP
+@endmindmap

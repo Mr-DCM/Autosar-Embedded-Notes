@@ -1,0 +1,18 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title SecOC 接收验证链：收到 → 验 MAC → 放行或丢弃
+participant "CanIf → PduR" as RX <<orange>>
+participant "SecOC" as SEC <<green>>
+participant "Csm\n（加密栈）" as CSM <<purple>>
+participant "PduR → Com\n→ 应用 SWC" as APP <<blue>>
+RX -> SEC : SecOC_RxIndication(受保护 I-PDU)\n（数据 + 截断新鲜度 + 截断 MAC）
+SEC -> SEC : 恢复完整新鲜度值\n（本地期望值 + 截断值比对）
+SEC -> CSM : Csm_MacVerify(jobId, 数据+新鲜度+AuthInfo, MAC)
+CSM --> SEC : 异步回调结果（验证通过 / 失败）
+alt 验证通过（MAC 与新鲜度均合法）
+  SEC -> APP : PduR_SecOCRxIndication → Com_RxIndication\n（数据放行，SWC 无感）
+else 验证失败 / 新鲜度过期
+  SEC -> SEC : 丢弃该 PDU
+  SEC -> APP : 可选：Dem 上报 / 失败计数器统计
+end
+@enduml

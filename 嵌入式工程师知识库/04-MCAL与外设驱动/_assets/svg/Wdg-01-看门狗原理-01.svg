@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+  <rect x="0" y="0" width="960" height="440" fill="#FFFFFF"/>
+  <text x="480" y="36" text-anchor="middle" font-size="18" font-weight="bold" fill="#1F3A5F">窗口看门狗时间轴：只有 (T_open, T_close) 窗口内喂狗才合法</text>
+
+  <!-- Phase Background Bands -->
+  <rect x="90" y="72" width="330" height="236" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.5"/>
+  <text x="255" y="98" text-anchor="middle" font-size="14" font-weight="bold" fill="#A12F2B">禁喂区 [0, T_open)：闭窗期</text>
+  <text x="255" y="118" text-anchor="middle" font-size="12" fill="#A12F2B">喂得太早（假活/死循环狂喂）→ 越窗复位！</text>
+
+  <rect x="430" y="72" width="260" height="236" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.8"/>
+  <text x="560" y="98" text-anchor="middle" font-size="14" font-weight="bold" fill="#3F6F35">合法开窗区 (T_open, T_close)</text>
+  <text x="560" y="118" text-anchor="middle" font-size="12" fill="#3F6F35">唯一合法喂狗区间 → 计数器重载</text>
+
+  <rect x="700" y="72" width="210" height="236" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.5"/>
+  <text x="805" y="98" text-anchor="middle" font-size="14" font-weight="bold" fill="#A12F2B">超时区 [T_close, ∞)</text>
+  <text x="805" y="118" text-anchor="middle" font-size="12" fill="#A12F2B">未喂狗超时（死机/跑飞）→ 复位！</text>
+
+  <!-- Counter Axis -->
+  <line x1="90" y1="286" x2="915" y2="286" stroke="#5A6B84" stroke-width="1.8"/>
+  <polygon points="915,281 925,286 915,291" fill="#5A6B84"/>
+  <text x="930" y="290" font-size="12" font-weight="bold" fill="#3D4E66">t</text>
+
+  <line x1="90" y1="286" x2="90" y2="142" stroke="#5A6B84" stroke-width="1.8"/>
+  <polygon points="85,142 90,132 95,142" fill="#5A6B84"/>
+  <text x="52" y="144" text-anchor="middle" font-size="12" font-weight="bold" fill="#3D4E66">计数值</text>
+
+  <!-- Vertical Boundary Dashed Lines -->
+  <line x1="425" y1="136" x2="425" y2="316" stroke="#5B9A4D" stroke-width="1.6" stroke-dasharray="5,4"/>
+  <text x="425" y="334" text-anchor="middle" font-size="13" font-weight="bold" fill="#3F6F35">T_open (开窗)</text>
+
+  <line x1="695" y1="136" x2="695" y2="316" stroke="#D9534F" stroke-width="1.6" stroke-dasharray="5,4"/>
+  <text x="695" y="334" text-anchor="middle" font-size="13" font-weight="bold" fill="#A12F2B">T_close (超时上限)</text>
+
+  <text x="90" y="334" text-anchor="middle" font-size="13" font-weight="bold" fill="#3D4E66">0 (起始)</text>
+
+  <!-- Counter Ramp (normal valid feed at x=560) -->
+  <polyline points="90,286 560,162 560,286" fill="none" stroke="#2F4B6E" stroke-width="2.6"/>
+  <!-- Dashed continuation if not fed -->
+  <line x1="560" y1="162" x2="695" y2="127" stroke="#D9534F" stroke-width="1.8" stroke-dasharray="4,4"/>
+
+  <!-- Event 1: Early Feed (Invalid) -->
+  <rect x="145" y="160" width="160" height="44" rx="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+  <text x="225" y="179" text-anchor="middle" font-size="12" font-weight="bold" fill="#8A6100">误在此处喂狗</text>
+  <text x="225" y="196" text-anchor="middle" font-size="11.5" fill="#A12F2B">触发越窗 → 立即复位</text>
+  <line x1="225" y1="204" x2="225" y2="248" stroke="#BF9000" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <circle cx="225" cy="250" r="5" fill="#D9534F"/>
+
+  <!-- Event 2: Valid Feed at x=560 -->
+  <circle cx="560" cy="162" r="6" fill="#5B9A4D"/>
+  <rect x="468" y="200" width="184" height="46" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="560" y="220" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#2F4B6E">合法喂狗（两步序列）</text>
+  <text x="560" y="237" text-anchor="middle" font-size="11.5" fill="#3F6F35">计数器清零重载，开启下一周期</text>
+  <line x1="560" y1="168" x2="560" y2="200" stroke="#5B9A4D" stroke-width="1.6"/>
+
+  <!-- Event 3: Timeout -->
+  <circle cx="695" cy="127" r="5.5" fill="#D9534F"/>
+  <rect x="724" y="156" width="164" height="44" rx="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+  <text x="806" y="175" text-anchor="middle" font-size="12" font-weight="bold" fill="#8A6100">到达 T_close 仍未喂狗</text>
+  <text x="806" y="192" text-anchor="middle" font-size="11.5" fill="#A12F2B">硬件超时 → 复位/SMU告警</text>
+
+  <!-- Bottom Summary Banner -->
+  <rect x="90" y="360" width="820" height="54" rx="10" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <text x="500" y="383" text-anchor="middle" font-size="13" font-weight="bold" fill="#1F3A5F">核心口诀：普通狗只防"死机不喂"，窗口狗同时防"死循环狂喂（假活）"</text>
+  <text x="500" y="402" text-anchor="middle" font-size="12" fill="#3D4E66">工程核算：T_open &lt; 最小正常喂狗周期 &lt; 最大正常喂狗周期 &lt; T_close（两步 Key+Service 序列防跑飞误写）</text>
+</svg>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1190" viewBox="0 0 1500 1190" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#5A6B84"/></marker></defs>
+<rect x="0" y="0" width="1500" height="1190" fill="#FFFFFF"/>
+<rect x="180" y="40" width="640" height="100" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+<text x="500" y="81" text-anchor="middle" font-size="18" font-weight="bold" fill="#3F6F35">应用 SWC（Runnable）</text>
+<text x="500" y="110" text-anchor="middle" font-size="16" fill="#4A6B3F">10ms 周期任务算出车速 = 88 km/h · 写端口</text>
+<rect x="180" y="172" width="640" height="100" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+<text x="500" y="213" text-anchor="middle" font-size="18" font-weight="bold" fill="#2F4B6E">RTE</text>
+<text x="500" y="242" text-anchor="middle" font-size="16" fill="#41546E">Rte_Write_&lt;Port&gt;_&lt;Signal&gt; —— 数据复制进 Com 缓冲</text>
+<rect x="180" y="304" width="640" height="100" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+<text x="500" y="331" text-anchor="middle" font-size="18" font-weight="bold" fill="#2F4B6E">Com</text>
+<text x="500" y="360" text-anchor="middle" font-size="16" fill="#41546E">信号进 IPdu 缓冲 · 判断发送条件（周期 / 事件 / 触发）</text>
+<text x="500" y="387" text-anchor="middle" font-size="16" fill="#41546E">MainFunctionTx 打包——最小发送单位是 IPdu</text>
+<rect x="180" y="436" width="640" height="100" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+<text x="500" y="463" text-anchor="middle" font-size="18" font-weight="bold" fill="#2F4B6E">PduR</text>
+<text x="500" y="492" text-anchor="middle" font-size="16" fill="#41546E">查静态路由表：Com PduId → 直达 CanIf</text>
+<text x="500" y="519" text-anchor="middle" font-size="16" fill="#41546E">应用报文不经 CanTp</text>
+<rect x="180" y="568" width="640" height="100" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+<text x="500" y="609" text-anchor="middle" font-size="18" font-weight="bold" fill="#B3541E">CanIf</text>
+<text x="500" y="638" text-anchor="middle" font-size="16" fill="#7A4A22">选目标 Can 模块 / 邮箱 · 申请 HTH 发送句柄</text>
+<rect x="180" y="700" width="640" height="100" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+<text x="500" y="727" text-anchor="middle" font-size="18" font-weight="bold" fill="#B3541E">Can（MCAL）</text>
+<text x="500" y="756" text-anchor="middle" font-size="16" fill="#7A4A22">写 M_CAN 硬件邮箱 → 总线仲裁 → 发送</text>
+<text x="500" y="783" text-anchor="middle" font-size="16" fill="#7A4A22">发送完成产生硬件中断</text>
+<rect x="180" y="832" width="640" height="70" rx="8" fill="#E3E3E3" stroke="#808080" stroke-width="1.6"/>
+<text x="500" y="858" text-anchor="middle" font-size="18" font-weight="bold" fill="#4D4D4D">CAN 总线（CAN_H / CAN_L）</text>
+<rect x="900" y="400" width="440" height="150" rx="8" fill="#FFF9E6" stroke="#B8860B" stroke-width="1.6" stroke-dasharray="7,4"/>
+<text x="1120" y="439" text-anchor="middle" font-size="18" font-weight="bold" fill="#8A6100">CanTp（传输层 · 旁路站）</text>
+<text x="1120" y="468" text-anchor="middle" font-size="16" fill="#7A5A10">仅两类报文经过：诊断报文、多帧路由报文</text>
+<text x="1120" y="495" text-anchor="middle" font-size="16" fill="#7A5A10">单帧容量：经典 CAN 8B / CANFD 64B</text>
+<text x="1120" y="522" text-anchor="middle" font-size="16" fill="#7A5A10">超出才分段：FF → FC → CF（带 SN 序号）</text>
+<rect x="40" y="950" width="1420" height="170" rx="10" fill="#F5F8FC" stroke="#B9C6DA" stroke-width="1.5"/>
+<text x="56" y="976" font-size="18" font-weight="bold" fill="#2F4B6E">发送完成回调链（中断上下文 · 发完后沿此链逐级通知）</text>
+<rect x="58" y="1000" width="254" height="60" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+<text x="185" y="1021" text-anchor="middle" font-size="16" font-weight="bold" fill="#2F4B6E">Can Tx ISR</text>
+<rect x="336" y="1000" width="254" height="60" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+<text x="463" y="1021" text-anchor="middle" font-size="16" font-weight="bold" fill="#2F4B6E">CanIf_TxConfirmation</text>
+<rect x="614" y="1000" width="254" height="60" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+<text x="741" y="1021" text-anchor="middle" font-size="16" font-weight="bold" fill="#2F4B6E">CanTp 确认</text>
+<text x="741" y="1048" text-anchor="middle" font-size="16" fill="#41546E">（仅多帧路径）</text>
+<rect x="892" y="1000" width="254" height="60" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+<text x="1019" y="1021" text-anchor="middle" font-size="16" font-weight="bold" fill="#2F4B6E">Com_TxConfirmation</text>
+<rect x="1170" y="1000" width="254" height="60" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+<text x="1297" y="1021" text-anchor="middle" font-size="16" font-weight="bold" fill="#2F4B6E">RTE 通知 SWC</text>
+<text x="1297" y="1048" text-anchor="middle" font-size="16" fill="#41546E">发送完成回调（可配置）</text>
+<polyline points="500,140 500,172" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="500,272 500,304" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="500,404 500,436" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="500,536 500,568" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="500,668 500,700" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="500,800 500,832" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="820,475 900,475" fill="none" stroke="#5A6B84" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ah)"/>
+<text x="824" y="462" text-anchor="start" font-size="16" fill="#3D4E66">诊断 / 多帧</text>
+<polyline points="1120,550 1120,630 820,630" fill="none" stroke="#5A6B84" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ah)"/>
+<text x="1136" y="596" text-anchor="start" font-size="16" fill="#3D4E66">分段收发</text>
+<polyline points="312,1030 336,1030" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="590,1030 614,1030" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="868,1030 892,1030" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="1146,1030 1170,1030" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="500,900 500,950" fill="none" stroke="#5A6B84" stroke-width="1.8" stroke-dasharray="6,4"/>
+</svg>

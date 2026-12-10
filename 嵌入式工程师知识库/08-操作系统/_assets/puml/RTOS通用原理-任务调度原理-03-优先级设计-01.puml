@@ -1,0 +1,20 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+
+title 优先级分配决策流（工程实操版）
+
+start
+:清点全部活动体：\n周期任务 / 事件任务 / ISR;
+repeat
+  if (存在截止期 < 周期的任务？) then (是)
+    :按截止期近者优先级高\n（DM 法则，Deadline Monotonic）;
+  else (否)
+    :按周期短者优先级高\n（RMS 法则）;
+  endif
+  :ISR 整体位于任务之上；\n一个优先级一个关键任务；\n预留 2~3 档空位;
+  :RTA 逐任务验算\nR = C + B + Σ⌈R/T⌉·C;
+repeat while (存在 R > D ？) is (是：砍 C / 调 T 重排)
+-> 否：全部 R ≤ D;
+:冻结优先级表，进设计评审;
+stop
+@enduml

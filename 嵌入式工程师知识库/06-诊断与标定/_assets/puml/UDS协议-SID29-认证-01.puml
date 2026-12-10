@@ -1,0 +1,23 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 0x29 认证服务（APCE 与 ACR 两种验证模式）
+autonumber
+participant "诊断仪\n(持私钥/密钥)" as TESTER <<blue>>
+participant "ECU\n(Dcm + Crypto)" as ECU <<green>>
+
+== 模式 A：PKI 证书交换（APCE，单向） ==
+TESTER -> ECU : 29 01 <诊断仪证书>（verifyCertificateUnidirectional）
+note right of ECU : 验证书链（对信任根 CA），\n生成随机挑战值 challengeServer
+ECU --> TESTER : 69 01 <returnValue + challengeServer>
+TESTER -> TESTER : 用私钥对 challengeServer 签名
+TESTER -> ECU : 29 03 <proofOfOwnershipClient>（proofOfOwnership）
+note right of ECU : 用证书公钥验签 →\n按证书角色授予访问权限
+ECU --> TESTER : 69 03 <returnValue + sessionKeyInfo>
+
+== 模式 B：挑战-应答（ACR，无证书现场传输） ==
+TESTER -> ECU : 29 05 <algorithmIndicator>（requestChallengeForAuthentication）
+ECU --> TESTER : 69 05 <returnValue + challengeServer>
+TESTER -> TESTER : 用预共享密钥/私钥计算 MAC 或签名
+TESTER -> ECU : 29 06 <proofOfOwnershipClient>（verifyProofOfOwnershipUnidirectional）
+ECU --> TESTER : 69 06 <returnValue>（认证成功）
+@enduml

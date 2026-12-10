@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="548" viewBox="0 0 1100 548">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .sec-title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; }
+      .node-title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 13px; font-weight: 700; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+      .badge { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; font-weight: 700; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.2 L 9.2 5 L 1 8.8 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.2 L 9.2 5 L 1 8.8 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.2 L 9.2 5 L 1 8.8 z" fill="#E07B39"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1100" height="548" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="550" y="34" text-anchor="middle" class="title">AURIX TC377 SRC 服务请求节点与 IR 中断路由模型</text>
+  <text x="550" y="54" text-anchor="middle" class="subtitle">分布式节点架构：每中断源独占一个 SRC 寄存器，经 IR 按 TOS 分发与 SRPN 仲裁投递至 CPU0..2 或 DMA</text>
+
+  <!-- Left Panel: Per-Source SRC Nodes -->
+  <rect x="24" y="74" width="328" height="304" rx="14" fill="#F7F9FC" stroke="#7A96BC" stroke-width="1.4"/>
+  <rect x="40" y="86" width="236" height="22" rx="11" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.1"/>
+  <text x="158" y="101" text-anchor="middle" class="badge" fill="#2F4B6E">① 源侧节点（每中断源独占 1 个 SRC）</text>
+
+  <rect x="40" y="120" width="296" height="52" rx="9" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <text x="54" y="142" class="node-title" fill="#2F4B6E">SRC_源A（如 GTM / EVADC）</text>
+  <text x="54" y="160" class="muted">SRE 使能 · SRPN 优先级 · TOS 目标 · SRR 锁存</text>
+
+  <rect x="40" y="184" width="296" height="52" rx="9" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <text x="54" y="206" class="node-title" fill="#2F4B6E">SRC_源B（如 MCMCAN / ASCLIN）</text>
+  <text x="54" y="224" class="muted">SRE 使能 · SRPN 优先级 · TOS 目标 · SRR 锁存</text>
+
+  <rect x="40" y="248" width="296" height="52" rx="9" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <text x="54" y="270" class="node-title" fill="#2F4B6E">SRC_源C（如 ERU 外部边沿/电平）</text>
+  <text x="54" y="288" class="muted">边沿/电平由 ERU(EICR) 配置 · SRC 锁存请求</text>
+
+  <rect x="40" y="312" width="296" height="52" rx="9" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+  <text x="54" y="334" class="node-title" fill="#8A6100">GPSR 通用服务请求节点（纯软件触发）</text>
+  <text x="54" y="352" class="muted">写 SETR=1 软件置位 · 用于 ISR 单测与核间通知</text>
+
+  <!-- Center Panel: IR Interrupt Router -->
+  <rect x="424" y="114" width="256" height="236" rx="14" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.7"/>
+  <rect x="454" y="128" width="196" height="24" rx="12" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.2"/>
+  <text x="552" y="144" text-anchor="middle" class="sec-title" fill="#5B3E96">② IR 中断路由器</text>
+
+  <rect x="442" y="164" width="220" height="50" rx="8" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.1"/>
+  <text x="552" y="185" text-anchor="middle" class="node-title" fill="#5B3E96">按 TOS 字段分发路由</text>
+  <text x="552" y="203" text-anchor="middle" class="muted">将每个 SRC 请求指向目标服务总线</text>
+
+  <rect x="442" y="226" width="220" height="50" rx="8" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.1"/>
+  <text x="552" y="247" text-anchor="middle" class="node-title" fill="#5B3E96">按 SRPN 硬件优先级仲裁</text>
+  <text x="552" y="265" text-anchor="middle" class="muted">SRPN 0~255，号大者优先胜出</text>
+
+  <rect x="442" y="288" width="220" height="46" rx="8" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.1"/>
+  <text x="552" y="308" text-anchor="middle" class="body" style="font-weight:700; fill:#5B3E96;">投递胜出请求至目标核 / DMA</text>
+  <text x="552" y="324" text-anchor="middle" class="muted">目标核再与 ICR.CCPN / IE 比对响应</text>
+
+  <!-- Planar non-crossing fan-in (SRC -> IR) -->
+  <path d="M 336 146 L 382 146 L 382 184 L 420 184" fill="none" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arr)"/>
+  <path d="M 336 210 L 420 210" fill="none" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arr)"/>
+  <path d="M 336 274 L 420 274" fill="none" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arr)"/>
+  <path d="M 336 338 L 382 338 L 382 310 L 420 310" fill="none" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arr)"/>
+
+  <!-- Right Panel: Target Service Providers -->
+  <rect x="752" y="74" width="324" height="304" rx="14" fill="#F7F9FC" stroke="#5B9A4D" stroke-width="1.4"/>
+  <rect x="768" y="86" width="230" height="22" rx="11" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.1"/>
+  <text x="883" y="101" text-anchor="middle" class="badge" fill="#3F6F35">③ 目标服务方（由 SRC.TOS 选择）</text>
+
+  <rect x="768" y="120" width="292" height="52" rx="9" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+  <text x="782" y="142" class="node-title" fill="#3F6F35">CPU0（TOS = 0）</text>
+  <text x="782" y="160" class="muted">核级 ICR.IE + CCPN 门槛 · 硬件 CSA 自动入栈</text>
+
+  <rect x="768" y="184" width="292" height="52" rx="9" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+  <text x="782" y="206" class="node-title" fill="#3F6F35">CPU1（TOS = 2）</text>
+  <text x="782" y="224" class="muted">独立向量表 BIV · 按 SRPN 索引中断入口</text>
+
+  <rect x="768" y="248" width="292" height="52" rx="9" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+  <text x="782" y="270" class="node-title" fill="#3F6F35">CPU2（TOS = 3）</text>
+  <text x="782" y="288" class="muted">独立核级响应 · 承接通信 / 诊断类高吞吐中断</text>
+
+  <rect x="768" y="312" width="292" height="52" rx="9" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="782" y="334" class="node-title" fill="#B3541E">DMA 引擎（TOS = 1）</text>
+  <text x="782" y="352" class="muted">SRPN 对应 DMA 通道号 · 硬件搬运零 CPU 干预</text>
+
+  <!-- Planar non-crossing fan-out (IR -> Targets) -->
+  <path d="M 680 184 L 718 184 L 718 146 L 764 146" fill="none" stroke="#5B9A4D" stroke-width="1.7" marker-end="url(#arr-green)"/>
+  <path d="M 680 210 L 764 210" fill="none" stroke="#5B9A4D" stroke-width="1.7" marker-end="url(#arr-green)"/>
+  <path d="M 680 274 L 764 274" fill="none" stroke="#5B9A4D" stroke-width="1.7" marker-end="url(#arr-green)"/>
+  <path d="M 680 310 L 718 310 L 718 338 L 764 338" fill="none" stroke="#E07B39" stroke-width="1.7" marker-end="url(#arr-orange)"/>
+
+  <!-- Bottom Panel: SRC Register Key Fields & Three-Gate Debug Rule -->
+  <rect x="24" y="396" width="1052" height="134" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="408" width="440" height="22" rx="11" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.1"/>
+  <text x="260" y="423" text-anchor="middle" class="badge" fill="#2F4B6E">SRC 寄存器核心字段速览（排障三道门：源级 SRE → 路由级 TOS → 核级 ICR）</text>
+
+  <!-- 6 Field Cards -->
+  <rect x="40" y="440" width="156" height="76" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+  <text x="118" y="460" text-anchor="middle" class="node-title" fill="#3F6F35">SRE（使能）</text>
+  <text x="118" y="480" text-anchor="middle" class="body">源级总闸门</text>
+  <text x="118" y="498" text-anchor="middle" class="muted">置 0 则请求止步于源</text>
+
+  <rect x="208" y="440" width="166" height="76" rx="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+  <text x="291" y="460" text-anchor="middle" class="node-title" fill="#5B3E96">SRPN（优先级）</text>
+  <text x="291" y="480" text-anchor="middle" class="body">0 ~ 255（号大优先）</text>
+  <text x="291" y="498" text-anchor="middle" class="muted">与 Cortex-M 方向相反</text>
+
+  <rect x="386" y="440" width="166" height="76" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+  <text x="469" y="460" text-anchor="middle" class="node-title" fill="#B3541E">TOS（服务目标）</text>
+  <text x="469" y="480" text-anchor="middle" class="body">CPU0..2 或 DMA(1)</text>
+  <text x="469" y="498" text-anchor="middle" class="muted">配错核则 ISR 永不进</text>
+
+  <rect x="564" y="440" width="166" height="76" rx="8" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.5"/>
+  <text x="647" y="460" text-anchor="middle" class="node-title" fill="#A12F2B">SRR [bit24, 只读 rh]</text>
+  <text x="647" y="480" text-anchor="middle" class="body">请求挂起状态锁存</text>
+  <text x="647" y="498" text-anchor="middle" class="muted">不可直写！仅供观测</text>
+
+  <rect x="742" y="440" width="156" height="76" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <text x="820" y="460" text-anchor="middle" class="node-title" fill="#2F4B6E">SETR [bit26, 写 1]</text>
+  <text x="820" y="480" text-anchor="middle" class="body">软件置位触发中断</text>
+  <text x="820" y="498" text-anchor="middle" class="muted">写 SETR 才会置起 SRR</text>
+
+  <rect x="910" y="440" width="150" height="76" rx="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+  <text x="985" y="460" text-anchor="middle" class="node-title" fill="#8A6100">CLRR [bit25] / IOV</text>
+  <text x="985" y="480" text-anchor="middle" class="body">写 1 清挂起标志</text>
+  <text x="985" y="498" text-anchor="middle" class="muted">IOV 指示边沿溢出丢失</text>
+</svg>

@@ -7,24 +7,7 @@
 
 CANoe 回答"总线上发生了什么"，CANape 回答"ECU 内部发生了什么"。桥是 **XCP**：ECU 固件里实现 XCP slave（AUTOSAR 的 XCP 模块），CANape 作为 master 经 CAN/ETH 下发命令，读写标定量与测量变量。变量怎么找？靠 **A2L** 文件——描述每个标定/测量量的地址、类型、转换公式（PHY 与 RAW 的映射）。**A2L 地址与固件版本一一对应**，这是本篇所有坑的总根源。
 
-```plantuml
-@startuml
-title CANape 标定测量链路
-skinparam defaultFontName "Microsoft YaHei"
-rectangle "CANape (PC)\nXCP Master" as CAPE
-database "A2L\n地址/类型/转换公式" as A2L
-rectangle "XCP Slave\n(ECU 内 XCP 模块)" as SLAVE
-rectangle "RAM 标定页\n(在线改,掉电丢)" as RAM
-rectangle "Flash 标定页\n(持久,烧写生效)" as FLASH
-rectangle "测量变量\n(DAQ 上传流)" as DAQ
-
-CAPE --> A2L : 加载,符号化变量
-CAPE <--> SLAVE : XCP on CAN/ETH\n(CMD: GET/SET/DAQ)
-CAPE --> RAM : 在线改标定量(秒级)
-CAPE --> FLASH : 页切换/烧写(需编程会话)
-DAQ --> CAPE : DAQ 周期打包上传,低开销测曲线
-@enduml
-```
+![CANape 标定与测量链路（XCP Master ↔ ECU Slave）](../../_assets/svg/总线工具-03-CANape-01.svg)
 
 两个模式必须分清：**在线标定**（改 RAM 页立即可测效果，复位即失）与**固化**（写入 Flash 页或生成数据集由诊断刷写）。另一对概念是 **polling vs DAQ**：polling 一次一问、开销大；DAQ 让 ECU 主动按配置周期打包上传，测高频曲线必用 DAQ。
 
@@ -48,8 +31,8 @@ DAQ --> CAPE : DAQ 周期打包上传,低开销测曲线
 
 ### 3. XCP on CAN 速览（够用版）
 
-- 命令走固定报文：CMD(0x01 命令方向)/RES/ERR/SERV/EV，ID 由 ECU 侧配置（如 0x901/0x902 或自定义）；
-- 常用命令：`CONNECT`、`GET_STATUS`、`SET_MTA`+`UPLOAD/DOWNLOAD`（读写内存）、`SET_DAQ_PTR`+`WRITE_DAQ`（配 DAQ）、`START/STOP`；
+- 报文按包型首字节 **PID** 区分：Master→Slave 为 CMD（PID `0xC0~0xFF`，即各命令码本身，如 `0xFF=CONNECT`）与 STIM（`0x00~0xBF`）；Slave→Master 为 RES（`0xFF`）/ERR（`0xFE`）/EV（`0xFD`）/SERV（`0xFC`）及 DAQ（`0x00~0xFB`）。经典 11-bit CAN ID 默认占一对（如 `0x700/0x701`，须在合法 `0x000~0x7FF` 范围内并按通讯矩阵配置）；
+- 常用命令：`CONNECT`（`0xFF`）、`GET_STATUS`（`0xFD`）、`SET_MTA`（`0xF6`）+`UPLOAD`（`0xF5`）/`DOWNLOAD`（`0xF0`）、`SET_DAQ_PTR`（`0xE2`）+`WRITE_DAQ`（`0xE1`）、`START_STOP_DAQ_LIST`（`0xDE`）/`START_STOP_SYNCH`（`0xDD`）；
 - 详细协议与 ECU 侧配置见 [XCP-on-CAN](../../../06-诊断与标定/2-L2进阶/XCP与标定/01-XCP-on-CAN.md)，A2L 细节见 [A2L文件](../../../06-诊断与标定/2-L2进阶/XCP与标定/02-A2L文件.md)。
 
 ### 4. CANoe 里也能标定吗？
@@ -62,7 +45,7 @@ CANoe 有 XCP/标定窗口（基础能力），但深度标定（大量 DAQ、�
 
 1. `File → New Project`，新增 Device：选 A2L 文件、传输层 XCP on CAN；
 2. 配通道：指定 CAN 通道（走 CANoe 硬件或独立 VN 卡）、命令报文 ID 与波特率，与 ECU 侧 XCP 配置一致；
-3. 连接：Device 右键 Connect，`GET_STATUS` 应答即通（失败先查 ID/波特率/ECU 是否初始化了 XCP）；
+3. 连接：Device 右键 Connect，Master 发送 `CONNECT`（`0xFF`）收到正响应 `RES` 即建立连接（随后读取 `GET_STATUS`；失败先查 ID/波特率/ECU 是否初始化了 XCP）；
 4. 拖变量：从变量树把测量量拖进 Experiment 窗口，标定量拖进 Calibration 窗口。
 
 ### 2. 测量与标定常用操作
@@ -71,16 +54,16 @@ CANoe 有 XCP/标定窗口（基础能力），但深度标定（大量 DAQ、�
 |---|---|
 | 起停测量 | Experiment 窗口 Start/Stop，数据自动记 MDF |
 | 在线改标定量 | Calibration 窗口直接编辑物理值（写入 RAM 页） |
-| 切换 RAM/Flash 页 | Device → Page Switching（Init/RAM/Flash 三态） |
-| 固化标定 | Calipers → 生成数据集（a2l/hex）或 Flash 编程 |
+| 切换 RAM/Flash 页 | Device → Page Switching（工作页 RAM / 参考页 Flash 切换，`SET_CAL_PAGE`） |
+| 固化标定 | Calibration Data Management（CDM）/ Parameter Explorer 生成数据集（`.par`/`.dcm`/`.hex`）或 XCP PGM / UDS 刷写 |
 | DAQ 配置 | Experiment 设置里给变量分 DAQ 列表，选事件通道与周期 |
-| 离线分析 | MDF 用 CANape 自带或 MATLAB `mdfImport` 回看 |
+| 离线分析 | MDF 用 CANape 自带、Vector MDA 或 MATLAB（Vehicle Network Toolbox: `mdf` / `mdfRead`）回看 |
 
 ### 3. 实用技巧
 
-- 高频变量（>100Hz）一定进 DAQ，polling 会把总线打满还丢点；
+- 高频变量（>50~100Hz）一定进 DAQ，polling 会把总线打满还丢点；
 - 触发条件（Trigger）配"事件变量跨阈值"，录发作瞬间前后窗口，别全程硬录；
-- 标定前后各存一份 `.dsa/.par` 快照，参数回滚全靠它。
+- 标定前后各存一份 `.par`/`.dcm` 快照，参数回滚全靠它。
 
 ## 易错点与陷阱
 
@@ -103,7 +86,7 @@ CANoe 有 XCP/标定窗口（基础能力），但深度标定（大量 DAQ、�
 答：polling 是 master 逐变量请求应答，简单但每变量每采样一次往返，高频不可用；DAQ 是 ECU 侧预先配置的周期上传列表，按事件自动打包发送，开销低适合高频测量。经验：≤10Hz 少量变量 polling 无所谓，>50Hz 或变量多必配 DAQ。
 
 **Q4：在线标定改了参数，怎么让它永久生效？**
-答：RAM 页改动只在当前上电周期有效。永久化两条路：一是 CANape 页切换到 Flash 页并执行编程（需编程会话/安全解锁）；二是导出标定数据集（hex/dsa），经诊断刷写（34/36/37 或专用 0x2F/写 DID 流程）烧进 ECU，量产走后者。
+答：RAM 页改动只在当前上电周期有效。永久化两条路：一是切到 Flash/编程路径执行页拷贝或 XCP PGM 烧写（`COPY_CAL_PAGE` / `PROGRAM_START` 等命令，按需资源解锁）；二是导出标定数据集（`.hex`/`.par`/`.dcm`），经 UDS 诊断刷写（`0x34/0x36/0x37` 传输服务或专用 `0x2E` 写 DID 流程）烧进 ECU，量产通常走后者。
 
 ## 延伸
 

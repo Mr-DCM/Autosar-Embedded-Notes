@@ -1,0 +1,18 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title Logical Supervision：合法转移图（采样-决策-输出状态机）
+[*] --> Idle
+Idle --> Sampling : 启动
+Sampling --> Validating : 采样完成
+Sampling --> ErrorHandling : 采样超时
+Validating --> Output : 校验通过
+Validating --> ErrorHandling : 校验失败
+Output --> Idle : 输出完成
+ErrorHandling --> Idle : 降级完成
+note right of ErrorHandling
+  非法转移（配置里没有的边）
+  如 Output → Sampling、
+  Validating → Idle，
+  一打卡立即判逻辑违规
+end note
+@enduml

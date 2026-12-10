@@ -1,0 +1,18 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 域集中架构里的 SoC 与 MCU：分层共存，不是替代
+
+package "中央计算 / 域控（SoC）" {
+  rectangle "座舱 SoC\n8155 / 8295 / R-Car\nLinux / Android / QNX" as COCKPIT <<purple>>
+  rectangle "智驾 SoC\nTDA4 / Orin / 征程\nLinux / QNX + 实时核" as AD <<purple>>
+  rectangle "网关 S32G\nA核 + M7 锁步\n服务化 + 实时" as GW <<orange>>
+}
+package "实时域（MCU，你的主场）" {
+  rectangle "车身 / 底盘 / 三电 ECU\nTC377 / S32K / RH850\nAUTOSAR CP" as ECU <<blue>>
+}
+
+COCKPIT <--> GW : 以太网 SOME-IP
+AD <--> GW : 以太网 SOME-IP / DDS
+GW <--> ECU : CAN(FD)/LIN 长尾\n+ 部分以太网
+note bottom of ECU : SoC 越集中，传感器/执行器边的\n实时控制与安全仲裁越离不开 MCU
+@enduml

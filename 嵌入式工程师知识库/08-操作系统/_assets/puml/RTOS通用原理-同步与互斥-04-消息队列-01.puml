@@ -1,0 +1,17 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+
+title 队列三方的时序（满队列与超时）
+autonumber
+
+participant "生产者 Task_P\n(高优)" as P <<blue>>
+participant "消息队列\n(深度 N, 按值拷贝)" as Q <<purple>>
+participant "消费者 Task_C\n(低优, 处理慢)" as C <<green>>
+
+P -> Q : Send(msg, 超时 10ms)：队列满 → 阻塞
+note over Q : 内部一段静态内存 + 头尾指针\n拷进队列 = 数据归队列管
+C -> Q : Receive() 取走队首
+Q -> P : 有空位 → 唤醒 P，拷入成功
+C -> C : 处理耗时 > 生产速率，队列再次堆积
+P -> Q : Send(msg, 0) 不等待 → 失败返回（丢弃计数/告警）
+@enduml

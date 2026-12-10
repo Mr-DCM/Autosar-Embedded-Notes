@@ -1,0 +1,29 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 跨核 SpinLock：GetSpinlock / ReleaseSpinlock
+autonumber
+participant "Core0\n（TaskA）" as C0 <<blue>>
+participant "SpinLock\nL_UartTx" as LK <<yellow>>
+participant "Core1\n（TaskB）" as C1 <<green>>
+C1 -> LK : GetSpinlock(L_UartTx)
+LK --> C1 : E_OK，锁归 Core1
+C0 -> LK : GetSpinlock(L_UartTx)
+C0 -> C0 : 锁被 Core1 持有 → 原地自旋等待\n（跨核竞争必自旋，绝不返回错误码）
+note over C0
+  等待方原地自旋（烧 CPU）
+  不做别的、不能睡眠；
+  E_OS_INTERFERENCE_DEADLOCK 仅在
+  同一核重复请求本核已持有锁时返回
+end note
+C1 -> C1 : 临界区：只动共享 UART 寄存器\n（微秒级，快进快出）
+C1 -> LK : ReleaseSpinlock(L_UartTx)
+LK --> C0 : 锁空闲 → 自旋方获得锁（E_OK）
+C0 -> C0 : 进入自己的临界区
+note over C0,C1
+  铁律（AUTOSAR SWS_OS）：
+  ① 持锁期间禁止阻塞 / 切出调度类 API（TerminateTask / ChainTask / WaitEvent / Schedule）；
+     按 SWS_Os_00622/00696 允许与 GetResource/ReleaseResource 嵌套，但须严格 LIFO 释放
+  ② 多把 SpinLock 全局定序获取，逆序报 E_OS_NESTING_DEADLOCK
+  ③ 锁区尽量短：微秒量级，快进快出
+end note
+@enduml

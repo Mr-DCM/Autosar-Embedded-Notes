@@ -1,12 +1,14 @@
 ﻿# check.ps1 — 知识库只读体检脚本（死链 / BOM / 编码 / 命名 / 头部行统计）
-# 用法: pwsh tools/check.ps1 [-Root <知识库目录>]
+# 用法: pwsh tools/check.ps1 [-Root <知识库目录>] [-SkipLocalHtml]
 # 退出码: 0 = 全部通过; 1 = 存在死链/BOM/非法编码（CI 会红）
 param(
-    [string]$Root = (Join-Path $PSScriptRoot "..\嵌入式工程师知识库")
+    [string]$Root = (Join-Path (Split-Path -Parent $PSScriptRoot) "嵌入式工程师知识库"),
+    [switch]$SkipLocalHtml
 )
 try { [Console]::OutputEncoding = [System.Text.Encoding]::UTF8 } catch {}
 
 $Root = [System.IO.Path]::GetFullPath($Root)
+$ExpectedLocalHtml = [System.IO.Path]::GetFullPath((Join-Path (Split-Path -Parent $Root) "AutoSAR CP开发学习资料_2026_12_04.html"))
 if (-not (Test-Path -LiteralPath $Root)) { Write-Output "ROOT NOT FOUND: $Root"; exit 1 }
 
 $files = Get-ChildItem -LiteralPath $Root -Recurse -Filter *.md | Sort-Object FullName
@@ -15,7 +17,7 @@ $utf8  = New-Object System.Text.UTF8Encoding($false, $true)   # strict: throw on
 $deadLinks = New-Object System.Collections.Generic.List[string]
 $bomFiles  = New-Object System.Collections.Generic.List[string]
 $badUtf8   = New-Object System.Collections.Generic.List[string]
-$numbered = 0; $readmes = 0; $headerOk = 0; $totalLinks = 0
+$numbered = 0; $readmes = 0; $headerOk = 0; $totalLinks = 0; $skippedLocalHtml = 0
 
 foreach ($f in $files) {
     $bytes = [System.IO.File]::ReadAllBytes($f.FullName)
@@ -50,6 +52,10 @@ foreach ($f in $files) {
             $totalLinks++
             $abs = [System.IO.Path]::GetFullPath([System.IO.Path]::Combine($f.DirectoryName, $path))
             if (-not (Test-Path -LiteralPath $abs)) {
+                if ($SkipLocalHtml -and ($abs -ieq $ExpectedLocalHtml)) {
+                    $skippedLocalHtml++
+                    continue
+                }
                 $deadLinks.Add("$($f.FullName.Substring($Root.Length + 1)) :: line $($i + 1) :: $link")
             }
         }
@@ -60,7 +66,7 @@ Write-Output "===== 知识库体检 ($Root) ====="
 Write-Output ("md 文件总数      : " + $files.Count)
 Write-Output ("域笔记(序号开头) : " + $numbered + "  其中含头部等级行: " + $headerOk)
 Write-Output ("README 数        : " + $readmes)
-Write-Output ("互链总数         : " + $totalLinks + "  死链: " + $deadLinks.Count)
+Write-Output ("互链总数         : " + $totalLinks + "  死链: " + $deadLinks.Count + $(if ($skippedLocalHtml -gt 0) { "  (CI豁免本地HTML: $skippedLocalHtml)" } else { "" }))
 Write-Output ("UTF-8 BOM        : " + $bomFiles.Count)
 Write-Output ("非法 UTF-8 字节  : " + $badUtf8.Count)
 if ($deadLinks.Count) { Write-Output "--- 死链明细 ---"; $deadLinks | ForEach-Object { Write-Output $_ } }

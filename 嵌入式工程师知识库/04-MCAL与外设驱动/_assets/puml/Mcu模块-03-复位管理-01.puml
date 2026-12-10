@@ -1,0 +1,19 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 复位原因的读取与消费（软件视角）
+autonumber
+
+participant "硬件\n复位状态寄存器" as HW <<green>>
+participant "EcuM\n启动阶段" as ECM <<purple>>
+participant "Dem / 诊断" as DEM <<orange>>
+participant "应用策略" as APP <<blue>>
+
+HW -> HW : 复位发生，置位对应原因标志
+ECM -> HW : Mcu_GetResetReason()\n(原始寄存器调 Mcu_GetResetRawValue())
+note right of ECM : 冷启动 / 热启动分流：\nPOR = 冷启动（全量初始化）\nSW / WD = 热启动（可走快速路径）
+ECM -> DEM : 复位原因入环境数据 / 事件\n(供 DID F1xx 段读取与售后追溯)
+alt 复位策略要求重启（如刷写完成）
+  APP -> HW : Mcu_PerformReset()
+  note right of APP : 走配置选定的复位模式\n外设与 NvM 应已按流程关停
+end
+@enduml

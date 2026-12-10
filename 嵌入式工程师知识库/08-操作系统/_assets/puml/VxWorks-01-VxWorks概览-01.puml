@@ -1,0 +1,19 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title VxWorks 形态：像一个小 Unix 跑在裸机上
+top to bottom direction
+package "用户态 RTP（实时进程，地址隔离）" {
+  rectangle "POSIX 应用\npthreads / mqueue / socket" as POSIX <<green>>
+}
+package "内核态" {
+  rectangle "Wind 内核\n任务 / 调度 / IPC" as WK <<blue>>
+  rectangle "VxWorks 服务\n文件系统 / 网络栈 / C++ 运行时" as Svc <<purple>>
+}
+rectangle "BSP（板级支持包）" as Bsp <<orange>>
+rectangle "PowerPC / ARM / RISC-V 硬件" as Hw <<yellow>>
+POSIX ..> WK
+POSIX ..> Svc
+WK --> Bsp
+Svc --> Bsp
+Bsp --> Hw
+@enduml

@@ -1,0 +1,16 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title CMake 两段式：配置期生成，构建期执行
+file "CMakeLists.txt\n(工程描述)" as CM <<blue>>
+file "toolchain.cmake\n(交叉编译定义)" as TC <<purple>>
+rectangle "CMake 配置期\n读描述+探测工具链\n生成构建系统" as GEN <<orange>>
+file "Makefile / build.ninja\n/ IDE 工程" as MK <<green>>
+rectangle "make / ninja\n实际编译链接" as BUILD <<blue>>
+file "elf/hex + map" as OUT <<yellow>>
+
+CM --> GEN
+TC --> GEN : -DCMAKE_TOOLCHAIN_FILE=
+GEN --> MK
+MK --> BUILD
+BUILD --> OUT
+@enduml

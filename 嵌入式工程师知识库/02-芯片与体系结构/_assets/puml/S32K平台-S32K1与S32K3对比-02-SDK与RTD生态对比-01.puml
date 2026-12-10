@@ -1,0 +1,29 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title SDK 时代 vs RTD 时代：驱动包与配置工具分工（骨架）
+
+package "S32K1xx（SDK 时代）" {
+  rectangle "S32 Design Studio for ARM" as DS1 <<yellow>>
+  rectangle "S32 Config Tools\n(引脚/时钟/外设)" as CT1 <<blue>>
+  rectangle "S32K1xx SDK 基础驱动" as SDK1 <<orange>>
+  rectangle "S32K1xx MCAL\n(独立发行)" as MCAL1 <<purple>>
+  rectangle "EB tresos" as EB1 <<yellow>>
+  DS1 --> CT1 : 生成初始化代码
+  CT1 --> SDK1
+  EB1 --> MCAL1 : MCAL 配置
+}
+
+package "S32K3xx（RTD 时代）" {
+  rectangle "S32 Design Studio for S32 Platform" as DS2 <<yellow>>
+  rectangle "S32 Config Tools\n(引脚/时钟/外设)" as CT2 <<blue>>
+  rectangle "RTD 基础驱动 *_Ip" as BASE2 <<orange>>
+  rectangle "RTD 内含 MCAL" as MCAL2 <<purple>>
+  rectangle "EB tresos" as EB2 <<yellow>>
+  rectangle "HSE 固件镜像\n(单独管理)" as HSEFW <<green>>
+  DS2 --> CT2 : 生成基础驱动配置
+  CT2 --> BASE2
+  EB2 --> MCAL2 : MCAL 配置
+  MCAL2 --> BASE2 : 同包配套 共享底层
+  HSEFW ..> DS2 : 随工程加载
+}
+@enduml

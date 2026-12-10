@@ -1,0 +1,27 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title PNC 请求传播与 IPduGroup 联动（功能：倒车雷达 PNC#2）
+autonumber
+
+participant "触发 SW-C\n(R 挡)" as SRC
+participant "ComM/BswM/CanNm\n(主请求 ECU)" as NM1
+participant "ComM/BswM/CanNm\n(仪表 ECU)" as NM2
+participant "ComM/BswM/CanNm\n(蜂鸣器 ECU)" as NM3
+participant "Com\n(各 ECU)" as COM
+
+SRC -> NM1 : 请求 PNC#2\n(ComM_RequestComMode)
+NM1 -> NM1 : ComM 进 COMM_PNC_REQUESTED\nNM 置位 PNC#2=1, CBV.PNI=1
+NM1 -> COM : BswM 启雷达组\n(Com_IpduGroupControl)
+NM1 -> NM2 : 广播 NM (PNC#2=1)
+NM1 -> NM3 : 同一帧广播 (PNC#2=1)
+NM2 -> COM : 进 READY_SLEEP\nBswM 启仪表组
+NM3 -> COM : 进 READY_SLEEP\nBswM 启蜂鸣器组
+note over NM2, NM3 : [SWS_ComM_00930] 规范关键：\n被动参与节点无内部请求时进 COMM_PNC_READY_SLEEP\n自身所发 NM 报文 PNC#2 必须保持 0（严禁回传置 1 防死锁）
+== 功能结束 ==
+SRC -> NM1 : 释放 PNC#2
+NM1 -> NM1 : 本地无请求，TX 位图 PNC#2 清 0\n全网无请求后 EIRA=0
+NM1 -> COM : 进 PREPARE_SLEEP→NO_COM\nBswM 停发业务组
+NM2 -> COM : BswM 停发业务组
+NM3 -> COM : BswM 停发业务组
+note over NM1, NM3 : 该 PNC 集群睡眠\n节点若仍有其他活跃 PNC 则继续保持在线
+@enduml

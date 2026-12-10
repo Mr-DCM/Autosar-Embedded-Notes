@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1340" viewBox="0 0 1700 1340" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444444"/></marker></defs>
+<rect x="0" y="0" width="1700" height="1340" fill="#FFFFFF"/>
+<text x="850" y="40" text-anchor="middle" font-size="27.2" fill="#1F3A5F" font-weight="bold">PNC 配置基础知识（二）：NM 报文中 PNC 位的接收提取链</text>
+<text x="850" y="78" text-anchor="middle" font-size="20.4" fill="#666666">一帧 NM 报文（PNI=1）自下而上：CanIf → CanNm → PduR → Com → ComM，PNC 位逐层到达应用</text>
+<rect x="200" y="1190" width="300" height="110" rx="8" fill="#F2F2F2" stroke="#999999" stroke-width="1.4"/>
+<text x="350" y="1222" text-anchor="middle" font-size="20.4" fill="#4D4D4D" font-weight="bold">CanIf</text>
+<text x="350" y="1251" text-anchor="middle" font-size="18.1" fill="#4D4D4D">CAN 总线帧</text>
+<text x="350" y="1278" text-anchor="middle" font-size="18.1" fill="#4D4D4D">帧 ID + 8 字节</text>
+<rect x="560" y="1210" width="150" height="70" rx="0" fill="#F7F9FC" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="635" y="1240" text-anchor="middle" font-size="17.0" fill="#2F4B6E">帧 ID
+0x507</text>
+<text x="635" y="1268" text-anchor="middle" font-size="15.9" fill="#4D4D4D"></text>
+<rect x="715" y="1210" width="120" height="70" rx="0" fill="#F7F9FC" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="775" y="1240" text-anchor="middle" font-size="17.0" fill="#2F4B6E">Node ID
+0x07</text>
+<text x="775" y="1268" text-anchor="middle" font-size="15.9" fill="#4D4D4D"></text>
+<rect x="840" y="1210" width="110" height="70" rx="0" fill="#FFF4E5" stroke="#B3541E" stroke-width="1.4"/>
+<text x="895" y="1240" text-anchor="middle" font-size="17.0" fill="#8A4E1C" font-weight="bold">CBV
+0x40</text>
+<text x="895" y="1268" text-anchor="middle" font-size="15.9" fill="#4D4D4D"></text>
+<rect x="955" y="1210" width="90" height="70" rx="0" fill="#F7F9FC" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="1000" y="1240" text-anchor="middle" font-size="17.0" fill="#2F4B6E">0x00</text>
+<text x="1000" y="1268" text-anchor="middle" font-size="15.9" fill="#4D4D4D"></text>
+<rect x="1050" y="1210" width="90" height="70" rx="0" fill="#F7F9FC" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="1095" y="1240" text-anchor="middle" font-size="17.0" fill="#2F4B6E">0x11</text>
+<text x="1095" y="1268" text-anchor="middle" font-size="15.9" fill="#4D4D4D"></text>
+<rect x="1145" y="1210" width="90" height="70" rx="0" fill="#F7F9FC" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="1190" y="1240" text-anchor="middle" font-size="17.0" fill="#2F4B6E">0x22</text>
+<text x="1190" y="1268" text-anchor="middle" font-size="15.9" fill="#4D4D4D"></text>
+<rect x="1240" y="1210" width="90" height="70" rx="0" fill="#F7F9FC" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="1285" y="1240" text-anchor="middle" font-size="17.0" fill="#2F4B6E">0x33</text>
+<text x="1285" y="1268" text-anchor="middle" font-size="15.9" fill="#4D4D4D"></text>
+<rect x="1335" y="1210" width="90" height="70" rx="0" fill="#F7F9FC" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="1380" y="1240" text-anchor="middle" font-size="17.0" fill="#2F4B6E">0x44</text>
+<text x="1380" y="1268" text-anchor="middle" font-size="15.9" fill="#4D4D4D"></text>
+<rect x="1430" y="1210" width="90" height="70" rx="0" fill="#F7F9FC" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="1475" y="1240" text-anchor="middle" font-size="17.0" fill="#2F4B6E">0x55</text>
+<text x="1475" y="1268" text-anchor="middle" font-size="15.9" fill="#4D4D4D"></text>
+<text x="560" y="1298" text-anchor="start" font-size="15.9" fill="#B3541E">CBV 0x40 → PNI 位（Bit3）= 1：本帧携带 PN 请求信息</text>
+<rect x="520" y="1100" width="660" height="44" rx="6" fill="#E8F3E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="850" y="1128" text-anchor="middle" font-size="18.1" fill="#3F6F35" font-weight="bold">Global PDU：CanIf → CanNm</text>
+<line x1="850" y1="1190" x2="850" y2="1144" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<rect x="520" y="1010" width="660" height="44" rx="6" fill="#EDF2FA" stroke="#2F4B6E" stroke-width="1.4"/>
+<text x="850" y="1038" text-anchor="middle" font-size="18.1" fill="#2F4B6E" font-weight="bold">CanNmRxPdu</text>
+<line x1="850" y1="1100" x2="850" y2="1054" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<rect x="200" y="860" width="300" height="110" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="350" y="865" text-anchor="middle" font-size="20.4" fill="#2F4B6E" font-weight="bold">CanNm</text>
+<text x="350" y="894" text-anchor="middle" font-size="18.1" fill="#2F4B6E">NM User Data</text>
+<text x="350" y="921" text-anchor="middle" font-size="18.1" fill="#2F4B6E">PNI=1 时按</text>
+<text x="350" y="948" text-anchor="middle" font-size="18.1" fill="#2F4B6E">Offset/Length</text>
+<text x="350" y="975" text-anchor="middle" font-size="18.1" fill="#2F4B6E">提取 Pn Info</text>
+<rect x="560" y="880" width="145" height="70" rx="0" fill="#F7F9FC" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="632" y="910" text-anchor="middle" font-size="17.0" fill="#2F4B6E">0x00</text>
+<text x="632" y="938" text-anchor="middle" font-size="15.9" fill="#4D4D4D"></text>
+<rect x="710" y="880" width="145" height="70" rx="0" fill="#F7F9FC" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="782" y="910" text-anchor="middle" font-size="17.0" fill="#2F4B6E">0x11</text>
+<text x="782" y="938" text-anchor="middle" font-size="15.9" fill="#4D4D4D"></text>
+<rect x="860" y="880" width="145" height="70" rx="0" fill="#F7F9FC" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="932" y="910" text-anchor="middle" font-size="17.0" fill="#2F4B6E">0x22</text>
+<text x="932" y="938" text-anchor="middle" font-size="15.9" fill="#4D4D4D"></text>
+<rect x="1010" y="880" width="145" height="70" rx="0" fill="#F7F9FC" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="1082" y="910" text-anchor="middle" font-size="17.0" fill="#2F4B6E">0x33</text>
+<text x="1082" y="938" text-anchor="middle" font-size="15.9" fill="#4D4D4D"></text>
+<rect x="1160" y="880" width="145" height="70" rx="0" fill="#F7F9FC" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="1232" y="910" text-anchor="middle" font-size="17.0" fill="#2F4B6E">0x44</text>
+<text x="1232" y="938" text-anchor="middle" font-size="15.9" fill="#4D4D4D"></text>
+<rect x="1310" y="880" width="145" height="70" rx="0" fill="#F7F9FC" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="1382" y="910" text-anchor="middle" font-size="17.0" fill="#2F4B6E">0x55</text>
+<text x="1382" y="938" text-anchor="middle" font-size="15.9" fill="#4D4D4D"></text>
+<line x1="850" y1="1010" x2="850" y2="970" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<rect x="520" y="770" width="660" height="44" rx="6" fill="#EDF2FA" stroke="#2F4B6E" stroke-width="1.4"/>
+<text x="850" y="798" text-anchor="middle" font-size="18.1" fill="#2F4B6E" font-weight="bold">CanNmPnEiraRxNSdu</text>
+<line x1="850" y1="860" x2="850" y2="814" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<rect x="520" y="680" width="660" height="44" rx="6" fill="#E8F3E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="850" y="708" text-anchor="middle" font-size="18.1" fill="#3F6F35" font-weight="bold">Global PDU：CanNm → PduR</text>
+<rect x="520" y="620" width="660" height="44" rx="6" fill="#E8F3E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="850" y="648" text-anchor="middle" font-size="18.1" fill="#3F6F35" font-weight="bold">Global PDU：PduR → Com</text>
+<line x1="850" y1="770" x2="850" y2="724" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<line x1="850" y1="620" x2="850" y2="574" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<rect x="520" y="530" width="660" height="44" rx="6" fill="#F2F2F2" stroke="#9AA7B8" stroke-width="1.4"/>
+<text x="850" y="558" text-anchor="middle" font-size="18.1" fill="#4A5A72" font-weight="bold">ComIpdu</text>
+<line x1="850" y1="530" x2="850" y2="500" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<rect x="200" y="390" width="300" height="110" rx="8" fill="#F2F2F2" stroke="#999999" stroke-width="1.4"/>
+<text x="350" y="408" text-anchor="middle" font-size="20.4" fill="#4D4D4D" font-weight="bold">ComSignal</text>
+<text x="350" y="437" text-anchor="middle" font-size="18.1" fill="#4D4D4D">Com 信号层</text>
+<text x="350" y="464" text-anchor="middle" font-size="18.1" fill="#4D4D4D">（假定仅前 3 字节</text>
+<text x="350" y="491" text-anchor="middle" font-size="18.1" fill="#4D4D4D">为 PNC 信息）</text>
+<rect x="560" y="410" width="280" height="70" rx="0" fill="#F7F9FC" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="700" y="440" text-anchor="middle" font-size="17.0" fill="#2F4B6E">0x00</text>
+<text x="700" y="468" text-anchor="middle" font-size="15.9" fill="#4D4D4D"></text>
+<rect x="845" y="410" width="280" height="70" rx="0" fill="#F7F9FC" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="985" y="440" text-anchor="middle" font-size="17.0" fill="#2F4B6E">0x11</text>
+<text x="985" y="468" text-anchor="middle" font-size="15.9" fill="#4D4D4D"></text>
+<rect x="1130" y="410" width="280" height="70" rx="0" fill="#F7F9FC" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="1270" y="440" text-anchor="middle" font-size="17.0" fill="#2F4B6E">0x22</text>
+<text x="1270" y="468" text-anchor="middle" font-size="15.9" fill="#4D4D4D"></text>
+<rect x="520" y="300" width="660" height="44" rx="6" fill="#FFF9E6" stroke="#BF9000" stroke-width="1.4"/>
+<text x="850" y="328" text-anchor="middle" font-size="18.1" fill="#8A6100" font-weight="bold">ComMPncComSignal</text>
+<line x1="850" y1="390" x2="850" y2="344" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<line x1="850" y1="300" x2="850" y2="278" fill="none" stroke="#444444" stroke-width="2.6"/>
+<line x1="560" y1="278" x2="1480" y2="278" fill="none" stroke="#444444" stroke-width="2.2"/>
+<line x1="667" y1="278" x2="667" y2="260" fill="none" stroke="#444444" stroke-width="2.2" marker-end="url(#arrow)"/>
+<line x1="902" y1="278" x2="902" y2="260" fill="none" stroke="#444444" stroke-width="2.2" marker-end="url(#arrow)"/>
+<line x1="1137" y1="278" x2="1137" y2="260" fill="none" stroke="#444444" stroke-width="2.2" marker-end="url(#arrow)"/>
+<line x1="1372" y1="278" x2="1372" y2="260" fill="none" stroke="#444444" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="200" y="150" width="300" height="110" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<text x="350" y="182" text-anchor="middle" font-size="20.4" fill="#B3541E" font-weight="bold">ComM</text>
+<text x="350" y="211" text-anchor="middle" font-size="18.1" fill="#B3541E">PNC 状态管理</text>
+<text x="350" y="238" text-anchor="middle" font-size="18.1" fill="#B3541E">（请求 / 释放）</text>
+<text x="560" y="180" text-anchor="start" font-size="17.0" fill="#8A6100" font-weight="bold">4 个 PNC 位有效：</text>
+<rect x="560" y="190" width="215" height="70" rx="0" fill="#FFF9E6" stroke="#BF9000" stroke-width="1.4"/>
+<text x="667" y="232" text-anchor="middle" font-size="18.1" fill="#8A6100" font-weight="bold">PNC 24</text>
+<rect x="795" y="190" width="215" height="70" rx="0" fill="#FFF9E6" stroke="#BF9000" stroke-width="1.4"/>
+<text x="902" y="232" text-anchor="middle" font-size="18.1" fill="#8A6100" font-weight="bold">PNC 28</text>
+<rect x="1030" y="190" width="215" height="70" rx="0" fill="#FFF9E6" stroke="#BF9000" stroke-width="1.4"/>
+<text x="1137" y="232" text-anchor="middle" font-size="18.1" fill="#8A6100" font-weight="bold">PNC 33</text>
+<rect x="1265" y="190" width="215" height="70" rx="0" fill="#FFF9E6" stroke="#BF9000" stroke-width="1.4"/>
+<text x="1372" y="232" text-anchor="middle" font-size="18.1" fill="#8A6100" font-weight="bold">PNC 37</text>
+<text x="1520" y="350" text-anchor="middle" font-size="17.0" fill="#666666">数据流方向：
+自下而上
+逐层提取</text>
+<line x1="1520" y1="1290" x2="1520" y2="400" fill="none" stroke="#888888" stroke-width="2.2" marker-end="url(#arrow)"/>
+</svg>

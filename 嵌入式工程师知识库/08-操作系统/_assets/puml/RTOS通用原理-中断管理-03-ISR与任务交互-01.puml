@@ -1,0 +1,21 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+
+title ISR → 任务：登记-递交-处理 主通道
+autonumber
+
+participant "CAN 外设" as HW <<green>>
+participant "ISR (Cat2 / FromISR)" as ISR <<orange>>
+participant "OS 内核" as OS <<purple>>
+participant "处理任务" as T <<blue>>
+
+HW -> ISR : 报文到达，触发中断
+ISR -> ISR : 读寄存器 / 搬数据（极快）
+ISR -> OS : xQueueSendFromISR(q, &msg, &xWoken)\n或 SetEvent(EV_RX)
+OS -> OS : 入队；若有更高优任务解锁则 xWoken = pdTRUE
+ISR -> OS : portYIELD_FROM_ISR(xWoken)
+OS -> T : 退出 ISR 即切上下文，不回被打断者
+T -> T : 取消息并完成业务处理
+
+note over ISR, T : 全程 ISR 不睡眠、不持锁久等；重活全部留在任务侧
+@enduml

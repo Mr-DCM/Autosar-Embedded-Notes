@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="540" viewBox="0 0 1040 540">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 13px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 13px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 13px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 13px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 13px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1040" height="540" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="520" y="34" text-anchor="middle" class="title" font-size="18">汽车 ECU 电路板俯视分区导览（四大核心功能区）</text>
+  <text x="520" y="54" text-anchor="middle" class="subtitle" font-size="12">典型车身/域控 ECU（TC377 / S32K 主控）：靠连接器外缘抗浪涌与大电流，中心高净度区域跑 MCU 与精密时钟</text>
+
+  <!-- PCB Outer Frame -->
+  <rect x="30" y="74" width="980" height="394" rx="18" ry="18" fill="#F7F9FC" stroke="#7A96BC" stroke-width="2"/>
+  <!-- Mounting holes -->
+  <circle cx="52" cy="96" r="7" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="2"/>
+  <circle cx="988" cy="96" r="7" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="2"/>
+  <circle cx="52" cy="446" r="7" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="2"/>
+  <circle cx="988" cy="446" r="7" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="2"/>
+
+  <!-- Top Connector Edge Bar -->
+  <rect x="190" y="64" width="660" height="28" rx="8" ry="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+  <text x="520" y="83" text-anchor="middle" class="label-yellow" font-size="12">整车线束主连接器（KL30 / KL15 / KL31 · CAN / LIN 总线 · 负载驱动输出端子）</text>
+
+  <!-- Zone 1: Power Supply Zone (Top Left) -->
+  <rect x="66" y="114" width="420" height="148" rx="12" ry="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <rect x="82" y="126" width="166" height="24" rx="12" ry="12" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.2"/>
+  <text x="165" y="142" text-anchor="middle" class="label-orange" font-size="12.5">① 电源区（Power）</text>
+  <text x="470" y="142" text-anchor="end" class="small-muted" font-size="11">紧贴连接器入口</text>
+
+  <rect x="82" y="160" width="118" height="44" rx="8" ry="8" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.1"/>
+  <text x="141" y="179" text-anchor="middle" class="label-orange" font-size="11.5">防反接 + TVS</text>
+  <text x="141" y="196" text-anchor="middle" class="small-muted" font-size="10.5">抗反接/抛负载</text>
+
+  <rect x="214" y="160" width="122" height="44" rx="8" ry="8" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.1"/>
+  <text x="275" y="179" text-anchor="middle" class="label-orange" font-size="11.5">DCDC 降压</text>
+  <text x="275" y="196" text-anchor="middle" class="small-muted" font-size="10.5">12V → 5V 主轨</text>
+
+  <rect x="350" y="160" width="120" height="44" rx="8" ry="8" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.1"/>
+  <text x="410" y="179" text-anchor="middle" class="label-orange" font-size="11.5">LDO 稳压</text>
+  <text x="410" y="196" text-anchor="middle" class="small-muted" font-size="10.5">5V → 3.3V / 1.25V</text>
+
+  <line x1="200" y1="182" x2="212" y2="182" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <line x1="336" y1="182" x2="348" y2="182" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+
+  <text x="84" y="226" class="small" font-size="11">职责：把 12V 车载"脏电"稳压滤波成干净 5V/3.3V</text>
+  <text x="84" y="245" class="small-muted" font-size="10.5">软件关注：欠压/过压 DTC · 休眠常电功耗 · 复位源排查</text>
+
+  <!-- Zone 3: Transceiver Zone (Top Right) -->
+  <rect x="554" y="114" width="420" height="148" rx="12" ry="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <rect x="570" y="126" width="212" height="24" rx="12" ry="12" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.2"/>
+  <text x="676" y="142" text-anchor="middle" class="label-purple" font-size="12.5">③ 通讯收发器区（Transceiver）</text>
+  <text x="958" y="142" text-anchor="end" class="small-muted" font-size="11">MCU 周围小八脚</text>
+
+  <rect x="570" y="160" width="122" height="44" rx="8" ry="8" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.1"/>
+  <text x="631" y="179" text-anchor="middle" class="label-purple" font-size="11.5">CAN 收发器</text>
+  <text x="631" y="196" text-anchor="middle" class="small-muted" font-size="10.5">TJA1043 / TJA1145</text>
+
+  <rect x="704" y="160" width="120" height="44" rx="8" ry="8" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.1"/>
+  <text x="764" y="179" text-anchor="middle" class="label-purple" font-size="11.5">LIN 收发器</text>
+  <text x="764" y="196" text-anchor="middle" class="small-muted" font-size="10.5">TJA1021 / SBC 集成</text>
+
+  <rect x="836" y="160" width="122" height="44" rx="8" ry="8" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.1"/>
+  <text x="897" y="179" text-anchor="middle" class="label-purple" font-size="11.5">端接与防护</text>
+  <text x="897" y="196" text-anchor="middle" class="small-muted" font-size="10.5">120Ω · 共模电感 · ESD</text>
+
+  <text x="572" y="226" class="small" font-size="11">职责：将 MCU 的 0/1 逻辑电平翻译成差分/单线总线信号</text>
+  <text x="572" y="245" class="small-muted" font-size="10.5">软件关注：波特率与采样点 · Bus-Off 恢复 · 总线唤醒源</text>
+
+  <!-- Zone 2: MCU Core Zone (Bottom Left) -->
+  <rect x="66" y="302" width="444" height="148" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.8"/>
+  <rect x="82" y="314" width="214" height="24" rx="12" ry="12" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="189" y="330" text-anchor="middle" class="label-blue" font-size="12.5">② MCU 核心区（大脑 + 心脏）</text>
+  <text x="496" y="330" text-anchor="end" class="small-muted" font-size="11">板上最大方形芯片</text>
+
+  <rect x="82" y="348" width="126" height="44" rx="8" ry="8" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="145" y="367" text-anchor="middle" class="label-blue" font-size="11.5">主控 MCU</text>
+  <text x="145" y="384" text-anchor="middle" class="small-muted" font-size="10.5">TC377 / S32K144</text>
+
+  <rect x="220" y="348" width="132" height="44" rx="8" ry="8" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.1"/>
+  <text x="286" y="367" text-anchor="middle" class="label-blue" font-size="11.5">晶振 + 复位监控</text>
+  <text x="286" y="384" text-anchor="middle" class="small-muted" font-size="10.5">8~20 MHz · nRST</text>
+
+  <rect x="364" y="348" width="132" height="44" rx="8" ry="8" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.1"/>
+  <text x="430" y="367" text-anchor="middle" class="label-blue" font-size="11.5">去耦阵列 + 调试口</text>
+  <text x="430" y="384" text-anchor="middle" class="small-muted" font-size="10.5">100nF 贴脚 · SWD</text>
+
+  <text x="84" y="414" class="small" font-size="11">职责：运行固件、采集 ADC/DIO、调度通讯与驱动控制</text>
+  <text x="84" y="433" class="small-muted" font-size="10.5">软件关注：时钟树 PLL · 复位源寄存器 · BOOT/HWCFG 引脚电平</text>
+
+  <!-- Zone 4: Driver Zone (Bottom Right) -->
+  <rect x="576" y="302" width="398" height="148" rx="12" ry="12" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.6"/>
+  <rect x="592" y="314" width="214" height="24" rx="12" ry="12" fill="#FFFFFF" stroke="#D9534F" stroke-width="1.2"/>
+  <text x="699" y="330" text-anchor="middle" class="label-red" font-size="12.5">④ 功率驱动区（高热/高噪）</text>
+  <text x="958" y="330" text-anchor="end" class="small-muted" font-size="11">独占一角散热隔离</text>
+
+  <rect x="592" y="348" width="114" height="44" rx="8" ry="8" fill="#FFFFFF" stroke="#D9534F" stroke-width="1.1"/>
+  <text x="649" y="367" text-anchor="middle" class="label-red" font-size="11.5">高边驱动 IC</text>
+  <text x="649" y="384" text-anchor="middle" class="small-muted" font-size="10.5">带诊断电流采样</text>
+
+  <rect x="718" y="348" width="114" height="44" rx="8" ry="8" fill="#FFFFFF" stroke="#D9534F" stroke-width="1.1"/>
+  <text x="775" y="367" text-anchor="middle" class="label-red" font-size="11.5">MOS 管 / 继电器</text>
+  <text x="775" y="384" text-anchor="middle" class="small-muted" font-size="10.5">车灯 · 电机 · 阀</text>
+
+  <rect x="844" y="348" width="114" height="44" rx="8" ry="8" fill="#FFFFFF" stroke="#D9534F" stroke-width="1.1"/>
+  <text x="901" y="367" text-anchor="middle" class="label-red" font-size="11.5">续流保护</text>
+  <text x="901" y="384" text-anchor="middle" class="small-muted" font-size="10.5">吸收感性反电动势</text>
+
+  <text x="594" y="414" class="small" font-size="11">职责：用 MCU 弱电逻辑控制安培级感性/阻性车用负载</text>
+  <text x="594" y="433" class="small-muted" font-size="10.5">软件关注：PWM 占空比 · 开路/短路诊断回读 · 过温降额保护</text>
+
+  <!-- Inter-zone Flow Arrows -->
+  <!-- Connector to Zone 1 -->
+  <line x1="280" y1="92" x2="280" y2="111" stroke="#E07B39" stroke-width="2.2" marker-end="url(#arr-orange)"/>
+  <!-- Connector to Zone 3 -->
+  <line x1="764" y1="92" x2="764" y2="111" stroke="#7B5FB5" stroke-width="2.2" marker-start="url(#arr-purple)" marker-end="url(#arr-purple)"/>
+
+  <!-- Zone 1 -> Zone 2 (Clean 3.3V/5V Power) -->
+  <line x1="250" y1="262" x2="250" y2="299" stroke="#E07B39" stroke-width="2.4" marker-end="url(#arr-orange)"/>
+  <rect x="130" y="270" width="236" height="22" rx="6" ry="6" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.1"/>
+  <text x="248" y="285" text-anchor="middle" class="label-orange" font-size="11">干净 3.3V / 5V 供电 + 复位/电压监测</text>
+
+  <!-- Zone 1 -> Zone 3 (5V for Transceiver) -->
+  <line x1="486" y1="182" x2="551" y2="182" stroke="#E07B39" stroke-width="2.0" marker-end="url(#arr-orange)"/>
+  <text x="518" y="174" text-anchor="middle" class="label-orange" font-size="10.5">5V 供电</text>
+
+  <!-- Zone 3 <-> Zone 2 (TXD/RXD/nSTB) -->
+  <path d="M 620 262 L 620 282 L 430 282 L 430 299" fill="none" stroke="#7B5FB5" stroke-width="2.2" marker-start="url(#arr-purple)" marker-end="url(#arr-purple)"/>
+  <rect x="444" y="270" width="166" height="22" rx="6" ry="6" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.1"/>
+  <text x="527" y="285" text-anchor="middle" class="label-purple" font-size="11">TXD / RXD / nSTB 逻辑线</text>
+
+  <!-- Zone 2 -> Zone 4 (PWM/DIO Control & Diag Feedback) -->
+  <line x1="510" y1="364" x2="573" y2="364" stroke="#D9534F" stroke-width="2.2" marker-end="url(#arr-red)"/>
+  <line x1="573" y1="392" x2="513" y2="392" stroke="#5A6B84" stroke-width="1.8" stroke-dasharray="4,2" marker-end="url(#arr-slate)"/>
+  <text x="543" y="356" text-anchor="middle" class="label-red" font-size="10">PWM/IN</text>
+  <text x="543" y="408" text-anchor="middle" class="small-muted" font-size="10">诊断回读</text>
+
+  <!-- Bottom Tip Bar -->
+  <rect x="30" y="482" width="980" height="40" rx="10" ry="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.3"/>
+  <text x="520" y="507" text-anchor="middle" class="label-green" font-size="12">逛板速记口诀：先找线束连接器 → 紧挨入口看电源防护 → 居中找最大方形芯片（MCU）→ 周围小八脚是收发器 → 靠边带大铜皮的是功率驱动</text>
+</svg>

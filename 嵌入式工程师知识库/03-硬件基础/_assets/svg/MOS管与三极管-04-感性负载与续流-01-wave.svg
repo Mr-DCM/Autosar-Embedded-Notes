@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="869" height="380" viewBox="0 0 869 380" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+  <rect x="0" y="0" width="869" height="380" fill="#FFFFFF"/>
+  <text x="434.5" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#1F3A5F">感性负载关断瞬间：无续流(过压击穿) vs 有续流(钳位环流)</text>
+  <line x1="150.2" y1="84.0" x2="150.2" y2="342.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="172.9" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">0</text>
+  <line x1="195.5" y1="84.0" x2="195.5" y2="342.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="218.1" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">1</text>
+  <line x1="240.7" y1="84.0" x2="240.7" y2="342.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="263.4" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">2</text>
+  <line x1="286.0" y1="84.0" x2="286.0" y2="342.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="308.6" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">3</text>
+  <line x1="331.2" y1="84.0" x2="331.2" y2="342.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="353.9" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">4</text>
+  <line x1="376.5" y1="84.0" x2="376.5" y2="342.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="399.1" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">5</text>
+  <line x1="421.7" y1="84.0" x2="421.7" y2="342.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="444.4" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">6</text>
+  <line x1="467.0" y1="84.0" x2="467.0" y2="342.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="489.6" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">7</text>
+  <line x1="512.2" y1="84.0" x2="512.2" y2="342.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="534.9" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">8</text>
+  <line x1="557.5" y1="84.0" x2="557.5" y2="342.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="580.1" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">9</text>
+  <line x1="602.7" y1="84.0" x2="602.7" y2="342.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="625.4" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">10</text>
+  <line x1="648.0" y1="84.0" x2="648.0" y2="342.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="670.6" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">11</text>
+  <line x1="693.2" y1="84.0" x2="693.2" y2="342.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="715.9" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">12</text>
+  <line x1="738.5" y1="84.0" x2="738.5" y2="342.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="761.1" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">13</text>
+  <line x1="783.7" y1="84.0" x2="783.7" y2="342.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="806.4" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">14</text>
+  <line x1="829.0" y1="84.0" x2="829.0" y2="342.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <rect x="16" y="92.0" width="837" height="50.0" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="136.2" y="122.0" text-anchor="end" font-size="13.5" font-weight="bold" fill="#2F4B6E">开关管控制</text>
+  <line x1="150.2" y1="100.0" x2="557.5" y2="100.0" stroke="#2F4B6E" stroke-width="2"/>
+  <line x1="557.5" y1="100.0" x2="557.5" y2="134.0" stroke="#2F4B6E" stroke-width="2"/>
+  <line x1="557.5" y1="134.0" x2="829.0" y2="134.0" stroke="#2F4B6E" stroke-width="2"/>
+  <rect x="16" y="158.0" width="837" height="50.0" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="136.2" y="188.0" text-anchor="end" font-size="13.5" font-weight="bold" fill="#2F4B6E">线圈电压(无续流)</text>
+  <polygon points="150.2,183.0 156.2,166.0 551.5,166.0 557.5,183.0 551.5,200.0 156.2,200.0" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="353.9" y="187.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#2F4B6E">+12V 导通</text>
+  <polygon points="557.5,183.0 563.5,166.0 642.0,166.0 648.0,183.0 642.0,200.0 563.5,200.0" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="602.7" y="187.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#8A6100">&gt;100V 尖峰</text>
+  <polygon points="648.0,183.0 654.0,166.0 732.5,166.0 738.5,183.0 732.5,200.0 654.0,200.0" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="693.2" y="187.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#3F6F35">振铃衰减</text>
+  <polygon points="738.5,183.0 744.5,166.0 823.0,166.0 829.0,183.0 823.0,200.0 744.5,200.0" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="783.7" y="187.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#B3541E">持续振荡</text>
+  <rect x="16" y="224.0" width="837" height="50.0" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="136.2" y="254.0" text-anchor="end" font-size="13.5" font-weight="bold" fill="#2F4B6E">线圈电压(有续流)</text>
+  <polygon points="150.2,249.0 156.2,232.0 551.5,232.0 557.5,249.0 551.5,266.0 156.2,266.0" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="353.9" y="253.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#2F4B6E">+12V 导通</text>
+  <polygon points="557.5,249.0 563.5,232.0 823.0,232.0 829.0,249.0 823.0,266.0 563.5,266.0" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <text x="693.2" y="253.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#5B3E96">−0.7V 钳位环流</text>
+  <rect x="16" y="290.0" width="837" height="50.0" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="136.2" y="320.0" text-anchor="end" font-size="13.5" font-weight="bold" fill="#2F4B6E">线圈电流(有续流)</text>
+  <polygon points="150.2,315.0 156.2,298.0 551.5,298.0 557.5,315.0 551.5,332.0 156.2,332.0" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="353.9" y="319.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#2F4B6E">稳态 I0</text>
+  <polygon points="557.5,315.0 563.5,298.0 823.0,298.0 829.0,315.0 823.0,332.0 563.5,332.0" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.6"/>
+  <text x="693.2" y="319.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#A12F2B">按 τ=L/R 衰减</text>
+</svg>

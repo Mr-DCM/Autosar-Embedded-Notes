@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="440" viewBox="0 0 1060 440">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4A78B8"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1060" height="440" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="530" y="34" text-anchor="middle" class="title">示波器探头负载效应：寄生电容把陡峭振铃“量成好看的缓边沿”</text>
+  <text x="530" y="54" text-anchor="middle" class="subtitle">探头输入电容 C_probe（10:1 约 10 pF，1:1 可达 100 pF）与被测源阻抗 R_src 组成 RC 低通，直接改变被测信号</text>
+
+  <!-- ==================== LEFT PANEL: EQUIVALENT LOADING CIRCUIT ==================== -->
+  <rect x="24" y="72" width="496" height="292" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="86" width="292" height="24" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="186" y="102" text-anchor="middle" class="label-blue">① 探头接入后的等效 RC 低通电路</text>
+
+  <rect x="40" y="120" width="464" height="228" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- Dashed Probe Boundary -->
+  <rect x="246" y="136" width="244" height="170" rx="10" ry="10" fill="#F0EBFA" fill-opacity="0.4" stroke="#7B5FB5" stroke-width="1.4" stroke-dasharray="6,4"/>
+  <text x="478" y="154" text-anchor="end" class="label-purple" style="font-size:10.5px;">示波器探头等效负载</text>
+
+  <!-- Signal Source -->
+  <rect x="52" y="176" width="66" height="44" rx="8" ry="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+  <text x="85" y="195" text-anchor="middle" class="label-orange" style="font-size:11px;">被测信号</text>
+  <text x="85" y="211" text-anchor="middle" class="small-muted">陡峭边沿</text>
+  <line x1="118" y1="198" x2="140" y2="198" stroke="#E07B39" stroke-width="2.2"/>
+
+  <!-- R_src -->
+  <rect x="140" y="186" width="66" height="24" rx="4" ry="4" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.7"/>
+  <text x="173" y="202" text-anchor="middle" class="label-yellow" style="font-size:11px;">R_src</text>
+  <text x="173" y="224" text-anchor="middle" class="small-muted">源阻抗</text>
+  <line x1="206" y1="198" x2="294" y2="198" stroke="#4A78B8" stroke-width="2.2"/>
+
+  <!-- Test Point Node -->
+  <circle cx="246" cy="198" r="5" fill="#D9534F" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="238" y="182" text-anchor="end" class="label-red" style="font-size:10.5px;">测试点 TP</text>
+
+  <!-- Parallel C_probe & R_probe inside Probe -->
+  <circle cx="294" cy="198" r="3.8" fill="#7B5FB5"/>
+  <line x1="294" y1="198" x2="394" y2="198" stroke="#4A78B8" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+
+  <!-- C_probe branch -->
+  <line x1="294" y1="198" x2="294" y2="228" stroke="#7B5FB5" stroke-width="2.0"/>
+  <line x1="278" y1="228" x2="310" y2="228" stroke="#7B5FB5" stroke-width="2.4"/>
+  <line x1="278" y1="236" x2="310" y2="236" stroke="#7B5FB5" stroke-width="2.4"/>
+  <line x1="294" y1="236" x2="294" y2="264" stroke="#5A6B84" stroke-width="1.8"/>
+  <text x="294" y="286" text-anchor="middle" class="label-purple" style="font-size:10.5px;">C_probe</text>
+  <text x="294" y="299" text-anchor="middle" class="small-muted">10 pF (10:1)</text>
+
+  <!-- R_probe 10MΩ branch -->
+  <circle cx="362" cy="198" r="3.5" fill="#7A96BC"/>
+  <line x1="362" y1="198" x2="362" y2="216" stroke="#7A96BC" stroke-width="1.8"/>
+  <rect x="348" y="216" width="28" height="36" rx="4" ry="4" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+  <text x="362" y="238" text-anchor="middle" class="label-blue" style="font-size:9.5px;">10M</text>
+  <line x1="362" y1="252" x2="362" y2="264" stroke="#5A6B84" stroke-width="1.8"/>
+  <line x1="280" y1="264" x2="376" y2="264" stroke="#5A6B84" stroke-width="1.8"/>
+  <line x1="328" y1="264" x2="328" y2="274" stroke="#5A6B84" stroke-width="1.8"/>
+  <line x1="316" y1="274" x2="340" y2="274" stroke="#5A6B84" stroke-width="1.8"/>
+  <line x1="320" y1="279" x2="336" y2="279" stroke="#5A6B84" stroke-width="1.4"/>
+
+  <!-- Scope Screen Badge -->
+  <rect x="398" y="178" width="82" height="40" rx="6" ry="6" fill="#EDF3FA" stroke="#4A78B8" stroke-width="1.5"/>
+  <text x="439" y="196" text-anchor="middle" class="label-blue" style="font-size:10.5px;">示波器</text>
+  <text x="439" y="211" text-anchor="middle" class="small-muted">看到缓沿</text>
+
+  <text x="272" y="330" text-anchor="middle" class="label-red" style="font-size:11px;">低通时间常数 τ = R_src × C_probe（例 1 kΩ × 10 pF = 10 ns → 高频全灭）</text>
+
+  <!-- ==================== RIGHT PANEL: WAVEFORM DISTORTION COMPARISON ==================== -->
+  <rect x="536" y="72" width="500" height="292" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="552" y="86" width="332" height="24" rx="12" ry="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.2"/>
+  <text x="718" y="102" text-anchor="middle" class="label-orange">② 真实波形 vs 探头负载失真（测量造假陷阱）</text>
+
+  <rect x="552" y="120" width="468" height="228" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- Plot Area -->
+  <line x1="588" y1="264" x2="996" y2="264" stroke="#5A6B84" stroke-width="1.5"/>
+  <line x1="588" y1="264" x2="588" y2="140" stroke="#5A6B84" stroke-width="1.5"/>
+  <line x1="588" y1="176" x2="990" y2="176" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="582" y="180" text-anchor="end" class="small-muted">VDD</text>
+  <text x="582" y="268" text-anchor="end" class="small-muted">0 V</text>
+
+  <!-- True Sharp Ringing Waveform (Red Dashed) -->
+  <path d="M 596 264 L 664 264 L 674 148 C 680 144, 686 196, 696 188 C 706 180, 712 164, 722 172 C 732 178, 740 175, 984 176" fill="none" stroke="#D9534F" stroke-width="2.2" stroke-dasharray="5,3"/>
+
+  <!-- Loaded Slow Waveform Seen by 10:1 / 1:1 Probe (Blue Solid) -->
+  <path d="M 596 264 L 664 264 C 696 218, 738 186, 804 178 L 984 176" fill="none" stroke="#4A78B8" stroke-width="2.8"/>
+
+  <!-- Legend Boxes -->
+  <rect x="752" y="132" width="248" height="32" rx="6" ry="6" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.1"/>
+  <text x="876" y="152" text-anchor="middle" class="label-red" style="font-size:10.5px;">虚线：真实高速边沿（含危险振铃过冲）</text>
+
+  <rect x="752" y="206" width="248" height="44" rx="6" ry="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.1"/>
+  <text x="876" y="224" text-anchor="middle" class="label-blue" style="font-size:10.5px;">实线：被 C_probe 抹平后的“假乖波形”</text>
+  <text x="876" y="241" text-anchor="middle" class="small-muted">误以为 SPI 信号完好，实则 CRC 偶发错！</text>
+
+  <!-- Bottom Comparison Cards inside Right Panel -->
+  <rect x="568" y="280" width="212" height="56" rx="8" ry="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="674" y="299" text-anchor="middle" class="label-green" style="font-size:11px;">R_src = 50 Ω + 10 pF</text>
+  <text x="674" y="317" text-anchor="middle" class="small">τ = 0.5 ns（高速沿已轻微拉缓）</text>
+
+  <rect x="792" y="280" width="212" height="56" rx="8" ry="8" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.2"/>
+  <text x="898" y="299" text-anchor="middle" class="label-red" style="font-size:11px;">R_src = 1 kΩ + 10 pF</text>
+  <text x="898" y="317" text-anchor="middle" class="small">τ = 10 ns（数十 MHz 直接滤没）</text>
+
+  <!-- Bottom Best Practice Strip -->
+  <rect x="24" y="380" width="1012" height="44" rx="10" ry="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.3"/>
+  <text x="530" y="399" text-anchor="middle" class="label-green">示波器高频实测纪律：① 能用 10:1 绝不用 1:1（容值差 10 倍）② 高速 SPI/振铃排查换低容有源探头 + 接地弹簧针</text>
+  <text x="530" y="415" text-anchor="middle" class="small">③ 测晶振引脚会因探头电容拉偏频率甚至停振（应测 MCU 时钟输出脚 MCO）④ 换探头务必先做 1 kHz 方波补偿校准</text>
+</svg>

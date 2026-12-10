@@ -1,0 +1,19 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title S32K 复位后硬件取向量与软件首动作
+
+start
+:复位源触发（POR/LVD/WDOG/软/调试…）;
+:硬件释放复位，内核停在复位状态;
+:从向量表[0] 取 MSP 初值;
+:从向量表[1] 取复位向量 → PC;
+:开始执行 Reset_Handler（软件接管）;
+note right
+  复位原因寄存器
+  S32K1: RCM_SRS / RCM_SSRS
+  S32K3: MC_RGM FES / DES
+  此刻还能读到本次复位源
+end note
+:启动代码第一优先级之一：\n读复位原因 → 备份至 NoInit / 上报 DTC;
+stop
+@enduml

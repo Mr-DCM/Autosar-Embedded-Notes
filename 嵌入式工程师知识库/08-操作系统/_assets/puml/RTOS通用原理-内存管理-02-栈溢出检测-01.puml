@@ -1,0 +1,20 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+
+title 栈布局与三层检测防线（高地址 → 低地址向下生长）
+
+rectangle "栈底 / 初始 SP（高地址）与栈使用区（向低地址生长）" as USE <<blue>>
+rectangle "水位警戒线（最小历史余量）" as MARK <<yellow>>
+rectangle "护栏花纹区 canary（低地址末端 0xA5A5A5A5…）" as CAN <<orange>>
+rectangle "栈界保护页（MPU 设 NO_ACCESS，紧邻低地址侧）" as GUARD <<red>>
+rectangle "…… 相邻低地址内存：其他任务栈 / TCB / 全局区（受害者）" as VIC <<purple>>
+
+USE -[hidden]down- MARK
+MARK -[hidden]down- CAN
+CAN -[hidden]down- GUARD
+GUARD -[hidden]down- VIC
+
+note right of MARK : 防线 1（事前）：周期巡检水位\n余量 < 阈值即告警
+note right of CAN : 防线 2（事后）：任务切出时校验末端花纹与 SP 边界\nFreeRTOS configCHECK_FOR_STACK_OVERFLOW=2
+note right of GUARD : 防线 3（即时）：MPU 把保护页设为不可访问\n溢出向下越界立即触发 MemManage / ProtectionHook
+@enduml

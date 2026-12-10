@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="455" viewBox="0 0 1060 455">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #5A6B84; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1060" height="455" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="530" y="34" text-anchor="middle" class="title">多核共享外设归属划分纪律：“一外设一核”隔离清单（TC377 示例）</text>
+  <text x="530" y="54" text-anchor="middle" class="subtitle">最好的锁是不需要锁 —— 通过清晰的外设归属与中断路由消灭并发共享，跨核数据交由 IOC / 短 SpinLock</text>
+
+  <!-- Left Domain: Core0 -->
+  <rect x="24" y="72" width="448" height="278" rx="14" ry="14" fill="#F7F9FC" stroke="#7A96BC" stroke-width="1.6"/>
+  <rect x="44" y="86" width="320" height="26" rx="13" ry="13" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="204" y="103" text-anchor="middle" class="label-blue">Core0 专属外设域（通讯 / 诊断 / 非易失存储）</text>
+
+  <!-- Core0 Items -->
+  <rect x="44" y="126" width="408" height="62" rx="10" ry="10" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.3"/>
+  <rect x="58" y="140" width="116" height="32" rx="6" ry="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.1"/>
+  <text x="116" y="160" text-anchor="middle" class="label-blue">CAN0 / CAN1</text>
+  <text x="190" y="152" class="label-blue">通讯栈整体常驻核 0</text>
+  <text x="190" y="171" class="small">CanDrv / CanIf / Com / PduR 配置与 ISR 独占</text>
+
+  <rect x="44" y="198" width="408" height="62" rx="10" ry="10" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.3"/>
+  <rect x="58" y="212" width="116" height="32" rx="6" ry="6" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.1"/>
+  <text x="116" y="232" text-anchor="middle" class="label-purple">UART (Diag)</text>
+  <text x="190" y="224" class="label-purple">诊断与调试通道独占</text>
+  <text x="190" y="243" class="small">杜绝两核并发改写波特率或抢占发送寄存器</text>
+
+  <rect x="44" y="270" width="408" height="62" rx="10" ry="10" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.3"/>
+  <rect x="58" y="284" width="116" height="32" rx="6" ry="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.1"/>
+  <text x="116" y="304" text-anchor="middle" class="label-orange">SPI（存储）</text>
+  <text x="190" y="296" class="label-orange">NvM / 外部 EEPROM 所在核</text>
+  <text x="190" y="315" class="small">SPI 序列调度与 DMA 描述符由核 0 单一维护</text>
+
+  <!-- Center Isolation Divider -->
+  <rect x="488" y="114" width="84" height="196" rx="12" ry="12" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4" stroke-dasharray="5,3"/>
+  <text x="530" y="156" text-anchor="middle" class="label-yellow">硬件域</text>
+  <text x="530" y="176" text-anchor="middle" class="label-yellow">物理隔离</text>
+  <line x1="504" y1="194" x2="556" y2="194" stroke="#BF9000" stroke-width="1.2"/>
+  <text x="530" y="220" text-anchor="middle" class="small">零裸共享</text>
+  <text x="530" y="240" text-anchor="middle" class="small">零锁开销</text>
+  <text x="530" y="268" text-anchor="middle" class="small-muted">跨核数据</text>
+  <text x="530" y="286" text-anchor="middle" class="label-purple">走 IOC</text>
+
+  <!-- Right Domain: Core1 -->
+  <rect x="588" y="72" width="448" height="278" rx="14" ry="14" fill="#F7F9FC" stroke="#5B9A4D" stroke-width="1.6"/>
+  <rect x="608" y="86" width="320" height="26" rx="13" ry="13" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="768" y="103" text-anchor="middle" class="label-green">Core1 专属外设域（采样 / 控制 / 本地时戳）</text>
+
+  <!-- Core1 Items -->
+  <rect x="608" y="126" width="408" height="62" rx="10" ry="10" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.3"/>
+  <rect x="622" y="140" width="116" height="32" rx="6" ry="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.1"/>
+  <text x="680" y="160" text-anchor="middle" class="label-green">ADC 组 0</text>
+  <text x="754" y="152" class="label-green">控制算法采样独占</text>
+  <text x="754" y="171" class="small">采样触发、结果读取与校准完全在核 1 闭环</text>
+
+  <rect x="608" y="198" width="408" height="62" rx="10" ry="10" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.3"/>
+  <rect x="622" y="212" width="116" height="32" rx="6" ry="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.1"/>
+  <text x="680" y="232" text-anchor="middle" class="label-green">STM0 定时器</text>
+  <text x="754" y="224" class="label-green">算法本地高精时戳</text>
+  <text x="754" y="243" class="small">避免跨核访问定时器或撕裂 64-bit 时戳</text>
+
+  <rect x="608" y="270" width="408" height="62" rx="10" ry="10" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.3"/>
+  <rect x="622" y="284" width="116" height="32" rx="6" ry="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.1"/>
+  <text x="680" y="304" text-anchor="middle" class="label-green">GPIO P10.x</text>
+  <text x="754" y="296" class="label-green">实时执行器控制输出</text>
+  <text x="754" y="315" class="small">直接驱动功率级引脚，杜绝他核误写端口寄存器</text>
+
+  <!-- Bottom 3 Principles Panel -->
+  <rect x="24" y="366" width="1012" height="74" rx="12" ry="12" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <rect x="40" y="378" width="314" height="50" rx="8" ry="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="197" y="398" text-anchor="middle" class="label-blue">原则 ①：一外设一核（含配置/数据/ISR）</text>
+  <text x="197" y="416" text-anchor="middle" class="small">初始化代码只出一份，中断路由单核定向</text>
+
+  <rect x="373" y="378" width="314" height="50" rx="8" ry="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
+  <text x="530" y="398" text-anchor="middle" class="label-yellow">原则 ②：必须共用时拆通道仍一主</text>
+  <text x="530" y="416" text-anchor="middle" class="small">SPI 片选分核 / CAN 报文组分核，严禁双核直写</text>
+
+  <rect x="706" y="378" width="314" height="50" rx="8" ry="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="863" y="398" text-anchor="middle" class="label-green">原则 ③：归属台账入架构与评审清单</text>
+  <text x="863" y="416" text-anchor="middle" class="small">跨核交换优先级：归属隔离 &gt; IOC &gt; 短 SpinLock</text>
+</svg>

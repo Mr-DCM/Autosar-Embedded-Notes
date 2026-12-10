@@ -24,32 +24,17 @@ Fee 的三个对策正好一一对应：**追加写（不覆盖旧值）→ 摊�
 
 ### 磨损均衡一图：一次更新的完整旅程
 
-```plantuml
-@startuml
-title Fee 追加写与磨损均衡（垃圾回收）直觉
-skinparam defaultFontName "Microsoft YaHei"
-start
-:上层请求更新 BlockX;
-if (活跃页剩余空间\n够放 块头+数据 ?) then (够)
-  :在活跃页**尾部追加**新副本\n(块头 VALID + 数据);
-  :把旧副本块头状态位改 INVALID\n(只动几个字节，1→0，不用擦);
-else (页满)
-  :触发垃圾回收;
-  :挑擦写计数最低的健康页\n(磨损均衡的核心一步);
-  :Fls_Erase 擦净该页（+1 次擦计数）;
-  :把活跃页里仍 VALID 的块\n**搬家**写入新页;
-  :换活跃页，旧页标记待擦;
-endif
-:作业完成，逐层上报 NvM;
-stop
-@enduml
-```
+![Fee 追加写与磨损均衡（垃圾回收）直觉](../../_assets/svg/Fls与Fee-02-Fee模拟EEPROM-01.svg)
 
 一句话记磨损均衡：**谁擦得少就让谁多干点活**——新页永远从"擦写计数最低"的候选里挑，长期看所有页一起变老，而不是一页先死拖垮整片。
 
 ### 页状态机：掉电后怎么站起来
 
 每个虚拟页在页头里记着自己的状态：**EMPTY（擦净待用）→ ACTIVE（当前追加写）→ FULL（写满待回收）→ ERASE（等待擦）**。掉电重启后 Fee 扫描页头即可恢复：ACTIVE 页里"新副本 VALID + 旧副本也 VALID"的，按追加顺序取最新；写到一半的数据副本没有 VALID 尾巴，直接当垃圾。页状态机本质就是 01 区状态机思想在存储管理上的落地。
+
+![Fee 虚拟页映射、磨损均衡与双副本掉电恢复机制](../../../12-项目实战/2-L2进阶/AUTOSAR-CP项目手册/assets/ch10-2.svg)
+
+> 图：以逻辑扇区 A/B 轮转及块号 7（序号 12/13）双副本 Header 直观展示虚拟页动态映射、磨损均衡与半写掉电恢复过程（来源：[《AutoSAR CP开发学习资料》第10章](../../../../AutoSAR%20CP开发学习资料_2026_12_04.html#第-10-章-存储管理)）
 ### Block 擦写计数与寿命估算
 
 设计期必算的一笔账（数字示意，具体上限查手册）：
@@ -65,7 +50,7 @@ stop
 | 对照维度 | TC377（软件 Fee） | S32K1xx |
 |---|---|---|
 | Fee 实现形态 | AUTOSAR Fee 跑在 DFlash 上，纯软件 | 二选一：硬件 EEE（FlexRAM）或软件 Fee（传统 D-Flash 分区） |
-| 磨损均衡 | Fee 软件算法（虚拟页 + 擦写计数选页） | EEE：CSEc 硬件管；软件 Fee：同左 |
+| 磨损均衡 | Fee 软件算法（虚拟页 + 擦写计数选页） | EEE：**FTFC 硬件状态机（FlexRAM+FlexNVM）管理**；软件 Fee：同左 |
 | 掉电一致性 | 页状态机 + 块头状态位 | EEE：record 机制硬件保证；软件 Fee：同左 |
 | 块寻址 | 块头扫描，动态映射 | EEE：FlexRAM 直接寻址；软件 Fee：动态映射 |
 | 寿命口径 | DFlash 扇区擦写数万~十几万次 | EEE 备份区按 record 计，手册单列指标 |
@@ -84,33 +69,32 @@ stop
 ## 代码示例
 
 ```c
-/* Fee 内部（大幅简化）：一次块更新的追加写旅程 */
-Std_ReturnType Fee_Write(uint16 BlockId, const uint8 *DataPtr)
+/* Fee 内部（大幅简化）：一次块更新的追加写旅程（SWS_Fee 标准返回 Std_ReturnType） */
+Std_ReturnType Fee_Write(uint16 BlockNumber, const uint8 *DataBufferPtr)
 {
     /* 1) 活跃页还放得下"块头+数据"吗？ */
-    if (ActivePageFree() < (FEE_HDR_SIZE + FeeBlockSize(BlockId))) {
-        Fee_StartGarbageCollection();      /* 页满：搬家+换页（见磨损均衡图） */
-        return MEMIF_JOB_PENDING;          /* 本单先压着，回收完再写 */
+    if (ActivePageFree() < (FEE_HDR_SIZE + FeeBlockSize(BlockNumber))) {
+        Fee_StartGarbageCollection();      /* 页满：标记 GC，由 Fee_MainFunction 异步推进 */
+        return E_OK;                       /* 受理成功，作业状态为 MEMIF_JOB_PENDING */
     }
     /* 2) 追加写新副本：块头(块号|VALID) + 数据 —— 顺序不能反 */
-    Fls_Write(ActivePageTail(),
-              PackHdr(BlockId, FEE_VALID), DataPtr, FeeBlockSize(BlockId));
+    (void)Fls_Write(ActivePageTail(),
+                    PackHdr(BlockNumber, FEE_VALID), DataBufferPtr, FeeBlockSize(BlockNumber));
     /* 3) 失效旧副本：只把旧块头状态位 1→0，几字节搞定，不用擦 */
-    Fls_Write(OldCopyHdrAddr(), PackHdr(BlockId, FEE_INVALID), FEE_HDR_SIZE);
-    return MEMIF_JOB_PENDING;              /* 真完成由 Fls 回调逐层上报 */
+    (void)Fls_Write(OldCopyHdrAddr(), PackHdr(BlockNumber, FEE_INVALID), NULL_PTR, FEE_HDR_SIZE);
+    return E_OK;                           /* 已受理；真完成由 Fls 回调 + Fee_MainFunction 上报 */
 }
 
-/* 读：从最新往回找第一个 VALID 副本 */
-Std_ReturnType Fee_Read(uint16 BlockId, uint8 *BufferPtr)
+/* 读（SWS_Fee 标准 4 参异步接口）：发起读请求后由 Fee_MainFunction 完成搬运 */
+Std_ReturnType Fee_Read(uint16 BlockNumber, uint16 BlockOffset, uint8 *DataBufferPtr, uint16 Length)
 {
     Fls_AddressType a;
     for (a = ActivePageTailPrev(); a >= ActivePageStart(); a -= FEE_STEP) {
-        if ((HdrBlock(a) == BlockId) && (HdrState(a) == FEE_VALID)) {
-            Fls_Read(DataOf(a), BufferPtr, FeeBlockSize(BlockId));
-            return E_OK;
+        if ((HdrBlock(a) == BlockNumber) && (HdrState(a) == FEE_VALID)) {
+            return Fls_Read(DataOf(a) + BlockOffset, DataBufferPtr, Length); /* 异步工单受理 */
         }
     }
-    return E_NOT_OK;                       /* 全页扫完没有：该块从未写过 */
+    return E_NOT_OK;                       /* 未找到 VALID 副本 */
 }
 ```
 ## 易错点与陷阱

@@ -1,0 +1,26 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 回调注册与触发：CanIf 用户接收指示
+participant "应用 SWC" as App <<blue>>
+participant "CanIf(框架)" as CanIf <<green>>
+participant "CAN 驱动 Rx ISR" as Isr <<orange>>
+
+== 初始化阶段 ==
+App -> CanIf : CanIf_Init(配置含回调表)
+CanIf -> CanIf : 保存函数指针到运行时/静态表
+
+== 运行阶段 ==
+Isr -> Isr : CAN 硬件收满一帧(data[8])
+Isr -> CanIf : Can 驱动调用 CanIf_RxIndication(Mailbox, PduInfoPtr)
+activate CanIf
+CanIf -> CanIf : 查 RxPduId 对应的回调表项
+alt 该 PDU 已注册回调
+  CanIf -> App : 调用 UserRxIndication(id, data, dlc)
+  note over App : 回调跑在 ISR 上下文：\n只拷贝/置标志，不做重活
+  App --> CanIf : 返回
+else 未注册
+  CanIf -> CanIf : 静默忽略(NULL_PTR 判空兜底)
+end
+CanIf --> Isr : 返回
+deactivate CanIf
+@enduml

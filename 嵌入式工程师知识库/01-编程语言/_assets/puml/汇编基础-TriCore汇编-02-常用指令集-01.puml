@@ -1,0 +1,33 @@
+@startmindmap
+!include ../../../../tools/puml-theme-kb.iuml
+title TriCore 常用指令分类地图（TC1.6.2P）
+
+* TriCore 指令集
+** 数据传送
+*** mov / movh / mov.a / lea
+*** ld / st（宽度后缀 + .a/.da）
+** 算术
+*** add / sub / addi / add.a
+*** addx / subx + addc / subc（64位进位）
+** 逻辑与位操作
+*** and / or / xor / nand
+*** and.t / or.t / st.t / insert / extr
+** 移位
+*** sh（逻辑）/ sha（算术）\n正数左移，负数右移
+** 比较与跳转
+*** jeq / jne / jge / jlt / jge.u / jlt.u（两操作数直接跳）
+*** eq / lt / lt.u（结果落寄存器）
+*** jz / jnz（直接测零）
+** 调用与返回
+*** call / calla / calli / ret（走 CSA）
+*** jl disp24（返回地址固定入 A11）
+** 系统调用与 trap
+*** syscall #const9（Class 6，TIN 入 D15）
+*** debug / rfe
+** 原子读改写
+*** swap.w [a], d（单字交换）
+*** swapmsk.w / ldmst / cmpswap.w [a], e（用 E[a] 对）
+** 同步与中断控制
+*** dsync / isync（无 msync）
+*** enable / disable（改 ICR.IE）/ nop
+@endmindmap

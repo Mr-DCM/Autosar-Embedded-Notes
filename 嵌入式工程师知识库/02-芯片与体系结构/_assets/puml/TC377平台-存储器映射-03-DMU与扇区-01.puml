@@ -1,0 +1,16 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title Flash 擦除 + 编程流程（概念）
+
+start
+:解锁安全保护（清除 Safety ENDINIT）;
+:扇区擦除阶段\n• 发起扇区擦除命令（地址扇区对齐）\n• 等待命令完成 → 发起擦除验证;
+if (擦除验证通过?) then (是)
+  :页编程阶段\n• 向页缓冲写入整页数据\n• 发起页编程命令 → 等待命令完成;
+  #EAF4E4:发起编程验证;
+else (否)
+  #FCEAEA:记录错误码，停止后续写操作;
+endif
+:重新上锁（置位 Safety ENDINIT）;
+stop
+@enduml

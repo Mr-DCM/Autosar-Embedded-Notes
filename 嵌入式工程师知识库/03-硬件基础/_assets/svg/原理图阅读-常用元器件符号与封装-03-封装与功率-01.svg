@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="450" viewBox="0 0 1040 450">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1040" height="450" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="520" y="34" text-anchor="middle" class="title" font-size="18">QFN 封装裸露散热盘（Thermal Pad）与 PCB 过孔阵列热传导路径</text>
+  <text x="520" y="54" text-anchor="middle" class="subtitle" font-size="12">同尺寸芯片 QFN 散热显著优于 QFP：热量主要经底部裸盘 → 焊锡 → PCB 过孔阵列直导内层/底层大铜皮</text>
+
+  <!-- ==================== LEFT PANEL: Cross-Section ==================== -->
+  <rect x="24" y="72" width="626" height="354" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="86" width="290" height="24" rx="12" ry="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.2"/>
+  <text x="185" y="102" text-anchor="middle" class="label-orange" font-size="12">① QFN + 多层 PCB 散热剖面结构示意</text>
+
+  <rect x="40" y="120" width="594" height="292" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- QFN Mold Compound Body -->
+  <rect x="148" y="136" width="224" height="66" rx="6" ry="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.8"/>
+  <text x="260" y="154" text-anchor="middle" class="small-muted" font-size="10.5">QFN 环氧塑封体（导热差）</text>
+
+  <!-- Silicon Die Inside -->
+  <rect x="184" y="162" width="152" height="28" rx="4" ry="4" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.6"/>
+  <text x="260" y="180" text-anchor="middle" class="label-red" font-size="11">芯片硅片 Die（结温 T_j）</text>
+
+  <!-- Exposed Thermal Pad (bottom of QFN) -->
+  <rect x="186" y="196" width="148" height="14" rx="2" ry="2" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+  <!-- Side QFN Leads -->
+  <rect x="154" y="200" width="20" height="10" rx="1" ry="1" fill="#CBD5E1" stroke="#5A6B84" stroke-width="1.2"/>
+  <rect x="346" y="200" width="20" height="10" rx="1" ry="1" fill="#CBD5E1" stroke="#5A6B84" stroke-width="1.2"/>
+
+  <!-- Solder Layer -->
+  <rect x="186" y="210" width="148" height="12" rx="1" ry="1" fill="#E2E8F0" stroke="#7A96BC" stroke-width="1.2"/>
+
+  <!-- Top PCB Copper Pad -->
+  <rect x="116" y="222" width="288" height="14" rx="2" ry="2" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+
+  <!-- PCB FR-4 Substrate -->
+  <rect x="64" y="236" width="392" height="114" rx="4" ry="4" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+  <text x="112" y="268" text-anchor="middle" class="small-muted" font-size="10">PCB FR-4</text>
+  <text x="112" y="284" text-anchor="middle" class="small-muted" font-size="10">基材层</text>
+
+  <!-- Inner Ground Copper Plane -->
+  <rect x="64" y="292" width="392" height="14" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.3"/>
+  <text x="130" y="303" text-anchor="middle" class="label-orange" font-size="9.5">内层大面积 GND 铜皮</text>
+
+  <!-- Bottom Copper Layer -->
+  <rect x="64" y="350" width="392" height="16" rx="2" ry="2" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="130" y="362" text-anchor="middle" class="label-orange" font-size="9.5">底层大面积散热铺铜</text>
+  <text x="392" y="362" text-anchor="middle" class="label-orange" font-size="9.5">对流散热至环境 T_a</text>
+
+  <!-- Thermal Via Array (5 vertical plated vias through PCB) -->
+  <rect x="200" y="222" width="8" height="144" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
+  <rect x="228" y="222" width="8" height="144" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
+  <rect x="256" y="222" width="8" height="144" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
+  <rect x="284" y="222" width="8" height="144" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
+  <rect x="312" y="222" width="8" height="144" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
+
+  <!-- Heat Flow Arrows downward -->
+  <line x1="204" y1="368" x2="204" y2="396" stroke="#D9534F" stroke-width="2.0" marker-end="url(#arr-red)"/>
+  <line x1="260" y1="368" x2="260" y2="396" stroke="#D9534F" stroke-width="2.0" marker-end="url(#arr-red)"/>
+  <line x1="316" y1="368" x2="316" y2="396" stroke="#D9534F" stroke-width="2.0" marker-end="url(#arr-red)"/>
+  <text x="380" y="392" text-anchor="middle" class="label-red" font-size="10.5">热流向环境耗散</text>
+
+  <!-- Right Side Callout Labels inside Left Box -->
+  <line x1="334" y1="203" x2="466" y2="203" stroke="#BF9000" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <text x="472" y="207" class="label-yellow" font-size="10.5">底部裸露散热盘</text>
+
+  <line x1="334" y1="216" x2="466" y2="225" stroke="#D9534F" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <text x="472" y="229" class="label-red" font-size="10.5">焊锡层（虚焊=热阻暴增）</text>
+
+  <line x1="404" y1="229" x2="466" y2="251" stroke="#E07B39" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <text x="472" y="255" class="label-orange" font-size="10.5">PCB 顶层散热焊盘</text>
+
+  <line x1="320" y1="268" x2="466" y2="282" stroke="#BF9000" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <text x="472" y="286" class="label-yellow" font-size="10.5">散热过孔阵列</text>
+  <text x="472" y="301" class="small-muted" font-size="9.5">（孔径 0.3mm 网格）</text>
+
+  <line x1="456" y1="300" x2="466" y2="324" stroke="#5B9A4D" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <text x="472" y="328" class="label-green" font-size="10.5">内/底层大铜皮均热</text>
+  <text x="472" y="343" class="small-muted" font-size="9.5">（铺铜翻倍 θ_ja 显著降）</text>
+
+  <!-- ==================== RIGHT PANEL: Thermal Resistance Model & Software Link ==================== -->
+  <rect x="668" y="72" width="348" height="354" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="684" y="86" width="268" height="24" rx="12" ry="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.2"/>
+  <text x="818" y="102" text-anchor="middle" class="label-purple" font-size="12">② 结温估算公式与软件过温排障</text>
+
+  <!-- Formula Card -->
+  <rect x="684" y="120" width="316" height="106" rx="10" ry="10" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.4"/>
+  <text x="842" y="144" text-anchor="middle" class="label-purple" font-size="14">T_j = T_a + P × θ_ja</text>
+  <line x1="700" y1="156" x2="984" y2="156" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="700" y="176" class="small" font-size="11">• T_j：芯片结温（车规上限 125℃ / 150℃）</text>
+  <text x="700" y="195" class="small" font-size="11">• P：实际功耗（如 LDO：(V_in−V_out)×I）</text>
+  <text x="700" y="214" class="small" font-size="11">• θ_ja：结到环境热阻（强依赖 PCB 铺铜！）</text>
+
+  <!-- Comparison Example Card -->
+  <rect x="684" y="238" width="316" height="84" rx="10" ry="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.3"/>
+  <text x="700" y="259" class="label-yellow" font-size="10.5">实例：5V→3.3V @ 100mA（P=0.17W, Ta=85℃）</text>
+  <text x="700" y="279" class="label-red" font-size="11">✗ SOT-23 (θ_ja≈350℃/W) → T_j≈144℃ 超温！</text>
+  <text x="700" y="299" class="label-green" font-size="11">✓ SOT-223 (θ_ja≈125℃/W) → T_j≈106℃ 安全</text>
+
+  <!-- Software Pitfall Card -->
+  <rect x="684" y="334" width="316" height="78" rx="10" ry="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.3"/>
+  <text x="700" y="355" class="label-red" font-size="11.5">软件报「过温 DTC」但外壳不烫？</text>
+  <text x="700" y="375" class="small" font-size="10.5">极可能是 QFN 裸盘虚焊/空洞导致热阻暴增，</text>
+  <text x="700" y="393" class="small" font-size="10.5">Die 结温飙升触发保护，热量却导不到板面！</text>
+</svg>

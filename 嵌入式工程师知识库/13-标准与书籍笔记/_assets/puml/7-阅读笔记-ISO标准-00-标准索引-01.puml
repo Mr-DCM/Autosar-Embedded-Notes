@@ -1,0 +1,24 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 车载 ISO 标准族：协议栈线 + 方法论线
+
+package "协议栈线（按层自顶向下）" {
+  rectangle "ISO 15031\nOBD 排放诊断" as P0 <<blue>>
+  rectangle "ISO 14229 (UDS)\n统一诊断服务" as P1 <<blue>>
+  rectangle "ISO 15765-2 (ISO-TP)\n诊断传输层分段" as P2 <<orange>>
+  rectangle "ISO 11898-1 (CAN DL)\n帧/仲裁/位时序" as P3 <<green>>
+  rectangle "ISO 11898-2 (CAN PHY)\n高速收发器电气" as P4 <<green>>
+  rectangle "ISO 17987 (LIN)\n低成本主从网络" as PL <<yellow>>
+  P0 -down-> P1
+  P1 -down-> P2
+  P2 -down-> P3
+  P3 -down-> P4
+  PL .left.> P3 : 与 CAN 并存的车载网络
+}
+
+package "方法论线（贯穿全生命周期）" {
+  rectangle "ISO 26262\n功能安全 12 分册" as M1 <<purple>>
+  rectangle "ISO/SAE 21434\n信息安全工程" as M2 <<red>>
+  M1 -[hidden]down- M2
+}
+@enduml

@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="420" viewBox="0 0 1060 420">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1060" height="420" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="530" y="34" text-anchor="middle" class="title">电流“回流最小环”原理：紧贴完整地平面 vs 绕远大环路天线</text>
+  <text x="530" y="54" text-anchor="middle" class="subtitle">任何信号与电源都构成闭合电流环路 · 差模辐射 E ∝ I · A · f²，环路面积 A 越小，EMI 越低、抗扰越强</text>
+
+  <!-- ==================== LEFT PANEL: MINIMAL LOOP (GOOD) ==================== -->
+  <rect x="24" y="72" width="496" height="270" rx="14" ry="14" fill="#F7F9FC" stroke="#5B9A4D" stroke-width="1.5"/>
+  <rect x="40" y="86" width="320" height="24" rx="12" ry="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="200" y="102" text-anchor="middle" class="label-green">✓ 正确设计：完整地平面正下方紧贴回流（最小环）</text>
+
+  <rect x="40" y="120" width="464" height="206" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- PCB Stackup Cross-Section / Loop Illustration -->
+  <!-- Solid GND Plane Layer -->
+  <rect x="64" y="218" width="416" height="26" rx="4" ry="4" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+  <text x="272" y="235" text-anchor="middle" class="label-green" style="font-size:11px;">完整参考地平面（GND Plane，紧邻信号层，h ≈ 0.1~0.2 mm）</text>
+
+  <!-- Driver Chip & Receiver Chip -->
+  <rect x="64" y="144" width="84" height="54" rx="8" ry="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="106" y="168" text-anchor="middle" class="label-blue">发送芯片</text>
+  <text x="106" y="185" text-anchor="middle" class="small-muted">MCU / 驱动</text>
+
+  <rect x="396" y="144" width="84" height="54" rx="8" ry="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="438" y="168" text-anchor="middle" class="label-blue">接收器件</text>
+  <text x="438" y="185" text-anchor="middle" class="small-muted">收发器 / IC</text>
+
+  <!-- Minimal Loop Area Highlight (tiny thin rectangle between y=166 and y=218) -->
+  <rect x="148" y="168" width="248" height="48" fill="#EAF4E4" opacity="0.45"/>
+
+  <!-- Forward Signal Trace -->
+  <line x1="148" y1="168" x2="392" y2="168" stroke="#E07B39" stroke-width="2.6" marker-end="url(#arr-orange)"/>
+  <text x="272" y="158" text-anchor="middle" class="label-orange" style="font-size:11px;">去程信号电流 I_sig →（短而直）</text>
+
+  <!-- Return Path Arrows right underneath in GND Plane -->
+  <line x1="438" y1="198" x2="438" y2="218" stroke="#5B9A4D" stroke-width="2.0"/>
+  <line x1="392" y1="214" x2="152" y2="214" stroke="#5B9A4D" stroke-width="2.6" marker-end="url(#arr-green)"/>
+  <line x1="106" y1="218" x2="106" y2="202" stroke="#5B9A4D" stroke-width="2.0" marker-end="url(#arr-green)"/>
+  <text x="272" y="198" text-anchor="middle" class="label-green" style="font-size:11px;">环路面积 A 极小 · 磁场高度抵消</text>
+
+  <text x="272" y="272" text-anchor="middle" class="small">高频回流自动聚在信号线正下方（电感最小路径）</text>
+  <text x="272" y="292" text-anchor="middle" class="label-green" style="font-size:11px;">→ 环路面积减半 = 辐射直降 6 dB，特性阻抗 Z0 稳定</text>
+  <text x="272" y="310" text-anchor="middle" class="small-muted">电源路径同理：KL30 → 防护 → DCDC → 负载粗短直连，不绕板</text>
+
+  <!-- ==================== RIGHT PANEL: LARGE LOOP ANTENNA (BAD) ==================== -->
+  <rect x="540" y="72" width="496" height="270" rx="14" ry="14" fill="#F7F9FC" stroke="#D9534F" stroke-width="1.5"/>
+  <rect x="556" y="86" width="332" height="24" rx="12" ry="12" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.2"/>
+  <text x="722" y="102" text-anchor="middle" class="label-red">✗ 错误设计：缺参考面/绕远回流（大环路天线）</text>
+
+  <rect x="556" y="120" width="464" height="206" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- Huge Loop Area Shading (behind chips!) -->
+  <rect x="622" y="168" width="332" height="106" fill="#FCEAEA" opacity="0.55" stroke="#D9534F" stroke-width="1.2" stroke-dasharray="5,3"/>
+
+  <!-- Driver & Receiver -->
+  <rect x="580" y="144" width="84" height="54" rx="8" ry="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="622" y="168" text-anchor="middle" class="label-blue">发送芯片</text>
+  <text x="622" y="185" text-anchor="middle" class="small-muted">MCU / 驱动</text>
+
+  <rect x="912" y="144" width="84" height="54" rx="8" ry="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="954" y="168" text-anchor="middle" class="label-blue">接收器件</text>
+  <text x="954" y="185" text-anchor="middle" class="small-muted">收发器 / IC</text>
+
+  <!-- Forward Trace -->
+  <line x1="664" y1="168" x2="908" y2="168" stroke="#E07B39" stroke-width="2.6" marker-end="url(#arr-orange)"/>
+  <text x="788" y="158" text-anchor="middle" class="label-orange" style="font-size:11px;">去程信号电流 I_sig →</text>
+
+  <!-- Detoured Long Return Wire at Bottom -->
+  <polyline points="954,198 954,274 622,274 622,202" fill="none" stroke="#D9534F" stroke-width="2.6" marker-end="url(#arr-red)"/>
+  <text x="788" y="292" text-anchor="middle" class="label-red" style="font-size:11px;">← 回流绕远走板边细地线 / 跨分割绕行</text>
+
+  <!-- Loop Antenna Warning Badge inside Shaded Loop -->
+  <rect x="688" y="200" width="200" height="48" rx="8" ry="8" fill="#FFFFFF" stroke="#D9534F" stroke-width="1.4"/>
+  <text x="788" y="220" text-anchor="middle" class="label-red">巨型环路面积 A（等效天线）</text>
+  <text x="788" y="238" text-anchor="middle" class="small">强 EMI 对外辐射 + 易拾取外界干扰</text>
+
+  <text x="788" y="314" text-anchor="middle" class="small-muted">常见祸根：去耦电容拉长走线、单层板乱绕地、高速线跨越地平面开槽</text>
+
+  <!-- Bottom Rule Strip -->
+  <rect x="24" y="358" width="1012" height="44" rx="10" ry="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.3"/>
+  <text x="530" y="377" text-anchor="middle" class="label-yellow">布线四铁律：电源粗短（1 oz 铜 0.3 mm ≈ 1 A，1 mm ≈ 2.5~3 A）· 信号短直（45° 拐角）· CAN 差分 120 Ω 等长伴行 · 完整参考地</text>
+  <text x="530" y="393" text-anchor="middle" class="small">软件工程师评审必查：复位/Boot/CAN RXD/唤醒测试点是否预留？调试口（SWD/JTAG）与 Boot 电阻是否可达？</text>
+</svg>

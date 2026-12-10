@@ -1,0 +1,19 @@
+{
+  "signal": [
+    {
+      "name": "帧相位",
+      "wave": "x3..4.5...6.7..",
+      "data": [
+        "仲裁段(SOF~FDF~res, 标称速率)",
+        "BRS(采样点切换高速)",
+        "数据段(ESI~DLC~DATA~CRC, 高速)",
+        "CRC界定符(恢复标称)",
+        "ACK/EOF/IFS(标称速率)"
+      ]
+    }
+  ],
+  "head": {
+    "text": "CAN-FD 帧 BRS 双速率切换示意（宽度仅示先后关系）",
+    "tick": 0
+  }
+}

@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="470" viewBox="0 0 1040 470">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4A78B8"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1040" height="470" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="520" y="34" text-anchor="middle" class="title" font-size="18">推挽输出（Push-Pull）vs 开漏输出（Open-Drain, OD）结构对比</text>
+  <text x="520" y="54" text-anchor="middle" class="subtitle" font-size="12">开漏输出移除了上管 PMOS：只能主动拉低（0），输出高电平（1）必须靠外部上拉电阻 R_pu 补齐</text>
+
+  <!-- LEFT PANEL: Push-Pull -->
+  <rect x="24" y="72" width="484" height="328" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="86" width="270" height="24" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="175" y="102" text-anchor="middle" class="label-blue" font-size="12">① 推挽输出（Push-Pull）：上下双管</text>
+
+  <rect x="40" y="120" width="452" height="210" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- +3.3V -->
+  <rect x="172" y="130" width="76" height="24" rx="6" ry="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+  <text x="210" y="146" text-anchor="middle" class="label-orange" font-size="11.5">+3.3 V</text>
+  <line x1="210" y1="154" x2="210" y2="170" stroke="#E07B39" stroke-width="2.2"/>
+
+  <!-- Gate input -->
+  <rect x="54" y="214" width="70" height="32" rx="6" ry="6" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.3"/>
+  <text x="89" y="234" text-anchor="middle" class="label-purple" font-size="11">内部控制</text>
+  <line x1="124" y1="230" x2="146" y2="230" stroke="#7B5FB5" stroke-width="1.8"/>
+  <line x1="146" y1="192" x2="146" y2="268" stroke="#7B5FB5" stroke-width="1.8"/>
+  <line x1="146" y1="192" x2="168" y2="192" stroke="#7B5FB5" stroke-width="1.8"/>
+  <line x1="146" y1="268" x2="168" y2="268" stroke="#7B5FB5" stroke-width="1.8"/>
+
+  <!-- PMOS -->
+  <rect x="168" y="170" width="84" height="44" rx="8" ry="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="210" y="189" text-anchor="middle" class="label-blue" font-size="12">PMOS 上管</text>
+  <text x="210" y="205" text-anchor="middle" class="small-muted" font-size="10">主动拉高</text>
+
+  <!-- Output node Y -->
+  <line x1="210" y1="214" x2="210" y2="246" stroke="#4A78B8" stroke-width="2.2"/>
+  <circle cx="210" cy="230" r="4.2" fill="#4A78B8"/>
+  <line x1="210" y1="230" x2="316" y2="230" stroke="#4A78B8" stroke-width="2.4" marker-end="url(#arr-blue)"/>
+  <rect x="320" y="206" width="156" height="48" rx="8" ry="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+  <text x="398" y="226" text-anchor="middle" class="label-blue" font-size="12">输出引脚 Y</text>
+  <text x="398" y="244" text-anchor="middle" class="small" font-size="10.5">高/低均强驱动，边沿对称陡峭</text>
+
+  <!-- NMOS -->
+  <rect x="168" y="246" width="84" height="44" rx="8" ry="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="210" y="265" text-anchor="middle" class="label-blue" font-size="12">NMOS 下管</text>
+  <text x="210" y="281" text-anchor="middle" class="small-muted" font-size="10">主动拉低</text>
+
+  <!-- GND -->
+  <line x1="210" y1="290" x2="210" y2="306" stroke="#5A6B84" stroke-width="2.0"/>
+  <line x1="196" y1="306" x2="224" y2="306" stroke="#5A6B84" stroke-width="2.0"/>
+  <line x1="201" y1="312" x2="219" y2="312" stroke="#5A6B84" stroke-width="1.6"/>
+  <line x1="206" y1="318" x2="214" y2="318" stroke="#5A6B84" stroke-width="1.4"/>
+
+  <!-- Left panel bottom summary -->
+  <rect x="40" y="340" width="452" height="48" rx="8" ry="8" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.2"/>
+  <text x="54" y="360" class="label-red" font-size="11.5">严禁直接并联：</text>
+  <text x="148" y="360" class="small" font-size="11">两路推挽一路输出 1、一路输出 0 → 上管直通下管！</text>
+  <text x="54" y="378" class="small-muted" font-size="10.5">形成 VDD → GND 电源短路大战，大电流瞬间损坏 IO 管。</text>
+
+  <!-- RIGHT PANEL: Open-Drain -->
+  <rect x="532" y="72" width="484" height="328" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="548" y="86" width="318" height="24" rx="12" ry="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="707" y="102" text-anchor="middle" class="label-green" font-size="12">② 开漏输出（Open-Drain）：仅下管 + 外接 R_pu</text>
+
+  <rect x="548" y="120" width="452" height="210" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- Chip Boundary Dashed Box -->
+  <rect x="556" y="158" width="206" height="162" rx="8" ry="8" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.3" stroke-dasharray="5,3"/>
+  <text x="659" y="176" text-anchor="middle" class="small-muted" font-size="10.5">MCU / 器件内部（无上管 PMOS）</text>
+
+  <!-- Gate input -->
+  <rect x="564" y="252" width="58" height="32" rx="6" ry="6" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.3"/>
+  <text x="593" y="272" text-anchor="middle" class="label-purple" font-size="11">控制端</text>
+  <line x1="622" y1="268" x2="646" y2="268" stroke="#7B5FB5" stroke-width="1.8"/>
+
+  <!-- NMOS only -->
+  <rect x="646" y="246" width="108" height="44" rx="8" ry="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="700" y="265" text-anchor="middle" class="label-green" font-size="12">NMOS 下管</text>
+  <text x="700" y="281" text-anchor="middle" class="small-muted" font-size="9.5">导通=0 / 截止=Hi-Z</text>
+
+  <!-- GND -->
+  <line x1="700" y1="290" x2="700" y2="306" stroke="#5A6B84" stroke-width="2.0"/>
+  <line x1="686" y1="306" x2="714" y2="306" stroke="#5A6B84" stroke-width="2.0"/>
+  <line x1="691" y1="312" x2="709" y2="312" stroke="#5A6B84" stroke-width="1.6"/>
+  <line x1="696" y1="318" x2="704" y2="318" stroke="#5A6B84" stroke-width="1.4"/>
+
+  <!-- Drain Output Line exiting chip -->
+  <line x1="700" y1="246" x2="700" y2="230" stroke="#5B9A4D" stroke-width="2.2"/>
+  <line x1="700" y1="230" x2="876" y2="230" stroke="#5B9A4D" stroke-width="2.4" marker-end="url(#arr-green)"/>
+  <circle cx="810" cy="230" r="4.2" fill="#5B9A4D"/>
+
+  <!-- External Pull-up Rail (VDD_ext = 3.3V / 5V) -->
+  <rect x="768" y="130" width="84" height="24" rx="6" ry="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+  <text x="810" y="146" text-anchor="middle" class="label-orange" font-size="11">3.3V / 5V*</text>
+  <line x1="810" y1="154" x2="810" y2="168" stroke="#E07B39" stroke-width="2.0"/>
+  <rect x="784" y="168" width="52" height="40" rx="4" ry="4" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="810" y="186" text-anchor="middle" class="label-yellow" font-size="11">R_pu</text>
+  <text x="810" y="201" text-anchor="middle" class="small-muted" font-size="9.5">外部上拉</text>
+  <line x1="810" y1="208" x2="810" y2="230" stroke="#5B9A4D" stroke-width="2.0"/>
+
+  <!-- Output Badge Y (OD) -->
+  <rect x="880" y="204" width="110" height="52" rx="8" ry="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+  <text x="935" y="224" text-anchor="middle" class="label-green" font-size="12">漏极输出 Y</text>
+  <text x="935" y="241" text-anchor="middle" class="small" font-size="10">下降陡 / 上升 RC</text>
+
+  <!-- Right panel bottom summary -->
+  <rect x="548" y="340" width="452" height="48" rx="8" ry="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="562" y="360" class="label-green" font-size="11.5">两大超能力：</text>
+  <text x="642" y="360" class="small" font-size="11">① 多器件可直接并联构成"线与"互不冲突（I2C / nRST）；</text>
+  <text x="562" y="378" class="small-muted" font-size="10.5">② 更换上拉电源可实现 3.3V ↔ 5V 电平转换（*3.3V MCU 上拉 5V 须为 FT 脚）。</text>
+
+  <!-- Bottom Note Bar -->
+  <rect x="24" y="414" width="992" height="40" rx="10" ry="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.3"/>
+  <text x="520" y="439" text-anchor="middle" class="label-yellow" font-size="12">核心电气铁律：开漏输出忘接上拉电阻 = 输出"1"时引脚悬空高阻（Hi-Z），根本读不到确定高电平！</text>
+</svg>

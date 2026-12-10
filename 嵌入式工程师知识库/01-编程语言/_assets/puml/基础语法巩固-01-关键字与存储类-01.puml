@@ -1,0 +1,21 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 存储期 × 链接性 二维矩阵
+top to bottom direction
+
+package "外部链接 (extern)" {
+  rectangle "全局非 static 变量\n（静态存储期：工程内任意 .c 可见）" as ExtVar <<blue>>
+}
+
+package "内部链接 (static 文件作用域)" {
+  rectangle "static 文件级变量/函数\n（静态存储期：仅本 .c 可见，模块核心封装）" as StaticFile <<green>>
+}
+
+package "无链接 (函数内局部)" {
+  rectangle "普通局部变量\n（自动存储期：进块分配、出块释放）" as AutoVar <<orange>>
+  rectangle "static 局部变量\n（静态存储期：仅函数内可见、跨调用保留值）" as StaticLocal <<purple>>
+}
+
+ExtVar -[hidden]-> StaticFile
+StaticFile -[hidden]-> AutoVar
+@enduml

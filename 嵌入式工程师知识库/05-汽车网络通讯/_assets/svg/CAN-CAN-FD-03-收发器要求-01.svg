@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="445" viewBox="0 0 1060 445">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1060" height="445" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="530" y="34" text-anchor="middle" class="title">CAN FD 收发器环路延迟对称性对比（2 Mbps 数据段：1 Bit = 500 ns）</text>
+  <text x="530" y="54" text-anchor="middle" class="subtitle">ISO 11898-2:2016 核心约束：显性→隐性与隐性→显性延迟不对称将导致位宽失真、采样点逐位漂移与 CRC 错</text>
+
+  <!-- Panel 1: Symmetric (Good) -->
+  <rect x="24" y="70" width="1012" height="148" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="82" width="286" height="24" rx="12" ry="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="183" y="98" text-anchor="middle" class="label-green">① 对称性优良（CAN FD 达标收发器）</text>
+
+  <rect x="40" y="114" width="668" height="90" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="54" y="136" class="label-blue" style="font-size:11px;">Vdiff</text>
+  <text x="54" y="152" class="small-muted" style="font-size:10px;">(CANH-CANL)</text>
+  <text x="132" y="138" text-anchor="end" class="label-green" style="font-size:10px;">2V 显性</text>
+  <text x="132" y="180" text-anchor="end" class="small-muted" style="font-size:10px;">0V 隐性</text>
+
+  <!-- Nominal 110px bit grid: x = 148, 258, 368, 478, 588, 698 -->
+  <g stroke="#DCE4EE" stroke-width="1.1" stroke-dasharray="3,3">
+    <line x1="148" y1="122" x2="148" y2="196"/>
+    <line x1="258" y1="122" x2="258" y2="196"/>
+    <line x1="368" y1="122" x2="368" y2="196"/>
+    <line x1="478" y1="122" x2="478" y2="196"/>
+    <line x1="588" y1="122" x2="588" y2="196"/>
+  </g>
+
+  <!-- Good Waveform: Rec(148-258) Dom(258-368) Rec(368-478) Dom(478-588) Rec(588-690) -->
+  <polyline points="148,178 254,178 262,134 364,134 372,178 474,178 482,134 584,134 592,178 690,178" fill="none" stroke="#5B9A4D" stroke-width="2.8" stroke-linejoin="round"/>
+
+  <!-- Ideal Sample Points at ~75% -->
+  <circle cx="340" cy="134" r="4" fill="#2F4B6E"/>
+  <circle cx="450" cy="178" r="4" fill="#2F4B6E"/>
+  <circle cx="560" cy="134" r="4" fill="#2F4B6E"/>
+  <text x="313" y="195" text-anchor="middle" class="label-green" style="font-size:10.5px;">500 ns 显性</text>
+  <text x="423" y="195" text-anchor="middle" class="small" style="font-size:10.5px;">500 ns 隐性</text>
+  <text x="533" y="195" text-anchor="middle" class="label-green" style="font-size:10.5px;">500 ns 显性</text>
+
+  <!-- Right Result Card 1 -->
+  <rect x="724" y="114" width="296" height="90" rx="10" ry="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+  <text x="872" y="138" text-anchor="middle" class="label-green">显性 / 隐性位宽一致（≈ 500 ns）</text>
+  <text x="872" y="160" text-anchor="middle" class="small">接收位宽严格落在 ISO 11898-2 规格窗内</text>
+  <text x="872" y="180" text-anchor="middle" class="small">蓝点采样点居中，眼图张开充足，TEC = 0</text>
+
+  <!-- Panel 2: Asymmetric (Bad) -->
+  <rect x="24" y="232" width="1012" height="148" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="244" width="356" height="24" rx="12" ry="12" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.2"/>
+  <text x="218" y="260" text-anchor="middle" class="label-red">② 延迟不对称（普通收发器：显→隐下降沿慢）</text>
+
+  <rect x="40" y="276" width="668" height="90" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="54" y="298" class="label-blue" style="font-size:11px;">Vdiff</text>
+  <text x="54" y="314" class="small-muted" style="font-size:10px;">(CANH-CANL)</text>
+  <text x="132" y="300" text-anchor="end" class="label-red" style="font-size:10px;">2V 显性</text>
+  <text x="132" y="342" text-anchor="end" class="small-muted" style="font-size:10px;">0V 隐性</text>
+
+  <!-- Same Nominal Grid -->
+  <g stroke="#DCE4EE" stroke-width="1.1" stroke-dasharray="3,3">
+    <line x1="148" y1="284" x2="148" y2="358"/>
+    <line x1="258" y1="284" x2="258" y2="358"/>
+    <line x1="368" y1="284" x2="368" y2="358"/>
+    <line x1="478" y1="284" x2="478" y2="358"/>
+    <line x1="588" y1="284" x2="588" y2="358"/>
+  </g>
+
+  <!-- Highlight stretched dominant error zone -->
+  <rect x="368" y="294" width="54" height="48" fill="#FCEAEA" opacity="0.85"/>
+  <rect x="588" y="294" width="54" height="48" fill="#FCEAEA" opacity="0.85"/>
+
+  <!-- Distorted Waveform: Dom stretched right by +54px, Rec compressed to 56px -->
+  <polyline points="148,340 254,340 262,296 408,296 426,340 474,340 482,296 628,296 646,340 690,340" fill="none" stroke="#D9534F" stroke-width="2.8" stroke-linejoin="round"/>
+
+  <!-- Drifted Sample Point hitting edge -->
+  <circle cx="450" cy="340" r="4.5" fill="#D9534F"/>
+  <text x="335" y="357" text-anchor="middle" class="label-red" style="font-size:10.5px;">显性位被拉宽（&gt;500ns）</text>
+  <text x="454" y="357" text-anchor="middle" class="label-orange" style="font-size:10px;">隐性被压缩!</text>
+
+  <!-- Right Result Card 2 -->
+  <rect x="724" y="276" width="296" height="90" rx="10" ry="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.4"/>
+  <text x="872" y="300" text-anchor="middle" class="label-red">隐性位被严重挤压 → 误采样</text>
+  <text x="872" y="322" text-anchor="middle" class="small">接收端采样点逼近甚至越过跳变沿</text>
+  <text x="872" y="342" text-anchor="middle" class="small">典型症状：短帧偶通、长帧必报 CRC 错</text>
+
+  <!-- Bottom Polarity Note Bar -->
+  <rect x="24" y="392" width="1012" height="38" rx="10" ry="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
+  <text x="530" y="415" text-anchor="middle" class="label-yellow">极性提示：MCU TXD 引脚极性与差分总线相反（TXD=0 对应显性、TXD=1 对应隐性），总线显→隐下降沿慢对应 TXD 上升沿及驱动关断延迟</text>
+</svg>

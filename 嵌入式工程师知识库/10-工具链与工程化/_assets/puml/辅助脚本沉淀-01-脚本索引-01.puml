@@ -1,0 +1,23 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 从重复到脚本：判断流程
+start
+:遇到一个重复操作;
+if (第几次做?) then (第1次)
+  :认真做完,记下步骤;
+elseif (第2次) then (第2次)
+  :照上次做法复制一遍,\n顺手把步骤记进笔记;
+else (第3次及以上)
+  if (步骤能拆成\n确定性命令序列?) then (是)
+    :写成脚本;
+    if (别人也会遇到?) then (是)
+      :入库:\nREADME+参数示例+放对目录;
+    else (只有我用)
+      :先放个人目录,\n出现第二个用户再入库;
+    endif
+  else (需要人肉判断)
+    :把可自动化的一段\n先脚本化,\n判断点留给人;
+  endif
+endif
+stop
+@enduml

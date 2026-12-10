@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="430" viewBox="0 0 1020 430">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1020" height="430" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="510" y="34" text-anchor="middle" class="title" font-size="18">VDDA 模拟电源磁珠隔离滤波电路与 VSSA 单点接地</text>
+  <text x="510" y="54" text-anchor="middle" class="subtitle" font-size="12">磁珠对高频数字开关噪声呈高阻并热耗散，为 ADC / PLL 隔出低纹波模拟域（测纹波务必测磁珠之后！）</text>
+
+  <!-- Main Schematic Panel -->
+  <rect x="24" y="72" width="972" height="288" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- Domain Split Labels -->
+  <rect x="44" y="86" width="236" height="24" rx="12" ry="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.2"/>
+  <text x="162" y="102" text-anchor="middle" class="label-orange" font-size="11.5">数字电源域（含高频开关噪声）</text>
+
+  <rect x="424" y="86" width="320" height="24" rx="12" ry="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="584" y="102" text-anchor="middle" class="label-green" font-size="11.5">模拟电源域 VDDA（洁净低噪，供 ADC / PLL）</text>
+
+  <!-- White Schematic Box -->
+  <rect x="40" y="120" width="940" height="226" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- Vertical Domain Divider Line (segmented cleanly around labels) -->
+  <line x1="354" y1="126" x2="354" y2="136" stroke="#AAB8CC" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="354" y1="228" x2="354" y2="268" stroke="#AAB8CC" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="354" y1="304" x2="354" y2="338" stroke="#AAB8CC" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <!-- VDD Input Left -->
+  <rect x="64" y="168" width="96" height="32" rx="8" ry="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="112" y="189" text-anchor="middle" class="label-orange" font-size="12.5">VDD（数字）</text>
+  <line x1="160" y1="184" x2="276" y2="184" stroke="#E07B39" stroke-width="2.6"/>
+
+  <!-- Small noise wiggle on VDD -->
+  <path d="M 184 168 Q 190 158 196 168 T 208 168 T 220 168 T 232 168" fill="none" stroke="#D9534F" stroke-width="1.6"/>
+  <text x="208" y="154" text-anchor="middle" class="label-red" font-size="10.5">数字高频纹波</text>
+
+  <!-- Ferrite Bead FB1 (x=276..432, y=184) -->
+  <rect x="276" y="164" width="156" height="40" rx="8" ry="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.8"/>
+  <!-- Bead Coil Symbol inside -->
+  <path d="M 294 184 A 9 9 0 0 1 312 184 A 9 9 0 0 1 330 184 A 9 9 0 0 1 348 184 A 9 9 0 0 1 366 184" fill="none" stroke="#8A6100" stroke-width="2.0"/>
+  <line x1="294" y1="170" x2="366" y2="170" stroke="#8A6100" stroke-width="2.0"/>
+  <text x="398" y="188" text-anchor="middle" class="label-yellow" font-size="11.5">FB1</text>
+  <text x="354" y="150" text-anchor="middle" class="label-yellow" font-size="11.5">磁珠 600 Ω @ 100 MHz</text>
+  <text x="354" y="219" text-anchor="middle" class="small-muted" font-size="10">高频热耗散 · 直流 DCR 极小</text>
+
+  <!-- Clean VDDA Line (x=432..756, y=184) -->
+  <line x1="432" y1="184" x2="746" y2="184" stroke="#5B9A4D" stroke-width="2.8" marker-end="url(#arr-green)"/>
+  <circle cx="514" cy="184" r="4.2" fill="#5B9A4D"/>
+  <circle cx="624" cy="184" r="4.2" fill="#5B9A4D"/>
+  <text x="688" y="174" text-anchor="middle" class="label-green" font-size="11.5">洁净 VDDA</text>
+
+  <!-- Cap 1: 10 nF (High Freq) at x=514 -->
+  <line x1="514" y1="184" x2="514" y2="230" stroke="#7B5FB5" stroke-width="2.0"/>
+  <line x1="498" y1="230" x2="530" y2="230" stroke="#7B5FB5" stroke-width="2.4"/>
+  <line x1="498" y1="237" x2="530" y2="237" stroke="#7B5FB5" stroke-width="2.4"/>
+  <line x1="514" y1="237" x2="514" y2="286" stroke="#7B5FB5" stroke-width="2.0"/>
+  <text x="468" y="242" text-anchor="middle" class="label-purple" font-size="11.5">10 nF</text>
+  <text x="468" y="257" text-anchor="middle" class="small-muted" font-size="10">高频旁路</text>
+
+  <!-- Cap 2: 1 uF (Mid/Low Freq) at x=624 -->
+  <line x1="624" y1="184" x2="624" y2="230" stroke="#7B5FB5" stroke-width="2.0"/>
+  <line x1="608" y1="230" x2="640" y2="230" stroke="#7B5FB5" stroke-width="2.6"/>
+  <line x1="608" y1="238" x2="640" y2="238" stroke="#7B5FB5" stroke-width="2.6"/>
+  <line x1="624" y1="238" x2="624" y2="286" stroke="#7B5FB5" stroke-width="2.0"/>
+  <text x="676" y="242" text-anchor="middle" class="label-purple" font-size="11.5">1 μF</text>
+  <text x="676" y="257" text-anchor="middle" class="small-muted" font-size="10">储能稳压</text>
+
+  <!-- Analog Ground Rail VSSA / GND(A) -->
+  <line x1="468" y1="286" x2="754" y2="286" stroke="#3F6F35" stroke-width="2.6"/>
+  <circle cx="514" cy="286" r="3.8" fill="#3F6F35"/>
+  <circle cx="624" cy="286" r="3.8" fill="#3F6F35"/>
+  <text x="580" y="306" text-anchor="middle" class="label-green" font-size="11.5">GND(A) / VSSA 模拟地</text>
+
+  <!-- Single-Point Tie to Digital GND -->
+  <rect x="276" y="272" width="144" height="28" rx="6" ry="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.3" stroke-dasharray="4,2"/>
+  <text x="348" y="290" text-anchor="middle" class="label-blue" font-size="10.5">0Ω / 单点接数字地*</text>
+  <line x1="420" y1="286" x2="468" y2="286" stroke="#5A6B84" stroke-width="2.0" stroke-dasharray="4,2"/>
+  <line x1="210" y1="286" x2="276" y2="286" stroke="#5A6B84" stroke-width="2.4"/>
+  <!-- Digital GND symbol -->
+  <line x1="210" y1="286" x2="210" y2="306" stroke="#5A6B84" stroke-width="2.0"/>
+  <line x1="196" y1="306" x2="224" y2="306" stroke="#5A6B84" stroke-width="2.0"/>
+  <line x1="201" y1="312" x2="219" y2="312" stroke="#5A6B84" stroke-width="1.6"/>
+  <line x1="206" y1="318" x2="214" y2="318" stroke="#5A6B84" stroke-width="1.4"/>
+  <text x="210" y="334" text-anchor="middle" class="small-muted" font-size="10.5">数字地 GND</text>
+
+  <!-- MCU Analog Section Right -->
+  <rect x="752" y="146" width="208" height="168" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.8"/>
+  <text x="856" y="174" text-anchor="middle" class="label-blue" font-size="13.5">MCU 模拟域</text>
+  <line x1="772" y1="184" x2="940" y2="184" stroke="#7A96BC" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="772" y="206" class="label-green" font-size="11.5">VDDA 引脚</text>
+  <text x="772" y="226" class="small" font-size="10.5">• SAR ADC 参考/模拟前端</text>
+  <text x="772" y="244" class="small" font-size="10.5">• 内部 PLL / 模拟比较器</text>
+  <text x="772" y="292" class="label-green" font-size="11.5">VSSA 引脚</text>
+  <text x="844" y="292" class="small-muted" font-size="10">（*接法以 DS 为准）</text>
+
+  <!-- Bottom Warning Strip -->
+  <rect x="24" y="372" width="972" height="44" rx="10" ry="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.3"/>
+  <text x="510" y="399" text-anchor="middle" class="label-red" font-size="12">审图与测点警示：磁珠前 ≠ 磁珠后！漏接磁珠/滤波电容会导致 ADC 跳码与 PLL 抖动；核对磁珠直流压降 ΔV = I_VDDA × DCR</text>
+</svg>

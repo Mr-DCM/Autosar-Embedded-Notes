@@ -1,0 +1,25 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+skinparam ParticipantPadding 8
+title ComM→CanSM→CanIf/CanTrcv 请求链与指示回传
+autonumber
+participant "应用/ComM用户" as APP <<green>>
+participant ComM <<yellow>>
+participant CanSM <<blue>>
+participant CanIf <<purple>>
+participant CanTrcv <<orange>>
+
+APP -> ComM : ComM_RequestComMode(FULL)
+ComM -> CanSM : CanSM_RequestComMode(FULL)
+CanSM -> CanIf : CanIf_SetTrcvMode(NORMAL)
+CanIf -> CanTrcv : CanTrcv_SetOpMode(NORMAL)
+CanSM -> CanIf : CanIf_SetControllerMode\n(STARTED)
+CanSM -> CanIf : CanIf_SetPduMode\n(CANIF_ONLINE)
+CanIf --> CanSM : CanSM_ControllerModeIndication\n(STARTED)
+CanSM --> ComM : ComM_BusSM_ModeIndication\n(FULL)
+== 下电/睡眠方向 ==
+ComM -> CanSM : CanSM_RequestComMode\n(NOCOM)
+CanSM -> CanIf : SetPduMode(OFFLINE) +\nSetControllerMode(STOPPED)
+CanSM -> CanIf : CanIf_SetTrcvMode\n(STANDBY/SLEEP)
+CanIf -> CanTrcv : CanTrcv_SetOpMode\n(STANDBY/SLEEP)
+@enduml

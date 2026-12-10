@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1596" height="773" viewBox="0 0 1596 773" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444444"/></marker></defs>
+<rect x="0" y="0" width="1596" height="773" fill="#FFFFFF"/>
+<text x="670" y="33" text-anchor="middle" font-size="25.5" fill="#1F3A5F" font-weight="bold">Fee 内部三机制：虚拟页映射 / 磨损均衡 / 掉电恢复</text>
+<text x="670" y="65" text-anchor="middle" font-size="19.2" fill="#666666">上层只认逻辑块；物理落点、扇区轮转、双副本序号全部由 Fee 决定</text>
+<rect x="84" y="100" width="369" height="126" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="268" y="144" text-anchor="middle" font-size="19.2" fill="#3F6F35" font-weight="bold">上层（NvM）只认"逻辑块"</text>
+<text x="268" y="168" text-anchor="middle" font-size="17.0" fill="#3F6F35">块 7 写入（104B）</text>
+<text x="268" y="191" text-anchor="middle" font-size="17.0" fill="#3F6F35">"写到哪我不管"</text>
+<polyline points="453,163 588,163" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<text x="520" y="142" text-anchor="middle" font-size="17.0" fill="#444444" font-weight="bold">① 虚拟页映射</text>
+<rect x="588" y="100" width="470" height="470" rx="8" fill="#F7F9FC" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="823" y="134" text-anchor="middle" font-size="17.0" fill="#2F4B6E" font-weight="bold">逻辑扇区 A</text>
+<rect x="613" y="142" width="420" height="159" rx="5" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="823" y="173" text-anchor="middle" font-size="17.0" fill="#2F4B6E" font-weight="bold">虚拟页 0</text>
+<text x="823" y="206" text-anchor="middle" font-size="19.2" fill="#3D4E66">Header：块号=7 / 序号=12 ✓</text>
+<text x="823" y="231" text-anchor="middle" font-size="19.2" fill="#3D4E66">（旧副本仍完整）</text>
+<rect x="613" y="336" width="420" height="159" rx="5" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="823" y="366" text-anchor="middle" font-size="17.0" fill="#2F4B6E" font-weight="bold">虚拟页 1</text>
+<text x="823" y="399" text-anchor="middle" font-size="19.2" fill="#3D4E66">Header：块号=7 / 序号=13 ★</text>
+<text x="823" y="425" text-anchor="middle" font-size="19.2" fill="#3D4E66">Data：104B（正在写的新副本）</text>
+<polyline points="823,302 823,336" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="1117" y="100" width="403" height="470" rx="8" fill="#FDF9F2" stroke="#D6B656" stroke-width="1.4"/>
+<text x="1318" y="134" text-anchor="middle" font-size="17.0" fill="#8A6100" font-weight="bold">逻辑扇区 B（轮转备用）</text>
+<text x="1318" y="201" text-anchor="middle" font-size="17.0" fill="#8A6100">（空）</text>
+<text x="1318" y="252" text-anchor="middle" font-size="19.2" fill="#8A6100">A 写满后切过来写，</text>
+<text x="1318" y="282" text-anchor="middle" font-size="19.2" fill="#8A6100">然后擦 A 备用：写压力</text>
+<text x="1318" y="312" text-anchor="middle" font-size="19.2" fill="#8A6100">在两扇区间轮转，寿命摊平</text>
+<text x="1318" y="436" text-anchor="middle" font-size="17.0" fill="#8A6100" font-weight="bold">② 磨损均衡</text>
+<polyline points="1058,336 1117,336" fill="none" stroke="#D6B656" stroke-width="2.4" stroke-dasharray="7,4" marker-end="url(#arrow)"/>
+<rect x="84" y="638" width="1428" height="109" rx="7" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+<text x="798" y="673" text-anchor="middle" font-size="19.2" fill="#8A6100" font-weight="bold">③ 掉电恢复</text>
+<text x="798" y="698" text-anchor="middle" font-size="17.0" fill="#8A6100">写"序 13"途中断电 → 该页 Header/CRC 不完整 → 上电判无效；</text>
+<text x="798" y="720" text-anchor="middle" font-size="17.0" fill="#8A6100">Fee_Init 扫描全部虚拟页 Header，每个逻辑块取"序号最大且 CRC 通过"的副本（= 序 12）——绝不出现"半个数据"。</text>
+</svg>

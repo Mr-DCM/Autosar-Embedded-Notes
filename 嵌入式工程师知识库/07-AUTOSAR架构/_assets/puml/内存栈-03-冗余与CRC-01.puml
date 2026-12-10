@@ -1,0 +1,21 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title Redundant 块：一次读取的择优与修复
+participant "应用 / NvM 作业" as APP <<blue>>
+participant "NvM" as NVM <<green>>
+participant "Fee（Flash）" as FEE <<orange>>
+APP -> NVM : 读块请求（ReadAll 或单块）
+NVM -> FEE : 读主份
+FEE --> NVM : 数据 + CRC
+alt 主份 CRC 通过
+  NVM -> APP : 数据有效，结束（NVM_REQ_OK）
+else 主份 CRC 失败
+  NVM -> FEE : 读副本
+  alt 副本 CRC 通过
+    NVM -> APP : 用副本数据\n（结果仍 NVM_REQ_OK）
+    note right of NVM : 择优成功后触发 healing：\n好份数据回写坏份\n（下次写窗口执行）
+  else 副本也失败
+    NVM -> APP : NVM_REQ_INTEGRITY_FAILED\n（走恢复 ROM 默认值策略）
+  end
+end
+@enduml

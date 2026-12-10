@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="470" viewBox="0 0 1080 470">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4A78B8"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1080" height="470" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="540" y="34" text-anchor="middle" class="title">开环比较器基本模型与无迟滞噪声抖动（EXTI 中断风暴）对比</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle">比较器是开环“1-bit ADC”：单阈值遇缓慢噪声信号将高频误翻转；迟滞（双阈值）是硬件第一道防抖屏障</text>
+
+  <!-- ==================== LEFT PANEL: OPEN-LOOP COMPARATOR MODEL ==================== -->
+  <rect x="24" y="72" width="388" height="324" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="86" width="276" height="24" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="178" y="102" text-anchor="middle" class="label-blue">① 开环比较器模型（含开漏上拉）</text>
+
+  <rect x="40" y="120" width="356" height="196" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- Comparator Triangle (x=140..236, + at y=176, - at y=216, out y=196) -->
+  <polygon points="140,150 140,242 236,196" fill="#EDF3FA" stroke="#4A78B8" stroke-width="2.2"/>
+  <text x="152" y="182" class="label-blue" style="font-size:15px;">+</text>
+  <text x="152" y="222" class="label-blue" style="font-size:16px;">−</text>
+  <text x="180" y="200" text-anchor="middle" class="label-blue" style="font-size:11px;">开环</text>
+
+  <!-- Inputs -->
+  <rect x="52" y="164" width="44" height="24" rx="6" ry="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.3"/>
+  <text x="74" y="180" text-anchor="middle" class="label-orange" style="font-size:11px;">V+</text>
+  <line x1="96" y1="176" x2="140" y2="176" stroke="#E07B39" stroke-width="2.2"/>
+
+  <rect x="52" y="204" width="44" height="24" rx="6" ry="6" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.3"/>
+  <text x="74" y="220" text-anchor="middle" class="label-purple" style="font-size:11px;">V−</text>
+  <line x1="96" y1="216" x2="140" y2="216" stroke="#7B5FB5" stroke-width="2.2"/>
+
+  <!-- Output + Pull-up Resistor for Open-Drain -->
+  <line x1="236" y1="196" x2="328" y2="196" stroke="#4A78B8" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <circle cx="282" cy="196" r="4" fill="#4A78B8"/>
+  <line x1="282" y1="196" x2="282" y2="176" stroke="#BF9000" stroke-width="1.8"/>
+  <rect x="266" y="146" width="32" height="30" rx="4" ry="4" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+  <text x="282" y="165" text-anchor="middle" class="label-yellow" style="font-size:10px;">Rpu</text>
+  <line x1="282" y1="146" x2="282" y2="134" stroke="#BF9000" stroke-width="1.8"/>
+  <line x1="270" y1="134" x2="294" y2="134" stroke="#D9534F" stroke-width="2.2"/>
+  <text x="304" y="138" text-anchor="start" class="label-red" style="font-size:10px;">3.3V</text>
+  <text x="362" y="200" text-anchor="middle" class="label-blue">Vout</text>
+  <text x="282" y="218" text-anchor="middle" class="small-muted" style="font-size:9.5px;">开漏可做电平转换/线与</text>
+
+  <!-- Behavior Logic Box -->
+  <rect x="54" y="256" width="328" height="48" rx="8" ry="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.1"/>
+  <text x="218" y="276" text-anchor="middle" class="label-blue" style="font-size:11px;">V+ &gt; V−  ⇒  Vout = VOH（高，开漏靠上拉）</text>
+  <text x="218" y="294" text-anchor="middle" class="label-blue" style="font-size:11px;">V+ &lt; V−  ⇒  Vout = VOL（低，内部下拉导通）</text>
+
+  <rect x="40" y="326" width="356" height="56" rx="8" ry="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
+  <text x="218" y="346" text-anchor="middle" class="label-yellow">与运放区别：无负反馈，虚短完全不成立</text>
+  <text x="218" y="366" text-anchor="middle" class="small">专用比较器传播延迟 ns 级；运放饱和恢复慢 (µs 级) 禁代用</text>
+
+  <!-- ==================== RIGHT PANEL: NO HYSTERESIS vs WITH HYSTERESIS ==================== -->
+  <rect x="430" y="72" width="626" height="324" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="446" y="86" width="396" height="24" rx="12" ry="12" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.2"/>
+  <text x="644" y="102" text-anchor="middle" class="label-red">② 为什么必须加迟滞：无迟滞抖动风暴 vs 迟滞单次干净翻转</text>
+
+  <!-- Sub-Panel Top: NO HYSTERESIS (Red) -->
+  <rect x="446" y="120" width="594" height="126" rx="10" ry="10" fill="#FFFFFF" stroke="#D9534F" stroke-width="1.3"/>
+  <rect x="458" y="128" width="166" height="20" rx="10" ry="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.0"/>
+  <text x="541" y="142" text-anchor="middle" class="label-red" style="font-size:10.5px;">✗ 无迟滞（单一阈值 Vref）</text>
+
+  <!-- Input Signal with Noise Crossing Single Threshold (y=170) -->
+  <text x="488" y="174" text-anchor="end" class="label-orange" style="font-size:10.5px;">Vin</text>
+  <line x1="496" y1="170" x2="996" y2="170" stroke="#7B5FB5" stroke-width="1.3" stroke-dasharray="5,3"/>
+  <text x="1002" y="174" text-anchor="start" class="label-purple" style="font-size:10px;">Vref</text>
+  <!-- Slow rising noisy waveform crossing y=170 multiple times around x=650..790 -->
+  <polyline points="496,192 550,188 600,182 640,176 656,162 672,178 690,160 708,179 726,161 744,177 762,158 780,174 800,156 860,150 996,148" fill="none" stroke="#E07B39" stroke-width="2.0"/>
+
+  <!-- Chattering Vout Pulses (y=204..228) -->
+  <text x="488" y="220" text-anchor="end" class="label-red" style="font-size:10.5px;">Vout</text>
+  <polyline points="496,228 650,228 650,202 664,202 664,228 682,228 682,202 699,202 699,228 717,228 717,202 735,202 735,228 753,228 753,202 771,202 771,228 790,228 790,202 996,202" fill="none" stroke="#D9534F" stroke-width="2.2"/>
+  <rect x="628" y="230" width="320" height="14" rx="4" fill="#FCEAEA"/>
+  <text x="788" y="241" text-anchor="middle" class="label-red" style="font-size:10px;">高频多路窄脉冲 → EXTI 中断风暴、DTC 反复置位/恢复！</text>
+
+  <!-- Sub-Panel Bottom: WITH HYSTERESIS (Green) -->
+  <rect x="446" y="256" width="594" height="126" rx="10" ry="10" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.3"/>
+  <rect x="458" y="264" width="184" height="20" rx="10" ry="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.0"/>
+  <text x="550" y="278" text-anchor="middle" class="label-green" style="font-size:10.5px;">✓ 加迟滞（双阈值 V_TH / V_TL）</text>
+
+  <!-- Hysteresis Band Shading between V_TH (y=294) and V_TL (y=318) -->
+  <rect x="496" y="294" width="500" height="24" fill="#EAF4E4" opacity="0.6"/>
+  <line x1="496" y1="294" x2="996" y2="294" stroke="#5B9A4D" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <line x1="496" y1="318" x2="996" y2="318" stroke="#4A78B8" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="1002" y="298" text-anchor="start" class="label-green" style="font-size:10px;">V_TH</text>
+  <text x="1002" y="322" text-anchor="start" class="label-blue" style="font-size:10px;">V_TL</text>
+  <text x="488" y="310" text-anchor="end" class="label-orange" style="font-size:10.5px;">Vin</text>
+  <!-- Same noisy rising signal crossing V_TH cleanly once at x=758 -->
+  <polyline points="496,330 550,326 600,320 640,314 656,300 672,316 690,298 708,317 726,299 744,315 762,290 780,304 800,286 860,284 996,282" fill="none" stroke="#E07B39" stroke-width="2.0"/>
+
+  <!-- Clean Single-Transition Vout -->
+  <text x="488" y="356" text-anchor="end" class="label-green" style="font-size:10.5px;">Vout</text>
+  <polyline points="496,364 758,364 758,338 996,338" fill="none" stroke="#5B9A4D" stroke-width="2.4"/>
+  <line x1="758" y1="294" x2="758" y2="364" stroke="#5B9A4D" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <text x="875" y="355" text-anchor="middle" class="label-green" style="font-size:10.5px;">ΔV &gt; 噪声峰峰值 → 单次干脆翻转！</text>
+
+  <!-- Bottom Action Strip -->
+  <rect x="24" y="410" width="1032" height="44" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.3"/>
+  <text x="540" y="429" text-anchor="middle" class="label-blue">硬件+软件双保险：硬件正反馈迟滞（ΔV ≥ 3×噪声 Vpp）挡住高频毛刺 + 软件 EXTI 去抖时间窗与 DTC Debounce 计数</text>
+  <text x="540" y="445" text-anchor="middle" class="small">多路故障汇总：多个开漏比较器输出并联配 4.7k~47k 上拉即构成“线与（Wired-AND）”，节省 MCU 中断引脚</text>
+</svg>

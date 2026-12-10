@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1596" height="924" viewBox="0 0 1596 924" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444444"/></marker></defs>
+<rect x="0" y="0" width="1596" height="924" fill="#FFFFFF"/>
+<text x="670" y="33" text-anchor="middle" font-size="25.5" fill="#1F3A5F" font-weight="bold">中断掩码被无条件覆盖</text>
+<text x="670" y="65" text-anchor="middle" font-size="19.2" fill="#666666">休眠链路本身正确收敛；缺陷在 ISR 尾部把唤醒掩码覆盖掉</text>
+<rect x="100" y="109" width="688" height="520" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="445" y="282" text-anchor="middle" font-size="19.2" fill="#3F6F35" font-weight="bold">休眠指令到达（NAD=0 诊断帧）——链路正确</text>
+<text x="445" y="306" text-anchor="middle" font-size="17.0" fill="#3F6F35">Lin_Isr_TxRx_Internal（slave receive response 分支）</text>
+<text x="445" y="329" text-anchor="middle" font-size="17.0" fill="#3F6F35">→ Lin_HandleRxResponseSlave_Internal → LinIf_RxIndication</text>
+<text x="445" y="351" text-anchor="middle" font-size="17.0" fill="#3F6F35">→ LinIf_RxIndication_DiagRequest：NAD==0</text>
+<text x="445" y="374" text-anchor="middle" font-size="17.0" fill="#3F6F35">→ LinSM_GotoSleepIndication → LinSM_TriggerGotoSleep</text>
+<text x="445" y="397" text-anchor="middle" font-size="17.0" fill="#3F6F35">→ Lin_GoToSleepInternal</text>
+<text x="445" y="420" text-anchor="middle" font-size="17.0" fill="#3F6F35">├─ Lin_GoToSleepInternal_Internal（切 Sleep 态）</text>
+<text x="445" y="442" text-anchor="middle" font-size="17.0" fill="#3F6F35">└─ Lin_EnableRxInterrupt_Internal：</text>
+<text x="445" y="465" text-anchor="middle" font-size="17.0" fill="#3F6F35">    INTR_MASK = RXWAKE_SET  ✓ 只留唤醒中断（正确）</text>
+<rect x="831" y="109" width="688" height="520" rx="6" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.4"/>
+<text x="1176" y="293" text-anchor="middle" font-size="19.2" fill="#A12F2B" font-weight="bold">缺陷：ISR 尾部无条件覆盖掩码</text>
+<text x="1176" y="317" text-anchor="middle" font-size="17.0" fill="#A12F2B">ISR 的 Rx Response 分支处理完左链后，</text>
+<text x="1176" y="340" text-anchor="middle" font-size="17.0" fill="#A12F2B">回到 Lin_Isr_TxRx_Internal 尾部时又无条件调用</text>
+<text x="1176" y="363" text-anchor="middle" font-size="17.0" fill="#A12F2B">Lin_PrepareSlaveForHeaderRx_Internal：</text>
+<text x="1176" y="385" text-anchor="middle" font-size="17.0" fill="#A12F2B">    INTR_MASK = SLAVE_RX_MASK  ✗ 把唤醒中断掩码覆盖了！</text>
+<text x="1176" y="408" text-anchor="middle" font-size="17.0" fill="#A12F2B">→ 此后总线扰动只进 SLAVE_RX 类中断、</text>
+<text x="1176" y="431" text-anchor="middle" font-size="17.0" fill="#A12F2B">   永远到不了 RX_W_DONE 分支</text>
+<text x="1176" y="454" text-anchor="middle" font-size="17.0" fill="#A12F2B">→ Lin_EcuMCheckWakeupWrapper 不会再被调用 → 唤不醒</text>
+<polyline points="789,369 831,369" fill="none" stroke="#A12F2B" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="84" y="697" width="1428" height="75" rx="7" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+<text x="798" y="727" text-anchor="middle" font-size="19.2" fill="#8A6100" font-weight="bold">修复（FAE）</text>
+<text x="798" y="751" text-anchor="middle" font-size="17.0" fill="#8A6100">调整 MCAL Lin 驱动的分支顺序：进 Sleep 后不再执行 PrepareSlaveForHeaderRx 的掩码覆盖——唤醒中断得以保留。</text>
+</svg>

@@ -7,23 +7,7 @@
 
 第一次打开 AUTOSAR 分层图，很多人被满屏缩写劝退。换个角度：把它当一座城市的规划图看——
 
-```plantuml
-@startuml
- rectangle "应用层（ASW）\n=== 城里的商户 ===\nSWC：一个个独立"门店"，只管自己的生意逻辑" as ASW
- rectangle "RTE（运行时环境）\n=== 统一服务窗口 ===\n商户不直接接线，一切走窗口：端口 S/R、C/S" as RTE
- rectangle "BSW（基础软件）\n=== 市政系统 ===\n系统服务（Os/EcuM/BswM…）、通讯（Com/PduR…）、\n内存（NvM…）、IO（IoHwAb）四大局" as BSW
- rectangle "MCAL（微控制器抽象层）\n=== 地基管网 ===\n直接贴着芯片：Can/Spi/Adc/Mcu 驱动" as MCAL
-
- ASW -[hidden]down- RTE
- RTE -[hidden]down- BSW
- BSW -[hidden]down- MCAL
-
- note right of ASW : 商户换招牌（改应用逻辑）\n不动市政管网
- note right of RTE : 商户之间、商户与市政局之间\n的"合同"都签在端口上
- note right of BSW : 四大局各管一摊：\n调度上电、收发报文、存数据、接外设
- note right of MCAL : 换一颗芯片（TC377→S32K）\n只重铺这一层
-@enduml
-```
+![AUTOSAR CP 一座城的四个分区](../_assets/svg/01-AUTOSAR第一课-一座城的分区图-01.svg)
 
 一句话各归其位：
 
@@ -122,4 +106,4 @@ AUTOSAR 的日常不是从零写代码，而是**填配置**：在工具（EB tr
 
 ---
 
-维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图用 PlantUML 内嵌正文，规范见 [图表规范与模板](../../00-总览/图表规范与模板.md)。
+维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图统一以静态 SVG 存于本区 `_assets/svg/`（PlantUML 源码存 `_assets/puml/`），规范见 [图表规范与模板](../../00-总览/图表规范与模板.md)。

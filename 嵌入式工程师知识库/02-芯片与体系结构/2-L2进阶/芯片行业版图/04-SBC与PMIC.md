@@ -9,29 +9,7 @@
 
 SBC（System Basis Chip，系统基础芯片）= 多路电源（DCDC/LDO 轨）+ 复位发生器 + 看门狗 + 唤醒源管理，一颗芯片管住 ECU 的"活着与睡着"：
 
-```plantuml
-@startuml
-title SBC 功能框图：MCU 的生存环境全由它供给
-skinparam defaultFontName "Microsoft YaHei"
-rectangle "KL30 车电" as K
-rectangle "SBC / PMIC" as SBC #LightBlue {
-  rectangle "DCDC/LDO\n多轨输出" as RAIL
-  rectangle "复位发生器\nPOR/复位类型" as RST
-  rectangle "看门狗\n(窗口/问答式)" as WDT
-  rectangle "唤醒管理\n本地/总线/CAN" as WKU
-  rectangle "(部分型号)\n内置 CAN/LIN 收发器" as TRC
-}
-rectangle "MCU\n(TC377/S32K…)" as MCU
-K --> RAIL
-RAIL --> MCU : 1.2V/3.3V/5V 各轨
-RST --> MCU : 复位引脚
-WDT --> MCU : 超时→复位
-WKU --> MCU : 唤醒中断\n+ 释放使能
-MCU --> WDT : 喂狗(SPI/GPIO)
-MCU --> SBC : SPI 配置
-BUS [=_BUS=] --> WKU
-@enduml
-```
+![SBC 功能框图：MCU 的生存环境全由它供给](../../_assets/svg/芯片行业版图-04-SBC与PMIC-01.svg)
 
 与分立方案（独立 LDO + 独立看门狗 + 复位芯片）对比：SBC 集成度高、安全机制联动（喂狗失败→复位→复位计数→进入锁死模式）、待机功耗低；分立方案 BOM 灵活、单一故障隔离好——**功能安全项目倾向 SBC（安全机制成套认证），低成本 ECU 用分立**。
 
@@ -45,7 +23,7 @@ BUS [=_BUS=] --> WKU
 | Infineon | TLF35584/TLF35585（多轨安全 PMIC） | 多轨安全供电 | AURIX TC3xx（官方搭配） |
 | TI | TPS65381x（多轨安全 PMIC） | 安全 MCU 供电 | Hercules/TMS570 生态为主 |
 
-**看门狗形态是分档的关键**：低端 SBC 是简单超时窗口；安全 SBC 是**窗口看门狗**，且喂狗机制分两家——NXP FS26/FS85 是**问答式（Question-Answer，按伪随机序列答询）**，Infineon TLF 是**窗口触发式（开窗内 SPI 命令/WDI 引脚边沿触发）**——问答/触发式都能防"程序跑飞了还在傻喂狗"，是 ASIL 项目的标配，对应 AUTOSAR 侧 WdgM 的 Alive/Deadline supervision 分层（[11 区/看门狗](../../../11-功能安全与信息安全/2-L2进阶/看门狗与监控/README.md)）。
+**看门狗形态是分档的关键**：低端 SBC 是简单超时窗口；安全 SBC 是**窗口看门狗**，且两家旗舰均具备高覆盖监控——NXP FS26/FS85 是**问答式（Question-Answer，按伪随机序列答询）**，Infineon TLF35584/TLF35585 则**同时具备窗口看门狗（WWD，开窗内 SPI 写 `WWDSCMD` 或 WDI 引脚边沿触发）与问答式功能看门狗（FWD，Functional Watchdog，挑战-应答式校验）**——问答/窗口机制都能防"程序跑飞了还在傻喂狗"，是 ASIL 项目的标配，对应 AUTOSAR 侧 WdgM 的 Alive/Deadline/Logical supervision 分层（[11 区/看门狗](../../../11-功能安全与信息安全/2-L2进阶/看门狗与监控/README.md)）。
 
 ## 选型对照表
 
@@ -64,7 +42,7 @@ SBC 与 MCU 常成"官方搭档"，两家平台的典型供电链路：
 | 维度 | TC377 典型 | S32K 典型 |
 |---|---|---|
 | 搭档 SBC/PMIC | TLF35584（多轨：核/IO/模拟轨） | UJA1169（车身，含收发器）/ FS26（S32K3 搭档） |
-| 喂狗接口 | 窗口触发式（开窗内 SPI 写 WWDSCMD/WDI 触发，TLF35584） | 窗口（UJA1169）/伪随机问答（FS26） |
+| 喂狗接口 | 同时具备窗口看门狗 WWD（SPI 写 `WWDSCMD`/WDI 触发）与问答式功能看门狗 FWD（TLF35584/5） | 窗口（UJA1169）/伪随机问答（FS26） |
 | 唤醒管理 | SBC 汇总唤醒→释放 MCU | 同左；UJA1169 连收发器唤醒一并管 |
 | 软件落点 | WdgM→Wdg 驱动→SPI 窗口喂狗；EcuM 下电请求 SBC 进 Sleep | 同左（模块名一致，配置对象不同） |
 
@@ -111,4 +89,4 @@ SBC 与 MCU 常成"官方搭档"，两家平台的典型供电链路：
 
 ---
 
-维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图用 PlantUML 内嵌正文，规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。
+维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图统一以静态 SVG 存于本区 `_assets/svg/`（PlantUML 源码存 `_assets/puml/`），规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。

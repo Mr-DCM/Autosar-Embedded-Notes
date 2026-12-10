@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="520" viewBox="0 0 1100 520">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "Courier New", monospace; font-size: 10.5px; font-weight: 700; fill: #1F3A5F; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4A78B8"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1100" height="520" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="550" y="34" text-anchor="middle" class="title" font-size="18">三大主流 MCU 平台 BOOT 启动配置架构对照</text>
+  <text x="550" y="54" text-anchor="middle" class="subtitle" font-size="12">重要认知：并非所有 MCU 都靠 BOOT 引脚启动——S32K1xx 纯靠 Flash 配置区 FOPT，AURIX TC3xx 由 UCB_BMHD + HWCFG[3..5] 联合决定</text>
+
+  <!-- ==================== COLUMN 1: Generic Cortex-M (BOOT Pins) ==================== -->
+  <rect x="24" y="72" width="320" height="378" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="86" width="288" height="28" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.3"/>
+  <text x="184" y="105" text-anchor="middle" class="label-blue" font-size="12.5">① 通用 Cortex-M（BOOT 引脚型）</text>
+
+  <rect x="40" y="128" width="288" height="44" rx="8" ry="8" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.3"/>
+  <text x="184" y="148" text-anchor="middle" class="label-blue" font-size="12">复位释放 → 锁存 BOOT0 / BOOT1 引脚</text>
+  <text x="184" y="164" text-anchor="middle" class="small-muted" font-size="10">采样窗口极短（之后可复用为普通 GPIO）</text>
+
+  <line x1="184" y1="172" x2="184" y2="196" stroke="#4A78B8" stroke-width="2.0" marker-end="url(#arr-blue)"/>
+
+  <rect x="40" y="200" width="288" height="162" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <!-- Row 1 -->
+  <rect x="52" y="212" width="264" height="42" rx="7" ry="7" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.3"/>
+  <text x="64" y="230" class="label-green" font-size="11.5">BOOT0 = 0（下拉到 GND）</text>
+  <text x="64" y="246" class="small" font-size="10.5">从用户主 Flash 启动（量产 10kΩ 焊死常态）</text>
+  <!-- Row 2 -->
+  <rect x="52" y="262" width="264" height="42" rx="7" ry="7" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.3"/>
+  <text x="64" y="280" class="label-yellow" font-size="11.5">BOOT0 = 1（上拉到 VDD）</text>
+  <text x="64" y="296" class="small" font-size="10.5">进片内系统 ROM Bootloader（串口/USB 下载）</text>
+  <!-- Row 3 -->
+  <rect x="52" y="312" width="264" height="38" rx="7" ry="7" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.2"/>
+  <text x="64" y="329" class="label-purple" font-size="11">BOOT1（部分型号配合）</text>
+  <text x="64" y="343" class="small-muted" font-size="10">BOOT0=1 &amp; BOOT1=1 → 选 SRAM 调试启动</text>
+
+  <rect x="40" y="376" width="288" height="60" rx="8" ry="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="54" y="396" class="label-blue" font-size="11.5">审图看哪里：</text>
+  <text x="54" y="414" class="small" font-size="10.5">原理图直接查 BOOT0/BOOT1 上下拉电阻；</text>
+  <text x="54" y="429" class="small-muted" font-size="10">严禁悬空，量产可留测试点或 0Ω 跳线救板。</text>
+
+  <!-- ==================== COLUMN 2: NXP S32K1xx (FTFC FOPT) ==================== -->
+  <rect x="362" y="72" width="336" height="378" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="378" y="86" width="304" height="28" rx="12" ry="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.3"/>
+  <text x="530" y="105" text-anchor="middle" class="label-green" font-size="12.5">② NXP S32K1xx（Flash FOPT 配置型）</text>
+
+  <rect x="378" y="128" width="304" height="44" rx="8" ry="8" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.3"/>
+  <text x="530" y="148" text-anchor="middle" class="label-green" font-size="11.5">无独立 BOOT 选脚！复位自动加载 Flash 配置区</text>
+  <text x="530" y="164" text-anchor="middle" class="small-muted" font-size="10">Flash Configuration Field（0x0000_0400 ~ 0x040F）</text>
+
+  <line x1="530" y1="172" x2="530" y2="194" stroke="#5B9A4D" stroke-width="2.0" marker-end="url(#arr-green)"/>
+
+  <!-- Memory Map Box -->
+  <rect x="378" y="198" width="304" height="164" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="390" y="208" width="280" height="26" rx="5" ry="5" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.1"/>
+  <text x="398" y="225" class="mono" font-size="10">0x400..407</text>
+  <text x="480" y="225" class="small" font-size="10.5">Backdoor Key（8B 后门密钥）</text>
+
+  <rect x="390" y="238" width="280" height="26" rx="5" ry="5" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.1"/>
+  <text x="398" y="255" class="mono" font-size="10">0x408..40B</text>
+  <text x="480" y="255" class="small" font-size="10.5">FPROT3..0（PFlash 写保护）</text>
+
+  <rect x="390" y="268" width="280" height="26" rx="5" ry="5" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.2"/>
+  <text x="398" y="285" class="mono" font-size="10">0x40C</text>
+  <text x="454" y="285" class="label-red" font-size="10.5">FSEC（安全/调试访问权限锁）</text>
+
+  <rect x="390" y="298" width="280" height="28" rx="5" ry="5" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="398" y="316" class="mono" font-size="10">0x40D</text>
+  <text x="454" y="316" class="label-green" font-size="10.5">FOPT → 加载至 FTFC_FOPT</text>
+
+  <rect x="390" y="330" width="280" height="24" rx="5" ry="5" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.1"/>
+  <text x="398" y="346" class="mono" font-size="10">0x40E..40F</text>
+  <text x="480" y="346" class="small-muted" font-size="10">FEPROT / FDPROT（EEPROM/DFlash）</text>
+
+  <rect x="378" y="376" width="304" height="60" rx="8" ry="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.3"/>
+  <text x="392" y="396" class="label-yellow" font-size="11.5">审软防呆：</text>
+  <text x="456" y="396" class="small" font-size="10.5">原理图上看不到，查镜像 0x40D FOPT</text>
+  <text x="392" y="414" class="small" font-size="10.5">（含 LPBOOT、NMI_DIS 等位）；全擦后未重写将</text>
+  <text x="392" y="429" class="small-muted" font-size="10">按 0xFF 默认态启动，可能与量产行为不一致。</text>
+
+  <!-- ==================== COLUMN 3: Infineon AURIX TC3xx (UCB_BMHD + HWCFG) ==================== -->
+  <rect x="716" y="72" width="360" height="378" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="732" y="86" width="328" height="28" rx="12" ry="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.3"/>
+  <text x="896" y="105" text-anchor="middle" class="label-purple" font-size="12.5">③ AURIX TC3xx（UCB_BMHD + HWCFG 型）</text>
+
+  <!-- DFlash UCB Scan Chain -->
+  <rect x="732" y="128" width="328" height="60" rx="8" ry="8" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.4"/>
+  <text x="896" y="147" text-anchor="middle" class="label-purple" font-size="11.5">DFlash 4 组 UCB_BMHD0..3（ORIG + COPY）</text>
+  <text x="896" y="164" text-anchor="middle" class="small" font-size="10">校验链：BMHD0_ORIG→COPY→BMHD1…→BMHD3_COPY</text>
+  <text x="896" y="180" text-anchor="middle" class="small-muted" font-size="10">含 STAD（启动地址）+ 32 位 CRCBMHD / CRCBMHD_N 反码</text>
+
+  <line x1="896" y1="188" x2="896" y2="206" stroke="#7B5FB5" stroke-width="2.0" marker-end="url(#arr-purple)"/>
+
+  <!-- BMI Branching -->
+  <rect x="732" y="210" width="328" height="152" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="896" y="230" text-anchor="middle" class="label-purple" font-size="11.5">BMI（16 位可配 Boot Mode Index）决定模式</text>
+
+  <rect x="744" y="240" width="304" height="58" rx="7" ry="7" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.3"/>
+  <text x="756" y="258" class="label-blue" font-size="11">BMI.PINDIS = 0（默认使能引脚采样）</text>
+  <text x="756" y="275" class="small" font-size="10.5">SSW 采样 HWCFG[3..5]（P14.3 / P10.5 / P10.6）</text>
+  <text x="756" y="291" class="small-muted" font-size="10">→ 选内部 Flash 启动 / Alternate Boot / Generic BSL</text>
+
+  <rect x="744" y="306" width="304" height="46" rx="7" ry="7" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.3"/>
+  <text x="756" y="324" class="label-orange" font-size="11">BMI.PINDIS = 1（忽略硬件引脚）</text>
+  <text x="756" y="342" class="small" font-size="10.5">直接按 BMI 内固化的启动模式字段跳转至 STAD</text>
+
+  <rect x="732" y="376" width="328" height="60" rx="8" ry="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.3"/>
+  <text x="746" y="396" class="label-purple" font-size="11.5">审图 + 审软双核对：</text>
+  <text x="746" y="414" class="small" font-size="10.5">查 HWCFG[3..5] 上下拉电阻 + 镜像 UCB_BMHDx；</text>
+  <text x="746" y="429" class="small-muted" font-size="10">ORIG/COPY 成对备份显著提升刷写抗砖能力。</text>
+
+  <!-- Bottom Summary Bar -->
+  <rect x="24" y="464" width="1052" height="40" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.3"/>
+  <text x="550" y="489" text-anchor="middle" class="label-blue" font-size="12">核心结论：换平台切忌套经验！查清"引脚决定 vs Flash 配置区决定 vs 双重决定"，并把 FOPT/BMHD 纳入代码版本管理</text>
+</svg>

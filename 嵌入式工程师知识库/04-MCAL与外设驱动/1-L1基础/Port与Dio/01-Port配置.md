@@ -17,30 +17,7 @@ Port 模块在 `Port_Init` 里一次性回答每个引脚的五个问题：
 
 初始化后 Port 基本退场，运行期只留 `Port_SetPinDirection`（需配置允许）和 `Port_RefreshPortDirections`（低功耗恢复）两个口子——**Port 是配置期模块，Dio 才是运行期模块**。
 
-```plantuml
-@startuml
-title Port 的两个生命周期：初始化期大干一场，运行期只留两个口子
-skinparam defaultFontName "Microsoft YaHei"
-participant "EcuM 启动流程" as ECUM
-participant "Port 模块" as PORT
-participant "外设/引脚硬件" as HW
-participant "运行期应用" as APP
-
-== 上电初始化期 ==
-ECUM -> PORT : Port_Init(&Port_Config)
-PORT -> HW : 逐脚写复用/方向/上下拉/驱动强度\n(先写初始电平，再使能输出)
-note right of PORT : 一次配置，全工程引脚定终身\n清单外的引脚保持复位默认态
-ECUM -> HW : 之后各外设 Init 才有效果\n(引脚已"接出去")
-
-== 运行期 ==
-APP -> PORT : Port_SetPinDirection(仅允许改向的脚)
-note right of PORT : 方向可变是特例不是常态\n默认关闭，防与外设复用打架
-== 低功耗唤醒后 ==
-ECUM -> PORT : Port_RefreshPortDirections()
-PORT -> HW : 把方向恢复为配置值\n(睡眠中部分配置可能被硬件复位)
-note right of PORT : 只恢复方向，不重配复用/上下拉\n覆盖运行期改动——用前读驱动包说明
-@enduml
-```
+![Port 的两个生命周期：初始化期大干一场，运行期只留两个口子](../../_assets/svg/Port与Dio-01-Port配置-01.svg)
 
 ### 2. 引脚配置真值表直觉
 
@@ -76,6 +53,12 @@ note right of PORT : 只恢复方向，不重配复用/上下拉\n覆盖运行�
 
 API 面（很小，配置大、代码小）：`Port_Init`、`Port_SetPinDirection`、`Port_RefreshPortDirections`、`Port_GetVersionInfo`（可选 `Port_SetPinMode`，视驱动包支持）。
 
+工程中若外部收发器（如 LIN TJA1021）EN 引脚上电后无法正常拉高，常见原因是输出驱动强度档位仍留在高阻/弱驱默认档，需在配置工具中显式配为强驱动模式。下图以 **Infineon TRAVEO II** 的 EB tresos 配置界面为例（图中该脚复用为硬件 LIN 使能 `LIN_0_LIN_EN_1` 并配 `PortPinOutputDrive = PORT_PIN_OUT_MODE_STRONG`），演示驱动能力配置思路；TC377 与 S32K 项目的具体参数名以对应平台 MCAL 文档为准：
+
+![Infineon TRAVEO II 的 EB tresos 中将 PortPinOutputDrive 配置为 PORT_PIN_OUT_MODE_STRONG](../../../12-项目实战/2-L2进阶/AUTOSAR-CP项目手册/assets/ch07-42.png)
+
+> 图：**Infineon TRAVEO II** 的 EB tresos 界面示例——将外部收发器使能脚（图中为 `LIN_0_LIN_EN_1`）的输出驱动能力由高阻/弱驱改为 `PORT_PIN_OUT_MODE_STRONG`（用于演示驱动强度配置思路，TC377/S32K 具体参数名以对应 MCAL 为准；来源：[《AutoSAR CP开发学习资料》第7章](../../../../AutoSAR%20CP开发学习资料_2026_12_04.html#第-7-章-LIN-通信)）
+
 ## 双平台对照
 
 | 维度 | TC377 | S32K |
@@ -83,7 +66,7 @@ API 面（很小，配置大、代码小）：`Port_Init`、`Port_SetPinDirectio
 | 端口组织 | P00..P33（P10/P33 常用），每端口至多 16 脚 | PTA..PTE（K1）；K3 为 SIUL2 统一编址 |
 | 复用寄存器 | `Pn_IOCR`（PCx 字段选输入/输出/复用档） | K1：`PORT_PCRx[MUX]`；K3：SIUL2 `IMCR`+`MSCR` |
 | 上下拉位置 | IOCR 特殊输入档（输入+上拉/输入+下拉） | PCR 的 PE/PS 位（K1）；SIUL2 寄存器（K3） |
-| 驱动强度/斜率 | Pad Class / PDCR 类寄存器 | PCR 的 DSE/SRE 位 |
+| 驱动强度/斜率 | **`Pn_PDR0`/`Pn_PDR1`**（按 Pad Class 选档，无 `PDCR`） | S32K14x：`PORT_PCR` 仅有 **`DSE`**（无 `SRE` 位）；S32K3：SIUL2 `MSCR` 支持斜率控制（`SRC` 位） |
 | 标准刷新 API | `Port_RefreshPortDirections`（同 SWS） | 同左 |
 | 厂商库 API | `IfxPort_setPinMode()` 等 iLLD | K1 SDK `PORT_SetPinMux()`；K3 RTD `Siul2_Port_Ip_*` |
 
@@ -105,7 +88,7 @@ void Board_PortSetup(void)
    Dio API 才用 DioConf_DioChannel_* 通道宏——勿把 Dio 通道 ID 当 Port_PinType 传 */
 void Board_SwitchToOutput(void)
 {
-    (void)Port_SetPinDirection(PortConf_PortPinId_LED0, PORT_PIN_OUT);
+    Port_SetPinDirection(PortConf_PortPinId_LED0, PORT_PIN_OUT);
 }
 
 /* 低功耗唤醒后恢复方向（注意：只恢复方向，且会覆盖运行期改动） */
@@ -148,4 +131,4 @@ void Board_AfterWakeup(void)
 
 ---
 
-维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图用 PlantUML 内嵌正文，规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。
+维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图统一以静态 SVG 存于本区 `_assets/svg/`（PlantUML 源码存 `_assets/puml/`），规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。

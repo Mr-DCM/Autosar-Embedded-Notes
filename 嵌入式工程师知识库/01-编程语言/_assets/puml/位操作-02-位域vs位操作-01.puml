@@ -1,0 +1,24 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 位域 vs 位操作：选型决策
+start
+:要操作的对象是什么?;
+if (是内存映射硬件寄存器?) then (是)
+  :用**显式位操作**(掩码/移位);
+  note right
+    理由：避免 RMW 误触发 W1C/RC、
+    需要原子/可移植、位序确定
+  end note
+else (否)
+  if (需要跨编译器/跨芯片二进制兼容?) then (是)
+    :用**显式位操作**手打包;
+  else (否，仅本机内存紧凑存储)
+    if (只是协议字段的可读描述?) then (是)
+      :可用**位域**(用 unsigned int);
+    else (否)
+      :用显式位操作更安全;
+    endif
+  endif
+endif
+stop
+@enduml

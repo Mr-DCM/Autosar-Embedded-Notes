@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1596" height="1058" viewBox="0 0 1596 1058" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444444"/></marker></defs>
+<rect x="0" y="0" width="1596" height="1058" fill="#FFFFFF"/>
+<text x="670" y="33" text-anchor="middle" font-size="25.5" fill="#1F3A5F" font-weight="bold">LinRouteHdlr：路由的函数调用链</text>
+<text x="670" y="65" text-anchor="middle" font-size="19.2" fill="#666666">收发映射表 RxToTxMap + 三个回调；缓冲 8 字节（LIN 单帧无分段）</text>
+<text x="268" y="109" text-anchor="middle" font-size="17.0" fill="#2F4B6E" font-weight="bold">接收侧（另一路 LIN 报文到达）</text>
+<rect x="84" y="142" width="369" height="142" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="268" y="206" text-anchor="middle" font-size="19.2" fill="#2F4B6E" font-weight="bold">Lin_Isr_TxRx_Internal</text>
+<text x="268" y="230" text-anchor="middle" font-size="17.0" fill="#2F4B6E">Rx Response 分支</text>
+<line x1="268" y1="285" x2="268" y2="336" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<rect x="84" y="336" width="369" height="142" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="268" y="399" text-anchor="middle" font-size="19.2" fill="#2F4B6E" font-weight="bold">LinIf_RxIndication</text>
+<text x="268" y="423" text-anchor="middle" font-size="17.0" fill="#2F4B6E">Lin_LinIfRxIndicationWrapper</text>
+<line x1="268" y1="478" x2="268" y2="529" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<rect x="84" y="529" width="369" height="142" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="268" y="592" text-anchor="middle" font-size="19.2" fill="#2F4B6E" font-weight="bold">PduR_LinIfRxIndication</text>
+<text x="268" y="616" text-anchor="middle" font-size="17.0" fill="#2F4B6E">Routing Path：LinIf → CDD</text>
+<line x1="268" y1="672" x2="268" y2="722" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<rect x="84" y="722" width="369" height="142" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="268" y="774" text-anchor="middle" font-size="19.2" fill="#2F4B6E" font-weight="bold">Cdd_RxIndication</text>
+<text x="268" y="798" text-anchor="middle" font-size="17.0" fill="#2F4B6E">txPduId = RxToTxMap[RxPduId]</text>
+<text x="268" y="821" text-anchor="middle" font-size="17.0" fill="#2F4B6E">查表 + memcpy 入 Tx 缓冲</text>
+<text x="739" y="109" text-anchor="middle" font-size="17.0" fill="#3F6F35" font-weight="bold">发送侧（目标路 Master Header 到来）</text>
+<rect x="554" y="142" width="369" height="142" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="739" y="206" text-anchor="middle" font-size="19.2" fill="#3F6F35" font-weight="bold">LinIf（Header 处理，Tx 方向）</text>
+<text x="739" y="230" text-anchor="middle" font-size="17.0" fill="#3F6F35">调度表触发</text>
+<line x1="739" y1="285" x2="739" y2="336" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<rect x="554" y="336" width="369" height="142" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="739" y="399" text-anchor="middle" font-size="19.2" fill="#3F6F35" font-weight="bold">PduR_LinIfTriggerTransmit</text>
+<text x="739" y="423" text-anchor="middle" font-size="17.0" fill="#3F6F35">按 Routing Path 调 CDD</text>
+<line x1="739" y1="478" x2="739" y2="529" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<rect x="554" y="529" width="369" height="142" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="739" y="592" text-anchor="middle" font-size="19.2" fill="#3F6F35" font-weight="bold">Cdd_TriggerTransmit</text>
+<text x="739" y="616" text-anchor="middle" font-size="17.0" fill="#3F6F35">现取 Tx 缓冲数据</text>
+<line x1="739" y1="672" x2="739" y2="722" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<rect x="554" y="722" width="369" height="142" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="739" y="785" text-anchor="middle" font-size="19.2" fill="#3F6F35" font-weight="bold">LinIf 写 DATA0/DATA1</text>
+<text x="739" y="810" text-anchor="middle" font-size="17.0" fill="#3F6F35">Response 发出</text>
+<text x="1209" y="109" text-anchor="middle" font-size="17.0" fill="#4D4D4D" font-weight="bold">确认侧（TX_R_DONE 之后）</text>
+<rect x="1024" y="142" width="369" height="142" rx="6" fill="#F2F2F2" stroke="#999999" stroke-width="1.4"/>
+<text x="1209" y="206" text-anchor="middle" font-size="19.2" fill="#4D4D4D" font-weight="bold">Lin_LinIfTxConfirmationWrapper</text>
+<text x="1209" y="230" text-anchor="middle" font-size="17.0" fill="#4D4D4D">驱动上报 TX_R_DONE</text>
+<line x1="1209" y1="285" x2="1209" y2="336" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<rect x="1024" y="336" width="369" height="142" rx="6" fill="#F2F2F2" stroke="#999999" stroke-width="1.4"/>
+<text x="1209" y="399" text-anchor="middle" font-size="19.2" fill="#4D4D4D" font-weight="bold">LinIf_TxConfirmation</text>
+<text x="1209" y="423" text-anchor="middle" font-size="17.0" fill="#4D4D4D">LinIf 内部实现</text>
+<line x1="1209" y1="478" x2="1209" y2="529" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<rect x="1024" y="529" width="369" height="142" rx="6" fill="#F2F2F2" stroke="#999999" stroke-width="1.4"/>
+<text x="1209" y="592" text-anchor="middle" font-size="19.2" fill="#4D4D4D" font-weight="bold">PduR_LinIfTxConfirmation</text>
+<text x="1209" y="616" text-anchor="middle" font-size="17.0" fill="#4D4D4D">按路由表转发</text>
+<line x1="1209" y1="672" x2="1209" y2="722" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<rect x="1024" y="722" width="369" height="142" rx="6" fill="#F2F2F2" stroke="#999999" stroke-width="1.4"/>
+<text x="1209" y="785" text-anchor="middle" font-size="19.2" fill="#4D4D4D" font-weight="bold">Cdd_TxConfirmation</text>
+<text x="1209" y="810" text-anchor="middle" font-size="17.0" fill="#4D4D4D">本实现无动作</text>
+<polyline points="453,793 504,793 504,600 551,600" fill="none" stroke="#3F6F35" stroke-width="2.4" stroke-dasharray="7,4" marker-end="url(#arrow)"/>
+<text x="492" y="718" text-anchor="end" font-size="16.0" fill="#3F6F35" font-weight="bold">Tx 缓冲</text>
+<rect x="50" y="924" width="1411" height="100" rx="7" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+<text x="756" y="955" text-anchor="middle" font-size="19.2" fill="#8A6100" font-weight="bold">实现细节</text>
+<text x="756" y="979" text-anchor="middle" font-size="17.0" fill="#8A6100">TriggerTransmit 不校验 valid 标志——Header 到了就发最近一次收到的值（保证 Master 轮询永远有响应）；</text>
+<text x="756" y="1002" text-anchor="middle" font-size="17.0" fill="#8A6100">缓冲长度上限 CDD_MAX_PDU_LEN = 8（LIN 单帧 8 字节，无分段）。</text>
+</svg>

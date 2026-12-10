@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="560" viewBox="0 0 1080 560">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1080" height="560" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="540" y="34" text-anchor="middle" class="title">LIN 帧超时排障：三种现场对比（正常帧 / 响应超时 / 帧头超时）</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle">一帧分两段，责任分两段：帧头（Break+Sync+PID）永远由主节点发出，响应（Data+Checksum）由发布者（从机 LSM）接话</text>
+
+  <!-- Column Header Guide -->
+  <rect x="24" y="68" width="166" height="24" rx="6" ry="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="107" y="84" text-anchor="middle" class="small" style="font-weight:700; fill:#1F3A5F;">现场分类</text>
+
+  <rect x="200" y="68" width="538" height="24" rx="6" ry="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="469" y="84" text-anchor="middle" class="small" style="font-weight:700; fill:#1F3A5F;">LIN 总线时序流（主节点发帧头  →  从节点 LSM 接响应）</text>
+
+  <rect x="748" y="68" width="308" height="24" rx="6" ry="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="902" y="84" text-anchor="middle" class="small" style="font-weight:700; fill:#1F3A5F;">状态判定与责任归属</text>
+
+  <!-- ==================== ROW 1: NORMAL FRAME ==================== -->
+  <rect x="24" y="102" width="1032" height="114" rx="14" ry="14" fill="#F7FBF5" stroke="#5B9A4D" stroke-width="1.4"/>
+
+  <!-- Left Tag -->
+  <rect x="38" y="120" width="144" height="78" rx="10" ry="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+  <text x="110" y="145" text-anchor="middle" class="label-green">① 正常帧</text>
+  <text x="110" y="165" text-anchor="middle" class="small">主发帧头完整</text>
+  <text x="110" y="182" text-anchor="middle" class="small">从机按时接话</text>
+
+  <!-- Bus Sequence Row 1 -->
+  <text x="328" y="122" text-anchor="middle" class="label-blue" style="font-size:11px;">主节点 → 总线（帧头 Header）</text>
+  <rect x="202" y="130" width="82" height="40" rx="7" ry="7" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <text x="243" y="148" text-anchor="middle" class="label-blue" style="font-size:11px;">Break</text>
+  <text x="243" y="163" text-anchor="middle" class="small-muted">≥13 位显性</text>
+
+  <line x1="284" y1="150" x2="296" y2="150" stroke="#5A6B84" stroke-width="1.6"/>
+  <rect x="296" y="130" width="70" height="40" rx="7" ry="7" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <text x="331" y="148" text-anchor="middle" class="label-blue" style="font-size:11px;">Sync</text>
+  <text x="331" y="163" text-anchor="middle" class="small-muted">0x55</text>
+
+  <line x1="366" y1="150" x2="378" y2="150" stroke="#5A6B84" stroke-width="1.6"/>
+  <rect x="378" y="130" width="76" height="40" rx="7" ry="7" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <text x="416" y="148" text-anchor="middle" class="label-blue" style="font-size:11px;">PID</text>
+  <text x="416" y="163" text-anchor="middle" class="small-muted">0x11</text>
+
+  <!-- Arrow Header -> Response -->
+  <line x1="454" y1="150" x2="496" y2="150" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text x="475" y="142" text-anchor="middle" class="small-muted" style="font-size:9.5px;">帧头到达</text>
+
+  <!-- Slave Response -->
+  <text x="616" y="122" text-anchor="middle" class="label-green" style="font-size:11px;">从节点 (LSM) → 总线（响应 Response）</text>
+  <rect x="500" y="130" width="128" height="40" rx="7" ry="7" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+  <text x="564" y="148" text-anchor="middle" class="label-green" style="font-size:11px;">Data（4 / 8 字节）</text>
+  <text x="564" y="163" text-anchor="middle" class="small-muted">有效信号载荷</text>
+
+  <line x1="628" y1="150" x2="640" y2="150" stroke="#5A6B84" stroke-width="1.6"/>
+  <rect x="640" y="130" width="90" height="40" rx="7" ry="7" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+  <text x="685" y="148" text-anchor="middle" class="label-green" style="font-size:11px;">Checksum</text>
+  <text x="685" y="163" text-anchor="middle" class="small-muted">经典 / 增强校验</text>
+
+  <text x="468" y="198" text-anchor="middle" class="small-muted">响应空间 2~4 位合法开销 · 完整帧收齐，间隔 ≈ 理论帧长，正常切下一槽</text>
+
+  <!-- Right Verdict Box Row 1 -->
+  <rect x="752" y="118" width="290" height="82" rx="10" ry="10" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.4"/>
+  <text x="768" y="140" class="label-green">Lin_GetStatus：LIN_RX_OK</text>
+  <text x="768" y="160" class="small">• CANoe Trace：Header + Response 全齐</text>
+  <text x="768" y="179" class="small">• Com 层信号正常刷新，无超时置位</text>
+
+  <!-- ==================== ROW 2: RESPONSE TIMEOUT ==================== -->
+  <rect x="24" y="228" width="1032" height="122" rx="14" ry="14" fill="#FFFBF5" stroke="#E07B39" stroke-width="1.5"/>
+
+  <!-- Left Tag -->
+  <rect x="38" y="246" width="144" height="86" rx="10" ry="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+  <text x="110" y="270" text-anchor="middle" class="label-orange">② 响应超时</text>
+  <text x="110" y="290" text-anchor="middle" class="small" style="font-weight:700; fill:#B3541E;">（从机没接话）</text>
+  <text x="110" y="310" text-anchor="middle" class="small-muted">主节点视角判超时</text>
+
+  <!-- Bus Sequence Row 2 -->
+  <text x="328" y="248" text-anchor="middle" class="label-blue" style="font-size:11px;">主节点 → 总线（帧头完整发出）</text>
+  <rect x="202" y="256" width="82" height="40" rx="7" ry="7" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <text x="243" y="274" text-anchor="middle" class="label-blue" style="font-size:11px;">Break</text>
+  <text x="243" y="289" text-anchor="middle" class="small-muted">≥13 位显性</text>
+
+  <line x1="284" y1="276" x2="296" y2="276" stroke="#5A6B84" stroke-width="1.6"/>
+  <rect x="296" y="256" width="70" height="40" rx="7" ry="7" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <text x="331" y="274" text-anchor="middle" class="label-blue" style="font-size:11px;">Sync</text>
+  <text x="331" y="289" text-anchor="middle" class="small-muted">0x55</text>
+
+  <line x1="366" y1="276" x2="378" y2="276" stroke="#5A6B84" stroke-width="1.6"/>
+  <rect x="378" y="256" width="76" height="40" rx="7" ry="7" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <text x="416" y="274" text-anchor="middle" class="label-blue" style="font-size:11px;">PID</text>
+  <text x="416" y="289" text-anchor="middle" class="small-muted">0x11</text>
+
+  <line x1="454" y1="276" x2="496" y2="276" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <text x="475" y="268" text-anchor="middle" class="small-muted" style="font-size:9.5px;">帧头到达</text>
+
+  <!-- Missing Response Box -->
+  <text x="615" y="248" text-anchor="middle" class="label-orange" style="font-size:11px;">从节点 (LSM) ✗ 无响应 / 响应未完成</text>
+  <rect x="500" y="256" width="230" height="40" rx="7" ry="7" fill="#FCEAEA" stroke="#E07B39" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <text x="615" y="274" text-anchor="middle" class="label-red" style="font-size:11px;">✗ 总线隐性静默（无应答）</text>
+  <text x="615" y="289" text-anchor="middle" class="small-muted">等满响应超时 ≈ 1.4 × T_Response_nominal</text>
+
+  <!-- Measurement bar below missing response -->
+  <line x1="504" y1="312" x2="726" y2="312" stroke="#E07B39" stroke-width="1.4" marker-start="url(#arr-orange)" marker-end="url(#arr-orange)"/>
+  <text x="468" y="334" text-anchor="middle" class="small" style="font-weight:700; fill:#B3541E;">算例：19.2 kbps · 8B 帧响应超时 ≈ 6.6 ms（等满超时本槽作废，按时切下一槽）</text>
+
+  <!-- Right Verdict Box Row 2 -->
+  <rect x="752" y="242" width="290" height="94" rx="10" ry="10" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.5"/>
+  <text x="768" y="262" class="label-orange">主节点判：LIN_RX_NO_RESPONSE</text>
+  <text x="768" y="281" class="small">• 责任在<tspan style="font-weight:700; fill:#B3541E;">从机 / 发布者</tspan>（别错查主节点！）</text>
+  <text x="768" y="299" class="small">• 排查序：供电/初始化 → 睡眠唤醒 → PID</text>
+  <text x="768" y="317" class="small">• 高负载偶发：查从机 ISR 延迟与槽余量</text>
+
+  <!-- ==================== ROW 3: HEADER TIMEOUT ==================== -->
+  <rect x="24" y="362" width="1032" height="114" rx="14" ry="14" fill="#FFF7F7" stroke="#D9534F" stroke-width="1.5"/>
+
+  <!-- Left Tag -->
+  <rect x="38" y="380" width="144" height="78" rx="10" ry="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.5"/>
+  <text x="110" y="403" text-anchor="middle" class="label-red">③ 帧头超时</text>
+  <text x="110" y="423" text-anchor="middle" class="small" style="font-weight:700; fill:#A12F2B;">（主没把话头说完）</text>
+  <text x="110" y="443" text-anchor="middle" class="small-muted">从机视角判超时</text>
+
+  <!-- Bus Sequence Row 3 -->
+  <text x="384" y="382" text-anchor="middle" class="label-red" style="font-size:11px;">主节点发出 Break 后中断 / 总线被干扰</text>
+  <rect x="202" y="390" width="104" height="40" rx="7" ry="7" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <text x="254" y="408" text-anchor="middle" class="label-blue" style="font-size:11px;">Break + 分隔符</text>
+  <text x="254" y="423" text-anchor="middle" class="small-muted">≥13 位 + ≥1 位</text>
+
+  <line x1="306" y1="410" x2="338" y2="410" stroke="#D9534F" stroke-width="1.8" marker-end="url(#arr-red)"/>
+
+  <rect x="342" y="390" width="234" height="40" rx="7" ry="7" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <text x="459" y="408" text-anchor="middle" class="label-red" style="font-size:11px;">✗ Sync / PID 未按时出现</text>
+  <text x="459" y="423" text-anchor="middle" class="small-muted">帧头残缺或字节间隔超限</text>
+
+  <line x1="576" y1="410" x2="604" y2="410" stroke="#D9534F" stroke-width="1.8" marker-end="url(#arr-red)"/>
+
+  <rect x="608" y="390" width="122" height="40" rx="7" ry="7" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+  <text x="669" y="408" text-anchor="middle" class="label-yellow" style="font-size:11px;">从机放弃本帧</text>
+  <text x="669" y="423" text-anchor="middle" class="small-muted">置 response_error</text>
+
+  <text x="468" y="458" text-anchor="middle" class="small-muted">从机等 Sync/PID 超时立即置位 LDF response_error 信号，供主节点对读取证</text>
+
+  <!-- Right Verdict Box Row 3 -->
+  <rect x="752" y="378" width="290" height="82" rx="10" ry="10" fill="#FFFFFF" stroke="#D9534F" stroke-width="1.5"/>
+  <text x="768" y="399" class="label-red">主侧：LIN_TX_HEADER_ERROR</text>
+  <text x="768" y="418" class="small">• 责任在<tspan style="font-weight:700; fill:#A12F2B;">主节点驱动 / 总线物理干扰</tspan></text>
+  <text x="768" y="438" class="small">• 联查主侧状态码 + 从机 response_error</text>
+
+  <!-- Bottom Triage Strip -->
+  <rect x="24" y="490" width="1032" height="52" rx="10" ry="10" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.3"/>
+  <text x="540" y="511" text-anchor="middle" class="small" style="font-weight:700; fill:#1F3A5F;">CANoe 排障黄金步骤：① 先搜 Trace 有无帧头（无帧头 = 调度表未含该帧，非超时） → ② 有帧头无响应查从机，帧头残缺查主节点</text>
+  <text x="540" y="530" text-anchor="middle" class="small-muted">两层分工：LinIf 管帧级超时（Lin_GetStatus 枚举，校验错统一归 LIN_RX_ERROR）· Com 管信号级超时（ComFirstTimeout/ComTimeout 触发替代值）</text>
+</svg>

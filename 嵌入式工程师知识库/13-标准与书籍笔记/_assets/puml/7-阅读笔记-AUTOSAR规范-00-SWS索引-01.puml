@@ -1,0 +1,33 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title AUTOSAR 规范版图：三平台 × 七类核心文档
+
+top to bottom direction
+
+package "三大平台体系" {
+  rectangle "Foundation\n跨平台公共基础" as FD <<blue>>
+  rectangle "Classic Platform (CP)\n传统 ECU，本库主战场" as CP <<green>>
+  rectangle "Adaptive Platform (AP)\n高性能计算 / POSIX" as AP <<purple>>
+  FD -right- CP
+  CP -right- AP
+}
+
+package "文档类别（官方核心分类）" {
+  rectangle "RS / SRS 需求规范\n模块为什么存在" as T1 <<blue>>
+  rectangle "SWS / ASWS 软件规范\nAPI/行为/配置/时序（日常 90%）" as T2 <<green>>
+  rectangle "TPS 模板规范\nARXML 元模型" as T3 <<orange>>
+  rectangle "TR 技术报告\n方法论/示例/迁移" as T4 <<purple>>
+  rectangle "EXP 解释性文档\n分层架构总图等" as T5 <<blue>>
+  rectangle "PRS 协议规范\nSOME/IP、DoIP 等协议" as T6 <<orange>>
+  rectangle "MOD / MMOD 模型工件\n元模型与标准蓝图" as T7 <<yellow>>
+
+  T1 -[hidden]right- T2
+  T2 -[hidden]right- T3
+  T3 -[hidden]right- T4
+  T1 -[hidden]down- T5
+  T5 -[hidden]right- T6
+  T6 -[hidden]right- T7
+}
+
+CP -[hidden]down- T2
+@enduml

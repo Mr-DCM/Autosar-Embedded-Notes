@@ -1,0 +1,17 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 案例2：流控帧 FC 延迟或漏收导致发送方 N_Bs 超时
+autonumber
+
+participant "诊断仪 / 网关 (接收多帧响应)" as T
+participant "ECU Dcm / CanTp (发送多帧响应)" as E
+
+T -> E : 31 01 FF 00 (例程控制)
+E --> T : 7F 31 78 (ResponsePending)
+note over E : Dcm 完成计算生成 12 字节响应\nCanTp 发 FF 并启动 N_Bs 定时器等 FC
+E --> T : FF [10 0C] ... (12 字节响应)
+note over T : 接收方须在 N_Br 内发出 FC\n(若对端阻塞或 ECU RxIndication 阻塞未收)
+T -x E : FC 帧迟到 / 被 RxIndication 重活阻塞
+E -> E : ECU 侧 N_Bs 超时到期\nCanTp 中止发送，Dcm 响应缓冲悬挂
+T -> T : 诊断仪等不到 CF\n直到 P2* 超时报错
+@enduml

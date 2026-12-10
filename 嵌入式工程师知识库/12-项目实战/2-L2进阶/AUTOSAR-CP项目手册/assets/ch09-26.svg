@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1596" height="966" viewBox="0 0 1596 966" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444444"/></marker></defs>
+<rect x="0" y="0" width="1596" height="966" fill="#FFFFFF"/>
+<text x="670" y="33" text-anchor="middle" font-size="25.5" fill="#1F3A5F" font-weight="bold">DAQ 生产/消费双路径总览</text>
+<text x="670" y="65" text-anchor="middle" font-size="19.2" fill="#666666">停等式发送：同一时刻只有一帧在途；确认到达且队列非空立即再发一条</text>
+<text x="168" y="109" text-anchor="start" font-size="19.2" fill="#2F4B6E" font-weight="bold">生产：入队（1ms 任务）</text>
+<rect x="168" y="134" width="537" height="70" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="436" y="161" text-anchor="middle" font-size="19.2" fill="#2F4B6E" font-weight="bold">XCPAppl_1ms（1ms 任务）</text>
+<text x="436" y="186" text-anchor="middle" font-size="17.0" fill="#2F4B6E"> </text>
+<rect x="168" y="243" width="537" height="70" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="436" y="270" text-anchor="middle" font-size="19.2" fill="#2F4B6E" font-weight="bold">Xcp_Event(1ms 通道)</text>
+<text x="436" y="295" text-anchor="middle" font-size="17.0" fill="#2F4B6E"> </text>
+<rect x="168" y="352" width="537" height="115" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="436" y="391" text-anchor="middle" font-size="19.2" fill="#2F4B6E" font-weight="bold">Xcp_Hlp_EventDaqEx</text>
+<text x="436" y="415" text-anchor="middle" font-size="17.0" fill="#2F4B6E">逐 ODT 组装 DTO / 写入 SendQueue</text>
+<text x="436" y="438" text-anchor="middle" font-size="17.0" fill="#2F4B6E">队列满 → 置过载标志 + 丢弃剩余 ODT</text>
+<line x1="436" y1="204" x2="436" y2="243" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<line x1="436" y1="314" x2="436" y2="352" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<text x="890" y="109" text-anchor="start" font-size="19.2" fill="#3F6F35" font-weight="bold">消费：出队（两条路径）</text>
+<rect x="890" y="134" width="537" height="159" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="1159" y="183" text-anchor="middle" font-size="19.2" fill="#3F6F35" font-weight="bold">① 任务路径（每 1ms）</text>
+<text x="1159" y="207" text-anchor="middle" font-size="17.0" fill="#3F6F35">CanXcp_MainFunction → Xcp_TlMainFunction</text>
+<text x="1159" y="230" text-anchor="middle" font-size="17.0" fill="#3F6F35">→ Xcp_Hlp_SendDtoFromQueue</text>
+<text x="1159" y="253" text-anchor="middle" font-size="17.0" fill="#3F6F35">→ CanXcp_Send → CanIf_Transmit</text>
+<rect x="890" y="361" width="537" height="159" rx="6" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+<text x="1159" y="410" text-anchor="middle" font-size="19.2" fill="#5B3E96" font-weight="bold">② ISR 路径（TX 确认中断）</text>
+<text x="1159" y="434" text-anchor="middle" font-size="17.0" fill="#5B3E96">CAN TX 确认 → Xcp_CanIfTxConfirmation</text>
+<text x="1159" y="457" text-anchor="middle" font-size="17.0" fill="#5B3E96">→ Xcp_TlTxConfirmation</text>
+<text x="1159" y="480" text-anchor="middle" font-size="17.0" fill="#5B3E96">清 XCP_SEND_PENDING；队列非空 → 再发 1 条</text>
+<line x1="1159" y1="294" x2="1159" y2="361" fill="none" stroke="#444444" stroke-width="2.4" stroke-dasharray="7,4" marker-end="url(#arrow)"/>
+<polyline points="705,420 756,420 756,210 890,210" fill="none" stroke="#2F4B6E" stroke-width="2.4" marker-end="url(#arrow)"/>
+<text x="806" y="193" text-anchor="middle" font-size="17.0" fill="#2F4B6E" font-weight="bold">SendQueue</text>
+<rect x="50" y="588" width="1411" height="92" rx="7" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+<text x="756" y="626" text-anchor="middle" font-size="19.2" fill="#8A6100" font-weight="bold">设计要点</text>
+<text x="756" y="650" text-anchor="middle" font-size="17.0" fill="#8A6100">发送优先级（高到低）：CRM 请求 &gt; 异步事件 EVT &gt; 块上传 &gt; DAQ 数据。停等式发送保证不丢帧，但吞吐上限 ≈ 1/(帧总线时间 + 确认周转时间)。</text>
+<rect x="50" y="722" width="1411" height="84" rx="7" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.4"/>
+<text x="756" y="756" text-anchor="middle" font-size="19.2" fill="#A12F2B" font-weight="bold">ISR 路径的副作用</text>
+<text x="756" y="780" text-anchor="middle" font-size="17.0" fill="#A12F2B">队列非空 + 确认到达 = 立即再发一条（设计行为非 bug）——但会把时序错配放大成"成对双帧"，把确认延迟转化为吞吐下降。</text>
+</svg>

@@ -1,0 +1,25 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title HardFault 定位决策（升级路径与三步取证）
+
+start
+:进入 HardFault;
+:依 EXC_RETURN[2] 选 MSP/PSP 取栈帧 PC / LR / xPSR;
+if (HFSR.FORCED = 1?) then (是，分错误升级)
+  :读 CFSR 定位到\nMemManage / BusFault / UsageFault;
+  :校验 MMARVALID / BFARVALID 后读地址;
+else (否)
+  :向量表 / 取指级错误\n（查 VECTTBL 与向量表合法性）;
+endif
+:PC → map / addr2line 反查源码行;
+if (错误地址离谱?) then (是)
+  :野指针 / 未初始化指针方向;
+else (否)
+  if (地址合法但访问失败?) then (是)
+    :外设时钟未开 / MPU 禁区方向;
+  else (否)
+    :非对齐 / 未定义指令 / 除零方向;
+  endif
+endif
+stop
+@enduml

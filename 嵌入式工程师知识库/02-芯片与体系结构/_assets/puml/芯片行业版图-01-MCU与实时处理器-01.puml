@@ -1,0 +1,14 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 车规 MCU 五大阵营：功能域 × 架构路线
+
+package "非 ARM / 独立架构阵营" {
+  rectangle "英飞凌 Infineon\nAURIX TC3xx / TC4xx\nTriCore 自研内核\n动力/底盘/车身 高安阵地" as IFX <<purple>>
+  rectangle "瑞萨 Renesas\nRH850 F1x/P1x/G3x\nV850E2M 自研内核\n车身/底盘 日系存量最大" as RNS <<purple>>
+  rectangle "意法 ST\nSPC56/58 (Power Arch)\nStellar 新平台 (R52)\n动力/车身 欧系存量" as ST <<purple>>
+}
+package "ARM 授权阵营" {
+  rectangle "恩智浦 NXP\nS32K1/K3 (Cortex-M)\nS32G (网关域控 A53+M7)\n车身/网关/三电 长尾最广" as NXP <<blue>>
+  rectangle "德州仪器 TI\nAM263x (Cortex-R5F)\nHercules TMS570 / C2000\n三电/工业跨界" as TI <<green>>
+}
+@enduml

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="440" viewBox="0 0 1100 440">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+      .pill { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; font-weight: 700; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1100" height="440" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="550" y="34" text-anchor="middle" class="title">DaVinci Configurator Pro：ARXML 进 → BSW 代码出</text>
+  <text x="550" y="54" text-anchor="middle" class="subtitle">严格遵循“编辑 → 校验闭环 → 模板生成 → 下游构建”四段流水线，工程文件 .dpa 统一维护路径与依赖</text>
+
+  <!-- Main Workspace Frame -->
+  <rect x="24" y="74" width="1052" height="270" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- Stage 1: Input ARXML -->
+  <rect x="40" y="114" width="136" height="140" rx="11" ry="11" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <text x="108" y="148" text-anchor="middle" class="label-blue">① ECU 配置</text>
+  <text x="108" y="172" text-anchor="middle" class="body">.arxml 多文件</text>
+  <text x="108" y="196" text-anchor="middle" class="muted">DBC / System /</text>
+  <text x="108" y="214" text-anchor="middle" class="muted">SWC 描述输入</text>
+
+  <line x1="176" y1="184" x2="202" y2="184" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- Stage 2: Configurator Editor -->
+  <rect x="206" y="114" width="156" height="140" rx="11" ry="11" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <text x="284" y="146" text-anchor="middle" class="label-purple">② Configurator</text>
+  <text x="284" y="168" text-anchor="middle" class="body" style="font-weight:700;">图形化编辑器</text>
+  <text x="284" y="194" text-anchor="middle" class="body">按 Schema 约束</text>
+  <text x="284" y="214" text-anchor="middle" class="body">逐模块填配参数</text>
+
+  <!-- Arrow 2 -> 3 with top label -->
+  <line x1="362" y1="184" x2="438" y2="184" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text x="400" y="170" text-anchor="middle" class="pill" fill="#5B3E96">点 Generate</text>
+  <text x="400" y="202" text-anchor="middle" class="muted">先校验</text>
+
+  <!-- Stage 3: Validation -->
+  <rect x="446" y="114" width="160" height="140" rx="11" ry="11" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="526" y="146" text-anchor="middle" class="label-yellow">③ 校验器</text>
+  <text x="526" y="168" text-anchor="middle" class="body" style="font-weight:700;">Validation 闸口</text>
+  <text x="526" y="194" text-anchor="middle" class="body">参数合法性校验</text>
+  <text x="526" y="214" text-anchor="middle" class="body">跨模块一致性检查</text>
+
+  <!-- Feedback Loop: Validation -> Editor (Bottom, 0 Crossings) -->
+  <path d="M 526 254 L 526 304 L 284 304 L 284 262" fill="none" stroke="#D9534F" stroke-width="1.8" stroke-dasharray="6,3" marker-end="url(#arr-red)"/>
+  <rect x="312" y="292" width="186" height="24" rx="12" ry="12" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.2"/>
+  <text x="405" y="308" text-anchor="middle" class="label-red">报错回填定位（双击跳参数）</text>
+
+  <!-- Arrow 3 -> 4 with top label -->
+  <line x1="606" y1="184" x2="664" y2="184" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text x="635" y="170" text-anchor="middle" class="pill" fill="#3F6F35">校验通过</text>
+  <text x="635" y="202" text-anchor="middle" class="muted">才放行</text>
+
+  <!-- Stage 4: Generator -->
+  <rect x="672" y="114" width="144" height="140" rx="11" ry="11" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="744" y="146" text-anchor="middle" class="label-green">④ Generator</text>
+  <text x="744" y="172" text-anchor="middle" class="body">各模块生成器</text>
+  <text x="744" y="194" text-anchor="middle" class="body">按模板批量</text>
+  <text x="744" y="214" text-anchor="middle" class="body">产出静态配置代码</text>
+
+  <line x1="816" y1="184" x2="842" y2="184" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- Stage 5: Generated Artifacts -->
+  <rect x="850" y="102" width="210" height="164" rx="11" ry="11" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="955" y="128" text-anchor="middle" class="label-orange">⑤ 生成产物（.dpa 管理）</text>
+  <text x="866" y="155" class="body">· BSW Cfg.c / .h 配置源码</text>
+  <text x="866" y="177" class="body">· OS 调度骨架与 RTE 胶水</text>
+  <text x="866" y="199" class="body">· Com_Cfg / MemMap_Cfg</text>
+  <rect x="864" y="216" width="182" height="36" rx="8" ry="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="955" y="238" text-anchor="middle" class="label-blue" style="font-size:11.5px;">→ 下游编译器 / 构建系统消费</text>
+
+  <!-- Bottom Engineering Note Bar -->
+  <rect x="24" y="362" width="1052" height="58" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+  <text x="550" y="386" text-anchor="middle" class="label-blue">工程文件 .dpa（DaVinci Project Assistant）记录全部 ARXML 路径、模块启用状态与代码生成输出目录</text>
+  <text x="550" y="406" text-anchor="middle" class="body">配合 DaVinci Developer（SWC 软件组件建模）构成完整 AUTOSAR 配置闭环，严禁手工直接修改生成产物目录内的 Cfg 文件</text>
+</svg>

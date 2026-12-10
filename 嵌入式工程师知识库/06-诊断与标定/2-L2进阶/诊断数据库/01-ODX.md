@@ -7,30 +7,15 @@
 
 导读篇说过：诊断仪要认识你的 ECU，得有一本"电话簿"——DID 表、服务表、会话权限、刷写流程都登记在册。这本电话簿在工程上要**跨公司、跨工具流转**（OEM 定义 → 供应商实现 → 产线/售后工具消费），各家用私有格式就会对不上，于是 ISO 22901 定义了 ODX（Open Diagnostic data eXchange）统一格式。
 
-```plantuml
-@startuml
-title ODX 在诊断开发链路中的流转
-skinparam defaultFontName "Microsoft YaHei"
-rectangle "OEM 诊断规范\n(CANdela/ODX 编辑器)" as OEM
-rectangle "ODX 数据库\n(V/D/F 系列文件)" as ODX
-rectangle "供应商 ECU 实现\n(Dcm 配置对照)" as SUP
-rectangle "诊断仪/产线工具\n(CANdela/ODIS/自研)" as TOOL
-rectangle "仿真测试\n(CANoe.DiVa 等)" as TEST
-
-OEM --> ODX : 定义并发布
-ODX --> SUP : 服务/DID/会话依据
-ODX --> TOOL : 导入后"认识 ECU"
-ODX --> TEST : 生成测试用例
-@enduml
-```
+![ODX 在诊断开发链路中的流转](../../_assets/svg/诊断数据库-01-ODX-01.svg)
 
 一句话分工：**ODX 描述"这个 ECU 说什么诊断话"，Dcm 实现"ECU 怎么说这些话"，诊断仪靠 ODX 听懂这些话。**
 
 ## 详解
 
-### P 系列文件分类
+### 五类核心文件分类（打包归档为 `.pdx`）
 
-ODX 标准内部按"车辆 → 连接 → ECU 数据 → 闪刷 → 复用库"分层，各是一类文件（业内常称 P 系列）：
+ODX 标准内部按"车辆 → 连接 → ECU 数据 → 闪刷 → 复用库"分成五类文件（注意没有所谓“P 系列”，完整打包交付容器叫 **PDX**）：
 
 | 文件 | 描述对象 | 里面装什么 | 工程上谁维护 |
 |---|---|---|---|
@@ -53,7 +38,7 @@ ODX 标准内部按"车辆 → 连接 → ECU 数据 → 闪刷 → 复用库"�
 | PARAM | 报文里的一个字段（物理值/编码值/长度），DID 挂在这里 |
 | DATA-OBJECT-PROP（DOP） | 字段的数据对象属性：类型 + 换算（COMPU-METHOD）+ 单位 + 限值 |
 | STATE-CHART / STATE | 会话与安全状态的机器（默认/扩展/编程、锁定等级） |
-| DIAG-DID | 不是独立容器——作为 PARAM 的语义注记出现，标明这个字段对应哪个 DID |
+| TABLE / TABLE-ROW（与 CODED-CONST PARAM） | ODX Schema 中不设名为 `DIAG-DID` 的独立元素——DID 编号与数据项通过 `CODED-CONST` / `TABLE-ROW` 挂进报文的 `PARAM` 列表 |
 
 看出门道没有：ODX 的 PARAM+DOP 结构，和 A2L 的 MEASUREMENT+COMPU_METHOD 结构是同一个思想——**报文字段/变量 = 位置 + 类型 + 换算 + 单位**，两套生态各自实现了一遍。
 
@@ -95,7 +80,7 @@ A：V（车辆拓扑）、C（通信连接参数）、D（ECU 诊断数据：服
 A：描述对象不同——DBC 描述周期通讯报文信号，A2L 描述 ECU 内部测量标定变量（配 XCP），ODX 描述诊断问答接口（配 UDS：服务、DID、刷写流程）。三者是三条语言线各自的字典。
 
 **Q4：ODX 里 DID 在哪定义？**
-A：不是独立容器——DID 作为 PARAM（报文字段）的语义属性出现，字段的数据属性由 DOP（类型+换算+单位）描述，挂进 REQUEST/RESPONSE 的字节布局里。
+A：ISO 22901-1 不设独立的 `DIAG-DID` 元素——DID 号与数据字段在 `REQUEST`/`RESPONSE` 中通过 `CODED-CONST` 或 `TABLE`/`TABLE-ROW` 类型的 `PARAM` 定义，并由 `DOP`（类型+换算+单位）描述其编码属性。
 
 ## 延伸
 
@@ -106,4 +91,4 @@ A：不是独立容器——DID 作为 PARAM（报文字段）的语义属性出
 
 ---
 
-维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图用 PlantUML 内嵌正文，规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。
+维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图统一以静态 SVG 存于本区 `_assets/svg/`（PlantUML 源码存 `_assets/puml/`），规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。

@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="470" viewBox="0 0 1060 470">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1060" height="470" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="530" y="34" text-anchor="middle" class="title">高边驱动（High-Side）vs 低边驱动（Low-Side）拓扑与断电安全对比</text>
+  <text x="530" y="54" text-anchor="middle" class="subtitle">开关位于负载的电源侧还是接地侧，决定了断开后负载是否带电、能否切断对地短路以及诊断方式</text>
+
+  <!-- Left Panel: High-Side Drive -->
+  <rect x="24" y="72" width="496" height="320" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="86" width="290" height="24" rx="12" ry="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="185" y="102" text-anchor="middle" class="label-green">① 高边驱动（开关在电源侧 · 断开安全）</text>
+
+  <rect x="40" y="118" width="464" height="260" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- +12V Supply -->
+  <rect x="122" y="130" width="96" height="24" rx="6" ry="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+  <text x="170" y="146" text-anchor="middle" class="label-orange">+12V (KL30)</text>
+  <line x1="170" y1="154" x2="170" y2="178" stroke="#E07B39" stroke-width="2.4"/>
+
+  <!-- High-Side Switch (OPEN) -->
+  <rect x="112" y="178" width="116" height="42" rx="8" ry="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="170" y="196" text-anchor="middle" class="label-green">高边开关（断开）</text>
+  <text x="170" y="212" text-anchor="middle" class="small-muted" style="font-size:10px;">PMOS / NMOS+泵</text>
+
+  <!-- De-energized wire (0 V) -->
+  <line x1="170" y1="220" x2="170" y2="256" stroke="#5B9A4D" stroke-width="2.2" stroke-dasharray="4,2"/>
+  <circle cx="170" cy="238" r="3.6" fill="#5B9A4D"/>
+
+  <!-- Load -->
+  <rect x="116" y="256" width="108" height="44" rx="8" ry="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="170" y="275" text-anchor="middle" class="label-blue">负载（车灯/泵）</text>
+  <text x="170" y="291" text-anchor="middle" class="label-green" style="font-size:10px;">两端均为 0 V ✓</text>
+
+  <!-- Load to GND -->
+  <line x1="170" y1="300" x2="170" y2="332" stroke="#5A6B84" stroke-width="2.2"/>
+  <line x1="154" y1="332" x2="186" y2="332" stroke="#5A6B84" stroke-width="2.2"/>
+  <line x1="159" y1="338" x2="181" y2="338" stroke="#5A6B84" stroke-width="1.7"/>
+  <line x1="164" y1="344" x2="176" y2="344" stroke="#5A6B84" stroke-width="1.4"/>
+  <text x="200" y="342" text-anchor="start" class="small-muted" style="font-size:10px;">GND (车身搭铁)</text>
+
+  <!-- Right-side annotations inside Left Panel -->
+  <rect x="262" y="150" width="228" height="90" rx="8" ry="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.3"/>
+  <text x="376" y="170" text-anchor="middle" class="label-green">断开后：完全断电安全</text>
+  <text x="276" y="190" class="small">• 负载不与 +12 V 相连，对地 0 V</text>
+  <text x="276" y="208" class="small">• 线束对地短路时开关可切断保护</text>
+  <text x="276" y="226" class="small">• 适配外壳直接车身搭铁的负载</text>
+  <line x1="262" y1="238" x2="178" y2="238" stroke="#5B9A4D" stroke-width="1.6" marker-end="url(#arr-green)"/>
+
+  <rect x="262" y="254" width="228" height="68" rx="8" ry="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="376" y="274" text-anchor="middle" class="label-blue">典型应用与优势</text>
+  <text x="276" y="294" class="small">• BCM 车灯、座椅加热、燃油泵、喇叭</text>
+  <text x="276" y="311" class="small">• 易做智能高边开关（过流/开路诊断）</text>
+
+  <!-- Right Panel: Low-Side Drive -->
+  <rect x="540" y="72" width="496" height="320" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="556" y="86" width="320" height="24" rx="12" ry="12" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.2"/>
+  <text x="716" y="102" text-anchor="middle" class="label-red">② 低边驱动（开关在地侧 · 断开仍带电！）</text>
+
+  <rect x="556" y="118" width="464" height="260" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- +12V Supply -->
+  <rect x="638" y="130" width="96" height="24" rx="6" ry="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+  <text x="686" y="146" text-anchor="middle" class="label-orange">+12V (KL30)</text>
+  <line x1="686" y1="154" x2="686" y2="178" stroke="#D9534F" stroke-width="2.6"/>
+
+  <!-- Load (STILL ENERGIZED AT +12V!) -->
+  <rect x="632" y="178" width="108" height="44" rx="8" ry="8" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.6"/>
+  <text x="686" y="197" text-anchor="middle" class="label-red">负载（仍连+12V）</text>
+  <text x="686" y="213" text-anchor="middle" class="small-muted" style="font-size:10px;">对地悬空但带 12 V!</text>
+
+  <!-- Energized wire between Load and Switch -->
+  <line x1="686" y1="222" x2="686" y2="256" stroke="#D9534F" stroke-width="2.6"/>
+  <circle cx="686" cy="238" r="4" fill="#D9534F"/>
+
+  <!-- Low-Side Switch (OPEN) -->
+  <rect x="628" y="256" width="116" height="44" rx="8" ry="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="686" y="275" text-anchor="middle" class="label-yellow">低边开关（断开）</text>
+  <text x="686" y="291" text-anchor="middle" class="small-muted" style="font-size:10px;">NMOS / NPN 最简单</text>
+
+  <!-- Switch to GND -->
+  <line x1="686" y1="300" x2="686" y2="332" stroke="#5A6B84" stroke-width="2.2"/>
+  <line x1="670" y1="332" x2="702" y2="332" stroke="#5A6B84" stroke-width="2.2"/>
+  <line x1="675" y1="338" x2="697" y2="338" stroke="#5A6B84" stroke-width="1.7"/>
+  <line x1="680" y1="344" x2="692" y2="344" stroke="#5A6B84" stroke-width="1.4"/>
+  <text x="716" y="342" text-anchor="start" class="small-muted" style="font-size:10px;">GND</text>
+
+  <!-- Right-side danger callout inside Right Panel -->
+  <rect x="774" y="150" width="232" height="106" rx="8" ry="8" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.4"/>
+  <text x="890" y="170" text-anchor="middle" class="label-red">工程安全陷阱：关断 ≠ 无电</text>
+  <text x="786" y="190" class="small">• 万用表测下端对地读到 ≈12 V</text>
+  <text x="786" y="206" class="small-muted" style="font-size:10px;">  (经负载内阻串通电源，易误判未断)</text>
+  <text x="786" y="224" class="small">• 下端线束碰车身地 → 立即导通!</text>
+  <text x="786" y="242" class="small">• 保护不了开关上游的对地短路</text>
+  <line x1="774" y1="238" x2="694" y2="238" stroke="#D9534F" stroke-width="1.8" marker-end="url(#arr-red)"/>
+
+  <rect x="774" y="268" width="232" height="62" rx="8" ry="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
+  <text x="890" y="287" text-anchor="middle" class="label-yellow">典型适用场景</text>
+  <text x="786" y="305" class="small">• 成本敏感小电流 LED / 继电器线圈</text>
+  <text x="786" y="321" class="small">• 电机 H 桥下管 / 喷油嘴低边驱动</text>
+
+  <!-- Bottom Summary Bar -->
+  <rect x="24" y="406" width="1012" height="48" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.3"/>
+  <text x="530" y="427" text-anchor="middle" class="label-blue">选型口诀：车外线束易碰地、用户可触及或外壳搭铁 → 必选高边；板内低成本小负载或半桥下管 → 可选低边</text>
+  <text x="530" y="445" text-anchor="middle" class="small">维修铁律：排查低边驱动负载是否通断须测“开关两端压差”或回路电流；带电拆装前必须断高边或拔除熔丝</text>
+</svg>

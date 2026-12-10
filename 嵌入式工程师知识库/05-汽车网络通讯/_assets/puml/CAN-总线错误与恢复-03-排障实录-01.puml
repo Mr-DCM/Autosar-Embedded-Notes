@@ -1,0 +1,20 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 现场还原：收发器 TXD 卡显性 vs 控制器反复 BusOff
+autonumber
+
+participant "A 控制器\n(M_CAN)" as AC
+participant "A 收发器\n(TXD 卡低)" as AT
+participant "CAN 总线" as BUS
+participant "其他节点\n(B / C / D)" as OTH
+
+AC -> AT : 正常发送请求
+AT -> BUS : TXD 卡低 → 总线被拉成持续显性
+BUS -> OTH : 隐性位被淹没 (Stuff / CRC 错误风暴)
+OTH --> BUS : 发送主动错误帧 (REC +1 缓涨)
+AC -> AC : 回读不符 (Bit Error) / 无 ACK\nTEC +8 → 快速达 256 进 BusOff
+note over AC : BusOff 后控制器静默脱网\n但故障收发器仍把总线拖在显性
+== CanSM 恢复（BorTimeL1/L2 到期） ==
+AC -> AT : CanSM 切回 STARTED
+AT -> BUS : TXD 仍卡低（或超时保护循环释放再拉低）\n→ 恢复失败 / 立即再次 BusOff
+@enduml

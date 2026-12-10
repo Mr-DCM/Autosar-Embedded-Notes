@@ -1,0 +1,14 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title trap 两级分发：Class 决定向量，TIN 决定细节
+
+start
+:出错指令触发 trap;
+:硬件保存 Upper Context（PCXI → CSA）;
+:按 Trap Class (0~7) 查 BTV 表取向量;
+:跳转对应 trap 入口（OS 注册的处理函数）;
+:处理函数第一时间读 D15 得到 TIN;
+:读取现场（出错 PC / 访问地址 / PSW）;
+:记录 → 上报 → 复位或自恢复;
+stop
+@enduml

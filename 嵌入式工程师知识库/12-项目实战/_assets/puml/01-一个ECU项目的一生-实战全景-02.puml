@@ -1,0 +1,18 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 一条“问题单”的一生：从发现到闭环
+
+start
+:发现异常（台架 / 整车 / 自动化测试）;
+:提单：现象 + 复现步骤 + DTC / 日志;
+:定位：代码走查 / TRACE32 / CANoe 回放;
+if (软件问题？) then (是)
+  :修复代码 / 配置并走同行评审;
+else (否)
+  :转硬件 / 系统 / 需求方协查;
+endif
+:出新包（打 tag，注明关联单号）;
+:台架 / 整车回归验证;
+:关单：留档根因与预防措施;
+stop
+@enduml

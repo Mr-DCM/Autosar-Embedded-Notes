@@ -5,28 +5,9 @@
 
 ## 1. 核心概念：NXP 文档与软件包体系
 
-NXP 与英飞凌最大的差异有两点：**文档侧**——S32K 用一本厚厚的 Reference Manual（RM）覆盖全部外设（而非分册），配上独立的 Data Sheet 与 Errata；**软件侧**——S32K 生态是"S32DS（IDE）+ RTD（Real-Time Drivers 驱动包）+ MCAL（AUTOSAR 驱动，经 EB tresos 生成）"三层结构，软件包之间的版本匹配关系是新手第一大坑。
+NXP 与英飞凌的差异有两点：**文档侧**——S32K 用一本厚厚的 Reference Manual（RM）覆盖核、系统与全部外设，配上独立的 Data Sheet 与 Errata（对照英飞凌 AURIX TC3xx 采用 `UM Part 1（核与系统）+ Part 2（全外设合订本）+ 型号 Appendix` 三件套）；**软件侧**——S32K 生态是"S32DS（IDE）+ RTD（Real-Time Drivers 驱动包）+ MCAL（AUTOSAR 驱动，经 EB tresos 生成）"三层结构，软件包之间的版本匹配关系是新手第一大坑。
 
-```plantuml
-@startuml
-title S32K 软件包生态：IDE/驱动包/MCAL 的三层关系
-skinparam defaultFontName "Microsoft YaHei"
-skinparam backgroundColor #FEFEFE
-skinparam defaultFontSize 13
-left to right direction
-package "S32K 软件生态（nxp.com 下载）" {
-  [S32 Design Studio\n(S32DS, 免费 IDE\n集成编译/调试/SDK 导入)]
-  [RTD 驱动包\nReal-Time Drivers\n裸机/SDK 风格驱动]
-  [AUTOSAR MCAL 包\n(RTD AUTOSAR 版\n需 EB tresos 配置生成)]
-  [Development Package\n板级示例/驱动整合包\n(S32K1 系列)]
-}
-[S32DS] --> [RTD 驱动包] : IDE 内下载/集成
-[S32DS] --> [Development Package] : 工程创建向导
-[EB tresos] --> [AUTOSAR MCAL 包] : 配置+生成
-[RTD 驱动包] ..> [AUTOSAR MCAL 包] : 同源不同封装
-[EB tresos] as [EB tresos]
-@enduml
-```
+![S32K 软件包生态：IDE / 驱动包 / MCAL 的三层关系](../_assets/svg/官方文档-02-NXP-01.svg)
 
 注意：`[EB tresos]` 是 Elektrobit 工具（见 [EB tresos 笔记](../../10-工具链与工程化/2-L2进阶/AUTOSAR配置工具/02-EB-tresos.md)），NXP 只提供 MCAL 插件包——配置工具本身不在 nxp.com 下。
 
@@ -77,7 +58,7 @@ package "S32K 软件生态（nxp.com 下载）" {
 
 **Q：S32K144 上配 LPSPI，你会查哪些 NXP 文档？与英飞凌查文档的路数有何不同？**
 
-答：查 S32K1xx Reference Manual 的 LPSPI 章（功能/时钟/寄存器位）+ Data Sheet（引脚复用与时序参数）+ Errata。不同点：英飞凌 UM 按外设分册，NXP 是一本 RM 全覆盖——NXP 侧更多用"PDF 全文检索寄存器名"定位，英飞凌侧先选对分册再读。
+答：查 S32K1xx Reference Manual 的 LPSPI 章（功能/时钟/寄存器位）+ Data Sheet（引脚复用与时序参数）+ Errata。不同点：英飞凌 AURIX TC3xx 采用"UM Part 1（核与系统）+ UM Part 2（全外设合订本）+ 型号 Appendix"三件套（并非按每个外设独立成册），查外设先打开 Part 2 再对照具体型号 Appendix 核对通道数与基地址；NXP S32K 则是单本 RM 覆盖核、系统与全部外设——两家查大部头手册都离不开"PDF 全文检索寄存器名"快速定位，只是英飞凌多一步对照型号 Appendix。
 
 **Q：RTD 和 AUTOSAR MCAL 包是什么关系？项目里怎么选？**
 
@@ -97,4 +78,4 @@ package "S32K 软件生态（nxp.com 下载）" {
 
 ---
 
-维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图用 PlantUML 内嵌正文，规范见 [图表规范与模板](../../00-总览/图表规范与模板.md)。
+维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图统一以静态 SVG 存于本区 `_assets/svg/`（PlantUML 源码存 `_assets/puml/`），规范见 [图表规范与模板](../../00-总览/图表规范与模板.md)。

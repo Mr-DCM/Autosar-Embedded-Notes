@@ -25,25 +25,7 @@ Cortex-M 复位后硬件自己完成两步（软件不参与）：
 
 把 `.data` 从 flash 搬到 RAM、清 `.bss`、可选的 `SystemInit`（时钟等板级初始化）、`__libc_init_array`（C 运行库/C++ 全局构造）、`bl main`、兜底死循环。
 
-```plantuml
-@startuml
-title Cortex-M 上电到 main 的启动流程
-skinparam defaultFontName "Microsoft YaHei"
-start
-:硬件取向量表[0] → 装入 MSP;
-:硬件取向量表[1] → 跳 Reset_Handler;
-:拷贝 .data（flash→RAM，源=LOADADDR）;
-:清零 .bss;
-:SystemInit（时钟/看门狗等，工程自定义）;
-:__libc_init_array（C 库/C++ 全局构造）;
-:bl main;
-if (main 返回?) then (是，不该发生)
-  :死循环兜底;
-else (否，正常)
-endif
-stop
-@enduml
-```
+![Cortex-M 上电到 main 的启动流程](../../../_assets/svg/汇编基础-ARM汇编-03-启动文件startup解读-01.svg)
 
 ### 3. weak + alias：未实现中断的兜底
 
@@ -184,8 +166,9 @@ SECTIONS
 /* 进阶做法：把兜底写成 C，主动留下罪证 */
 void Default_Handler(void)
 {
-    volatile uint32_t irq = (SCB->ICSR & SCB_ICSR_VECTACTIVE_Msk) - 16u;
-    /* 断点停在这里，irq 即外设 IRQn；
+    volatile uint32_t vect = SCB->ICSR & SCB_ICSR_VECTACTIVE_Msk;
+    volatile uint32_t irq  = (vect >= 16u) ? (vect - 16u) : 0xFFFFFFFFu;
+    /* 断点停在这里，vect>=16 时 irq 即外设 IRQn；
        裸机也可在调试器里直接看 IPSR（见 01 篇） */
     for (;;) { __asm volatile("cpsid i"); }
 }

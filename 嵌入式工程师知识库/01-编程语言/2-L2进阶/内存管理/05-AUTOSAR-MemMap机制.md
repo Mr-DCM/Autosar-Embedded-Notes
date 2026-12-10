@@ -23,29 +23,29 @@ MemMap 机制把"落哪段"这件事从源码剥离：源码只声明"这块是 
 
 ### 2. 三段式（START / 内容 / STOP）使用模式
 
-AUTOSAR 模块代码里到处是这种三段式：
+AUTOSAR 模块代码里到处是这种带模块前缀（`<MIP>_START_SEC_<NAME>`）的三段式（R4.2+ 规范推荐每模块使用 `<Mip>_MemMap.h`，早期版本共用 `MemMap.h`）：
 
 ```c
-#define START_SEC_CODE
-#include "MemMap.h"
-/* ===== 此处到 STOP 之间的代码落 .text.CODE 段 ===== */
-FUNC(void, CANIF_CODE) CanIf_Init(void) { ... }
-#define STOP_SEC_CODE
-#include "MemMap.h"
+#define CANIF_START_SEC_CODE
+#include "CanIf_MemMap.h"
+/* ===== 此处到 STOP 之间的代码落 .text.CanIf_Code 段 ===== */
+FUNC(void, CANIF_CODE) CanIf_Init(void) { /* ... */ }
+#define CANIF_STOP_SEC_CODE
+#include "CanIf_MemMap.h"
 
-#define START_SEC_VAR_CLEARED
-#include "MemMap.h"
+#define CANIF_START_SEC_VAR_CLEARED_8
+#include "CanIf_MemMap.h"
 /* ===== 此处到 STOP 之间的变量落清零 RAM 段（.bss 类）===== */
 VAR(uint8, CANIF_VAR) CanIf_RxBuffer[64];
-#define STOP_SEC_VAR_CLEARED
-#include "MemMap.h"
+#define CANIF_STOP_SEC_VAR_CLEARED_8
+#include "CanIf_MemMap.h"
 ```
 
 关键点：
 
-- `#define START_SEC_<NAME>` 后**立即 `#include "MemMap.h"`**。MemMap.h 检测到该宏已定义，展开对应的 `#pragma section`，然后 `#undef` 掉这个宏（防止下次 include 误触发）。
+- `#define <MIP>_START_SEC_<NAME>` 后**立即 `#include "<Mip>_MemMap.h"`**（或 `MemMap.h`）。MemMap 头检测到该宏已定义，展开对应的 `#pragma section`，然后 `#undef` 掉这个宏（防止下次 include 误触发）。
 - 中间放该段要落的代码或变量声明。
-- `#define STOP_SEC_<NAME>` + `#include "MemMap.h"` 把段恢复为默认，结束本段。
+- `#define <MIP>_STOP_SEC_<NAME>` + `#include "<Mip>_MemMap.h"` 把段恢复为默认，结束本段。
 
 段名（`<NAME>`）有规范前缀，常见几类：
 
@@ -148,105 +148,93 @@ MemMap.h 只负责把符号放进**命名段**（`.text.CanIf_Code`、`.bss.CanI
 
 TC377 三核（Core0/1/2）各有私有 DSPR。让各核模块数据落各自 DSPR 有两大好处：
 
-1. **访问零竞争**：核内访问自己 DSPR 不涉总线仲裁，延迟低、可预测；跨核访问 DSRAM 要走共享总线，有仲裁开销。
+1. **访问零竞争**：核内访问自己 DSPR 不涉总线仲裁，延迟低、可预测；跨核访问共享 DLMU/DAM0（或他核 DSPR）要走共享总线，有仲裁开销。
 2. **天然隔离**：Core1 的 NvM 缓冲在 Core1 DSPR，Core0 的任务栈在 Core0 DSPR，物理地址不重叠，一个核写越界不会直接踩另一核数据。
 
-实现方式：MemMap.h 为每核生成不同物理段名。例如 Core0 编译时 `START_SEC_VAR_CLEARED` 展开为 `.bss.Core0_Var`，Core1 编译时展开为 `.bss.Core1_Var`，链接脚本把 `.bss.Core0_Var` 落 Core0 DSPR 地址、`.bss.Core1_Var` 落 Core1 DSPR 地址。跨核共享数据（如 IOC 邮箱）单独用 `START_SEC_VAR_SHARED` 展开到 DSRAM。
+实现方式：MemMap.h 为每核生成不同物理段名。例如 Core0 编译时 `CANIF_START_SEC_VAR_CLEARED_8` 展开为 `.bss.Core0_Var`，Core1 编译时展开为 `.bss.Core1_Var`，链接脚本把 `.bss.Core0_Var` 落 Core0 DSPR 地址、`.bss.Core1_Var` 落 Core1 DSPR 地址。跨核共享数据（如 IOC 邮箱）单独用共享段配置展开到 DLMU / DAM0。
 
-```plantuml
-@startuml
-title MemMap 落位全链路（从源码到物理内存）
-skinparam defaultFontName "Microsoft YaHei"
-package "源码（硬件无关）" {
-  [模块代码\nSTART_SEC_VAR_CLEARED\n#include MemMap.h\nVAR(...)\nSTOP_SEC_VAR_CLEARED]
-}
-package "MemMap.h（生成器产出）" {
-  [逻辑段名 VAR_CLEARED\n→ 命名段 .bss.Core0_Var]
-}
-package "链接脚本 (.lsl/.ld)" {
-  [section .bss.Core0_Var\n→ Core0 DSPR 地址区间]
-}
-package "物理内存" {
-  [Core0 DSPR]
-  [Core1 DSPR]
-  [DSRAM 共享]
-}
-[模块代码] --> [逻辑段名 VAR_CLEARED\n→ 命名段 .bss.Core0_Var]
-[逻辑段名 VAR_CLEARED\n→ 命名段 .bss.Core0_Var] --> [section .bss.Core0_Var\n→ Core0 DSPR 地址区间]
-[section .bss.Core0_Var\n→ Core0 DSPR 地址区间] --> [Core0 DSPR]
-@enduml
-```
+![MemMap 落位全链路](../../_assets/svg/内存管理-05-AUTOSAR-MemMap机制-01.svg)
 
 ## 代码示例
 
 ```c
-/* 模块代码侧：硬件无关的三段式（节选 CanIf 风格） */
-#include "MemMap.h"
-
-#define START_SEC_CODE
-#include "MemMap.h"
+/* 模块代码侧：硬件无关的三段式（节选 CanIf 风格，符合 AUTOSAR <MIP>_START_SEC_...） */
+#define CANIF_START_SEC_CODE
+#include "CanIf_MemMap.h"
 FUNC(void, CANIF_CODE) CanIf_Init(void)
 {
     /* 初始化逻辑 */
 }
-#define STOP_SEC_CODE
-#include "MemMap.h"
+#define CANIF_STOP_SEC_CODE
+#include "CanIf_MemMap.h"
 
-#define START_SEC_VAR_CLEARED
-#include "MemMap.h"
+#define CANIF_START_SEC_VAR_CLEARED_8
+#include "CanIf_MemMap.h"
 VAR(uint8, CANIF_VAR) CanIf_RxBuffer[64];   /* 清零 RAM */
 VAR(uint8, CANIF_VAR) CanIf_TxBuffer[64];
-#define STOP_SEC_VAR_CLEARED
-#include "MemMap.h"
+#define CANIF_STOP_SEC_VAR_CLEARED_8
+#include "CanIf_MemMap.h"
 
-#define START_SEC_VAR_NOINIT
-#include "MemMap.h"
-VAR(uint32, CANIF_VAR) CanIf_ResetCounter;   /* 不清零，复位后保留，用于诊断 */
-#define STOP_SEC_VAR_NOINIT
-#include "MemMap.h"
+#define CANIF_START_SEC_VAR_NO_INIT_32
+#include "CanIf_MemMap.h"
+VAR(uint32, CANIF_VAR) CanIf_ResetCounter;  /* 不清零，复位后保留，用于诊断 */
+#define CANIF_STOP_SEC_VAR_NO_INIT_32
+#include "CanIf_MemMap.h"
 
-#define START_SEC_CONST
-#include "MemMap.h"
+#define CANIF_START_SEC_CONST_16
+#include "CanIf_MemMap.h"
 CONST(uint16, CANIF_CONST) CanIf_RxPduIdTable[16] = { /* ... */ };
-#define STOP_SEC_CONST
-#include "MemMap.h"
+#define CANIF_STOP_SEC_CONST_16
+#include "CanIf_MemMap.h"
 ```
 
 ```c
-/* 生成器产出的 MemMap.h（Tasking 风格，简化） */
-#ifndef MEMMAP_H
-#define MEMMAP_H
+/* 生成器产出的 CanIf_MemMap.h（Tasking 风格，简化）
+ * 注意：AUTOSAR [SWS_MemMap_00018] 明确要求 MemMap 头文件【绝不能】加 #ifndef include guard，
+ * 因为同一 .c 文件会反复 #include 它切换段；若加守卫，第 2 次起全部失效！
+ * 规范通过 MEMMAP_ERROR 哨兵宏拦截未匹配或拼写错误的段宏。 */
+#define MEMMAP_ERROR
 
-#if defined(START_SEC_CODE)
-#pragma section code ".text.CanIf_Code"
-#undef START_SEC_CODE
-#elif defined(STOP_SEC_CODE)
-#pragma section code default
-#undef STOP_SEC_CODE
+#if defined(CANIF_START_SEC_CODE)
+  #pragma section code ".text.CanIf_Code"
+  #undef CANIF_START_SEC_CODE
+  #undef MEMMAP_ERROR
+#elif defined(CANIF_STOP_SEC_CODE)
+  #pragma section code default
+  #undef CANIF_STOP_SEC_CODE
+  #undef MEMMAP_ERROR
 
-#elif defined(START_SEC_VAR_CLEARED)
-#pragma section data ".bss.CanIf_Var" data
-#undef START_SEC_VAR_CLEARED
-#elif defined(STOP_SEC_VAR_CLEARED)
-#pragma section data default
-#undef STOP_SEC_VAR_CLEARED
+#elif defined(CANIF_START_SEC_VAR_CLEARED_8)
+  #pragma section data ".bss.CanIf_Var" data
+  #undef CANIF_START_SEC_VAR_CLEARED_8
+  #undef MEMMAP_ERROR
+#elif defined(CANIF_STOP_SEC_VAR_CLEARED_8)
+  #pragma section data default
+  #undef CANIF_STOP_SEC_VAR_CLEARED_8
+  #undef MEMMAP_ERROR
 
-#elif defined(START_SEC_VAR_NOINIT)
-#pragma section data ".bss.NoInit.CanIf_Var" data
-#undef START_SEC_VAR_NOINIT
-#elif defined(STOP_SEC_VAR_NOINIT)
-#pragma section data default
-#undef STOP_SEC_VAR_NOINIT
+#elif defined(CANIF_START_SEC_VAR_NO_INIT_32)
+  #pragma section data ".bss.NoInit.CanIf_Var" data
+  #undef CANIF_START_SEC_VAR_NO_INIT_32
+  #undef MEMMAP_ERROR
+#elif defined(CANIF_STOP_SEC_VAR_NO_INIT_32)
+  #pragma section data default
+  #undef CANIF_STOP_SEC_VAR_NO_INIT_32
+  #undef MEMMAP_ERROR
 
-#elif defined(START_SEC_CONST)
-#pragma section rodata ".rodata.CanIf_Const"
-#undef START_SEC_CONST
-#elif defined(STOP_SEC_CONST)
-#pragma section rodata default
-#undef STOP_SEC_CONST
+#elif defined(CANIF_START_SEC_CONST_16)
+  #pragma section rodata ".rodata.CanIf_Const"
+  #undef CANIF_START_SEC_CONST_16
+  #undef MEMMAP_ERROR
+#elif defined(CANIF_STOP_SEC_CONST_16)
+  #pragma section rodata default
+  #undef CANIF_STOP_SEC_CONST_16
+  #undef MEMMAP_ERROR
 #endif
 
-#endif /* MEMMAP_H */
+#ifdef MEMMAP_ERROR
+  #error "CanIf_MemMap.h: unknown or unmatched memory section macro!"
+#endif
 ```
 
 ## 易错点与陷阱
@@ -257,6 +245,7 @@ CONST(uint16, CANIF_CONST) CanIf_RxPduIdTable[16] = { /* ... */ };
 4. **多核工程用错 MemMap.h**：Core0 和 Core1 各有自己的 MemMap.h（或同一文件按核条件编译），用错会让 Core1 的数据落进 Core0 DSPR，运行时缓存一致性/访问权限出问题。
 5. **CALIB 段没接 XCP**：标定段落到独立 Flash 区，但 ECU 配置里没接 XCP 标定协议，标定工具改不了，等于摆设。
 6. **直接编辑生成器产出的 MemMap.h**：下次配置工具重新生成会覆盖手改。所有调整都应在配置工具里做。
+7. **给 MemMap 头文件误加 include guard（`#ifndef xxx_MEMMAP_H`）**：这是新手手写 CDD `*_MemMap.h` 时最致命的坑——同一 `.c` 内第 1 次 `#include` 后宏被定义，第 2 次起的 `STOP_SEC` 和后续所有 `START_SEC` 全部被预处理器跳过，导致所有符号落错段。正确做法是不加 include guard，并用 `MEMMAP_ERROR` 哨兵宏在末尾 `#error` 校验每次包含都命中了合法分支。
 
 ## 面试高频题
 

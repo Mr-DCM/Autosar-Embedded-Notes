@@ -1,0 +1,25 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title XCP-on-CAN 两条通道：CTO 问答 + DTO 上报
+autonumber
+participant "CANape\n(master)" as M <<blue>>
+participant "ECU XCP slave" as S <<green>>
+
+== CTO：命令/响应通道（一问一答） ==
+M -> S : FF (CONNECT) —— 连接、认资源
+S --> M : FF (正响应：资源/COMM_MODE)
+M -> S : F6 (SET_MTA addr=0x70001100)
+S --> M : FF
+M -> S : F5 04 (UPLOAD 4 字节)
+S --> M : FF + 4 字节数据 —— polling 式读
+M -> S : F0 (DOWNLOAD 标定值写入)
+S --> M : FF
+
+== DTO：数据通道（DAQ 配好后周期上报） ==
+M -> S : D6/D5/D4/D3 + E2/E1 (动态分配并配置 DAQ 列表)
+S --> M : FF × N
+M -> S : DE/DD (START_STOP 启动 DAQ)
+loop 每个事件周期（如 10ms 任务）
+  S --> M : DAQ ODT 报文（一帧打包多个测量量）
+end
+@enduml

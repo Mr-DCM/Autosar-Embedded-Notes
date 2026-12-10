@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="540" viewBox="0 0 1040 540" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7B5FB5"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#E07B39"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1040" height="540" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="520" y="36" text-anchor="middle" font-size="18" font-weight="bold" fill="#1F3A5F">PduR 路由全景：查表转发，不管内容</text>
+
+  <!-- Tier 1: 应用/服务层 -->
+  <rect x="30" y="60" width="676" height="122" rx="14" fill="#F7F9FC" stroke="#7A96BC" stroke-width="1.6"/>
+  <rect x="44" y="70" width="136" height="24" rx="6" fill="#7A96BC"/>
+  <text x="112" y="86" text-anchor="middle" font-size="12" font-weight="bold" fill="#FFFFFF">应用 / 服务层</text>
+
+  <!-- SWC -->
+  <rect x="56" y="106" width="128" height="58" rx="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="120" y="132" text-anchor="middle" font-size="14" font-weight="bold" fill="#3F6F35">SWC</text>
+  <text x="120" y="151" text-anchor="middle" font-size="11" fill="#4A5A72">应用信号收发</text>
+
+  <!-- SWC <-> Com -->
+  <line x1="184" y1="135" x2="246" y2="135" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arr)" marker-start="url(#arr)"/>
+  <text x="215" y="126" text-anchor="middle" font-size="10.8" fill="#3D4E66">信号</text>
+
+  <!-- Com -->
+  <rect x="250" y="106" width="176" height="58" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="338" y="132" text-anchor="middle" font-size="14" font-weight="bold" fill="#2F4B6E">Com</text>
+  <text x="338" y="151" text-anchor="middle" font-size="11" fill="#4A5A72">信号打包 / 解包为 I-PDU</text>
+
+  <!-- Dcm -->
+  <rect x="498" y="106" width="184" height="58" rx="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <text x="590" y="132" text-anchor="middle" font-size="14" font-weight="bold" fill="#5B3E96">Dcm（诊断）</text>
+  <text x="590" y="151" text-anchor="middle" font-size="11" fill="#5B3E96">UDS 服务状态机</text>
+
+  <!-- Connectors Com <-> PduR (two clean parallel arrows) -->
+  <line x1="306" y1="164" x2="306" y2="246" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="298" y="204" text-anchor="end" font-size="11" font-weight="bold" fill="#2F4B6E">PduR_ComTransmit</text>
+  <text x="298" y="219" text-anchor="end" font-size="10.5" fill="#4A5A72">(Tx I-PDU)</text>
+
+  <line x1="370" y1="248" x2="370" y2="168" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="378" y="204" text-anchor="start" font-size="11" font-weight="bold" fill="#2F4B6E">Com_RxIndication</text>
+  <text x="378" y="219" text-anchor="start" font-size="10.5" fill="#4A5A72">(Rx I-PDU)</text>
+
+  <!-- Connector Dcm <-> PduR (diagnostic TP path passes THROUGH PduR per AUTOSAR!) -->
+  <line x1="590" y1="168" x2="590" y2="246" stroke="#7B5FB5" stroke-width="1.8" marker-start="url(#arr-purple)" marker-end="url(#arr-purple)"/>
+  <text x="600" y="204" text-anchor="start" font-size="11" font-weight="bold" fill="#5B3E96">诊断多帧 TP</text>
+  <text x="600" y="219" text-anchor="start" font-size="10.5" fill="#5B3E96">PduR_DcmTransmit</text>
+
+  <!-- Tier 2: PduR Router (Center Hub) -->
+  <rect x="116" y="250" width="548" height="72" rx="14" fill="#FFF2CC" stroke="#BF9000" stroke-width="2"/>
+  <text x="390" y="280" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#8A6100">PduR：静态路由表（PDU Router）</text>
+  <text x="390" y="304" text-anchor="middle" font-size="12" fill="#8A6100">仅按源/目的 PduId 查表转发（1:1 / 1:N / 网关直通），完全不解析载荷语义</text>
+
+  <!-- Tier 3: 接口/传输层 (header badge placed cleanly on the FAR LEFT outside arrow x-positions!) -->
+  <rect x="30" y="388" width="676" height="128" rx="14" fill="#F7F9FC" stroke="#E07B39" stroke-width="1.6"/>
+  <rect x="44" y="398" width="136" height="24" rx="6" fill="#E07B39"/>
+  <text x="112" y="414" text-anchor="middle" font-size="12" font-weight="bold" fill="#FFFFFF">接口 / 传输层</text>
+
+  <!-- Connectors PduR -> CanIf / LinIf / CanTp (x = 200, 390, 590 — ALL safely right of header badge x=44..180!) -->
+  <!-- PduR <-> CanIf -->
+  <line x1="200" y1="322" x2="200" y2="432" stroke="#E07B39" stroke-width="1.8" marker-start="url(#arr-orange)" marker-end="url(#arr-orange)"/>
+  <rect x="128" y="344" width="144" height="26" rx="5" fill="#FFFFFF" stroke="#E07B39" stroke-width="1"/>
+  <text x="200" y="361" text-anchor="middle" font-size="11" font-weight="bold" fill="#B3541E">CanIf_Transmit / Rx</text>
+
+  <!-- PduR <-> LinIf -->
+  <line x1="390" y1="322" x2="390" y2="432" stroke="#E07B39" stroke-width="1.8" marker-start="url(#arr-orange)" marker-end="url(#arr-orange)"/>
+  <rect x="318" y="344" width="144" height="26" rx="5" fill="#FFFFFF" stroke="#E07B39" stroke-width="1"/>
+  <text x="390" y="361" text-anchor="middle" font-size="11" font-weight="bold" fill="#B3541E">LinIf_Transmit / Rx</text>
+
+  <!-- PduR <-> CanTp -->
+  <line x1="590" y1="322" x2="590" y2="432" stroke="#7B5FB5" stroke-width="1.8" marker-start="url(#arr-purple)" marker-end="url(#arr-purple)"/>
+  <rect x="514" y="344" width="152" height="26" rx="5" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1"/>
+  <text x="590" y="361" text-anchor="middle" font-size="11" font-weight="bold" fill="#5B3E96">PduR_CanTp... (ISO-TP)</text>
+
+  <!-- Lower Layer Boxes -->
+  <rect x="116" y="436" width="168" height="62" rx="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="200" y="463" text-anchor="middle" font-size="14" font-weight="bold" fill="#B3541E">CanIf</text>
+  <text x="200" y="483" text-anchor="middle" font-size="11" fill="#4A5A72">CAN 接口层（单帧）</text>
+
+  <rect x="306" y="436" width="168" height="62" rx="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="390" y="463" text-anchor="middle" font-size="14" font-weight="bold" fill="#B3541E">LinIf</text>
+  <text x="390" y="483" text-anchor="middle" font-size="11" fill="#4A5A72">LIN 接口层</text>
+
+  <rect x="506" y="436" width="168" height="62" rx="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <text x="590" y="463" text-anchor="middle" font-size="14" font-weight="bold" fill="#5B3E96">CanTp</text>
+  <text x="590" y="483" text-anchor="middle" font-size="11" fill="#5B3E96">诊断传输层（拆包/重组）</text>
+
+  <!-- Right Panel: PDU Gateway Routing Callout -->
+  <rect x="734" y="138" width="276" height="304" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.6"/>
+  <rect x="734" y="138" width="276" height="40" rx="14" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <rect x="734" y="166" width="276" height="12" fill="#EDF3FA"/>
+  <line x1="734" y1="178" x2="1010" y2="178" stroke="#7A96BC" stroke-width="1.3"/>
+  <text x="872" y="163" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#2F4B6E">PDU 网关直通路由（Gateway）</text>
+
+  <rect x="754" y="196" width="236" height="62" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.3"/>
+  <text x="872" y="218" text-anchor="middle" font-size="12" font-weight="bold" fill="#8A6100">CanIf (Rx) → PduR →</text>
+  <text x="872" y="236" text-anchor="middle" font-size="12" font-weight="bold" fill="#8A6100">CanIf (Tx) / LinIf (Tx)</text>
+  <text x="872" y="252" text-anchor="middle" font-size="10.8" fill="#8A6100">跨网段整包搬运，不经过 Com！</text>
+
+  <text x="754" y="286" font-size="12" font-weight="bold" fill="#1F3A5F">三种典型路由模式</text>
+  <text x="754" y="308" font-size="11.5" fill="#3D4E66">1. 上下层直通：Com ↔ CanIf / LinIf</text>
+  <text x="754" y="330" font-size="11.5" fill="#3D4E66">2. 诊断多帧：Dcm ↔ PduR ↔ CanTp</text>
+  <text x="754" y="352" font-size="11.5" fill="#3D4E66">3. 网关转发：IF-to-IF / TP-to-TP</text>
+  <text x="768" y="370" font-size="11" fill="#4A5A72">支持 On-the-fly 与 FIFO 缓冲</text>
+
+  <rect x="754" y="388" width="236" height="38" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="872" y="405" text-anchor="middle" font-size="11.2" font-weight="bold" fill="#3F6F35">静态编译期生成路由表</text>
+  <text x="872" y="420" text-anchor="middle" font-size="10.5" fill="#3F6F35">O(1) 数组索引查表，确定性极高</text>
+
+  <!-- Dashed connector from PduR to Right Gateway Card -->
+  <line x1="664" y1="286" x2="730" y2="286" stroke="#BF9000" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arr)"/>
+</svg>

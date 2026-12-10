@@ -1,0 +1,25 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 增量编译的依赖判定：改一个 .c，链上动多少
+file "app.c (已修改)" as C1 <<red>>
+file "app.h" as H1 <<orange>>
+file "bsw_can.c" as C2 <<blue>>
+file "app.o (过期→重编)" as O1 <<red>>
+file "bsw_can.o (新→跳过)" as O2 <<green>>
+file "app.elf (过期→重链)" as E <<red>>
+file "app.hex (过期→重转)" as X <<red>>
+
+C1 --> O1 : 目标=app.o，依赖=app.c app.h
+H1 --> O1
+C2 --> O2
+O1 --> E : 目标=elf，依赖=所有 .o
+O2 --> E
+E --> X : hex 依赖 elf
+
+note right of O1
+  只有 app.c 变了：
+  app.o 过期 → 重编
+  bsw_can.o 最新 → 跳过
+  elf/hex 过期 → 重新链接
+end note
+@enduml

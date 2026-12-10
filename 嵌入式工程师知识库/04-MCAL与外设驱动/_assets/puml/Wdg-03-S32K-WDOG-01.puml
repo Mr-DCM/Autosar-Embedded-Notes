@@ -1,0 +1,19 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title S32K1xx WDOG 重配与喂狗两种序列（LPO_CLK=128 kHz）
+autonumber
+
+participant "应用 / 启动代码" as APP <<blue>>
+participant "WDOG 硬件\n(S32K1xx)" as HW <<green>>
+
+== 重新配置（启动或模式切换，128 总线时钟窗口） ==
+APP -> HW : CNT = 0xD928C520（解锁魔数）
+note right of HW : 轮询 CS[ULK]==1 后\n在 128 个总线时钟内写完
+APP -> HW : 写 TOVAL 与 WIN（LPO 128kHz，PRES÷256=2ms/tick）
+APP -> HW : 写 CS（必须保留 CMD32EN=1 与 CLK=1）
+note right of HW : 轮询 CS[RCS]==1 生效\n超时过窗自动回锁
+
+== 运行期喂狗（高频，无需解锁） ==
+APP -> HW : CNT = 0xB480A602（32 位服务魔数）
+note right of HW : CNT 落在 (WIN, TOVAL) 内→清零\n早于 WIN 或超时→复位（INT=1 时延迟 128 拍）
+@enduml

@@ -11,48 +11,22 @@
 
 一个 ECU（比如你手上的 TC377 网关）的完整配置，逻辑上就是一份大 ARXML：里面 `Os`、`Com`、`PduR`、`CanIf`、`Can`、`NvM`……每个模块各占一个分支。AUTOSAR 元模型给这棵树起了名字：**EcuC（ECU Configuration）**。
 
-```
-ECU 配置（EcuC）                         ← 逻辑上的"一整棵树"
-├─ Os                                   ← 模块配置 1：任务/调度表/计数器
-├─ Com                                  ← 模块配置 2：信号与 IPdu 组包
-├─ PduR                                 ← 模块配置 3：路由表
-├─ CanIf / Can                          ← 模块配置 4/5：抽象层与驱动
-├─ NvM / Fee                            ← 模块配置 n...
-└─ （物理上可拆成多个 .arxml 文件存放）
-```
+![ECU 配置逻辑总集树与物理多文件合成模型](../../_assets/svg/方法论与ARXML-01-ECU配置结构-02.svg)
 
 两个关键直觉：
 
 1. **逻辑一棵树，物理多文件**：工程里它通常被拆成多个 `.arxml`（按模块、按项目分野），由工具在加载时合成——"ECU 配置"指合成后的整体，不是某个单独文件；
 2. **每个模块配置 = 定义 × 你的取值**：光有值不行，值必须"挂在"该模块的定义树上才合法——这是 ECUC 模型的核心。
 
+> **概念辨析（易混）**：正文所说的 **ECUC（ECU Configuration）** 指的是管理整个 ECU 所有模块配置的**全局配置元模型**；而在具体 BSW 模块列表里，还有一个同名但层级不同的基础模块 **`EcuC`（ECU Configuration BSW Module）**，它内部通过 `EcucPduCollection` 集中存放跨模块引用的全局 PDU 定义。下图展示的正是具体 **`EcuC` BSW 模块**下 `EcucPduCollection` 的项目 PDU 命名实例，切勿将其与整个全局 ECUC 元模型混为一谈。
+
+![EcuC BSW 模块中 CDD/PDU/SDU 三层 PDU 命名规则](../../../12-项目实战/2-L2进阶/AUTOSAR-CP项目手册/assets/ch16-4.png)
+
+> 图（`EcuC` BSW 模块实操实例，非全局 ECUC 元模型）：在具体 `EcuC` BSW 模块的 `EcucPduCollection` 容器下，为一组多帧路由报文建立 `CDD/PDU/SDU` 三层同名引用 PDU 实例的项目命名规范（来源：[《AutoSAR CP开发学习资料》第16章](../../../../AutoSAR%20CP开发学习资料_2026_12_04.html#第-16-章-诊断报文路由配置)）
+
 ### ECUC 模型：定义侧的三级结构
 
-```plantuml
-@startuml
-title ECUC 模型：从模块定义到参数定义，配置值锚在定义上
-skinparam defaultFontName "Microsoft YaHei"
-package "定义侧（BSWMD/arxml，模块厂商交付）" {
-  [ModuleDef\n如 CanIfDef\n一个 BSW 模块的全部可配面] as MOD
-  [ContainerDef\n如 CanIfInitCfg\n可实例化的配置"抽屉"] as CON
-  [ParamDef\n如 CanIfTxPduCanId\n参数：类型/范围/默认值] as PAR
-  MOD *-- "*" CON
-  CON *-- "*" PAR
-  CON o-- "*" CON : 嵌套子容器
-}
-package "值侧（你的工程配置）" {
-  [ModuleConfiguration\nCanIf 配置实例] as MODC
-  [Container\nCanIfInitCfg 实例\n（含 SHORT-NAME/DEFINITION-REF）] as CONC
-  [ParameterValue\nCanIfTxPduCanId = 0x123] as PARC
-  MODC *-- "*" CONC
-  CONC *-- "*" PARC
-}
-MODC ..> MOD : DEFINITION-REF 锚定
-CONC ..> CON : DEFINITION-REF 锚定
-PARC ..> PAR : DEFINITION-REF 锚定
-note bottom of PAR : 校验规则（范围/多值性）\n全部写在定义侧
-@enduml
-```
+![ECUC 模型：从模块定义到参数定义，配置值锚在定义上](../../_assets/svg/方法论与ARXML-01-ECU配置结构-01.svg)
 
 - **ModuleDef**：模块的"可配置面全集"，随模块交付（BSWMD 或厂商 xdm schema）；
 - **ContainerDef**：可实例化的抽屉，多数可多重实例（配 3 路 CAN 就是 3 个容器实例）；

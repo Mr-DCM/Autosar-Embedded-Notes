@@ -1,0 +1,16 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title CANape 一次台架标定的完整操作链
+start
+:新建工程，添加 Device → 导入 A2L（数据库）;
+:配置 Transport Layer\n(CAN 通道/波特率/XCP ID/seed&key DLL);
+repeat :Connect —— 发出 CONNECT 命令;
+backward :按排查表逐项检查\n(ID/波特率/ECU 使能/地址/DLL);
+repeat while (连接成功?) is (否) not (是)
+:拖测量量进 DAQ 列表\n选事件通道与周期;
+:Start Measurement\n(示波器/数值窗看波形);
+:标定窗口改参数\n(DOWNLOAD 到 RAM page);
+:台架验证 OK → Page Switcher 固化\n(RAM → Flash/NVM 持久化);
+:数据记录 BLF/MDF，导出分析;
+stop
+@enduml

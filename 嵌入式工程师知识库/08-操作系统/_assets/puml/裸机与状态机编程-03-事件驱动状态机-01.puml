@@ -1,0 +1,17 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+
+title 网络休眠状态机（简化）
+
+state "初始化态 INIT" as INIT <<yellow>>
+state "正常态 NORMAL" as NORMAL <<green>>
+state "等待休眠态 WAIT_SLEEP" as WAIT <<orange>>
+state "休眠态 SLEEP" as SLEEP <<purple>>
+
+[*] --> INIT
+INIT --> NORMAL : 事件 = 通信启动完成
+NORMAL --> WAIT : 事件 = 总线空闲超时 (2s)
+WAIT --> NORMAL : 事件 = 收到有效报文
+WAIT --> SLEEP : 事件 = 睡眠确认到达\n/ 动作：关外设、进低功耗
+SLEEP --> NORMAL : 事件 = 本地唤醒 或 CAN 唤醒\n/ 动作：重新初始化
+@enduml

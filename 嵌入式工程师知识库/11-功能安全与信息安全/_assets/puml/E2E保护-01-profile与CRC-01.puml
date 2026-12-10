@@ -1,0 +1,23 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title E2E 保护的"端到端"到底覆盖哪一段
+participant "Tx SWC\n(刹车助力请求)" as TX
+participant "RTE / Transformer\n(E2E 计算+插入)" as RTE
+participant "Com / PduR" as COM
+participant "CAN 总线\n(帧 CRC 只管这段)" as BUS
+participant "Com(收) / RTE" as COM2
+participant "Rx SWC\n(电机控制)" as RX
+TX -> RTE : 信号写入(内存)
+RTE -> RTE : **加 CRC + Counter**\n**(Data ID 参与)**
+RTE -> COM : 受保护 I-PDU
+COM -> BUS : 帧发送
+BUS --> COM2 : 帧 CRC 校验通过
+COM2 --> RX : 解包、拷贝、调度\n(可乱可丢可延迟)
+RX -> RX : **E2E 检查**\n**CRC / DeltaCounter 判定**
+note over TX, RX #FCEAEA
+  红区 = CAN CRC 管不到的"无人区"：
+  内存位翻转、指针错、任务延迟、网关重排——
+  E2E 把保护端点放在两端 SWC 的门口，
+  这才是"端到端"的含义
+end note
+@enduml

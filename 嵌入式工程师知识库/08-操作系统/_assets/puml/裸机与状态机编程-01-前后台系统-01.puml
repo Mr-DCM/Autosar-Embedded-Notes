@@ -1,0 +1,19 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+
+title 前后台系统：中断登记、主循环消费
+autonumber
+
+participant "外设硬件" as HW <<green>>
+participant "前台 ISR\n(如 CAN 接收)" as ISR <<orange>>
+participant "后台 main 循环" as LOOP <<blue>>
+
+HW -> ISR : 报文到达，触发中断
+ISR -> ISR : 读寄存器 / 清标志
+ISR -> LOOP : g_canFlag = 1（登记后立刻返回）
+note right of ISR : ISR 只登记，不办事\n停留时间 = 全系统的中断延迟
+loop while(1) 转圈
+  LOOP -> LOOP : 检查 g_canFlag
+end
+LOOP -> LOOP : 发现置位 → 处理报文 → 清标志
+@enduml

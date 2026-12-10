@@ -7,24 +7,7 @@
 
 ### 复位深度：三种方式一张图
 
-```plantuml
-@startuml
-autonumber on
-participant "诊断仪" as TESTER
-participant "Dcm" as DCM
-participant "EcuM/BswM" as ECUM
-participant "硬件 (MCU)" as HW
-
-TESTER -> DCM : 11 01（硬复位）
-DCM --> TESTER : 51 01（先回正响应，再动手）
-DCM -> ECUM : 触发复位请求
-ECUM -> HW : 断外设电/看门狗复位
-note right of HW : 掉电级重启：\nRAM 可能丢失，\n所有状态从零初始化
-HW --> ECUM : 重启，走完整启动序列
-ECUM --> DCM : Dcm 重新初始化
-note over DCM : 会话=默认，安全=锁定，\n一切回到上电原点
-@enduml
-```
+![0x11 ECU 复位时序](../../_assets/svg/UDS协议-SID11-ECU复位-01.svg)
 
 | 子功能 | 名称 | 复位深度 | 典型场景 |
 |---|---|---|---|
@@ -32,7 +15,7 @@ note over DCM : 会话=默认，安全=锁定，\n一切回到上电原点
 | 0x02 | keyOffOnReset 点火复位 | 模拟 KL15 off/on 一个循环（软模拟，非真断电） | 复现"下电再上电"才能暴露的问题 |
 | 0x03 | softReset 软复位 | 最浅：软件重启（跳复位向量/重初始化栈），RAM 可保留 | 写完配置字让任务快速重新加载 |
 
-OEM 还常自定义 0x04+（如"复位进 Bootloader"），具体以 CDD 为准——**子功能表永远以目标 ECU 的诊断数据库为准，不是背标准**。
+此外 ISO 14229-1（Table 29）还标准定义了 `0x04`（`enableRapidPowerShutDown`）与 `0x05`（`disableRapidPowerShutDown`）；OEM 自定义复位子功能号段为 **`0x40~0x5F`**，供应商自定义号段为 **`0x60~0x7E`**（如"复位进 Bootloader"），具体以 CDD 为准——**子功能表永远以目标 ECU 的诊断数据库为准，不是背标准**。
 
 ### 复位后一定回默认会话
 
@@ -73,12 +56,16 @@ OEM 还常自定义 0x04+（如"复位进 Bootloader"），具体以 CDD 为准�
 
 ### 与 EcuM 下电路径的一句关联
 
-AUTOSAR 里 11 的执行链是 **Dcm → Dcm_EcuReset 回调 → EcuM（经 BswM 请求 EcuM_StateReset 或直接 MCU 复位）**：硬复位通常直接喂看门狗/调 `Mcu_PerformReset`；软复位走 RUN→下电序列再快速回 RUN。理解这句就够了，EcuM 细节在 02 区电源管理带展开。
+AUTOSAR 里 11 的执行链是 **Dcm → 经 RTE ModeSwitch Port（`DcmEcuReset`）或复位回调 → EcuM/BswM（请求 `EcuM_StateReset` 或直接 `Mcu_PerformReset`）**：硬复位通常直接喂看门狗/调 `Mcu_PerformReset`；软复位走 RUN→下电序列再快速回 RUN。理解这句就够了，EcuM 细节在 07 区系统服务栈（EcuM）展开。
+
+![0x11复位调用栈](../../../12-项目实战/2-L2进阶/AUTOSAR-CP项目手册/assets/ch08-4.svg)
+
+> 图：展示 0x11 先回正响应（BEFORE_RESET）再经 Mode Switch Port 触发系统管理 SWC 执行复位的调用栈（来源：[《AutoSAR CP开发学习资料》第8章](../../../../AutoSAR%20CP开发学习资料_2026_12_04.html#第-8-章-诊断)）
 
 ## 配置层
 
-- Dcm 中 11 服务的子功能支持表与"是否需要安全解锁"直接配置在 **DcmDsdServiceRow**；
-- 复位动作挂接点：实现 `Dcm_EcuReset()` 回调，内部按子功能分发到 EcuM/BswM/Mcu——接线细节见 [Dcm配置](../../2-L2进阶/Dcm配置/README.md)；
+- Dcm 中 11 服务的子功能支持表与"是否需要安全解锁"直接配置在 **DcmDsdService / DcmDsdSubService**；
+- 复位动作挂接点：经 RTE ModeSwitch Port（`DcmEcuReset`）或 `Dcm_SetProgConditions` / 复位回调按子功能分发到 EcuM/BswM/Mcu——接线细节见 [Dcm配置](../../2-L2进阶/Dcm配置/README.md)；
 - 刷写流程把 `11 01` 作为收尾步骤之一，与 34-37 的衔接见 [SID34-37-刷写下载](SID34-37-刷写下载.md) 与 L3 带的 [Bootloader](../../3-L3高级/Bootloader/README.md)。
 
 ## 易错点与陷阱
@@ -102,7 +89,7 @@ AUTOSAR 里 11 的执行链是 **Dcm → Dcm_EcuReset 回调 → EcuM（经 BswM
 答：先回 51 正响应再执行复位，否则诊断仪收不到确认。复位期间的请求超时是正常的。
 
 **Q4：AUTOSAR 中 11 的执行链？**
-答：Dcm 收到请求 → 回 51 → 调用 `Dcm_EcuReset` 回调 → EcuM/BswM 执行状态切换或 MCU 复位。
+答：Dcm 收到请求 → 先回 `51` 正响应 → 经 RTE ModeSwitch Port（`DcmEcuReset`）或复位回调通知 EcuM/BswM 执行状态切换或 MCU 复位。
 
 ## 延伸
 
@@ -113,4 +100,4 @@ AUTOSAR 里 11 的执行链是 **Dcm → Dcm_EcuReset 回调 → EcuM（经 BswM
 
 ---
 
-维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图用 PlantUML 内嵌正文，规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。
+维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图统一以静态 SVG 存于本区 `_assets/svg/`（PlantUML 源码存 `_assets/puml/`），规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。

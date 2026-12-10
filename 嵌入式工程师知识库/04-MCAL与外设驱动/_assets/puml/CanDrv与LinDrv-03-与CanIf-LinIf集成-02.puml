@@ -1,0 +1,20 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title CanIf / CanDrv 控制器模式状态机（AUTOSAR SWS_Can 规范路径）
+
+[*] --> UNINIT : 上电复位
+state UNINIT <<red>>
+state STOPPED <<orange>>
+state STARTED <<green>>
+state SLEEP <<purple>>
+
+UNINIT --> STOPPED : Can_Init\n（配好控制器与 Hoh）
+STOPPED -right-> STARTED : Can_SetControllerMode\n(STARTED)
+STARTED -left-> STOPPED : Can_SetControllerMode\n(STOPPED)
+STOPPED --> SLEEP : Can_SetControllerMode\n(SLEEP)
+SLEEP --> STOPPED : 唤醒或切回 STOPPED
+
+note bottom of STOPPED : 总线无驱动，不收不发\n休眠前必须先经过 STOPPED
+note bottom of STARTED : 正常收发，唯一允许 Write 的状态
+note bottom of SLEEP : 收发器待机，可被总线唤醒
+@enduml

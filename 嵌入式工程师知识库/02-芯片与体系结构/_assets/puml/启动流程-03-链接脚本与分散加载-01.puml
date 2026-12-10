@@ -1,0 +1,13 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title .data / .bss 的加载视图与运行视图
+
+participant "Flash\n(加载视图 LMA)" as F <<orange>>
+participant "启动代码" as S <<purple>>
+participant "RAM\n(运行视图 VMA)" as R <<green>>
+
+F -> S : _sidata = LOADADDR(.data)\n列出初值
+S -> R : 逐字拷贝 _sdata.._edata
+S -> R : .bss 区清零 _sbss.._ebss
+note over S,R : 拷完才可调用\n访问全局变量的 C 代码
+@enduml

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="818" viewBox="0 0 1800 818" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444444"/></marker></defs>
+<rect x="0" y="0" width="1800" height="818" fill="#FFFFFF"/>
+<text x="900" y="40" text-anchor="middle" font-size="28.8" fill="#1F3A5F" font-weight="bold">0x27 安全访问调用链</text>
+<text x="900" y="78" text-anchor="middle" font-size="21.6" fill="#666666">种子/密钥经 RTE Service Port 交给应用回调（DcmDspSecurityRow 配置）</text>
+<rect x="250" y="120" width="1300" height="111" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="900" y="166" text-anchor="middle" font-size="21.6" fill="#2F4B6E" font-weight="bold">Dcm_Svc27 → RTE Service Port</text>
+<text x="900" y="195" text-anchor="middle" font-size="19.2" fill="#2F4B6E">DcmDspSecurityRow 配置 GetSeed / CompareKey</text>
+<rect x="250" y="273" width="1300" height="111" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="900" y="319" text-anchor="middle" font-size="21.6" fill="#3F6F35" font-weight="bold">27 01 生种子：SecurityAccess_DcmDspSecurityRow_GetSeed</text>
+<text x="900" y="348" text-anchor="middle" font-size="19.2" fill="#3F6F35">返回种子给诊断仪</text>
+<rect x="250" y="426" width="1300" height="111" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<text x="900" y="472" text-anchor="middle" font-size="21.6" fill="#B3541E" font-weight="bold">27 02 比对密钥：SecurityAccess_DcmDspSecurityRow_CompareKey</text>
+<text x="900" y="501" text-anchor="middle" font-size="19.2" fill="#B3541E">密钥错误 → *ErrorCode = DCM_E_INVALIDKEY → NRC 0x36</text>
+<line x1="900" y1="231" x2="900" y2="273" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<line x1="900" y1="384" x2="900" y2="426" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<rect x="60" y="700" width="1680" height="90" rx="9" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+<text x="900" y="735" text-anchor="middle" font-size="21.6" fill="#8A6100" font-weight="bold">配置入口</text>
+<text x="900" y="764" text-anchor="middle" font-size="19.2" fill="#8A6100">DaVinci DcmDspSecurityRow：绑定 GetSeed/CompareKey 回调与密钥长度；状态机四态与防爆破见 8.7。</text>
+</svg>

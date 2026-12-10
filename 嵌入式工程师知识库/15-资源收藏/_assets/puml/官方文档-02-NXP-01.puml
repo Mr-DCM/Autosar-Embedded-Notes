@@ -1,0 +1,19 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title S32K 软件包生态：IDE / 驱动包 / MCAL 的三层关系
+
+left to right direction
+
+package "S32K 软件生态（nxp.com 下载）" {
+  rectangle "S32 Design Studio\n(S32DS，免费 IDE\n集成编译 / 调试 / SDK 导入)" as S32DS <<blue>>
+  rectangle "RTD 驱动包\nReal-Time Drivers\n裸机 / SDK 风格驱动" as RTD <<green>>
+  rectangle "AUTOSAR MCAL 包\n（RTD AUTOSAR 版\n需 EB tresos 配置生成）" as MCAL <<orange>>
+  rectangle "Development Package\n板级示例 / 驱动整合包\n（S32K1 系列）" as DevPkg <<yellow>>
+}
+rectangle "EB tresos\n（Elektrobit 配置工具）" as Tresos <<purple>>
+
+S32DS --> RTD : IDE 内下载 / 集成
+S32DS --> DevPkg : 工程创建向导
+Tresos --> MCAL : 配置 + 生成
+RTD .down.> MCAL : 同源不同封装
+@enduml

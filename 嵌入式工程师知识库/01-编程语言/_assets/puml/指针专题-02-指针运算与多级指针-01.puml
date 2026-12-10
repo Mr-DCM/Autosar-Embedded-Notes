@@ -1,0 +1,16 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title CanIf 风格出参二级指针：被调函数改写调用者的指针
+participant "应用任务" as App <<blue>>
+participant "CanDrv 驱动" as Drv <<green>>
+
+App -> App : uint8 *rxData = NULL_PTR;
+App -> Drv : CanDrv_GetRxBuffer(&rxData, &len)
+activate Drv
+Drv -> Drv : 取接收 FIFO 头部槽位
+Drv --> App : *rxData = &fifo[head].data[0]; 返回 E_OK
+deactivate Drv
+note over App,Drv : 函数通过 *rxData 把槽位地址“写回”调用者
+App -> App : 直接消费 rxData[0..len-1]
+App -> Drv : 消费完 CanDrv_ConsumeRxSlot()
+@enduml

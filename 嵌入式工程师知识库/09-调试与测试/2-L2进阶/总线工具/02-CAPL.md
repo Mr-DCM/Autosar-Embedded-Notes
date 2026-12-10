@@ -7,23 +7,7 @@
 
 CAPL（Vector Communication Access Programming Language）的执行模型是**事件驱动**：脚本不写 main 循环，你只注册"某事件发生时干什么"。事件源包括总线报文到达、定时器到期、按键、系统变量变化、测量启停等。CANoe 内核收到事件后回调你的 handler——本质和单片机中断向量表一个思路，写过裸机驱式的工程师秒懂。
 
-```plantuml
-@startuml
-title CAPL 事件驱动模型：谁在什么时候调你的代码
-skinparam defaultFontName "Microsoft YaHei"
-rectangle "CANoe 测量内核" as KERNEL
-database "DBC\n(报文/信号定义)" as DBC
-rectangle "CAPL 节点\n(编译成 .NET 组件运行)" as CAPL
-
-KERNEL --> CAPL : on start（测量启动,初始化）
-KERNEL --> CAPL : on message EngineData（该报文到达）
-KERNEL --> CAPL : on timer cycT（定时器到期）
-KERNEL --> CAPL : on key 's'（用户按键）
-KERNEL --> CAPL : on sysvar Panel.Switch（面板变量变化）
-CAPL --> KERNEL : output(msg) 发报文 / write() 打印 / setTimer() 重排定时
-CAPL ..> DBC : 按符号名引用报文与信号\nmsg.EngineSpeed
-@enduml
-```
+![CAPL 事件驱动模型：谁在什么时候调你的代码](../../_assets/svg/总线工具-02-CAPL-01.svg)
 
 两个心智模型：**定时器要手动续命**（到期回调一次就停，循环发送必须 `setTimer` 重排）；**报文是结构体**（`message EngineData msg;` 之后按 `msg.EngineSpeed` 读写，字节序/缩放由 DBC 处理）。
 
@@ -98,7 +82,7 @@ on message EngineData {
 
 on timer tmTimeout {
   write("[ALARM] EngineData lost! rx=%d, expect ~3 per 300ms", gRxCount);
-  testStepFail("Heartbeat", "EngineData timeout");   /* 测试模式下判失败 */
+  /* 注：testStepFail("Heartbeat", "EngineData timeout") 仅限 Test Node/Test Module 中调用，仿真 Network Node 不可直接调用 */
   setTimer(tmTimeout, RX_TIMEOUT);           /* 继续监控下一窗 */
 }
 
@@ -109,7 +93,7 @@ on key 's' {                                 /* 手动一键注入故障场景 *
 }
 
 on errorFrame {
-  write("[ALARM] error frame on bus, time=%fs", timeNowInt()/1000000.0);
+  write("[ALARM] error frame on bus, time=%fs", timeNowFloat()/100000.0); /* 或 timeNowNS()/1000000000.0 */
 }
 ```
 
@@ -130,8 +114,8 @@ on errorFrame {
 | `write("fmt",...)` | Write 窗口日志 |
 | `sysSetVariable / @sysvar::X::Y` | 系统变量读写 |
 | `diagRequest ... SendRequest()` | 发诊断请求 |
-| `timeNowInt()` / `timeNowNS()` | 当前时基 |
-| `testStepPass/Fail(name, desc)` | 测试断言 |
+| `timeNow()` / `timeNowInt64()` / `timeNowNS()` | 当前时基（`timeNow`/`timeNowFloat` 为 10 µs 单位；`timeNowInt64`/`timeNowNS` 为 1 ns 单位） |
+| `testStepPass/Fail(name, desc)` | 测试断言（仅限 Test Node / Test Module，仿真 Network Node 不可调用） |
 
 ## 易错点与陷阱
 

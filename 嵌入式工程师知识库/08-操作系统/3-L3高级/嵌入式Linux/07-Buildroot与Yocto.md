@@ -14,29 +14,7 @@
 
 ## 核心概念
 
-```plantuml
-@startuml
-title 构建系统全景：输入到镜像（对照 MCU 工具链）
-skinparam defaultFontName "Microsoft YaHei"
-package "输入（你写的部分）" {
-  [defconfig\n板级选择与包开关] as CFG
-  [board overlay/\n设备树、内核补丁、配置文件] as OVL
-}
-package "Buildroot 或 Yocto" {
-  [交叉工具链\n（可自产或外部）] as TC
-  [源码包\n（下载/本地 git）] as SRC
-  [按依赖拓扑\n逐包编译+安装到 staging] as BUILD
-  [打包 rootfs\n+ 生成镜像/SDK] as IMG
-}
-CFG --> BUILD
-OVL --> IMG
-TC --> BUILD
-SRC --> BUILD
-BUILD --> IMG
-IMG --> [产物：\nboot.img + rootfs.img\n+ 可分发 SDK] as OUT
-note bottom of BUILD : MCU 对照：Tresos 生成配置 +\nIDE 全量编译 + 产线镜像打包\n——这里全部自动化且全源码可溯
-@enduml
-```
+![构建系统全景：输入到镜像（对照 MCU 工具链）](../../_assets/svg/嵌入式Linux-07-Buildroot与Yocto-01.svg)
 
 ## 详解
 
@@ -64,7 +42,7 @@ note bottom of BUILD : MCU 对照：Tresos 生成配置 +\nIDE 全量编译 + �
 | 维度 | Buildroot | Yocto/BitBake |
 |---|---|---|
 | 学习曲线 | 一天入门 | 一周起步 |
-| 包管理 | 每次全量重编，无二进制包库 | 可产出/复用 rpm/deb 包，增量能力强 |
+| 包管理 | 通过 `.stamp_*` 标记支持本机增量编译，无二进制包库（rpm/deb）与跨机 sstate 缓存 | 可产出/复用 rpm/deb 包，增量与跨机缓存能力强 |
 | 定制机制 | menuconfig + overlay 目录 | layer 叠加、bbappend 覆盖 |
 | 工具链 | 默认自产，也可外部 | 自产 + 多工具链支持，SDK 一等公民 |
 | 生态 | 社区包数量有限 | OE 生态海量配方、厂商 BSP 全线支持 |
@@ -74,7 +52,7 @@ note bottom of BUILD : MCU 对照：Tresos 生成配置 +\nIDE 全量编译 + �
 
 - **AGL（Automotive Grade Linux）**：Linux 基金会主导、基于 Yocto 的车载发行版，主攻 IVI/座舱（音频、蓝牙、导航 HMI），提供规范化的服务框架；
 - 量产座舱域控的典型软件栈：Hypervisor 上跑 Linux/Android（IVI）+ QNX（仪表）+ RTOS/AUTOSAR（车控备份核）——**Linux 不是整车"唯一的 OS"，而是"座舱那一格"的 OS**；
-- **域控与 SOA**：中央计算 + 区域控制的架构下，服务化通信（SOME/IP、DDS）把"功能"从"ECU 固件"解耦成"网络服务"——Linux 侧的中间件（vsomeip 等）与 MCU 侧 AUTOSAR 的 SoAd/SOMEIP-SD 说着同一种协议，这正是两个世界工程师协作的接口面；
+- **域控与 SOA**：中央计算 + 区域控制的架构下，服务化通信（SOME/IP、DDS）把"功能"从"ECU 固件"解耦成"网络服务"——Linux 侧的中间件（vsomeip 等）与 MCU 侧 AUTOSAR 的 SoAd/Sd（配合 SomeIpXf）说着同一种协议，这正是两个世界工程师协作的接口面；
 - 车控（动力/底盘/车身安全件）仍留在 AUTOSAR MCU 上：实时性确定、内存静态、认证体系成熟——Linux 侧补实时（PREEMPT_RT）也只够"软实时"，替代不了 µs 级硬实时。
 
 ### 为何座舱域控用 Linux，而 MCU 用 AUTOSAR（一句话版）
@@ -84,7 +62,7 @@ note bottom of BUILD : MCU 对照：Tresos 生成配置 +\nIDE 全量编译 + �
 | 负载类型 | GPU 渲染、多媒体编解码、网络应用 | 周期控制、硬实时中断 |
 | 生态需求 | 海量中间件/开源栈（图形、蓝牙、浏览器） | 认证过的 BSW 栈、配置工具链 |
 | 实时要求 | 100ms 级"人感流畅"即可 | µs~ms 级确定性，错过即事故 |
-| 安全认证 | ASIL-B 上下（配合 MCU 兜底） | ASIL-C/D |
+| 安全认证 | 本身按 QM 管理（仪表报警等 ASIL-B 需求落在独立安全 MCU 或认证 RTOS/Hypervisor 分区） | ASIL-C/D |
 | 结论 | Linux（生态+算力） | AUTOSAR OS（确定+认证） |
 
 两个世界的工程师协作面：**MCU 出实时与安全，Linux 出体验与生态，SOME/IP/Ethernet 把两者缝起来**——懂两边的对照表，就是跨界的竞争力。
@@ -95,7 +73,7 @@ note bottom of BUILD : MCU 对照：Tresos 生成配置 +\nIDE 全量编译 + �
 2. **现象：直接改了 poky/meta 里的文件，下次换层/升级全没了。原因：违反"不碰底层、用 bbappend/自建 layer 覆盖"的铁律**。对策：BSP 改动进 BSP layer，应用进自研 layer，用 `bitbake-layers show-layers` 理清优先级与覆盖关系。
 3. **现象：Buildroot 改了一个包的源码，make 后镜像没变化。原因：构建系统按指纹缓存，直接改 output/ 下的源码不会触发重编**。对策：`make <pkg>-dirclean` 或 `make <pkg>-rebuild` 明确重编；正规做法是把补丁/自有源放进 package 定义里。
 4. **现象：把开发机上的 .so 直接塞进 rootfs，板上 segfault。原因：库是 x86 架构或 ABI 不匹配**。对策：所有 rootfs 内容必须来自构建系统产出（它保证架构一致）；自查用 `file` 看架构——手工塞文件本来就是被构建系统反对的操作。
-5. **现象：内核/设备树改了老半天，Yocto 一直用旧源。原因：SRCREV 没指向新提交或没 bump PV/PR，源码缓存未失效**。对策：git 方式引用时更新 SRCREV；`bitbake -c cleanall linux-xxx` 后重建；理解"配方说了算，不是文件系统里有什么说了算"。
+5. **现象：内核/设备树改了老半天，Yocto 一直用旧源。原因：SRCREV 没指向新提交或没 bump PV/PR，源码缓存未失效**。对策：git 方式引用时更新 SRCREV；先用 `bitbake -c cleansstate linux-xxx`（保留 `DL_DIR` 下载缓存，彻底重拉再用 `-c cleanall`）后重建；理解"配方说了算，不是文件系统里有什么说了算"。
 6. **现象：以为上了 Linux 就能跑 AGL 做车控。原因：AGL 定位是 IVI/座舱发行版，不含 ASIL-D 车控实时栈**。对策：架构上走"SoC（Linux/AGL）+ 安全 MCU（AUTOSAR）+ SOME/IP 桥"的分工，实时与安全职责留在 MCU 侧。
 
 ## 面试高频题

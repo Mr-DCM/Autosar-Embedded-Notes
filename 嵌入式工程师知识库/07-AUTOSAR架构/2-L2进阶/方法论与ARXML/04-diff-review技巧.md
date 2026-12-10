@@ -11,24 +11,7 @@
 
 XML 同一内容可有多种序列化：属性顺序、缩进、换行、自闭合标签（`<X/>` vs `<X></X>`）。工具导出的两次文件若格式有差，文本 diff 会满屏假差异。所以流程第一步永远是**规范化**：
 
-```plantuml
-@startuml
-title 配置 diff review 流程
-skinparam defaultFontName "Microsoft YaHei"
-start
-:拿到两版 arxml/xdm;
-:第一步：规范化\n统一格式化（缩进/属性顺序/自闭合）\n或经工具重新导出;
-:第二步：文本 diff\nBeyond Compare / VS Code / git diff;
-:第三步：过滤噪音\n只看 ECUC-CONTAINER-VALUE 增删\n与 PARAMETER/REFERENCE 值变化;
-if (差异是否符合变更单预期?) then (是)
-  :按 checklist 逐条评审\n（越界/def-ref 失配/引用断链）;
-else (否)
-  :打回：先解释"谁改的、为什么改"\n再谈技术评审;
-endif
-:diff 报告随变更单归档;
-stop
-@enduml
-```
+![配置 diff review 流程](../../_assets/svg/方法论与ARXML-04-diff-review技巧-01.svg)
 
 规范化手段三选一：XML 格式化工具（如 VS Code 的 XML Tools "Format as XML"）、xmllint `--format`、或最稳的"都用同一工具同一版本重新导出"。**三招共同前提：规范化本身不能改内容**——只动序列化，不动树。
 
@@ -83,7 +66,7 @@ stop
 
 ```
 <ECUC-NUMERICAL-PARAM-VALUE>
-  <SHORT-NAME>CanIfTxPduCanId</SHORT-NAME>
+  <DEFINITION-REF DEST="ECUC-INTEGER-PARAM-DEF">/AUTOSAR/EcucDefs/CanIf/CanIfInitCfg/CanIfTxPduCfg/CanIfTxPduCanId</DEFINITION-REF>
 -   <VALUE>290</VALUE>
 +   <VALUE>291</VALUE>
 </ECUC-NUMERICAL-PARAM-VALUE>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2016" height="1182" viewBox="0 0 2016 1182" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444444"/></marker></defs>
+<rect x="0" y="0" width="2016" height="1182" fill="#FFFFFF"/>
+<text x="1128" y="44" text-anchor="middle" font-size="32.3" fill="#1F3A5F" font-weight="bold">RPC 全链：Dcm（Core0）→ CDC_SWC（Core1）跨核读 DID 0x1021</text>
+<text x="1128" y="87" text-anchor="middle" font-size="24.2" fill="#666666">RTE 为跨分区同步 C/S 自动生成：Spinlock 保护的共享队列 + 双向跨核 SetEvent（均走 X-Signal）</text>
+<rect x="44" y="128" width="1926" height="324" rx="13" fill="#F4F8FD" stroke="#7A96BC" stroke-width="1.8" stroke-dasharray="7,4"/>
+<text x="78" y="170" text-anchor="start" font-size="21.5" fill="#2F4B6E" font-weight="bold">客户端 Core0 · BswTask_Core0（Dcm 诊断任务）1→4</text>
+<rect x="78" y="196" width="442" height="229" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="299" y="239" text-anchor="middle" font-size="24.2" fill="#2F4B6E" font-weight="bold">1. 调用入口</text>
+<text x="299" y="272" text-anchor="middle" font-size="21.5" fill="#2F4B6E">Rte_Call_Dcm_…_ReadData</text>
+<text x="299" y="302" text-anchor="middle" font-size="21.5" fill="#2F4B6E"></text>
+<text x="299" y="332" text-anchor="middle" font-size="21.5" fill="#2F4B6E"></text>
+<text x="299" y="362" text-anchor="middle" font-size="21.5" fill="#2F4B6E">SuspendOSInterrupts</text>
+<text x="299" y="393" text-anchor="middle" font-size="21.5" fill="#2F4B6E">进临界区</text>
+<rect x="548" y="196" width="442" height="229" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="770" y="269" text-anchor="middle" font-size="24.2" fill="#2F4B6E" font-weight="bold">2. 置请求状态</text>
+<text x="770" y="302" text-anchor="middle" font-size="21.5" fill="#2F4B6E">ClientQueue.Rte_CallCompleted</text>
+<text x="770" y="332" text-anchor="middle" font-size="21.5" fill="#2F4B6E">    = FALSE</text>
+<text x="770" y="362" text-anchor="middle" font-size="21.5" fill="#2F4B6E">ClientQueue.OpStatus = OpStatus</text>
+<rect x="1019" y="196" width="442" height="229" rx="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+<text x="1240" y="269" text-anchor="middle" font-size="24.2" fill="#5B3E96" font-weight="bold">3. 写 IOC 队列</text>
+<text x="1240" y="302" text-anchor="middle" font-size="21.5" fill="#5B3E96">Rte_IocSend_…</text>
+<text x="1240" y="332" text-anchor="middle" font-size="21.5" fill="#5B3E96">GetSpinlock →写 1 格环形队列</text>
+<text x="1240" y="362" text-anchor="middle" font-size="21.5" fill="#5B3E96">→ ReleaseSpinlock</text>
+<rect x="1489" y="196" width="442" height="229" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<text x="1710" y="269" text-anchor="middle" font-size="24.2" fill="#B3541E" font-weight="bold">4. 跨核唤醒服务端</text>
+<text x="1710" y="302" text-anchor="middle" font-size="21.5" fill="#B3541E">SetEvent(AppTask_Core1_HighPri,</text>
+<text x="1710" y="332" text-anchor="middle" font-size="21.5" fill="#B3541E">  Rte_Ev_Run_…_CSI_DIDRead1021)</text>
+<text x="1710" y="362" text-anchor="middle" font-size="21.5" fill="#B3541E">→ 走 X-Signal 到 Core1</text>
+<line x1="520" y1="310" x2="548" y2="310" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="991" y1="310" x2="1019" y2="310" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="1461" y1="310" x2="1489" y2="310" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="44" y="487" width="1926" height="134" rx="13" fill="#FDF8E7" stroke="#BF9000" stroke-width="1.8" stroke-dasharray="7,4"/>
+<text x="78" y="528" text-anchor="start" font-size="21.5" fill="#7F6000" font-weight="bold">跨核边界：X-Signal 软件中断（双向）</text>
+<text x="78" y="573" text-anchor="start" font-size="24.2" fill="#666666">4. Core0 → Core1：置事件让服务端任务就绪　　　|　　　9. Core1 → Core0：置事件唤醒客户端 WaitEvent 等待点</text>
+<line x1="1710" y1="425" x2="1710" y2="487" fill="none" stroke="#A12F2B" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="1710" y1="621" x2="1710" y2="666" fill="none" stroke="#A12F2B" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="44" y="666" width="1926" height="324" rx="13" fill="#F4F8FD" stroke="#7A96BC" stroke-width="1.8" stroke-dasharray="7,4"/>
+<text x="78" y="707" text-anchor="start" font-size="21.5" fill="#2F4B6E" font-weight="bold">服务端 Core1 · AppTask_Core1_HighPri（CDC_SWC 事件循环）6→9</text>
+<rect x="78" y="733" width="442" height="229" rx="8" fill="#E6F7F7" stroke="#4FB3B3" stroke-width="1.4"/>
+<text x="299" y="807" text-anchor="middle" font-size="24.2" fill="#267575" font-weight="bold">6. 事件循环命中</text>
+<text x="299" y="840" text-anchor="middle" font-size="21.5" fill="#267575">if (ev &amp; Rte_Ev_Run_CDC_SWC_</text>
+<text x="299" y="870" text-anchor="middle" font-size="21.5" fill="#267575">        CSI_DIDRead1021)</text>
+<text x="299" y="900" text-anchor="middle" font-size="21.5" fill="#267575"></text>
+<rect x="548" y="733" width="442" height="229" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="770" y="807" text-anchor="middle" font-size="24.2" fill="#3F6F35" font-weight="bold">7. 取请求</text>
+<text x="770" y="840" text-anchor="middle" font-size="21.5" fill="#3F6F35">while (Rte_IocReceive_…(&amp;clientId)</text>
+<text x="770" y="870" text-anchor="middle" font-size="21.5" fill="#3F6F35">             == OK)</text>
+<text x="770" y="900" text-anchor="middle" font-size="21.5" fill="#3F6F35">从 IOC 队列逐条取</text>
+<rect x="1019" y="733" width="442" height="229" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="1240" y="807" text-anchor="middle" font-size="24.2" fill="#3F6F35" font-weight="bold">8. 执行服务函数</text>
+<text x="1240" y="840" text-anchor="middle" font-size="21.5" fill="#3F6F35">ClientQueue-&gt;Rte_Result =</text>
+<text x="1240" y="870" text-anchor="middle" font-size="21.5" fill="#3F6F35">  CSI_DIDRead1021(OpStatus,</text>
+<text x="1240" y="900" text-anchor="middle" font-size="21.5" fill="#3F6F35">                  &amp;ClientQueue-&gt;Data)</text>
+<rect x="1489" y="733" width="442" height="229" rx="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+<text x="1710" y="807" text-anchor="middle" font-size="24.2" fill="#8A6100" font-weight="bold">9. 写回并唤醒客户端</text>
+<text x="1710" y="840" text-anchor="middle" font-size="21.5" fill="#8A6100">Rte_CallCompleted = TRUE</text>
+<text x="1710" y="870" text-anchor="middle" font-size="21.5" fill="#8A6100">SetEvent(waitingTask=BswTask_Core0,</text>
+<text x="1710" y="900" text-anchor="middle" font-size="21.5" fill="#8A6100">  RTE_TASK_WAITPOINT_EVENT_MASK)</text>
+<line x1="520" y1="847" x2="548" y2="847" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="991" y1="847" x2="1019" y2="847" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="1461" y1="847" x2="1489" y2="847" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="1710" y1="965" x2="1710" y2="1022" fill="none" stroke="#A12F2B" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="44" y="1024" width="1008" height="123" rx="8" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.4"/>
+<text x="548" y="1060" text-anchor="middle" font-size="24.2" fill="#A12F2B" font-weight="bold">5. 客户端挂起（紧跟 4 之后）</text>
+<text x="548" y="1093" text-anchor="middle" font-size="21.5" fill="#A12F2B">do { WaitEvent(Rte_Ev_WP_BswTask_Core0); … } while (!Rte_CallCompleted)</text>
+<text x="548" y="1123" text-anchor="middle" font-size="21.5" fill="#A12F2B">→ 让出 CPU：RPC 的"同步"语义由 OS 事件等待实现（P2 计时中）</text>
+<rect x="1075" y="1024" width="896" height="123" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="1523" y="1060" text-anchor="middle" font-size="24.2" fill="#3F6F35" font-weight="bold">10. 唤醒回拷（9 之后）</text>
+<text x="1523" y="1093" text-anchor="middle" font-size="21.5" fill="#3F6F35">Data ← ClientQueue.Data；ret ← ClientQueue.Rte_Result</text>
+<text x="1523" y="1123" text-anchor="middle" font-size="21.5" fill="#3F6F35">→ 返回 Dcm，P2 响应继续</text>
+</svg>

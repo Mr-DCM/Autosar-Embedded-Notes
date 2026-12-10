@@ -1,0 +1,17 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title LDF 双核心：帧定义（内容）+ 调度表（时间）共同决定总线行为
+
+package "LDF 数据库" {
+  rectangle "节点 / 信号 / 帧定义\n(LIN_protocol / speed / Nodes /\nSignals / Frames)" as CONTENT <<green>>
+  rectangle "调度表 (Schedule_tables)\n按序执行的表项 + 每项延时 (delay)" as SCHED <<orange>>
+}
+
+rectangle "LIN 主节点软件\n(何时发哪帧帧头)" as MASTER <<blue>>
+rectangle "LIN 从节点配置\n(哪个 ID 应答、怎么排信号)" as SLAVE <<purple>>
+
+CONTENT --> SCHED : 表项引用帧名/ID
+SCHED --> MASTER : 驱动时序控制
+CONTENT --> SLAVE : 定义帧格式与信号位图
+MASTER --> SLAVE : 按调度表轮询驱动全网通信
+@enduml

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2100" height="1120" viewBox="0 0 2100 1120" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444444"/></marker></defs>
+<rect x="0" y="0" width="2100" height="1120" fill="#FFFFFF"/>
+<text x="1050" y="32" text-anchor="middle" font-size="33.6" font-weight="bold" fill="#1F3A5F">M_CAN 参数配置演算</text>
+<text x="1050" y="68" text-anchor="middle" font-size="22.4" fill="#666666">示例：500 kbit/s、采样点 75%、fCAN = 40 MHz、N = 16</text>
+<rect x="60" y="105" width="460" height="112" rx="9" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="290" y="138" text-anchor="middle" font-size="25.2" fill="#2F4B6E" font-weight="bold">B</text>
+<text x="290" y="167" text-anchor="middle" font-size="22.4" fill="#2F4B6E">500 kbit/s</text>
+<text x="290" y="194" text-anchor="middle" font-size="22.4" fill="#2F4B6E">演算输入</text>
+<rect x="560" y="105" width="460" height="112" rx="9" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<text x="790" y="138" text-anchor="middle" font-size="25.2" fill="#B3541E" font-weight="bold">SP</text>
+<text x="790" y="167" text-anchor="middle" font-size="22.4" fill="#B3541E">75%</text>
+<text x="790" y="194" text-anchor="middle" font-size="22.4" fill="#B3541E">演算输入</text>
+<rect x="1060" y="105" width="460" height="112" rx="9" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+<text x="1290" y="138" text-anchor="middle" font-size="25.2" fill="#5B3E96" font-weight="bold">fCAN</text>
+<text x="1290" y="167" text-anchor="middle" font-size="22.4" fill="#5B3E96">40 MHz</text>
+<text x="1290" y="194" text-anchor="middle" font-size="22.4" fill="#5B3E96">演算输入</text>
+<rect x="1560" y="105" width="460" height="112" rx="9" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="1790" y="138" text-anchor="middle" font-size="25.2" fill="#3F6F35" font-weight="bold">N</text>
+<text x="1790" y="167" text-anchor="middle" font-size="22.4" fill="#3F6F35">16 Tq</text>
+<text x="1790" y="194" text-anchor="middle" font-size="22.4" fill="#3F6F35">演算输入</text>
+<rect x="60" y="265" width="1250" height="112" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<rect x="76" y="283" width="40" height="40" rx="20" fill="#7A96BC" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="96" y="310" text-anchor="middle" font-size="22.4" fill="#FFFFFF" font-weight="bold">1</text>
+<text x="132" y="299" text-anchor="start" font-size="22.4" fill="#2F4B6E" font-weight="bold">时间量子</text>
+<text x="132" y="332" text-anchor="start" font-size="25.2" fill="#2F4B6E" font-weight="bold">Tq = 1 / (500000 × 16) = 125 ns</text>
+<text x="132" y="359" text-anchor="start" font-size="22.4" fill="#2F4B6E">每一位的时间</text>
+<rect x="60" y="407" width="1250" height="112" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<rect x="76" y="425" width="40" height="40" rx="20" fill="#E07B39" stroke="#E07B39" stroke-width="1.4"/>
+<text x="96" y="452" text-anchor="middle" font-size="22.4" fill="#FFFFFF" font-weight="bold">2</text>
+<text x="132" y="441" text-anchor="start" font-size="22.4" fill="#B3541E" font-weight="bold">BRP</text>
+<text x="132" y="474" text-anchor="start" font-size="25.2" fill="#B3541E" font-weight="bold">NBRP = 40 MHz × 125 ns − 1 = 4</text>
+<text x="132" y="501" text-anchor="start" font-size="22.4" fill="#B3541E">分频系数 = NBRP + 1 = 5</text>
+<rect x="60" y="549" width="1250" height="112" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<rect x="76" y="567" width="40" height="40" rx="20" fill="#5B9A4D" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="96" y="594" text-anchor="middle" font-size="22.4" fill="#FFFFFF" font-weight="bold">3</text>
+<text x="132" y="583" text-anchor="start" font-size="22.4" fill="#3F6F35" font-weight="bold">TSEG1</text>
+<text x="132" y="616" text-anchor="start" font-size="25.2" fill="#3F6F35" font-weight="bold">TSEG1 = 0.75 × 16 − 1 = 11</text>
+<text x="132" y="643" text-anchor="start" font-size="22.4" fill="#3F6F35">概念段长</text>
+<rect x="60" y="691" width="1250" height="112" rx="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+<rect x="76" y="709" width="40" height="40" rx="20" fill="#7B5FB5" stroke="#7B5FB5" stroke-width="1.4"/>
+<text x="96" y="736" text-anchor="middle" font-size="22.4" fill="#FFFFFF" font-weight="bold">4</text>
+<text x="132" y="725" text-anchor="start" font-size="22.4" fill="#5B3E96" font-weight="bold">TSEG2</text>
+<text x="132" y="758" text-anchor="start" font-size="25.2" fill="#5B3E96" font-weight="bold">TSEG2 = 16 − 1 − 11 = 4</text>
+<text x="132" y="785" text-anchor="start" font-size="22.4" fill="#5B3E96">概念段长</text>
+<rect x="60" y="833" width="1250" height="112" rx="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+<rect x="76" y="851" width="40" height="40" rx="20" fill="#BF9000" stroke="#BF9000" stroke-width="1.4"/>
+<text x="96" y="878" text-anchor="middle" font-size="22.4" fill="#FFFFFF" font-weight="bold">5</text>
+<text x="132" y="867" text-anchor="start" font-size="22.4" fill="#8A6100" font-weight="bold">寄存器编码</text>
+<text x="132" y="900" text-anchor="start" font-size="25.2" fill="#8A6100" font-weight="bold">NTSEG1 = 10，NTSEG2 = 3</text>
+<text x="132" y="927" text-anchor="start" font-size="22.4" fill="#8A6100">写入 M_CAN NBTP 字段</text>
+<rect x="1370" y="265" width="670" height="180" rx="9" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="1705" y="332" text-anchor="middle" font-size="25.2" fill="#3F6F35" font-weight="bold">回算验证</text>
+<text x="1705" y="361" text-anchor="middle" font-size="22.4" fill="#3F6F35">Bactual = 40 MHz / (5 × 16) = 500 kbit/s</text>
+<text x="1705" y="388" text-anchor="middle" font-size="22.4" fill="#3F6F35">SPactual = 12 / 16 × 100% = 75%</text>
+<rect x="1370" y="480" width="670" height="205" rx="9" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="1705" y="532" text-anchor="middle" font-size="25.2" fill="#2F4B6E" font-weight="bold">最终写入</text>
+<text x="1705" y="561" text-anchor="middle" font-size="22.4" fill="#2F4B6E">NBRP = 4</text>
+<text x="1705" y="588" text-anchor="middle" font-size="22.4" fill="#2F4B6E">NTSEG1 = 10</text>
+<text x="1705" y="615" text-anchor="middle" font-size="22.4" fill="#2F4B6E">NTSEG2 = 3</text>
+<text x="1705" y="642" text-anchor="middle" font-size="22.4" fill="#2F4B6E">NSJW：按同步容差另行确定</text>
+<rect x="1370" y="720" width="670" height="205" rx="9" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<text x="1705" y="786" text-anchor="middle" font-size="25.2" fill="#B3541E" font-weight="bold">结果</text>
+<text x="1705" y="815" text-anchor="middle" font-size="22.4" fill="#B3541E">实际波特率 = 500 kbit/s</text>
+<text x="1705" y="842" text-anchor="middle" font-size="22.4" fill="#B3541E">实际采样点 = 75%</text>
+<text x="1705" y="869" text-anchor="middle" font-size="22.4" fill="#B3541E">概念段长与寄存器编码一致</text>
+<text x="1050" y="1040" text-anchor="middle" font-size="22.4" fill="#666666">本例用于演示计算顺序；实际 N 需结合器件范围、时钟误差和工具约束选取。</text>
+</svg>

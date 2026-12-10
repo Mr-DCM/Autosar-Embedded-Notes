@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="464" viewBox="0 0 1000 464">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#D9534F"/>
+    </marker>
+    <style>
+      text { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; }
+      .title { font-size: 18px; font-weight: bold; fill: #1F3A5F; }
+      .box-title { font-size: 13.5px; font-weight: bold; }
+      .box-sub { font-size: 11.5px; }
+      .lbl-bold { font-size: 12px; font-weight: bold; }
+    </style>
+  </defs>
+
+  <rect width="1000" height="464" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="500" y="34" text-anchor="middle" class="title">外设初始化流程中的屏障插入点</text>
+
+  <!-- Row 1 Background Guide -->
+  <rect x="24" y="56" width="952" height="136" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <text x="40" y="79" class="lbl-bold" fill="#4A5A72">阶段一：寄存器配置与启动序列（每次关键写入后插入数据同步屏障）</text>
+
+  <!-- Step 1 -->
+  <rect x="40" y="96" width="152" height="74" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="116" y="124" text-anchor="middle" class="box-title" fill="#2F4B6E">1. 写时钟使能</text>
+  <text x="116" y="148" text-anchor="middle" class="box-sub" fill="#4A5A72">CLK_EN = 1</text>
+  <line x1="192" y1="133" x2="218" y2="133" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+
+  <!-- Barrier 1 -->
+  <rect x="222" y="90" width="156" height="86" rx="12" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.7"/>
+  <text x="300" y="115" text-anchor="middle" class="lbl-bold" fill="#8A6100">屏障点 ①</text>
+  <text x="300" y="137" text-anchor="middle" class="box-title" fill="#8A6100">__DSB() / __dsync()</text>
+  <text x="300" y="159" text-anchor="middle" class="box-sub" fill="#8A6100">等待时钟使能真正生效</text>
+  <line x1="378" y1="133" x2="404" y2="133" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+
+  <!-- Step 2 -->
+  <rect x="408" y="96" width="152" height="74" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="484" y="124" text-anchor="middle" class="box-title" fill="#2F4B6E">2. 写外设配置</text>
+  <text x="484" y="148" text-anchor="middle" class="box-sub" fill="#4A5A72">CFG = ...</text>
+  <line x1="560" y1="133" x2="586" y2="133" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+
+  <!-- Barrier 2 -->
+  <rect x="590" y="90" width="156" height="86" rx="12" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.7"/>
+  <text x="668" y="115" text-anchor="middle" class="lbl-bold" fill="#8A6100">屏障点 ②</text>
+  <text x="668" y="137" text-anchor="middle" class="box-title" fill="#8A6100">__DSB() / __dsync()</text>
+  <text x="668" y="159" text-anchor="middle" class="box-sub" fill="#8A6100">等待配置写入落地</text>
+  <line x1="746" y1="133" x2="772" y2="133" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+
+  <!-- Step 3 -->
+  <rect x="776" y="96" width="180" height="74" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="866" y="124" text-anchor="middle" class="box-title" fill="#2F4B6E">3. 写启动位</text>
+  <text x="866" y="148" text-anchor="middle" class="box-sub" fill="#4A5A72">START = 1</text>
+
+  <!-- Row 2 Background Guide -->
+  <rect x="24" y="232" width="952" height="216" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <text x="960" y="256" text-anchor="end" class="lbl-bold" fill="#4A5A72">阶段二：就绪轮询与中断使能（使能中断后需 DSB + ISB 刷新流水线）</text>
+
+  <!-- Orthogonal Z-connector from Step 3 to Row 2 Barrier 3 -->
+  <path d="M 866 170 L 866 212 L 118 212 L 118 272" fill="none" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+
+  <!-- Barrier 3 -->
+  <rect x="40" y="276" width="156" height="86" rx="12" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.7"/>
+  <text x="118" y="301" text-anchor="middle" class="lbl-bold" fill="#8A6100">屏障点 ③</text>
+  <text x="118" y="323" text-anchor="middle" class="box-title" fill="#8A6100">__DSB() / __dsync()</text>
+  <text x="118" y="345" text-anchor="middle" class="box-sub" fill="#8A6100">确保启动命令到达外设</text>
+  <line x1="196" y1="319" x2="222" y2="319" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+
+  <!-- Step 4 -->
+  <rect x="226" y="282" width="144" height="74" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="298" y="310" text-anchor="middle" class="box-title" fill="#2F4B6E">4. 轮询状态位</text>
+  <text x="298" y="334" text-anchor="middle" class="box-sub" fill="#4A5A72">读 INITDONE</text>
+  <line x1="370" y1="319" x2="394" y2="319" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+
+  <!-- Decision Diamond -->
+  <polygon points="462,284 526,319 462,354 398,319" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="462" y="323" text-anchor="middle" class="lbl-bold" fill="#8A6100">INITDONE == 1?</text>
+
+  <!-- Branch YES -->
+  <line x1="526" y1="319" x2="564" y2="319" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <text x="544" y="310" text-anchor="middle" class="lbl-bold" fill="#3F6F35">是</text>
+
+  <!-- Step 5 -->
+  <rect x="568" y="282" width="148" height="74" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="642" y="310" text-anchor="middle" class="box-title" fill="#2F4B6E">5. 使能中断</text>
+  <text x="642" y="334" text-anchor="middle" class="box-sub" fill="#4A5A72">NVIC / 外设中断源</text>
+  <line x1="716" y1="319" x2="742" y2="319" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+
+  <!-- Barrier 4 (Green) -->
+  <rect x="746" y="276" width="214" height="86" rx="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.8"/>
+  <text x="853" y="301" text-anchor="middle" class="lbl-bold" fill="#3F6F35">屏障点 ④（最终同步）</text>
+  <text x="853" y="323" text-anchor="middle" class="box-title" fill="#3F6F35">__DSB() + __ISB() / __isync()</text>
+  <text x="853" y="345" text-anchor="middle" class="box-sub" fill="#3F6F35">中断生效并刷新流水线</text>
+
+  <!-- Branch NO (timeout) -->
+  <line x1="462" y1="354" x2="462" y2="390" stroke="#D9534F" stroke-width="1.7" marker-end="url(#arrow-red)"/>
+  <text x="472" y="378" class="lbl-bold" fill="#A12F2B">否，超时</text>
+  <rect x="372" y="394" width="180" height="38" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.6"/>
+  <text x="462" y="418" text-anchor="middle" class="box-title" fill="#A12F2B">上报初始化失败</text>
+</svg>

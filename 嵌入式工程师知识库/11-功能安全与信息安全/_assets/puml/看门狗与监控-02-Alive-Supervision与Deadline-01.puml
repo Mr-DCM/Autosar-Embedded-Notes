@@ -1,0 +1,24 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title Alive Supervision：活性指示与状态机判定（SWS_WdgM）
+participant "被监控实体 SE\n(如 10ms 任务)" as SE
+participant "WdgM_MainFunction\n(周期调度)" as WD
+participant "SE 本地状态机" as LS
+participant "WdgM 全局状态机" as GS
+SE -> WD : WdgM_CheckpointReached(SE, CP)\n(每个周期打卡一次)
+SE -> WD : WdgM_CheckpointReached(SE, CP) (×N)
+WD -> WD : 到达 WdgMSupervisionReferenceCycle\n统计打卡次数 N 与\nWdgMExpectedAliveIndications (E)
+alt N ∈ [E-WdgMMinMargin, E+WdgMMaxMargin]
+  WD -> LS : 本地状态保持 OK（或恢复 OK）
+else N 超出容差窗口
+  WD -> LS : 本地状态 → FAILED\n(超容忍周期 → EXPIRED)
+end
+LS -> GS : 本地状态聚合\n(任一 FAILED → 全局 FAILED\n任一 EXPIRED → 全局 EXPIRED)
+GS -> GS : 喂狗决策（SWS_WdgM）：\nOK / FAILED → 正常喂狗（FAILED 为防抖态）\nEXPIRED 超容忍 → STOPPED → 停喂狗 / WDT 复位
+note over SE, GS
+  每个 Alive 实例独立配置：
+  WdgMSupervisionReferenceCycle（单位：WdgM_MainFunction 周期数）
+  与 WdgMExpectedAliveIndications（该窗口内期望打卡次数），
+  无需所有 SE 统一取公倍数
+end note
+@enduml

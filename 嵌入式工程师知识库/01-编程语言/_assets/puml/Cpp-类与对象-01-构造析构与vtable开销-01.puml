@@ -1,0 +1,31 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 虚函数对象内存布局与调用链（Cortex-M，32 位）
+
+top to bottom direction
+
+rectangle "调用方" as Caller <<blue>>
+package "RAM : SpiDriver 对象" as RamPkg {
+  rectangle "vptr -> 指向 SpiDriver vtable" as Vptr <<green>>
+  rectangle "reg_ : 外设基址" as Reg <<green>>
+}
+package "Flash : vtable for SpiDriver" as VtblPkg {
+  rectangle "槽0 : &SpiDriver::Read" as Slot0 <<purple>>
+  rectangle "槽1 : &SpiDriver::Write" as Slot1 <<purple>>
+  rectangle "槽2/3 : &SpiDriver::~SpiDriver (D1/D0)" as Slot2 <<purple>>
+}
+rectangle "SpiDriver::Read 函数体 (Flash)" as ReadFn <<orange>>
+
+Caller --> Vptr : 1. ldr 取 vptr
+Vptr --> Slot0 : 2. 按槽位查表
+Slot0 --> ReadFn : 3. blx 间接跳转
+
+note right of RamPkg
+  等价于 C 手工多态：
+  struct SpiDriver {
+    const DriverOps *ops;
+    volatile uint32_t *reg;
+  };
+  调用：obj->ops->read(obj)
+end note
+@enduml

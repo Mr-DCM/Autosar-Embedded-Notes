@@ -19,24 +19,7 @@
 
 这和 C 里"结构体 + 函数指针表"的手工多态**在机器码层面等价**：vptr ≈ 结构体里手工放的操作表指针，vtable ≈ const 函数指针数组，虚调用 ≈ `obj->ops->read(obj)`。区别只在：C++ 由编译器自动插表、自动传 `this`、并在继承时自动复制/覆盖表项；C 里全靠手写，漏一项就是空指针调用。
 
-```plantuml
-@startuml
-title 虚函数对象内存布局与调用链（Cortex-M，32 位）
-skinparam defaultFontName "Microsoft YaHei"
-package "RAM : SpiDriver 对象" {
-  [vptr --> 指向 SpiDriver 的 vtable]
-  [reg_ : 外设基址]
-}
-package "Flash : vtable for SpiDriver" {
-  [槽0 : &SpiDriver::Read]
-  [槽1 : &IDriver::~IDriver]
-}
-[调用方] --> vptr : 1. ldr 取 vptr
-vptr --> [槽0 : &SpiDriver::Read] : 2. 按槽位取地址
-[槽0 : &SpiDriver::Read] --> [SpiDriver::Read 函数体] : 3. blx 间接跳转
-note over [RAM : SpiDriver 对象], [Flash : vtable for SpiDriver] : 等价于 C 里：\nstruct SpiDriver { const DriverOps* ops; volatile uint32_t* reg; };\n调用：obj->ops->read(obj)
-@enduml
-```
+![虚函数对象内存布局与调用链](../../../_assets/svg/Cpp-类与对象-01-构造析构与vtable开销-01.svg)
 
 ## 代码示例
 
@@ -127,7 +110,7 @@ void Poll_C(Driver* d) { d->ops->write(d, d->ops->read(d)); }
 1. **构造函数可以是虚函数吗？为什么？**
    答：不可以。虚调用依赖对象里已有的 vptr，而 vptr 正是在构造过程中才被设置的——"鸡生蛋"死循环。析构则必须（在多态删除场景下）是虚的。
 2. **说说 C++ 对象的构造顺序。**
-   答：最底层基类 → 按继承层次向上 → 每层成员按**类内声明序** → 最后构造函数体；析构严格逆序。基类构造期虚调用不下落是顺序规则的直接推论。
+   答：根基类 → 按继承层次向下到当前派生类 → 每层成员按**类内声明序** → 最后构造函数体；析构严格逆序。基类构造期虚调用不下落是顺序规则的直接推论。
 3. **虚函数和 C 函数指针表比，运行时到底贵在哪？**
    答：不贵——两者同构（表指针 + 间接跳转）。真正的差距在维护性：C++ 编译期校验签名/覆盖/漏实现，C 靠人肉纪律；以及 C++ 编译器可借 `final`/LTO 去虚化内联，C 的函数指针同样难以内联。
 4. **一个含 3 个虚函数的类，实例化 100 个对象，多占多少 RAM？**

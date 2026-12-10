@@ -1,0 +1,31 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title S32K 两条采样链路：软件触发 vs BCTU 硬件触发
+autonumber
+
+participant "应用软件" as SW <<blue>>
+participant "Adc\n(MCAL)" as ADC_M <<orange>>
+participant "触发源\n(eMIOS/LPIT)" as TRG <<yellow>>
+participant "BCTU" as BCTU <<purple>>
+participant "SAR_ADC" as ADC <<green>>
+participant "eDMA" as DMA <<orange>>
+
+== 软件触发链路（慢变量轮询） ==
+SW -> ADC_M : Adc_StartGroupConversion
+ADC_M -> ADC : 启动命令队列转换
+ADC --> SW : 完成中断 / 轮询读取
+note over SW, ADC : 时刻由软件决定：有调度延迟与抖动
+
+== BCTU 硬件触发链路（须先调用 Adc_EnableHardwareTrigger） ==
+TRG -> BCTU : 触发事件（eMIOS OPWMT 边沿）
+BCTU -> BCTU : 查触发列表\n（对应通道/单元）
+BCTU -> ADC : 背靠背分发转换命令\n（可多单元并行）
+alt 配置 DMA 搬运
+  ADC -> DMA : 转完请求
+  DMA -> DMA : 搬进内存缓冲\n（零 CPU）
+  DMA --> SW : 搬完通知（可选）
+else 中断搬运
+  ADC --> SW : 转换完成中断 → 组通知
+end
+note over TRG, ADC : 时刻由硬件决定：确定性、零抖动
+@enduml

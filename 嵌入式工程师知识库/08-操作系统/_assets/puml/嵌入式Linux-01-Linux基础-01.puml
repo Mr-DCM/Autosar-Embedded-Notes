@@ -1,0 +1,28 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title MCU 单镜像 vs Linux 三件套：启动接力对照
+package "MCU 世界（TC377 / S32K）" {
+  rectangle "ROM / BMI 引导头\n（BMHD0 / 复位向量）" as ROMCODE <<yellow>>
+  rectangle "启动软件 / Bootloader\n（少量早期初始化）" as BOOTSW <<orange>>
+  rectangle "应用 + RTE + BSW + MCAL\n链接成一个 .elf，整镜像烧 Flash" as ELF <<blue>>
+  ROMCODE --> BOOTSW : 跳转
+  BOOTSW --> ELF : 跳 main() / EcuM_Init
+}
+package "Linux 世界" {
+  rectangle "BootROM / SPL\n（片上 ROM + 一级搬运）" as SPL <<yellow>>
+  rectangle "U-Boot\n（二级：初始化 DDR/外设、\n装载内核+dtb、传 bootargs）" as UBOOT <<orange>>
+  rectangle "内核 Image + dtb\n调度/内存/VFS/驱动初始化" as KERNEL <<purple>>
+  rectangle "根文件系统 rootfs\n/usr/bin 应用、/lib 库、/etc 配置" as ROOTFS <<green>>
+  SPL --> UBOOT : 跳转
+  UBOOT --> KERNEL : 装载内核+dtb 并跳转
+  KERNEL --> ROOTFS : 挂载后拉起 init 进程
+}
+note bottom of ROOTFS
+  你的 app 在这里，是普通进程
+  不是"和内核一起链接的镜像"
+end note
+note right of UBOOT
+  对应 MCU 的 BMHD/启动软件
+  但功能厚得多（命令行、网络、USB 下载）
+end note
+@enduml

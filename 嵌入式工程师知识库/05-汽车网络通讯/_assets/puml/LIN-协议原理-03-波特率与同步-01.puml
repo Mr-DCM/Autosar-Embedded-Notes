@@ -1,0 +1,17 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 从机逐帧自同步流程（免晶振的核心机制）
+start
+:收到 Break\n复位波特率状态机;
+:捕获 Sync 字节 (0x55)\n连续 5 个下降沿时刻 t0~t4;
+:位时间 Tbit = (t4 - t0) / 8\n(5 个下降沿跨 8 个位周期);
+if (Tbit 与当前分频偏差 < 阈值?) then (是)
+  :微调分数分频比\n(数字锁相，平滑收敛);
+else (否，偏差过大)
+  :直接重设分频比\n(捕获新波特率);
+endif
+:按校正后波特率\n接收 PID / 发响应;
+note right : 帧内不再逐位重同步\n——这是 LIN 与 CAN\n的本质差异
+:帧结束，等待下一帧头\n重新校准一次;
+stop
+@enduml

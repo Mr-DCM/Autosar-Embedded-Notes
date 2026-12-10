@@ -1,0 +1,21 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+
+title 外部碎片的诞生：四步长出一个拿不出的洞
+autonumber
+
+participant "任务 A" as A <<blue>>
+participant "任务 B" as B <<green>>
+participant "堆 (空闲块链)" as H <<orange>>
+
+A -> H : malloc(100)
+H -> H : 从大块切出 [A:100]
+B -> H : malloc(60)
+H -> H : 切出 [B:60][A:100]
+A -> H : free(100)
+H -> H : 得到孤立空闲洞 100
+B -> H : malloc(150)
+H --> B : 失败！洞 100 与尾部空闲 60 被隔开\n（总空闲 ≥ 150 却拿不出）
+
+note over H : 若 free 时能与相邻空闲块合并\n洞会重新长回去——heap_4 的意义
+@enduml

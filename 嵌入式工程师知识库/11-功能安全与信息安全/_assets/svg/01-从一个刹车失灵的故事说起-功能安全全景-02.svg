@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="495" viewBox="0 0 900 495">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#5A6B84"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="900" height="495" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="450" y="34" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="18" font-weight="bold" fill="#1F3A5F">汽车安全双支柱：功能安全 vs 信息安全</text>
+
+  <!-- Top Root -->
+  <rect x="345" y="56" width="210" height="48" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.8"/>
+  <text x="450" y="85" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="14" font-weight="bold" fill="#2F4B6E">一辆车的安全</text>
+
+  <!-- Clean orthogonal branch to top border of both containers (zero header slicing!) -->
+  <path d="M 450,104 L 450,126 L 235,126 L 235,148" fill="none" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <path d="M 450,126 L 665,126 L 665,148" fill="none" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+
+  <!-- Left Pillar Container: Functional Safety -->
+  <rect x="45" y="150" width="380" height="252" rx="12" fill="#F7F9FC" stroke="#5B9A4D" stroke-width="1.5"/>
+  <rect x="45" y="150" width="380" height="36" rx="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+  <rect x="46" y="172" width="378" height="14" fill="#EAF4E4"/>
+  <line x1="45" y1="186" x2="425" y2="186" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="235" y="174" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="14" font-weight="bold" fill="#3F6F35">功能安全 Safety（防失效）</text>
+
+  <rect x="85" y="204" width="300" height="44" rx="9" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="235" y="231" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#3F6F35">HARA → ASIL 定级</text>
+
+  <line x1="235" y1="248" x2="235" y2="270" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+
+  <rect x="85" y="272" width="300" height="44" rx="9" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="235" y="299" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#3F6F35">E2E / WdgM / Lockstep</text>
+
+  <line x1="235" y1="316" x2="235" y2="338" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+
+  <rect x="85" y="340" width="300" height="44" rx="9" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="235" y="367" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#3F6F35">冗余与降级</text>
+
+  <!-- Right Pillar Container: Cybersecurity -->
+  <rect x="475" y="150" width="380" height="252" rx="12" fill="#F7F9FC" stroke="#E07B39" stroke-width="1.5"/>
+  <rect x="475" y="150" width="380" height="36" rx="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+  <rect x="476" y="172" width="378" height="14" fill="#FDF0E3"/>
+  <line x1="475" y1="186" x2="855" y2="186" stroke="#E07B39" stroke-width="1.2"/>
+  <text x="665" y="174" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="14" font-weight="bold" fill="#B3541E">信息安全 Security（防攻击）</text>
+
+  <rect x="515" y="204" width="300" height="44" rx="9" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="665" y="231" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#B3541E">威胁分析 TARA</text>
+
+  <line x1="665" y1="248" x2="665" y2="270" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+
+  <rect x="515" y="272" width="300" height="44" rx="9" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="665" y="299" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#B3541E">SecOC 报文认证</text>
+
+  <line x1="665" y1="316" x2="665" y2="338" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+
+  <rect x="515" y="340" width="300" height="44" rx="9" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="665" y="367" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#B3541E">HSM / SHE 密钥堡垒</text>
+
+  <!-- Bottom Summary Note -->
+  <rect x="45" y="422" width="810" height="54" rx="10" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.5"/>
+  <text x="450" y="445" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" fill="#3D4E66">两根支柱落点不同：<tspan font-weight="bold" fill="#3F6F35">失效是概率问题</tspan>，<tspan font-weight="bold" fill="#B3541E">攻击是意图问题</tspan></text>
+  <text x="450" y="466" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" font-weight="bold" fill="#1F3A5F">——但都要求"坏的情况下仍保住安全状态"</text>
+</svg>

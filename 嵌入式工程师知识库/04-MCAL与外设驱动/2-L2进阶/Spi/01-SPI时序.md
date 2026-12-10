@@ -11,19 +11,7 @@ SPI 是**四线全双工同步串行总线**：SCK（时钟）、MOSI（主出�
 
 主机和从机各有一个移位寄存器，通过 MOSI/MISO **首尾相接成一个大环**，每拍一个 SCK，两边同时各挪出一位、挪进一位：
 
-```plantuml
-@startuml
-title SPI 全双工：两个移位寄存器接成一个环，发一字节必然收一字节
-skinparam defaultFontName "Microsoft YaHei"
-left to right direction
-card "主机移位寄存器\n[MSB ...... LSB]" as M
-card "从机移位寄存器\n[MSB ...... LSB]" as S
-M -right-> S : MOSI（主机高位先出）
-S -left-> M : MISO（从机高位先出）
-note bottom of M : 8 拍 SCK 后：主机寄存器里\n是原来的从机字节，反之亦然
-note bottom of S : 想"只读不写"？照样得发一个\nDummy 字节来产生 SCK
-@enduml
-```
+![SPI 全双工：两个移位寄存器接成一个环](../../_assets/svg/Spi-01-SPI时序-01.svg)
 
 推论：SPI **没有"半双工"也没有"纯读"**——想读从机，必须发点什么（常用 0x00 或 0xFF 作 Dummy）来换取时钟节拍。
 
@@ -38,22 +26,9 @@ note bottom of S : 想"只读不写"？照样得发一个\nDummy 字节来产生
 | 2 | 1 | 0 | 高 | 第 1 个（下降） | 上升 | 模式 0 的时钟反相 |
 | 3 | 1 | 1 | 高 | 第 2 个（上升） | 下降 | 模式 1 的时钟反相 |
 
-```wavedrom
-{signal: [
-  {name: 'CS',   wave: '10.......1'},
-  {name: 'SCK(模式0)', wave: '0.p.n.p.n.p.', node: '.a'},
-  {name: 'MOSI', wave: 'x3.4.5.6.x..', data: ['B7','B6','B5','B4']},
-  {name: 'MISO', wave: 'x7.8.9.x....', data: ['B7','B6','B5']}
-], head: {text: '模式0：空闲低，上升沿采样（a 处 B7 已被对方读走）', tick: 0}}
-```
+![SPI 模式 0（CPOL=0, CPHA=0）时序波形](../../_assets/svg/Spi-01-SPI时序-01-wave.svg)
 
-```wavedrom
-{signal: [
-  {name: 'CS',   wave: '10.......1'},
-  {name: 'SCK(模式3)', wave: '1.n.p.n.p.n.', node: '.a'},
-  {name: 'MOSI', wave: 'x3.4.5.6.x..', data: ['B7','B6','B5','B4']}
-], head: {text: '模式3：空闲高，第 2 个边沿（上升）采样', tick: 0}}
-```
+![SPI 模式 3（CPOL=1, CPHA=1）时序波形](../../_assets/svg/Spi-01-SPI时序-02-wave.svg)
 
 看从机手册的方法：datasheet 会给时序图并标注 "SPI mode 0/3" 或直接给 t_SU/t_HD 相对哪个边沿，照抄即可，不必现场推导。
 
@@ -77,14 +52,14 @@ note bottom of S : 想"只读不写"？照样得发一个\nDummy 字节来产生
 
 ## 双平台硬件单元对照
 
-| 对照项 | TC377（ASCLIN-SPI） | S32K（LPSPI） |
+| 对照项 | TC377（`QSPI0~4` 主力 / `ASCLIN-SPI` 仅主站补充） | S32K（`LPSPI`） |
 |---|---|---|
-| 模块来源 | ASC/LIN/SPI 三合一复用，占用前要想清楚 | 独立 LPSPI 外设（S32K1×3~S32K3 更多） |
-| 时钟模式 | 4 模式齐备（CPOL/CPHA 独立位） | 4 模式齐备（TCR.CPOL/CPHA） |
-| FIFO | TX/RX 各 16×16bit 组 FIFO | TX/RX 各 4×32bit（S32K1），带 Watermark |
-| 片选 | 硬件 CS 时序参数可编程 | TCR.CIN/CONT/PCS 位 + 时序参数寄存器 |
-| 波特率 | 按位粒度可配（慢时钟快时钟双源） | 功能时钟 / 整数分频 |
-| 旧单元 | QSPI（AURIX 家族早期专用 SPI） | 无（LPUART 可软仿 SPI，不推荐） |
+| 模块定位 | **QSPI0~4** 为专用高速 SPI（MCAL `Spi` 底座）；ASCLIN 为三合一复用（仅 Master） | 独立 LPSPI 外设（S32K14x 3 路，S32K3xx 4~6 路） |
+| 时钟模式 | 4 模式齐备（`CPOL`/`CPHA` 独立位） | 4 模式齐备（`TCR.CPOL`/`CPHA`） |
+| FIFO | QSPI：4×32bit TX/RX FIFO；ASCLIN：TX/RX 各 16B FIFO | TX/RX 各 4×32bit（S32K1/K3），带 Watermark |
+| 片选 | QSPI 硬件 SLSO 矩阵 + `BACON` 控制字；ASCLIN 硬件 SLSO 或 GPIO | `TCR.CIN`/`CONT`/`PCS` 位 + `CCR` 时序参数 |
+| 波特率 | 按功能时钟整数/分数分频配置 | 功能时钟 / 整数分频（K1 查 PCC，K3 查 MC_CGM） |
+| 角色支持 | QSPI 支持 Master/Slave；ASCLIN 仅 Master | Master / Slave 全支持 |
 
 ## MCAL 配置要点
 
@@ -152,4 +127,4 @@ uint8 Spi_ReadStatus(void)
 
 ---
 
-维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图用 PlantUML 内嵌正文，规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。
+维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图统一以静态 SVG 存于本区 `_assets/svg/`（PlantUML 源码存 `_assets/puml/`），规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。

@@ -16,39 +16,7 @@
 
 ## 原理/套路
 
-```plantuml
-@startuml
-skinparam activityShape octagon
-start
-:现象:某节点报文消失 /\nCanSM 上报 BUS_OFF /\nDTC 网络丢失;
-:第0步 定范围:CANoe 全网录波\n几个节点 busoff? 错误帧长什么样?;
-if (仅本节点 busoff?) then (是)
-  partition "查本节点" {
-    :读控制器错误计数器\nTEC/REC + 错误状态位;
-    if (发送时出现 ACK 错/位错?) then (是)
-      :TXD 发送链\n收发器供电/使脚/TXD 卡死\n终端电阻本支路;
-    elseif (总线看似正常但本节点看不到 ACK?) then (是)
-      :查接收链:RXD、采样点\n波特率配置与全网一致性;
-    else (错误帧为格式错)
-      :查本节点波特率/采样点配置\n时钟源偏差;
-    endif
-  }
-else (多节点/全网风暴)
-  partition "查共因" {
-    :示波器量 CANH/CANL\n隐性电平? 共模电压? 波形振铃?;
-    if (终端电阻 60Ω 检查异常?) then (是)
-      :拓扑:终端缺失/分支过长\n接插件进水/退针;
-    else (否)
-      :干扰源:大电流负载切换\nKL30 跌落拖垮收发器供电;
-    endif
-  }
-endif
-:修复物理/配置层问题;
-:验证 CanSM 恢复路径\n快速恢复→慢速恢复两级;
-:复盘:恢复期间应用层表现\n(发送队列堆积/超时策略)记入案例库;
-stop
-@enduml
-```
+![CAN BusOff 分层分治排查流程](../../_assets/svg/调试方法论-03-busoff排查-01.svg)
 
 ## 详解
 
@@ -56,7 +24,7 @@ stop
 
 busoff 的硬件语义：TEC（发送错误计数器）> 255 → 控制器脱离总线，需软件干预（或等待 128×11 个隐性位后由软件触发恢复）。排查时先读三样东西：
 
-- **TEC/REC 当前值与历史峰值**：TC377 MCAL/Eceray 寄存器、S32K FlexCAN 的 `ECR` 寄存器（FlexCAN 在 busoff 后 TEC 清零重计，要靠中断里快照）。
+- **TEC/REC 当前值与历史峰值**：TC377 MCMCAN 控制器 `CAN_ECR` / `CAN_PSR` 寄存器（注：TC2xx 为 MultiCAN+；切勿与 FlexRay 控制器 E-Ray 混淆）、S32K FlexCAN 的 `ECR` / `ESR1` 寄存器（自动恢复清零或覆盖后无法追溯，应在中断/回调里做快照）。
 - **错误状态位**：Error Warning / Error Passive / Bus Off 三态，见 [01-错误计数器与状态](../../../05-汽车网络通讯/1-L1基础/CAN/总线错误与恢复/01-错误计数器与状态.md)。
 - **错误帧长什么样**：CANoe Error Frame 里区分 stuff/CRC/ACK/位错误——**ACK 错查别人，位/CRC 错查自己**（详见 [04-错误帧](../../../05-汽车网络通讯/1-L1基础/CAN/协议原理/04-错误帧.md)）。
 
@@ -71,9 +39,15 @@ busoff 的硬件语义：TEC（发送错误计数器）> 255 → 控制器脱离
 
 采样点错配是"偶发 busoff"头号元凶，计算与验证见 [02-位时序与采样点](../../../05-汽车网络通讯/1-L1基础/CAN/协议原理/02-位时序与采样点.md)。
 
+若现场表现为广义的"CAN 报文完全无法收发"，可先按下列六级决策树自软件使能至 Port 引脚逐级定位断点，若第③级发现状态在 `ONLINE ↔ RX_ONLINE` 间跳变则切回本卡 busoff 专项路径：
+
+![CAN 通信问题排查决策树：软件使能、I-PDU Group、控制器与收发器、波形、电阻电压、Port 引脚六级检查](../../../12-项目实战/2-L2进阶/AUTOSAR-CP项目手册/assets/ch02-24.svg)
+
+> 图：CAN 通信六级问题排查决策树（ComM → I-PDU Group → 控制器/收发器 → 示波器波形 → 万用表阻值电压 → Port/引脚核对），每级均给出判定指标与失败分支动作（来源：[《AutoSAR CP开发学习资料》第2章](../../../../AutoSAR%20CP开发学习资料_2026_12_04.html#第-2-章-CAN-物理层与总线基础)）
+
 ### 3. AUTOSAR 恢复链路
 
-CanIf 检测到 busoff → 上报 CanSM → CanSM 走 `BUS_OFF_RECOVERY`：先快速恢复（关中断→等待 129 个总线空闲→重启控制器），失败转慢速恢复（通知 Com 停发、BswM 切模式）。链路细节见 [03-CanSM](../../../07-AUTOSAR架构/2-L2进阶/通讯服务栈/03-CanSM.md) 与 [06-CanIf-LinIf](../../../07-AUTOSAR架构/2-L2进阶/通讯服务栈/06-CanIf-LinIf.md)。**恢复期间应用必须能扛住"通讯静默几百毫秒"**，这是设计评审要过的检查项。
+CanDrv 检测到 BusOff → 经 `CanIf_ControllerBusOff` 上报 `CanSM_ControllerBusOff` → CanSM 停发该通道 PDU（`CANIF_TX_OFFLINE`）并通知 `BswM/ComM/Dem`，随后进入 `BUS_OFF_RECOVERY`：先按 **L1 快恢复**（等待 `CanSMBorTimeL1` 后调 `CanIf_SetControllerMode(CAN_CS_STARTED)` 重启控制器，切回 `CANIF_ONLINE` 并在 `CanSMBorTimeTxEnsured` 观察窗或 `CanSMBorTxConfirmationPolling` 下确认发送正常），连续失败达 `CanSMBorCounterL1ToL2` 次后转 **L2 慢恢复**（以 `CanSMBorTimeL2` 长间隔持续周期重试，直至恢复或由上层 BswM/ComM 切 `NO_COM`；注意硬件层自身脱离总线条件是监测到 128 次 11 个连续隐性位，CanSM 并不靠“关中断”死等总线空闲）。链路细节见 [03-CanSM](../../../07-AUTOSAR架构/2-L2进阶/通讯服务栈/03-CanSM.md) 与 [06-CanIf-LinIf](../../../07-AUTOSAR架构/2-L2进阶/通讯服务栈/06-CanIf-LinIf.md)。**恢复期间应用必须能扛住"通讯静默几百毫秒"**，这是设计评审要过的检查项。
 
 ## 实战走查
 
@@ -97,10 +71,10 @@ CanIf 检测到 busoff → 上报 CanSM → CanSM 走 `BUS_OFF_RECOVERY`：先�
 ## 面试高频题
 
 **Q：CAN busoff 的触发条件是什么？进入 busoff 后节点如何恢复？**
-答：发送错误计数器 TEC 超过 255 时控制器进入 busoff，脱离总线（不收不发）。恢复分硬件辅助与软件主导：总线空闲 128×11 个隐性位后 TEC 自动清零条件满足，但多数控制器需软件重启控制器（复位 busoff 标志、重新进入正常模式）。AUTOSAR 里由 CanSM 的 BUS_OFF_RECOVERY 状态机驱动：快速恢复（CAN controller restart）失败则转慢速恢复（停 Com 发送、走模式切换），恢复后控制发送节奏防止二次风暴。
+答：发送错误计数器 TEC 超过 255 时控制器进入 busoff，脱离总线（不收不发）。恢复分硬件条件与软件主导：总线上监测到 128 次 11 个连续隐性位后具备复位条件（若未使能自动恢复则由软件重启控制器以清状态并重新上线）。AUTOSAR 里由 CanSM 状态机驱动：`CanIf_SetPduMode(CANIF_TX_OFFLINE)` 并通知 `BswM/ComM/Dem`，先按 `CanSMBorTimeL1` 快恢复重启控制器并在 `CanSMBorTimeTxEnsured` 窗内确认恢复，连续失败达 `CanSMBorCounterL1ToL2` 次后转入 `CanSMBorTimeL2` 慢恢复持续重试直至恢复或上层切 `NO_COM`，恢复后控制发送节奏防止二次风暴。
 
 **Q：ACK 错误和位错误分别指向什么问题？**
-答：ACK 错是"我发的帧没有任何节点应答"——本节点发送大概率没错，是**别的节点都没在线**（或都在错误被动态不回 ACK），查总线其他节点/拓扑；位错误是"我发的位读回来和发的不一致"——**本节点发送链或物理层有问题**（TXD、收发器、采样点、波特率）。一句话：ACK 错往外查，位错往内查。
+答：ACK 错是"我发的帧没有收到任何节点的显性 ACK 应答"——可能是**总线上没有其他正常应答节点**（如全网离线或都在错误被动态），也可能是**本节点波特率不匹配或 RXD 接收链异常**导致没听到 ACK；位错误是"我发出的位与回读到的总线电平不一致"——重点查**本节点发送链与物理层**（TXD、收发器、采样点、总线短路/干扰）。一句话：ACK 错先查对端在线与本节点 RXD/波特率，位错先查本节点 TX 链与物理层。
 
 **Q：如何判断 busoff 是单节点问题还是全网问题？**
 答：三步：一是 CANoe 全网录波，数一数同一时刻有几个节点消失、错误帧集中在哪个相位；二是看本节点 TEC/REC 历史——只有 TEC 暴涨说明是发送侧被打；三是示波器量隐性电平与共模电压，物理层共因（终端电阻、地偏移、干扰）通常拖累多个节点。单节点查自身配置与 TX 链，多节点查拓扑与共因，方向不要搞反。

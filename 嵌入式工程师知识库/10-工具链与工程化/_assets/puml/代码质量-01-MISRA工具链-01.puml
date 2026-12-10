@@ -1,0 +1,15 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title MISRA 三道安检：编译器顺手拦、分析器专业拦、流程管例外
+file "提交的代码" as SRC <<blue>>
+rectangle "① 编译器内置检查\nTASKING --misra-c / GCC 警告集\n(零成本，能力有限)" as G1 <<green>>
+rectangle "② 专业静态分析器\nPC-lint/Polyspace/QAC 等\n(全条目+数据流分析)" as G2 <<purple>>
+rectangle "③ 偏差管理 Deviation\n规则豁免要立项、评审、留痕\n(有据可依的例外)" as G3 <<orange>>
+rectangle "CI 门禁\n新违规 = 构建失败" as CI <<red>>
+
+SRC --> G1 : 每次编译
+G1 --> G2 : 通过才进分析
+G2 --> G3 : 确需例外走流程
+G1 --> CI
+G2 --> CI
+@enduml

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1508" height="988" viewBox="0 0 1508 988" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444444"/></marker></defs>
+<rect x="0" y="0" width="1508" height="988" fill="#FFFFFF"/>
+<text x="754" y="29" text-anchor="middle" font-size="24" fill="#1F3A5F" font-weight="bold">ESH 状态迁移</text>
+<rect x="26" y="149" width="208" height="110" rx="7" fill="#F2F2F2" stroke="#999999" stroke-width="2.2"/>
+<text x="130" y="189" text-anchor="middle" font-size="16.0" fill="#4D4D4D" font-weight="bold">ESH_INIT</text>
+<text x="130" y="215" text-anchor="middle" font-size="15.0" fill="#4D4D4D">BswM 已初始化</text>
+<text x="130" y="234" text-anchor="middle" font-size="15.0" fill="#4D4D4D">编排未启动</text>
+<rect x="416" y="149" width="208" height="110" rx="7" fill="#E6F7F7" stroke="#4FB3B3" stroke-width="2.2"/>
+<text x="520" y="189" text-anchor="middle" font-size="16.0" fill="#267575" font-weight="bold">ESH_WAKEUP</text>
+<text x="520" y="215" text-anchor="middle" font-size="15.0" fill="#267575">唤醒校验窗口</text>
+<text x="520" y="234" text-anchor="middle" font-size="15.0" fill="#267575">唤醒校验开始计时</text>
+<rect x="806" y="149" width="208" height="110" rx="7" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="2.2"/>
+<text x="910" y="189" text-anchor="middle" font-size="16.0" fill="#3F6F35" font-weight="bold">ESH_RUN</text>
+<text x="910" y="215" text-anchor="middle" font-size="15.0" fill="#3F6F35">正常运行</text>
+<text x="910" y="234" text-anchor="middle" font-size="15.0" fill="#3F6F35">通信与诊断在线</text>
+<rect x="1196" y="149" width="208" height="110" rx="7" fill="#EDF3FA" stroke="#7A96BC" stroke-width="2.2"/>
+<text x="1300" y="189" text-anchor="middle" font-size="16.0" fill="#2F4B6E" font-weight="bold">ESH_POST_RUN</text>
+<text x="1300" y="215" text-anchor="middle" font-size="15.0" fill="#2F4B6E">运行收尾</text>
+<text x="1300" y="234" text-anchor="middle" font-size="15.0" fill="#2F4B6E">关 Dem</text>
+<rect x="1196" y="377" width="208" height="110" rx="7" fill="#FDF0E3" stroke="#E07B39" stroke-width="2.2"/>
+<text x="1300" y="417" text-anchor="middle" font-size="16.0" fill="#B3541E" font-weight="bold">ESH_PREP_SHUTDOWN</text>
+<text x="1300" y="443" text-anchor="middle" font-size="15.0" fill="#B3541E">准备下电（单向门）</text>
+<text x="1300" y="461" text-anchor="middle" font-size="15.0" fill="#B3541E">NvM_WriteAll 已发起</text>
+<rect x="806" y="377" width="208" height="110" rx="7" fill="#FFF2CC" stroke="#BF9000" stroke-width="2.2"/>
+<text x="910" y="417" text-anchor="middle" font-size="16.0" fill="#8A6100" font-weight="bold">ESH_WAIT_FOR_NVM</text>
+<text x="910" y="443" text-anchor="middle" font-size="15.0" fill="#8A6100">等落盘（最后反悔点）</text>
+<text x="910" y="461" text-anchor="middle" font-size="15.0" fill="#8A6100">可被唤醒拉回</text>
+<rect x="806" y="598" width="208" height="110" rx="7" fill="#FDE9E7" stroke="#D9534F" stroke-width="2.2"/>
+<text x="910" y="638" text-anchor="middle" font-size="16.0" fill="#A12F2B" font-weight="bold">ESH_SHUTDOWN</text>
+<text x="910" y="664" text-anchor="middle" font-size="15.0" fill="#A12F2B">已进下电终位</text>
+<text x="910" y="682" text-anchor="middle" font-size="15.0" fill="#A12F2B">状态值不再变化</text>
+<polyline points="520,260 520,340 1235,340 1235,377" fill="none" stroke="#B3541E" stroke-width="2.6" marker-end="url(#arrow)"/>
+<text x="864" y="283" text-anchor="middle" font-size="14.0" fill="#1F4E79" font-weight="bold">WakeupToPrep</text>
+<text x="864" y="297" text-anchor="middle" font-size="14.0" fill="#B3541E">WakeupEventValidationTimer 超时</text>
+<text x="864" y="310" text-anchor="middle" font-size="14.0" fill="#B3541E">且未检测到有效唤醒事件</text>
+<line x1="234" y1="204" x2="416" y2="204" fill="none" stroke="#444444" stroke-width="2.8" marker-end="url(#arrow)"/>
+<text x="330" y="162" text-anchor="middle" font-size="14.0" fill="#1F4E79" font-weight="bold">InitToWakeup</text>
+<text x="330" y="176" text-anchor="middle" font-size="14.0" fill="#B3541E">无条件命中</text>
+<line x1="624" y1="204" x2="806" y2="204" fill="none" stroke="#444444" stroke-width="2.8" marker-end="url(#arrow)"/>
+<text x="715" y="162" text-anchor="middle" font-size="14.0" fill="#1F4E79" font-weight="bold">WakeupToRun</text>
+<text x="715" y="176" text-anchor="middle" font-size="14.0" fill="#B3541E">Validated ≠ 0</text>
+<text x="715" y="189" text-anchor="middle" font-size="14.0" fill="#B3541E">或 ComM = PENDING</text>
+<line x1="1014" y1="204" x2="1196" y2="204" fill="none" stroke="#444444" stroke-width="2.8" marker-end="url(#arrow)"/>
+<text x="1105" y="192" text-anchor="middle" font-size="14.0" fill="#1F4E79" font-weight="bold">RunToPostRun</text>
+<text x="1105" y="224" text-anchor="middle" font-size="14.0" fill="#B3541E">Comm 全停 +</text>
+<text x="1105" y="238" text-anchor="middle" font-size="14.0" fill="#B3541E">无 RunRequest +</text>
+<text x="1105" y="252" text-anchor="middle" font-size="14.0" fill="#B3541E">SelfRun Timer 超时</text>
+<line x1="1300" y1="260" x2="1300" y2="377" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<text x="1339" y="319" text-anchor="start" font-size="14.0" fill="#1F4E79" font-weight="bold">PostRunToPrepNested</text>
+<text x="1339" y="336" text-anchor="start" font-size="14.0" fill="#B3541E">PostRunRequest 已释放</text>
+<line x1="1196" y1="432" x2="1014" y2="432" fill="none" stroke="#444444" stroke-width="2.8" marker-end="url(#arrow)"/>
+<text x="1105" y="388" text-anchor="middle" font-size="14.0" fill="#1F4E79" font-weight="bold">PrepToWait</text>
+<text x="1105" y="402" text-anchor="middle" font-size="14.0" fill="#B3541E">只等模式回写</text>
+<text x="1105" y="416" text-anchor="middle" font-size="14.0" fill="#B3541E">不看唤醒源 · 单向门</text>
+<line x1="910" y1="487" x2="910" y2="598" fill="none" stroke="#444444" stroke-width="2.8" marker-end="url(#arrow)"/>
+<text x="925" y="520" text-anchor="start" font-size="14.0" fill="#1F4E79" font-weight="bold">WaitToShutdown</text>
+<text x="925" y="536" text-anchor="start" font-size="14.0" fill="#B3541E">NvM 不再 PENDING</text>
+<text x="925" y="553" text-anchor="start" font-size="14.0" fill="#B3541E">且 Validated = 0</text>
+<polyline points="1300,149 1300,110 910,110 910,149" fill="none" stroke="#3F6F35" stroke-width="3.0" marker-end="url(#arrow)"/>
+<text x="1131" y="126" text-anchor="middle" font-size="14.0" fill="#3F6F35" font-weight="bold">PostRunNested</text>
+<text x="1131" y="139" text-anchor="middle" font-size="14.0" fill="#3F6F35">有人要醒就回 RUN</text>
+<polyline points="806,432 260,432 260,84 520,84 520,149" fill="none" stroke="#3F6F35" stroke-width="3.0" marker-end="url(#arrow)"/>
+<text x="598" y="445" text-anchor="middle" font-size="14.0" fill="#3F6F35" font-weight="bold">WaitToWakeup</text>
+<text x="598" y="459" text-anchor="middle" font-size="14.0" fill="#3F6F35">有人要醒就回 WAKEUP</text>
+<line x1="910" y1="708" x2="910" y2="735" fill="none" stroke="#A12F2B" stroke-width="3.0"/>
+<line x1="754" y1="735" x2="1079" y2="735" fill="none" stroke="#A12F2B" stroke-width="3.0"/>
+<line x1="754" y1="735" x2="754" y2="764" fill="none" stroke="#A12F2B" stroke-width="3.0" marker-end="url(#arrow)"/>
+<line x1="1079" y1="735" x2="1079" y2="764" fill="none" stroke="#666666" stroke-width="3.0" marker-end="url(#arrow)"/>
+<text x="733" y="756" text-anchor="end" font-size="14.0" fill="#A12F2B" font-weight="bold">有唤醒事件 → 改写</text>
+<text x="1099" y="756" text-anchor="start" font-size="14.0" fill="#666666">没有事件 → 真下电</text>
+<rect x="611" y="767" width="286" height="71" rx="5" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.4"/>
+<text x="754" y="788" text-anchor="middle" font-size="15.0" fill="#A12F2B" font-weight="bold">RESET 终位（被改写）</text>
+<text x="754" y="805" text-anchor="middle" font-size="14.0" fill="#A12F2B">ECUM_STATE_RESET</text>
+<text x="754" y="821" text-anchor="middle" font-size="14.0" fill="#A12F2B">EcuM_AL_Reset()</text>
+<rect x="936" y="767" width="286" height="71" rx="5" fill="#F2F2F2" stroke="#999999" stroke-width="1.4"/>
+<text x="1079" y="788" text-anchor="middle" font-size="15.0" fill="#4D4D4D" font-weight="bold">OFF 终位（默认）</text>
+<text x="1079" y="805" text-anchor="middle" font-size="14.0" fill="#4D4D4D">ECUM_STATE_OFF</text>
+<text x="1079" y="821" text-anchor="middle" font-size="14.0" fill="#4D4D4D">EcuM_AL_SwitchOff()</text>
+<rect x="26" y="741" width="559" height="123" rx="5" fill="#E6F7F7" stroke="#4FB3B3" stroke-width="1.4"/>
+<text x="305" y="780" text-anchor="middle" font-size="16.0" fill="#267575" font-weight="bold">旁挂 Rule：Check_Local_WkSrc 不改状态</text>
+<text x="305" y="798" text-anchor="middle" font-size="14.0" fill="#267575">只在 WAKEUP / POST_RUN / PREP / WAIT 四态仲裁</text>
+<text x="305" y="814" text-anchor="middle" font-size="14.0" fill="#267575">命中后只置唤醒事件，不动 ESH 状态</text>
+<text x="305" y="830" text-anchor="middle" font-size="14.0" fill="#267575">KL15 的 ValidationTime = 0 → 直接 Validated |= KL15</text>
+<rect x="26" y="877" width="448" height="84" rx="5" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="250" y="905" text-anchor="middle" font-size="15.0" fill="#3F6F35" font-weight="bold">① 抢答：Wakeup 先抢，Prep 后判</text>
+<text x="250" y="922" text-anchor="middle" font-size="14.0" fill="#3F6F35">WakeupToRun 排在 WakeupToPrep 之前</text>
+<text x="250" y="938" text-anchor="middle" font-size="14.0" fill="#3F6F35">→ 有事件就一定进 RUN，不会被判去 Prep</text>
+<rect x="490" y="877" width="448" height="84" rx="5" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<text x="715" y="905" text-anchor="middle" font-size="15.0" fill="#B3541E" font-weight="bold">② 单向门：PREP 只等模式回写</text>
+<text x="715" y="922" text-anchor="middle" font-size="14.0" fill="#B3541E">PrepToWait 不看 Validated</text>
+<text x="715" y="938" text-anchor="middle" font-size="14.0" fill="#B3541E">事件只能攒着，到 WAIT 再取消落盘回头</text>
+<rect x="955" y="877" width="448" height="84" rx="5" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+<text x="1179" y="905" text-anchor="middle" font-size="15.0" fill="#8A6100" font-weight="bold">③ 最后反悔点：WAIT 还能回头</text>
+<text x="1179" y="922" text-anchor="middle" font-size="14.0" fill="#8A6100">WaitToWakeup 回 WAKEUP</text>
+<text x="1179" y="938" text-anchor="middle" font-size="14.0" fill="#8A6100">且不重启 WakeupEventValidationTimer</text>
+</svg>

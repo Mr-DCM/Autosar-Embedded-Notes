@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1050" viewBox="0 0 1800 1050" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444444"/></marker></defs>
+<rect x="0" y="0" width="1800" height="1050" fill="#FFFFFF"/>
+<text x="900" y="40" text-anchor="middle" font-size="28.8" fill="#1F3A5F" font-weight="bold">BusOff 恢复参与者与函数调用总链</text>
+<text x="900" y="78" text-anchor="middle" font-size="21.6" fill="#666666">按 M_CAN → Can → CanIf → CanSM 蛇形阅读；实线表示直接调用或配置回调</text>
+<rect x="40" y="110" width="840" height="280" rx="8" fill="#F2F2F2" stroke="#999999" stroke-width="1.4"/>
+<text x="460" y="210" text-anchor="middle" font-size="28.8" fill="#4D4D4D" font-weight="bold">M_CAN 硬件</text>
+<text x="460" y="245" text-anchor="middle" font-size="21.6" fill="#4D4D4D">PSR / TEC / REC</text>
+<text x="460" y="274" text-anchor="middle" font-size="21.6" fill="#4D4D4D">BusOff 条件满足</text>
+<text x="460" y="303" text-anchor="middle" font-size="21.6" fill="#4D4D4D">触发控制器中断</text>
+<rect x="920" y="110" width="840" height="280" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="1340" y="196" text-anchor="middle" font-size="28.8" fill="#2F4B6E" font-weight="bold">Can 驱动</text>
+<text x="1340" y="231" text-anchor="middle" font-size="21.6" fill="#2F4B6E">CanHL_ErrorHandling</text>
+<text x="1340" y="260" text-anchor="middle" font-size="21.6" fill="#2F4B6E">CanLL_ErrorHandlingBegin / CanLL_BusOffOccured</text>
+<text x="1340" y="289" text-anchor="middle" font-size="21.6" fill="#2F4B6E">CanHL_ModeTransition(ResetBusOffStart)</text>
+<text x="1340" y="318" text-anchor="middle" font-size="21.6" fill="#2F4B6E">CanLL_StopRequest → CCCR.INIT</text>
+<rect x="920" y="430" width="840" height="280" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<text x="1340" y="516" text-anchor="middle" font-size="28.8" fill="#B3541E" font-weight="bold">CanIf</text>
+<text x="1340" y="551" text-anchor="middle" font-size="21.6" fill="#B3541E">CanIf_ControllerBusOff</text>
+<text x="1340" y="580" text-anchor="middle" font-size="21.6" fill="#B3541E">CanIf_SetPduMode(TX_OFFLINE)</text>
+<text x="1340" y="609" text-anchor="middle" font-size="21.6" fill="#B3541E">CanIf_SetCtrlMode(STOPPED)</text>
+<text x="1340" y="638" text-anchor="middle" font-size="21.6" fill="#B3541E">CanIf_ClearQueue / CanIf_SetTxConfState</text>
+<rect x="40" y="430" width="840" height="280" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="460" y="516" text-anchor="middle" font-size="28.8" fill="#3F6F35" font-weight="bold">CanSM</text>
+<text x="460" y="551" text-anchor="middle" font-size="21.6" fill="#3F6F35">CanSM_ControllerBusOff</text>
+<text x="460" y="580" text-anchor="middle" font-size="21.6" fill="#3F6F35">CanSM_BusOffIndicated</text>
+<text x="460" y="609" text-anchor="middle" font-size="21.6" fill="#3F6F35">CanSM_FullComToRestartController</text>
+<text x="460" y="638" text-anchor="middle" font-size="21.6" fill="#3F6F35">CanSM_CheckModeIndication</text>
+<line x1="880" y1="250" x2="920" y2="250" fill="none" stroke="#555555" stroke-width="2.8" marker-end="url(#arrow)"/>
+<text x="866" y="238" text-anchor="end" font-size="21.6" fill="#555555" font-weight="bold">中断</text>
+<line x1="1340" y1="390" x2="1340" y2="430" fill="none" stroke="#555555" stroke-width="2.8" marker-end="url(#arrow)"/>
+<line x1="920" y1="570" x2="880" y2="570" fill="none" stroke="#555555" stroke-width="2.8" marker-end="url(#arrow)"/>
+<rect x="40" y="770" width="840" height="180" rx="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+<text x="460" y="821" text-anchor="middle" font-size="21.6" fill="#5B3E96" font-weight="bold">BswM：模式规则与 ActionList</text>
+<text x="460" y="850" text-anchor="middle" font-size="21.6" fill="#5B3E96">BswM_CanSM_CurrentState</text>
+<text x="460" y="879" text-anchor="middle" font-size="21.6" fill="#5B3E96">CANSM_BSWM_BUS_OFF / FULL_COMMUNICATION</text>
+<text x="460" y="908" text-anchor="middle" font-size="21.6" fill="#5B3E96">按模式规则执行动作编排</text>
+<rect x="920" y="770" width="840" height="180" rx="8" fill="#E6F7F7" stroke="#4FB3B3" stroke-width="1.4"/>
+<text x="1340" y="821" text-anchor="middle" font-size="21.6" fill="#267575" font-weight="bold">ComM：通信模式管理</text>
+<text x="1340" y="850" text-anchor="middle" font-size="21.6" fill="#267575">ComM_BusSM_ModeIndication</text>
+<text x="1340" y="879" text-anchor="middle" font-size="21.6" fill="#267575">COMM_SILENT_COMMUNICATION</text>
+<text x="1340" y="908" text-anchor="middle" font-size="21.6" fill="#267575">稳定后恢复 COMM_FULL_COMMUNICATION</text>
+<polyline points="460,710 460,770" fill="none" stroke="#555555" stroke-width="2.6" marker-end="url(#arrow)"/>
+<polyline points="460,745 1340,745 1340,770" fill="none" stroke="#555555" stroke-width="2.6" marker-end="url(#arrow)"/>
+<text x="900" y="734" text-anchor="middle" font-size="21.6" fill="#555555" font-weight="bold">CanSM_CheckModeIndication</text>
+<text x="900" y="990" text-anchor="middle" font-size="21.6" fill="#2F4B6E" font-weight="bold">CanIf 配置桥接：CanIf_BusOffNotificationFctPtr = CanSM_ControllerBusOff</text>
+<text x="900" y="1030" text-anchor="middle" font-size="21.6" fill="#666666">CanSM 负责恢复状态机；BswM / ComM 负责把 BusOff、Silent、Full 状态扩散到上层。</text>
+</svg>

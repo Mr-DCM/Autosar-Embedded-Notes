@@ -1,0 +1,19 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title Dio 一次翻转调用的落地路径（TC377 OMR 与 S32K1 PTOR / S32K3 SIUL2）
+participant "应用 / IoHwAb" as APP <<purple>>
+participant "Dio 模块\n(MCAL)" as DIO <<green>>
+participant "TC377 IO 寄存器" as TC <<blue>>
+participant "S32K IO 寄存器" as SK <<orange>>
+
+APP -> DIO : Dio_FlipChannel(LED0)
+DIO -> DIO : 查生成映射表: LED0 -> P10.4 / PTA3
+alt TC377 实现
+  DIO -> TC : 写 P10_OMR：同时置 PS4=1 与 PCL4=1\n((1UL<<4) | (1UL<<20)，单次写原子翻转)
+  note right of TC : 低 16 位 PS[15:0]=置位，高 16 位 PCL[15:0]=清零\n无单独翻转位段，同位同置 1 即原子翻转
+else S32K 实现
+  DIO -> SK : S32K1 写 PTOR 对应位=1（原子翻转）\nS32K3 经 RTD 操作 SIUL2 GPDO/MPGPDO
+end
+DIO --> APP : 返回新电平
+note over APP, SK : 单通道置/清/翻在 TC377(OMR) 与 S32K1(PTOR) 均硬件原子；\n整组读写(WritePort)并发时仍需调用方加锁
+@enduml

@@ -1,0 +1,18 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 任务从创建到首次上 CPU 时序（Cortex-M）
+participant "main()" as main <<blue>>
+participant "FreeRTOS 内核" as Kernel <<purple>>
+participant "新任务" as Task <<green>>
+
+main -> Kernel : xTaskCreate() / xTaskCreateStatic()
+Kernel -> Kernel : 分配 TCB+栈（或静态内存）\n构造初始假栈帧，挂入 pxReadyTasksLists[prio]
+main -> Kernel : vTaskStartScheduler()
+Kernel -> Kernel : 创建 Idle/Timer 任务\n配置 SysTick/PendSV 为最低优先级
+Kernel -> Task : prvPortStartFirstTask() 触发 SVC 0\nvPortSVCHandler 恢复栈帧，异常返回跳入任务函数
+note right of Task
+  第一条指令执行前
+  R4~R11、PSP 已从初始栈帧恢复
+  看起来像"从中断返回"
+end note
+@enduml

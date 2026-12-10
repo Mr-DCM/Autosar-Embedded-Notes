@@ -1,0 +1,15 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title LDF 节区 → AUTOSAR 配置的搬运路线
+
+rectangle "LDF\n(nodes / frames / signals /\nschedule_tables / node_attributes)" as LDF <<green>>
+rectangle "LinIf" as LIF <<blue>>
+rectangle "LinSM" as LSM <<orange>>
+rectangle "Com / PduR" as COM <<purple>>
+rectangle "Dcm" as DCM <<yellow>>
+
+LDF --> LIF : frames → LinIfFrame\nschedule_tables → LinIfScheduleTable\nNAD/超时 → 从机参数
+LDF --> LSM : 表索引 → LinSM ScheduleTable
+LDF --> COM : signals → Signal / PDU 布局\nencoding → 换算
+LDF --> DCM : NAD / 诊断帧 → 诊断寻址
+@enduml

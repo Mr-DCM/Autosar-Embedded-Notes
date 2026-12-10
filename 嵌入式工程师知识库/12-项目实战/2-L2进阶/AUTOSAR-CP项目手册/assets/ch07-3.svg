@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1314" height="577" viewBox="0 0 1314 577" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444444"/></marker></defs>
+<rect x="0" y="0" width="1314" height="577" fill="#FFFFFF"/>
+<text x="479" y="29" text-anchor="middle" font-size="21.0" fill="#1F3A5F" font-weight="bold">PID：6 位 Frame ID + 2 位奇偶校验位</text>
+<text x="479" y="56" text-anchor="middle" font-size="15.8" fill="#666666">总线上传输与识别的都是 PID；PID ≠ Frame ID</text>
+<rect x="94" y="109" width="146" height="94" rx="4" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+<text x="167" y="151" text-anchor="middle" font-size="26.3" fill="#5B3E96" font-weight="bold">P1</text>
+<text x="167" y="182" text-anchor="middle" font-size="15.8" fill="#5B3E96">bit7</text>
+<rect x="248" y="109" width="146" height="94" rx="4" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="321" y="151" text-anchor="middle" font-size="26.3" fill="#2F4B6E" font-weight="bold">P0</text>
+<text x="321" y="182" text-anchor="middle" font-size="15.8" fill="#2F4B6E">bit6</text>
+<rect x="401" y="109" width="146" height="94" rx="4" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="474" y="151" text-anchor="middle" font-size="26.3" fill="#3F6F35" font-weight="bold">ID5</text>
+<text x="474" y="182" text-anchor="middle" font-size="15.8" fill="#3F6F35">bit5</text>
+<rect x="554" y="109" width="146" height="94" rx="4" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="627" y="151" text-anchor="middle" font-size="26.3" fill="#3F6F35" font-weight="bold">ID4</text>
+<text x="627" y="182" text-anchor="middle" font-size="15.8" fill="#3F6F35">bit4</text>
+<rect x="708" y="109" width="146" height="94" rx="4" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="781" y="151" text-anchor="middle" font-size="26.3" fill="#3F6F35" font-weight="bold">ID3</text>
+<text x="781" y="182" text-anchor="middle" font-size="15.8" fill="#3F6F35">bit3</text>
+<rect x="861" y="109" width="146" height="94" rx="4" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="934" y="151" text-anchor="middle" font-size="26.3" fill="#3F6F35" font-weight="bold">ID2</text>
+<text x="934" y="182" text-anchor="middle" font-size="15.8" fill="#3F6F35">bit2</text>
+<rect x="1014" y="109" width="146" height="94" rx="4" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="1087" y="151" text-anchor="middle" font-size="26.3" fill="#3F6F35" font-weight="bold">ID1</text>
+<text x="1087" y="182" text-anchor="middle" font-size="15.8" fill="#3F6F35">bit1</text>
+<rect x="1168" y="109" width="146" height="94" rx="4" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="1241" y="151" text-anchor="middle" font-size="26.3" fill="#3F6F35" font-weight="bold">ID0</text>
+<text x="1241" y="182" text-anchor="middle" font-size="15.8" fill="#3F6F35">bit0</text>
+<rect x="94" y="262" width="554" height="138" rx="5" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="372" y="315" text-anchor="middle" font-size="15.8" fill="#2F4B6E" font-weight="bold">P0（偶校验位）</text>
+<text x="372" y="336" text-anchor="middle" font-size="14.0" fill="#2F4B6E">P0 = ID0 ^ ID1 ^ ID2 ^ ID4</text>
+<text x="372" y="356" text-anchor="middle" font-size="14.0" fill="#2F4B6E">（偶数个 1 → P0 = 0）</text>
+<rect x="693" y="262" width="525" height="138" rx="5" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+<text x="956" y="315" text-anchor="middle" font-size="15.8" fill="#5B3E96" font-weight="bold">P1（奇校验位）</text>
+<text x="956" y="336" text-anchor="middle" font-size="14.0" fill="#5B3E96">P1 = ~(ID1 ^ ID3 ^ ID4 ^ ID5)</text>
+<text x="956" y="356" text-anchor="middle" font-size="14.0" fill="#5B3E96">（取反：偶数个 1 → P1 = 1）</text>
+<polyline points="372,262 372,219" fill="none" stroke="#2F4B6E" stroke-width="2.4" stroke-dasharray="7,4" marker-end="url(#arrow)"/>
+<polyline points="956,262 956,219" fill="none" stroke="#5B3E96" stroke-width="2.4" stroke-dasharray="7,4" marker-end="url(#arrow)"/>
+<rect x="94" y="445" width="1124" height="87" rx="5" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="657" y="482" text-anchor="middle" font-size="15.8" fill="#3F6F35" font-weight="bold">组装</text>
+<text x="657" y="503" text-anchor="middle" font-size="14.0" fill="#3F6F35">PID = Frame ID | (P0 &lt;&lt; 6) | (P1 &lt;&lt; 7)      （8 bit：高 2 位校验 + 低 6 位 ID）</text>
+</svg>

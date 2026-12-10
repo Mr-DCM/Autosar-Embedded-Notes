@@ -1,0 +1,29 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 22 F1 90 从 CanTp 到应用 SWC 的三层穿越路径
+autonumber
+participant "诊断仪" as T <<blue>>
+participant "CanTp" as TP <<blue>>
+participant "DSL" as DSL <<green>>
+participant "DSD" as DSD <<orange>>
+participant "DSP\n(DID服务)" as DSP <<purple>>
+participant "应用 SWC" as APP <<yellow>>
+
+T -> TP : 22 F1 90（单帧 SF）
+TP -> DSL : Dcm_StartOfReception\n(诊断RxPdu)
+TP -> DSL : Dcm_CopyRxData\n(拷入 DslRxBuffer)
+note right of DSL
+  帧类型/寻址方式鉴定，
+  聚齐后判定"请求完整"
+end note
+DSL -> DSD : 上交完整请求缓冲
+DSD -> DSD : 查 DcmDsdServiceTable：\n0x22 当前会话可用？（否则 0x7F）
+DSD -> DSP : 分发至 Dcm_Svc22\n（SID=0x22）
+DSP -> DSP : 查 DcmDspDid（F190）：\n存在(0x31)/会话(0x31)/安全(0x33)
+DSP -> APP : 经 RTE 端口调\nReadData_F190()
+APP --> DSP : 17 字节 VIN\n（拷入 TxBuffer）
+DSP --> DSL : E_OK（同步完成）
+DSL -> TP : PduR_DcmTransmit\n(62 F1 90 + 数据)
+TP -> DSL : Dcm_CopyTxData\n(逐段取响应数据)
+TP --> T : 62 F1 90 …
+@enduml

@@ -1,0 +1,19 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 0x2E 写 DID 四级裁决链（ISO 14229-1 Table 170 优先级）
+autonumber
+participant "诊断仪" as TESTER <<blue>>
+participant "Dcm (ECU)" as ECU <<green>>
+
+TESTER -> ECU : 2E F1 87 + 数据
+note right of ECU : ① 服务级会话检查（DSD）：\n2E 在当前会话开放？不过 → 7F 2E 7F
+note right of ECU : ② DID 查找与会话检查（DSP）：\nDID 不存在或当前会话不可写 → 7F 2E 31
+note right of ECU : ③ 安全等级检查（DSP）：\n未解锁到要求等级 → 7F 2E 33
+note right of ECU : ④ 长度/条件/范围校验（DSP）：\n长度错 → 0x13；条件不符 → 0x22；超范围 → 0x31
+ECU -> ECU : ⑤ NvM 写入（USE_BLOCK_ID 轮询落盘 / 写回调）
+alt 全链通过且写成功
+  ECU --> TESTER : 6E F1 87（正响应，3 字节）
+else NvM/EEPROM 写失败
+  ECU --> TESTER : 7F 2E 72（generalProgrammingFailure）
+end
+@enduml

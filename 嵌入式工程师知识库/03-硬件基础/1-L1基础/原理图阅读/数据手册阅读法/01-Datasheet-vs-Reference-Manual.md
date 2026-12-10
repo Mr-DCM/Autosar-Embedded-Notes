@@ -96,25 +96,7 @@ VIH      输入高电平        0.7VDD  —      —     V    (注3)
 | CRC/校验工具说明 | 镜像/Flash 校验算法 | Bootloader 开发用 |
 ### 9. 查文档决策流程
 
-```plantuml
-@startuml
-title "什么问题查哪本"决策流程
-skinparam defaultFontName "Microsoft YaHei"
-start
-:遇到芯片问题;
-if (涉及电压/电流/时序极限?) then (是)
-  :查 **DS** 电气特性章;
-elseif (涉及寄存器位/操作顺序?) then (是)
-  :查 **RM** 对应外设章;
-elseif (涉及启动/系统级行为?) then (是)
-  :查 **UM/启动章**;
-else (行为诡异无法解释)
-  :搜 **Errata** 模块名;
-endif
-:抄下 数值+条件+页码;
-stop
-@enduml
-```
+![“什么问题查哪本”决策流程](../../../_assets/svg/原理图阅读-数据手册阅读法-01-Datasheet-vs-Reference-Manual-01.svg)
 ## ECU 实例
 
 - 新项目立项：硬件按 DS 电气表画原理图，软件按 RM 建寄存器头文件/芯片配置（或用厂商配置工具生成），启动相关按 UM 核对

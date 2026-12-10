@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1602" height="872" viewBox="0 0 1602 872" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444444"/></marker></defs>
+<rect x="0" y="0" width="1602" height="872" fill="#FFFFFF"/>
+<text x="801" y="32" text-anchor="middle" font-size="25.6" font-weight="bold" fill="#1F3A5F">P02 字节布局（8 字节报文，Offset=0）</text>
+<text x="801" y="72" text-anchor="middle" font-size="19.2" fill="#5A6B84">CRC-8H2F；4-bit Counter；DataIDList[16] 按 Counter 选择 8-bit Data ID</text>
+<rect x="106" y="133" width="173" height="124" rx="0" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+<text x="193" y="158" text-anchor="middle" font-size="15.0" fill="#5B3E96">7  6  5  4  3  2  1  0</text>
+<text x="193" y="197" text-anchor="middle" font-size="17.1" fill="#5B3E96" font-weight="bold">CRC-8H2F</text>
+<text x="193" y="229" text-anchor="middle" font-size="16.0" fill="#5B3E96">8 bit</text>
+<rect x="280" y="133" width="86" height="124" rx="0" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+<text x="323" y="158" text-anchor="middle" font-size="15.0" fill="#3F6F35">7  6  5  4</text>
+<text x="323" y="195" text-anchor="middle" font-size="19.2" fill="#3F6F35" font-weight="bold">用户数据</text>
+<text x="323" y="226" text-anchor="middle" font-size="16.0" fill="#3F6F35">/ 保留</text>
+<rect x="366" y="133" width="87" height="124" rx="0" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+<text x="410" y="158" text-anchor="middle" font-size="15.0" fill="#B3541E">3  2  1  0</text>
+<text x="410" y="195" text-anchor="middle" font-size="19.2" fill="#B3541E" font-weight="bold">Counter</text>
+<text x="410" y="226" text-anchor="middle" font-size="16.0" fill="#B3541E">4 bit</text>
+<rect x="453" y="133" width="173" height="124" rx="0" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+<text x="540" y="158" text-anchor="middle" font-size="15.0" fill="#2F4B6E">7  6  5  4  3  2  1  0</text>
+<text x="540" y="197" text-anchor="middle" font-size="17.1" fill="#2F4B6E" font-weight="bold">用户数据</text>
+<text x="540" y="229" text-anchor="middle" font-size="16.0" fill="#2F4B6E">8 bit</text>
+<rect x="627" y="133" width="173" height="124" rx="0" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+<text x="713" y="158" text-anchor="middle" font-size="15.0" fill="#2F4B6E">7  6  5  4  3  2  1  0</text>
+<text x="713" y="197" text-anchor="middle" font-size="17.1" fill="#2F4B6E" font-weight="bold">用户数据</text>
+<text x="713" y="229" text-anchor="middle" font-size="16.0" fill="#2F4B6E">8 bit</text>
+<rect x="801" y="133" width="173" height="124" rx="0" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+<text x="887" y="158" text-anchor="middle" font-size="15.0" fill="#2F4B6E">7  6  5  4  3  2  1  0</text>
+<text x="887" y="197" text-anchor="middle" font-size="17.1" fill="#2F4B6E" font-weight="bold">用户数据</text>
+<text x="887" y="229" text-anchor="middle" font-size="16.0" fill="#2F4B6E">8 bit</text>
+<rect x="974" y="133" width="173" height="124" rx="0" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+<text x="1060" y="158" text-anchor="middle" font-size="15.0" fill="#2F4B6E">7  6  5  4  3  2  1  0</text>
+<text x="1060" y="197" text-anchor="middle" font-size="17.1" fill="#2F4B6E" font-weight="bold">用户数据</text>
+<text x="1060" y="229" text-anchor="middle" font-size="16.0" fill="#2F4B6E">8 bit</text>
+<rect x="1148" y="133" width="173" height="124" rx="0" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+<text x="1234" y="158" text-anchor="middle" font-size="15.0" fill="#2F4B6E">7  6  5  4  3  2  1  0</text>
+<text x="1234" y="197" text-anchor="middle" font-size="17.1" fill="#2F4B6E" font-weight="bold">用户数据</text>
+<text x="1234" y="229" text-anchor="middle" font-size="16.0" fill="#2F4B6E">8 bit</text>
+<rect x="1321" y="133" width="173" height="124" rx="0" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+<text x="1407" y="158" text-anchor="middle" font-size="15.0" fill="#2F4B6E">7  6  5  4  3  2  1  0</text>
+<text x="1407" y="197" text-anchor="middle" font-size="17.1" fill="#2F4B6E" font-weight="bold">用户数据</text>
+<text x="1407" y="229" text-anchor="middle" font-size="16.0" fill="#2F4B6E">8 bit</text>
+<text x="193" y="289" text-anchor="middle" font-size="19.2" fill="#2F4B6E" font-weight="bold">Data[0]</text>
+<text x="366" y="289" text-anchor="middle" font-size="19.2" fill="#2F4B6E" font-weight="bold">Data[1]</text>
+<text x="540" y="289" text-anchor="middle" font-size="19.2" fill="#2F4B6E" font-weight="bold">Data[2]</text>
+<text x="713" y="289" text-anchor="middle" font-size="19.2" fill="#2F4B6E" font-weight="bold">Data[3]</text>
+<text x="887" y="289" text-anchor="middle" font-size="19.2" fill="#2F4B6E" font-weight="bold">Data[4]</text>
+<text x="1060" y="289" text-anchor="middle" font-size="19.2" fill="#2F4B6E" font-weight="bold">Data[5]</text>
+<text x="1234" y="289" text-anchor="middle" font-size="19.2" fill="#2F4B6E" font-weight="bold">Data[6]</text>
+<text x="1407" y="289" text-anchor="middle" font-size="19.2" fill="#2F4B6E" font-weight="bold">Data[7]</text>
+<text x="71" y="347" text-anchor="start" font-size="19.2" fill="#1F3A5F" font-weight="bold">CRC 计算输入（不含 Data[0]）</text>
+<rect x="71" y="378" width="445" height="169" rx="7" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+<text x="293" y="430" text-anchor="middle" font-size="19.2" fill="#5B3E96" font-weight="bold">① 选择本帧 Data ID</text>
+<text x="293" y="456" text-anchor="middle" font-size="17.1" fill="#5B3E96">Counter → DataIDList[Counter]</text>
+<text x="293" y="480" text-anchor="middle" font-size="17.1" fill="#5B3E96">得到 8-bit Data ID</text>
+<text x="293" y="504" text-anchor="middle" font-size="17.1" fill="#5B3E96">该 Data ID 不随帧发送</text>
+<rect x="578" y="378" width="551" height="169" rx="7" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="854" y="430" text-anchor="middle" font-size="19.2" fill="#2F4B6E" font-weight="bold">② 计算 CRC-8H2F</text>
+<text x="854" y="456" text-anchor="middle" font-size="17.1" fill="#2F4B6E">CRC = CRC8H2F(Data[1..7], DataID)</text>
+<text x="854" y="480" text-anchor="middle" font-size="17.1" fill="#2F4B6E">输入包含 Counter 与高半字节</text>
+<text x="854" y="504" text-anchor="middle" font-size="17.1" fill="#2F4B6E">结果写入 Data[0]</text>
+<rect x="1192" y="378" width="338" height="169" rx="7" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="1361" y="430" text-anchor="middle" font-size="19.2" fill="#3F6F35" font-weight="bold">③ 接收端复算</text>
+<text x="1361" y="456" text-anchor="middle" font-size="17.1" fill="#3F6F35">按收到的 Counter</text>
+<text x="1361" y="480" text-anchor="middle" font-size="17.1" fill="#3F6F35">选择同一 Data ID</text>
+<text x="1361" y="504" text-anchor="middle" font-size="17.1" fill="#3F6F35">复算并比较 Data[0]</text>
+<line x1="516" y1="462" x2="578" y2="462" fill="none" stroke="#5A6B84" stroke-width="2.6" marker-end="url(#arrow)"/>
+<line x1="1130" y1="462" x2="1192" y2="462" fill="none" stroke="#5A6B84" stroke-width="2.6" marker-end="url(#arrow)"/>
+<rect x="71" y="600" width="445" height="178" rx="7" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="293" y="657" text-anchor="middle" font-size="19.2" fill="#3F6F35" font-weight="bold">Data[1] 高 4 bit</text>
+<text x="293" y="683" text-anchor="middle" font-size="17.1" fill="#3F6F35">E2E_P02Protect 不修改</text>
+<text x="293" y="707" text-anchor="middle" font-size="17.1" fill="#3F6F35">可由序列化布局承载用户数据</text>
+<text x="293" y="731" text-anchor="middle" font-size="17.1" fill="#3F6F35">或保留；不是 P02 的 Data ID 字段</text>
+<rect x="578" y="600" width="445" height="178" rx="7" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+<text x="801" y="657" text-anchor="middle" font-size="19.2" fill="#5B3E96" font-weight="bold">Data ID 是隐式消息密钥</text>
+<text x="801" y="683" text-anchor="middle" font-size="17.1" fill="#5B3E96">DataIDList 共 16 项，每项 8 bit</text>
+<text x="801" y="707" text-anchor="middle" font-size="17.1" fill="#5B3E96">按 Counter 0~15 索引</text>
+<text x="801" y="731" text-anchor="middle" font-size="17.1" fill="#5B3E96">用于防伪装与错误寻址</text>
+<rect x="1085" y="600" width="445" height="178" rx="7" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+<text x="1308" y="657" text-anchor="middle" font-size="19.2" fill="#8A6100" font-weight="bold">8 字节示例的载荷</text>
+<text x="1308" y="683" text-anchor="middle" font-size="17.1" fill="#8A6100">高半字节作数据时：52 bit</text>
+<text x="1308" y="707" text-anchor="middle" font-size="17.1" fill="#8A6100">高半字节保留时：48 bit</text>
+<text x="1308" y="731" text-anchor="middle" font-size="17.1" fill="#8A6100">实际映射由 OEM 矩阵与序列化配置决定</text>
+</svg>

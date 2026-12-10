@@ -1,37 +1,13 @@
 # 官方文档 04：AUTOSAR 官网与标准组织——文档类型地图与会员工具生态
 
-> 一句话定位：把 autosar.org 的标准下载体系（SWS/RS/TR/EXP/TPS 五类文档怎么分）、版本命名演进、以及周边标准组织（ASAM/CiA/ISO/SAE）与会员工具厂商（Vector/EB/ETAS/Kalray 等）入口收进一张地图。
+> 一句话定位：把 autosar.org 的标准下载体系（SWS/RS/TR/EXP/TPS 五类文档怎么分）、版本命名演进、以及周边标准组织（ASAM/CiA/ISO/SAE）与会员工具厂商（Vector/EB/ETAS 等）入口收进一张地图。
 > 等级：L1 ｜ 前置：[03-Vector](03-Vector.md)
 
 ## 1. 核心概念：AUTOSAR 文档的五类分工
 
 autosar.org 的标准不是一本书，而是上百份 PDF 的组合，每份有明确的文档类型前缀。查 BSW 行为先分清"该查哪类"，否则面对搜索结果无从下手：
 
-```plantuml
-@startuml
-title AUTOSAR 文档五类分工：你要查什么 → 查哪类文档
-skinparam defaultFontName "Microsoft YaHei"
-skinparam backgroundColor #FEFEFE
-skinparam defaultFontSize 13
-left to right direction
-package "你要查的问题" {
-  [某模块某行为/API\n(Dem 何时置 DTC?)]
-  [配置参数语义\n(CanSM 参数啥意思?)]
-  [ARXML 结构/模板\n(容器怎么组织?)]
-  [整体概念科普\n(什么是 RTE?)]
-}
-package "AUTOSAR 文档类型" {
-  [SWS\n软件规格：模块 API+行为\n+配置类定义（最常查）]
-  [RS\n需求规格：功能需求条目]
-  [TPS\n模板规格：ARXML 元模型]
-  [EXP/TR\n解释性文档/技术报告\n（科普与背景）]
-}
-[某模块某行为/API\n(Dem 何时置 DTC?)] --> [SWS\n软件规格：模块 API+行为\n+配置类定义（最常查）]
-[配置参数语义\n(CanSM 参数啥意思?)] --> [SWS\n软件规格：模块 API+行为\n+配置类定义（最常查）]
-[ARXML 结构/模板\n(容器怎么组织?)] --> [TPS\n模板规格：ARXML 元模型]
-[整体概念科普\n(什么是 RTE?)] --> [EXP/TR\n解释性文档/技术报告\n（科普与背景）]
-@enduml
-```
+![AUTOSAR 文档五类分工：你要查什么 → 查哪类文档](../_assets/svg/官方文档-04-AUTOSAR官网-01.svg)
 
 | 类型 | 全称 | 什么时候查 | 本库深水区 |
 |---|---|---|---|
@@ -52,8 +28,8 @@ package "AUTOSAR 文档类型" {
 | AUTOSAR 官网 | autosar.org | 标准下载/新闻/成员列表 | 下 SWS 等标准 PDF | 无（唯一权威） |
 | 标准下载页 | autosar.org（Standards/Classic & Adaptive） | 按版本分组的全部 PDF（同意条款后免费下载） | 查模块行为、对版本差异 | 13 区笔记（二手摘要） |
 | AUTOSAR 官网 FAQ/术语 | autosar.org | 官方概念解释 | 术语纠偏 | [术语表](../../00-总览/术语表.md) |
-| Artop | artop.org | 开源 AUTOSAR 工具平台（实现元模型，多家厂商在其上做工具） | 理解元模型/做 ARXML 工具 | 商业配置工具 |
-| 会员工具厂商门户 | vector.com / elektrobit.com / etas.com / kalray.com | 各家 BSW 栈与配置工具文档（MICROSAR/EB tresos/ETAS/Arctive 系） | 用哪家栈就进哪家门户 | [10 区配置工具笔记](../../10-工具链与工程化/2-L2进阶/AUTOSAR配置工具/README.md) |
+| Artop | artop.org | 会员准入的 AUTOSAR 工具联盟平台（实现元模型，需加入会员并签署协议，非普通公开开源社区） | 成员机构理解元模型/自研 ARXML 工具 | 商业配置工具 |
+| 会员工具厂商门户 | vector.com / elektrobit.com / etas.com | 各家 BSW 栈与配置工具文档（MICROSAR / EB tresos / ETAS RTA-CAR；注：原 ArcCore 的 Arctic Core/Studio 已于 2018 年被 Vector 收购） | 用哪家栈就进哪家门户 | [10 区配置工具笔记](../../10-工具链与工程化/2-L2进阶/AUTOSAR配置工具/README.md) |
 | 周边标准组织 | asam.net（ODX/A2L）、can-cia.org（CAN）、iso.org、sae.org | 诊断数据格式/CAN/安全与法规标准 | 跨界查询（格式/协议/法规） | 13 区 ISO 标准笔记 |
 | 官方活动/技术日 | autosar.org（Events） | 官方研讨会与成员活动 | 追标准动向、找材料 | 成员厂商活动页 |
 
@@ -63,7 +39,7 @@ package "AUTOSAR 文档类型" {
 - **版本对照意识决定你是不是"活的"资料用户。** R19-11 之后 API 与配置类有实打实的变化（如若干模块的状态机与容器改名）。收藏夹里给每个常用 SWS 记两版：项目基线版 + 最新版，diff 着看变化。
 - **周边标准组织常被忽略但一查一个准：** ODX/A2L 归 ASAM、CAN 协议归 CiA/ISO、J1939 归 SAE——诊断数据库与总线协议问题去对的组织查，比在 AUTOSAR 官网里空转高效。做整车能耗方向再关注 openVEC 开源项目（GitHub 可搜）。
 - **按 release 节奏规划基线：** AUTOSAR 每年秋季固定发新 release（R19-11 起），项目立项选"上一个稳定版"而非追最新——工具链适配永远滞后标准半年到一年。
-- **会员工具厂商门户是"落地版文档"入口：** 标准讲"是什么"，工具门户讲"在我们家怎么配"——用 MICROSAR 看 Vector 门户、用 tresos 看 EB 门户、用 ETAS 栈看 etas.com、用 Kalray（收购 Arccore 系工具链）看 kalray.com，各家 Release Notes 里还有对标准的偏差声明，读它能发现"标准允许的实现自由度"。
+- **会员工具厂商门户是"落地版文档"入口：** 标准讲"是什么"，工具门户讲"在我们家怎么配"——用 MICROSAR 看 Vector 门户（原 ArcCore 的 Arctic Core/Studio 已于 2018 年被 Vector 收购并纳入其生态）、用 tresos 看 EB 门户、用 ETAS 栈看 etas.com，各家 Release Notes 里还有对标准的偏差声明，读它能发现"标准允许的实现自由度"。
 
 ## 3. 易错点与陷阱（踩坑清单）
 
@@ -94,8 +70,8 @@ package "AUTOSAR 文档类型" {
 - [ARXML 手读](../../07-AUTOSAR架构/2-L2进阶/方法论与ARXML/03-ARXML手读.md)：TPS 元模型落地到 ARXML 长什么样；
 - [优质博客与网站索引](../优质博客与网站/00-索引.md)：AUTOSAR 二手解读源的可信度标注；
 - [版本演进](../../07-AUTOSAR架构/1-L1基础/架构总览/03-版本演进.md)：4.x→R2x 各版主要变化的深水笔记；
-- [开源项目索引](../开源项目/00-索引.md)：Artop 等开源标准工具的实战入口。
+- [开源项目索引](../开源项目/00-索引.md)：CAN/UDS/OSEK 等开源工具与 Artop 联盟平台的生态入口。
 
 ---
 
-维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图用 PlantUML 内嵌正文，规范见 [图表规范与模板](../../00-总览/图表规范与模板.md)。
+维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图统一以静态 SVG 存于本区 `_assets/svg/`（PlantUML 源码存 `_assets/puml/`），规范见 [图表规范与模板](../../00-总览/图表规范与模板.md)。

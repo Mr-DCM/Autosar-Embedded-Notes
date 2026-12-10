@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1596" height="907" viewBox="0 0 1596 907" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444444"/></marker></defs>
+<rect x="0" y="0" width="1596" height="907" fill="#FFFFFF"/>
+<text x="670" y="33" text-anchor="middle" font-size="25.5" fill="#1F3A5F" font-weight="bold">1ms tick 驱动链：从 STM 硬件到任务调度</text>
+<text x="670" y="65" text-anchor="middle" font-size="19.2" fill="#666666">三个计数器各绑一个 STM 通道；每满 1ms 触发中断 → Alarm → SetEvent → 调度</text>
+<text x="67" y="105" text-anchor="start" font-size="17.0" fill="#1F3A5F" font-weight="bold">硬件层（STM 计数器，1 tick = 1ms）</text>
+<rect x="67" y="130" width="470" height="134" rx="6" fill="#F2F2F2" stroke="#999999" stroke-width="1.4"/>
+<text x="302" y="178" text-anchor="middle" font-size="19.2" fill="#4D4D4D" font-weight="bold">SystemTimer</text>
+<text x="302" y="202" text-anchor="middle" font-size="17.0" fill="#4D4D4D">STM0.TIM0/CMP0</text>
+<text x="302" y="225" text-anchor="middle" font-size="17.0" fill="#4D4D4D">→ Core0</text>
+<rect x="554" y="130" width="470" height="134" rx="6" fill="#F2F2F2" stroke="#999999" stroke-width="1.4"/>
+<text x="789" y="178" text-anchor="middle" font-size="19.2" fill="#4D4D4D" font-weight="bold">OsCounter1</text>
+<text x="789" y="202" text-anchor="middle" font-size="17.0" fill="#4D4D4D">STM0.TIM0/CMP1</text>
+<text x="789" y="225" text-anchor="middle" font-size="17.0" fill="#4D4D4D">→ Core1</text>
+<rect x="1041" y="130" width="470" height="134" rx="6" fill="#F2F2F2" stroke="#999999" stroke-width="1.4"/>
+<text x="1276" y="178" text-anchor="middle" font-size="19.2" fill="#4D4D4D" font-weight="bold">OsCounter2</text>
+<text x="1276" y="202" text-anchor="middle" font-size="17.0" fill="#4D4D4D">STM1.TIM0/CMP0</text>
+<text x="1276" y="225" text-anchor="middle" font-size="17.0" fill="#4D4D4D">→ Core2</text>
+<rect x="252" y="336" width="1260" height="115" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="882" y="374" text-anchor="middle" font-size="19.2" fill="#2F4B6E" font-weight="bold">ISR 层：ISR(Os_TimerPfrtIsr)（三核各一实例）</text>
+<text x="882" y="399" text-anchor="middle" font-size="17.0" fill="#2F4B6E">Os_Hal_TimerFrtAcknowledge（应答 STM）/ Os_TimerSwIncrement（软件计数器 +1）</text>
+<text x="882" y="421" text-anchor="middle" font-size="17.0" fill="#2F4B6E">Os_TimerPfrtSetNextHardwareCompareValue（设下一次 1ms 比较值）</text>
+<rect x="252" y="488" width="1260" height="115" rx="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<text x="882" y="527" text-anchor="middle" font-size="19.2" fill="#B3541E" font-weight="bold">Alarm 层：Os_CounterWorkJobs</text>
+<text x="882" y="551" text-anchor="middle" font-size="17.0" fill="#B3541E">处理该计数器上到期的 job → Os_AlarmActionSetEvent（RTE 周期 Alarm 均此动作）</text>
+<text x="882" y="574" text-anchor="middle" font-size="17.0" fill="#B3541E">→ SetEvent(目标任务, Rte_Ev_Cyclic_xxx) → 任务置 READY（他核任务走 Os_XSigSend_SetEventAsync 跨核转发）</text>
+<rect x="252" y="641" width="1260" height="115" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="882" y="680" text-anchor="middle" font-size="19.2" fill="#3F6F35" font-weight="bold">调度层：ISR 退出时 Os_TaskReturnToTaskLevel</text>
+<text x="882" y="704" text-anchor="middle" font-size="17.0" fill="#3F6F35">就绪队列出现更高优先级任务 → 切换（"抢占"判断就在这一步）</text>
+<text x="882" y="727" text-anchor="middle" font-size="17.0" fill="#3F6F35">被打断的还是最高 → rfe 原地恢复；一个任务都不就绪 → 跑 IdleTask（Os_CoreIdle 死循环）</text>
+<line x1="882" y1="451" x2="882" y2="488" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<line x1="882" y1="604" x2="882" y2="641" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<line x1="302" y1="264" x2="302" y2="336" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="789" y1="264" x2="789" y2="336" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+<line x1="1276" y1="264" x2="1276" y2="336" fill="none" stroke="#444444" stroke-width="2.4" marker-end="url(#arrow)"/>
+<rect x="84" y="782" width="1428" height="75" rx="7" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+<text x="798" y="812" text-anchor="middle" font-size="19.2" fill="#8A6100" font-weight="bold">读图要点</text>
+<text x="798" y="837" text-anchor="middle" font-size="17.0" fill="#8A6100">三核三计数器同构；中断经 BIV 向量表进 Cat2 ISR 框架；所有 RTE 周期 runnable 都由这条链驱动。</text>
+</svg>

@@ -1,0 +1,38 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title TC377 多核内存落位示意（五大区视角）
+
+rectangle "startup 代码（__cstart）" as Startup <<orange>>
+
+package "PFlash（6 MB 全局共享）" as PFlashPkg {
+  rectangle ".text（机器指令）" as Text <<blue>>
+  rectangle ".rodata（const / 字符串 / 查找表）" as Rodata <<blue>>
+  rectangle ".data 初值区（LMA 搬运源）" as DataLMA <<purple>>
+  Text -[hidden]down-> Rodata
+  Rodata -[hidden]down-> DataLMA
+}
+
+package "Core0 DSPR（240 KB 私有）" as C0Pkg {
+  rectangle ".data / .bss (Core0)" as C0Data <<green>>
+  rectangle "Core0 系统栈 / CSA / 任务栈" as C0Stack <<green>>
+  C0Data -[hidden]down-> C0Stack
+}
+
+package "Core1 / Core2 DSPR（240 KB / 96 KB 私有）" as C12Pkg {
+  rectangle ".data / .bss & 各核私有栈 / CSA" as C12Data <<green>>
+}
+
+package "PSPR（每核 64 KB 私有）" as PsprPkg {
+  rectangle "热点代码（ISR / CRC / NM 关键路径）" as PsprCode <<blue>>
+}
+
+package "DLMU0..2（各 64 KB）& DAM0（32 KB）" as SharedPkg {
+  rectangle "跨核共享缓冲（IOC / Com 大缓冲）" as SharedBuf <<yellow>>
+}
+
+Startup ..> DataLMA : 读取初值
+Startup ..> C0Data : 搬运 .data / 清零 .bss
+PFlashPkg -[hidden]down-> C12Pkg
+C0Pkg -[hidden]down-> PsprPkg
+PsprPkg -[hidden]down-> SharedPkg
+@enduml

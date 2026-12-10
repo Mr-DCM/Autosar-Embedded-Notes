@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="475" viewBox="0 0 1080 475">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4A78B8"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1080" height="475" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="540" y="34" text-anchor="middle" class="title">电压跟随器（阻抗变换器）与汽车 ECU 高阻分压检测全链路</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle">100% 负反馈实现 Gain = 1（Vout = Vin）· 核心价值：Rin → ∞ 不取流、Rout ≈ 几十 Ω 强带载，化解 ADC 源阻抗陷阱</text>
+
+  <!-- ==================== LEFT PANEL: VOLTAGE FOLLOWER ==================== -->
+  <rect x="24" y="72" width="424" height="328" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="86" width="276" height="24" rx="12" ry="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="178" y="102" text-anchor="middle" class="label-green">① 电压跟随器（100% 负反馈）</text>
+
+  <rect x="40" y="120" width="392" height="196" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- Op-Amp Triangle (+ on top y=176, - on bottom y=216, x=178..274, out y=196) -->
+  <polygon points="178,150 178,242 274,196" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="2.2"/>
+  <text x="190" y="182" class="label-green" style="font-size:15px;">+</text>
+  <text x="190" y="222" class="label-green" style="font-size:16px;">−</text>
+  <text x="220" y="200" text-anchor="middle" class="label-green" style="font-size:11px;">Gain=1</text>
+
+  <!-- Vin to + -->
+  <rect x="54" y="164" width="48" height="24" rx="6" ry="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+  <text x="78" y="180" text-anchor="middle" class="label-blue" style="font-size:11px;">Vin</text>
+  <line x1="102" y1="176" x2="178" y2="176" stroke="#4A78B8" stroke-width="2.2"/>
+  <text x="140" y="168" text-anchor="middle" class="small-muted">I+ ≈ 0</text>
+
+  <!-- Vout Output -->
+  <line x1="274" y1="196" x2="356" y2="196" stroke="#5B9A4D" stroke-width="2.2" marker-end="url(#arr-green)"/>
+  <circle cx="312" cy="196" r="4" fill="#5B9A4D"/>
+  <rect x="360" y="184" width="60" height="24" rx="6" ry="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+  <text x="390" y="200" text-anchor="middle" class="label-green" style="font-size:11px;">Vout=Vin</text>
+
+  <!-- Direct Negative Feedback Loop -->
+  <polyline points="312,196 312,268 144,268 144,216 178,216" fill="none" stroke="#E07B39" stroke-width="2.2"/>
+  <rect x="156" y="256" width="144" height="24" rx="6" ry="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.1"/>
+  <text x="228" y="272" text-anchor="middle" class="label-orange" style="font-size:10.5px;">输出直连反相端 (−)</text>
+  <text x="236" y="302" text-anchor="middle" class="small" style="font-weight:700;">虚短 V− = V+ = Vin  ⇒  Vout = Vin</text>
+
+  <!-- Impedance Transformation Strip -->
+  <rect x="40" y="326" width="392" height="62" rx="8" ry="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="236" y="346" text-anchor="middle" class="label-blue">本质是“阻抗变换器”（不放大电压，放大带载能力）</text>
+  <text x="236" y="365" text-anchor="middle" class="small">输入端 Rin → ∞（不拉垮高阻分压）</text>
+  <text x="236" y="381" text-anchor="middle" class="small">输出端 Rout ≈ 几十 Ω（快速给 ADC 保持电容 Ch 充电）</text>
+
+  <!-- ==================== RIGHT PANEL: ECU KL30 FULL CHAIN ==================== -->
+  <rect x="466" y="72" width="590" height="328" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="482" y="86" width="368" height="24" rx="12" ry="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.2"/>
+  <text x="666" y="102" text-anchor="middle" class="label-orange">② ECU 实战：KL30 电池检测全链路（算例 5）</text>
+
+  <rect x="482" y="120" width="558" height="196" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- KL30 Input Rail -->
+  <rect x="494" y="136" width="84" height="30" rx="6" ry="6" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.4"/>
+  <text x="536" y="155" text-anchor="middle" class="label-red" style="font-size:11px;">KL30 9~18V</text>
+
+  <!-- Vertical R1 (470k) & R2 (100k) Divider -->
+  <line x1="536" y1="166" x2="536" y2="178" stroke="#D9534F" stroke-width="2.0"/>
+  <rect x="512" y="178" width="48" height="26" rx="4" ry="4" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="536" y="195" text-anchor="middle" class="label-yellow" style="font-size:10.5px;">470 kΩ</text>
+  <line x1="536" y1="204" x2="536" y2="232" stroke="#E07B39" stroke-width="2.0"/>
+  <circle cx="536" cy="218" r="4" fill="#E07B39"/>
+  <rect x="512" y="232" width="48" height="26" rx="4" ry="4" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="536" y="249" text-anchor="middle" class="label-yellow" style="font-size:10.5px;">100 kΩ</text>
+  <line x1="536" y1="258" x2="536" y2="274" stroke="#5A6B84" stroke-width="1.8"/>
+  <!-- GND -->
+  <line x1="524" y1="274" x2="548" y2="274" stroke="#5A6B84" stroke-width="1.8"/>
+  <line x1="528" y1="279" x2="544" y2="279" stroke="#5A6B84" stroke-width="1.5"/>
+  <line x1="532" y1="284" x2="540" y2="284" stroke="#5A6B84" stroke-width="1.2"/>
+  <text x="536" y="302" text-anchor="middle" class="small-muted">I_q = 28 µA @ 16V</text>
+
+  <!-- Tap from Divider to Follower (+) -->
+  <line x1="536" y1="218" x2="668" y2="218" stroke="#E07B39" stroke-width="2.0"/>
+  <rect x="572" y="170" width="90" height="40" rx="6" ry="6" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.1"/>
+  <text x="617" y="187" text-anchor="middle" class="label-red" style="font-size:10px;">Rs = 82.5 kΩ</text>
+  <text x="617" y="202" text-anchor="middle" class="small-muted" style="font-size:9.5px;">直连 ADC 偏低30%</text>
+
+  <!-- Mini Follower Op-Amp (x=668..734, + at y=218, - at y=244, out y=231) -->
+  <polygon points="668,200 668,262 734,231" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="2.0"/>
+  <text x="677" y="223" class="label-green" style="font-size:13px;">+</text>
+  <text x="677" y="249" class="label-green" style="font-size:14px;">−</text>
+  <text x="701" y="192" text-anchor="middle" class="label-green" style="font-size:10.5px;">RRIO 跟随器</text>
+  <circle cx="752" cy="231" r="3.5" fill="#5B9A4D"/>
+  <polyline points="752,231 752,276 654,276 654,244 668,244" fill="none" stroke="#E07B39" stroke-width="1.8"/>
+
+  <!-- Output -> Isolation Resistor 100Ω + C_antialiase -> ADC -->
+  <line x1="734" y1="231" x2="782" y2="231" stroke="#5B9A4D" stroke-width="2.2"/>
+  <rect x="782" y="220" width="52" height="22" rx="4" ry="4" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+  <text x="808" y="235" text-anchor="middle" class="label-purple" style="font-size:10px;">100 Ω</text>
+  <line x1="834" y1="231" x2="914" y2="231" stroke="#4A78B8" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <!-- Optional Filter C 10nF -->
+  <circle cx="868" cy="231" r="3.5" fill="#7B5FB5"/>
+  <line x1="868" y1="231" x2="868" y2="254" stroke="#7B5FB5" stroke-width="1.8"/>
+  <line x1="856" y1="254" x2="880" y2="254" stroke="#7B5FB5" stroke-width="2.2"/>
+  <line x1="856" y1="260" x2="880" y2="260" stroke="#7B5FB5" stroke-width="2.2"/>
+  <line x1="868" y1="260" x2="868" y2="274" stroke="#5A6B84" stroke-width="1.6"/>
+  <line x1="858" y1="274" x2="878" y2="274" stroke="#5A6B84" stroke-width="1.6"/>
+  <text x="808" y="206" text-anchor="middle" class="small-muted" style="font-size:9.5px;">隔离防振铃</text>
+  <text x="868" y="290" text-anchor="middle" class="small-muted" style="font-size:9.5px;">10 nF</text>
+
+  <!-- MCU ADC Block -->
+  <rect x="920" y="198" width="108" height="66" rx="8" ry="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="974" y="220" text-anchor="middle" class="label-blue">12-bit ADC</text>
+  <text x="974" y="237" text-anchor="middle" class="small">16V → 2.807V</text>
+  <text x="974" y="253" text-anchor="middle" class="small-muted">码 3484 / 短采样</text>
+
+  <!-- Right Panel Summary -->
+  <rect x="482" y="326" width="558" height="62" rx="8" ry="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
+  <text x="761" y="346" text-anchor="middle" class="label-yellow">低静态电流（28 µA）与快速 ADC 采样兼得：分压省电，跟随器降阻至几十 Ω</text>
+  <text x="761" y="365" text-anchor="middle" class="small">软件定点还原：Vbat_mv = raw × 3300 × 57 / (4096 × 10)（uint32 零溢出）</text>
+  <text x="761" y="381" text-anchor="middle" class="small-muted">反相单电源偏置提醒：Gain = −1 欲得 Vout = 1.65 − Vin 时，V+ 须偏置在 0.825 V（非 1.65 V）</text>
+
+  <!-- Bottom GBW Engineering Constraint Strip -->
+  <rect x="24" y="414" width="1032" height="44" rx="10" ry="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.3"/>
+  <text x="540" y="433" text-anchor="middle" class="label-purple">运放带宽校核铁律（GBW 增益带宽积）：信号最高频率 f_sig × 闭环增益 Gain &lt; GBW / 10（留 10 倍相位裕度）</text>
+  <text x="540" y="449" text-anchor="middle" class="small">示例：10 kHz 信号 × 增益 11 → 需 GBW &gt; 1.1 MHz（应选 ≥ 3 MHz 运放）；驱动容性负载/长线须串 50~100 Ω 隔离电阻</text>
+</svg>

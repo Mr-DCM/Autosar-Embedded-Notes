@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="560" viewBox="0 0 1060 560">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#5A6B84"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1060" height="560" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="530" y="34" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="18" font-weight="bold" fill="#1F3A5F">SecOC Secured I-PDU 字节布局与 JASPAR 64-bit 同步新鲜度拆解</text>
+
+  <!-- Container 1: Wire Frame Layouts -->
+  <rect x="28" y="54" width="1004" height="206" rx="12" fill="#F7F9FC" stroke="#7A96BC" stroke-width="1.5"/>
+  <rect x="42" y="64" width="330" height="26" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="207" y="82" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" font-weight="bold" fill="#1F3A5F">1. Secured I-PDU 线缆布局（Classic CAN vs CAN-FD）</text>
+
+  <!-- Classic CAN Row (8 Bytes) -->
+  <text x="44" y="122" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" font-weight="bold" fill="#2F4B6E">Classic CAN (8 B)</text>
+  <text x="44" y="139" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#4A5A72">Profile 1 (紧绷)</text>
+
+  <rect x="176" y="102" width="248" height="44" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <text x="300" y="122" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" font-weight="bold" fill="#2F4B6E">Authentic I-PDU Payload</text>
+  <text x="300" y="138" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#3D4E66">Byte 0..3 (4 B = 32 bit)</text>
+
+  <rect x="428" y="102" width="110" height="44" rx="6" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+  <text x="483" y="122" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" font-weight="bold" fill="#8A6100">Trunc-FV</text>
+  <text x="483" y="138" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#6E4E00">Byte 4 (8 bit)</text>
+
+  <rect x="542" y="102" width="194" height="44" rx="6" fill="#FCEAEA" stroke="#C85A5A" stroke-width="1.5"/>
+  <text x="639" y="122" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" font-weight="bold" fill="#9E3333">Trunc-CMAC (MSB)</text>
+  <text x="639" y="138" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#9E3333">Byte 5..7 (3 B = 24 bit)</text>
+
+  <rect x="750" y="102" width="264" height="44" rx="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="882" y="121" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" font-weight="bold" fill="#B3541E">净荷仅剩 50% (4 B)</text>
+  <text x="882" y="138" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#8A4218">Profile 3 JASPAR: 4B Data + 4b FV + 28b MAC</text>
+
+  <!-- CAN-FD Row (16B / 24B / 64B) -->
+  <text x="44" y="180" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" font-weight="bold" fill="#3F6F35">CAN-FD (16~64 B)</text>
+  <text x="44" y="197" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#4A5A72">扩展高强度配置</text>
+
+  <rect x="176" y="160" width="356" height="44" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+  <text x="354" y="180" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" font-weight="bold" fill="#3F6F35">Authentic I-PDU Payload (含 E2E CRC/Counter)</text>
+  <text x="354" y="196" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#3F6F35">例：6 B (16 B 帧) / 14 B (24 B 帧) / 54 B (64 B 帧)</text>
+
+  <rect x="536" y="160" width="128" height="44" rx="6" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+  <text x="600" y="180" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" font-weight="bold" fill="#8A6100">Trunc-FV</text>
+  <text x="600" y="196" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#6E4E00">2 B (16 bit LSB)</text>
+
+  <rect x="668" y="160" width="204" height="44" rx="6" fill="#FCEAEA" stroke="#C85A5A" stroke-width="1.5"/>
+  <text x="770" y="180" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" font-weight="bold" fill="#9E3333">Trunc-CMAC (MSB)</text>
+  <text x="770" y="196" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#9E3333">8 B (64 bit) 或 4 B (32 bit)</text>
+
+  <rect x="876" y="160" width="138" height="44" rx="6" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+  <text x="945" y="180" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" font-weight="bold" fill="#5B3E96">DLC 填充字节</text>
+  <text x="945" y="196" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="10.5" fill="#5B3E96">需收发一致 (0xFF/0x00)</text>
+
+  <!-- DataToAuthenticator formula bar -->
+  <rect x="44" y="218" width="970" height="30" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="529" y="238" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" font-weight="bold" fill="#1F3A5F">CMAC 计算输入 (SWS_SecOC §7.5.1):  DataToAuthenticator = DataID (16-bit BE) || Authentic I-PDU || Full Freshness Value (MSB first)</text>
+
+  <!-- Container 2: JASPAR 64-bit Synchronized Freshness Value -->
+  <rect x="28" y="278" width="1004" height="258" rx="12" fill="#F7F9FC" stroke="#5B9A4D" stroke-width="1.5"/>
+  <rect x="42" y="288" width="420" height="26" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="252" y="306" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" font-weight="bold" fill="#3F6F35">2. JASPAR 同步新鲜度值（64-bit Composite FV）位分配示例</text>
+
+  <!-- Bit positions header -->
+  <text x="48" y="336" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#4A5A72">Bit 63</text>
+  <text x="268" y="336" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#4A5A72">48 | 47</text>
+  <text x="556" y="336" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#4A5A72">24 | 23</text>
+  <text x="772" y="336" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#4A5A72">8 | 7</text>
+  <text x="908" y="336" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#4A5A72">2 | 1</text>
+  <text x="1008" y="336" text-anchor="end" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#4A5A72">Bit 0</text>
+
+  <!-- 5 Bit-field Boxes (Total width = 966px: 222 + 286 + 214 + 134 + 102 + gaps) -->
+  <rect x="44" y="344" width="222" height="54" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="155" y="366" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" font-weight="bold" fill="#2F4B6E">Trip Counter (16 bit)</text>
+  <text x="155" y="385" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#3D4E66">每次点火递增 · NvM 持久化</text>
+
+  <rect x="270" y="344" width="284" height="54" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="412" y="366" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" font-weight="bold" fill="#3F6F35">Reset Counter (24 bit)</text>
+  <text x="412" y="385" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#3F6F35">Master 周期递增并经 Sync 帧广播</text>
+
+  <rect x="558" y="344" width="212" height="54" rx="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="664" y="366" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" font-weight="bold" fill="#B3541E">Msg Counter 高位 (16 bit)</text>
+  <text x="664" y="385" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#8A4218">本地维护 · Reset 跳变时清零</text>
+
+  <rect x="774" y="344" width="132" height="54" rx="6" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="840" y="366" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" font-weight="bold" fill="#8A6100">Msg 低位 (6 bit)</text>
+  <text x="840" y="385" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#6E4E00">随帧截断发送</text>
+
+  <rect x="910" y="344" width="104" height="54" rx="6" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <text x="962" y="366" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" font-weight="bold" fill="#5B3E96">ResetFlag (2b)</text>
+  <text x="962" y="385" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#5B3E96">Reset[1:0]</text>
+
+  <!-- Bracket for Sync Message vs Tx Truncated FV -->
+  <path d="M 48,404 L 48,414 L 550,414 L 550,404" fill="none" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="299" y="431" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" font-weight="bold" fill="#3F6F35">Master Sync 报文广播内容（40 bit + Sync CMAC，周期 100 ms ~ 1 s）</text>
+
+  <path d="M 778,404 L 778,414 L 1010,414 L 1010,404" fill="none" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="894" y="431" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" font-weight="bold" fill="#8A6100">随业务帧发送的 Tx Trunc-FV (8 bit)</text>
+
+  <!-- Bottom Synchronization Flow -->
+  <rect x="44" y="450" width="290" height="70" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <text x="189" y="473" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" font-weight="bold" fill="#1F3A5F">Master FvM（中央网关 / BCM）</text>
+  <text x="189" y="493" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#3D4E66">上电 Trip++ 写 NvM；周期 Reset++ 广播 Sync 帧</text>
+  <text x="189" y="510" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#3D4E66">断电重启后单调不回绕，防跨周期重放</text>
+
+  <line x1="334" y1="485" x2="394" y2="485" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <rect x="396" y="450" width="286" height="70" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+  <text x="539" y="473" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" font-weight="bold" fill="#3F6F35">Slave ECU 接收重构（Fvm_GetRxFreshness）</text>
+  <text x="539" y="493" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#3F6F35">先用 ResetFlag 对齐 ResetCounter (Prev/Curr/Next)</text>
+  <text x="539" y="510" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#3F6F35">再拼接 Tx Msg 低位构造候选完整 64-bit FV</text>
+
+  <line x1="682" y1="485" x2="742" y2="485" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <rect x="744" y="450" width="270" height="70" rx="8" fill="#FCEAEA" stroke="#C85A5A" stroke-width="1.5"/>
+  <text x="879" y="473" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" font-weight="bold" fill="#9E3333">防重放红线（严格单调前向窗口）</text>
+  <text x="879" y="493" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#9E3333">仅允许 FV_cand &gt; FV_last 且在 MaxAttempt 内</text>
+  <text x="879" y="510" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#9E3333">严禁向后回退校验，校验通过才推进本地 FV</text>
+</svg>

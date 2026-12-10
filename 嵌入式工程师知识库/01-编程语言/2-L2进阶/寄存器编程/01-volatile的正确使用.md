@@ -21,7 +21,7 @@ C 编译器看到一个普通变量 `uint32 s`，会做三个"合理"假设：**
 1. **内存映射 I/O（MMIO, Memory-Mapped I/O）外设寄存器**。状态寄存器随时被硬件改（CAN 初始化完成位、FIFO 非空标志、ADC 转换结束位）；写控制寄存器往往是"触发一次动作"，合并或删除写会丢动作。这类地址必须经 `volatile` 访问。
 2. **中断服务程序（ISR, Interrupt Service Routine）与主循环共享的标志**。典型 `while (!flag);` 忙等或 `if (rxPending) { rxPending = FALSE; ... }`：flag 由 ISR 写、主循环读，编译器视野里"主循环没人改 flag"就把读提到循环外——死循环或一次性失效。
 
-第三个场景略提：**`setjmp/longjmp`、信号处理、DMA 搬运**等"绕过当前控制流修改内存"的机制同样需要 volatile，否则跳回后变量的旧值还在寄存器里。AUTOSAR 工程里 DMA 缓冲描述符、多核间共享邮箱也属此类。
+第三个场景略提：**`setjmp/longjmp` 之间被修改的自动局部变量、信号处理（`sig_atomic_t`）、DMA 搬运**等"绕过正常控制流或异步修改内存"的场景同样需要 volatile（`setjmp/longjmp` 场景下是为了防止寄存器回滚导致局部自动变量值不确定）。AUTOSAR 工程里 DMA 缓冲描述符、多核间共享邮箱也属此类。
 
 ### 3. 不加 volatile 的后果：轮询死循环反例
 
@@ -53,32 +53,7 @@ while ((CAN_SR & CAN_SR_INITDONE) == 0u) { ; }   /* 编译器只读一次 */
 
 绝大多数寄存器编程要的是第一种：**修饰指向的对象，不是指针本身**。
 
-```plantuml
-@startuml
-title 这块内存要不要加 volatile
-skinparam defaultFontName "Microsoft YaHei"
-start
-:识别变量的所有读写者;
-if (是外设寄存器映射?) then (是)
-  if (软件需要写它?) then (是，控制/数据寄存器)
-    :通过 volatile T* 访问;
-  else (否，只读状态寄存器)
-    :const volatile T*;
-  endif
-else (普通 RAM 变量)
-  if (ISR / DMA / 另一核 会在编译器视野外改它?) then (是)
-    :变量声明为 volatile;
-  else (否)
-    if (用 setjmp/longjmp 或信号跳回后还要读?) then (是)
-      :声明为 volatile;
-    else (否)
-      :不加，避免无谓阻止优化;
-    endif
-  endif
-endif
-stop
-@enduml
-```
+![这块内存要不要加 volatile](../../_assets/svg/寄存器编程-01-volatile的正确使用-01.svg)
 
 ## 代码示例
 
@@ -168,7 +143,7 @@ static volatile uint8 * volatile g_nextFrame;   /* 指针本身被 DMA 改 */
 5. **局部纯软件变量滥用 volatile"求保险"**：白白阻止寄存器化，热路径性能劣化；按场景用，别当护身符。
 6. **const volatile 组合写法错位**：只读状态寄存器要 `const volatile uint32 *`（或 `volatile const`，等价），两个限定词缺一不可——const 管"软件不许写"，volatile 管"硬件会改、读不能被优化"。
 7. **强转丢 volatile 再访问**：把 `volatile uint32 *` 强转成 `uint32 *` 后访问，标准上未定义行为；某些编译器优化下访问被合并/删除，外设动作丢失。
-8. **MISRA 合规**：MISRA C:2012 规则 8.9 建议把"只在文件内使用的对象"定义为 static；规则 11.4 要求指针与整数互转需评审——寄存器映射的 `(volatile uint32 *)0x...` 属于此条，工程里通常用统一宏封装并记录偏离。规则 8.13（指针形参应指向 const）与 volatile 配合，可形成 `const volatile uint32 *` 的只读寄存器入参契约。
+8. **MISRA 合规**：MISRA C:2012 规则 8.7 建议把"只在单个翻译单元（文件）内使用的对象/函数"定义为 `static`（注：规则 8.9 约束的是只在单个函数内使用的对象应缩至块作用域）；规则 11.4 要求指针与整数互转需评审——寄存器映射的 `(volatile uint32 *)0x...` 属于此条，工程里通常用统一宏封装并记录偏离。规则 8.13（指针形参应指向 const）与 volatile 配合，可形成 `const volatile uint32 *` 的只读寄存器入参契约。
 
 ## 面试高频题
 
@@ -196,5 +171,5 @@ static volatile uint8 * volatile g_nextFrame;   /* 指针本身被 DMA 改 */
 - [02-结构体映射寄存器](02-结构体映射寄存器.md)：把 volatile 与结构体基址映射结合，工程化访问一组寄存器。
 - [位操作](../../1-L1基础/位操作/README.md)：寄存器位级访问的底层手法，与 volatile 配合覆盖多数 MCAL 场景。
 - [指针专题：const 与 volatile 指针](../../1-L1基础/指针专题/04-const与volatile指针.md)：const/volatile 限定符的统一读法与 MISRA 8.13 落地。
-- [代码规范与MISRA-C](../代码规范与MISRA-C/README.md)：规则 8.9 / 8.13 / 11.4 等限定符与指针转换相关条目的合规改写。
+- [代码规范与MISRA-C](../代码规范与MISRA-C/README.md)：规则 8.7 / 8.13 / 11.4 等限定符与指针转换相关条目的合规改写。
 - [MCAL 总览](../../../04-MCAL与外设驱动/1-L1基础/MCAL总览/README.md)：volatile 在 MCAL 驱动分层里的实际落点。

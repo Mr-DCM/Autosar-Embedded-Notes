@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="545" viewBox="0 0 940 545">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#5A6B84"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="940" height="545" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="470" y="34" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="18" font-weight="bold" fill="#1F3A5F">文献可信度地图：越靠上越权威，越靠下越贴近"怎么做"</text>
+
+  <!-- Tier 1: 第一梯队：裁决层 -->
+  <rect x="34" y="58" width="872" height="90" rx="12" fill="#F7F9FC" stroke="#7B5FB5" stroke-width="1.5"/>
+  <rect x="34" y="58" width="266" height="90" rx="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+  <rect x="286" y="59" width="14" height="88" fill="#F0EBFA"/>
+  <line x1="300" y1="58" x2="300" y2="148" stroke="#7B5FB5" stroke-width="1.2"/>
+  <text x="167" y="97" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13.5" font-weight="bold" fill="#4A2E85">第一梯队：裁决层</text>
+  <text x="167" y="120" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#5B3E96">定义"应该怎样"</text>
+
+  <rect x="320" y="72" width="224" height="62" rx="9" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <text x="432" y="98" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#5B3E96">AUTOSAR 规范</text>
+  <text x="432" y="120" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" fill="#5B3E96">RS / SWS / TPS / EXP</text>
+
+  <rect x="562" y="72" width="326" height="62" rx="9" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <text x="725" y="98" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#5B3E96">ISO 标准</text>
+  <text x="725" y="120" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" fill="#5B3E96">11898 / 14229 / 15765 / 17987 / 26262 / 21434</text>
+
+  <!-- Arrow Tier 1 -> Tier 2 (down content centerline x=604, completely clear of tier titles!) -->
+  <line x1="604" y1="148" x2="604" y2="190" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="618" y="174" text-anchor="start" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" font-weight="bold" fill="#3D4E66">规范落地到具体芯片</text>
+
+  <!-- Tier 2: 第二梯队：事实层 -->
+  <rect x="34" y="192" width="872" height="82" rx="12" fill="#F7F9FC" stroke="#5B9A4D" stroke-width="1.5"/>
+  <rect x="34" y="192" width="266" height="82" rx="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+  <rect x="286" y="193" width="14" height="80" fill="#EAF4E4"/>
+  <line x1="300" y1="192" x2="300" y2="274" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="167" y="227" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13.5" font-weight="bold" fill="#2E5A27">第二梯队：事实层</text>
+  <text x="167" y="250" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#3F6F35">定义"实际怎样"</text>
+
+  <rect x="414" y="205" width="380" height="56" rx="9" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="604" y="229" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#3F6F35">芯片手册</text>
+  <text x="604" y="250" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#3F6F35">UM / RM / DS / Errata</text>
+
+  <!-- Arrow Tier 2 -> Tier 3 -->
+  <line x1="604" y1="274" x2="604" y2="316" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="618" y="300" text-anchor="start" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" font-weight="bold" fill="#3D4E66">提炼成体系化知识</text>
+
+  <!-- Tier 3: 第三梯队：体系层 -->
+  <rect x="34" y="318" width="872" height="82" rx="12" fill="#F7F9FC" stroke="#7A96BC" stroke-width="1.5"/>
+  <rect x="34" y="318" width="266" height="82" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <rect x="286" y="319" width="14" height="80" fill="#EDF3FA"/>
+  <line x1="300" y1="318" x2="300" y2="400" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="167" y="353" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13.5" font-weight="bold" fill="#1F3A5F">第三梯队：体系层</text>
+  <text x="167" y="376" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#2F4B6E">组织知识，建立框架</text>
+
+  <rect x="414" y="331" width="380" height="56" rx="9" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="604" y="355" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#2F4B6E">书籍</text>
+  <text x="604" y="376" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#2F4B6E">经典书 / 领域书</text>
+
+  <!-- Arrow Tier 3 -> Tier 4 -->
+  <line x1="604" y1="400" x2="604" y2="442" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="618" y="426" text-anchor="start" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" font-weight="bold" fill="#3D4E66">碎片化经验与线索</text>
+
+  <!-- Tier 4: 第四梯队：线索层 -->
+  <rect x="34" y="444" width="872" height="82" rx="12" fill="#F7F9FC" stroke="#D9534F" stroke-width="1.5"/>
+  <rect x="34" y="444" width="266" height="82" rx="12" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.5"/>
+  <rect x="286" y="445" width="14" height="80" fill="#FCEAEA"/>
+  <line x1="300" y1="444" x2="300" y2="526" stroke="#D9534F" stroke-width="1.2"/>
+  <text x="167" y="479" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13.5" font-weight="bold" fill="#A12F2B">第四梯队：线索层</text>
+  <text x="167" y="502" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#A12F2B">提供经验与线索，不可作依据</text>
+
+  <rect x="414" y="457" width="380" height="56" rx="9" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.6"/>
+  <text x="604" y="490" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#A12F2B">博客 / 论坛 / 群聊 / AI</text>
+</svg>

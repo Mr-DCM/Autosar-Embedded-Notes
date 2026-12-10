@@ -1,0 +1,25 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title TC377 复位后 SSW 引导判定流程（UCB_BMHD0..3 + HWCFG）
+
+start
+:芯片复位（POR/外部/看门狗…）;
+:SSW 完成最小初始化;
+:按顺序校验 DFlash UCB_BMHD0..3\n（ORIG → COPY，魔数 + CRC + 反码）;
+if (找到有效 BMHD 且校验通过?) then (是)
+  :读取该 BMHD 中的 BMI 与 STAD;
+  if (BMI.PINDIS == 0?) then (是)
+    :采样硬件启动引脚 HWCFG[3..5]\n决定内部 Flash 或 BSL;
+  else (否)
+    :按 BMI 配置决定启动模式;
+  endif
+  if (选择内部 Flash 启动?) then (是)
+    :跳转至 STAD（用户程序入口）;
+  else (否，进入 BSL)
+    :进入 ASC/CAN 引导装载器;
+  endif
+else (否，8 个 UCB_BMHD 全部失效)
+  :安全回退：按 HWCFG/默认策略进入 ASC/CAN BSL;
+endif
+stop
+@enduml

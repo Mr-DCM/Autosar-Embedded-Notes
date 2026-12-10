@@ -1,0 +1,32 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 双分区升级失败自恢复完整链路
+autonumber
+participant "诊断仪" as T <<blue>>
+participant "Bootloader" as BL <<purple>>
+participant "Bank A(运行中)" as A <<green>>
+participant "Bank B(备用)" as B <<orange>>
+
+T -> BL : 34/36/37 下载新固件
+BL -> B : 写入 Bank B（A 不动，车还能跑）
+T -> BL : 31 校验 CRC
+alt CRC 通过
+  BL -> B : 标记 B 有效
+  BL -> BL : 写激活标志 / UCB_SWAP = B
+  T -> BL : 11 01 复位
+  BL -> B : 跳转新固件
+  B -> BL : 喂狗失败/自检不过（连续 N 次）
+  BL -> BL : 启动失败计数超限
+  BL -> A : 清 B 有效标志，回滚至 Bank A
+  note over A
+    旧固件继续跑，
+    记录回滚原因 DID 供诊断读取
+  end note
+else CRC 失败 / 下载中断电
+  BL -> A : 激活标志未动，继续跑 A
+  note over B
+    残缺 B 不会被启动，
+    下次升级重刷即可
+  end note
+end
+@enduml

@@ -37,13 +37,13 @@
 
 答：两步握手：①诊断仪发 `27 01`（请求种子）→ ECU 回随机 seed；②诊断仪本地算法算出 key，发 `27 02 key` → ECU 校验，通过则解锁对应安全等级。
 
-配对原因：**01 请求种子会同时使已解锁状态失效**——重新请求 seed 即重新上锁，防止"解锁一次永远有效"。防暴力：连续 N 次（常 3 次）key 错误进入 0x36 拒绝 + 0x37 延时（如 10s），且 seed 算法由 Tier1/主机厂各自保密。
+配对原因：采用"奇数请求种子（requestSeed，如 0x01）+ 偶数发送密钥（sendKey，如 0x02）"的挑战-响应机制，防止固定口令被重放窃取。注意按 ISO 14229-1 规范，若 ECU 已处于目标安全等级的解锁态，再次收到同等级 `requestSeed` 时应**返回全 `0x00` 种子并维持已解锁状态**（不会重新上锁；会话切换或 S3 超时才回落锁定）。防暴力：连续 N 次（常 3 次）key 错误进入 0x36 拒绝 + 0x37 延时（如 10s），且 seed 算法由 Tier1/主机厂各自保密。
 
 出处：[SID27 安全访问](../../../06-诊断与标定/1-L1基础/UDS协议/SID27-安全访问.md)
 
 **Q：DID 是什么？读/写 DID 的流程？**
 
-答：DID = Data Identifier，2 字节编号标识一份数据（如 F1 86 = 应用软件版本号）。读：`22 DID_H DID_L` → `62 DID + 数据`；写：`2E DID + 数据` → `6E DID`（或 0x78 pending，写 Flash 常见）。
+答：DID = Data Identifier，2 字节编号标识一份数据（如 `0xF188`/`0xF189` = 车辆/ECU 软件版本号，而 `0xF186` = `ActiveDiagnosticSessionDataIdentifier`，即当前激活诊断会话）。读：`22 DID_H DID_L` → `62 DID + 数据`；写：`2E DID + 数据` → `6E DID`（或 0x78 pending，写 Flash 常见）。
 
 设计约束：DID 数据长度、字节序、缩放由 CDD/ODX 描述；写 DID 常挂钩会话+安全等级（如软件号只读、产线数据需扩展会话解锁后写）。
 
@@ -59,7 +59,7 @@
 
 **Q：清 DTC（0x14）实际做了什么？**
 
-答：`14 FF FF FF`（组 0xFFFFFF = 全清）把指定组的 DTC 状态位清零、删除冻结帧与老化计数，并复位老化/操作循环统计。注意：**不是物理删除故障记录区**，只是状态复位；故障仍在则下个检测周期重新置位。0x19 01 与 0x14 的联动、按组（动力/底盘/车身/网络）分类清码是常见追问。
+答：`14 FF FF FF`（组 0xFFFFFF = 全清）按 ISO 14229-1 将指定组的 DTC 状态字节复位为 **`0x50`**（即 `bit4 testNotCompletedSinceLastClear = 1`、`bit6 testNotCompletedThisOperationCycle = 1`，其余位清零，并非全 `0x00`），同时删除冻结帧与扩展数据记录并复位老化/检测计数。注意：**不是物理删除故障记录区**，只是状态复位；故障仍在则下个检测周期重新置位。0x19 01 与 0x14 的联动、按组（动力/底盘/车身/网络）分类清码是常见追问。
 
 出处：[SID14 清 DTC](../../../06-诊断与标定/1-L1基础/UDS协议/SID14-清DTC.md)
 
@@ -107,7 +107,7 @@
 
 **Q：XCP 和 UDS 的区别？**
 
-答：定位不同：UDS 是**诊断**（故障、配置、刷写），问答式、慢节奏；XCP 是**标定与测量**（读改 RAM 变量、高速采集、DAIO），主从式、时间关键。XCP on CAN 一帧一命令（CONNECT/GET_STATUS/SET_MTA/DOWNLOAD/UPLOAD/DISCONNECT），批量数据走 DAQ 模式（ECC 周期性主动上传，不占主机问答带宽）。
+答：定位不同：UDS 是**诊断**（故障、配置、刷写），问答式、慢节奏；XCP 是**标定与测量**（读改 RAM 变量、高速采集、DAQ/STIM），主从式、时间关键。XCP on CAN 一帧一命令（CONNECT/GET_STATUS/SET_MTA/DOWNLOAD/UPLOAD/DISCONNECT），批量数据走 DAQ 模式（ECU 周期性主动上传，不占主机问答带宽）。
 
 口诀：UDS 管"坏没坏"，XCP 管"调得准不准"。
 
@@ -115,7 +115,7 @@
 
 **Q：A2L 文件里有什么？**
 
-答：标定描述文件：MEASUREMENT（观测变量：地址、类型、单位、转换公式）、CHARACTERISTIC（标定量：地址、类型、上下限、Format）、COMPU_METHOD（物理值转换：raw↔phys 公式/查表）、RECORD_LAYOUT（内存布局）、AXIS_pts（Map/曲线轴）+ XCP 协议参数（字节序、对齐）。
+答：标定描述文件：MEASUREMENT（观测变量：地址、类型、单位、转换公式）、CHARACTERISTIC（标定量：地址、类型、上下限、Format）、COMPU_METHOD（物理值转换：raw↔phys 公式/查表）、RECORD_LAYOUT（内存布局）、AXIS_PTS（Map/曲线轴）+ XCP 协议参数（字节序、对齐）。
 
 工程要点：A2L 的地址必须与实际固件 map 一致——链接变化后不重新生成 A2L，标定量就会写飞（经典事故源）。
 
@@ -159,4 +159,4 @@
 
 ---
 
-维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图用 PlantUML 内嵌正文，规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。
+维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图统一以静态 SVG 存于本区 `_assets/svg/`（PlantUML 源码存 `_assets/puml/`），规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。

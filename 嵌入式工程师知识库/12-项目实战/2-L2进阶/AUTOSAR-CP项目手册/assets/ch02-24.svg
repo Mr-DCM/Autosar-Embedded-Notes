@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1050" viewBox="0 0 1800 1050" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444444"/></marker></defs>
+<rect x="0" y="0" width="1800" height="1050" fill="#FFFFFF"/>
+<text x="900" y="40" text-anchor="middle" font-size="28.8" fill="#1F3A5F" font-weight="bold">CAN 通信问题排查决策树</text>
+<text x="900" y="78" text-anchor="middle" font-size="21.6" fill="#666666">起点：CAN 报文无法收发；每级正常才继续，异常按右侧动作处理；六级均正常 → 定位并修复 → 复测</text>
+<rect x="40" y="100" width="1000" height="140" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="540" y="131" text-anchor="middle" font-size="21.6" fill="#2F4B6E" font-weight="bold">① ComM 通信是否使能</text>
+<text x="540" y="160" text-anchor="middle" font-size="21.6" fill="#2F4B6E">ComM_GetState(Channel, &amp;state)</text>
+<text x="540" y="189" text-anchor="middle" font-size="21.6" fill="#2F4B6E">期望 COMM_FULL_COMMUNICATION</text>
+<text x="540" y="218" text-anchor="middle" font-size="21.6" fill="#2F4B6E">NO / SILENT → 尚未放行</text>
+<rect x="1110" y="100" width="650" height="140" rx="8" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.4"/>
+<text x="1435" y="131" text-anchor="middle" font-size="21.6" fill="#A12F2B" font-weight="bold">否：查模式请求链</text>
+<text x="1435" y="160" text-anchor="middle" font-size="21.6" fill="#A12F2B">ComM_CommunicationAllowed /</text>
+<text x="1435" y="189" text-anchor="middle" font-size="21.6" fill="#A12F2B">ComM_RequestComMode</text>
+<text x="1435" y="218" text-anchor="middle" font-size="21.6" fill="#A12F2B">BswM / EcuM 唤醒；CANoe Trace 有无 NM 报文</text>
+<line x1="1040" y1="170" x2="1110" y2="170" fill="none" stroke="#A12F2B" stroke-width="2.8" marker-end="url(#arrow)"/>
+<text x="1075" y="158" text-anchor="middle" font-size="21.6" fill="#A12F2B" font-weight="bold">否</text>
+<line x1="400" y1="240" x2="400" y2="260" fill="none" stroke="#3F6F35" stroke-width="2.8" marker-end="url(#arrow)"/>
+<rect x="40" y="260" width="1000" height="140" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="540" y="305" text-anchor="middle" font-size="21.6" fill="#2F4B6E" font-weight="bold">② I-PDU Group Tx 是否激活</text>
+<text x="540" y="334" text-anchor="middle" font-size="21.6" fill="#2F4B6E">Com_GetIPduGroupState｜期望 COM_ACTIVE</text>
+<text x="540" y="363" text-anchor="middle" font-size="21.6" fill="#2F4B6E">INACTIVE → PDU 被拦截</text>
+<rect x="1110" y="260" width="650" height="140" rx="8" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.4"/>
+<text x="1435" y="276" text-anchor="middle" font-size="21.6" fill="#A12F2B" font-weight="bold">否：查 Group 激活链</text>
+<text x="1435" y="305" text-anchor="middle" font-size="21.6" fill="#A12F2B">CanSM 控制器状态 /</text>
+<text x="1435" y="334" text-anchor="middle" font-size="21.6" fill="#A12F2B">Com_IpduGroupInit/Start</text>
+<text x="1435" y="363" text-anchor="middle" font-size="21.6" fill="#A12F2B">Tx Mode / Transfer Property</text>
+<text x="1435" y="392" text-anchor="middle" font-size="21.6" fill="#A12F2B">BusOff 后是否恢复 Active</text>
+<line x1="1040" y1="330" x2="1110" y2="330" fill="none" stroke="#A12F2B" stroke-width="2.8" marker-end="url(#arrow)"/>
+<text x="1075" y="318" text-anchor="middle" font-size="21.6" fill="#A12F2B" font-weight="bold">否</text>
+<line x1="400" y1="400" x2="400" y2="420" fill="none" stroke="#3F6F35" stroke-width="2.8" marker-end="url(#arrow)"/>
+<rect x="40" y="420" width="1000" height="140" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<text x="540" y="465" text-anchor="middle" font-size="21.6" fill="#B3541E" font-weight="bold">③ 控制器与收发器状态</text>
+<text x="540" y="494" text-anchor="middle" font-size="21.6" fill="#B3541E">CanIf_CtrlStates｜CanTrcv_30_Tja1145_Prob / TCAN1145_Prob</text>
+<text x="540" y="523" text-anchor="middle" font-size="21.6" fill="#B3541E">控制器 ONLINE/RX_ONLINE；收发器 Normal｜BusOff 跳变 → 转 2.6</text>
+<rect x="1110" y="420" width="650" height="140" rx="8" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.4"/>
+<text x="1435" y="451" text-anchor="middle" font-size="21.6" fill="#A12F2B" font-weight="bold">否：查芯片模式与供电</text>
+<text x="1435" y="480" text-anchor="middle" font-size="21.6" fill="#A12F2B">STB 引脚型量 STB / SBC 集成查 SBC 状态</text>
+<text x="1435" y="509" text-anchor="middle" font-size="21.6" fill="#A12F2B">Vcc + Vio 双电源都量</text>
+<text x="1435" y="538" text-anchor="middle" font-size="21.6" fill="#A12F2B">看 TxD 是否有实际波形</text>
+<line x1="1040" y1="490" x2="1110" y2="490" fill="none" stroke="#A12F2B" stroke-width="2.8" marker-end="url(#arrow)"/>
+<text x="1075" y="478" text-anchor="middle" font-size="21.6" fill="#A12F2B" font-weight="bold">否</text>
+<line x1="400" y1="560" x2="400" y2="580" fill="none" stroke="#3F6F35" stroke-width="2.8" marker-end="url(#arrow)"/>
+<rect x="40" y="580" width="1000" height="140" rx="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+<text x="540" y="625" text-anchor="middle" font-size="21.6" fill="#5B3E96" font-weight="bold">④ 示波器看波形</text>
+<text x="540" y="654" text-anchor="middle" font-size="21.6" fill="#5B3E96">MCU TxD → CAN_H/CAN_L → MCU RxD｜逐级定位断点</text>
+<text x="540" y="683" text-anchor="middle" font-size="21.6" fill="#5B3E96">读 ID / 电平 / 振铃 / 极性</text>
+<rect x="1110" y="580" width="650" height="140" rx="8" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.4"/>
+<text x="1435" y="611" text-anchor="middle" font-size="21.6" fill="#A12F2B" font-weight="bold">否：定位到断失级</text>
+<text x="1435" y="640" text-anchor="middle" font-size="21.6" fill="#A12F2B">TxD 无：回查软件发送与</text>
+<text x="1435" y="669" text-anchor="middle" font-size="21.6" fill="#A12F2B">检查收发器状态与供电</text>
+<text x="1435" y="698" text-anchor="middle" font-size="21.6" fill="#A12F2B">H/L 反接：检查线序与焊接</text>
+<line x1="1040" y1="650" x2="1110" y2="650" fill="none" stroke="#A12F2B" stroke-width="2.8" marker-end="url(#arrow)"/>
+<text x="1075" y="638" text-anchor="middle" font-size="21.6" fill="#A12F2B" font-weight="bold">否</text>
+<line x1="400" y1="720" x2="400" y2="740" fill="none" stroke="#3F6F35" stroke-width="2.8" marker-end="url(#arrow)"/>
+<rect x="40" y="740" width="1000" height="140" rx="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+<text x="540" y="785" text-anchor="middle" font-size="21.6" fill="#8A6100" font-weight="bold">⑤ 万用表测量</text>
+<text x="540" y="814" text-anchor="middle" font-size="21.6" fill="#8A6100">断电：CAN_H–CAN_L 终端电阻｜60 / 120 / ∞ / &lt;10 Ω 四档</text>
+<text x="540" y="843" text-anchor="middle" font-size="21.6" fill="#8A6100">带电：H/L 对地电压与差分电平</text>
+<rect x="1110" y="740" width="650" height="140" rx="8" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.4"/>
+<text x="1435" y="785" text-anchor="middle" font-size="21.6" fill="#A12F2B" font-weight="bold">否：查端接与连接</text>
+<text x="1435" y="814" text-anchor="middle" font-size="21.6" fill="#A12F2B">约 120Ω 少一个终端 / ∞ 终端全丢</text>
+<text x="1435" y="843" text-anchor="middle" font-size="21.6" fill="#A12F2B">&lt;10Ω H/L 短路 / 全 0V 查 Sleep</text>
+<line x1="1040" y1="810" x2="1110" y2="810" fill="none" stroke="#A12F2B" stroke-width="2.8" marker-end="url(#arrow)"/>
+<text x="1075" y="798" text-anchor="middle" font-size="21.6" fill="#A12F2B" font-weight="bold">否</text>
+<line x1="400" y1="880" x2="400" y2="900" fill="none" stroke="#3F6F35" stroke-width="2.8" marker-end="url(#arrow)"/>
+<rect x="40" y="900" width="1000" height="140" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="540" y="945" text-anchor="middle" font-size="21.6" fill="#3F6F35" font-weight="bold">⑥ Port/引脚配置核对</text>
+<text x="540" y="974" text-anchor="middle" font-size="21.6" fill="#3F6F35">TXD/RXD 方向｜Receive Input Selection</text>
+<text x="540" y="1003" text-anchor="middle" font-size="21.6" fill="#3F6F35">Can node 映射｜CAN ISR 中断源</text>
+<rect x="1110" y="900" width="650" height="140" rx="8" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.4"/>
+<text x="1435" y="945" text-anchor="middle" font-size="21.6" fill="#A12F2B" font-weight="bold">否：修配置并复测</text>
+<text x="1435" y="974" text-anchor="middle" font-size="21.6" fill="#A12F2B">IOCR / Port 寄存器取证 / 原理图 ↔ 引脚</text>
+<text x="1435" y="1003" text-anchor="middle" font-size="21.6" fill="#A12F2B">节点映射 ↔ M_CAN / 中断使能 ↔ 优先级</text>
+<line x1="1040" y1="970" x2="1110" y2="970" fill="none" stroke="#A12F2B" stroke-width="2.8" marker-end="url(#arrow)"/>
+<text x="1075" y="958" text-anchor="middle" font-size="21.6" fill="#A12F2B" font-weight="bold">否</text>
+</svg>

@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="540" viewBox="0 0 1080 540">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1080" height="540" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="540" y="34" text-anchor="middle" class="title">石英晶体 BVD 等效模型、外接负载电容 C_L 与阻抗谐振拉偏特性</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle">Butterworth-Van Dyke 模型：运动串联支路（R_m − L_m − C_m）与寄生电容 C₀（C_p）并联在 XTAL1 与 XTAL2 两端之间</text>
+
+  <!-- ==================== LEFT PANEL: BVD MODEL + EXTERNAL C1/C2 ==================== -->
+  <rect x="24" y="72" width="594" height="390" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="86" width="388" height="24" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="234" y="102" text-anchor="middle" class="label-blue">① 晶体 BVD 等效电路 + 皮尔斯外部匹配电容（C₁ / C₂）</text>
+
+  <rect x="40" y="118" width="562" height="258" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- Crystal Package Dashed Enclosure -->
+  <rect x="136" y="132" width="370" height="148" rx="12" ry="12" fill="#FFFDF5" stroke="#BF9000" stroke-width="1.5" stroke-dasharray="6,3"/>
+  <text x="321" y="149" text-anchor="middle" class="label-yellow" style="font-size:11px;">石英晶体封装内部（BVD 等效二端网络）</text>
+
+  <!-- XTAL1 Left Terminal & XTAL2 Right Terminal -->
+  <rect x="52" y="196" width="60" height="24" rx="6" ry="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+  <text x="82" y="212" text-anchor="middle" class="label-blue" style="font-size:11px;">XTAL1</text>
+  <line x1="112" y1="208" x2="164" y2="208" stroke="#1F3A5F" stroke-width="2.2"/>
+  <circle cx="136" cy="208" r="4.2" fill="#1F3A5F"/>
+  <circle cx="164" cy="208" r="3.6" fill="#1F3A5F"/>
+
+  <rect x="530" y="196" width="60" height="24" rx="6" ry="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+  <text x="560" y="212" text-anchor="middle" class="label-blue" style="font-size:11px;">XTAL2</text>
+  <line x1="478" y1="208" x2="530" y2="208" stroke="#1F3A5F" stroke-width="2.2"/>
+  <circle cx="506" cy="208" r="4.2" fill="#1F3A5F"/>
+  <circle cx="478" cy="208" r="3.6" fill="#1F3A5F"/>
+
+  <!-- Upper Branch: Series Motional Arm (Rm - Lm - Cm) at y=178 -->
+  <polyline points="164,208 164,178 192,178" fill="none" stroke="#E07B39" stroke-width="2.2"/>
+  <!-- Rm Resistor -->
+  <rect x="192" y="167" width="54" height="22" rx="4" ry="4" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="219" y="182" text-anchor="middle" class="label-orange" style="font-size:10.5px;">R_m</text>
+  <line x1="246" y1="178" x2="278" y2="178" stroke="#E07B39" stroke-width="2.2"/>
+  <!-- Lm Inductor (4 humps) -->
+  <path d="M 278,178 Q 288,160 298,178 Q 308,160 318,178 Q 328,160 338,178 Q 348,160 358,178" fill="none" stroke="#E07B39" stroke-width="2.2"/>
+  <text x="318" y="196" text-anchor="middle" class="label-orange" style="font-size:10.5px;">L_m (mH 级)</text>
+  <line x1="358" y1="178" x2="404" y2="178" stroke="#E07B39" stroke-width="2.2"/>
+  <!-- Cm Capacitor -->
+  <line x1="404" y1="166" x2="404" y2="190" stroke="#E07B39" stroke-width="2.4"/>
+  <line x1="412" y1="166" x2="412" y2="190" stroke="#E07B39" stroke-width="2.4"/>
+  <text x="408" y="203" text-anchor="middle" class="label-orange" style="font-size:10.5px;">C_m (fF 级)</text>
+  <polyline points="412,178 478,178 478,208" fill="none" stroke="#E07B39" stroke-width="2.2"/>
+  <text x="219" y="203" text-anchor="middle" class="small-muted" style="font-size:9.5px;">运动损耗 Ω 级</text>
+
+  <!-- Lower Branch: Parallel Shunt Capacitor C0 (Cp) at y=242 -->
+  <polyline points="164,208 164,242 314,242" fill="none" stroke="#7B5FB5" stroke-width="2.2"/>
+  <line x1="314" y1="229" x2="314" y2="255" stroke="#7B5FB5" stroke-width="2.6"/>
+  <line x1="324" y1="229" x2="324" y2="255" stroke="#7B5FB5" stroke-width="2.6"/>
+  <polyline points="324,242 478,242 478,208" fill="none" stroke="#7B5FB5" stroke-width="2.2"/>
+  <text x="321" y="271" text-anchor="middle" class="label-purple" style="font-size:10.5px;">C₀ (C_p) 并联电容（电极 + 支架寄生，pF 级）</text>
+
+  <!-- External Load Capacitors C1 & C2 to GND -->
+  <!-- C1 under XTAL1 (x=104) -->
+  <circle cx="118" cy="208" r="3.6" fill="#4A78B8"/>
+  <line x1="118" y1="208" x2="118" y2="306" stroke="#4A78B8" stroke-width="2.0"/>
+  <line x1="104" y1="306" x2="132" y2="306" stroke="#4A78B8" stroke-width="2.4"/>
+  <line x1="104" y1="314" x2="132" y2="314" stroke="#4A78B8" stroke-width="2.4"/>
+  <line x1="118" y1="314" x2="118" y2="346" stroke="#4A78B8" stroke-width="2.0"/>
+  <text x="76" y="314" text-anchor="middle" class="label-blue" style="font-size:11px;">C₁</text>
+  <text x="76" y="328" text-anchor="middle" class="small-muted" style="font-size:9.5px;">C0G ±5%</text>
+  <!-- GND under C1 -->
+  <line x1="106" y1="346" x2="130" y2="346" stroke="#5A6B84" stroke-width="2.0"/>
+  <line x1="110" y1="351" x2="126" y2="351" stroke="#5A6B84" stroke-width="1.5"/>
+  <line x1="114" y1="356" x2="122" y2="356" stroke="#5A6B84" stroke-width="1.2"/>
+
+  <!-- C2 under XTAL2 (x=522) -->
+  <circle cx="522" cy="208" r="3.6" fill="#4A78B8"/>
+  <line x1="522" y1="208" x2="522" y2="306" stroke="#4A78B8" stroke-width="2.0"/>
+  <line x1="508" y1="306" x2="536" y2="306" stroke="#4A78B8" stroke-width="2.4"/>
+  <line x1="508" y1="314" x2="536" y2="314" stroke="#4A78B8" stroke-width="2.4"/>
+  <line x1="522" y1="314" x2="522" y2="346" stroke="#4A78B8" stroke-width="2.0"/>
+  <text x="564" y="314" text-anchor="middle" class="label-blue" style="font-size:11px;">C₂</text>
+  <text x="564" y="328" text-anchor="middle" class="small-muted" style="font-size:9.5px;">C0G ±5%</text>
+  <!-- GND under C2 -->
+  <line x1="510" y1="346" x2="534" y2="346" stroke="#5A6B84" stroke-width="2.0"/>
+  <line x1="514" y1="351" x2="530" y2="351" stroke="#5A6B84" stroke-width="1.5"/>
+  <line x1="518" y1="356" x2="526" y2="356" stroke="#5A6B84" stroke-width="1.2"/>
+
+  <!-- Formula Box between C1 and C2 -->
+  <rect x="172" y="294" width="298" height="68" rx="8" ry="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+  <text x="321" y="315" text-anchor="middle" class="label-green">外部等效负载电容公式</text>
+  <text x="321" y="335" text-anchor="middle" class="label-blue" style="font-size:13px;">C_L = (C₁ × C₂) / (C₁ + C₂) + C_stray</text>
+  <text x="321" y="352" text-anchor="middle" class="small-muted" style="font-size:10px;">C_stray ≈ 3~5 pF（MCU 引脚 + PCB 走线 + 焊盘寄生）</text>
+
+  <!-- Left Panel Bottom Key Points -->
+  <rect x="40" y="388" width="562" height="60" rx="8" ry="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="56" y="408" class="label-blue">为何石英晶体精度可达 ppm 级：</text>
+  <text x="236" y="408" class="small">运动电感 L_m 达 mH 级、C_m 为 fF 级，</text>
+  <text x="56" y="427" class="small">品质因数 Q = 2πf·L_m / R_m 高达 10⁴ ~ 10⁶（远超普通 LC 回路）；串联谐振 f_s = 1 / (2π√(L_m·C_m))</text>
+  <text x="56" y="442" class="small-muted" style="font-size:10px;">外部 C₁/C₂ 须选 C0G/NP0 介质（零温漂），严禁使用 X7R 防止容值温漂转化为时钟频偏</text>
+
+  <!-- ==================== RIGHT PANEL: IMPEDANCE vs FREQUENCY ==================== -->
+  <rect x="634" y="72" width="422" height="390" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="650" y="86" width="332" height="24" rx="12" ry="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.2"/>
+  <text x="816" y="102" text-anchor="middle" class="label-purple">② 晶体电抗/阻抗-频率特性与 C_L 拉偏机理</text>
+
+  <rect x="650" y="118" width="390" height="258" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- Axes -->
+  <line x1="700" y1="342" x2="1022" y2="342" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <line x1="700" y1="342" x2="700" y2="134" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text x="684" y="144" text-anchor="middle" class="label-blue" style="font-size:11px;">|Z|</text>
+  <text x="1008" y="358" text-anchor="middle" class="label-blue" style="font-size:11px;">频率 f</text>
+
+  <!-- Inductive Region Highlight Band (between fs=802 and fp=898) -->
+  <rect x="802" y="144" width="96" height="198" fill="#EAF4E4" fill-opacity="0.72" stroke="#5B9A4D" stroke-width="1.1" stroke-dasharray="3,2"/>
+  <text x="850" y="160" text-anchor="middle" class="label-green" style="font-size:10.5px;">感性工作区</text>
+  <text x="850" y="174" text-anchor="middle" class="small-muted" style="font-size:9.5px;">皮尔斯振荡落点</text>
+
+  <!-- Impedance |Z| Curve: capacitive dip at fs (802,324) -> steep rise -> peak at fp (898,176) -> capacitive drop -->
+  <path d="M 712,216 Q 760,250 792,316 Q 802,334 812,312 C 836,260 874,218 892,182 Q 898,168 906,184 Q 934,244 1006,274"
+        fill="none" stroke="#1F3A5F" stroke-width="2.6" stroke-linejoin="round"/>
+
+  <!-- fs marker -->
+  <circle cx="802" cy="324" r="4.5" fill="#E07B39"/>
+  <line x1="802" y1="324" x2="802" y2="342" stroke="#E07B39" stroke-width="1.3" stroke-dasharray="2,2"/>
+  <text x="802" y="358" text-anchor="middle" class="label-orange" style="font-size:11px;">f_s</text>
+  <text x="748" y="328" text-anchor="middle" class="small-muted" style="font-size:9.5px;">|Z|_min = R_m</text>
+
+  <!-- f_osc(CL) operating point -->
+  <circle cx="850" cy="244" r="5" fill="#3F6F35"/>
+  <line x1="850" y1="244" x2="850" y2="342" stroke="#3F6F35" stroke-width="1.4" stroke-dasharray="3,2"/>
+  <text x="850" y="358" text-anchor="middle" class="label-green" style="font-size:11px;">f_osc</text>
+
+  <!-- fp marker -->
+  <circle cx="898" cy="176" r="4.5" fill="#7B5FB5"/>
+  <line x1="898" y1="176" x2="898" y2="342" stroke="#7B5FB5" stroke-width="1.3" stroke-dasharray="2,2"/>
+  <text x="898" y="358" text-anchor="middle" class="label-purple" style="font-size:11px;">f_p</text>
+
+  <!-- Pulling direction arrow (CL increases -> f shifts left toward fs) -->
+  <line x1="874" y1="210" x2="816" y2="210" stroke="#D9534F" stroke-width="2.0" marker-end="url(#arr-red)"/>
+  <rect x="910" y="188" width="118" height="44" rx="6" ry="6" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.2"/>
+  <text x="969" y="206" text-anchor="middle" class="label-red" style="font-size:10.5px;">C_L 偏大 → 频率↓</text>
+  <text x="969" y="222" text-anchor="middle" class="small-muted" style="font-size:9.5px;">向 f_s 偏移数 ppm/pF</text>
+
+  <!-- Capacitive regions labels -->
+  <text x="742" y="200" text-anchor="middle" class="small-muted" style="font-size:10px;">容性区</text>
+  <text x="968" y="294" text-anchor="middle" class="small-muted" style="font-size:10px;">容性区</text>
+
+  <!-- Right Panel Bottom Key Points -->
+  <rect x="650" y="388" width="390" height="60" rx="8" ry="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
+  <text x="664" y="408" class="label-yellow">拉偏规律（Trim Sensitivity）：</text>
+  <text x="664" y="426" class="small">f_s 与 f_p 间距仅万分之几；C_L 决定确切落点 f_osc。</text>
+  <text x="664" y="442" class="small-muted" style="font-size:10px;">C_stray 估错 1 pF → C₁/C₂ 差 2 pF → CAN 采样点累积漂移</text>
+
+  <!-- Bottom Rule Bar -->
+  <rect x="24" y="476" width="1032" height="48" rx="10" ry="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.3"/>
+  <text x="540" y="497" text-anchor="middle" class="label-red">测量警示：普通无源示波器探头输入电容约 10 pF，直接触碰 XTAL1/XTAL2 会显著拉偏频率甚至导致停振</text>
+  <text x="540" y="515" text-anchor="middle" class="small">正确测频法：在 MCU 内部配置时钟分频输出（CLKOUT / MCO）引脚用示波器或频率计测量，不直接加载晶体谐振回路</text>
+</svg>

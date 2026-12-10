@@ -1,0 +1,20 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title FreeRTOS FromISR 双轨制与 PendSV 延迟切换
+participant "硬件中断" as HW <<red>>
+participant "用户 ISR Handler" as ISR <<orange>>
+participant "xQueueSendFromISR()" as API <<blue>>
+participant "FreeRTOS 内核" as Kern <<purple>>
+participant "PendSV Handler" as Pend <<yellow>>
+participant "被唤醒任务" as Task <<green>>
+
+HW -> ISR : 中断触发，硬件压栈\nR0-R3/R12/LR/PC/xPSR
+ISR -> API : xQueueSendFromISR(q,&d,&xWoken)
+API -> Kern : 拷数据入队\n将目标任务挂入就绪链表
+API --> ISR : 置 xWoken=pdTRUE\n返回 pdPASS（入队成功）
+ISR -> Pend : portYIELD_FROM_ISR(xWoken)\n置 PendSV 挂起位
+note right of Pend : 不在 ISR 内切换！\n只登记"退出后要切"
+HW -> Pend : ISR 退出，尾链进 PendSV
+Pend -> Pend : 保存 R4-R11/PSP\nvTaskSwitchContext 选人
+Pend -> Task : 恢复栈帧，接管 CPU
+@enduml

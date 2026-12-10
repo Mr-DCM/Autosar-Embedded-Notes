@@ -1,0 +1,13 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title ARXML 冲突的标准解法：不手改，回工具重新导出
+start
+:两人都改了 BSW 配置\nmerge 时 ARXML 冲突;
+:禁止直接编辑冲突标记!;
+:打开配置工具(EB tresos / DaVinci)\n比对双方参数级差异;
+:按参数(不是按文本块)决策\n择优保留配置;
+:用工具重新导出 ARXML\n覆盖冲突文件;
+:重新生成 BSW 代码 + 编译验证;
+:工具视图 diff 复核后提交;
+stop
+@enduml

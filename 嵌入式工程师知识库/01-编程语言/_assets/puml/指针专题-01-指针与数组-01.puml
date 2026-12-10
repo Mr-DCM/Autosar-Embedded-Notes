@@ -1,0 +1,20 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 数组名在表达式中的退化判定
+start
+:使用数组名 data;
+if (是 sizeof(data)?) then (是)
+  :不退化;
+  :得到整个数组大小 8 字节;
+elseif (是 &data?) then (是)
+  :不退化;
+  :得到数组指针 uint8(*)[8];
+elseif (字符串字面量初始化数组?) then (是)
+  :不退化;
+  :把字面量内容拷贝进数组;
+else (其余一切表达式)
+  :退化为 &data[0];
+  :类型 uint8*，步长 = sizeof(元素);
+endif
+stop
+@enduml

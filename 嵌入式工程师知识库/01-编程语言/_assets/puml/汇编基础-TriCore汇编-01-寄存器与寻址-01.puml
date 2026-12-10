@@ -1,0 +1,24 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title CSA 链与 PCXI / FCX / LCX 的关系（概念图）
+
+package "CPU 核心特殊寄存器" {
+  rectangle "PCXI" as PCXI <<purple>>
+  rectangle "FCX" as FCX <<blue>>
+  rectangle "LCX" as LCX <<red>>
+}
+package "RAM : CSA 池（每单元 16 字）" {
+  rectangle "空闲 CSA #1\n（字0 指向 #2）" as F1 <<green>>
+  rectangle "空闲 CSA #2\n（字0 指向 #3）" as F2 <<green>>
+  rectangle "空闲 CSA #3 ..." as F3 <<green>>
+  rectangle "已用 CSA（Upper Context）\nPCXI / PSW / A10..A15 / D8..D15\n（返回地址在 A11）" as U1 <<orange>>
+  rectangle "更早一层已用 CSA ..." as U2 <<orange>>
+}
+
+FCX --> F1
+F1 --> F2
+F2 --> F3
+LCX ..> F3 : 空闲链逼近此处触发\nClass 3 FCD Trap
+PCXI --> U1
+U1 --> U2 : 沿字0 PCXI 链回溯\n取出各层 A11 / PSW
+@enduml

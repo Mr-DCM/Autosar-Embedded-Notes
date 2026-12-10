@@ -1,0 +1,24 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title FreeRTOS 任务四态与 OSEK 状态机对照
+state Running <<green>>
+state Ready <<blue>>
+state Blocked <<orange>>
+state Suspended <<yellow>>
+[*] --> Ready : xTaskCreate / xTaskCreateStatic
+Ready --> Running : 调度器选中（最高优先级）
+Running --> Ready : 被更高优先级抢占 / 时间片耗尽
+Running --> Blocked : vTaskDelay / 等队列、信号量、事件组
+Blocked --> Ready : 超时到期 / 事件到来
+Ready --> Suspended : vTaskSuspend
+Running --> Suspended : vTaskSuspend
+Blocked --> Suspended : vTaskSuspend
+Suspended --> Ready : vTaskResume
+note right of Blocked
+  对应 OSEK Extended 任务的
+  WAITING 态，但 OSEK 只能由
+  WaitEvent 进入且无超时参数；
+  FreeRTOS 的 Blocked 是
+  "任意同步对象 + 可选超时"的泛化
+end note
+@enduml

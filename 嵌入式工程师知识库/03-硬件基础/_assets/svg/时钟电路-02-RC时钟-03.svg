@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="420" viewBox="0 0 1060 420">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4A78B8"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1060" height="420" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="530" y="34" text-anchor="middle" class="title">时钟安全监测系统（CSS / Clock Monitor）失效保护与软件接管流程</text>
+  <text x="530" y="54" text-anchor="middle" class="subtitle">硬件实时监视主晶振/PLL 是否停振或频率超差：一旦失效立刻自动回退至片内备份 RC 并拉起安全中断，杜绝“静默死机”</text>
+
+  <!-- Main Flow Panel -->
+  <rect x="24" y="72" width="1012" height="236" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- Main Clock Input -->
+  <rect x="44" y="148" width="144" height="68" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="116" y="172" text-anchor="middle" class="label-blue">主时钟输入</text>
+  <text x="116" y="190" text-anchor="middle" class="small">外部晶振 / PLL</text>
+  <text x="116" y="205" text-anchor="middle" class="small-muted">正常高速时钟源</text>
+  <line x1="188" y1="182" x2="240" y2="182" stroke="#4A78B8" stroke-width="2.4" marker-end="url(#arr-blue)"/>
+
+  <!-- Frequency Monitor / CSS Hardware Block -->
+  <rect x="246" y="132" width="186" height="100" rx="10" ry="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.8"/>
+  <text x="339" y="158" text-anchor="middle" class="label-purple">CSS 硬件频率监测器</text>
+  <text x="339" y="178" text-anchor="middle" class="small">以片内独立参考时钟校验</text>
+  <text x="339" y="196" text-anchor="middle" class="small">检测停振 / 失锁 / 超差</text>
+  <text x="339" y="216" text-anchor="middle" class="small-muted" style="font-size:10px;">硬件零软件介入实时监护</text>
+
+  <!-- Normal Branch (Up-Right) -->
+  <polyline points="432,162 496,162 496,118 548,118" fill="none" stroke="#5B9A4D" stroke-width="2.2" marker-end="url(#arr-green)"/>
+  <text x="488" y="110" text-anchor="middle" class="label-green" style="font-size:11px;">频率正常</text>
+
+  <rect x="554" y="90" width="458" height="56" rx="10" ry="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+  <text x="783" y="114" text-anchor="middle" class="label-green">继续由主晶振 / PLL 驱动系统全速运行</text>
+  <text x="783" y="133" text-anchor="middle" class="small-muted">CAN / 以太网 / 精确外设保持 ppm 级同步时钟基准</text>
+
+  <!-- Failure Branch (Down-Right) -> Two Parallel Actions -->
+  <polyline points="432,202 496,202 496,232 548,232" fill="none" stroke="#D9534F" stroke-width="2.4" marker-end="url(#arr-red)"/>
+  <text x="478" y="246" text-anchor="middle" class="label-red" style="font-size:11px;">主时钟失效!</text>
+
+  <!-- Action 1: Hardware Auto Fallback to Internal RC -->
+  <rect x="554" y="168" width="212" height="122" rx="10" ry="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="660" y="192" text-anchor="middle" class="label-orange">① 硬件自动回退内部 RC</text>
+  <text x="660" y="214" text-anchor="middle" class="small">无须等待软件指令</text>
+  <text x="660" y="232" text-anchor="middle" class="small">自动切换至备份 f_RC</text>
+  <text x="660" y="252" text-anchor="middle" class="small-muted">保证 CPU 继续取指执行</text>
+  <text x="660" y="270" text-anchor="middle" class="small-muted">（避免彻底死机无响应）</text>
+
+  <!-- Arrow Action 1 -> Action 2 -->
+  <line x1="766" y1="229" x2="796" y2="229" stroke="#D9534F" stroke-width="2.2" marker-end="url(#arr-red)"/>
+
+  <!-- Action 2: CSS Interrupt -> Software Handling -->
+  <rect x="802" y="168" width="210" height="122" rx="10" ry="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.6"/>
+  <text x="907" y="192" text-anchor="middle" class="label-red">② 触发 CSS 中断 / 复位</text>
+  <text x="907" y="214" text-anchor="middle" class="small">软件禁用位时序敏感外设</text>
+  <text x="907" y="232" text-anchor="middle" class="small">落盘故障 DTC（晶振线索）</text>
+  <text x="907" y="252" text-anchor="middle" class="small">按安全策略进 Safe State</text>
+  <text x="907" y="270" text-anchor="middle" class="small-muted">或触发受控复位尝试恢复</text>
+
+  <!-- Bottom Dual-Platform Comparison Cards -->
+  <rect x="24" y="324" width="496" height="78" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.3"/>
+  <text x="272" y="346" text-anchor="middle" class="label-blue">Infineon AURIX TC377 实现：CCU 振荡器看门狗 + SMU</text>
+  <text x="272" y="366" text-anchor="middle" class="small">CCU 监测外部晶振与 PLL 失锁，异常自动回退片内 f_BACK（~100 MHz）</text>
+  <text x="272" y="384" text-anchor="middle" class="small-muted">同时向 SMU 安全管理单元上报 Alarm，可配中断、复位或 FSP 安全脚</text>
+
+  <rect x="540" y="324" width="496" height="78" rx="10" ry="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.3"/>
+  <text x="788" y="346" text-anchor="middle" class="label-yellow">NXP S32K 实现：SCG Clock Monitor（LOC 检测）</text>
+  <text x="788" y="366" text-anchor="middle" class="small">SCG 内置 SOSC / SPLL 丢钟监测（SOSCCM / SPLLCM）</text>
+  <text x="788" y="384" text-anchor="middle" class="small-muted">可选配置 Loss-of-Clock 中断或直接触发系统复位，并留存 RCM 复位源标志</text>
+</svg>

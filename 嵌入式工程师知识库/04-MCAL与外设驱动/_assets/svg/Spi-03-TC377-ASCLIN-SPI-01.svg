@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="410" viewBox="0 0 1060 410" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+  <defs>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7B5FB5"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1060" height="410" fill="#FFFFFF"/>
+  <text x="530" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#1F3A5F">ASCLIN 三合一：IOCR.ALTI 仅控制 RX/MISO 输入路由</text>
+
+  <!-- Left External Pin -->
+  <rect x="22" y="148" width="114" height="72" rx="12" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.8"/>
+  <text x="79" y="179" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#8A6100">外部引脚</text>
+  <text x="79" y="201" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#8A6100">RX / MISO</text>
+
+  <!-- Main ASCLIN Hardware Container -->
+  <rect x="192" y="64" width="668" height="316" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.6"/>
+  <!-- Dedicated Header Bar -->
+  <rect x="192" y="64" width="668" height="38" rx="14" fill="#E8EEF6" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="192" y="88" width="668" height="14" fill="#E8EEF6"/>
+  <line x1="192" y1="102" x2="860" y2="102" stroke="#AAB8CC" stroke-width="1.2"/>
+  <text x="526" y="89" text-anchor="middle" font-size="14" font-weight="bold" fill="#1F3A5F">ASCLIN 硬件单元（ASC / LIN / SPI 三模式互斥）</text>
+
+  <!-- Inner Pipeline (y=148..220, well below header bar y=102!) -->
+  <!-- 1. IOCR.ALTI -->
+  <rect x="212" y="148" width="124" height="72" rx="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.8"/>
+  <text x="274" y="178" text-anchor="middle" font-size="13" font-weight="bold" fill="#B3541E">输入多路选择</text>
+  <text x="274" y="200" text-anchor="middle" font-size="12" fill="#B3541E">(IOCR.ALTI)</text>
+
+  <!-- 2. RX FIFO -->
+  <rect x="370" y="148" width="110" height="72" rx="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.8"/>
+  <text x="425" y="178" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#3F6F35">RX FIFO</text>
+  <text x="425" y="200" text-anchor="middle" font-size="11.5" fill="#3F6F35">16B + 水线</text>
+
+  <!-- 3. Protocol Engine -->
+  <rect x="514" y="140" width="184" height="88" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.8"/>
+  <text x="606" y="166" text-anchor="middle" font-size="14" font-weight="bold" fill="#2F4B6E">协议引擎</text>
+  <text x="606" y="190" text-anchor="middle" font-size="12" fill="#2F4B6E">ASC (UART) | LIN (主/从)</text>
+  <text x="606" y="211" text-anchor="middle" font-size="12" font-weight="bold" fill="#2F4B6E">SPI (仅 Master 模式)</text>
+
+  <!-- 4. TX FIFO -->
+  <rect x="732" y="148" width="110" height="72" rx="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.8"/>
+  <text x="787" y="178" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#3F6F35">TX FIFO</text>
+  <text x="787" y="200" text-anchor="middle" font-size="11.5" fill="#3F6F35">16B + 水线</text>
+
+  <!-- Baud & Frame Control below Protocol Engine -->
+  <rect x="462" y="286" width="288" height="68" rx="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.8"/>
+  <text x="606" y="314" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#5B3E96">波特率与帧控制</text>
+  <text x="606" y="336" text-anchor="middle" font-size="12" fill="#5B3E96">(BRG / BITCON / FRAMECON)</text>
+
+  <!-- Right External Pin -->
+  <rect x="916" y="148" width="124" height="72" rx="12" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.8"/>
+  <text x="978" y="178" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#8A6100">外部引脚</text>
+  <text x="978" y="200" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#8A6100">TX/MOSI/CLK/SLSO</text>
+
+  <!-- Horizontal Pipeline Arrows -->
+  <line x1="136" y1="184" x2="208" y2="184" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text x="164" y="240" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#B3541E">仅输入经此路由</text>
+  <line x1="164" y1="224" x2="164" y2="190" stroke="#E07B39" stroke-width="1.2" stroke-dasharray="3,2"/>
+
+  <line x1="336" y1="184" x2="366" y2="184" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <line x1="480" y1="184" x2="510" y2="184" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <line x1="698" y1="184" x2="728" y2="184" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <line x1="842" y1="184" x2="912" y2="184" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text x="890" y="240" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#3F6F35">经 Port 复用输出</text>
+  <line x1="890" y1="224" x2="890" y2="190" stroke="#5B9A4D" stroke-width="1.2" stroke-dasharray="3,2"/>
+
+  <!-- Control Arrow Up -->
+  <line x1="606" y1="286" x2="606" y2="232" stroke="#7B5FB5" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arr-purple)"/>
+  <text x="618" y="264" text-anchor="start" font-size="12" font-weight="bold" fill="#5B3E96">控波特率与 LEAD / IDLE / STOP</text>
+
+  <!-- Note inside left bottom of container -->
+  <rect x="212" y="286" width="224" height="68" rx="10" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="324" y="311" text-anchor="middle" font-size="12" font-weight="bold" fill="#4A5A72">选定输入通道 → RX FIFO</text>
+  <text x="324" y="331" text-anchor="middle" font-size="11.5" fill="#4A5A72">输出方向不经 ALTI，</text>
+  <text x="324" y="347" text-anchor="middle" font-size="11.5" fill="#4A5A72">直接由 Port 模块 ALT 复用</text>
+</svg>

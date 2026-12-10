@@ -1,0 +1,19 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 物理 RAM 初始化与 .bss 清零的分工
+autonumber
+
+participant "启动代码\n(SSW / startup.S)" as START <<green>>
+participant "Mcu\n(MCAL)" as MCU <<orange>>
+participant "main 之后\n应用" as APP <<blue>>
+
+START -> START : 整段物理 RAM 初始化\n(生成合法 ECC / 刷默认值)
+START -> START : .data 搬运 (Flash→RAM)\n.bss 清零 (仅链接器可见变量)
+START -> APP : 跳转 main()
+APP -> MCU : Mcu_Init(含 RamSection 配置)
+opt 分段未在启动阶段刷完 / 二次初始化
+  APP -> MCU : Mcu_InitRamSection(section)
+  MCU --> APP : Mcu_GetRamState() 查询结果
+end
+note over START, MCU : 物理层(整段 + ECC) 由启动阶段负责\n变量层(.bss / .data) 由启动代码负责\nMcu 提供"按段再初始化"的标准入口
+@enduml

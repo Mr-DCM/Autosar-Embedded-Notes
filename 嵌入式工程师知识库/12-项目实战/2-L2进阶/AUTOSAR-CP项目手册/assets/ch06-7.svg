@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1404" height="733" viewBox="0 0 1404 733" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444444"/></marker></defs>
+<rect x="0" y="0" width="1404" height="733" fill="#FFFFFF"/>
+<text x="702" y="34" text-anchor="middle" font-size="22.5" fill="#1F3A5F" font-weight="bold">同一个唤醒事件，出现在 ESH 不同状态下，情况不同</text>
+<text x="702" y="65" text-anchor="middle" font-size="16.8" fill="#666666">前提：KL15 走 Check_Local_WkSrc → EcuM_SetWakeupEvent（ValidationTime = 0，立即 Validated）；NM 报文走 ComM pending</text>
+<rect x="31" y="101" width="1341" height="35" rx="4" fill="#2F4B6E" stroke="#2F4B6E" stroke-width="1.4"/>
+<text x="148" y="124" text-anchor="middle" font-size="14.0" fill="#FFFFFF" font-weight="bold">当前 ESH 状态</text>
+<text x="457" y="124" text-anchor="middle" font-size="14.0" fill="#FFFFFF" font-weight="bold">KL15 变有效</text>
+<text x="828" y="124" text-anchor="middle" font-size="14.0" fill="#FFFFFF" font-weight="bold">有效 NM 报文 / ComM pending</text>
+<text x="1196" y="124" text-anchor="middle" font-size="14.0" fill="#FFFFFF" font-weight="bold">结局与落到的 ActionList</text>
+<rect x="31" y="137" width="234" height="109" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="2.0"/>
+<text x="148" y="199" text-anchor="middle" font-size="14.0" fill="#3F6F35" font-weight="bold">ESH_RUN</text>
+<rect x="277" y="137" width="358" height="109" rx="6" fill="#F8FAFD" stroke="#C9D6E6" stroke-width="1.4"/>
+<text x="293" y="180" text-anchor="start" font-size="13.1" fill="#333333">不仲裁：Check_Local_WkSrc</text>
+<text x="293" y="204" text-anchor="start" font-size="13.1" fill="#333333">条件里没有 RUN</text>
+<rect x="648" y="137" width="358" height="109" rx="6" fill="#F8FAFD" stroke="#C9D6E6" stroke-width="1.4"/>
+<text x="664" y="180" text-anchor="start" font-size="13.1" fill="#333333">NM 报文 → ComM pending</text>
+<text x="664" y="204" text-anchor="start" font-size="13.1" fill="#333333">pending 变 PENDING</text>
+<rect x="1020" y="137" width="352" height="109" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="2.0"/>
+<text x="1035" y="176" text-anchor="start" font-size="13.1" fill="#3F6F35" font-weight="bold">不迁移（留在 RUN）</text>
+<text x="1035" y="199" text-anchor="start" font-size="13.1" fill="#3F6F35">RunToPostRun 的</text>
+<text x="1035" y="223" text-anchor="start" font-size="13.1" fill="#3F6F35">COMM_NO_COMMUNICATION 不成立</text>
+<rect x="31" y="251" width="234" height="109" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="2.0"/>
+<text x="148" y="313" text-anchor="middle" font-size="14.0" fill="#2F4B6E" font-weight="bold">ESH_POST_RUN</text>
+<rect x="277" y="251" width="358" height="109" rx="6" fill="#F8FAFD" stroke="#C9D6E6" stroke-width="1.4"/>
+<text x="293" y="294" text-anchor="start" font-size="13.1" fill="#333333">置 WKSOURCE_KL15</text>
+<text x="293" y="318" text-anchor="start" font-size="13.1" fill="#333333">Validated ≠ 0</text>
+<rect x="648" y="251" width="358" height="109" rx="6" fill="#F8FAFD" stroke="#C9D6E6" stroke-width="1.4"/>
+<text x="664" y="294" text-anchor="start" font-size="13.1" fill="#333333">pending = PENDING</text>
+<text x="664" y="318" text-anchor="start" font-size="13.1" fill="#333333">（NM 报文触发）</text>
+<rect x="1020" y="251" width="352" height="109" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="2.0"/>
+<text x="1035" y="290" text-anchor="start" font-size="13.1" fill="#2F4B6E" font-weight="bold">回 RUN</text>
+<text x="1035" y="313" text-anchor="start" font-size="13.1" fill="#2F4B6E">PostRunNested →</text>
+<text x="1035" y="336" text-anchor="start" font-size="13.1" fill="#2F4B6E">AL_PostRunToRun</text>
+<rect x="31" y="365" width="234" height="109" rx="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="2.0"/>
+<text x="148" y="427" text-anchor="middle" font-size="14.0" fill="#B3541E" font-weight="bold">ESH_PREP_SHUTDOWN</text>
+<rect x="277" y="365" width="358" height="109" rx="6" fill="#F8FAFD" stroke="#C9D6E6" stroke-width="1.4"/>
+<text x="293" y="408" text-anchor="start" font-size="13.1" fill="#333333">事件被记下</text>
+<text x="293" y="432" text-anchor="start" font-size="13.1" fill="#333333">PrepToWait 不看它</text>
+<rect x="648" y="365" width="358" height="109" rx="6" fill="#F8FAFD" stroke="#C9D6E6" stroke-width="1.4"/>
+<text x="664" y="408" text-anchor="start" font-size="13.1" fill="#333333">只让 pending 变化</text>
+<text x="664" y="432" text-anchor="start" font-size="13.1" fill="#333333">改变不了迁移</text>
+<rect x="1020" y="365" width="352" height="109" rx="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="2.0"/>
+<text x="1035" y="404" text-anchor="start" font-size="13.1" fill="#B3541E" font-weight="bold">拉不回来（单向门）</text>
+<text x="1035" y="427" text-anchor="start" font-size="13.1" fill="#B3541E">必进 WAIT，</text>
+<text x="1035" y="450" text-anchor="start" font-size="13.1" fill="#B3541E">事件带到 WAIT 再用</text>
+<rect x="31" y="478" width="234" height="109" rx="6" fill="#FFF2CC" stroke="#BF9000" stroke-width="2.0"/>
+<text x="148" y="541" text-anchor="middle" font-size="14.0" fill="#8A6100" font-weight="bold">ESH_WAIT_FOR_NVM</text>
+<rect x="277" y="478" width="358" height="109" rx="6" fill="#F8FAFD" stroke="#C9D6E6" stroke-width="1.4"/>
+<text x="293" y="522" text-anchor="start" font-size="13.1" fill="#333333">Validated ≠ 0</text>
+<text x="293" y="546" text-anchor="start" font-size="13.1" fill="#333333">→ WaitToWakeup 成立</text>
+<rect x="648" y="478" width="358" height="109" rx="6" fill="#F8FAFD" stroke="#C9D6E6" stroke-width="1.4"/>
+<text x="664" y="522" text-anchor="start" font-size="13.1" fill="#333333">pending = PENDING</text>
+<text x="664" y="546" text-anchor="start" font-size="13.1" fill="#333333">→ WaitToWakeup 成立</text>
+<rect x="1020" y="478" width="352" height="109" rx="6" fill="#FFF2CC" stroke="#BF9000" stroke-width="2.0"/>
+<text x="1035" y="517" text-anchor="start" font-size="13.1" fill="#8A6100" font-weight="bold">回 WAKEUP 再进 RUN</text>
+<text x="1035" y="541" text-anchor="start" font-size="13.1" fill="#8A6100">AL_WaitForNvMWakeup：</text>
+<text x="1035" y="564" text-anchor="start" font-size="13.1" fill="#8A6100">取消写、不重启 WakeupEventValidationTimer</text>
+<rect x="31" y="592" width="234" height="109" rx="6" fill="#FDE9E7" stroke="#D9534F" stroke-width="2.0"/>
+<text x="148" y="655" text-anchor="middle" font-size="14.0" fill="#A12F2B" font-weight="bold">ESH_SHUTDOWN</text>
+<rect x="277" y="592" width="358" height="109" rx="6" fill="#F8FAFD" stroke="#C9D6E6" stroke-width="1.4"/>
+<text x="293" y="636" text-anchor="start" font-size="13.1" fill="#333333">状态不变</text>
+<text x="293" y="659" text-anchor="start" font-size="13.1" fill="#333333">只进 Pending/Validated</text>
+<rect x="648" y="592" width="358" height="109" rx="6" fill="#F8FAFD" stroke="#C9D6E6" stroke-width="1.4"/>
+<text x="664" y="636" text-anchor="start" font-size="13.1" fill="#333333">同上</text>
+<text x="664" y="659" text-anchor="start" font-size="13.1" fill="#333333">（总线已静默）</text>
+<rect x="1020" y="592" width="352" height="109" rx="6" fill="#FDE9E7" stroke="#D9534F" stroke-width="2.0"/>
+<text x="1035" y="631" text-anchor="start" font-size="13.1" fill="#A12F2B" font-weight="bold">OFF 被改写成 RESET</text>
+<text x="1035" y="655" text-anchor="start" font-size="13.1" fill="#A12F2B">EcuM_AL_Reset()，</text>
+<text x="1035" y="678" text-anchor="start" font-size="13.1" fill="#A12F2B">mode = RESET_WAKEUP</text>
+</svg>

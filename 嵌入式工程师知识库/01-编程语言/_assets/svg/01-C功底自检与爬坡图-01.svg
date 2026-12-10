@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="686" viewBox="0 0 1040 686">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#D9534F"/>
+    </marker>
+    <style>
+      text { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; }
+      .title { font-size: 18px; font-weight: bold; fill: #1F3A5F; }
+      .sec-title { font-size: 13.5px; font-weight: bold; fill: #4A5A72; }
+      .box-title { font-size: 13.5px; font-weight: bold; }
+      .box-sub { font-size: 11.5px; }
+      .lbl { font-size: 12px; fill: #3D4E66; }
+      .lbl-bold { font-size: 12px; font-weight: bold; }
+    </style>
+  </defs>
+
+  <rect width="1040" height="686" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="520" y="34" text-anchor="middle" class="title">01-编程语言 L1~L2 爬坡图</text>
+
+  <!-- Start Node -->
+  <circle cx="48" cy="84" r="10" fill="#1F3A5F"/>
+  <line x1="58" y1="84" x2="84" y2="84" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+
+  <!-- L1 Self-check Box -->
+  <rect x="88" y="62" width="166" height="44" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="171" y="89" text-anchor="middle" class="box-title" fill="#2F4B6E">做 L1 自检清单（本篇）</text>
+  <line x1="254" y1="84" x2="290" y2="84" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+
+  <!-- Diamond: 14 条全勾? -->
+  <polygon points="362,55 430,84 362,113 294,84" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="362" y="89" text-anchor="middle" class="lbl-bold" fill="#8A6100">14 条全勾?</text>
+
+  <!-- Branch YES: directly into L2 container -->
+  <path d="M 430 84 L 764 84 L 764 148" fill="none" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <rect x="520" y="69" width="144" height="28" rx="14" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+  <text x="592" y="88" text-anchor="middle" class="lbl-bold" fill="#3F6F35">是 · 直接进 L2 带</text>
+
+  <!-- Branch NO: down into L1 container -->
+  <line x1="362" y1="113" x2="362" y2="148" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <text x="372" y="136" class="lbl">否，按缺口补</text>
+
+  <!-- L1 Container -->
+  <rect x="88" y="152" width="350" height="296" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.5"/>
+  <text x="106" y="177" class="sec-title">L1 带：把 C 的地基打牢</text>
+
+  <!-- L1 Card 1 -->
+  <rect x="112" y="192" width="302" height="62" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="263" y="217" text-anchor="middle" class="box-title" fill="#2F4B6E">基础语法巩固</text>
+  <text x="263" y="238" text-anchor="middle" class="box-sub" fill="#4A5A72">关键字 / 存储类 / 宏 / 枚举 / 易错点</text>
+  <line x1="263" y1="254" x2="263" y2="274" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+
+  <!-- L1 Card 2 -->
+  <rect x="112" y="278" width="302" height="62" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="263" y="303" text-anchor="middle" class="box-title" fill="#2F4B6E">位操作</text>
+  <text x="263" y="324" text-anchor="middle" class="box-sub" fill="#4A5A72">掩码四件套 / 位域禁忌 / 寄存器惯用法</text>
+  <line x1="263" y1="340" x2="263" y2="360" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+
+  <!-- L1 Card 3 -->
+  <rect x="112" y="364" width="302" height="62" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="263" y="389" text-anchor="middle" class="box-title" fill="#2F4B6E">指针专题</text>
+  <text x="263" y="410" text-anchor="middle" class="box-sub" fill="#4A5A72">指针与数组 → 多级指针 → 函数指针 → const/volatile</text>
+
+  <!-- Below L1: Verification Checkpoint -->
+  <line x1="263" y1="448" x2="263" y2="472" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <rect x="128" y="476" width="270" height="38" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="263" y="500" text-anchor="middle" class="box-title" fill="#B3541E">三目录能独立复现课后代码?</text>
+  <line x1="263" y1="514" x2="263" y2="534" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+
+  <!-- Diamond: 过关? -->
+  <polygon points="263,538 320,566 263,594 206,566" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="263" y="571" text-anchor="middle" class="lbl-bold" fill="#8A6100">过关?</text>
+
+  <!-- Branch NO: loop back cleanly to L1 -->
+  <line x1="263" y1="594" x2="263" y2="618" stroke="#D9534F" stroke-width="1.7" marker-end="url(#arrow-red)"/>
+  <text x="274" y="611" class="lbl-bold" fill="#A12F2B">否</text>
+  <rect x="148" y="622" width="230" height="42" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.6"/>
+  <text x="263" y="648" text-anchor="middle" class="box-title" fill="#A12F2B">回弱项目录重读 + 动手写</text>
+  <path d="M 148 643 L 44 643 L 44 300 L 84 300" fill="none" stroke="#D9534F" stroke-width="1.7" marker-end="url(#arrow-red)"/>
+  <rect x="20" y="446" width="48" height="24" rx="8" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.2"/>
+  <text x="44" y="462" text-anchor="middle" class="lbl-bold" fill="#A12F2B">重修</text>
+
+  <!-- Branch YES: cleanly up center gutter into L2 -->
+  <path d="M 320 566 L 467 566 L 467 224 L 492 224" fill="none" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <rect x="352" y="553" width="90" height="24" rx="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.3"/>
+  <text x="397" y="569" text-anchor="middle" class="lbl-bold" fill="#3F6F35">是 · 进 L2</text>
+
+  <!-- L2 Container -->
+  <rect x="496" y="152" width="516" height="432" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.5"/>
+  <text x="514" y="177" class="sec-title">L2 带：从会写到写得对</text>
+
+  <!-- L2 Core Card 1 -->
+  <rect x="520" y="192" width="468" height="48" rx="11" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="754" y="213" text-anchor="middle" class="box-title" fill="#2F4B6E">数据结构与算法-C实现</text>
+  <text x="754" y="231" text-anchor="middle" class="box-sub" fill="#4A5A72">环形缓冲 / 链表 / 队列栈 / 状态机</text>
+  <line x1="754" y1="240" x2="754" y2="255" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- L2 Core Card 2 -->
+  <rect x="520" y="258" width="468" height="48" rx="11" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="754" y="279" text-anchor="middle" class="box-title" fill="#2F4B6E">内存管理</text>
+  <text x="754" y="297" text-anchor="middle" class="box-sub" fill="#4A5A72">五大区 → 栈堆 → 对齐 → malloc → MemMap → 排雷</text>
+  <line x1="754" y1="306" x2="754" y2="321" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- L2 Core Card 3 -->
+  <rect x="520" y="324" width="468" height="48" rx="11" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="754" y="345" text-anchor="middle" class="box-title" fill="#2F4B6E">寄存器编程</text>
+  <text x="754" y="363" text-anchor="middle" class="box-sub" fill="#4A5A72">volatile → 结构体映射 → 位带 → 屏障</text>
+  <line x1="754" y1="372" x2="754" y2="387" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- L2 Core Card 4 -->
+  <rect x="520" y="390" width="468" height="48" rx="11" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="754" y="411" text-anchor="middle" class="box-title" fill="#2F4B6E">代码规范与MISRA-C</text>
+  <text x="754" y="429" text-anchor="middle" class="box-sub" fill="#4A5A72">命名 → 规则地图 → 高频违规 → 改写案例</text>
+
+  <!-- Fork Bar (#5A6B84 visible) -->
+  <line x1="754" y1="438" x2="754" y2="458" stroke="#5A6B84" stroke-width="1.7"/>
+  <rect x="556" y="458" width="396" height="5" rx="2.5" fill="#5A6B84"/>
+
+  <!-- 3 Optional Tracks -->
+  <line x1="598" y1="463" x2="598" y2="484" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="754" y1="463" x2="754" y2="484" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="910" y1="463" x2="910" y2="484" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <rect x="526" y="488" width="144" height="52" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <text x="598" y="510" text-anchor="middle" class="box-title" fill="#5B3E96">Cpp</text>
+  <text x="598" y="529" text-anchor="middle" class="box-sub" fill="#5B3E96">（按需选读）</text>
+
+  <rect x="682" y="488" width="144" height="52" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <text x="754" y="510" text-anchor="middle" class="box-title" fill="#5B3E96">汇编基础</text>
+  <text x="754" y="529" text-anchor="middle" class="box-sub" fill="#5B3E96">（按平台选读）</text>
+
+  <rect x="838" y="488" width="144" height="52" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <text x="910" y="510" text-anchor="middle" class="box-title" fill="#5B3E96">辅助脚本</text>
+  <text x="910" y="529" text-anchor="middle" class="box-sub" fill="#5B3E96">（按需选读）</text>
+
+  <!-- Join Bar (#5A6B84 visible) -->
+  <line x1="598" y1="540" x2="598" y2="562" stroke="#5A6B84" stroke-width="1.6"/>
+  <line x1="754" y1="540" x2="754" y2="562" stroke="#5A6B84" stroke-width="1.6"/>
+  <line x1="910" y1="540" x2="910" y2="562" stroke="#5A6B84" stroke-width="1.6"/>
+  <rect x="556" y="562" width="396" height="5" rx="2.5" fill="#5A6B84"/>
+
+  <!-- Final Goal -->
+  <line x1="754" y1="567" x2="754" y2="612" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <rect x="562" y="616" width="384" height="46" rx="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.8"/>
+  <text x="754" y="644" text-anchor="middle" class="box-title" fill="#3F6F35">能读懂 BSW 代码并按 MISRA 改写</text>
+
+  <!-- Stop Bullseye -->
+  <line x1="946" y1="639" x2="976" y2="639" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <circle cx="994" cy="639" r="11" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="2"/>
+  <circle cx="994" cy="639" r="6" fill="#1F3A5F"/>
+</svg>

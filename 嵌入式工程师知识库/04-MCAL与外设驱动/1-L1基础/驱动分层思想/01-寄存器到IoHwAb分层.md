@@ -9,22 +9,7 @@
 
 驱动不是一步到位抽象出来的，是踩着痛点一级级垒上去的。从下往上看，**每上一级都治上一级的某种痛，同时付出新的代价**：
 
-```plantuml
-@startuml
-title 点一个 LED 的四级台阶：越往上越"看不见硬件"
-skinparam defaultFontName "Microsoft YaHei"
-rectangle "L3  IoHwAb（ECU 抽象层）\n应用眼里是'位置灯'，不是'P10.4 低有效'" as L3
-rectangle "L2  AUTOSAR MCAL\n标准 API：Port_Init / Dio_WriteChannel" as L2
-rectangle "L1  厂商库（iLLD / RTD / SDK）\nIfxPort_setPinModeOutput / PORT_SetPinMux" as L1
-rectangle "L0  裸写寄存器\nP10_IOCR / PORTA_PCR3 + PDOR" as L0
-rectangle "硬件：芯片引脚 + LED" as HW
-
-L3 -[hidden]up- L2
-L2 -[hidden]up- L1
-L1 -[hidden]up- L0
-L0 -[hidden]up- HW
-@enduml
-```
+![点一个 LED 的四级台阶：越往上越看不见硬件](../../_assets/svg/驱动分层思想-01-寄存器到IoHwAb分层-01.svg)
 
 | 台阶 | 你写什么 | 治了上一级的什么痛 | 本级代价 |
 |---|---|---|---|
@@ -65,7 +50,7 @@ IoHwAb 位于 EAL，向下调 MCAL，向上被 RTE 端口包装。职责清单�
 
 | 维度 | TC377 | S32K |
 |---|---|---|
-| L0 寄存器样貌 | `P10_IOCR`（复用+方向）、`P10_OMR`（原子置/清/翻）、`P10_IN` | `PORTA_PCR3`（复用+上下拉+驱动）、`PDOR/PSOR/PCOR/PTOR` |
+| L0 寄存器样貌 | `P10_IOCR`（复用+方向）、`P10_OMR`（低 16 位 `PSx` 置位/高 16 位 `PCLx` 清零）、`P10_IN` | K1：`PORTA_PCR3` + `PDOR/PSOR/PCOR/PTOR`；K3：SIUL2 `MSCR` + `GPDO/MPGPDO` |
 | L1 厂商库 API | `IfxPort_setPinModeOutput()` 等 iLLD | K1 SDK：`PORT_SetPinMux()`/`GPIO_PinWrite()`；K3 RTD：`Siul2_Port_Ip_*` |
 | L2 MCAL API | `Port_Init`/`Dio_WriteChannel`（与 SWS 一致） | 同左（一字不差） |
 | L3 IoHwAb | 平台无关（项目自研，两平台同一套接口） | 同左 |
@@ -76,23 +61,23 @@ IoHwAb 位于 EAL，向下调 MCAL，向上被 RTE 端口包装。职责清单�
 同一个"开位置灯"在四级的写法（体会抽象逐级抬高）：
 
 ```c
-/* L0：裸写寄存器（TC377 示意）——应用代码里绝不该出现 */
-MODULE_P10.IOCR0 = (MODULE_P10.IOCR0 & ~(0x1Fu << 8)) | (0x10u << 8);
-MODULE_P10.OMR   = (1UL << 4) << 16;              /* 置位输出，低有效 LED 熄灭 */
+/* L0：裸写寄存器（TC377 示意，P10.4 位于 IOCR4 的 PC4=bit[7:3]）——应用代码里绝不该出现 */
+MODULE_P10.IOCR4.U = (MODULE_P10.IOCR4.U & ~(0x1Fu << 3)) | (0x10u << 3);
+MODULE_P10.OMR.U   = (1UL << 4);                  /* OMR 低 16 位 PSx=置位（清零才需 << 16），低有效 LED 熄灭 */
 
 /* L1：厂商库——只许出现在 CDD/原型代码里 */
 IfxPort_setPinModeOutput(&MODULE_P10, 4, IfxPort_OutputMode_pushPull,
                          IfxPort_OutputIdx_general);
 
 /* L2：MCAL——IoHwAb 内部看到的硬件世界 */
-(void)Dio_WriteChannel(DioConf_DioChannel_LED0, STD_HIGH);   /* 电平，非"开/关" */
+Dio_WriteChannel(DioConf_DioChannel_LED0, STD_HIGH);         /* 电平，非"开/关" */
 
 /* L3：IoHwAb——SWC 眼中的世界（有效电平/别名被翻译掉了） */
 void IoHwAb_PositionLamp_Set(IoHwAb_LampStateType state)
 {
     Dio_LevelType level = (IOHWAB_LAMP_ON == state) ? IOHWAB_LED0_ACTIVE_LEVEL : \
                                                       (Dio_LevelType)!IOHWAB_LED0_ACTIVE_LEVEL;
-    (void)Dio_WriteChannel(DioConf_DioChannel_LED0, level);  /* 最后一跳落在 L2 */
+    Dio_WriteChannel(DioConf_DioChannel_LED0, level);        /* 最后一跳落在 L2 */
 }
 ```
 
@@ -128,4 +113,4 @@ void IoHwAb_PositionLamp_Set(IoHwAb_LampStateType state)
 
 ---
 
-维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图用 PlantUML 内嵌正文，规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。
+维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图统一以静态 SVG 存于本区 `_assets/svg/`（PlantUML 源码存 `_assets/puml/`），规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。

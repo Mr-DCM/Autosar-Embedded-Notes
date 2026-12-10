@@ -13,27 +13,7 @@
 
 ### 一次搬运的完整回合（activity 图）
 
-```plantuml
-@startuml
-title DMA 一次 ADC→RAM 搬运回合（概念模型，与平台无关）
-skinparam defaultFontName "Microsoft YaHei"
-start
-:CPU 配置 DMA 通道：\n源(外设寄存器地址)、目的(RAM 地址)、\n搬运次数、源/目的步进、触发源;
-:CPU 使能通道，回去干别的活;
-partition "硬件自治（CPU 不参与）" {
-  :ADC 采样完成，拉起服务请求 SR\n（"东西好了，来搬"）;
-  :DMA 控制器赢得总线仲裁，\n从外设寄存器读一个数据;
-  :写进 RAM 目的地址，\n内部计数器减一、地址按步进移动;
-  if (整批搬完 ?) then (是)
-    :置完成标志，触发 DMA 完成中断;
-  else (否)
-    :等下一个服务请求，继续搬;
-  endif
-}
-:CPU 在中断里做善后：\n换缓冲/通知上层/重挂下一批;
-stop
-@enduml
-```
+![DMA 一次 ADC→RAM 搬运回合](../../_assets/svg/DMA专题-01-DMA原理-01.svg)
 
 三个直觉锚点：
 
@@ -54,16 +34,16 @@ stop
 
 ## 双平台对照
 
-| 对照维度 | TC377（AURIX TC3xx） | S32K1xx |
+| 对照维度 | TC377（AURIX TC3xx） | S32K（K14x / K3xx） |
 |---|---|---|
-| DMA 引擎 | 两个多通道 DMA（DMA0/DMA1），几十个通道 | 一个 eDMA（32 通道）+ 前级 DMAMUX 请求路由器 |
-| 请求接入 | 外设服务请求 SR 直连通道 | 外设请求先进 DMAMUX，再分配给 eDMA 通道 |
-| 搬运规则载体 | 通道寄存器组（TSR/ADICR/SADR/DADR 等直觉即"规则表"） | TCD 传输控制描述符（每通道一张，16 个字段左右） |
-| 链式接力 | 支持链接模式（channel chaining/link） | TCD 链表/.scatter-gather，MAJOR 循环完成自动加载下一 TCD |
-| 典型用户 | ADC 结果、ASCLIN 收发、GTM 数据流 | LPUART/LPSPI/LPI2C 收发、ADC 转换结果 |
-| 软件生态 | iLLD 封装 + 常以 CDD 形态接入 AUTOSAR | RTD edma_drv/DMAMUX 驱动，常以 CDD 接入 |
+| DMA 引擎 | **1 个 DMA 模块、64 通道（CH0..CH63）、2 个搬运引擎（ME0/ME1）**（注：TC38x/TC39x 为 128 通道；全系无 DMA0/DMA1） | 1 个 eDMA（**S32K14x 为 16 通道**，S32K11x 仅 4 通道，**S32K3xx 为 32 通道**）+ 前级 DMAMUX 请求路由器 |
+| 请求接入 | 外设服务请求经中断路由器 IR 动态配置（`SRC_x.B.TOS=1(DMA)` + `SRPN=通道号`） | 外设请求先进 DMAMUX，再分配给 eDMA 通道 |
+| 搬运规则载体 | 通道寄存器组（TSR/ADICR/SADR/DADR 等，以及 TCS 事务控制集） | TCD 传输控制描述符（每通道一张，16 个字段左右） |
+| 链式接力 | 支持链接模式（channel chaining/link）与双缓冲 | TCD 链表/scatter-gather，MAJOR 循环完成自动加载下一 TCD |
+| 典型用户 | EVADC 结果、QSPI/ASCLIN 收发、GTM 数据流 | LPUART/LPSPI/LPI2C 收发、ADC 转换结果 |
+| 软件生态 | iLLD（`IfxDma`）封装 + 常以 CDD/MCAL Dma 形态接入 AUTOSAR | S32K1 SDK（`EDMA_DRV_*`）/ S32K3 RTD（`Dma_Ip_*`），常以 CDD 接入 |
 
-一句话记：**TC377 是"多组通道各自接活"，S32K 是"请求先过路由器（DMAMUX）再进真 DMA（eDMA）"**——两平台的配置路径都由此定形。
+一句话记：**TC377 是"经 IR 路由器把外设 SR 动态投递到单 DMA 模块的 64 条通道（由 ME0/ME1 双引擎执行）"，S32K 是"请求先过 DMAMUX 路由器再进 eDMA"**——两平台的配置路径都由此定形。
 
 ## 配置要点
 

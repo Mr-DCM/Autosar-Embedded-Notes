@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1596" height="840" viewBox="0 0 1596 840" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444444"/></marker></defs>
+<rect x="0" y="0" width="1596" height="840" fill="#FFFFFF"/>
+<text x="670" y="33" text-anchor="middle" font-size="25.5" fill="#1F3A5F" font-weight="bold">LinIf_RxIndication_DiagRequest：诊断请求分岔</text>
+<text x="670" y="65" text-anchor="middle" font-size="19.2" fill="#666666">先判休眠帧；再试 B 服务（命中即截胡并关 TP 连接）；不命中才交给 LinTp（UDS）</text>
+<rect x="588" y="100" width="420" height="109" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="798" y="147" text-anchor="middle" font-size="19.2" fill="#2F4B6E" font-weight="bold">LinIf_RxIndication_DiagRequest</text>
+<text x="798" y="171" text-anchor="middle" font-size="17.0" fill="#2F4B6E">诊断帧（0x3C）Response 到达</text>
+<rect x="588" y="277" width="420" height="92" rx="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<text x="798" y="315" text-anchor="middle" font-size="19.2" fill="#B3541E" font-weight="bold">LinSduPtr[0] == 0x00 ?</text>
+<text x="798" y="339" text-anchor="middle" font-size="17.0" fill="#B3541E">NAD 判定</text>
+<polyline points="798,210 798,277" fill="none" stroke="#444444" stroke-width="2.8" marker-end="url(#arrow)"/>
+<rect x="100" y="436" width="436" height="126" rx="6" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.4"/>
+<text x="319" y="480" text-anchor="middle" font-size="19.2" fill="#A12F2B" font-weight="bold">是：休眠帧</text>
+<text x="319" y="504" text-anchor="middle" font-size="17.0" fill="#A12F2B">LinSM_GotoSleepIndication</text>
+<text x="319" y="527" text-anchor="middle" font-size="17.0" fill="#A12F2B">（休眠指令链）</text>
+<polyline points="588,323 319,323 319,436" fill="none" stroke="#A12F2B" stroke-width="2.6" marker-end="url(#arrow)"/>
+<text x="361" y="309" text-anchor="middle" font-size="19.2" fill="#A12F2B" font-weight="bold">是（NAD=0）</text>
+<rect x="588" y="436" width="420" height="126" rx="6" fill="#E6F7F7" stroke="#4FB3B3" stroke-width="1.4"/>
+<text x="798" y="480" text-anchor="middle" font-size="19.2" fill="#267575" font-weight="bold">否 → LinIf_NcRxIndication_Main</text>
+<text x="798" y="504" text-anchor="middle" font-size="17.0" fill="#267575">先试 B 服务（0xB0~0xB7 单帧就地处理）</text>
+<text x="798" y="527" text-anchor="middle" font-size="17.0" fill="#267575">retValNc 返回判定</text>
+<polyline points="798,369 798,436" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<text x="831" y="409" text-anchor="middle" font-size="19.2" fill="#444444" font-weight="bold">否</text>
+<rect x="100" y="655" width="436" height="159" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="319" y="704" text-anchor="middle" font-size="19.2" fill="#3F6F35" font-weight="bold">Accepted（B 服务命中）</text>
+<text x="319" y="728" text-anchor="middle" font-size="17.0" fill="#3F6F35">LinTp_CloseActiveConnection</text>
+<text x="319" y="751" text-anchor="middle" font-size="17.0" fill="#3F6F35">——是单帧、就地处理完，</text>
+<text x="319" y="774" text-anchor="middle" font-size="17.0" fill="#3F6F35">还要关掉在途 TP 连接</text>
+<rect x="588" y="655" width="386" height="159" rx="6" fill="#F2F2F2" stroke="#999999" stroke-width="1.4"/>
+<text x="781" y="727" text-anchor="middle" font-size="19.2" fill="#4D4D4D" font-weight="bold">IgnoreNoForward</text>
+<text x="781" y="751" text-anchor="middle" font-size="17.0" fill="#4D4D4D">忽略（如 NAD 不匹配）</text>
+<rect x="1075" y="655" width="436" height="159" rx="6" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+<text x="1293" y="704" text-anchor="middle" font-size="19.2" fill="#5B3E96" font-weight="bold">其他（不是 B 服务）</text>
+<text x="1293" y="728" text-anchor="middle" font-size="17.0" fill="#5B3E96">LinTp_SlaveRxIndication_Main</text>
+<text x="1293" y="751" text-anchor="middle" font-size="17.0" fill="#5B3E96">——交给 LinTp 分段重组（UDS）</text>
+<text x="1293" y="774" text-anchor="middle" font-size="17.0" fill="#5B3E96">→ PduR_LinTpRxIndication → Dcm</text>
+<polyline points="688,562 688,613 319,613 319,655" fill="none" stroke="#3F6F35" stroke-width="2.4" marker-end="url(#arrow)"/>
+<polyline points="798,562 798,655" fill="none" stroke="#4D4D4D" stroke-width="2.4" marker-end="url(#arrow)"/>
+<polyline points="907,562 907,613 1293,613 1293,655" fill="none" stroke="#5B3E96" stroke-width="2.4" marker-end="url(#arrow)"/>
+</svg>

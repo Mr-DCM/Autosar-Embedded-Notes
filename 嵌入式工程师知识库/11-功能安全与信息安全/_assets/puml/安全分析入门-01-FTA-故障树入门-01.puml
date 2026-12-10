@@ -1,0 +1,37 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 车辆意外加速三层故障树（FTA）
+top to bottom direction
+rectangle "车辆意外加速\n（顶事件）" as TOP <<red>>
+rectangle "AND 门\n（需同时发生）" as G_TOP <<yellow>>
+
+rectangle "扭矩请求异常\n（中间事件）" as TRQ <<orange>>
+rectangle "OR 门\n（任一发生）" as G_TRQ <<yellow>>
+
+rectangle "加速踏板信号错误\n（中间事件）" as PED <<orange>>
+rectangle "双通道踏板同时失效\n（基本事件）" as B_PED <<blue>>
+
+rectangle "AND 门\n（算错且未拦截）" as G_ECU <<yellow>>
+rectangle "ECU 内扭矩计算错误\n（基本事件）" as B_CALC <<blue>>
+rectangle "E2E 校验未拦截\n（基本事件）" as B_E2E <<blue>>
+
+rectangle "刹车优先失效\n（中间事件）" as BRK <<orange>>
+rectangle "OR 门\n（任一发生）" as G_BRK <<yellow>>
+rectangle "制动信号丢失\n（基本事件）" as B_LOSS <<blue>>
+rectangle "制动优先逻辑缺陷\n（基本事件）" as B_BUG <<blue>>
+
+TOP --> G_TOP
+G_TOP --> TRQ
+G_TOP --> BRK
+
+TRQ --> G_TRQ
+G_TRQ --> PED
+G_TRQ --> G_ECU
+PED --> B_PED
+G_ECU --> B_CALC
+G_ECU --> B_E2E
+
+BRK --> G_BRK
+G_BRK --> B_LOSS
+G_BRK --> B_BUG
+@enduml

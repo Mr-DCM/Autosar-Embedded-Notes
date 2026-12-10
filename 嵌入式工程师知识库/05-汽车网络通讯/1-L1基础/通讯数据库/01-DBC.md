@@ -7,22 +7,7 @@
 
 DBC（Data Base CAN，Vector 格式）描述三件事：**网络上有哪些节点（BU_）、节点收发哪些报文（BO_）、报文里装哪些信号（SG_）**。工具（CANdb++、CANoe、各种解析库）都靠它把"裸字节流"翻译成"人类可读的信号"。
 
-```plantuml
-@startuml
-title DBC 在工具链中的位置：从字节流到信号
-skinparam defaultFontName "Microsoft YaHei"
-database "DBC 文件\n(BU_/BO_/SG_/BA_)" as DBC
-component "CANoe/CANalyzer\n(仿真/录制/解析)" as CANOE
-component "CANdb++\n(编辑/浏览)" as CDB
-component "配置生成\n(AUTOSAR 工具/脚本)" as GEN
-component "应用/测试脚本\n(CAPL/Python)" as APP
-
-CDB --> DBC : 编辑导出
-DBC --> CANOE : 载入数据库
-CANOE --> APP : Trace/Graphic 显示物理值
-DBC --> GEN : 导出 Com/CanIf 配置清单
-@enduml
-```
+![DBC 在工具链中的位置：从字节流到信号](../../_assets/svg/通讯数据库-01-DBC-01.svg)
 
 ## 详解
 
@@ -90,6 +75,10 @@ AUTOSAR 侧的对应：Cyclic→Com 的 PERIODIC 模式，Event→DIRECT/ON_CHAN
 - **CANdb++**：Vector 的 DBC 编辑器。常用三处：信号 layout 图形化摆位（避免手算 bit）、属性批量改（周期/发送类型）、一致性检查（ID 冲突、信号重叠）；
 - **CANoe**：Simulation Setup 里挂 DBC 后，Trace 窗口的裸字节自动翻译成信号名+物理值；Graphic 窗口按物理值画曲线；CAPL 脚本用 `sysGetVariable`/数据库绑定直接读写信号。测试前"先载 DBC 再看 Trace"是肌肉记忆。
 
+![CANdb++ Attribute Definitions 视图中的 E2E 属性定义字典](../../../12-项目实战/2-L2进阶/AUTOSAR-CP项目手册/assets/ch04-2.png)
+
+> 图：CANdb++ 的 `Attribute Definitions` 视图展示 Network 级与 Message 级属性字典（示例为 E2E P02 属性组及 Baudrate/BusType 等），对应 DBC 中的 `BA_DEF_` 定义（来源：[《AutoSAR CP开发学习资料》第4章](../../../../AutoSAR%20CP开发学习资料_2026_12_04.html#第-4-章-E2E-端到端保护)）
+
 ## 配置层
 
 DBC 本身就是配置的源头，落地时关注这些属性约定：
@@ -134,4 +123,4 @@ DBC 本身就是配置的源头，落地时关注这些属性约定：
 
 ---
 
-维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图用 PlantUML 内嵌正文，规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。
+维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图统一以静态 SVG 存于本区 `_assets/svg/`（PlantUML 源码存 `_assets/puml/`），规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。

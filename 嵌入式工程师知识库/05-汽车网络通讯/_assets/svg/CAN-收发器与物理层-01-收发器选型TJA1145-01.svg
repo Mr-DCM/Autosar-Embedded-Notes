@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="440" viewBox="0 0 1080 440">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .node-title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 13px; font-weight: 700; fill: #2F4B6E; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4A78B8"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1080" height="440" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="540" y="34" text-anchor="middle" class="title">CAN 收发器在链路中的位置与 TJA1145 核心功能框图</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle">单端逻辑（TXD / RXD）↔ 差分双绞线（CANH / CANL）双向翻译 · 集成 SPI 模式控制、局部唤醒与 INH 电源管理</text>
+
+  <!-- Main Panel -->
+  <rect x="24" y="70" width="1032" height="302" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- Left Domain: MCU -->
+  <rect x="44" y="90" width="218" height="222" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <rect x="64" y="102" width="178" height="24" rx="12" ry="12" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.1"/>
+  <text x="153" y="118" text-anchor="middle" class="label-blue">MCU 内部</text>
+
+  <rect x="62" y="138" width="182" height="72" rx="8" ry="8" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.3"/>
+  <text x="153" y="160" text-anchor="middle" class="node-title">CAN 控制器</text>
+  <text x="153" y="178" text-anchor="middle" class="small">M_CAN / FlexCAN</text>
+  <text x="153" y="196" text-anchor="middle" class="small-muted">仅认单端数字逻辑电平</text>
+
+  <rect x="62" y="224" width="182" height="72" rx="8" ry="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.3"/>
+  <text x="153" y="246" text-anchor="middle" class="label-purple">SPI 主机接口</text>
+  <text x="153" y="264" text-anchor="middle" class="small">CanTrcv 驱动控制</text>
+  <text x="153" y="282" text-anchor="middle" class="small-muted">模式切换 / 唤醒诊断</text>
+
+  <!-- TXD / RXD / SPI Arrows (x=262 to x=382) -->
+  <line x1="262" y1="156" x2="376" y2="156" stroke="#E07B39" stroke-width="2.2" marker-end="url(#arr-orange)"/>
+  <text x="320" y="148" text-anchor="middle" class="label-orange" style="font-size:11px;">TXD (0=发显性)</text>
+
+  <line x1="382" y1="194" x2="268" y2="194" stroke="#4A78B8" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <text x="324" y="186" text-anchor="middle" class="label-blue" style="font-size:11px;">RXD (0=显性)</text>
+
+  <line x1="268" y1="260" x2="376" y2="260" stroke="#7B5FB5" stroke-width="2.0" stroke-dasharray="4,3" marker-start="url(#arr-purple)" marker-end="url(#arr-purple)"/>
+  <text x="322" y="252" text-anchor="middle" class="label-purple" style="font-size:11px;">SPI (16/24/32b)</text>
+
+  <!-- Center Domain: TJA1145 Transceiver -->
+  <rect x="382" y="90" width="280" height="264" rx="12" ry="12" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <rect x="406" y="102" width="232" height="24" rx="12" ry="12" fill="#FFFFFF" stroke="#BF9000" stroke-width="1.1"/>
+  <text x="522" y="118" text-anchor="middle" class="label-yellow">TJA1145 局部网络收发器</text>
+
+  <!-- 4 Internal Sub-blocks -->
+  <rect x="402" y="136" width="240" height="40" rx="8" ry="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.3"/>
+  <text x="522" y="154" text-anchor="middle" class="label-orange">发送驱动器（TX Driver）</text>
+  <text x="522" y="170" text-anchor="middle" class="small-muted">TXD=0 → 驱动约 2 V 差分显性</text>
+
+  <rect x="402" y="184" width="240" height="40" rx="8" ry="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.3"/>
+  <text x="522" y="202" text-anchor="middle" class="label-blue">接收比较器（RX Comparator）</text>
+  <text x="522" y="218" text-anchor="middle" class="small-muted">还原 V(CANH)−V(CANL) 为 RXD</text>
+
+  <rect x="402" y="232" width="240" height="44" rx="8" ry="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.3"/>
+  <text x="522" y="250" text-anchor="middle" class="label-purple">模式管理 / 唤醒检测（PN）</text>
+  <text x="522" y="267" text-anchor="middle" class="small-muted">Normal / Standby / Sleep · 选择性唤醒帧</text>
+
+  <rect x="402" y="284" width="240" height="54" rx="8" ry="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.3"/>
+  <text x="522" y="303" text-anchor="middle" class="label-green">电源管理（INH / BAT / VIO）</text>
+  <text x="522" y="320" text-anchor="middle" class="small">Sleep 时 INH 高阻关断外部稳压器</text>
+  <text x="522" y="333" text-anchor="middle" class="small-muted">BAT 常电 µA 级 · VIO 适配 3.3V/5V</text>
+
+  <!-- Right Domain: Differential Bus + Power Rails -->
+  <!-- CANH / CANL Rails -->
+  <line x1="662" y1="156" x2="960" y2="156" stroke="#E07B39" stroke-width="2.8"/>
+  <line x1="662" y1="204" x2="960" y2="204" stroke="#4A78B8" stroke-width="2.8"/>
+  <text x="708" y="148" text-anchor="middle" class="label-orange">CANH</text>
+  <text x="708" y="220" text-anchor="middle" class="label-blue">CANL</text>
+
+  <!-- Bus Tap Dots -->
+  <circle cx="770" cy="156" r="4" fill="#E07B39"/>
+  <circle cx="834" cy="156" r="4" fill="#E07B39"/>
+  <circle cx="898" cy="156" r="4" fill="#E07B39"/>
+  <circle cx="770" cy="204" r="4" fill="#4A78B8"/>
+  <circle cx="834" cy="204" r="4" fill="#4A78B8"/>
+  <circle cx="898" cy="204" r="4" fill="#4A78B8"/>
+  <text x="834" y="184" text-anchor="middle" class="small-muted">差分双绞线主干（挂接其他 ECU）</text>
+
+  <!-- 120 Ohm Termination Resistor -->
+  <line x1="960" y1="156" x2="960" y2="167" stroke="#BF9000" stroke-width="2.0"/>
+  <rect x="934" y="167" width="52" height="26" rx="5" ry="5" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="960" y="184" text-anchor="middle" class="label-yellow" style="font-size:11px;">120 Ω</text>
+  <line x1="960" y1="193" x2="960" y2="204" stroke="#BF9000" stroke-width="2.0"/>
+  <text x="960" y="144" text-anchor="middle" class="label-yellow" style="font-size:11px;">总线终端</text>
+
+  <!-- Right Bottom Power & Wakeup Cards -->
+  <rect x="720" y="242" width="316" height="112" rx="10" ry="10" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.3"/>
+  <text x="736" y="264" text-anchor="start" class="label-green">供电与唤醒引脚接线要点</text>
+  <text x="736" y="284" text-anchor="start" class="small">• BAT ◀── KL30 常电（休眠时唯一带电引脚）</text>
+  <text x="736" y="303" text-anchor="start" class="small">• VIO ◀── MCU IO 电源（3.3V/5V 自适配）</text>
+  <text x="736" y="322" text-anchor="start" class="small">• INH ──▶ 外部稳压器 EN（整节点断电省流）</text>
+  <text x="736" y="341" text-anchor="start" class="small">• WAKE ◀── KL15 / 本地唤醒线（加滤波防假醒）</text>
+
+  <!-- Connect TJA1145 Power to Power Card -->
+  <line x1="662" y1="308" x2="714" y2="308" stroke="#5B9A4D" stroke-width="2.0" marker-end="url(#arr-green)"/>
+
+  <!-- Bottom Bar -->
+  <rect x="24" y="386" width="1032" height="38" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="409" text-anchor="middle" class="label-blue">防坑提示：TJA1145 无 STB 引脚且上电默认进 Standby，必须经 CanTrcv SPI 置 Normal 后才开始正常收发</text>
+</svg>

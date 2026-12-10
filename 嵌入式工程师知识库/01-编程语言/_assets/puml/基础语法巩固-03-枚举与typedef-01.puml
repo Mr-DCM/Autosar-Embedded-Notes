@@ -1,0 +1,11 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 函数指针 typedef 的拆解（NvM_JobEndNotificationPtrType）
+rectangle "typedef void (*NvM_JobEndNotificationPtrType)(Std_ReturnType);" as T1 <<blue>>
+note bottom of T1
+  void                                     ← 返回类型
+  (*NvM_JobEndNotificationPtrType)         ← 这一段是“新类型名”
+  (Std_ReturnType)                         ← 参数列表
+  整体含义：一个指向“返回 void、接收 Std_ReturnType”函数的指针类型
+end note
+@enduml

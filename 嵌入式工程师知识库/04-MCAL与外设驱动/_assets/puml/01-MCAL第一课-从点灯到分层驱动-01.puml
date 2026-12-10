@@ -1,0 +1,21 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 一次点灯的完整调用链：从写通道到引脚电平变化
+autonumber
+participant "应用 SWC\n(LampCtrl)" as APP <<purple>>
+participant "RTE" as RTE <<blue>>
+participant "Dio\n(MCAL)" as DIO <<green>>
+participant "Port\n(MCAL)" as PORT <<orange>>
+participant "硬件\n引脚寄存器" as HW <<yellow>>
+
+APP -> RTE : RTE 写端口 (Sr, LED0, HIGH)
+note right of APP : 应用只知道"通道 LED0"，\n不知道寄存器长什么样
+RTE -> DIO : Dio_WriteChannel(ch, STD_HIGH)
+note right of DIO : 查配置生成的通道映射表：\n通道 LED0 = 端口 P10.4
+DIO -> HW : 写 P10_OMR / 寄存器第 4 位置位
+note right of PORT : Port 不在此刻出现——它在**初始化阶段**\n已把 P10.4 配成推挽输出
+HW --> DIO : 寄存器置位成功
+DIO --> RTE : 返回
+RTE --> APP : 返回
+== 引脚电平变化，LED 点亮 ==
+@enduml

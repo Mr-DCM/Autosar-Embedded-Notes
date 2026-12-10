@@ -1,0 +1,18 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 双核并发 RMW 同一变量（丢更新）
+
+participant "核A" as A <<blue>>
+participant "共享变量\ncnt（初值 5）" as V <<yellow>>
+participant "核B" as B <<green>>
+
+A -> V : 读 cnt = 5
+B -> V : 读 cnt = 5
+A -> V : 加 1 写回 6
+B -> V : 加 1 写回 6
+note over V
+  两次 +1 只生效一次：
+  丢更新（lost update）
+  RMW 序列被交错打断
+end note
+@enduml

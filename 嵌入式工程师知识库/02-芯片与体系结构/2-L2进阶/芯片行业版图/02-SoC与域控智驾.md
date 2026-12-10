@@ -26,24 +26,7 @@ SoC 不是"更大的 MCU"，是另一种形态——算力单元异构（CPU+A �
 | 智驾 | TI TDA4（Jacinto）、NVIDIA Orin/Thor、Mobileye EyeQ、地平线征程 J5/J6 | 感知-规划-控制计算 | TDA4 带 R5F 实时核（CP 血统） |
 | 网关/跨控 | NXP S32G、TI DRA829/Jacinto 衍生 | 中央网关+区域控制 | A 核跑服务 + 锁步实时核兜底（S32G=M7 锁步；DRA829=R5F 锁步 MCU 岛）——**跨界形态** |
 
-```plantuml
-@startuml
-title 域集中架构里的 SoC 与 MCU：分层共存，不是替代
-skinparam defaultFontName "Microsoft YaHei"
-package "中央计算/域控（SoC）" {
-  [座舱 SoC\n8155/8295/R-Car\nLinux/Android/QNX] as COCKPIT
-  [智驾 SoC\nTDA4/Orin/征程\nLinux/QNX + 实时核] as AD
-  [网关 S32G\nA核+M7锁步\n服务化+实时] as GW
-}
-package "实时域（MCU，你的主场）" {
-  [车身/底盘/三电 ECU\nTC377/S32K/RH850\nAUTOSAR CP] as ECU
-}
-COCKPIT <--> GW : 以太网 SOME-IP
-AD <--> GW : 以太网 SOME-IP/DDS
-GW <--> ECU : CAN(FD)/LIN 长尾\n+ 部分以太网
-note bottom of ECU : SoC 越集中\n传感器/执行器边的实时控制\n越离不开 MCU
-@enduml
-```
+![域集中架构里的 SoC 与 MCU：分层共存](../../_assets/svg/芯片行业版图-02-SoC与域控智驾-01.svg)
 
 S32G 值得单独记：A 核跑 Linux/中间件、M7 锁步核跑 CP——**一颗芯片里同时装着"隔壁工种"和"你的工种"**，是网关域控的代表形态（也是 CP 工程师往域控走的最平滑落点）。
 
@@ -113,4 +96,4 @@ CP 工程师与 SoC 域的三个交点——每个交点都是"你已有的功�
 
 ---
 
-维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图用 PlantUML 内嵌正文，规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。
+维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图统一以静态 SVG 存于本区 `_assets/svg/`（PlantUML 源码存 `_assets/puml/`），规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。

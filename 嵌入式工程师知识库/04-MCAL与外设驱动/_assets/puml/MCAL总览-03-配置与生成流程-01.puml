@@ -1,0 +1,12 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title EB tresos 配置与代码生成五步流程
+start
+:1 导入芯片描述文件与 ARXML\n(厂商 .xdm 插件给出"这颗芯片有什么")\n(旧工程 .arxml 给出"上次怎么配的");
+repeat :2 配置各模块\nGeneral 容器 = 模块级参数\nConfigSet 容器 = 引脚 / 通道分配;
+backward :看报错清单归因：\n引用错 / 越界 / 资源冲突 / 变体不符;
+repeat while (3 验证 Validation 通过?) is (否) not (是)
+:4 生成 Generate\n产出 *_Cfg.c/h、MemMap 段映射、\n配置结构体与初始化函数;
+:5 集成编译\n生成物 + 厂商静态实现源码一起进 IDE 工程\n静态代码不变，变的全是配置;
+stop
+@enduml

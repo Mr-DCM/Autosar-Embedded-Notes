@@ -1,0 +1,28 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title AURIX TC3xx UM 结构地图：两卷四区
+
+top to bottom direction
+
+package "Volume 1 架构卷" {
+  rectangle "内核与体系\nTriCore 架构概览 / PSW /\nCSA 上下文 / Trap" as V1A <<purple>>
+  rectangle "存储系统\nPFlash / DFlash / DMU /\n内存映射 / Cache" as V1B <<blue>>
+  rectangle "中断与事件\nIR 模块 / SRC 中断节点 /\n路由与优先级" as V1C <<orange>>
+  rectangle "系统控制\n时钟 CCU / 电源监控 /\n复位 BMI / UCB / 看门狗" as V1D <<yellow>>
+  V1A -[hidden]right- V1B
+  V1C -[hidden]right- V1D
+  V1A -[hidden]down- V1C
+}
+
+package "Volume 2 外设卷" {
+  rectangle "定时 / PWM\nGTM (TOM/ATOM/TIM) / GPT12" as V2A <<green>>
+  rectangle "模拟\nEVADC / DSADC" as V2B <<green>>
+  rectangle "串行与网络\nASCLIN / QSPI /\nMCMCAN (CAN / CAN-FD)" as V2C <<orange>>
+  rectangle "其他外设\nGETH / SENT / DMA 等" as V2D <<blue>>
+  V2A -[hidden]right- V2B
+  V2C -[hidden]right- V2D
+  V2A -[hidden]down- V2C
+}
+
+V1C -[hidden]down- V2A
+@enduml

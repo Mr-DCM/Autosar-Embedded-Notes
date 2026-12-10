@@ -1,6 +1,6 @@
 # 与 MCAL Pwm 的关系：从 EB tresos 到 GTM 硬件
 
-> 一句话：EB tresos 里配的每个 Pwm 通道，最终由英飞凌 MCAL Pwm 驱动落到某个 GTM TOM/ATOM 通道 + CMU 时钟 + 输出映射 + 引脚复用上；看懂这条落点链路，"配置没报错但不出波形"才有得排查。
+> 一句话定位：EB tresos 里配的每个 Pwm 通道，最终由英飞凌 MCAL Pwm 驱动落到某个 GTM TOM/ATOM 通道 + CMU 时钟 + 输出映射 + 引脚复用上；看懂这条落点链路，"配置没报错但不出波形"才有得排查。
 > 等级：L3 ｜ 前置：[02-TOM与ATOM](02-TOM与ATOM.md)、[02-iLLD与MCAL的关系](../资源与iLLD/02-iLLD与MCAL的关系.md)
 
 ## 太长不看
@@ -16,24 +16,9 @@
 
 ### 调用链：标准 API 到硬件
 
-AUTOSAR MCAL 的 Pwm 模块只规定**标准接口**（`Pwm_Init`、`Pwm_SetDutyCycle`、`Pwm_SetPeriod`、`Pwm_SetOutputToIdle` 等）与配置语义（通道、周期、极性、空闲态、通知）。芯片相关的"怎么落到硬件"由供应商驱动实现。在 TC377 上，这个实现的目标就是 GTM：
+AUTOSAR MCAL 的 Pwm 模块只规定**标准接口**（`Pwm_Init`、`Pwm_SetDutyCycle`、`Pwm_SetPeriodAndDuty`、`Pwm_SetOutputToIdle` 等）与配置语义（通道、周期、极性、空闲态、通知）。芯片相关的"怎么落到硬件"由供应商驱动实现。在 TC377 上，这个实现的目标就是 GTM：
 
-```plantuml
-@startuml
-title Pwm_SetDutyCycle 从标准 API 到 GTM 的调用链（概念）
-skinparam defaultFontName "Microsoft YaHei"
-participant "SWC / RTE" as RTE
-participant "Pwm\n(MCAL 标准接口)" as PWM
-participant "厂商 Pwm 驱动\n(英飞凌实现)" as DRV
-participant "GTM 硬件\n(CMU/TOM/ATOM/MAP)" as GTM
-RTE -> PWM : Pwm_SetDutyCycle(Channel, duty)
-PWM -> DRV : 逻辑通道 → GTM 物理通道映射
-DRV -> GTM : 换算并写入比较值（影子寄存器）
-note over DRV, GTM : 更新时机由影子/立即更新策略控制\n（以 Pwm 驱动文档与 UM 为准）
-GTM --> GTM : 周期边界按新值翻转输出
-RTE <- PWM : （若配了通知）边沿/周期结束中断
-@enduml
-```
+![Pwm_SetDutyCycle 从标准 API 到 GTM 的调用链](../../../_assets/svg/TC377平台-GTM-03-与MCAL-Pwm的关系-01.svg)
 
 ### 配置项如何落到 GTM
 
@@ -41,7 +26,7 @@ RTE <- PWM : （若配了通知）边沿/周期结束中断
 - **时钟与周期**：Pwm 周期参数 + 时钟设置决定 CMU 分频与通道比较值（分辨率受时钟约束）；
 - **极性/空闲态**：落到输出模式与空闲电平配置；
 - **通知（Notification）**：边沿/周期事件走 GTM 的 SRC 中断节点进入 CPU；
-- **Icu 共享冲突**：Icu（Input Capture Unit，输入捕获）在 TC377 上同样消耗 GTM 资源（TIM 类通道）。同一 GTM 通道资源不能既做输出又做捕获，Pwm 与 Icu 的通道分配必须互斥——配置工具会做资源检查（检查粒度以工具与驱动版本为准）。
+- **资源共享与互斥边界**：在 TC377 GTM 中，**TOM/ATOM（输出，供 `Pwm` 与 `Gpt` 使用）** 与 **TIM（输入捕获，供 `Icu` 使用）** 是彼此独立的硬件子模块，因此 **不存在 `Pwm` 与 `Icu` 争抢同一条 GTM 定时器通道的情况**（那是 S32K FTM/eMIOS 统一通道的特征）。真正存在通道级互斥的是 **`Pwm` 与 `Gpt` 共争 TOM/ATOM 通道**；而 `Pwm` 与 `Icu` 仅在**外部 Port 引脚复用或 CMU 时钟源规划**层面存在共享约束，配置工具会做资源检查（检查粒度以工具与驱动版本为准）。
 
 ### MCAL 生成代码与 iLLD 的关系
 
@@ -53,46 +38,7 @@ RTE <- PWM : （若配了通知）边沿/周期结束中断
 
 配置能过编译、就是不出波形——按链路从源头往引脚走：
 
-```plantuml
-@startuml
-title “PWM 不输出”排查决策树（从时钟到引脚）
-skinparam defaultFontName "Microsoft YaHei"
-start
-:确认目标引脚上量不到波形;
-if (GTM 使能与 GTM 时钟已开启?) then (否)
-  :补 Mcu 时钟/GTM 使能配置后重测;
-  stop
-else (是)
-endif
-if (该逻辑通道已正确初始化\n(映射到的物理通道有效)?) then (否)
-  :核对 EB tresos 通道分配/Pwm_Init 是否执行;
-  stop
-else (是)
-endif
-if (通道所用 CMU 时钟源有效且使能?) then (否)
-  :修正时钟源/分频配置（周期参数与分辨率匹配）;
-  stop
-else (是)
-endif
-if (通道使能与输出映射均开启?) then (否)
-  :补通道/输出使能与通道→引脚映射;
-  stop
-else (是)
-endif
-if (引脚复用配置为 GTM 输出\n且未被 Port 配置覆盖?) then (否)
-  :修 Port 复用；排查 Port MCAL 与手写初始化打架;
-  stop
-else (是)
-endif
-if (通道被置为空闲态/安全态\n(故障处理、死区异常拉低)?) then (是)
-  :查空闲/安全状态来源并解除;
-  stop
-else (否)
-endif
-:回到参数层：极性、周期/占空换算、通知误触发;
-stop
-@enduml
-```
+![“PWM 不输出”排查决策树](../../../_assets/svg/TC377平台-GTM-03-与MCAL-Pwm的关系-02.svg)
 
 ## 寄存器与位表
 
@@ -105,7 +51,7 @@ MCAL 配置语义 → GTM 落点对照（具体 SFR 位定义查 UM GTM 章节�
 | 极性（高/低有效） | 输出模式/极性控制 | 波形反相先查这里 |
 | 空闲状态（Idle State） | 通道强制输出态 | `Pwm_SetOutputToIdle` 验证 |
 | 通知（边沿/周期） | 通道事件 → SRC 中断节点 | 中断优先级与 ISR 挂接 |
-| Pwm 与 Icu 通道 | 同一 GTM 资源池，互斥分配 | 配置期资源冲突检查 |
+| Pwm 与 Gpt 通道 | 共享 TOM/ATOM 资源池，互斥分配 | 配置期通道冲突检查（Icu 另用独立 TIM 子模块） |
 
 `Pwm_SetDutyCycle` 的占空比按 AUTOSAR 规范以 0x8000 表示 100%（16 位表示法，具体以所采用规范的 SWS 定义为准）——换算错误会出现"占空比只有一半"的经典现象。
 
@@ -116,7 +62,7 @@ MCAL 配置语义 → GTM 落点对照（具体 SFR 位定义查 UM GTM 章节�
 | 底层外设 | GTM TOM/ATOM（经 CMU/MAP） | eMIOS 统一通道或 FTM |
 | 通道分配 | EB tresos 配置，驱动内映射 | EB tresos 配置，驱动内映射 |
 | 配置面 | 大：时钟树/映射/资源池 | 小：通道+时基为主 |
-| 输入捕获共享 | Icu 同落 GTM（TIM 类资源） | Icu 落 eMIOS/FTM 输入 |
+| 输入捕获与定时器争用 | Pwm/Gpt 共用 TOM/ATOM；Icu 独立用 TIM（仅共享 Port/CMU） | Icu 与 Pwm 同落 eMIOS/FTM 统一通道，通道直接互斥 |
 | 无输出排查深度 | 需下探到 CMU/输出映射/引脚复用 | 一般到通道/复用层 |
 
 ## 代码/实操
@@ -141,7 +87,7 @@ Pwm_SetOutputToIdle(PwmChannel_0);     /* 输出回空闲态 */
 
 - **逻辑通道号 ≠ GTM 物理通道号**：排查时先查分配表，别按界面序号猜硬件通道。
 - Mcu 阶段没把 GTM 时钟/使能配齐：Pwm 配置全对也无输出（决策树第一关）。
-- **Pwm 与 Icu 抢同一 GTM 资源**：配置期放过了、运行期一个模块无声——资源冲突检查要跑。
+- **Pwm 与 Gpt 抢同一 TOM/ATOM 通道（以及与 Icu 冲突的误区）**：`Pwm` 与 `Gpt` 真正共争 TOM/ATOM 通道，`Icu` 则使用独立的 TIM 子模块（仅在 Port 引脚或 CMU 时钟层面关联）——资源冲突检查要在配置期跑通。
 - Port 复用被覆盖：Port MCAL 配置与手写/iLLD 的引脚初始化打架，后者把复用改成 GPIO。
 - 空闲态/极性配反：不是"没输出"，是"电平不合预期"，先看空闲态再看周期参数。
 - 占空比换算错：0x8000=100% 的 16 位表示法没对齐，导致输出比例不对。
@@ -152,8 +98,8 @@ Pwm_SetOutputToIdle(PwmChannel_0);     /* 输出回空闲态 */
 
 1. **MCAL Pwm 底层落到哪里？画出链路。**
    答：应用/RTE → Pwm 标准接口 → 英飞凌 Pwm 驱动（逻辑→物理通道映射）→ GTM（CMU 时钟、TOM/ATOM 比较值、输出映射）→ 引脚。
-2. **Pwm 和 Icu 为什么可能冲突？**
-   答：两者在 TC377 上同用 GTM 资源（输出用 TOM/ATOM，捕获用 TIM 类），通道资源互斥，配置期必须做资源检查。
+2. **Pwm 和 Gpt / Icu 在 GTM 上会如何冲突？**
+   答：在 TC377 GTM 中，TOM/ATOM（输出）与 TIM（输入捕获）是独立子模块：`Pwm` 与 `Gpt` 会通道级互斥争抢同一 TOM/ATOM 通道；而 `Pwm` 与 `Icu` 各自用 TOM/ATOM 与 TIM，不抢定时器通道，仅需避开外部 Port 引脚复用冲突并规划好 CMU 时钟。
 3. **PWM 不输出，你的排查顺序？**
    答：GTM 使能/时钟 → 通道初始化与映射 → CMU 时钟源 → 通道/输出使能 → 引脚复用与覆盖 → 空闲/安全态，最后回参数层（背本文决策树）。
 4. **Pwm_SetDutyCycle 的参数含义？**

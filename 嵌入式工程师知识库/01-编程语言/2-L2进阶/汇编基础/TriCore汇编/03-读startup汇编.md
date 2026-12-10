@@ -20,27 +20,7 @@ C 代码能跑，靠五个隐含前提，startup 的工作就是把它们逐个�
 - **LMA（Load Memory Address）与 VMA（Virtual/运行 Memory Address）**：`.data` 在 Flash 里存一份（LMA），运行时要在 RAM 里（VMA）。所谓"搬 .data"就是把 LMA 处的镜像拷到 VMA。`.bss` 只在 RAM，没有 LMA，所以只需清零。
 - **拷贝表（copy table，`__table...copy` 风格）**：链接器生成一张 `{源地址, 目的地址, 长度}` 三元组表放在 Flash 尾部，startup 逐条取表项搬——比写死"一段 .data"更能对付分散加载（scatter loading）。
 
-```plantuml
-@startuml
-title TriCore startup：C 环境建立主线（通用骨架）
-skinparam defaultFontName "Microsoft YaHei"
-start
-:复位入口（startup .s 的 _start 类符号）;
-:disable  # 关中断，安静环境;
-:设 SP：栈顶符号（如 __ISTK）装入 A10;
-:设全局指针：小数据区基址装入 A15 等;
-:初始化 CSA 池：空闲链串好，FCX/LCX 就位;
-:搬 .data：读拷贝表，Flash → RAM;
-:清 .bss：逐字写 0;
-:（按工具链）C 库/全局构造初始化（__main 等）;
-:call main;
-note right
-  main 不应返回；
-  返回则进入兜底循环/复位
-end note
-stop
-@enduml
-```
+![TriCore startup：C 环境建立主线](../../../_assets/svg/汇编基础-TriCore汇编-03-读startup汇编-01.svg)
 
 ## 代码示例/解读
 
@@ -74,8 +54,8 @@ _start:
     lea     a5, [a5]@los(__CSA_END)
 csa_loop:                          ; 逐单元把"下一个地址"写进本单元第 0 字
     ...                             ; （细节省略：写链指针、末节点写链尾标志）
-    cmp / 跳转                      ; 走到 __CSA_END 结束
-    ; 随后：FCX ← 链头；LCX ← 警戒地址（mtsr 类指令写特殊寄存器）
+    jne.a   a4, a5, csa_loop        ; 两操作数地址比较跳转，走到 __CSA_END 结束
+    ; 随后：FCX ← 链头；LCX ← 警戒地址（mtcr 写 CSFR + isync 同步）
 
     ; ---- 4) 搬 .data：__table...copy 风格，逐条取表项 ----
     movh.a  a8, #@his(__ROMCPYTAB) ; a8 → 拷贝表首（链接器生成）
@@ -90,7 +70,7 @@ romcpy_outer:
 romcpy_inner:
     ld.w    d3, [a4+]              ; 从 Flash 读一个字，a4 自动 +4（后增量跟 .w 走）
     st.w    [a5+], d3              ; 写入 RAM，a5 自动 +4
-    add     d2, d2, #-1            ; 计数减一（等价写法 sub/addi，工具链自选）
+    addi    d2, d2, #-1            ; 计数减一（也有 add d2, #-1 的短编码）
     jnz     d2, romcpy_inner       ; 本段没拷完继续
     j       romcpy_outer           ; 下一个表项（可能有多段 .data/.data.ls 等）
 
@@ -102,10 +82,7 @@ bss_init:
     lea     a9, [a9]@los(__BSS_END)
     xor     d0, d0, d0             ; d0 = 0（短编码清零）
 bss_loop:
-    mov.d   d1, a8                 ; 地址寄存器转数据寄存器再 cmp
-    mov.d   d2, a9                 ; （地址寄存器比较也有专用编码，此处拆写便于理解）
-    cmp     d1, d2
-    jge     bss_done               ; a8 >= a9 → 清完
+    jge.a   a8, a9, bss_done       ; TriCore 两操作数地址无符号比较：a8 >= a9 → 清完
     st.w    [a8+], d0              ; 写 0，指针 +4
     j       bss_loop
 bss_done:
@@ -133,7 +110,7 @@ main / __main       : C 世界入口
 ## 易错点与陷阱
 
 1. **SP 装的是"栈顶"（最高地址）**：TriCore 栈向低地址生长，把栈底当栈顶装进 A10，第一次函数调用就往下越界。
-2. **CSA 池没初始化就 call**：第一个 `call` 就会因取不到空闲 CSA 触发 Class 1 内部保护 trap——症状是"第一条 C 函数都没进去就崩"，别去查 C 代码。
+2. **CSA 池没初始化就 call**：第一个 `call` 就会因取不到空闲 CSA 触发 **Class 3 上下文管理 trap（`FCU`/`FCD`）**——症状是"第一条 C 函数都没进去就崩"，别去查 C 代码。
 3. **以为 .data 是硬件自动搬的**：TriCore 没有 Cortex-M 之外的魔法，.data/.bss 全靠这段软件循环；链接脚本漏配拷贝表，全局变量初值就是 Flash 镜像地址处的"随机数"。
 4. **在 startup 里调 C 函数**：环境未建好前调 C（尤其用到栈/全局变量/printf 的函数）等于在流沙上盖楼；要提前干活用纯汇编或工具链指定的 `__low_level_init` 类钩子。
 5. **多核各有一套**：TC377 每个核有自己的 A10/CSA 池；.data 通常共享一份拷贝（由一个核完成），但各核 cstart 各跑各的——把"一份 startup"当"所有核共用"会漏初始化。

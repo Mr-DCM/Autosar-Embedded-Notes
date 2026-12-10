@@ -8,19 +8,19 @@
 ### 两种 Flash 的分工
 
 - PFlash（Program Flash，程序闪存）：
-  - 存放程序（`.text`）、常量（`.rodata`）、启动头（BMHD，Boot Mode Header）；
+  - 存放程序（`.text`）、常量（`.rodata`）（注：TC377 的启动头 **BMHD 位于 DFlash0 的 UCB 区 `UCB_BMHD0..3_ORIG/COPY`**，而非 PFlash；仅上一代 TC2xx 将 BMHD 置于 PFlash）；
   - 支持片上执行（XIP，eXecute In Place），CPU 经 SRI 总线（Shared Resource Interconnect，共享资源互连）直接取指；
-  - 带 ECC（Error Correction Code，错误校验码）保护，未初始化区域读出可能触发不可纠正错误陷阱（Trap）；
+  - 带**地址折叠 ECC**（Address-folded Error Correction Code）保护：**已擦除但未编程的 PFlash 区域**直接读取会因全 `0x00` 擦除态与地址校验码不匹配而触发不可纠正 ECC 陷阱（Class 4 Bus Trap）；
   - TC37x 组织为双 Bank（Bank0/Bank1），是 OTA（Over The Air，在线升级）与"擦写不停机"的物理基础；总容量、每 Bank 大小查 DS（数据手册）存储器组织章节。
 - DFlash（Data Flash，数据闪存）：
-  - 存放运行参数、标定量、诊断数据；
+  - 存放运行参数、标定量、诊断数据，以及 **DFlash0 中的 UCB 配置区**（含 `UCB_BMHD0..3_ORIG/COPY`、`UCB_SWAP_ORIG/COPY`、写保护 `PROCON` 等）；
   - 不用于取指（把函数放进去跑不是设计用途）；
   - AUTOSAR 中由 Fee（Flash EEPROM Emulation，闪存仿真 EEPROM）把它抽象成"逻辑块"，上层 NvM（NVRAM Manager，非易失内存管理）只见块号不见扇区；
   - TC37x 含 DFlash0/DFlash1 等分区，具体布局查 DS。
 
 ### 擦除单位 vs 编程单位
 
-Flash 物理特性：编程只能把位从 1 写成 0，擦除才把 0 恢复成 1，且擦除必须整扇区进行。
+Flash 物理特性：通用 NOR Flash 多为擦除态 `0xFF`、编程 `1→0`，但 **AURIX TC3xx（TC377）的 PFlash 与 DFlash 物理擦除态均为全 `0x00`，编程将位从 `0` 写成 `1`**，擦除必须整扇区进行（恢复为 `0x00`）。
 
 | 概念 | 含义 | 典型量级 | 权威出处 |
 |---|---|---|---|
@@ -31,49 +31,22 @@ Flash 物理特性：编程只能把位从 1 写成 0，擦除才把 0 恢复成
 
 ### 双 Bank 切换与 OTA
 
-```plantuml
-@startuml
-title TC377 非易失存储与 AUTOSAR 软件承接（骨架）
-skinparam defaultFontName "Microsoft YaHei"
-package "AUTOSAR BSW" {
-  [NvM 块管理]
-  [Fee 逻辑块/磨损均衡]
-  [Fls 擦写作业]
-}
-package "TC377 非易失存储" {
-  [DMU 擦写命令/保护]
-  [PFlash Bank0]
-  [PFlash Bank1]
-  [DFlash0/1]
-}
-[NvM 块管理] --> [Fee 逻辑块/磨损均衡]
-[Fee 逻辑块/磨损均衡] --> [Fls 擦写作业]
-[Fls 擦写作业] --> [DMU 擦写命令/保护]
-[DMU 擦写命令/保护] --> [PFlash Bank0]
-[DMU 擦写命令/保护] --> [PFlash Bank1]
-[DMU 擦写命令/保护] --> [DFlash0/1]
-@enduml
-```
+![TC377 非易失存储与 AUTOSAR 软件承接](../../../_assets/svg/TC377平台-存储器映射-01-PFlash与DFlash-01.svg)
 
 OTA 典型布局（概念，A/B 分区大小按项目划分）：
 
-```text
-PFlash
-├── Bank0 ┐ 一侧运行（当前程序 + 各自的 BMHD 启动头）
-├── Bank1 ┘ 另一侧接收新程序
-└── 升级完成后经 swap 机制交换两个 Bank 的映射（由 UCB 配置，流程查 UM Flash Swap 章节）
-```
+![TC377 双 Bank PFlash 在线升级与 DFlash0 UCB_SWAP 硬件切区](../../../_assets/svg/TC377平台-存储器映射-01-PFlash与DFlash-02.svg)
 
 - 升级期间 CPU 从 Bank A 取指，擦写 Bank B，互不阻塞（原理详见 [03-DMU与扇区](03-DMU与扇区.md)）；
 - 新程序校验通过后置换启动选择，失败则回退旧 Bank——"不断电升级 + 失败可回滚"都建立在这对 Bank 上。
 
-### 上电启动与 BMHD（概念）
+### 上电启动与 BMHD / UCB_SWAP（概念）
 
-BMHD（Boot Mode Header，启动模式头）是 PFlash 里描述启动入口的结构：含启动地址、校验字段等，芯片上电按"校验通过才跳转"的规则逐个尝试（字段布局与校验算法查 UM 启动章节）：
+在 TC377（TC3xx）中，**BMHD（Boot Mode Header，启动模式头）存放在 DFlash0 的 UCB 区（`UCB_BMHD0..3_ORIG/COPY`，共 4 组 8 份）**，而非 PFlash（TC2xx 才把 BMHD 放进 PFlash）。BMHD 内含 `BMI`、`BMHDID (0xB359)`、用户启动地址 `STAD` 与 `CRCBMHD/CRCBMHD_N` 校验字（字段布局与校验算法查 UM 启动章节）：
 
-- 每个 Bank 各有 BMHD，且带备份副本，形成"主失败用备、备失败换 Bank"的容错链；
-- OTA 写新程序时必须同步写好新 Bank 的 BMHD——新代码再正确，启动头不对也起不来，这是升级流程评审的必查项；
-- BMHD 校验失败时的兜底行为（进入引导模式等）查 UM 启动章节，量产工装要按兜底路径准备烧写手段。
+- 上电后 SSW 按 `BMHD0_ORIG → BMHD0_COPY → ... → BMHD3_COPY` 顺序逐个校验，找到第一份校验通过的 BMHD 即按其配置跳至 `STAD`；
+- 双 Bank OTA 切区**不靠在 Bank0/Bank1 里分别放 BMHD**，而是通过 DFlash0 中的 **`UCB_SWAP_ORIG/COPY`** 实现硬件地址重映射（标准分区 `STD` / 交替分区 `ALT`）：新程序写入非活跃 Bank 并校验通过后，写入下一条有效 `UCB_SWAP` 标记，复位后由 SSW 透明交换两个 Bank 的逻辑映射，升级失败可回退原 Bank；
+- 全部 BMHD 校验失败时的兜底行为（进入 ASC/CAN BSL 引导装载器）查 UM 启动章节，量产工装要按兜底路径准备烧写手段。
 
 ### 典型分区方案（概念示例）
 
@@ -100,7 +73,7 @@ BMHD（Boot Mode Header，启动模式头）是 PFlash 里描述启动入口的�
 |---|---|---|---|
 | 擦写命令接口 | DMU 接收擦除/编程/校验命令的入口 | 命令序列（Command Sequence） | UM Flash 章节 |
 | 扇区保护寄存器/UCB | 扇区级写保护、密码 | UCB 的 PROCON 类字段 | UM UCB 章节 |
-| BMHD | 启动头：启动地址、校验和 | BMHD0/BMHD1（各有副本） | UM 启动章节 |
+| BMHD | 启动头：启动地址、校验和 | `UCB_BMHD0..3`（各含 `ORIG` + `COPY` 共 8 个 UCB） | UM 启动章节 |
 | swap 配置 | 双 Bank 交换 | UCB 中 swap 相关字段 | UM Flash Swap 章节 |
 | ECC 状态 | 正确/错误统计与告警 | ECC 错误寄存器 | UM Flash 章节 |
 
@@ -125,11 +98,11 @@ BMHD（Boot Mode Header，启动模式头）是 PFlash 里描述启动入口的�
 
 1. 把 Fee 管辖的 DFlash 当"裸 Flash"直接擦写：逻辑块地址映射被破坏，NvM 读出的数据错乱且难以复现；
 2. OTA 擦写目标 Bank 时恰好从该 Bank 取指：读通路被擦写阻塞，程序跑飞或 Trap（机制见 03 篇）；
-3. 读未初始化（未擦除过）的 Flash 区域：ECC 双位错直接触发 Trap，不是"读到随机数"；
+3. 直接读**已擦除但未编程的 PFlash 区域**：TC3xx Flash 物理擦除态为全 `0x00`，而 PFlash 采用**地址折叠 ECC**（全 `0` 数据与全 `0` ECC 位对该地址并非合法码字），因此 CPU 直接读取已擦除未编程的 PFlash 会触发不可纠正 ECC Bus Trap（Class 4），而非"读到 0x00 没事"；对比之下，**DFlash** 采用数据 ECC，读取已擦除页会返回 `0x00` 并在 ECC 状态中置位 `ALL0` 标志（判空应使用 DMU `Verify Erased` 命令，切忌盲读未编程 PFlash）；
 4. UCB 确认字一写就固化：工厂/产线烧写流程里必须有 UCB 烧写与校验的独立步骤和检查单；
 5. 页编程时数据量不足一页或地址跨页：编程命令被拒绝，错误码要当场查，不能"重试碰运气"；
 6. 以为"写一个字节只影响一个字节"：忽略擦除粒度，导致高频小写入快速磨损某个扇区；
-7. OTA 只刷代码不更新 BMHD/校验：升级流程本身有洞，回滚分支从没真正验证过；
+7. OTA 只刷代码不校验镜像或错写 `UCB_SWAP`：新 Bank 完整性校验与 `UCB_SWAP` 切换标记未同步确认，导致无法切换或回滚分支从未真正验证过；
 8. 分区边界三处硬编码（链接脚本/Fls/Fee 各一份）：任何一处改动没同步，运行期读写到"邻居"分区，问题表现为数据偶发错乱。
 
 ## 面试高频题
@@ -149,8 +122,8 @@ BMHD（Boot Mode Header，启动模式头）是 PFlash 里描述启动入口的�
 5. **Fee 和直接操作 DFlash 的区别？**
    答：Fee 提供"逻辑块"抽象，内部做地址翻译、磨损均衡、掉电一致性；直接操作 DFlash 则要自己处理这一切，且与 Fee 并存会互相踩踏（详见 Fls与Fee 目录）。
 
-6. **BMHD 在启动和 OTA 里起什么作用？**
-   答：它是 PFlash 里描述启动入口的头结构，上电靠"校验通过才跳转"选择启动位置。OTA 要保证新 Bank 的 BMHD 正确写入，才能做到"升级失败自动回退旧 Bank"，是 A/B 升级容错链的一环。
+6. **BMHD 和 `UCB_SWAP` 在 TC377 启动和 OTA 里起什么作用？**
+   答：TC377 的 BMHD 存放在 **DFlash0 UCB（`UCB_BMHD0..3_ORIG/COPY`）** 而非 PFlash，上电由 SSW 按顺序校验 CRC 通过后跳至 `STAD` 启动；双 Bank OTA 切区则靠 DFlash0 中的 **`UCB_SWAP_ORIG/COPY`** 控制硬件地址重映射，新 Bank 镜像校验通过后更新 `UCB_SWAP` 完成切换，失败可回退旧 Bank。
 
 ## 延伸
 

@@ -10,29 +10,13 @@
 Det（Default Error Tracer）不做存储、不做诊断、不通知任何人——它只是全栈统一的**错误上报汇聚点**。BSW 模块的 API 入口检查失败时（参数非法、状态机不符、初始化未做），调用：
 
 ```c
-Det_ReportError(uint16 ModuleId, uint8 InstanceId,
-                uint8 ApiId, uint8 ErrorId);
+Std_ReturnType Det_ReportError(uint16 ModuleId, uint8 InstanceId,
+                               uint8 ApiId, uint8 ErrorId);
 ```
 
 四个参数一次说清：**哪个模块（ModuleId）、哪个实例（InstanceId）、哪个 API（ApiId）、什么错（ErrorId）**。错误码语义在各模块 SWS 的错误表里定义（如 `CANIF_E_PARAM_POINTER`）。
 
-```plantuml
-@startuml
-title Det：错误上报的汇聚与出口
-skinparam defaultFontName "Microsoft YaHei"
-[BSW 模块 API\n(CanIf/NvM/Os…)] as API
-[API 入口检查] as CHK
-[Det_ReportError] as DET
-[默认实现\n(空/计数)] as DEF
-[集成层出口\n(任选/组合)] as OUT
-API --> CHK
-CHK --> DEF : 检查通过 → 正常执行
-CHK --> DET : 检查失败 → 上报
-DET --> OUT : ①调试器断点\n②串口/trace 打印\n③计数器/转 Dlt 日志
-note right of DET : Det 本身无策略：\n怎么用这些错误，集成者说了算
-end note
-@enduml
-```
+![Det：开发错误上报的汇聚与出口](../../../_assets/svg/系统服务栈-Det与Dlt-01-Det-01.svg)
 
 ### 与 Dem 的区别：两个"报错"别再混
 
@@ -42,7 +26,7 @@ end note
 | 谁上报 | BSW 模块 API 入口检查 | 应用/BSW 按故障逻辑主动报 |
 | 去哪里 | 调试器/串口/计数器（给开发者） | DTC 存储、UDS 19 服务（给售后/诊断仪） |
 | 生命周期 | 开发期开、量产裁 | 量产必须保留 |
-| 典型条目 | `DET_E_PARAM_POINTER` | `P0601 CAN 通讯丢失` |
+| 典型条目 | `DET_E_PARAM_POINTER` | `U0100 CAN 通讯丢失` |
 | 是否存储 | 不存（或仅计数） | 存 NvM（快照/老化/里程） |
 
 一句直觉：**Det 抓"代码写错了"，Dem 记"车坏了"**。
@@ -56,17 +40,19 @@ end note
 在 Det_ReportError（或集成的 Hook 函数）下断点，触发即停下——看调用栈直接回到出错现场：
 
 ```c
-/* 集成层：把断点下在真正干活的钩子上 */
-void Det_ErrorHook(uint16 mid, uint8 iid, uint8 api, uint8 err)
+/* 集成层：把断点下在真正干活的钩子上（DetNotification > DetErrorHook） */
+Std_ReturnType Det_ErrorHook(uint16 mid, uint8 iid, uint8 api, uint8 err)
 {
     /* 空函数，纯断点锚点 */
     volatile uint16 trap = mid;  /* 看变量防被优化 */
+    (void)iid; (void)api; (void)err; (void)trap;
+    return E_OK;
 }
 
-void Det_ReportError(uint16 ModuleId, uint8 InstanceId,
-                     uint8 ApiId, uint8 ErrorId)
+Std_ReturnType Det_ReportError(uint16 ModuleId, uint8 InstanceId,
+                               uint8 ApiId, uint8 ErrorId)
 {
-    Det_ErrorHook(ModuleId, InstanceId, ApiId, ErrorId);
+    return Det_ErrorHook(ModuleId, InstanceId, ApiId, ErrorId);
 }
 ```
 
@@ -75,10 +61,11 @@ void Det_ReportError(uint16 ModuleId, uint8 InstanceId,
 把四个 ID 转成一条 trace 文本走串口（或 Dlt，见 [02-Dlt](02-Dlt.md)）：
 
 ```c
-void Det_ErrorHook(uint16 mid, uint8 iid, uint8 api, uint8 err)
+Std_ReturnType Det_ErrorHook(uint16 mid, uint8 iid, uint8 api, uint8 err)
 {
     (void)printf("[DET] M=%03u I=%u API=%03u E=%03u\n",
                  mid, iid, api, err);   /* 映射表把 ID 翻成名字更佳 */
+    return E_OK;
 }
 ```
 
@@ -96,9 +83,9 @@ void Det_ErrorHook(uint16 mid, uint8 iid, uint8 api, uint8 err)
 
 | 配置项 | 含义 | 典型值 | 易错点 |
 |---|---|---|---|
-| DetEnable | 总开关（决定上报是否生效） | 开发 TRUE / 量产 FALSE | 量产忘关：白耗 CPU（每 API 都检查） |
-| Det_ErrorHook / 回调挂钩 | 错误回调（断点/打印锚点） | 集成实现 | 钩子里做重活：把 API 调用时序拖变形 |
-| 各模块 DetDevErrorDetect | 模块级开发错误检测开关 | 关键模块开 | 全模块全开：CPU 被检查吃掉几个百分点 |
+| `DetGeneral`（`DetForwardToDlt` / 厂商 `DetEnableDet`） | Det 模块开关与向 Dlt 转发开关 | 开发 TRUE / 量产关闭 | 量产忘关各模块检测：白耗 CPU（每 API 都检查） |
+| `DetNotification`（`DetErrorHook`） | 错误回调（断点/打印/转发锚点） | 集成实现 | 钩子里做重活：把 API 调用时序拖变形 |
+| 各模块 `<Module>DevErrorDetect`（如 `CanIfPublicDevErrorDetect`） | 模块级开发错误检测开关 | 关键模块开 | 全模块全开：CPU 被检查吃掉几个百分点 |
 | ModuleId 分配表 | 模块编号（Det 分配） | 按 AUTOSAR 规范表 | 自研模块乱占号，日志翻译错位 |
 | 打印映射表 | ID→名字翻译 | 数组/脚本生成 | 只打数字没映射：现场对着 SWS 查表抓瞎 |
 | 量产计数模式 | 计数器替代上报 | 常开 | 计数器无溢出保护：诊断读数失真 |

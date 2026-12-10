@@ -10,6 +10,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
       - name: Run knowledge base health check
         shell: pwsh
-        run: ./tools/check.ps1
+        run: ./tools/check.ps1 -SkipLocalHtml
+      - name: Run SVG quality & orphan gate
+        run: python3 tools/verify_svg.py --quiet --check-orphans "嵌入式工程师知识库"

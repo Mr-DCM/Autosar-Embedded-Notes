@@ -1,0 +1,17 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title X-macro 工作流：一份数据列表喂多个模板
+top to bottom direction
+
+rectangle "Dcm_DidTable.def\n（唯一数据源：列出 DID 编号、名字、长度）" as Def <<orange>>
+rectangle "Dcm_Did.h\n（模板 1：展开生成 Dcm_DidIdType 枚举）" as T1 <<blue>>
+rectangle "Dcm_DidTables.c\n（模板 2/3/4：展开生成名称表、编号表、长度表）" as T2 <<green>>
+
+Def --> T1 : #include 并定义 #X
+Def --> T2 : #include 多次并重定义 #X
+
+note right of Def
+  新增 DID 只改这一个文件
+  其余枚举与查找表自动同步
+end note
+@enduml

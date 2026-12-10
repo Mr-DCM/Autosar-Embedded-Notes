@@ -1,62 +1,29 @@
 # 03-IOC
 
-> 一句话定位：IOC 是 OS 内建的跨 OS-Application/跨核 1:1 快速数据通道——SWC 跨核 S/R 端口的底层落地，绕过整个通信栈的"核间直通车"。
+> 一句话定位：IOC 是 OS 内建的跨 OS-Application/跨核（1:1 / N:1）快速数据通道——SWC 跨核 S/R 端口的底层落地，绕过整个通信栈的"核间直通车"。
 > 等级：L2→L3 ｜ 前置：[01-S-R与C-S端口](01-S-R与C-S端口.md)
 
 ## 太长不看
 
 > - 人话直觉：两个核之间挖一条专用小隧道，写方把数据塞进隧道口，读方从另一头取——不用惊动 Com/PduR 整个邮政系统。
 > - 本篇解决：IOC 的定位与数据流、为什么跨核 S/R 不走普通路径、生成代码长什么样、限制清单。
-> - 赶时间记住：①IOC=点对点直通，1 发 1 收；②跨核 S/R 由 RTE 自动生成 IOC 包装，SWC 无感；③last-is-best 语义下丢旧保新，无重传无通知（点到即止）。
+> - 赶时间记住：①IOC=跨核直通，AUTOSAR SWS_OS 仅支持 **1:1 与 N:1** 拓扑（多接收方由 RTE 拆成多条通道）；②区分两套标准 API：**Unqueued（last-is-best）用 `IocWrite`/`IocRead`**，**Queued（FIFO）用 `IocSend`/`IocReceive`**；③默认被动轮询取数，也可选配 SWS 接收回调 `OsIocReceiverPullCB`（在 Vector MICROSAR OS 中经 `X-Signal` 核间中断触发接收核 ISR）。
 
 ## 原理
 
 ### IOC 的定位：三层视图看同一样东西
 
-```plantuml
-@startuml
-title IOC 的三层定位：从 SWC 视角到硬件
-skinparam defaultFontName "Microsoft YaHei"
-package "SWC 视角（无感）" {
-  [SwcA (核0)] --> [普通 S/R 端口读写]
-}
-package "RTE 层" {
-  [Rte 生成的 IOC 包装\nRte_Write → IocSend] as W
-  [Rte 生成的 IOC 包装\nIocReceive → Rte_Read] as R
-}
-package "OS 层（OS-Application 边界）" {
-  [IocGroup 缓冲\n(共享 RAM)] as BUF
-}
-[SwcA] --> W
-W --> BUF
-BUF --> R
-[R (核1)] ..> [SwcB (核1)]
-note bottom of BUF
-  跨 OS-Application 边界时 OS 做访问控制
-  跨核时缓冲落在双方可达的共享 RAM
-  语义由 OS 保障（互斥/一致性），用户不写锁
-end note
-@enduml
-```
+![IOC 的三层定位：从 SWC 视角到硬件](../../_assets/svg/RTE-03-IOC-01.svg)
 
-IOC（Inter-OS-Application Communicator）由 OS 提供：配置 IocGroup（数据元素+队列深度+收发方 OS-Application）后，**配置器生成 `IocSend_<group>` / `IocReceive_<group>` 函数**，内部自带互斥与顺序保护。SWC 侧的跨核 S/R 端口由 RTE 自动映射到 IOC 通道——写方调 `Rte_Write`，底层已换成 IOC 发送；应用代码完全无感（OS 侧多核背景见 [05-多核OS](../../2-L2进阶/系统服务栈/Os/05-多核OS.md)）。
+IOC（Inter-OS-Application Communicator）由 OS 提供：配置 `OsIocCommunication`（数据元素、通信语义、收发方 OS-Application）后，**配置器按语义生成两套严格区分的标准 API（`AUTOSAR_SWS_OS §8.5`）**：
+- **Unqueued（last-is-best 覆盖语义）**：`IocWrite_<IocId>` / `IocRead_<IocId>`（写新值覆盖旧值，对应非队列 S/R 端口 `Rte_Write`/`Rte_Read`）；
+- **Queued（FIFO 队列语义）**：`IocSend_<IocId>` / `IocReceive_<IocId>`（逐条入队出队，队列满返回 `IOC_E_LIMIT`、空返回 `IOC_E_NO_DATA`，对应队列 S/R 或跨核 C/S 通道）。
+
+内部自带互斥与顺序保护，SWC 侧的跨核 S/R 端口由 RTE 自动映射到对应 IOC 通道，应用代码完全无感（OS 侧多核背景见 [05-多核OS](../../2-L2进阶/系统服务栈/Os/05-多核OS.md)）。
 
 ### IOC 数据流：核 A 写 → 缓冲 → 核 B 读
 
-```plantuml
-@startuml
-title IOC last-is-best 数据流（核0 提供者 → 核1 需求者）
-skinparam defaultFontName "Microsoft YaHei"
-participant "SwcA runnable\n(核0)" as A
-participant "IocGroup 缓冲\n(共享 RAM)" as BUF
-participant "SwcB runnable\n(核1)" as B
-A -> BUF : IocSend(VehSpd=60)\n（写新值覆盖旧值）
-A -> BUF : IocSend(VehSpd=62)\n（60 被覆盖——last-is-best）
-BUF -> B : IocReceive() → 62
-note over BUF : 中间值 60 永远不被读到——\n状态量语义：只关心最新；\n队列型 IOC 则逐个出队（点到即止）
-B -> B : Rte_Read 拿到 62
-@enduml
-```
+![IOC Unqueued（last-is-best）数据流（核 0 提供者 → 核 1 需求者）](../../_assets/svg/RTE-03-IOC-02.svg)
 
 ### 为什么跨核 S/R 不走普通路径
 
@@ -71,26 +38,31 @@ B -> B : Rte_Read 拿到 62
 ### 生成代码形态直觉
 
 ```c
-/* RTE 侧（直觉化）：SwcA 的写端口在核0，SwcB 的读端口在核1 */
+/* RTE 侧（直觉化）：SwcA 的非队列写端口在核0，SwcB 的读端口在核1 */
 /* Rte_<SwcA>.h 里你调的还是普通宏： */
 Rte_Write_SwcA_VehSpd(62);            /* 用户代码不变 */
-/* Rte.c 里宏展开后（直觉）： */
-#define Rte_Write_SwcA_VehSpd(v)  IocSend_IocG_VehSpd(v)   /* 直通 IOC */
+/* Rte.c 里宏展开后（Unqueued last-is-best 场景）： */
+#define Rte_Write_SwcA_VehSpd(v)  IocWrite_IocG_VehSpd(v)   /* Unqueued 直通 IOC */
+/* 若为 Queued（队列型）通道，则展开为 IocSend_<IocId> / IocReceive_<IocId> */
 /* OS 生成（Os_Ioc.c）：内部带互斥保护，无需用户加锁 */
-/* SwcB 侧对称：IocReceive_IocG_VehSpd() 喂给 Rte_Read_SwcB_VehSpd */
+/* SwcB 侧对称：IocRead_IocG_VehSpd() 喂给 Rte_Read_SwcB_VehSpd */
 ```
 
 识别特征：生成工程里出现 `Ioc*` 前缀文件/函数、arxml 里 `IOC-SETTING`/`IocGroup` 容器——说明这条 S/R 通道跨了 OS-Application 或核。
 
-### 与核间中断的配合（一句）
+### 与接收回调 / 核间中断的配合
 
-IOC 是**被动通道**：读方靠周期轮询取数；若要"数据一到位立刻通知对方核处理"，需叠加核间中断做主动信号（机制见 [02-IOC与核间中断](../多核集成/02-IOC与核间中断.md)）。
+IOC 数据通道本身默认采用**被动轮询模式**（写方写入共享缓冲，读方由自身周期 Task 轮询 `IocRead`/`IocReceive` 取数）；若需要"数据一到位立刻通知接收核处理"，有两条标准/工程落点：① 在 IOC 通道上配置 SWS 标准接收回调 **`OsIocReceiverPullCB`**（`SWS_Os_00671`），由 OS 底层借助核间中断（如 **Vector MICROSAR OS 实现**中的 **`X-Signal`** 机制）触发接收核 ISR/回调；② 在应用或 BSW 层显式叠加核间中断主动唤醒对方核任务（详见 [02-IOC与核间中断](../多核集成/02-IOC与核间中断.md)）。
+
+![跨核同步C/S调用RPC全链代码](../../../12-项目实战/2-L2进阶/AUTOSAR-CP项目手册/assets/ch15-7.svg)
+
+> 图（Vector MICROSAR OS 实现示例）：以 Dcm（Core0）跨核读 CDC_SWC（Core1）DID 为例，串联 Spinlock 保护的 IOC 共享队列与双向 `X-Signal`（MICROSAR 跨核中断机制）唤醒实现同步 RPC（来源：[《AutoSAR CP开发学习资料》第15章](../../../../AutoSAR%20CP开发学习资料_2026_12_04.html#第-15-章-OS-调度)）
 
 ## 详解
 
 ### IOC 的限制清单（点到即止）
 
-- **点对点（1:1）**：一个 IocGroup 一个发送方一个接收方（OS 规定），不支持广播/多播——多消费者要拆多条通道或用通信栈；
+- **通道拓扑与锁代价**：按 `AUTOSAR_SWS_OS §7.11.1 & ECUC_Os_00323`，`OsIocReceiverProperties` 多重性恒为 **1**，因此单条 IOC 通道**仅支持 1:1 与 N:1**（多接收方 1:N / N:M 场景不由单条 IOC 通道承载，而是由 RTE 拆分成多条 1:1 或 N:1 通道实现）。在 **Vector MICROSAR OS 实现**中，1:1 原子宽度数据可做到跨核无锁，N:1 或非原子宽数据跨核访问会触发自旋锁与系统调用陷阱；若配置了接收回调 Notification（`OsIocReceiverPullCB`），发送核经 `X-Signal` 核间中断触发接收核 ISR；复杂多播仍应拆通道或走通信栈；
 - **无协议语义**：没有超时、重传、确认、过滤——它是数据通道不是通信服务，可靠性语义归应用；
 - **队列语义有坑**：last-is-best 覆盖旧值是"设计如此"；队列型深度有限，**溢出丢弃通常没有通知**——依赖队列别丢的场景要自己加上层校验；
 - **无变化通知**：写一百次同值，读方无从区分"没写过/写了一堆"——需要边沿语义就传计数器或叠中断；
@@ -118,18 +90,18 @@ BSW 模块或 CDD 之间（不走 SWC 端口）的跨核数据，两条路：直
 3. **读方周期太慢还怪数据旧**：last-is-best 只保最新不保不丢，低频读方天然"跳帧"；要逐帧就别用 S/R 语义。
 4. **跨核高频小数据**：每次 IOC 都有锁开销，1ms 级高频跨核小信号会烧掉互斥带宽——数据和消费者同核是第一原则。
 5. **手改生成的 IOC 代码**：下次生成全冲掉；所有调整回配置工具做（生成代码纪律见 [04-生成代码解读](04-生成代码解读.md)）。
-6. **忘了 IOC 与中断通知的分工**：以为 IOC 会"通知"对方核——不会；要实时性叠核间中断，两者配合模式见多核集成篇。
+6. **忘了轮询模式与回调/中断通知的边界**：未配置接收回调（`OsIocReceiverPullCB`）时，IOC 只是被动数据通道、不会主动唤醒对方核；要事件到达即刻响应，要么在 OS/RTE 配好接收回调通知（底层经核间中断如 MICROSAR `X-Signal` 触发），要么显式叠加核间中断触发接收核 Task。
 
 ## 面试高频题
 
 1. IOC 是什么？它和 Com/PduR 通信栈的本质区别？
-   答：IOC（Inter-OS-Application Communicator）是 OS 内建的跨 OS-Application/跨核点对点快速数据通道：配置 IocGroup 后生成器产出 IocSend/IocReceive 函数，缓冲落共享 RAM，互斥与一致性由 OS 保障、用户不写锁。与通信栈的本质区别：IOC 是裸数据直通车，无超时/重传/确认/过滤等协议语义；Com/PduR 是完整通信服务（序列化、排队、选路），跨核用它纯属绕路且开销大。
+   答：IOC（Inter-OS-Application Communicator）是 OS 内建的跨 OS-Application/跨核快速数据通道（标准 SWS 仅支持 **1:1 与 N:1** 拓扑，多接收方由 RTE 拆成多条通道）：按语义生成 **Unqueued 的 `IocWrite`/`IocRead`** 与 **Queued 的 `IocSend`/`IocReceive`**，缓冲落共享 RAM，互斥与一致性由 OS 保障、用户不写锁。与通信栈的本质区别：IOC 是裸数据直通车，无超时/重传/确认/过滤等协议语义；Com/PduR 是完整通信服务（序列化、排队、选路），跨核用它纯属绕路且开销大。
 2. SWC 的 S/R 端口跨核时，RTE 底层发生了什么？应用代码需要改吗？
-   答：RTE 检测到端口两端 SWC 分属不同核/OS-Application，自动生成 IOC 包装：Rte_Write 宏展开为 IocSend_<group>，对端 Rte_Read 对应 IocReceive，缓冲+互斥由 OS 生成代码负责。应用代码完全无感、一行不改——跨核是部署映射决定的事。
+   答：RTE 检测到端口两端 SWC 分属不同核/OS-Application，自动生成 IOC 包装：非队列（last-is-best）S/R 的 `Rte_Write` / `Rte_Read` 宏展开为 **`IocWrite_<IocId>` / `IocRead_<IocId>`**，队列型 S/R 的 `Rte_Send` / `Rte_Receive` 展开为 **`IocSend_<IocId>` / `IocReceive_<IocId>`**，缓冲+互斥由 OS 生成代码负责。应用代码完全无感、一行不改——跨核是部署映射决定的事。
 3. IOC 的 last-is-best 语义意味着什么？什么场景不能用？
-   答：意味着缓冲永远只存最新值，写两次读一次时中间值被覆盖丢弃——状态量语义（只关心最新，如车速）正合适。不能用的场景：事件流/逐帧处理（每个都必须处理，如报文计数、按键事件）——要逐帧就别用 last-is-best，改队列型（注意溢出静默丢弃）或传计数器/叠核间中断做边沿通知。
-4. IOC 和核间中断各自的分工？典型组合是什么？
-   答：IOC 是被动数据通道——写方塞数、读方轮询取，不带通知；核间中断是主动信号——"数据到了/事件发生了"立刻打断对方核。典型组合：IOC 传载荷 + 核间中断触发对方核的 Task 来取——事件型跨核数据（如感知结果搬运）的标准打法；纯状态量则 IOC 轮询就够。
+   答：意味着 Unqueued 缓冲（`IocWrite`/`IocRead`）永远只存最新值，写两次读一次时中间值被覆盖丢弃——状态量语义（只关心最新，如车速）正合适。不能用的场景：事件流/逐帧处理（每个都必须处理，如报文计数、按键事件）——要逐帧就别用 Unqueued，改用 Queued（`IocSend`/`IocReceive`，注意队列满时返回 `IOC_E_LIMIT` 需处理）或传计数器/叠通知机制做边沿触发。
+4. IOC 和核间中断/接收回调各自的分工？典型组合是什么？
+   答：默认轮询模式下，IOC 负责跨核载荷搬运（写方写缓冲、读方周期任务轮询取）；核间中断负责主动事件唤醒（"数据到了立刻打断对方核"）。典型组合：纯状态量用 Unqueued IOC 周期轮询即可；事件型跨核数据或同步跨核 C/S RPC 则用"IOC 传载荷 + 接收回调 `OsIocReceiverPullCB`（底层由核间中断如 Vector MICROSAR `X-Signal` 触发）或显式核间中断激活接收核 Task"。
 
 ## 延伸
 
@@ -137,5 +109,5 @@ BSW 模块或 CDD 之间（不走 SWC 端口）的跨核数据，两条路：直
 - [05-多核OS](../../2-L2进阶/系统服务栈/Os/05-多核OS.md)：IOC 作为 OS 服务的定义面
 - [02-IOC与核间中断](../多核集成/02-IOC与核间中断.md)：被动数据+主动通知的组合拳
 - [03-核间通讯与共享资源](../../../02-芯片与体系结构/3-L3高级/多核架构/03-核间通讯与共享资源.md)：共享 RAM 与一致性的硬件底账
-- [04-生成代码解读](04-生成代码解读.md)：从 Rte 宏追到 IocSend 的完整路径
+- [04-生成代码解读](04-生成代码解读.md)：从 Rte 宏追到 `IocWrite`/`IocSend` 的完整路径
 - 工程深入场景：域控项目把感知数据从核 1 搬到核 0 的 SecOC 发送链，先导出跨核端口清单逐一评估——周期状态量留 IOC last-is-best，事件流改"IOC 传载荷+核间中断触发对方核 Task"组合，最后用核间 trace 量每条通道的端到端延迟分布，超预算的通道回架构层重新分核。

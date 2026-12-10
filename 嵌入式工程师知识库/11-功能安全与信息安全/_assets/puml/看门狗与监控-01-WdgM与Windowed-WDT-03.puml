@@ -1,0 +1,19 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title SBC 与 MCU 互相看（双向心跳）
+participant "MCU\n(TC377 / S32K)" as MCU
+participant "SBC\n(如 TLF35584 / FS85)" as SBC
+participant "供电 / 复位 / 安全状态" as PWR
+loop 每个喂狗周期
+  SBC -> MCU : 出题：随机 challenge\n(窗口开启)
+  MCU --> SBC : 应答：按算法算 response\n(答错/超窗 → 判 MCU 失控)
+end
+SBC -> PWR : MCU 失控 → 复位 MCU\n或断安全负载供电(安全状态)
+MCU -> SBC : 反向监督：周期读 SBC 状态/心跳标志\n(SBC 自身失效 → MCU 触发自己的降级)
+note over MCU, SBC
+  互看的本质：任何一方单独失效，
+  另一方仍能独立把系统推进安全状态
+  ——这与 Lockstep 的"双份互检"同一哲学，
+  但用"异构两颗芯片"实现，共因失效更难击穿
+end note
+@enduml

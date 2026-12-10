@@ -1,0 +1,25 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+skinparam nodesep 50
+title SBC 功能框图：MCU 的生存环境全由它供给
+
+rectangle "KL30 车电" as K <<red>>
+rectangle "CAN / LIN 总线" as BUS <<green>>
+package "SBC / PMIC" {
+  rectangle "DCDC / LDO\n多轨输出" as RAIL <<orange>>
+  rectangle "复位发生器\nPOR / 复位类型" as RST <<yellow>>
+  rectangle "看门狗\n(窗口 / 问答式)" as WDT <<red>>
+  rectangle "唤醒管理\n本地 / 总线" as WKU <<purple>>
+  rectangle "(部分型号)\n内置收发器" as TRC <<purple>>
+}
+rectangle "MCU\n(TC377 / S32K…)" as MCU <<blue>>
+
+K --> RAIL
+RAIL --> MCU : 1.25V/3.3V/5V
+RST --> MCU : 复位引脚
+WDT --> MCU : 超时复位
+WKU --> MCU : 唤醒/释放
+MCU --> WDT : 喂狗(SPI/WDI)
+MCU --> RAIL : SPI 配置
+BUS --> WKU : 总线唤醒帧
+@enduml

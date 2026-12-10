@@ -1,0 +1,21 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+
+title 栈从高地址往低处长：预算就是量这条最深路径
+
+rectangle "高地址（栈底 / 初始 SP）" as Top <<blue>>
+rectangle "任务入口帧" as F1 <<blue>>
+rectangle "深层调用帧 A→B→C→D（含局部数组）" as F2 <<orange>>
+rectangle "ISR 帧（若端口压任务栈）× 嵌套层数" as F3 <<purple>>
+rectangle "安全余量（水位线警戒区）" as F4 <<yellow>>
+rectangle "低地址（栈界 / 溢出即爆）" as Bot <<red>>
+
+Top -[hidden]down- F1
+F1 -[hidden]down- F2
+F2 -[hidden]down- F3
+F3 -[hidden]down- F4
+F4 -[hidden]down- Bot
+
+note right of F2 : 局部大数组是栈深主犯\n（查 map 与 -fstack-usage 定位）
+note right of F3 : 端口相关：压任务栈 or 独立中断栈\n先读移植层再套公式
+@enduml

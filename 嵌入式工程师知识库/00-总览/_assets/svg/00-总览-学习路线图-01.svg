@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="476" viewBox="0 0 1080 476">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .card-title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 13px; font-weight: 700; }
+      .card-body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .card-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #5A6B84; }
+      .badge { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; font-weight: 700; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.2 L 9.2 5 L 1 8.8 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.2 L 9.2 5 L 1 8.8 z" fill="#7B5FB5"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1080" height="476" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="540" y="34" text-anchor="middle" class="title">学习路线图：难度爬坡（L1 → L3）× 优先级推进（P0 → P2）</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle">AUTOSAR BSW/CDD + TC377 / S32K 双平台定制路线 · 知识域为主轴、难度阶梯为坡道</text>
+
+  <!-- Row 1 Panel -->
+  <rect x="24" y="72" width="1032" height="150" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.3"/>
+  <rect x="40" y="84" width="290" height="22" rx="11" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.1"/>
+  <text x="185" y="99" text-anchor="middle" class="badge" fill="#2F4B6E">阶段一：启动热身 → P0 补短板 → P1 深主业（主战场）</text>
+
+  <!-- Step 1 -->
+  <rect x="40" y="118" width="224" height="88" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="152" y="142" text-anchor="middle" class="card-title" fill="#2F4B6E">① 启动热身 · 入门导读</text>
+  <text x="152" y="164" text-anchor="middle" class="card-body">01 / 02 / 03 三区「00-入门导读」</text>
+  <text x="152" y="184" text-anchor="middle" class="card-muted">半天通读，找回嵌入式手感</text>
+
+  <line x1="264" y1="162" x2="294" y2="162" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- Step 2 -->
+  <rect x="298" y="118" width="224" height="88" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="410" y="142" text-anchor="middle" class="card-title" fill="#3F6F35">② P0 补短板 · L1 基础带</text>
+  <text x="410" y="164" text-anchor="middle" class="card-body">03 硬件入门 → 02 芯片入门</text>
+  <text x="410" y="184" text-anchor="middle" class="card-muted">→ 01 C 语言核心自检</text>
+
+  <line x1="522" y1="162" x2="552" y2="162" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- Step 3 -->
+  <rect x="556" y="118" width="228" height="88" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="670" y="142" text-anchor="middle" class="card-title" fill="#B3541E">③ P0 补短板 · L2 进阶带</text>
+  <text x="670" y="164" text-anchor="middle" class="card-body">04 MCAL → 02 双平台架构</text>
+  <text x="670" y="184" text-anchor="middle" class="card-muted">→ 03 模拟 / 电源（核心主战场）</text>
+
+  <!-- Parallel dashed double-headed link between Step 3 and Step 4 -->
+  <line x1="784" y1="162" x2="814" y2="162" stroke="#7B5FB5" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+  <text x="799" y="150" text-anchor="middle" class="badge" fill="#5B3E96">并行</text>
+
+  <!-- Step 4 -->
+  <rect x="818" y="118" width="222" height="88" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <text x="929" y="142" text-anchor="middle" class="card-title" fill="#5B3E96">④ P1 深主业（05/06/07）</text>
+  <text x="929" y="164" text-anchor="middle" class="card-body">网络原理排障 → UDS 诊断</text>
+  <text x="929" y="184" text-anchor="middle" class="card-muted">→ AUTOSAR BSW 栈内机制</text>
+
+  <!-- Row 2 Panel -->
+  <rect x="24" y="254" width="1032" height="148" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.3"/>
+  <rect x="756" y="264" width="284" height="22" rx="11" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.1"/>
+  <text x="898" y="279" text-anchor="middle" class="badge" fill="#8A6100">阶段二：L3 按需选读 → P2 长线拓展 → 工程沉淀</text>
+
+  <!-- Step-down orthogonal connector from Row 1 to Row 2 (drawn on top of Row 2 panel, zero crossings) -->
+  <path d="M 929 206 L 929 236 L 196 236 L 196 290" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- Step 5 -->
+  <rect x="40" y="294" width="312" height="92" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="196" y="319" text-anchor="middle" class="card-title" fill="#8A6100">⑤ L3 高级带 · 点到即止（按需选读）</text>
+  <text x="196" y="342" text-anchor="middle" class="card-body">TriCore 架构 / 多核并发 / PCB 与高速信号</text>
+  <text x="196" y="363" text-anchor="middle" class="card-muted">只抓概念 + 排障清单 + 延伸指针，不陷源码深水区</text>
+
+  <line x1="352" y1="340" x2="390" y2="340" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- Step 6 -->
+  <rect x="394" y="294" width="298" height="92" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.6"/>
+  <text x="543" y="319" text-anchor="middle" class="card-title" fill="#A12F2B">⑥ P2 长线体系拓展</text>
+  <text x="543" y="342" text-anchor="middle" class="card-body">08 操作系统原理 → 11 功能安全与信息安全</text>
+  <text x="543" y="363" text-anchor="middle" class="card-muted">调度/同步/内存机制 · ISO 26262 / E2E / SecOC</text>
+
+  <line x1="692" y1="340" x2="730" y2="340" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- Step 7 -->
+  <rect x="734" y="294" width="306" height="92" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="887" y="319" text-anchor="middle" class="card-title" fill="#3F6F35">⑦ 持续沉淀 · 周维护闭环</text>
+  <text x="887" y="342" text-anchor="middle" class="card-body">09 踩坑案例库 + 12 项目实战与复盘</text>
+  <text x="887" y="363" text-anchor="middle" class="card-muted">一坑一档、周末归类，反哺 L1~L3 知识体系</text>
+
+  <!-- Bottom Rule Strip -->
+  <rect x="24" y="416" width="1032" height="44" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.3"/>
+  <text x="540" y="435" text-anchor="middle" class="card-body" style="font-weight:700; fill:#1F3A5F;">跳读原则：不必修完一个难度带再进下一个，同一知识域内允许按「等级 + 前置」直接 L1 → L3 跃迁</text>
+  <text x="540" y="452" text-anchor="middle" class="card-muted">日常节奏：临时笔记先落 99-归档，周末归位至 01~15 正式目录并同步 README 索引与双向关联</text>
+</svg>

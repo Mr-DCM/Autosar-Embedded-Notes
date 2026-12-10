@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="520" viewBox="0 0 1080 520">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4A78B8"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1080" height="520" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="540" y="34" text-anchor="middle" class="title">多级去耦电容宽频阻抗特性（|Z|−f 与 SRF）及非理想 RLC / VDDA 隔离</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle">单颗电容在超过自谐振频率（SRF）后因 ESL 呈感性失效 → 必须“大 + 中 + 小”多容值并联拼出宽频低阻抗目标包络</text>
+
+  <!-- ==================== LEFT PANEL: IMPEDANCE vs FREQUENCY CURVE ==================== -->
+  <rect x="24" y="72" width="626" height="372" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="86" width="388" height="24" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="234" y="102" text-anchor="middle" class="label-blue">① 宽频低阻抗组合：100 μF ∥ 4.7~10 μF ∥ 100 nF×N</text>
+
+  <rect x="40" y="118" width="594" height="310" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- Axes -->
+  <line x1="92" y1="352" x2="616" y2="352" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <line x1="92" y1="352" x2="92" y2="132" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text x="74" y="144" text-anchor="middle" class="label-blue" style="font-size:11.5px;">|Z|</text>
+  <text x="70" y="160" text-anchor="middle" class="small-muted" style="font-size:9.5px;">(log)</text>
+  <text x="606" y="344" text-anchor="end" font-size="10.5" class="label-blue">频率 f (log)</text>
+
+  <!-- Target Impedance Horizontal Dashed Line -->
+  <line x1="92" y1="296" x2="604" y2="296" stroke="#5B9A4D" stroke-width="1.2" stroke-dasharray="5,3"/>
+
+  <!-- Curve 1: 100 uF Bulk Electrolytic (SRF around x=196) -->
+  <path d="M 106,154 L 182,306 Q 196,326 210,308 L 320,162" fill="none" stroke="#E07B39" stroke-width="2.0" stroke-dasharray="5,3"/>
+  <circle cx="196" cy="316" r="4" fill="#E07B39"/>
+  <text x="176" y="148" text-anchor="middle" class="label-orange" style="font-size:11px;">100 μF 电解</text>
+  <text x="196" y="346" text-anchor="middle" class="label-orange" style="font-size:9.5px;">SRF 低</text>
+
+  <!-- Curve 2: 4.7~10 uF Mid-band MLCC (SRF around x=346) -->
+  <path d="M 226,156 L 332,306 Q 346,326 360,308 L 468,162" fill="none" stroke="#7B5FB5" stroke-width="2.0" stroke-dasharray="5,3"/>
+  <circle cx="346" cy="316" r="4" fill="#7B5FB5"/>
+  <text x="346" y="148" text-anchor="middle" class="label-purple" style="font-size:11px;">4.7~10 μF MLCC</text>
+  <text x="346" y="346" text-anchor="middle" class="label-purple" style="font-size:9.5px;">SRF 中</text>
+
+  <!-- Curve 3: 100 nF 0402 High-Freq MLCC (SRF around x=496) -->
+  <path d="M 380,158 L 482,310 Q 496,330 510,312 L 592,202" fill="none" stroke="#4A78B8" stroke-width="2.0" stroke-dasharray="5,3"/>
+  <circle cx="496" cy="320" r="4" fill="#4A78B8"/>
+  <text x="512" y="148" text-anchor="middle" class="label-blue" style="font-size:11px;">100 nF × N (0402 紧贴)</text>
+  <text x="496" y="346" text-anchor="middle" class="label-blue" style="font-size:9.5px;">SRF 高</text>
+
+  <!-- Combined Parallel Low-Impedance Envelope (Bold Green Curve) -->
+  <path d="M 106,162 L 182,312 Q 196,328 214,316 Q 268,266 286,282 Q 332,328 346,324 Q 368,318 416,274 Q 440,286 484,326 Q 496,336 512,318 L 596,214"
+        fill="none" stroke="#3F6F35" stroke-width="3.2" stroke-linejoin="round"/>
+  <rect x="492" y="286" width="124" height="18" rx="4" ry="4" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.0"/>
+  <text x="554" y="299" text-anchor="middle" font-size="10" class="label-green">目标低阻抗 Z_target</text>
+
+  <!-- Capacitive / Inductive slope labels -->
+  <text x="128" y="232" text-anchor="middle" class="small-muted" style="font-size:9.5px;">容性 ↓</text>
+  <text x="128" y="245" text-anchor="middle" class="small-muted" style="font-size:9.5px;">1/(ωC)</text>
+  <text x="596" y="236" text-anchor="middle" font-size="9.5" class="small-muted">感性 ↑</text>
+  <text x="596" y="249" text-anchor="middle" font-size="9.5" class="small-muted">ω·ESL</text>
+
+  <!-- Frequency Band Footers along X-Axis -->
+  <rect x="116" y="366" width="144" height="50" rx="6" ry="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.1"/>
+  <text x="188" y="383" text-anchor="middle" class="label-orange" style="font-size:10.5px;">~kHz 低频储能</text>
+  <text x="188" y="398" text-anchor="middle" class="small-muted" style="font-size:9.5px;">扛 DCDC 慢波动</text>
+  <text x="188" y="410" text-anchor="middle" class="small-muted" style="font-size:9px;">放电源入口</text>
+
+  <rect x="272" y="366" width="146" height="50" rx="6" ry="6" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.1"/>
+  <text x="345" y="383" text-anchor="middle" class="label-purple" style="font-size:10.5px;">~百 kHz~MHz 中频</text>
+  <text x="345" y="398" text-anchor="middle" class="small-muted" style="font-size:9.5px;">补大小电容阻抗缺口</text>
+  <text x="345" y="410" text-anchor="middle" class="small-muted" style="font-size:9px;">每电源域一颗</text>
+
+  <rect x="430" y="366" width="154" height="50" rx="6" ry="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.1"/>
+  <text x="507" y="383" text-anchor="middle" class="label-blue" style="font-size:10.5px;">~十~百 MHz 高频</text>
+  <text x="507" y="398" text-anchor="middle" class="small-muted" style="font-size:9.5px;">ns 级 ΔI 就地供给</text>
+  <text x="507" y="410" text-anchor="middle" class="small-muted" style="font-size:9px;">每电源脚紧贴摆放</text>
+
+  <!-- ==================== RIGHT PANEL: RLC MODEL & VDDA ISOLATION ==================== -->
+  <rect x="666" y="72" width="390" height="372" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="682" y="86" width="318" height="24" rx="12" ry="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.2"/>
+  <text x="841" y="102" text-anchor="middle" class="label-purple">② 电容非理想模型与 VDDA 模拟电源隔离</text>
+
+  <!-- Top Card: Real Capacitor C + ESR + ESL -->
+  <rect x="682" y="118" width="358" height="114" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="861" y="138" text-anchor="middle" class="label-blue" style="font-size:11.5px;">实际电容等效串联模型（C + ESR + ESL）</text>
+
+  <!-- Mini Series Schematic: Left Pin -> C -> ESR -> ESL -> Right Pin -->
+  <circle cx="702" cy="172" r="3.4" fill="#1F3A5F"/>
+  <line x1="702" y1="172" x2="736" y2="172" stroke="#1F3A5F" stroke-width="2.0"/>
+  <!-- C -->
+  <line x1="736" y1="158" x2="736" y2="186" stroke="#7B5FB5" stroke-width="2.4"/>
+  <line x1="744" y1="158" x2="744" y2="186" stroke="#7B5FB5" stroke-width="2.4"/>
+  <text x="740" y="201" text-anchor="middle" class="label-purple" style="font-size:10px;">理想 C</text>
+  <line x1="744" y1="172" x2="788" y2="172" stroke="#1F3A5F" stroke-width="2.0"/>
+  <!-- ESR -->
+  <rect x="788" y="161" width="54" height="22" rx="4" ry="4" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+  <text x="815" y="176" text-anchor="middle" class="label-yellow" style="font-size:10px;">ESR</text>
+  <text x="815" y="201" text-anchor="middle" class="small-muted" style="font-size:9.5px;">串联阻尼</text>
+  <line x1="842" y1="172" x2="884" y2="172" stroke="#1F3A5F" stroke-width="2.0"/>
+  <!-- ESL Inductor -->
+  <path d="M 884,172 Q 896,154 908,172 Q 920,154 932,172 Q 944,154 956,172" fill="none" stroke="#D9534F" stroke-width="2.2"/>
+  <text x="920" y="201" text-anchor="middle" class="label-red" style="font-size:10px;">ESL (封装+走线)</text>
+  <line x1="956" y1="172" x2="1018" y2="172" stroke="#1F3A5F" stroke-width="2.0"/>
+  <circle cx="1018" cy="172" r="3.4" fill="#1F3A5F"/>
+  <text x="861" y="222" text-anchor="middle" font-size="10" class="small-muted">SRF=1/(2π√(ESL·C)) · 走线远 1 cm 即令 100 nF 失效</text>
+
+  <!-- Middle Card: VDDA Ferrite Bead Isolation -->
+  <rect x="682" y="242" width="358" height="122" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="861" y="262" text-anchor="middle" class="label-green" style="font-size:11.5px;">VDDA / PLL 模拟电源磁珠隔离拓扑</text>
+
+  <!-- VDD -> Ferrite Bead -> 1uF || 100nF -> VDDA -->
+  <rect x="694" y="280" width="52" height="26" rx="5" ry="5" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.3"/>
+  <text x="720" y="297" text-anchor="middle" class="label-orange" style="font-size:10px;">VDD</text>
+  <line x1="746" y1="293" x2="776" y2="293" stroke="#E07B39" stroke-width="2.0"/>
+
+  <!-- Ferrite Bead -->
+  <rect x="776" y="280" width="66" height="26" rx="5" ry="5" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+  <text x="809" y="297" text-anchor="middle" class="label-purple" style="font-size:10px;">磁珠 FB</text>
+  <line x1="842" y1="293" x2="962" y2="293" stroke="#4A78B8" stroke-width="2.0" marker-end="url(#arr-blue)"/>
+  <circle cx="876" cy="293" r="3.4" fill="#4A78B8"/>
+  <circle cx="924" cy="293" r="3.4" fill="#4A78B8"/>
+
+  <!-- 1uF & 100nF caps to GND -->
+  <line x1="876" y1="293" x2="876" y2="316" stroke="#7B5FB5" stroke-width="1.8"/>
+  <line x1="866" y1="316" x2="886" y2="316" stroke="#7B5FB5" stroke-width="2.0"/>
+  <line x1="866" y1="322" x2="886" y2="322" stroke="#7B5FB5" stroke-width="2.0"/>
+  <line x1="876" y1="322" x2="876" y2="338" stroke="#5A6B84" stroke-width="1.6"/>
+  <line x1="868" y1="338" x2="884" y2="338" stroke="#5A6B84" stroke-width="1.8"/>
+  <text x="876" y="352" text-anchor="middle" class="small-muted" style="font-size:9.5px;">1 μF</text>
+
+  <line x1="924" y1="293" x2="924" y2="316" stroke="#4A78B8" stroke-width="1.8"/>
+  <line x1="914" y1="316" x2="934" y2="316" stroke="#4A78B8" stroke-width="2.0"/>
+  <line x1="914" y1="322" x2="934" y2="322" stroke="#4A78B8" stroke-width="2.0"/>
+  <line x1="924" y1="322" x2="924" y2="338" stroke="#5A6B84" stroke-width="1.6"/>
+  <line x1="916" y1="338" x2="932" y2="338" stroke="#5A6B84" stroke-width="1.8"/>
+  <text x="924" y="352" text-anchor="middle" class="small-muted" style="font-size:9.5px;">100 nF</text>
+
+  <rect x="966" y="280" width="62" height="26" rx="5" ry="5" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+  <text x="997" y="297" text-anchor="middle" class="label-green" style="font-size:10px;">VDDA</text>
+  <text x="774" y="346" text-anchor="middle" class="small-muted" style="font-size:9.5px;">MHz 段呈阻性耗散噪声</text>
+
+  <!-- Bottom Card inside Right Panel: DC Bias Warning -->
+  <rect x="682" y="374" width="358" height="54" rx="8" ry="8" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.2"/>
+  <text x="861" y="394" text-anchor="middle" class="label-red" style="font-size:11px;">MLCC 直流偏压陷阱（DC-Bias Effect）</text>
+  <text x="861" y="413" text-anchor="middle" class="small" style="font-size:10px;">10 μF/16 V X5R 加 12 V 偏压仅剩 3~5 μF，须按手册曲线降额选耐压</text>
+
+  <!-- Bottom Rule Bar -->
+  <rect x="24" y="458" width="1032" height="46" rx="10" ry="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.3"/>
+  <text x="540" y="478" text-anchor="middle" class="label-yellow">实测排障口诀：MCU 无故 BOR 复位或 ADC 规律跳码 → 先用示波器 AC 耦合 + 20 MHz 带宽限制 + 地弹簧贴测芯片电源脚</text>
+  <text x="540" y="496" text-anchor="middle" class="small">软件协同：若确认噪声与 DCDC 开关频率 f_sw 锁相，硬件修去耦/隔离为治本，软件可辅以采样时刻避开开关沿或分批开外设时钟</text>
+</svg>

@@ -1,6 +1,6 @@
 # 常用 iLLD 接口速查
 
-> 一句话：CDD/裸驱里最常用外设的 iLLD 接口一页速查（Port、GTM TOM PWM、EVADC、ASCLIN、SPI、MCAN、WDT）——所有函数签名**以对应 `Ifx*.h` 头文件为准**，本表只保证"叫什么名、管什么用"。
+> 一句话定位：CDD/裸驱里最常用外设的 iLLD 接口一页速查（Port、GTM TOM PWM、EVADC、ASCLIN、SPI、MCAN、WDT）——所有函数签名**以对应 `Ifx*.h` 头文件为准**，本表只保证"叫什么名、管什么用"。
 > 等级：L2 ｜ 前置：[01-iLLD分层设计](01-iLLD分层设计.md)
 
 ## 使用前必读
@@ -84,7 +84,7 @@
 |---|---|---|
 | 开一路 PWM | `IfxGtm_Tom_Pwm_initConfig → initChannel → setDutyCycle` | FTM 驱动 init + PWM 更新接口 |
 | 串口发一帧 | `IfxAsclin_Asc_write` | LPUART 驱动发送接口 |
-| 读 ADC | init 三级 → startScan → get | ADC16 驱动转换/读取 |
+| 读 ADC | init 三级 → startScan → get | S32K1 `ADC_DRV_*` / S32K3 `Adc_Sar_Ip_*` |
 | 喂狗 | `IfxScuWdt_serviceCpuWatchdog` | WDOG 驱动喂狗接口 |
 
 ## 快速上手路径
@@ -105,6 +105,14 @@
 - [ ] 保留"回退开关"：CDD 对外接口窄、内部实现可整体替换成 MCAL 方案；
 - [ ] 版本受控：iLLD 与 ADS 版本、芯片型号匹配，不手改库源文件。
 
+## 易错点与陷阱
+
+1. **跳过 `initConfig` 直接上 `init`**：Config 结构体栈上成员是随机垃圾值，漏配时钟、超时或中断优先级会导致外设行为完全不可控。
+2. **与 MCAL 共存时重复调模块级 `initModule`**：CDD 调 `IfxGtm_enable` 或 `IfxEvadc_Adc_initModule` 会把 MCAL 已配置好的全局分频/通道覆盖冲掉；CDD 只应做自己私有通道的 `initChannel`。
+3. **直接复制 ADS 例程的裸 ISR 宏**：AUTOSAR OS 工程中中断必须由 OS 接管（Cat1/Cat2 分类与 SRC 优先级核对），裸写 `IFX_INTERRUPT` 会绕过 OS 调度与保护。
+4. **清除 ENDINIT 后忘记回锁**：`IfxScuWdt_clearCpuEndinit(password)` / `clearSafetyEndinit(password)` 解锁后，必须成对调用 `setCpuEndinit(password)` / `setSafetyEndinit(password)` 上锁（不会自动恢复），否则安全机制失效。
+5. **跨版本照抄函数签名**：不同 ADS / iLLD 版本的参数顺序、结构体成员名可能微调，务必以工程随附的 `Ifx*.h` 头文件为准。
+
 ## 面试高频题
 
 **Q1：iLLD 接口的统一使用套路是什么？**
@@ -113,8 +121,8 @@
 **Q2：在 CDD 里用 iLLD 与用 MCAL，怎么选、怎么共存？**
 答：AUTOSAR 标准分层覆盖的外设走 MCAL（可移植、配置受控）；MCAL 覆盖不了或需要深度定制的外设（如特驱动芯片协议）才用 iLLD 进 CDD。共存纪律：资源 owner 先确认不与 MCAL 冲突（查 tresos 配置）；CDD 的 iLLD init 排在 MCAL 之后且不做全局复位/时钟重配；中断按 OS 体系登记；保留"整体替换回 MCAL"的退路（CDD 对外接口要窄）。
 
-**Q3：TC377 喂狗为什么先要"取密码"？**
-答：AURIX 的看门狗经 SCU 管理，配置寄存器带 ENDINIT 保护——修改（含改超时、关模块）前必须先用 `IfxScuWdt_getCpuWatchdogPassword()` 类接口按密码序列解锁，改完自动恢复保护，防止程序跑飞时误改看门狗配置。且 CPU 看门狗与安全看门狗（Safety WDT）分离，后者密码/权限更严。
+**Q3：TC377 喂狗与改配置为什么先要"取密码"？**
+答：AURIX 的看门狗经 SCU 管理（`SCU_WDTCPUxCON0/1` 与 `SCU_WDTSCON0/1`），采用两步密码访问与 ENDINIT 保护——调用 `IfxScuWdt_serviceCpuWatchdog(password)` 或 `changeCpuWatchdogConfig` 时内部按密码序列完成操作并重新加锁；若手动调 `IfxScuWdt_clearCpuEndinit(password)` 解锁受保护寄存器，修改完**必须显式调用 `setCpuEndinit(password)` 恢复上锁**，防止程序跑飞误改关键安全配置。
 
 **Q4：iLLD 接口签名记不准怎么办？工程上的正确做法？**
 答：以随芯片包交付的 `Ifx*.h` 头文件为准——不同 iLLD/ADS 版本接口有出入，网上旧例程常对不上。做法：头文件驱动法（接口注释里有用法与参数说明）+ ADS 官方例程当"官方范文"先跑通再搬；版本受控（iLLD 与 ADS、芯片型号匹配），不手改库源文件。

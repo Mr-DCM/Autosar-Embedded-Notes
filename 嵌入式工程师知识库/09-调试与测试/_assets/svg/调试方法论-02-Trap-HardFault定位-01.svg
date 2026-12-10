@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="700" viewBox="0 0 1080 700">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#5A6B84"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1080" height="700" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="540" y="34" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="18" font-weight="bold" fill="#1F3A5F">Trap / HardFault 现场定位五步法</text>
+
+  <!-- Row 1: 现象 -> Step 1 -> Step 2 -->
+  <rect x="30" y="58" width="248" height="68" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.6"/>
+  <text x="154" y="85" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#A12F2B">现象：异常触发</text>
+  <text x="154" y="107" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#A12F2B">死机 / 跑飞 / 复位计数暴涨</text>
+
+  <line x1="278" y1="92" x2="314" y2="92" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+
+  <rect x="316" y="58" width="322" height="68" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="477" y="85" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#2F4B6E">① 停住内核（保留案发现场）</text>
+  <text x="477" y="107" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#2F4B6E">调试器 Halt / 禁喂狗 Trap 钩子抓快照后复位</text>
+
+  <line x1="638" y1="92" x2="674" y2="92" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+
+  <rect x="676" y="58" width="374" height="68" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="863" y="85" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#2F4B6E">② 抓现场关键寄存器</text>
+  <text x="863" y="107" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#2F4B6E">PC(RA/A11)、SP、Trap+TIN(TC377) / CFSR·HFSR(S32K)</text>
+
+  <!-- Connector from Step 2 down-left to Step 3 Diamond -->
+  <path d="M 863,126 L 863,146 L 130,146 L 130,180" fill="none" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+
+  <!-- Step 3: Diamond + 2x2 Trap Classification Grid -->
+  <polygon points="130,182 222,224 130,266 38,224" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="130" y="219" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#8A6100">③ Trap 类别</text>
+  <text x="130" y="238" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#8A6100">可判？</text>
+
+  <!-- Branch Down: PC 在非法地址 -->
+  <line x1="130" y1="266" x2="130" y2="306" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <text x="139" y="290" text-anchor="start" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#A12F2B">PC 在非法地址</text>
+
+  <rect x="30" y="308" width="200" height="72" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.6"/>
+  <text x="130" y="336" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#A12F2B">跳转表被踩 / 野指针</text>
+  <text x="130" y="358" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#A12F2B">转内存越界排查套路</text>
+
+  <!-- Branch Right: 是 -> Container with 2x2 Grid -->
+  <line x1="222" y1="224" x2="262" y2="224" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <text x="242" y="215" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#3F6F35">是</text>
+
+  <rect x="264" y="166" width="786" height="214" rx="12" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.5"/>
+  <rect x="278" y="176" width="330" height="24" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="443" y="193" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" font-weight="bold" fill="#1F3A5F">按 Trap / Fault 类别分诊（四类并行速查）</text>
+
+  <!-- Grid 1: Class 1 -->
+  <rect x="280" y="210" width="370" height="72" rx="9" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+  <text x="465" y="236" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" font-weight="bold" fill="#B3541E">Class 1 内部保护（MPU: MPR / MPW / MPX）</text>
+  <text x="465" y="259" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#B3541E">S32K: MemManage → 查越界访问 / 野指针</text>
+
+  <!-- Grid 2: Class 2 -->
+  <rect x="664" y="210" width="370" height="72" rx="9" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+  <text x="849" y="236" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" font-weight="bold" fill="#B3541E">Class 2 指令错（IOPC / TIN 4 ALN 非对齐）</text>
+  <text x="849" y="259" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#B3541E">S32K: UsageFault → 查跳转表 / 非对齐 / 除零 / NOCP</text>
+
+  <!-- Grid 3: Class 3 -->
+  <rect x="280" y="294" width="370" height="72" rx="9" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+  <text x="465" y="320" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" font-weight="bold" fill="#5B3E96">Class 3 上下文管理（TIN 1 FCD / TIN 4 FCU）</text>
+  <text x="465" y="343" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#5B3E96">CSA 耗尽 → 查深递归 / 嵌套中断 / CSA 池不足</text>
+
+  <!-- Grid 4: Class 4 -->
+  <rect x="664" y="294" width="370" height="72" rx="9" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+  <text x="849" y="320" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" font-weight="bold" fill="#5B3E96">Class 4 总线与外设 / ECC（DSE/DAE / TIN 5·6）</text>
+  <text x="849" y="343" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#5B3E96">S32K: BusFault → 查外设时钟 / 总线错 / ECC 错</text>
+
+  <!-- Merge from Step 3 (both PC-illegal & 2x2 grid) into Step 4 Diamond -->
+  <path d="M 130,380 L 130,420" fill="none" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <path d="M 657,380 L 657,400 L 130,400" fill="none" stroke="#5A6B84" stroke-width="1.7"/>
+
+  <!-- Step 4: Stack Unwind Row (y=422..600) -->
+  <polygon points="130,422 232,464 130,506 28,464" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="130" y="459" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" font-weight="bold" fill="#8A6100">④ SP 合法且</text>
+  <text x="130" y="478" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" font-weight="bold" fill="#8A6100">栈未烂？</text>
+
+  <!-- SP Invalid -> Down -->
+  <line x1="130" y1="506" x2="130" y2="540" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <text x="140" y="527" text-anchor="start" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#A12F2B">否</text>
+
+  <rect x="30" y="542" width="276" height="54" rx="9" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.6"/>
+  <text x="168" y="565" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" font-weight="bold" fill="#A12F2B">SP 飞了 → 查栈溢出或临界区改 SP</text>
+  <text x="168" y="585" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" fill="#A12F2B">重点排查栈底边界与中断切换</text>
+
+  <!-- SP Valid -> Right: 回溯调用栈 -->
+  <line x1="232" y1="464" x2="282" y2="464" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <text x="257" y="455" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#3F6F35">是</text>
+
+  <rect x="284" y="430" width="276" height="68" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="422" y="454" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#2F4B6E">回溯调用栈</text>
+  <text x="422" y="473" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" fill="#2F4B6E">TC377：沿 PCXI / CSA 链</text>
+  <text x="422" y="490" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" fill="#2F4B6E">S32K：EXC_RETURN bit2 判 MSP/PSP</text>
+
+  <line x1="560" y1="464" x2="594" y2="464" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+
+  <!-- Diamond: 栈帧可解析 >=2 层？ -->
+  <polygon points="674,424 752,464 674,504 596,464" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="674" y="460" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" font-weight="bold" fill="#8A6100">栈帧可解析</text>
+  <text x="674" y="478" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" font-weight="bold" fill="#8A6100">≥ 2 层函数？</text>
+
+  <!-- Yes -> Right: Map 对照定位源码 -->
+  <line x1="752" y1="464" x2="792" y2="464" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <text x="772" y="455" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#3F6F35">是</text>
+
+  <rect x="794" y="430" width="256" height="68" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.8"/>
+  <text x="922" y="456" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#3F6F35">Map 文件对照定位源码行</text>
+  <text x="922" y="480" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#3F6F35">addr2line / TRACE32 Var.Frame</text>
+
+  <!-- No -> Down: 栈被踩 -->
+  <line x1="674" y1="504" x2="674" y2="540" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <text x="684" y="527" text-anchor="start" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#A12F2B">否</text>
+
+  <rect x="526" y="542" width="296" height="54" rx="9" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.6"/>
+  <text x="674" y="565" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" font-weight="bold" fill="#A12F2B">栈被踩 → 先查栈溢出</text>
+  <text x="674" y="585" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" fill="#A12F2B">核查栈底水位 / 魔法值（Magic Pattern）</text>
+
+  <!-- Arrows into Step 5 Banner -->
+  <line x1="168" y1="596" x2="168" y2="626" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <line x1="674" y1="596" x2="674" y2="626" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <path d="M 922,498 L 922,626" fill="none" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+
+  <!-- Step 5 Banner -->
+  <rect x="30" y="628" width="1020" height="52" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.8"/>
+  <text x="540" y="659" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13.5" font-weight="bold" fill="#1F3A5F">⑤ 现场固化（长效机制）：NoInit RAM 持久化保存 Trap 号 / RA / SP / 栈顶 N 字 / 时标</text>
+</svg>

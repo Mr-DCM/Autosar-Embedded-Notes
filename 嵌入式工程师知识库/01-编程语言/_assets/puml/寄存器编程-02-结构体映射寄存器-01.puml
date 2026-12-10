@@ -1,0 +1,21 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 两种寄存器访问风格的分层关系
+
+package "应用 / MCAL 配置代码" {
+  rectangle "S32K: CAN0->CR |= CAN_CR_INIT_MASK" as S32K_App <<blue>>
+  rectangle "iLLD: IfxCan_setInitMode(&can, TRUE)" as ILLD_App <<green>>
+}
+package "字段访问层（仅 iLLD）" {
+  rectangle "IfxCan_setInitMode -> 写模块控制寄存器" as FieldLayer <<purple>>
+}
+package "结构体映射层（共用底层）" {
+  rectangle "volatile struct RegType *p = (RegType *)BASE" as MapPtr <<orange>>
+  rectangle "p->CR / p->SR / p->IR" as RegMember <<orange>>
+  MapPtr -[hidden]down-> RegMember
+}
+
+S32K_App --> MapPtr : 直接访问寄存器成员
+ILLD_App --> FieldLayer : 调用封装 API
+FieldLayer --> MapPtr : 最终落到结构体指针
+@enduml

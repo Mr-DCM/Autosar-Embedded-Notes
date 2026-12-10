@@ -1,0 +1,25 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title AUTOSAR CanSM BusOff 两级恢复流程（对齐 SWS_CanSM）
+start
+:CanIf_ControllerBusOff() → CanSM_ControllerBusOff()\n切 PDU 模式 CANIF_TX_OFFLINE\n通知 BswM/ComM (SILENT_COM) 并上报 Dem FAILED;
+repeat
+  :CanIf_SetControllerMode(CAN_CS_STARTED)\n在 TX_OFFLINE 静默状态下重启控制器监听总线;
+  if (连续 BusOff 次数 < CanSMBorCounterL1ToL2?) then (是: L1 快恢复)
+    :等待 CanSMBorTimeL1\n(典型 10~100ms);
+  else (否: L2 慢恢复)
+    :等待 CanSMBorTimeL2\n(典型 200ms~1s，持续周期重试);
+  endif
+  :CanIf_SetPduMode(CANIF_ONLINE)\n放开发送通道;
+  :进入恢复稳定观察窗\n等待 CanSMBorTimeTxEnsured\n(或轮询 TxConfirmation);
+repeat while (观察窗内再次触发 BusOff?) is (是: 计数 +1，切回 TX_OFFLINE)
+->否: 确认恢复成功;
+:清零 BusOff 计数\n上报 Dem PASSED\n通知 BswM/ComM 回到 FULL_COM;
+note right
+  标准 SWS_CanSM 下：
+  L2 持续按 CanSMBorTimeL2 周期重试，
+  直至恢复或上层请求 NO_COM，
+  CanSM 不会主动放弃切 NO_COM
+end note
+stop
+@enduml

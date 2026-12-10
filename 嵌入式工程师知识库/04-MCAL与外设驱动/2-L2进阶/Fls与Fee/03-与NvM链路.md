@@ -18,44 +18,17 @@ MemIf 是四层里最"薄"的一层——它存在的唯一意义是：上层不
 
 ### 一次 NvM_WriteBlock 的旅程（时序图）
 
-```plantuml
-@startuml
-title 一次 NvM_WriteBlock 的完整旅程（含逐层回调）
-skinparam defaultFontName "Microsoft YaHei"
-autonumber on
-participant "应用/RTE" as APP
-participant "NvM" as NVM
-participant "MemIf" as MIF
-participant "Fee" as FEE
-participant "Fls\n(MCAL)" as FLS
-participant "D-Flash\n硬件" as HW
-
-APP -> NVM : NvM_WriteBlock(NvM_BlockDescriptor_t, ramPtr)
-note right of NVM : 只登记请求：目标 RAM 拷贝+CRC\n真正干活在 NvM_MainFunction
-NVM -> NVM : NvM_MainFunction()\n(周期调度)
-NVM -> MIF : MemIf_Write(DeviceIdx, BlockId, ramPtr)
-MIF -> FEE : Fee_Write(BlockId, ramPtr)
-note right of FEE : 追加写：页满先触发垃圾回收
-FEE -> FLS : Fls_Erase(...) / Fls_Write(...)   「异步工单」
-FLS -> HW : 擦/编程命令
-FLS --> FEE : 受理返回，作业挂起
-FEE --> NVM : 挂起中，作业状态 PENDING
-== 硬件干完活（中断或轮询发现） ==
-HW --> FLS : 完成
-FLS -> FLS : Fls_MainFunction/ISR 收尾
-FLS -> FEE : Fls_JobEndNotification()\n(配置指向 Fee 的通知函数)
-FEE -> FEE : Fee_MainFunction() 继续推进\n(必要时递交下一张工单)
-FEE -> NVM : Fee_JobEndNotification()
-NVM -> NVM : 作业结果 MEMIF_JOB_OK\n算 CRC、置完成标志
-NVM --> APP : NvM_GetErrorStatus 查到 OK\n(或配置的作业结束回调)
-@enduml
-```
+![一次 NvM_WriteBlock 的完整旅程（含逐层回调）](../../_assets/svg/Fls与Fee-03-与NvM链路-01.svg)
 
 三个读图要点：
 
 1. **每一层都是"受理+推进+回调"三板斧**：API 调用只登记，MainFunction 周期推进，完成后逐层上报——异步是整条链的公约数；
 2. **回调方向与调用方向相反**：调用时 NvM→MemIf→Fee→Fls，上报时 Fls→Fee→NvM，一去一回像多米诺；
 3. **一次 NvM 写可能对应多张 Fls 工单**：垃圾回收的"擦一页+搬 N 块+写新块"是接力赛，中间任何一步都可能插着别人的块。
+
+![NvM 到 Fls 全链调用与三级异步节拍](../../../12-项目实战/2-L2进阶/AUTOSAR-CP项目手册/assets/ch10-3.svg)
+
+> 图：完整串联 `ReadAll`/`WriteAll`/`ReadBlock`/`WriteBlock` 入口、`NvM_Fsm` 状态机、`Fee_MainFunction` 节拍器、GC/换扇区分支与反向回调链（来源：[《AutoSAR CP开发学习资料》第10章](../../../../AutoSAR%20CP开发学习资料_2026_12_04.html#第-10-章-存储管理)）
 
 ### NvM Block 与 Fee Block 的对应关系
 
@@ -69,9 +42,9 @@ NVM --> APP : NvM_GetErrorStatus 查到 OK\n(或配置的作业结束回调)
 
 | 策略 | 落盘时机 | 掉电风险 | 适用 |
 |---|---|---|---|
-| **隐式同步写**（NvM_WriteBlock 到 RAM 镜像） | 只写 RAM 镜像并标脏；等周期 NvM_MainFunction（或 Shutdown 时）攒一批统一落盘 | 周期间隔内掉电丢本批更新 | 大多数标定/配置块（默认选择） |
-| **显式写**（NvM_SetRamBlockStatus + 周期机制） | 应用主动置 RAM 脏标志，仍由周期/Shutdown 落盘 | 同上，但落盘点更可控 | 需要应用决定"何时算有效"的块 |
-| **立即写**（NvM 写立即块 / FeeImmediateData） | API 调用后当个作业周期内直接穿透到 Fee/Fls | 最小窗口，基本落盘 | 安全关键少量数据（如碰撞标志） |
+| **隐式同步写**（Permanent RAM 镜像 + `NvM_SetRamBlockStatus`） | 应用直接改 Permanent RAM 并调 `NvM_SetRamBlockStatus(TRUE)` 标脏；由 `NvM_WriteAll`（下电）或周期同步统一落盘 | 周期间隔内掉电丢本批更新 | 大多数标定/配置块（默认选择） |
+| **显式异步写**（`NvM_WriteBlock` / Mirror 回调） | 应用主动调用 `NvM_WriteBlock` 将写任务入队，由 `NvM_MainFunction` 异步落盘 | 同上，但触发点更可控 | 需要应用决定"何时触发写"的块 |
+| **立即写**（高优先级块 + `FeeImmediateData`） | `NvM_WriteBlock` 后抢占队列并在当前周期穿透 Fee/Fls 落盘 | 最小窗口，基本落盘 | 安全关键少量数据（如碰撞标志） |
 
 一句话记：**普通块"攒着批量存"保护寿命，立即块"一次到位"保护数据**——立即写得省着用，否则磨损均衡白做。
 
@@ -80,7 +53,7 @@ NVM --> APP : NvM_GetErrorStatus 查到 OK\n(或配置的作业结束回调)
 | 对照维度 | TC377 路径 | S32K 路径 |
 |---|---|---|
 | NvM→Fls 全链 | NvM→MemIf→Fee→Fls(DFlash/DMU) | NvM→MemIf→Fee→Fls(FlexNVM/FTFC)，或 EEE 分支 |
-| Fee 之下的物理 | DFlash 经 DMU 擦写 | FlexNVM 经 FTFC 擦写；EEE 时由 CSEc 代管 |
+| Fee 之下的物理 | DFlash 经 DMU 擦写 | FlexNVM 经 FTFC 擦写；EEE 时由 **FTFC（FlexRAM+FlexNVM 状态机）** 硬件代管 |
 | 完成通知源 | Flash 完成中断/DMU 状态 | FTFC CCIF 标志中断 |
 | 典型写策略 | 隐式为主+关键块立即写 | 同左；EEE 块硬件 record 机制兜底掉电 |
 | 寿命压力点 | DFlash 扇区擦写计数 | EEE 备份区 record 消耗/传统分区擦写计数 |

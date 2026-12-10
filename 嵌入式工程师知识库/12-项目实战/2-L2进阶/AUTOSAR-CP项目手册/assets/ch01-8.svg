@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="790" viewBox="0 0 1500 790" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#5A6B84"/></marker></defs>
+<rect x="0" y="0" width="1500" height="790" fill="#FFFFFF"/>
+<text x="750" y="28" text-anchor="middle" font-size="24" font-weight="bold" fill="#1F3A5F">ECU 工程的代码组成</text>
+<rect x="60" y="70" width="1380" height="570" rx="10" fill="#F5F8FC" stroke="#B9C6DA" stroke-width="1.5"/>
+<text x="76" y="96" font-size="18" font-weight="bold" fill="#2F4B6E">ECU_Project/（一个可编译的 ECU 工程目录）</text>
+<rect x="90" y="122" width="655" height="86" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+<text x="417" y="156" text-anchor="middle" font-size="18" font-weight="bold" fill="#3F6F35">01_ASW/</text>
+<text x="417" y="185" text-anchor="middle" font-size="16" fill="#4A6B3F">应用层代码（SWC 实现）（手写）</text>
+<rect x="775" y="122" width="655" height="86" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+<text x="1102" y="156" text-anchor="middle" font-size="18" font-weight="bold" fill="#B3541E">02_RTE/</text>
+<text x="1102" y="185" text-anchor="middle" font-size="16" fill="#7A4A22">RTE 代码（DaVinci 工具链生成 · 只读）</text>
+<rect x="90" y="222" width="655" height="86" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+<text x="417" y="256" text-anchor="middle" font-size="18" font-weight="bold" fill="#B3541E">03_BSW/</text>
+<text x="417" y="285" text-anchor="middle" font-size="16" fill="#7A4A22">BSW 代码：SIP 静态代码 + 配置代码（DaVinci 生成 · 只读）</text>
+<rect x="775" y="222" width="655" height="86" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+<text x="1102" y="256" text-anchor="middle" font-size="18" font-weight="bold" fill="#3F6F35">04_HWAB/</text>
+<text x="1102" y="285" text-anchor="middle" font-size="16" fill="#4A6B3F">硬件抽象应用层：IoHwAdc / IoHwDio / IoHwPwm（手写）</text>
+<rect x="90" y="322" width="655" height="86" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+<text x="417" y="356" text-anchor="middle" font-size="18" font-weight="bold" fill="#3F6F35">05_CDD/</text>
+<text x="417" y="385" text-anchor="middle" font-size="16" fill="#4A6B3F">复杂驱动（CDD）模块代码（手写）</text>
+<rect x="775" y="322" width="655" height="86" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+<text x="1102" y="356" text-anchor="middle" font-size="18" font-weight="bold" fill="#B3541E">06_MCAL/</text>
+<text x="1102" y="385" text-anchor="middle" font-size="16" fill="#7A4A22">MCAL 代码：静态代码 + EB / DaVinci 生成配置（只读）</text>
+<rect x="90" y="422" width="655" height="86" rx="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+<text x="417" y="456" text-anchor="middle" font-size="18" font-weight="bold" fill="#5B3E96">06_SAFETPACK/</text>
+<text x="417" y="485" text-anchor="middle" font-size="16" fill="#52416E">功能安全包（有功能安全需求的项目才有）（第三方包）</text>
+<rect x="775" y="422" width="655" height="86" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+<text x="1102" y="456" text-anchor="middle" font-size="18" font-weight="bold" fill="#2F4B6E">07_PUBLIC/</text>
+<text x="1102" y="485" text-anchor="middle" font-size="16" fill="#41546E">通用配置</text>
+<rect x="90" y="522" width="655" height="86" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+<text x="417" y="556" text-anchor="middle" font-size="18" font-weight="bold" fill="#2F4B6E">08_MISC/</text>
+<text x="417" y="585" text-anchor="middle" font-size="16" fill="#41546E">杂项配置</text>
+<rect x="775" y="522" width="655" height="86" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+<text x="1102" y="556" text-anchor="middle" font-size="18" font-weight="bold" fill="#3F6F35">09_LINK/</text>
+<text x="1102" y="585" text-anchor="middle" font-size="16" fill="#4A6B3F">链接脚本（内存分区映射）（手写 / 配置）</text>
+<rect x="60" y="680" width="1380" height="60" fill="#FAFBFD" stroke="#C9D4E4" stroke-width="1.4"/>
+<rect x="84" y="698" width="26" height="16" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="118" y="711" text-anchor="start" font-size="16" fill="#3D4E66">手写代码</text>
+<rect x="360" y="698" width="26" height="16" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<text x="394" y="711" text-anchor="start" font-size="16" fill="#3D4E66">工具生成（禁手改）</text>
+<rect x="700" y="698" width="26" height="16" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="734" y="711" text-anchor="start" font-size="16" fill="#3D4E66">配置</text>
+<rect x="930" y="698" width="26" height="16" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+<text x="964" y="711" text-anchor="start" font-size="16" fill="#3D4E66">第三方包</text>
+</svg>

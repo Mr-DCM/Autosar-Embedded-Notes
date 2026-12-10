@@ -7,32 +7,7 @@
 
 嵌入式世界的"Hello World"就是点灯，但在 AUTOSAR 工程里点灯不是一句 `PTx->PDOR |= ...`，而是走完一条分层调用链：应用代码调 `Dio_WriteChannel()`，Dio 模块操作 Port 引脚，而引脚的方向/上下拉/复用早在 Port 配置里生成好了。点灯虽小，五脏俱全——它逼你第一次面对配置工具、生成代码、手写代码三者的交界，这正是导读里"站 4（BSW 配置）+站 5（应用开发）"的最小样本。
 
-```plantuml
-@startuml
-skinparam backgroundColor #FEFEFE
-skinparam defaultFontSize 13
-left to right direction
-actor "你（应用代码）" as Me
-package "手写区" {
-  [LedDemo_Task\nDio_WriteChannel(LED, STD_ON)]
-}
-package "EB tresos 生成区（MCAL）" {
-  [Dio 模块\nDio_WriteChannel 实现]
-  [Port 模块\n引脚初始化 Port_Init]
-  [Mcu 模块\n时钟/复位初始化]
-}
-package "硬件" {
-  [S32K144 引脚 PTD15]
-  [LED]
-}
-Me --> LedDemo_Task
-LedDemo_Task --> Dio
-Dio --> PTD15
-Port --> PTD15
-Mcu --> Port
-PTD15 --> LED
-@enduml
-```
+![练手项目 01：MCAL 点灯分层调用链（S32K144 + EB tresos）](../../_assets/svg/练手项目-01-MCAL点灯-01.svg)
 
 记住这条铁律：**生成区只读、手写区自由**——所有业务代码（哪怕是点灯）都放应用层，通过 MCAL 标准接口摸硬件，这是后面所有练手项目的地基。
 
@@ -67,7 +42,7 @@ PTD15 --> LED
 
 ## 3. 易错点与陷阱
 
-- **现象：灯完全不亮。原因：** Port 引脚方向配成 Input，或 DioChannel 映射的引脚号与 Port 配置不一致，或忘调 `Port_Init`。**对策：** 用调试器读 PORT_PCR 寄存器，确认 PA/MUX/PE/PS 位与配置一致；检查 `Mcu_Init` 与 `Port_Init` 调用顺序。
+- **现象：灯完全不亮。原因：** Port 引脚方向配成 Input，或 DioChannel 映射的引脚号与 Port 配置不一致，或忘调 `Port_Init`。**对策：** 用调试器读 `PORT_PCR` 寄存器确认 `MUX/PE/PS` 位，并核对 `GPIO_PDDR` 方向位与配置一致；检查 `Mcu_Init` 与 `Port_Init` 调用顺序。
 - **现象：灯常亮/常灭不闪。原因：** 翻转代码没被周期执行——大循环被别的阻塞代码卡住，或延时函数依赖的时钟没初始化。**对策：** 断点打在翻转语句看是否反复命中；第一版先用粗粒度软件循环自证。
 - **现象：编译报 `Dio_WriteChannel` 未定义。原因：** 生成代码没加入编译，或 tresos 里 Dio 模块没勾选（生成物里根本没有 Dio）。**对策：** 检查工程 Include 路径与源文件分组；回 tresos 确认模块勾选与 Generate 输出。
 - **现象：闪烁周期是设计值的一半/两倍。原因：** Mcu 时钟配置（SPLL/分频）与预期不符，任务周期计算基于错误时钟。**对策：** 读 `Mcu_GetClockFrequency` 之类的 API 自检，或示波器量周期反推；时钟链细节看 [SCG 与 PCC](../../../02-芯片与体系结构/1-L1基础/S32K平台/时钟系统/01-SCG与PCC.md)。
@@ -101,4 +76,4 @@ PTD15 --> LED
 
 ---
 
-维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图用 PlantUML 内嵌正文，规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。
+维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图统一以静态 SVG 存于本区 `_assets/svg/`（PlantUML 源码存 `_assets/puml/`），规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。

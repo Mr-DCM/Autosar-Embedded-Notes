@@ -1,0 +1,27 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title TC377 HSM 逐级 CMAC 安全启动验证链
+autonumber
+participant "BootROM/HSM固件\n(Root of Trust)" as HSM
+participant "Bootloader\n(Flash)" as Boot
+participant "Application\n(PFlash)" as App
+HSM -> HSM : 用 BOOT_MAC_KEY 计算\nBootloader 镜像 CMAC
+HSM -> HSM : 与 Flash 中 BOOT_MAC(BL) 比对
+alt CMAC 匹配
+  HSM -> Boot : 放行，释放主核启动
+  Boot -> HSM : 请求验证 App\n(或 HSM 主动算)
+  HSM -> HSM : 计算 App 镜像 CMAC\n与 BOOT_MAC(App) 比对
+  alt CMAC 匹配
+    HSM -> App : 放行，跳转应用
+  else CMAC 不匹配
+    HSM -> Boot : 拒绝跳转\n进入安全 / 升级状态
+  end
+else CMAC 不匹配
+  HSM -> HSM : 不放行主核\n停留升级 / 诊断模式
+end
+note over HSM, App
+  验证链的每一级都锚在
+  HSM 内部密钥上（同一把或逐级派生）
+  ——固件改一个字节，CMAC 即失配
+end note
+@enduml

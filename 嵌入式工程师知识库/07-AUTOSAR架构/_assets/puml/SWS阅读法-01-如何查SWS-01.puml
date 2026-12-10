@@ -1,0 +1,12 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title AUTOSAR 文档家族：从需求到配置定义的链条
+rectangle "RS 需求规范\nRequirements Specification\n「这个模块为什么存在、要满足什么需求」" as RS <<blue>>
+rectangle "SWS 软件规范\nSoftware Specification\n「怎么实现：API、行为、配置项、时序」" as SWS <<green>>
+rectangle "BSWMD 模块描述文件\n(.arxml)\n「配置长什么样：容器 / 参数定义树」" as MD <<orange>>
+rectangle "TPS 模板规范\nTemplate Specification\n「ARXML 语法与元模型怎么写」" as TPS <<purple>>
+RS ..> SWS : 需求被 SWS 条目引用
+SWS ..> MD : 配置项与 BSWMD 定义对应
+MD ..> TPS : 遵循 TPS 元模型
+note bottom of SWS : 日常 90% 时间读的就是 SWS\n按模块一份（如 AUTOSAR_SWS_CANNetworkManagement）
+@enduml

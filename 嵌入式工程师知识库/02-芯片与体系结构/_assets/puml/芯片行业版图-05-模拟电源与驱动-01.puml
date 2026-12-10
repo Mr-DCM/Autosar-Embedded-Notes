@@ -1,0 +1,19 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 电源树：从 KL30 到每条轨
+
+rectangle "KL30 车电\n(9~16V 波动)" as K <<red>>
+rectangle "反接/浪涌保护\n(二极管/TVS)" as PROT <<yellow>>
+rectangle "DCDC 降压\n(5V 主轨)" as DCDC <<orange>>
+rectangle "LDO 3.3V\n(数字 IO / MCU)" as LDO33 <<blue>>
+rectangle "LDO 5V 模拟轨\n(ADC 基准 / 传感)" as LDO5A <<green>>
+rectangle "SBC\n(可替代分立方案)" as SBC <<purple>>
+
+K --> PROT
+PROT --> DCDC
+PROT --> SBC
+DCDC --> LDO33
+DCDC --> LDO5A
+note right of SBC : 集成形态见 04-SBC与PMIC
+note bottom of LDO5A : 模拟轨单独立轨\n是 ADC 精度与 EMC 的前提
+@enduml

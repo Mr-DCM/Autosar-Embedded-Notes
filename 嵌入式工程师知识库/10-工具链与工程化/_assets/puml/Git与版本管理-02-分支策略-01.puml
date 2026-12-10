@@ -1,0 +1,17 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 一条 release 的生命周期：并行开发、冻结、基线、救火
+rectangle "main\n(随时可发布的真相)" as main <<blue>>
+rectangle "feature/can-timeout\n(JIRA-1024)" as f1 <<green>>
+rectangle "feature/nvm-rewrite\n(JIRA-1025)" as f2 <<green>>
+rectangle "release/1.2.0\n(冻结+回归)" as rel <<orange>>
+rectangle "hotfix/1.1.1\n(B样现场救火)" as hf <<red>>
+
+main --> f1 : 拉出
+main --> f2 : 拉出
+f1 --> rel : 合入
+f2 --> rel : 合入
+rel --> main : 回归通过，打 tag v1.2.0
+main --> hf : 从 tag v1.1.0 拉出
+hf --> main : 修复回补，打 tag v1.1.1
+@enduml

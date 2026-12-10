@@ -1,0 +1,18 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 初始化顺序对比：开钟先后决定配置生死
+
+participant "应用初始化" as APP <<blue>>
+participant "外设 CLC / 时钟门控\n(TC377: CLC.DISR / S32K: PCC)" as CLK <<orange>>
+participant "外设功能寄存器" as REG <<green>>
+
+alt 正确顺序
+  APP -> CLK : 使能模块时钟并确认就绪 (CLC.DISS==0)
+  APP -> REG : 写配置寄存器
+  APP -> REG : 读回验证 == 期望
+else 错误顺序
+  APP -> REG : 写配置寄存器（无时钟，写入无效）
+  APP -> CLK : 使能模块时钟
+  APP -> REG : 读回 = 默认值/0\n配置"丢失"，无任何报错
+end
+@enduml

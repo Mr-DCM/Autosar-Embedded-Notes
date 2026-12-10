@@ -1,0 +1,14 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 收发器：MCU 的 CAN 控制器与物理总线之间的一颗独立芯片
+
+rectangle "MCU 内\nCAN 控制器\n(协议层: 仲裁/ACK/CRC)" as CTRL <<blue>>
+rectangle "收发器\n(物理层: 电平变换/驱动)" as TRC <<purple>>
+rectangle "总线\nCAN_H / CAN_L 差分" as BUS <<green>>
+
+CTRL --> TRC : TXD / RXD\n(数字电平 3.3V/5V)
+TRC --> CTRL : RXD + 中断/唤醒引脚
+TRC --> BUS : 差分驱动
+BUS --> TRC : 差分接收
+note right of TRC : 独立供电 (Vsup 接 KL30)\n支持 Sleep / Standby / Normal\n本地唤醒 / 总线唤醒
+@enduml

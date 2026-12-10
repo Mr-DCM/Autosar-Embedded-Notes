@@ -1,0 +1,24 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title Cortex-M 运行模式 × 特权 × 双栈（MSP / PSP）分工
+
+top to bottom direction
+
+rectangle "Thread 模式（main / RTOS 任务）" as Thread {
+  rectangle "特权（复位默认）\n栈：MSP 或 PSP（SPSEL 决定）" as TP <<blue>>
+  rectangle "非特权（nPRIV=1）\n栈：MSP 或 PSP" as TU <<green>>
+}
+rectangle "Handler 模式（中断 / 异常）\n永远特权，永远使用 MSP" as Handler <<orange>>
+
+TP --> Handler : 异常进入\n（压入当前活跃栈，切 MSP）
+TU --> Handler : 异常进入\n（压入 PSP，切 MSP）
+Handler --> TP : EXC_RETURN=0xFFFFFFF9\n（回 Thread + MSP）
+Handler --> TU : EXC_RETURN=0xFFFFFFFD\n（回 Thread + PSP）
+
+note bottom of Handler
+  EXC_RETURN 常见值（无 FPU 扩展帧）：
+  0xFFFFFFF1 回 Handler + MSP
+  0xFFFFFFF9 回 Thread + MSP
+  0xFFFFFFFD 回 Thread + PSP
+end note
+@enduml

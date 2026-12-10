@@ -1,0 +1,28 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title MPU 访问检查流程（特权/非特权 × 区域命中）
+
+start
+:CPU 发起取指/数据访问\n（特权或非特权态）;
+if (命中区域?\n按最高编号) then (命中)
+  if (AP 允许\n当前特权级?) then (允许)
+    if (取指 且\nXN=1?) then (是)
+      :MemManage Fault\n（IACCVIOL 标志）;
+      stop
+    else (否)
+      :放行访问;
+      stop
+    endif
+  else (不允许)
+    :MemManage Fault\n（DACCVIOL / IACCVIOL）;
+    stop
+  endif
+else (未命中)
+  if (PRIVDEFENA=1\n且特权态?) then (是)
+    :按默认内存映射放行\n（背景区域）;
+  else (否)
+    :MemManage Fault\n（背景区域不兜非特权）;
+  endif
+  stop
+endif
+@enduml

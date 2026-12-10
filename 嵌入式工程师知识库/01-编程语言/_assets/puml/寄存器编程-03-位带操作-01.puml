@@ -1,0 +1,24 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title Cortex-M3/M4 位带区与别名区映射关系
+
+left to right direction
+
+package "位带区（1 MB，0x20000000 起）" {
+  rectangle "0x20000000\n字节 0：bit7..bit0" as B0 <<blue>>
+  rectangle "0x20000001\n字节 1：bit7..bit0" as B1 <<blue>>
+}
+package "别名区 SRAM（32 MB，0x22000000 起）" {
+  rectangle "0x22000000（字节0.bit0 -> 32位字）" as A00 <<green>>
+  rectangle "0x22000004（字节0.bit1 -> 32位字）" as A01 <<green>>
+  rectangle "0x2200001C（字节0.bit7 -> 32位字）" as A07 <<green>>
+  rectangle "0x22000020（字节1.bit0 -> 32位字）" as A10 <<green>>
+}
+
+B0 --> A00 : bit0
+B0 --> A01 : bit1
+B0 --> A07 : bit7
+B1 --> A10 : bit0
+
+note right of A01 : 写别名区字（非0=置1，0=清0）\n总线矩阵展开为对应 bit 的原子读改写
+@enduml

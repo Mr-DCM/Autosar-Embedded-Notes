@@ -13,29 +13,7 @@
 
 ## 核心概念
 
-```plantuml
-@startuml
-title Platform 驱动：注册到 probe 的撮合时序
-skinparam defaultFontName "Microsoft YaHei"
-participant "内核启动\n(of_core 初始化)" as BOOT
-participant "platform 总线" as BUS
-participant "设备树节点\n(struct device_node)" as DT
-participant "platform_device\n（设备侧对象）" as PDEV
-participant "platform_driver\n（驱动侧对象）" as PDRV
-
-BOOT -> DT : 解析 dtb 成节点树
-BOOT -> BUS : 注册虚拟总线
-DT -> PDEV : of_platform_populate\n把 status=okay 的节点包装成设备
-PDEV -> BUS : device_add 挂到总线设备链
-BUS -> BUS : 遍历驱动链比对\nof_match_table.compatible
-BUS -> PDRV : 命中 → 调 probe(pdev)
-PDRV -> PDEV : platform_get_resource 拿 reg/irq\n（映射寄存器、注册中断、建 /dev 入口）
-note over PDRV, PDEV : probe 成功 = 绑定完成\n（bound 关系记录在 sysfs）
-... rmmod 或设备注销 ...
-BUS -> PDRV : 解绑 → 调 remove(pdev)
-PDRV --> BUS : devm_ 托管的资源自动释放
-@enduml
-```
+![Platform 驱动：注册到 probe 的撮合时序](../../_assets/svg/嵌入式Linux-04-Platform驱动-01.svg)
 
 ## 详解
 

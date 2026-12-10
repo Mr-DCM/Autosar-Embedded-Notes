@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="450" viewBox="0 0 1080 450">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .code { font-family: "Consolas", "Courier New", monospace; font-size: 11.5px; font-weight: 700; fill: #1F3A5F; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1080" height="450" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="540" y="34" text-anchor="middle" class="title">RunnableToTaskMapping 映射矩阵：四类 RteEvent 到目标 OsTask</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle">系统描述中的核心三元组引用（RunnableEntity → 触发 RteEvent → 目标 OsTask 与核归属）</text>
+
+  <!-- Main Matrix Panel -->
+  <rect x="24" y="70" width="1032" height="304" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- Column Headers -->
+  <rect x="44" y="86" width="268" height="28" rx="8" ry="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="178" y="105" text-anchor="middle" class="label-blue">① SWC RunnableEntity</text>
+
+  <rect x="358" y="86" width="320" height="28" rx="8" ry="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
+  <text x="518" y="105" text-anchor="middle" class="label-yellow">② 触发事件（RteEvent）</text>
+
+  <rect x="724" y="86" width="312" height="28" rx="8" ry="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="880" y="105" text-anchor="middle" class="label-green">③ 目标 OsTask 与核心归属</text>
+
+  <!-- Row 1: TimingEvent (Blue) -->
+  <rect x="44" y="128" width="268" height="50" rx="8" ry="8" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.3"/>
+  <text x="178" y="150" text-anchor="middle" class="code">/SwcVeh/RE_Cyclic10</text>
+  <text x="178" y="168" text-anchor="middle" class="small-muted">周期采样与控制滤波</text>
+
+  <line x1="312" y1="153" x2="352" y2="153" stroke="#7A96BC" stroke-width="2.0" marker-end="url(#arr-blue)"/>
+
+  <rect x="358" y="128" width="320" height="50" rx="8" ry="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+  <text x="518" y="150" text-anchor="middle" class="label-blue">TimingEvent（period = 10 ms）</text>
+  <text x="518" y="168" text-anchor="middle" class="small">调度表周期到点触发（绝对主力）</text>
+
+  <line x1="678" y1="153" x2="718" y2="153" stroke="#7A96BC" stroke-width="2.0" marker-end="url(#arr-blue)"/>
+
+  <rect x="724" y="128" width="312" height="50" rx="8" ry="8" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.3"/>
+  <text x="836" y="150" text-anchor="middle" class="code">TaskEt_10ms</text>
+  <text x="836" y="168" text-anchor="middle" class="small-muted">周期任务（同 Task 内严格串行）</text>
+  <rect x="962" y="140" width="60" height="24" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.1"/>
+  <text x="992" y="156" text-anchor="middle" class="label-blue">Core0</text>
+
+  <!-- Row 2: DataReceivedEvent (Green) -->
+  <rect x="44" y="188" width="268" height="50" rx="8" ry="8" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.3"/>
+  <text x="178" y="210" text-anchor="middle" class="code">/SwcVeh/RE_OnGear</text>
+  <text x="178" y="228" text-anchor="middle" class="small-muted">挡位变化事件驱动处理</text>
+
+  <line x1="312" y1="213" x2="352" y2="213" stroke="#5B9A4D" stroke-width="2.0" marker-end="url(#arr-green)"/>
+
+  <rect x="358" y="188" width="320" height="50" rx="8" ry="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+  <text x="518" y="210" text-anchor="middle" class="label-green">DataReceivedEvent（on P_Gear）</text>
+  <text x="518" y="228" text-anchor="middle" class="small">S/R 端口数据到达或 Com 回调触发</text>
+
+  <line x1="678" y1="213" x2="718" y2="213" stroke="#5B9A4D" stroke-width="2.0" marker-end="url(#arr-green)"/>
+
+  <rect x="724" y="188" width="312" height="50" rx="8" ry="8" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.3"/>
+  <text x="836" y="210" text-anchor="middle" class="code">TaskComRx</text>
+  <text x="836" y="228" text-anchor="middle" class="small-muted">须挂在 Com 回调可达的宿主 Task</text>
+  <rect x="962" y="200" width="60" height="24" rx="12" ry="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.1"/>
+  <text x="992" y="216" text-anchor="middle" class="label-green">Core0</text>
+
+  <!-- Row 3: ModeSwitchEvent (Orange) -->
+  <rect x="44" y="248" width="268" height="50" rx="8" ry="8" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.3"/>
+  <text x="178" y="270" text-anchor="middle" class="code">/SwcVeh/RE_ModeExit</text>
+  <text x="178" y="288" text-anchor="middle" class="small-muted">睡眠前状态保存与收尾</text>
+
+  <line x1="312" y1="273" x2="352" y2="273" stroke="#E07B39" stroke-width="2.0" marker-end="url(#arr-orange)"/>
+
+  <rect x="358" y="248" width="320" height="50" rx="8" ry="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+  <text x="518" y="270" text-anchor="middle" class="label-orange">ModeSwitchEvent（ON-EXIT, Sleep）</text>
+  <text x="518" y="288" text-anchor="middle" class="small">BswM / RTE 模式机切换触发</text>
+
+  <line x1="678" y1="273" x2="718" y2="273" stroke="#E07B39" stroke-width="2.0" marker-end="url(#arr-orange)"/>
+
+  <rect x="724" y="248" width="312" height="50" rx="8" ry="8" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.3"/>
+  <text x="836" y="270" text-anchor="middle" class="code">TaskMode</text>
+  <text x="836" y="288" text-anchor="middle" class="small-muted">跨核端口自动由 RTE 生成 IOC 通道</text>
+  <rect x="962" y="260" width="60" height="24" rx="12" ry="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.1"/>
+  <text x="992" y="276" text-anchor="middle" class="label-orange">Core1</text>
+
+  <!-- Row 4: InitEvent (Purple) -->
+  <rect x="44" y="308" width="268" height="50" rx="8" ry="8" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.3"/>
+  <text x="178" y="330" text-anchor="middle" class="code">/SwcVeh/RE_Init</text>
+  <text x="178" y="348" text-anchor="middle" class="small-muted">SWC 首次状态复位与自检</text>
+
+  <line x1="312" y1="333" x2="352" y2="333" stroke="#7B5FB5" stroke-width="2.0" marker-end="url(#arr-purple)"/>
+
+  <rect x="358" y="308" width="320" height="50" rx="8" ry="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+  <text x="518" y="330" text-anchor="middle" class="label-purple">InitEvent（一次性初始化触发）</text>
+  <text x="518" y="348" text-anchor="middle" class="small">EcuM_StartupTwo 调 Rte_Start() 时触发</text>
+
+  <line x1="678" y1="333" x2="718" y2="333" stroke="#7B5FB5" stroke-width="2.0" marker-end="url(#arr-purple)"/>
+
+  <rect x="724" y="308" width="312" height="50" rx="8" ry="8" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.3"/>
+  <text x="836" y="330" text-anchor="middle" class="code">TaskInit</text>
+  <text x="836" y="348" text-anchor="middle" class="small-muted">早于周期事件，禁依赖异步 NvM/外部报文</text>
+  <rect x="962" y="320" width="60" height="24" rx="12" ry="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.1"/>
+  <text x="992" y="336" text-anchor="middle" class="label-purple">Core0</text>
+
+  <!-- Bottom Constraint Bar -->
+  <rect x="24" y="388" width="1032" height="46" rx="10" ry="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.3"/>
+  <text x="540" y="407" text-anchor="middle" class="label-yellow">核心约束：TimingEvent 周期必须等于宿主 Task 触发周期的正整数倍（1 倍直跑，N 倍由 RTE 自动生成分频计数器）</text>
+  <text x="540" y="424" text-anchor="middle" class="small-muted">默认工程纪律：一个 Runnable 只挂一个主触发事件 · 同 Task 内生产者排在消费者前 · ASIL 与 QM 域禁止混挂</text>
+</svg>

@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="555" viewBox="0 0 1080 555">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4A78B8"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1080" height="555" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="540" y="34" text-anchor="middle" class="title">典型汽车 ECU PCB 功能分区全景图（单向信号流与隔离布局）</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle">分区铁律：脏的（功率/接口防护）靠边角 · 安静的（模拟 ADC）远离电感噪声源 · MCU 居中统领，晶振与去耦贴身</text>
+
+  <!-- PCB Board Outer Outline -->
+  <rect x="24" y="72" width="1032" height="416" rx="16" ry="16" fill="#F7F9FC" stroke="#1F3A5F" stroke-width="2.0"/>
+  <text x="44" y="94" class="label-blue" style="font-size:12.5px;">ECU PCB 板框轮廓（典型 4~6 层板，内层铺完整地平面）</text>
+
+  <!-- ==================== ZONE 1: BOARD-EDGE CONNECTOR & PROTECTION ==================== -->
+  <rect x="44" y="106" width="992" height="94" rx="12" ry="12" fill="#FFF2CC" fill-opacity="0.55" stroke="#BF9000" stroke-width="1.5"/>
+  <rect x="58" y="114" width="236" height="22" rx="11" ry="11" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
+  <text x="176" y="129" text-anchor="middle" class="label-yellow" style="font-size:11px;">① 连接器与接口防护区（紧贴板边）</text>
+  <text x="980" y="129" text-anchor="end" class="label-red" style="font-size:11px;">原则：防护在前（TVS/ESD）、滤波在后（共模电感/RC）</text>
+
+  <!-- 4 Connector Ports -->
+  <rect x="64" y="144" width="194" height="44" rx="8" ry="8" fill="#FFFFFF" stroke="#BF9000" stroke-width="1.4"/>
+  <text x="161" y="163" text-anchor="middle" class="label-orange">电源入口（KL30 / KL31）</text>
+  <text x="161" y="180" text-anchor="middle" class="small-muted">大功率 TVS + 共模滤波靠边</text>
+
+  <rect x="282" y="144" width="224" height="44" rx="8" ry="8" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.4"/>
+  <text x="394" y="163" text-anchor="middle" class="label-blue">CAN / LIN 通讯接口</text>
+  <text x="394" y="180" text-anchor="middle" class="small-muted">ESD + 共模电感 + 120 Ω 终端</text>
+
+  <rect x="530" y="144" width="224" height="44" rx="8" ry="8" fill="#FFFFFF" stroke="#D9534F" stroke-width="1.4"/>
+  <text x="642" y="163" text-anchor="middle" class="label-red">高边/低边功率驱动输出</text>
+  <text x="642" y="180" text-anchor="middle" class="small-muted">阀/继电器/电机线束出口</text>
+
+  <rect x="778" y="144" width="240" height="44" rx="8" ry="8" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.4"/>
+  <text x="898" y="163" text-anchor="middle" class="label-green">外部传感器模拟/开关入口</text>
+  <text x="898" y="180" text-anchor="middle" class="small-muted">入口 TVS + 10k/10nF 抗混叠 RC</text>
+
+  <!-- Vertical Flow Arrows from Connectors -->
+  <line x1="161" y1="188" x2="161" y2="222" stroke="#E07B39" stroke-width="2.2" marker-end="url(#arr-orange)"/>
+  <line x1="394" y1="188" x2="394" y2="334" stroke="#4A78B8" stroke-width="2.0" marker-end="url(#arr-blue)"/>
+  <line x1="642" y1="188" x2="642" y2="222" stroke="#D9534F" stroke-width="2.2" marker-end="url(#arr-orange)"/>
+  <line x1="898" y1="188" x2="898" y2="334" stroke="#5B9A4D" stroke-width="2.0" marker-end="url(#arr-blue)"/>
+
+  <!-- ==================== ZONE 2: POWER SUPPLY (LEFT) ==================== -->
+  <rect x="44" y="226" width="250" height="244" rx="12" ry="12" fill="#FDF0E3" fill-opacity="0.65" stroke="#E07B39" stroke-width="1.5"/>
+  <rect x="58" y="236" width="166" height="22" rx="11" ry="11" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.2"/>
+  <text x="141" y="251" text-anchor="middle" class="label-orange" style="font-size:11px;">② 电源转换区（粗短直）</text>
+
+  <rect x="60" y="268" width="218" height="42" rx="8" ry="8" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.3"/>
+  <text x="169" y="286" text-anchor="middle" class="label-orange" style="font-size:11.5px;">防反接 MOS + 抛负载 TVS</text>
+  <text x="169" y="302" text-anchor="middle" class="small-muted">ISO 7637-2 / 16750-2 防护</text>
+
+  <line x1="169" y1="310" x2="169" y2="332" stroke="#E07B39" stroke-width="2.0" marker-end="url(#arr-orange)"/>
+
+  <rect x="60" y="336" width="218" height="46" rx="8" ry="8" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.4"/>
+  <text x="169" y="355" text-anchor="middle" class="label-red" style="font-size:11.5px;">DCDC 开关电源（电感噪声源）</text>
+  <text x="169" y="372" text-anchor="middle" class="small">高频热环路最小化 · 远离模拟区</text>
+
+  <line x1="169" y1="382" x2="169" y2="404" stroke="#E07B39" stroke-width="2.0" marker-end="url(#arr-orange)"/>
+
+  <rect x="60" y="408" width="218" height="48" rx="8" ry="8" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.3"/>
+  <text x="169" y="427" text-anchor="middle" class="label-orange" style="font-size:11.5px;">SBC / LDO（5V / 3.3V）</text>
+  <text x="169" y="444" text-anchor="middle" class="small-muted">分域供电至 MCU 与干净基准</text>
+
+  <!-- Power feed arrow into Digital Core -->
+  <line x1="278" y1="432" x2="322" y2="432" stroke="#E07B39" stroke-width="2.4" marker-end="url(#arr-orange)"/>
+
+  <!-- ==================== ZONE 3: POWER / ACTUATOR DRIVE (TOP-CENTER) ==================== -->
+  <rect x="424" y="226" width="416" height="84" rx="12" ry="12" fill="#FCEAEA" fill-opacity="0.65" stroke="#D9534F" stroke-width="1.5"/>
+  <rect x="440" y="236" width="248" height="22" rx="11" ry="11" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.2"/>
+  <text x="564" y="251" text-anchor="middle" class="label-red" style="font-size:11px;">③ 功率/驱动区（发热大、di/dt 噪声大）</text>
+  <text x="632" y="278" text-anchor="middle" class="small" style="font-weight:700;">高边开关 HSD · 继电器 · H 桥驱动（独占一角、大面积铺铜散热）</text>
+  <text x="632" y="297" text-anchor="middle" class="small-muted">功率地 GND_P 独立回流汇入板边主电源地，严禁从 MCU/ADC 脚下穿行</text>
+
+  <!-- Isolation Barrier Dashed Line -->
+  <line x1="424" y1="322" x2="840" y2="322" stroke="#7B5FB5" stroke-width="1.8" stroke-dasharray="6,4"/>
+  <rect x="546" y="311" width="172" height="22" rx="6" ry="6" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.1"/>
+  <text x="632" y="326" text-anchor="middle" class="label-purple" style="font-size:10px;">物理隔离带 / 控制信号单向进入</text>
+
+  <!-- ==================== ZONE 4: DIGITAL CORE (BOTTOM-CENTER) ==================== -->
+  <rect x="326" y="338" width="440" height="132" rx="12" ry="12" fill="#EDF3FA" fill-opacity="0.7" stroke="#7A96BC" stroke-width="1.6"/>
+  <rect x="340" y="348" width="212" height="22" rx="11" ry="11" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="446" y="363" text-anchor="middle" class="label-blue" style="font-size:11px;">④ 数字核心区（MCU 居中统领）</text>
+
+  <!-- MCU Block -->
+  <rect x="346" y="380" width="128" height="74" rx="8" ry="8" fill="#FFFFFF" stroke="#4A78B8" stroke-width="1.8"/>
+  <text x="410" y="404" text-anchor="middle" class="label-blue" style="font-size:13px;">MCU 主控</text>
+  <text x="410" y="422" text-anchor="middle" class="small">CAN/SPI/PWM</text>
+  <text x="410" y="439" text-anchor="middle" class="small-muted">调试口/测试点引出</text>
+
+  <!-- Crystal Next to MCU -->
+  <rect x="490" y="380" width="118" height="74" rx="8" ry="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+  <text x="549" y="402" text-anchor="middle" class="label-purple">晶振就近</text>
+  <text x="549" y="420" text-anchor="middle" class="small">距脚 &lt; 10 mm</text>
+  <text x="549" y="437" text-anchor="middle" class="small-muted">下方禁走线+包地</text>
+
+  <!-- Decoupling Caps Hugging MCU -->
+  <rect x="624" y="380" width="126" height="74" rx="8" ry="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+  <text x="687" y="402" text-anchor="middle" class="label-green">去耦贴脚</text>
+  <text x="687" y="420" text-anchor="middle" class="small">100 nF 成排紧贴</text>
+  <text x="687" y="437" text-anchor="middle" class="small-muted">mm 级短过孔直下地</text>
+
+  <!-- ==================== ZONE 5: ANALOG QUIET ZONE (BOTTOM-RIGHT) ==================== -->
+  <rect x="786" y="338" width="250" height="132" rx="12" ry="12" fill="#EAF4E4" fill-opacity="0.7" stroke="#5B9A4D" stroke-width="1.6"/>
+  <rect x="800" y="348" width="218" height="22" rx="11" ry="11" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="909" y="363" text-anchor="middle" class="label-green" style="font-size:11px;">⑤ 模拟安静区（对角远离 DCDC）</text>
+
+  <rect x="802" y="380" width="218" height="74" rx="8" ry="8" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.4"/>
+  <text x="911" y="402" text-anchor="middle" class="label-green">ADC 调理 · 外部 Vref · 运放</text>
+  <text x="911" y="420" text-anchor="middle" class="small">独立去耦 1 µF + 100 nF</text>
+  <text x="911" y="437" text-anchor="middle" class="small-muted">远离功率电感与高速时钟辐射区</text>
+
+  <!-- Analog -> MCU arrow -->
+  <line x1="786" y1="417" x2="770" y2="417" stroke="#5B9A4D" stroke-width="2.0" marker-end="url(#arr-blue)"/>
+
+  <!-- Bottom 4-Principles Checklist Strip -->
+  <rect x="24" y="500" width="1032" height="42" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.3"/>
+  <text x="540" y="519" text-anchor="middle" class="label-blue">布局四大原则速记：① 功能分区单向流不交叉  ② 去耦电容 mm 级贴引脚  ③ 晶体 &lt; 10 mm 且下方净空  ④ 防护器件堵在连接器口</text>
+  <text x="540" y="534" text-anchor="middle" class="small-muted">CAN 差分对从连接器直入收发器→MCU，全程平行等长同参考层，终端 120 Ω 紧邻物理总线端点</text>
+</svg>

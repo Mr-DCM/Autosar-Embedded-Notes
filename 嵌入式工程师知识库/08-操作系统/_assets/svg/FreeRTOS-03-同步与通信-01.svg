@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5A6B84"/>
+    </marker>
+    <style>
+      .title { font-family: "Microsoft YaHei", sans-serif; font-size: 18px; font-weight: bold; fill: #1F3A5F; }
+      .pkg-title { font-family: "Microsoft YaHei", sans-serif; font-size: 14px; font-weight: bold; fill: #2F4B6E; }
+      .box-title { font-family: "Microsoft YaHei", sans-serif; font-size: 13px; font-weight: bold; }
+      .box-sub { font-family: "Microsoft YaHei", sans-serif; font-size: 12px; }
+      .edge-label { font-family: "Microsoft YaHei", sans-serif; font-size: 12px; fill: #3D4E66; }
+      .note-txt { font-family: "Microsoft YaHei", sans-serif; font-size: 12px; fill: #3D4E66; }
+    </style>
+  </defs>
+
+  <rect width="960" height="520" fill="#FFFFFF"/>
+  <text x="480" y="34" text-anchor="middle" class="title">FreeRTOS 队列与同步对象统一骨架</text>
+
+  <!-- Left: TCB A -->
+  <g id="elem_tcb1">
+    <rect x="30" y="175" width="200" height="72" rx="14" ry="14" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+    <text x="130" y="206" text-anchor="middle" class="box-title" fill="#8A6100">TCB A</text>
+    <text x="130" y="226" text-anchor="middle" class="box-sub" fill="#8A6100">(xEventListItem)</text>
+  </g>
+
+  <!-- Center: xQUEUE Container -->
+  <g id="elem_queue_pkg">
+    <rect x="310" y="60" width="340" height="330" rx="14" ry="14" fill="#F7F9FC" stroke="#7A96BC" stroke-width="1.6"/>
+    <text x="480" y="86" text-anchor="middle" class="pkg-title">xQUEUE 内核对象</text>
+
+    <g id="elem_stor">
+      <rect x="330" y="104" width="300" height="52" rx="12" ry="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+      <text x="480" y="127" text-anchor="middle" class="box-title" fill="#3F6F35">存储区</text>
+      <text x="480" y="145" text-anchor="middle" class="box-sub" fill="#3F6F35">uxItemSize × uxLength</text>
+    </g>
+
+    <g id="elem_wts">
+      <rect x="330" y="170" width="300" height="58" rx="12" ry="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+      <text x="480" y="195" text-anchor="middle" class="box-title" fill="#B3541E">xTasksWaitingToSend</text>
+      <text x="480" y="214" text-anchor="middle" class="box-sub" fill="#B3541E">（队列满时挂发送者）</text>
+    </g>
+
+    <g id="elem_wtr">
+      <rect x="330" y="242" width="300" height="58" rx="12" ry="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+      <text x="480" y="267" text-anchor="middle" class="box-title" fill="#B3541E">xTasksWaitingToReceive</text>
+      <text x="480" y="286" text-anchor="middle" class="box-sub" fill="#B3541E">（队列空时挂接收者）</text>
+    </g>
+
+    <g id="elem_meta">
+      <rect x="330" y="314" width="300" height="58" rx="12" ry="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+      <text x="480" y="339" text-anchor="middle" class="box-title" fill="#5B3E96">状态元数据</text>
+      <text x="480" y="358" text-anchor="middle" class="box-sub" fill="#5B3E96">uxMessagesWaiting / pcReadFrom / pcWriteTo</text>
+    </g>
+  </g>
+
+  <!-- Right: TCB B -->
+  <g id="elem_tcb2">
+    <rect x="730" y="175" width="200" height="72" rx="14" ry="14" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+    <text x="830" y="206" text-anchor="middle" class="box-title" fill="#3F6F35">TCB B</text>
+    <text x="830" y="226" text-anchor="middle" class="box-sub" fill="#3F6F35">(xEventListItem)</text>
+  </g>
+
+  <!-- Arrows -->
+  <g id="link_1">
+    <polyline points="230,211 275,211 275,271 330,271" fill="none" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <text x="130" y="275" text-anchor="middle" class="edge-label">队列空且超时 &gt; 0</text>
+    <text x="130" y="294" text-anchor="middle" class="edge-label">按 (MAX_PRIORITIES - uxPriority)</text>
+    <text x="130" y="313" text-anchor="middle" class="edge-label">升序挂入阻塞等待链表</text>
+  </g>
+
+  <g id="link_2">
+    <polyline points="630,130 680,130 680,211 730,211" fill="none" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <text x="830" y="275" text-anchor="middle" class="edge-label">xQueueSend 写入数据</text>
+    <text x="830" y="294" text-anchor="middle" class="edge-label">唤醒事件链表头</text>
+    <text x="830" y="313" text-anchor="middle" class="edge-label">（最高优先级）等待者</text>
+  </g>
+
+  <!-- Bottom Note -->
+  <g id="elem_note">
+    <rect x="130" y="416" width="700" height="78" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.5"/>
+    <text x="480" y="446" text-anchor="middle" class="note-txt">二值 / 计数信号量 = 长度为 1 / N 的队列（uxItemSize = 0）</text>
+    <text x="480" y="470" text-anchor="middle" class="note-txt">互斥量 = 长度为 1 的队列 + 持有者指针（xMutexHolder）+ 优先级继承</text>
+  </g>
+</svg>

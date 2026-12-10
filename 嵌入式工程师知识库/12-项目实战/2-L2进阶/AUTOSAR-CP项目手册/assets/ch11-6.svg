@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="840" viewBox="0 0 1520 840" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444444"/></marker></defs>
+<rect x="0" y="0" width="1520" height="840" fill="#FFFFFF"/>
+<text x="608" y="32" text-anchor="middle" font-size="24.3" fill="#1F3A5F" font-weight="bold">0x78 节奏：40 次调用窗口的演算</text>
+<text x="608" y="62" text-anchor="middle" font-size="18.2" fill="#666666">Dcm 以 10ms 周期重调 callout；计数窗口决定强制 78 的间隔</text>
+<rect x="96" y="104" width="624" height="152" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="408" y="161" text-anchor="middle" font-size="18.2" fill="#2F4B6E" font-weight="bold">计数逻辑（Fota_DwnldRcrrpCnt）</text>
+<text x="408" y="184" text-anchor="middle" font-size="16.2" fill="#2F4B6E">cnt++；cnt==1 或 cnt&gt;=40 → 重置 1（不是 0）+ DCM_E_FORCE_RCRRP</text>
+<text x="408" y="206" text-anchor="middle" font-size="16.2" fill="#2F4B6E">其余 → DCM_E_PENDING（静默等下次轮询）</text>
+<rect x="792" y="104" width="624" height="152" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="1104" y="161" text-anchor="middle" font-size="18.2" fill="#3F6F35" font-weight="bold">时间轴（10ms 周期 ×40 次）</text>
+<text x="1104" y="184" text-anchor="middle" font-size="16.2" fill="#3F6F35">40 次 × 10ms ≈ 400ms 间隔；1.7s 擦除正好 5 个 78</text>
+<text x="1104" y="206" text-anchor="middle" font-size="16.2" fill="#3F6F35">（t≈0/0.4/0.8/1.2/1.6s）</text>
+<rect x="96" y="320" width="1320" height="128" rx="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<text x="756" y="376" text-anchor="middle" font-size="18.2" fill="#B3541E" font-weight="bold">为什么必须强制 78</text>
+<text x="756" y="399" text-anchor="middle" font-size="16.2" fill="#B3541E">纯 PENDING 下 Dcm 只在 P2 到期发一个 78，之后静默到 P2*——1.7s 擦除期间总线上只有 1 个 78 + 长静默（ISO 合法但 OEM 不接受）</text>
+<rect x="96" y="480" width="1320" height="128" rx="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<text x="756" y="536" text-anchor="middle" font-size="18.2" fill="#B3541E" font-weight="bold">为什么是 40</text>
+<text x="756" y="559" text-anchor="middle" font-size="16.2" fill="#B3541E">400ms 间隔：5 个 78 满足"pending ≤5 个"上限，且 &lt;500ms 满足 P2* 规范；Dcm 任务周期一变按 400ms÷周期重算</text>
+<rect x="96" y="640" width="1320" height="128" rx="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<text x="756" y="696" text-anchor="middle" font-size="18.2" fill="#B3541E" font-weight="bold">为什么重置 1 不重置 0</text>
+<text x="756" y="719" text-anchor="middle" font-size="16.2" fill="#B3541E">78 发送完成后 Dcm 立即以 FORCE_RCRRP_OK 重调——重置 0 会命中 cnt==1 又强制一个 78（背靠背双 78）；重置 1 则计到 2 正常 PENDING</text>
+</svg>

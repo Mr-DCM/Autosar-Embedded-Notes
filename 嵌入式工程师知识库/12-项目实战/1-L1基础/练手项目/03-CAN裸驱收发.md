@@ -18,26 +18,7 @@
 | 字节序 | byte0=按键、byte1=校验 | 信号排布遵循矩阵文档 |
 | 过滤器 | ID=0x456、mask 精确 | 硬件层第一道减负闸 |
 
-```plantuml
-@startuml
-skinparam backgroundColor #FEFEFE
-skinparam defaultFontSize 13
-box "你的 ECU" #E8F0FE
-participant "按键扫描任务\n(20ms)" as Task
-participant "Can 模块\n(MCAL)" as Can
-participant "FlexCAN/\nMCAN 硬件" as Hw
-participant "接收回调\nCanIf→你的钩子" as Rx
-end box
-participant "CANoe/\n另一块板" as Peer
-Task -> Can : Can_Write(Hth, Pdu{0x123,2,{01,00}})
-Can -> Hw : 装入空闲邮箱/MB
-Hw -> Peer : 0x123 [2] 01 00
-Peer -> Hw : 0x456 [1] 01
-Hw -> Rx : 硬件过滤命中，触发中断
-Rx -> Rx : 解析→置 LED 标志
-note over Rx,Task : 全程不经过 Com/PduR——\n这就是"裸驱"的含义
-@enduml
-```
+![练手项目 03：CAN 裸驱收发时序（绕开 Com / PduR）](../../_assets/svg/练手项目-03-CAN裸驱收发-01.svg)
 
 ## 2. 详解：五步落地
 
@@ -64,7 +45,7 @@ note over Rx,Task : 全程不经过 Com/PduR——\n这就是"裸驱"的含义
 ## 3. 易错点与陷阱
 
 - **现象：一帧都发不出去，Can_Write 永远 BUSY。原因：** 无硬件发送邮箱（HTH 没配/全被占用）、控制器还在 STOP 模式（没走 Can_SetControllerMode→START）、或上一帧无人消费。**对策：** 初始化序列完整：Init→Start→再 Write；确认 HTH 配置与 Pdu 路由。
-- **现象：CANoe 能收到帧，但板上收不到任何东西。原因：** 硬件过滤 mask 配错（全 0 意味着全不匹配）、接收中断没使能、或 ID 类型配成扩展帧而对端发标准帧。**对策：** 先把 mask 放开全收自证链路，再逐步收紧；对比收发双方 ID 类型与字节序。
+- **现象：CANoe 能收到帧，但板上收不到任何东西。原因：** 硬件过滤 mask 配得过严或 filter code 与目标 ID 不一致（按 AUTOSAR `SWS_Can` 约定，mask 某位为 `1`=必须匹配、`0`=不关心；全 `0` 意味着全放行，标准帧全 `0x7FF` 才严格单 ID 匹配）、接收中断没使能、或 ID 类型配成扩展帧而对端发标准帧。**对策：** 先把 mask 设为全 `0` 放开全收自证链路，再逐步收紧；对比收发双方 ID 类型与字节序。
 - **现象：收到的数据"错位"半帧。原因：** 中断里直接做长处理，新帧覆盖了缓冲；或读数据与清除接收标志的顺序颠倒。**对策：** 回调里只拷贝+置标志；按"读数据→清标志"顺序操作邮箱。
 - **现象：偶尔总线大乱、ErrorFrame 风暴，之后节点"死"了。原因：** 对端波特率/采样点不一致，持续错误计数飙升进入 bus-off，控制器自动离线。**对策：** 对齐位时序参数；bus-off 后需要重启恢复策略（自动/上层指令，详见 [busoff 恢复策略](../../../05-汽车网络通讯/1-L1基础/CAN/总线错误与恢复/02-busoff恢复策略.md)）。
 - **现象：单板自发自收正常，接真实总线就不行。原因：** 终端电阻缺失（120Ω×2）、收发器型号/唤醒模式不对、或用了内部回环（loopback）模式没关。**对策：** 量总线两端电阻≈60Ω；关闭 loopback；物理层检查清单见 [终端电阻与拓扑](../../../05-汽车网络通讯/1-L1基础/CAN/收发器与物理层/03-终端电阻与拓扑.md)。
@@ -98,4 +79,4 @@ note over Rx,Task : 全程不经过 Com/PduR——\n这就是"裸驱"的含义
 
 ---
 
-维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图用 PlantUML 内嵌正文，规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。
+维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图统一以静态 SVG 存于本区 `_assets/svg/`（PlantUML 源码存 `_assets/puml/`），规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。

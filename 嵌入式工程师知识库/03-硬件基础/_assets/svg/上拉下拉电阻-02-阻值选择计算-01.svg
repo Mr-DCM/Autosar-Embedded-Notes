@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="440" viewBox="0 0 1060 440">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1060" height="440" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="530" y="34" text-anchor="middle" class="title" font-size="18">上拉电阻四步法可行区间（以 I2C 400 kHz · 3.3V · C_bus = 50 pF 为例）</text>
+  <text x="530" y="54" text-anchor="middle" class="subtitle" font-size="12">合法区间 = [ max(①灌电流下限, ③功耗下限), min(②RC 上升上限, ④泄漏压降上限) ]（对数 R 轴示意）</text>
+
+  <!-- Main Panel -->
+  <rect x="24" y="72" width="1012" height="346" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- Top Constraint Badges (Upper & Lower Bounds) -->
+  <!-- Lower bound 1: GPIO 8mA -->
+  <rect x="48" y="90" width="178" height="58" rx="8" ry="8" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.3"/>
+  <text x="137" y="110" text-anchor="middle" class="label-red" font-size="11.5">① GPIO 灌电流下限</text>
+  <text x="137" y="126" text-anchor="middle" class="small" font-size="10.5">(3.3−0.4)V / 8mA ≈ 362 Ω</text>
+  <text x="137" y="140" text-anchor="middle" class="small-muted" font-size="10">普通 IO 场景（算例 1）</text>
+
+  <!-- Lower bound 2: I2C 3mA -->
+  <rect x="240" y="90" width="212" height="58" rx="8" ry="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+  <text x="346" y="110" text-anchor="middle" class="label-orange" font-size="11.5">① I2C 灌电流 + ③ 功耗下限</text>
+  <text x="346" y="126" text-anchor="middle" class="small" font-size="10.5">(3.3−0.4)V / 3mA ≈ 970 Ω</text>
+  <text x="346" y="140" text-anchor="middle" class="small-muted" font-size="10">R_min ≈ 1 kΩ（防止拉低超标）</text>
+
+  <!-- Upper bound 1: RC UM10204 -->
+  <rect x="572" y="90" width="234" height="58" rx="8" ry="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+  <text x="689" y="110" text-anchor="middle" class="label-purple" font-size="11.5">② RC 上升时间上限（UM10204）</text>
+  <text x="689" y="126" text-anchor="middle" class="small" font-size="10.5">300ns / (0.8473×50pF) ≈ 7.08 kΩ</text>
+  <text x="689" y="140" text-anchor="middle" class="small-muted" font-size="10">30%~70% 定义（10%~90% 保守 2.7 kΩ）</text>
+
+  <!-- Upper bound 2: Leakage -->
+  <rect x="822" y="90" width="194" height="58" rx="8" ry="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.3"/>
+  <text x="919" y="110" text-anchor="middle" class="label-yellow" font-size="11.5">④ 泄漏压降上限</text>
+  <text x="919" y="126" text-anchor="middle" class="small" font-size="10.5">ΔV = ΣI_leak × R ≪ 裕量</text>
+  <text x="919" y="140" text-anchor="middle" class="small-muted" font-size="10">挂 4 器件 4μA，百 kΩ~MΩ 失效</text>
+
+  <!-- Connector drop lines from badges to axis -->
+  <line x1="170" y1="148" x2="170" y2="210" stroke="#D9534F" stroke-width="1.6" stroke-dasharray="4,2"/>
+  <line x1="330" y1="148" x2="330" y2="210" stroke="#E07B39" stroke-width="2.0" stroke-dasharray="4,2"/>
+  <line x1="694" y1="148" x2="694" y2="210" stroke="#7B5FB5" stroke-width="2.0" stroke-dasharray="4,2"/>
+  <line x1="864" y1="148" x2="864" y2="210" stroke="#BF9000" stroke-width="1.6" stroke-dasharray="4,2"/>
+
+  <!-- Zone Bands along Axis (y=212..262) -->
+  <!-- Forbidden Low Zone: 60..330 -->
+  <rect x="60" y="212" width="270" height="50" rx="8" ry="8" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.4"/>
+  <text x="195" y="233" text-anchor="middle" class="label-red" font-size="12">✗ 不可行区（R &lt; R_min）</text>
+  <text x="195" y="251" text-anchor="middle" class="small" font-size="10.5">灌电流超标抬高 VOL · 发热/功耗大</text>
+
+  <!-- Feasible Zone: 330..694 -->
+  <rect x="330" y="212" width="364" height="50" rx="8" ry="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="2.0"/>
+  <text x="512" y="233" text-anchor="middle" class="label-green" font-size="13">✓ 合法可行区间（970 Ω ~ 7.08 kΩ）</text>
+  <text x="512" y="251" text-anchor="middle" class="small" font-size="10.5">工程推荐标准值：2.2 kΩ ~ 4.7 kΩ</text>
+
+  <!-- Forbidden High Zone: 694..986 -->
+  <rect x="694" y="212" width="292" height="50" rx="8" ry="8" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.4"/>
+  <text x="840" y="233" text-anchor="middle" class="label-red" font-size="12">✗ 不可行区（R &gt; R_max）</text>
+  <text x="840" y="251" text-anchor="middle" class="small" font-size="10.5">上升沿圆缓充不满（NACK）· 泄漏压降大</text>
+
+  <!-- Main Logarithmic Axis Line -->
+  <line x1="50" y1="286" x2="1008" y2="286" stroke="#5A6B84" stroke-width="2.4" marker-end="url(#arr-slate)"/>
+  <text x="1012" y="314" text-anchor="end" class="label-blue" font-size="11.5">R 增大（对数轴）</text>
+
+  <!-- Tick Marks & Labels -->
+  <!-- 362 Ω -->
+  <line x1="170" y1="276" x2="170" y2="296" stroke="#D9534F" stroke-width="2.2"/>
+  <text x="170" y="314" text-anchor="middle" class="label-red" font-size="11.5">362 Ω</text>
+
+  <!-- 970 Ω -->
+  <line x1="330" y1="274" x2="330" y2="298" stroke="#E07B39" stroke-width="2.6"/>
+  <text x="330" y="314" text-anchor="middle" class="label-orange" font-size="12">970 Ω</text>
+
+  <!-- Recommended highlight bracket: 2.2k .. 4.7k -->
+  <rect x="438" y="274" width="152" height="24" rx="12" ry="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <circle cx="458" cy="286" r="4.5" fill="#3F6F35"/>
+  <circle cx="570" cy="286" r="4.5" fill="#3F6F35"/>
+  <text x="458" y="314" text-anchor="middle" class="label-green" font-size="12">2.2 kΩ</text>
+  <text x="570" y="314" text-anchor="middle" class="label-green" font-size="12">4.7 kΩ</text>
+
+  <!-- 7.08 kΩ -->
+  <line x1="694" y1="274" x2="694" y2="298" stroke="#7B5FB5" stroke-width="2.6"/>
+  <text x="694" y="314" text-anchor="middle" class="label-purple" font-size="12">7.08 kΩ</text>
+
+  <!-- 1 MΩ -->
+  <line x1="864" y1="276" x2="864" y2="296" stroke="#BF9000" stroke-width="2.2"/>
+  <text x="864" y="314" text-anchor="middle" class="label-yellow" font-size="11.5">1 MΩ</text>
+
+  <!-- Bottom Engineering Notes Card -->
+  <rect x="48" y="336" width="964" height="66" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="68" y="359" class="label-blue" font-size="12">选型工程要点：</text>
+  <text x="166" y="359" class="small" font-size="11">① 2.2 kΩ 甚至可满足更严苛的 10%~90% 保守口径（2.7 kΩ），适合总线电容较大或长走线场景；</text>
+  <text x="68" y="383" class="small" font-size="11">② 4.7 kΩ 功耗更低，适合轻载/省电场景；若总线挂载器件增多导致 C_bus 增至 100 pF，则 UM10204 上限缩至 3.54 kΩ，必须重新核对交集！</text>
+</svg>

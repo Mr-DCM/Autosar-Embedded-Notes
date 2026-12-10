@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="510" viewBox="0 0 1060 510">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #5A6B84; }
+      .pin { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; font-weight: 700; fill: #1F3A5F; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4A78B8"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1060" height="510" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="530" y="34" text-anchor="middle" class="title">MCU 复位电路：RC 上电复位（含放电二极管与按钮）vs 车规电压监控芯片</text>
+  <text x="530" y="54" text-anchor="middle" class="subtitle">核心防呆：放电二极管 D1 必须并联在 10 kΩ 上拉电阻两端（阳极接 nRST、阴极接 VCC），RESET 按钮直连 nRST 与 GND</text>
+
+  <!-- ==================== LEFT PANEL: RC POR + Diode + Button ==================== -->
+  <rect x="24" y="72" width="538" height="350" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="86" width="356" height="24" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="218" y="102" text-anchor="middle" class="label-blue">① RC 上电复位 + 快速放电二极管 D1 + RESET 按钮</text>
+
+  <!-- Schematic White Box (Left) -->
+  <rect x="40" y="120" width="506" height="226" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- VCC Badge & Wire -->
+  <rect x="54" y="182" width="58" height="24" rx="6" ry="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+  <text x="83" y="198" text-anchor="middle" class="label-orange">VCC</text>
+  <line x1="112" y1="194" x2="178" y2="194" stroke="#E07B39" stroke-width="2.2"/>
+  <circle cx="144" cy="194" r="3.8" fill="#E07B39"/>
+
+  <!-- Resistor R = 10 kΩ (x=178..248, y=194) -->
+  <rect x="178" y="182" width="70" height="24" rx="4" ry="4" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="213" y="198" text-anchor="middle" class="label-yellow" style="font-size:11px;">R = 10 kΩ</text>
+
+  <!-- Wire from R to nRST Node & MCU -->
+  <line x1="248" y1="194" x2="432" y2="194" stroke="#4A78B8" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <circle cx="282" cy="194" r="3.8" fill="#4A78B8"/>
+  <circle cx="336" cy="194" r="3.8" fill="#4A78B8"/>
+  <circle cx="394" cy="194" r="3.8" fill="#4A78B8"/>
+  <text x="364" y="185" text-anchor="middle" class="label-blue" style="font-size:11px;">nRST 节点</text>
+
+  <!-- Fast-Discharge Diode D1 IN PARALLEL WITH R (y=146): Anode on RIGHT (nRST), Cathode on LEFT (VCC) -->
+  <line x1="144" y1="194" x2="144" y2="146" stroke="#D9534F" stroke-width="1.8"/>
+  <line x1="144" y1="146" x2="199" y2="146" stroke="#D9534F" stroke-width="1.8"/>
+  <!-- Cathode Bar (Left, x=199) -->
+  <line x1="199" y1="135" x2="199" y2="157" stroke="#A12F2B" stroke-width="2.6"/>
+  <!-- Triangle pointing LEFT (Tip at x=199, Base at x=223) -->
+  <polygon points="199,146 223,135 223,157" fill="#FCEAEA" stroke="#A12F2B" stroke-width="1.8"/>
+  <line x1="223" y1="146" x2="282" y2="146" stroke="#D9534F" stroke-width="1.8"/>
+  <line x1="282" y1="146" x2="282" y2="194" stroke="#D9534F" stroke-width="1.8"/>
+  <!-- Diode Annotations -->
+  <text x="213" y="131" text-anchor="middle" class="label-red" style="font-size:11px;">D1 (1N4148) 掉电快放</text>
+  <text x="174" y="160" text-anchor="middle" class="small-muted" style="font-size:10px;">阴极(K)</text>
+  <text x="252" y="160" text-anchor="middle" class="small-muted" style="font-size:10px;">阳极(A)</text>
+
+  <!-- MCU Block (Right side of Left Schematic) -->
+  <rect x="436" y="166" width="96" height="58" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="484" y="191" text-anchor="middle" class="label-blue">MCU</text>
+  <text x="484" y="209" text-anchor="middle" class="small">nRST (低有效)</text>
+
+  <!-- Capacitor C = 10 μF Branch (x=282 -> down) -->
+  <line x1="282" y1="194" x2="282" y2="246" stroke="#7B5FB5" stroke-width="2.0"/>
+  <line x1="266" y1="246" x2="298" y2="246" stroke="#7B5FB5" stroke-width="2.4"/>
+  <line x1="266" y1="254" x2="298" y2="254" stroke="#7B5FB5" stroke-width="2.4"/>
+  <line x1="282" y1="254" x2="282" y2="306" stroke="#7B5FB5" stroke-width="2.0"/>
+  <text x="214" y="248" text-anchor="middle" class="label-purple" style="font-size:11px;">C = 10 μF</text>
+  <text x="214" y="264" text-anchor="middle" class="small-muted" style="font-size:10px;">τ = R·C = 100 ms</text>
+  <text x="214" y="278" text-anchor="middle" class="small-muted" style="font-size:10px;">上电初始拉低</text>
+  <!-- GND Symbol under C -->
+  <line x1="268" y1="306" x2="296" y2="306" stroke="#5A6B84" stroke-width="2.0"/>
+  <line x1="273" y1="312" x2="291" y2="312" stroke="#5A6B84" stroke-width="1.6"/>
+  <line x1="278" y1="318" x2="286" y2="318" stroke="#5A6B84" stroke-width="1.4"/>
+  <text x="282" y="334" text-anchor="middle" class="small-muted" style="font-size:10px;">GND</text>
+
+  <!-- RESET Pushbutton Branch (x=394 -> down, DIRECT to GND!) -->
+  <line x1="394" y1="194" x2="394" y2="238" stroke="#5B9A4D" stroke-width="2.0"/>
+  <circle cx="394" cy="240" r="3.2" fill="#FFFFFF" stroke="#3F6F35" stroke-width="1.8"/>
+  <circle cx="394" cy="272" r="3.2" fill="#FFFFFF" stroke="#3F6F35" stroke-width="1.8"/>
+  <!-- Open Pushbutton Contact Bar -->
+  <line x1="380" y1="240" x2="380" y2="272" stroke="#3F6F35" stroke-width="2.2"/>
+  <line x1="366" y1="256" x2="380" y2="256" stroke="#3F6F35" stroke-width="2.0"/>
+  <line x1="394" y1="275" x2="394" y2="306" stroke="#5B9A4D" stroke-width="2.0"/>
+  <rect x="412" y="238" width="120" height="44" rx="8" ry="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="472" y="256" text-anchor="middle" class="label-green" style="font-size:11px;">RESET 按钮</text>
+  <text x="472" y="272" text-anchor="middle" class="small" style="font-size:10px;">直连 nRST 与 GND</text>
+  <!-- GND Symbol under Button -->
+  <line x1="380" y1="306" x2="408" y2="306" stroke="#5A6B84" stroke-width="2.0"/>
+  <line x1="385" y1="312" x2="403" y2="312" stroke="#5A6B84" stroke-width="1.6"/>
+  <line x1="390" y1="318" x2="398" y2="318" stroke="#5A6B84" stroke-width="1.4"/>
+  <text x="394" y="334" text-anchor="middle" class="small-muted" style="font-size:10px;">GND</text>
+
+  <!-- Left Panel Bottom Key Points -->
+  <rect x="40" y="356" width="506" height="54" rx="8" ry="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="54" y="376" font-size="11" class="label-green">工作机理核对：</text>
+  <text x="136" y="376" font-size="11" class="small">上电时 D1 反偏截止，C 经 R 充电延后释放（t ≈ 1.2τ ≈ 120 ms）；</text>
+  <text x="54" y="396" font-size="11" class="small">快速掉电时 VCC 跌落 → D1 正向导通将 C 电荷泄放回 VCC，防止二次上电复位时间不足。</text>
+
+  <!-- ==================== RIGHT PANEL: Supervisor IC / SBC ==================== -->
+  <rect x="580" y="72" width="456" height="350" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="596" y="86" width="320" height="24" rx="12" ry="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.2"/>
+  <text x="756" y="102" text-anchor="middle" class="label-purple">② 车规电压监控芯片 / SBC（量产方案）</text>
+
+  <!-- Schematic White Box (Right) -->
+  <rect x="596" y="120" width="424" height="226" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- VDD_SUP rail -->
+  <rect x="610" y="136" width="84" height="24" rx="6" ry="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+  <text x="652" y="152" text-anchor="middle" class="label-orange" style="font-size:11px;">VCC 监控</text>
+  <line x1="652" y1="160" x2="652" y2="180" stroke="#E07B39" stroke-width="2.0"/>
+
+  <!-- Supervisor IC / SBC Box -->
+  <rect x="610" y="180" width="146" height="92" rx="10" ry="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <text x="683" y="203" text-anchor="middle" class="label-purple">电压监控 IC / SBC</text>
+  <text x="683" y="221" text-anchor="middle" class="small">TPS3823 / TLF35584</text>
+  <line x1="624" y1="230" x2="742" y2="230" stroke="#7B5FB5" stroke-width="1.0" stroke-dasharray="3,2"/>
+  <text x="683" y="246" text-anchor="middle" class="small-muted" style="font-size:10.5px;">精准阈值 V_TH (±1~2%)</text>
+  <text x="683" y="262" text-anchor="middle" class="small-muted" style="font-size:10.5px;">精准脉宽 ≥ 200 ms + WDT</text>
+
+  <!-- Open-drain nRESET line to MCU -->
+  <line x1="756" y1="220" x2="914" y2="220" stroke="#4A78B8" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <text x="794" y="211" text-anchor="middle" class="pin" style="font-size:10px;">nRESET(OD)</text>
+  <circle cx="834" cy="220" r="3.8" fill="#4A78B8"/>
+  <circle cx="878" cy="220" r="3.8" fill="#4A78B8"/>
+
+  <!-- External Pull-up Rpu (10 kΩ) to VDD_MCU -->
+  <rect x="798" y="132" width="72" height="22" rx="6" ry="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.3"/>
+  <text x="834" y="147" text-anchor="middle" class="label-orange" style="font-size:10.5px;">VDD_MCU</text>
+  <line x1="834" y1="154" x2="834" y2="165" stroke="#E07B39" stroke-width="1.8"/>
+  <rect x="814" y="165" width="40" height="34" rx="4" ry="4" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+  <text x="834" y="186" text-anchor="middle" class="label-yellow" style="font-size:10px;">10 kΩ</text>
+  <line x1="834" y1="199" x2="834" y2="220" stroke="#4A78B8" stroke-width="1.8"/>
+
+  <!-- Small filter cap 100 nF to GND -->
+  <line x1="878" y1="220" x2="878" y2="262" stroke="#7B5FB5" stroke-width="1.8"/>
+  <line x1="864" y1="262" x2="892" y2="262" stroke="#7B5FB5" stroke-width="2.2"/>
+  <line x1="864" y1="269" x2="892" y2="269" stroke="#7B5FB5" stroke-width="2.2"/>
+  <line x1="878" y1="269" x2="878" y2="306" stroke="#7B5FB5" stroke-width="1.8"/>
+  <text x="932" y="270" text-anchor="middle" class="label-purple" style="font-size:10.5px;">100 nF 滤波</text>
+  <text x="932" y="284" text-anchor="middle" class="small-muted" style="font-size:9.5px;">不宜过大(防拖慢调试)</text>
+  <!-- GND Symbol under 100 nF -->
+  <line x1="864" y1="306" x2="892" y2="306" stroke="#5A6B84" stroke-width="2.0"/>
+  <line x1="869" y1="312" x2="887" y2="312" stroke="#5A6B84" stroke-width="1.6"/>
+  <line x1="874" y1="318" x2="882" y2="318" stroke="#5A6B84" stroke-width="1.4"/>
+  <text x="878" y="334" text-anchor="middle" class="small-muted" style="font-size:10px;">GND</text>
+
+  <!-- Wired-AND Debug Probe Tap -->
+  <line x1="834" y1="220" x2="834" y2="294" stroke="#5B9A4D" stroke-width="1.6" stroke-dasharray="4,3"/>
+  <rect x="610" y="294" width="236" height="36" rx="8" ry="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="728" y="311" text-anchor="middle" class="label-green" style="font-size:11px;">JTAG / SWD 调试器 nRST（开漏线与）</text>
+  <text x="728" y="324" text-anchor="middle" class="small-muted" style="font-size:9.5px;">所有复位源均须开漏输出，严禁推挽对推挽</text>
+
+  <!-- MCU Block (Right) -->
+  <rect x="918" y="191" width="90" height="58" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="963" y="216" text-anchor="middle" class="label-blue">MCU</text>
+  <text x="963" y="234" text-anchor="middle" class="small">nRST (低有效)</text>
+
+  <!-- Right Panel Bottom Key Points -->
+  <rect x="596" y="356" width="424" height="54" rx="8" ry="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
+  <text x="610" y="376" font-size="11" class="label-yellow">为何车规量产必选监控芯片：</text>
+  <text x="610" y="396" font-size="10.5" class="small">RC 无法检测缓降（Brown-out）；监控芯片跌破阈值即复位且支持电平转换。</text>
+
+  <!-- ==================== BOTTOM SUMMARY BAR ==================== -->
+  <rect x="24" y="438" width="1012" height="52" rx="10" ry="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.3"/>
+  <text x="530" y="460" text-anchor="middle" class="label-red">常见原理图错画警示：绝不可把放电二极管反接串联在 RESET 按钮支路上（否则按钮根本无法拉低 nRST 且掉电不导通）</text>
+  <text x="530" y="478" text-anchor="middle" class="small">正确拓扑：D1 跨接在 R 两端（阳极接 nRST、阴极接 VCC），RESET 按钮直接跨接在 nRST 与 GND 之间；车规量产以 SBC/POR 芯片为主，RC 仅作辅助滤波</text>
+</svg>

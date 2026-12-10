@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="840" viewBox="0 0 1440 840" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444444"/></marker></defs>
+<rect x="0" y="0" width="1440" height="840" fill="#FFFFFF"/>
+<text x="576" y="32" text-anchor="middle" font-size="23.0" fill="#1F3A5F" font-weight="bold">被动唤醒完整链</text>
+<text x="576" y="62" text-anchor="middle" font-size="17.3" fill="#666666">硬件唤醒 → 事件检查 → NM / PNC 验证 → 通信恢复；验证失败则停止唤醒源</text>
+<rect x="9" y="112" width="340" height="448" rx="6" fill="#F2F2F2" stroke="#999999" stroke-width="1.4"/>
+<text x="179" y="252" text-anchor="middle" font-size="17.3" fill="#4D4D4D" font-weight="bold">阶段 1：硬件与事件检查</text>
+<text x="179" y="276" text-anchor="middle" font-size="15.4" fill="#4D4D4D">1. 总线活动或 PN 帧匹配</text>
+<text x="179" y="297" text-anchor="middle" font-size="15.4" fill="#4D4D4D">2. 收发器检测唤醒并拉高 INH</text>
+<text x="179" y="319" text-anchor="middle" font-size="15.4" fill="#4D4D4D">3. EcuM_CheckWakeup</text>
+<text x="179" y="340" text-anchor="middle" font-size="15.4" fill="#4D4D4D">4. CanIf_CheckWakeup</text>
+<text x="179" y="362" text-anchor="middle" font-size="15.4" fill="#4D4D4D">5. CanTrcv 上报 Wakeup</text>
+<text x="179" y="384" text-anchor="middle" font-size="15.4" fill="#4D4D4D">6. EcuM_SetWakeupEvent</text>
+<text x="179" y="405" text-anchor="middle" font-size="15.4" fill="#4D4D4D">7. 状态进入 WAKEUP_VALIDATION</text>
+<text x="179" y="427" text-anchor="middle" font-size="15.4" fill="#4D4D4D">8. BswM 收到 PENDING</text>
+<rect x="369" y="112" width="340" height="448" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="539" y="231" text-anchor="middle" font-size="17.3" fill="#2F4B6E" font-weight="bold">阶段 2：启动唤醒源</text>
+<text x="539" y="254" text-anchor="middle" font-size="15.4" fill="#2F4B6E">9. EcuM_StartWakeupSources</text>
+<text x="539" y="276" text-anchor="middle" font-size="15.4" fill="#2F4B6E">10. CanIf_SetTrcvMode(NORMAL)</text>
+<text x="539" y="297" text-anchor="middle" font-size="15.4" fill="#2F4B6E">11. Controller：STOPPED</text>
+<text x="539" y="319" text-anchor="middle" font-size="15.4" fill="#2F4B6E">12. Controller：STARTED</text>
+<text x="539" y="340" text-anchor="middle" font-size="15.4" fill="#2F4B6E"></text>
+<text x="539" y="362" text-anchor="middle" font-size="15.4" fill="#2F4B6E">StartWakeupSources</text>
+<text x="539" y="384" text-anchor="middle" font-size="15.4" fill="#2F4B6E">只执行一次</text>
+<text x="539" y="405" text-anchor="middle" font-size="15.4" fill="#2F4B6E"></text>
+<text x="539" y="427" text-anchor="middle" font-size="15.4" fill="#2F4B6E">随后每个 MainFunction</text>
+<text x="539" y="448" text-anchor="middle" font-size="15.4" fill="#2F4B6E">重复 CheckValidation</text>
+<rect x="729" y="112" width="340" height="448" rx="6" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+<text x="899" y="242" text-anchor="middle" font-size="17.3" fill="#8A6100" font-weight="bold">阶段 3：有效性验证</text>
+<text x="899" y="265" text-anchor="middle" font-size="15.4" fill="#8A6100">13. 接收 NM / PNC 报文</text>
+<text x="899" y="286" text-anchor="middle" font-size="15.4" fill="#8A6100">14. CanIf_HlIndication</text>
+<text x="899" y="308" text-anchor="middle" font-size="15.4" fill="#8A6100">判定是否 NM PDU</text>
+<text x="899" y="330" text-anchor="middle" font-size="15.4" fill="#8A6100">15. 置 WUVALIDATION_DETECTED</text>
+<text x="899" y="351" text-anchor="middle" font-size="15.4" fill="#8A6100">16. EcuM_CheckValidation</text>
+<text x="899" y="373" text-anchor="middle" font-size="15.4" fill="#8A6100">→ CanIf_CheckValidation_PNC</text>
+<text x="899" y="394" text-anchor="middle" font-size="15.4" fill="#8A6100"></text>
+<text x="899" y="416" text-anchor="middle" font-size="15.4" fill="#8A6100">通过：ValidateWakeupEvent</text>
+<text x="899" y="438" text-anchor="middle" font-size="15.4" fill="#8A6100">失败：事件 EXPIRED</text>
+<rect x="1089" y="112" width="340" height="448" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="1259" y="252" text-anchor="middle" font-size="17.3" fill="#3F6F35" font-weight="bold">阶段 4：恢复通信</text>
+<text x="1259" y="276" text-anchor="middle" font-size="15.4" fill="#3F6F35">17. BswM 收到 VALIDATED</text>
+<text x="1259" y="297" text-anchor="middle" font-size="15.4" fill="#3F6F35">18. ComM_EcuM_WakeUpIndication</text>
+<text x="1259" y="319" text-anchor="middle" font-size="15.4" fill="#3F6F35">19. CanNm PassiveStartUp / RMS</text>
+<text x="1259" y="340" text-anchor="middle" font-size="15.4" fill="#3F6F35">20. CanSM 恢复 FULL_COM</text>
+<text x="1259" y="362" text-anchor="middle" font-size="15.4" fill="#3F6F35">21. BswM WakeupToRun</text>
+<text x="1259" y="384" text-anchor="middle" font-size="15.4" fill="#3F6F35">22. EcuM 回到 RUN</text>
+<text x="1259" y="405" text-anchor="middle" font-size="15.4" fill="#3F6F35"></text>
+<text x="1259" y="427" text-anchor="middle" font-size="15.4" fill="#3F6F35">应用报文与 NM 恢复收发</text>
+<line x1="349" y1="336" x2="369" y2="336" fill="none" stroke="#444444" stroke-width="2.8" marker-end="url(#arrow)"/>
+<line x1="709" y1="336" x2="729" y2="336" fill="none" stroke="#444444" stroke-width="2.8" marker-end="url(#arrow)"/>
+<line x1="1069" y1="336" x2="1089" y2="336" fill="none" stroke="#444444" stroke-width="2.8" marker-end="url(#arrow)"/>
+<polyline points="774,560 774,600 376,600 376,651" fill="none" stroke="#A12F2B" stroke-width="2.6" stroke-dasharray="7,4" marker-end="url(#arrow)"/>
+<text x="758" y="594" text-anchor="end" font-size="14.4" fill="#A12F2B" font-weight="bold">失败</text>
+<line x1="1024" y1="560" x2="1024" y2="651" fill="none" stroke="#3F6F35" stroke-width="2.6" marker-end="url(#arrow)"/>
+<text x="1040" y="598" text-anchor="start" font-size="14.4" fill="#3F6F35" font-weight="bold">通过</text>
+<rect x="80" y="652" width="592" height="120" rx="6" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.4"/>
+<text x="376" y="693" text-anchor="middle" font-size="17.3" fill="#A12F2B" font-weight="bold">验证失败 / 超时</text>
+<text x="376" y="716" text-anchor="middle" font-size="15.4" fill="#A12F2B">EcuM_StopWakeupSources → Controller STOPPED / SLEEP</text>
+<text x="376" y="738" text-anchor="middle" font-size="15.4" fill="#A12F2B">收发器切 STANDBY；按 OFF / RESET 目标结束本次唤醒</text>
+<rect x="768" y="652" width="592" height="120" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="1064" y="682" text-anchor="middle" font-size="17.3" fill="#3F6F35" font-weight="bold">验证通过</text>
+<text x="1064" y="706" text-anchor="middle" font-size="15.4" fill="#3F6F35">EcuM_ValidateWakeupEvent → ComM 唤醒网络</text>
+<text x="1064" y="727" text-anchor="middle" font-size="15.4" fill="#3F6F35">EcuM ModuleState 回到 RUN</text>
+<text x="1064" y="749" text-anchor="middle" font-size="15.4" fill="#3F6F35">CanIf Controller 进入 STARTED</text>
+</svg>

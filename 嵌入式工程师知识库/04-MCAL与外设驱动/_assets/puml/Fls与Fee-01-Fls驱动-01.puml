@@ -1,0 +1,18 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title Fls 模块状态与作业结果（AUTOSAR SWS_Fls 全异步作业生命周期）
+
+state "MEMIF_UNINIT\n(上电未初始化)" as UNINIT <<red>>
+state "MEMIF_IDLE\n(空闲，可受理工单)" as IDLE <<green>>
+state "MEMIF_BUSY\n(硬件执行擦/写/读/校验)" as BUSY <<orange>>
+
+[*] --> UNINIT
+UNINIT --> IDLE : Fls_Init()\n(载入扇区表/配置寄存器)
+IDLE -down-> BUSY : Fls_Erase / Write / Read\nCompare / BlankCheck（均异步）
+BUSY -up-> IDLE : 完成 → JobEndNotification → JOB_OK\n失败/不一致 → JobErrorNotification\nFls_Cancel() → JOB_CANCELED
+
+note bottom of BUSY
+  推进方式二选一：中断驱动（硬件中断调通知）或 轮询驱动（Fls_MainFunction 周期推进）。
+  注：Read / Compare / BlankCheck 在 AUTOSAR 标准中同样是异步作业（返回 E_OK 仅代表受理）。
+end note
+@enduml

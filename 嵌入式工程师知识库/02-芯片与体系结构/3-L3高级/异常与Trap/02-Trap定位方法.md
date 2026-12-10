@@ -18,35 +18,7 @@
 
 ### 定位工作流全景
 
-```plantuml
-@startuml
-title trap 定位工作流（TC377）
-skinparam defaultFontName "Microsoft YaHei"
-start
-:trap 入口保存现场\n（Upper Context 已入 CSA）;
-partition "取三元组" {
-  :读 D15 → TIN;
-  :确定 Trap Class（入口向量即 Class）;
-  :从上下文取出错 PC;
-}
-partition "反查源码" {
-  :PC → map 文件定位符号;
-  :addr2line / elf 工具 → 源码行;
-}
-partition "回溯调用栈" {
-  :沿 PCXI 遍历 CSA 链\n（TRACE32 stack unwind）;
-  :得到调用链 → 圈定嫌疑代码;
-}
-if (触发源明显?) then (是)
-  :按根因清单归因 → 修复;
-else (否)
-  :检查栈边界 / 保护区域 / 外设时钟状态;
-  :加栈检测与 MPU 保护后复现;
-endif
-:回归验证 + 把根因写进复盘;
-stop
-@enduml
-```
+![trap 定位工作流](../../_assets/svg/异常与Trap-02-Trap定位方法-01.svg)
 
 ### 现场从哪来：CSA 链
 

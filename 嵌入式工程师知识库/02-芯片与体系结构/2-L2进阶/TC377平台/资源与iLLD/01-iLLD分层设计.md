@@ -1,6 +1,6 @@
 # iLLD 分层设计
 
-> 一句话：iLLD（Infineon Low Level Drivers，英飞凌底层驱动库，随 AURIX Development Studio 交付）自下而上分"寄存器层 → 驱动层 → 服务层"，用"Config 结构体填参 → init 生成句柄 → 拿句柄调操作"的句柄式风格，是 TC377 上写裸驱/CDD 的第一选择。
+> 一句话定位：iLLD（Infineon Low Level Drivers，英飞凌底层驱动库，随 AURIX Development Studio 交付）自下而上分"寄存器层 → 驱动层 → 服务层"，用"Config 结构体填参 → init 生成句柄 → 拿句柄调操作"的句柄式风格，是 TC377 上写裸驱/CDD 的第一选择。
 > 等级：L2 ｜ 前置：[01-从零认识一颗MCU](../../../00-入门导读/01-从零认识一颗MCU.md)
 
 ## 原理
@@ -13,32 +13,7 @@
 | 驱动层 | 每个外设一个驱动模块：Config/句柄结构体、init 系列、操作系列 | `IfxGtm_Tom_Pwm`、`IfxAsclin_Asc`、`IfxEvadc_Adc` 等 |
 | 服务层 | 跨外设的通用服务：标准接口（管道/定时器）、中断挂接、引脚服务、系统定时 | `IfxStdIf`、`IfxSrc`、`IfxPort`、`IfxStm` 等 |
 
-```plantuml
-@startuml
-title iLLD 分层与一次调用的落点
-skinparam defaultFontName "Microsoft YaHei"
-package "应用 / CDD" {
-  [业务代码]
-}
-package "服务层" {
-  [IfxStdIf 标准接口]
-  [IfxSrc 中断挂接]
-  [IfxPort 引脚服务]
-}
-package "驱动层（每外设一模块）" {
-  [IfxGtm_Tom_Pwm]
-  [IfxAsclin_Asc]
-  [IfxEvadc_Adc ...]
-}
-package "寄存器层" {
-  [Ifx*_regdef.h / Ifx*.h\nSFR 结构体 + 内联访问]
-}
-[业务代码] --> [IfxGtm_Tom_Pwm] : Config 填参 / 句柄操作
-[IfxGtm_Tom_Pwm] --> [Ifx*_regdef.h / Ifx*.h\nSFR 结构体 + 内联访问] : 读/写 SFR
-[IfxGtm_Tom_Pwm] ..> [IfxSrc 中断挂接] : 事件→CPU 服务请求
-[业务代码] ..> [IfxPort 引脚服务] : 复用/驱动强度
-@enduml
-```
+![iLLD 分层与一次调用的落点](../../../_assets/svg/TC377平台-资源与iLLD-01-iLLD分层设计-01.svg)
 
 分层的好处：驱动层封装"结构体+流程"（初始化次序、影子更新等容易错的细节），寄存器层保留"想戳就能戳"的直通能力——做 CDD 时两层配合用。
 

@@ -9,7 +9,7 @@
 - **本篇解决**：拿到一条 trap 记录，怎么从 Class/TIN 反推根因方向？哪些代码行为对应哪个 Class？
 - **赶时间记住 3 条**：
   1. 定位第一现场 = Class（哪类错）+ TIN（类内哪种，在 D15 里）+ 出错 PC（map 反查源码行）；
-  2. 高频对应：野指针函数调用→Class 4、非对齐/野地址访问→Class 3、栈溢出/CSA 耗尽→Class 5；
+  2. 高频对应：野指针函数调用→Class 2（非法指令）或 Class 4（总线/取指错误）、非对齐访问→Class 2（指令错误）、总线/野地址访存→Class 4（系统总线错误）、栈溢出/CSA 耗尽→Class 3（上下文管理）；
   3. Class 6 系统调用是 OS 正常机制，日志里出现不是故障——别当 bug 查。
 
 trap 入口汇编（BTV 寻址、上下文保存代码级细节）见 [TriCore汇编/04-trap入口代码](../../../01-编程语言/2-L2进阶/汇编基础/TriCore汇编/04-trap入口代码.md)；trap 与中断在架构层面的关系见 [../TriCore架构/03-Trap与中断机制](../TriCore架构/03-Trap与中断机制.md)。本篇聚焦**分类体系与触发源**。
@@ -22,34 +22,20 @@ trap 入口汇编（BTV 寻址、上下文保存代码级细节）见 [TriCore�
 - **TIN（Trap Identification Number，Trap 识别号）**：同类内的细分编号，**trap 进入时由硬件放在 D15 传给处理函数**——所以 trap handler 第一件事往往就是读 D15。
 - trap 入口与中断一样自动保存 Upper Context（PCXI 链入 CSA），因此**出错现场 PC 就保存在 CSA 链上的栈帧里**，这是事后回溯的依据（CSA 机制见 [../TriCore架构/02-CSA上下文机制](../TriCore架构/02-CSA上下文机制.md)）。
 
-```plantuml
-@startuml
-title trap 两级分发：Class 决定向量，TIN 决定细节
-skinparam defaultFontName "Microsoft YaHei"
-start
-:出错指令触发 trap;
-:硬件保存 Upper Context（PCXI → CSA）;
-:按 Trap Class 查 BTV 表取向量;
-:跳转对应 trap 入口（OS 注册的处理函数）;
-:处理函数读 D15 得到 TIN;
-:读取现场（出错 PC / 访问地址 / PSW）;
-:记录 → 上报 → 复位或自恢复;
-stop
-@enduml
-```
+![trap 两级分发：Class 决定向量，TIN 决定细节](../../_assets/svg/异常与Trap-01-TC377-Trap分类与TIN-01.svg)
 
-### Class 0~7 全景
+### Class 0~7 全景（TriCore TC1.6.2P 官方分类）
 
 | Class | 名称 | 典型触发场景（高频源举例） |
 |---|---|---|
-| 0 | 内存保护（Memory Protection） | MPU/MPR 命中保护区域：取指/数据访问越权，访问未分配给本核的区 |
-| 1 | 浮点（FPU 相关） | 浮点指令的非法操作/异常组合（如除零类、非法模式），细节以 UM 为准 |
-| 2 | 内部保护错误（Internal Protection Error） | 非法寄存器/状态操作、PSW 非法组合等处理器内部一致性检查 |
-| 3 | 寻址与数据错误（Data/Address Error） | **非对齐访问**、数据总线错误、访问不存在的地址（野指针读写） |
-| 4 | 非法操作（Illegal Operation） | **野指针函数调用跳到垃圾指令→非法操作码**、未定义指令 |
-| 5 | 上下文错误（Context Error） | **栈溢出（上下文栈越界）**、CSA 耗尽、调用深度超限 |
-| 6 | 系统调用（System Call） | 执行 SYSCALL——正常机制，OS 用它做系统服务入口，不是故障 |
-| 7 | NMI（不可屏蔽中断） | 硬件级严重错误（如 ECC 双位错等，经 SMU/硬件上报），细节以 UM 为准 |
+| 0 | MMU | 虚拟地址转换异常（TC377 无 MMU，通常不使用） |
+| 1 | 内部保护（Internal Protection） | **MPU 读写/取指越权**、特权级违例（非特权态写保护寄存器）、全局寄存器写保护 |
+| 2 | 指令错误（Instruction Errors） | 非法操作码（如野指针跳进非指令区）、**数据地址非对齐访问（TIN 4 `ALN`）**、非法操作数、无效本地内存地址 |
+| 3 | 上下文管理（Context Management） | **CSA 链耗尽（TIN 1 `FCD`）**、CSA 下溢（`FCU`）、**调用深度超限（`CDO`）**、嵌套/链表错误 |
+| 4 | 系统总线与外设错误（System Bus & Peripheral Errors） | **野地址访存/关钟访问外设导致的总线错误（DSE/DAE）**、取指总线错误（PSE）、内存完整性/ECC 错误（PIE/DIE） |
+| 5 | 断言陷阱（Assertion Traps） | 算术溢出断言指令 `TRAPV` / `TRAPSV`（TIN 1 `OVF` / TIN 2 `SOVF`） |
+| 6 | 系统调用（System Call） | 执行 `SYSCALL const9`——正常机制，OS 用它做系统服务入口，不是故障 |
+| 7 | NMI（不可屏蔽中断） | 硬件级严重错误（如 SMU 安全报警、不可纠正 ECC 错、锁步失配等），细节以 UM 为准 |
 
 > **纪律**：上表用于建立索引直觉；**每类的确切名称、TIN 取值与触发条件一律以 UM 的 Trap Classification 表为准**，写 trap handler 时按 UM 逐项核对。
 
@@ -74,14 +60,13 @@ stop
 
 | 代码行为 | 预期 Class | 下一步动作 |
 |---|---|---|
-| 通过未初始化函数指针调用 | 4（非法操作） | 反查指针来源 |
-| 结构体指针越界读写 | 3（寻址/数据错误） | 核对出错地址与合法区 |
-| 大局部数组 + 深递归 | 5（上下文错误） | 栈水位标定 |
-| memcpy 目的地址算错 | 3 | 检查长度与目的指针 |
-| 关外设时钟后读寄存器 | 3 或挂死超时 | 核对时钟门控 |
-| MPU 区误配/越权访问共享区 | 0 | 核对保护区域配置 |
-| 浮点库与硬件 FPU 模式不匹配 | 1 | 核对编译浮点选项 |
-| 误把数据地址当函数调用 | 4 | 检查函数指针初始化 |
+| 通过未初始化函数指针调用 | 2（非法指令）或 4（取指总线错） | 反查指针来源 |
+| 结构体指针越界/野地址读写 | 4（系统总线错误） | 核对出错地址与合法区 |
+| 大局部数组 + 深递归 | 3（上下文管理 FCD/CDO） | 栈水位与 CSA 池标定 |
+| memcpy 目的地址算错 | 4（总线错）或 1（MPU 保护） | 检查长度与目的指针 |
+| 关外设时钟后读寄存器 | 4（总线/外设错误）或挂死 | 核对时钟门控 |
+| MPU 区误配/越权访问共享区 | 1（内部保护） | 核对 `DPRx`/`CPRx` 保护配置 |
+| 误把数据地址当函数调用 | 2（非法操作码）或 4 | 检查函数指针初始化 |
 
 ## 寄存器与位表
 
@@ -106,7 +91,7 @@ AUTOSAR OS 侧：trap 入口通常由 OS 提供（把三元组转交 hook，如 
 | 细分编号 | TIN（经 D15 传递） | CFSR 分组位域（MMFSR/BFSR/UFSR） |
 | 出错现场保存 | 自动存 Upper Context 到 CSA | 自动压栈 R0-R3/R12/LR/PC/xPSR |
 | 出错地址线索 | 现场寄存器（依触发类型） | MMFAR/BFAR 错误地址寄存器 |
-| 典型"非法跳转" | Class 4 非法操作 | UsageFault：未定义指令 |
+| 典型"非法跳转" | Class 2 非法操作码（或 Class 4 取指总线错） | UsageFault：未定义指令 |
 | 严重错误升级 | NMI（Class 7） | HardFault / LOCKUP |
 
 ## 代码/实操
@@ -134,18 +119,18 @@ AUTOSAR OS 侧：trap 入口通常由 OS 提供（把三元组转交 hook，如 
 - **误以为 trap 一定复位**：trap 是否复位取决于 OS/应用策略，不处理或处理不当才会升级成不可控行为。
 - **把 trap 入口当调试器断点重烧**：反复复位复现会覆盖 NoInit 记录，留存第一现场要一次到位。
 - **trap 日志无上下文**：只存三元组不存任务号/时间戳，多任务环境里无法对齐"当时在跑谁"——记录结构里加任务上下文。
-- **Class 0 保护 trap 反而当好事被修掉**：MPU 检出的越界写是"帮手"，先修根因再谈放宽保护配置。
+- **Class 1 保护 trap 反而当好事被修掉**：MPU 检出的越界写是"帮手"，先修根因再谈放宽保护配置。
 
 ## 面试高频题
 
 1. **Trap 的 Class 和 TIN 分别是什么关系？**
    答：Class 决定向量分发（BTV 表索引），TIN 是类内细分编号，由硬件经 D15 传给 trap 处理函数。
 2. **野指针函数调用（跳到垃圾地址）通常进哪个 Class？**
-   答：跳过去执行到的不是合法指令 → 典型归入非法操作类（Class 4）；具体 TIN 以 UM 为准。
-3. **栈溢出对应哪个 Class？**
-   答：上下文错误类（Class 5）：上下文栈越界/CSA 相关错误，同类的还有调用深度超限。
+   答：跳到合法区间却译出非法操作码进入 **Class 2（指令错误）**，跳到未映射/总线错误地址则进入 **Class 4（系统总线与外设错误）**；具体 TIN 以 UM 为准。
+3. **CSA 耗尽 / 调用深度超限对应哪个 Class？**
+   答：上下文管理类（**Class 3** `Context Management`）：包含 CSA 空闲链耗尽 `FCD`、下溢 `FCU` 与调用深度超限 `CDO` 等（注：A10 软件栈写穿需配合 Class 1 MPU 保护或软件水位检查拦截）。
 4. **非对齐访问呢？**
-   答：寻址与数据错误类（Class 3），TriCore 对非对齐的 load/store 有严格约束，违规即 trap。
+   答：指令错误类（**Class 2** `Instruction Errors`，TIN 4 `ALN`），TriCore 对非对齐的 load/store 有严格约束，违规即 trap。
 5. **trap handler 第一步做什么？**
    答：保存现场后立即读 D15 取 TIN，再取出错 PC，形成"Class+TIN+PC"三元组记录。
 6. **trap 和中断的现场有什么本质不同？**
@@ -159,4 +144,4 @@ AUTOSAR OS 侧：trap 入口通常由 OS 提供（把三元组转交 hook，如 
 - 架构层机制：[../TriCore架构/03-Trap与中断机制](../TriCore架构/03-Trap与中断机制.md)、CSA 回溯基础：[../TriCore架构/02-CSA上下文机制](../TriCore架构/02-CSA上下文机制.md)
 - 定位工作流与实操命令：[02-Trap定位方法](02-Trap定位方法.md)
 - Cortex-M 侧对照：[03-HardFault定位](03-HardFault定位.md)
-- 工程深入场景：量产车偶发复位，售后取回的 ECU 里唯一线索是 NoInit 区的 trap 三元组——按本篇"高频根因 → 预期 Class"速查表把 Class 4/TIN 对到野指针函数调用、再拿 faultPC 对 map 反查出是某回调表越界；没有这套分类索引，"偶发"问题就只能靠运气归因。
+- 工程深入场景：量产车偶发复位，售后取回的 ECU 里唯一线索是 NoInit 区的 trap 三元组——按本篇"高频根因 → 预期 Class"速查表把 Class 2/TIN 对到野指针函数调用、再拿 faultPC 对 map 反查出是某回调表越界；没有这套分类索引，"偶发"问题就只能靠运气归因。

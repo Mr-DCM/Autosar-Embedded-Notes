@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1095" height="560" viewBox="0 0 1095 560">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#5A6B84"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1095" height="560" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="548" y="34" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="18" font-weight="bold" fill="#1F3A5F">Tessy 白盒单元测试与覆盖率门禁流程</text>
+
+  <!-- Row 0: Entry & Decision -->
+  <rect x="30" y="58" width="380" height="62" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="220" y="83" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#2F4B6E">需求输入：安全相关模块</text>
+  <text x="220" y="104" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#2F4B6E">要求 MC/DC 覆盖率证明 · static 函数不可改码直测</text>
+
+  <!-- Decision Diamond: 选 Tessy？ -->
+  <polygon points="525,57 605,89 525,121 445,89" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="525" y="94" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#8A6100">选 Tessy？</text>
+
+  <!-- Arrow Entry -> Diamond -->
+  <line x1="410" y1="89" x2="443" y2="89" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+
+  <!-- Right Branch: 开源够用 -> Unity / CppUTest -->
+  <line x1="605" y1="89" x2="718" y2="89" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <text x="660" y="81" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#3D4E66">开源够用</text>
+
+  <rect x="720" y="58" width="250" height="62" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <text x="845" y="83" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#5B3E96">Unity / CppUTest</text>
+  <text x="845" y="104" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#5B3E96">轻量开源框架（见 01 / 02 篇）</text>
+
+  <!-- Tessy Pipeline Container -->
+  <rect x="30" y="162" width="940" height="372" rx="12" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.5"/>
+  <rect x="760" y="172" width="192" height="26" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="856" y="190" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" font-weight="bold" fill="#1F3A5F">Tessy 白盒测试流水线</text>
+
+  <!-- Arrow Diamond -> Tessy Step 1 (100% clear of header badge!) -->
+  <path d="M 525,121 L 525,144 L 146,144 L 146,212" fill="none" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <text x="542" y="138" text-anchor="start" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#3D4E66">是</text>
+
+  <!-- Row 1 inside Container: Steps 1 -> 2 -> 3 -> 4 (y=214..282) -->
+  <rect x="48" y="214" width="196" height="68" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="146" y="241" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#2F4B6E">① 导入 C 源码 + 头文件</text>
+  <text x="146" y="263" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#2F4B6E">解析函数依赖图</text>
+
+  <line x1="244" y1="248" x2="274" y2="248" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+
+  <rect x="276" y="214" width="202" height="68" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="377" y="241" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#2F4B6E">② 自动生成接口层</text>
+  <text x="377" y="263" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#2F4B6E">直测 static 无需改码</text>
+
+  <line x1="478" y1="248" x2="508" y2="248" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+
+  <rect x="510" y="214" width="202" height="68" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="611" y="241" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#B3541E">③ 分类树 (CTE) 设计用例</text>
+  <text x="611" y="263" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#B3541E">输入域划分类与边界组合</text>
+
+  <line x1="712" y1="248" x2="742" y2="248" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+
+  <rect x="744" y="214" width="208" height="68" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="848" y="241" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#B3541E">④ Stub 配置</text>
+  <text x="848" y="263" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#B3541E">自动桩替换依赖 / 寄存器宏</text>
+
+  <!-- Clean orthogonal step-down from Step 4 to Step 5 -->
+  <path d="M 848,282 L 848,308 L 154,308 L 154,338" fill="none" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+
+  <!-- Row 2 inside Container: Step 5 -> Coverage Diamond -> Step 6 -> Step 7 -->
+  <rect x="48" y="340" width="212" height="68" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="154" y="367" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#2F4B6E">⑤ 执行 → 覆盖率报告</text>
+  <text x="154" y="389" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#2F4B6E">C0 / C1 / MC/DC 逐函数统计</text>
+
+  <line x1="260" y1="374" x2="296" y2="374" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+
+  <!-- Decision Diamond: 覆盖达标？ -->
+  <polygon points="376,340 454,374 376,408 298,374" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="376" y="379" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#8A6100">覆盖达标？</text>
+
+  <!-- Unmet loop: 未达标 -> 用例补齐 -> back to Step 5 -->
+  <line x1="376" y1="408" x2="376" y2="444" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <text x="386" y="431" text-anchor="start" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#A12F2B">未达标</text>
+
+  <rect x="216" y="446" width="320" height="64" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.6"/>
+  <text x="376" y="472" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#A12F2B">用例补齐 / 标注豁免原因</text>
+  <text x="376" y="494" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#A12F2B">不可达 / 防御性分支标注 · 缺失用例补充</text>
+
+  <path d="M 216,478 L 154,478 L 154,410" fill="none" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <text x="146" y="454" text-anchor="end" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#3D4E66">重跑回归</text>
+
+  <!-- Met: 达标 -> Step 6 -> Step 7 -->
+  <line x1="454" y1="374" x2="508" y2="374" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <text x="481" y="365" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#3F6F35">达标</text>
+
+  <rect x="510" y="340" width="202" height="68" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="611" y="367" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#2F4B6E">⑥ tessycmd.exe 导出</text>
+  <text x="611" y="389" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#2F4B6E">接 Jenkins / make 回归</text>
+
+  <line x1="712" y1="374" x2="742" y2="374" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+
+  <!-- Final Node: 结果入基线 -->
+  <rect x="744" y="340" width="208" height="68" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.8"/>
+  <text x="848" y="367" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#3F6F35">⑦ 结果入基线</text>
+  <text x="848" y="389" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#3F6F35">覆盖率门槛进 CI 门禁</text>
+
+  <!-- Clean right-channel merge from Unity/CppUTest into Step 7 -->
+  <path d="M 970,89 L 1014,89 L 1014,374 L 954,374" fill="none" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <text x="1024" y="232" text-anchor="start" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" font-weight="bold" fill="#5B3E96">统一入 CI</text>
+</svg>

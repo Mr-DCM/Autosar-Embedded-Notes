@@ -1,0 +1,19 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title Fee 追加写与磨损均衡（垃圾回收）直觉
+
+start
+:上层请求更新 BlockX; <<blue>>
+if (活跃页剩余空间\n够放 块头+数据 ?) then (够)
+  :在活跃页尾部追加写新副本\n(块头 VALID + 数据); <<green>>
+  :把旧副本块头状态位改 INVALID\n(只动几个字节，1→0，不用擦); <<orange>>
+else (页满)
+  :触发垃圾回收 (GC); <<yellow>>
+  :挑擦写计数最低的健康页\n(磨损均衡的核心一步); <<purple>>
+  :Fls_Erase 擦净该页（+1 次擦计数）; <<orange>>
+  :把活跃页里仍 VALID 的块\n搬家写入新页; <<green>>
+  :切换活跃页，旧页标记待擦; <<orange>>
+endif
+:作业完成，逐层上报 NvM; <<blue>>
+stop
+@enduml

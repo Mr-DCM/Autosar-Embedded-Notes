@@ -30,24 +30,7 @@
 
 读取用 `Adc_GetStreamLastPointer` 定位"最新写到哪"，据此取**完整窗口**。循环模式下丢旧保新是特性不是 bug——但要按"最坏消费延迟×采样率≤N"设计深度，否则读两口的功夫最新也被人覆盖。
 
-```plantuml
-@startuml
-title 流式组（循环模式）读写协作时序
-skinparam defaultFontName "Microsoft YaHei"
-participant "触发链\n(BCTU/EVADC)" as TRG
-participant "流式缓冲\n(深度N,环形)" as BUF
-participant "组通知" as IRQ
-participant "消费任务" as APP
-loop 每次触发
-  TRG -> BUF : 一批结果写入(写指针++)
-end
-BUF -> IRQ : 达到配置的批间通知点(组完成事件)
-IRQ -> APP : 通知：可消费
-APP -> APP : Adc_GetStreamLastPointer\n定位最新完整窗口
-APP -> BUF : 读走窗口数据
-note over APP, BUF : 读旧窗口可能被覆盖(环形特性)：\n按事件读+深度按最坏延迟设计
-@enduml
-```
+![流式组（循环模式）读写协作时序](../../_assets/svg/Adc-04-MCAL配置要点-01.svg)
 
 ### 电压换算：两步走，别一步跳
 
@@ -106,12 +89,17 @@ void Task_AdcConsume(void)
 {
     if (NewBatch != 0u)
     {
-        Adc_StreamNumSampleType last;
+        Adc_ValueGroupType *pLastSample = NULL_PTR;
+        Adc_StreamNumSampleType numSamples;
         NewBatch = 0u;
-        (void)Adc_GetStreamLastPointer(AdcConf_AdcGroup_Stream, &last);  /* 定位最新批 */
-        /* 两步换算：比例 → 电压（常量集中于 Adc_Calc 模块） */
-        uint32 mv = Adc_Calc_RawToMillivolt(StreamBuf[(last * CH_NUM) + 0u]);
-        TempMonitor_Update(mv);
+        /* SWS_Adc §8.3.10：返回每通道有效样本数，第 2 参返回通道 0 最新样本指针 */
+        numSamples = Adc_GetStreamLastPointer(AdcConf_AdcGroup_Stream, &pLastSample);
+        if ((numSamples > 0u) && (pLastSample != NULL_PTR))
+        {
+            /* 两步换算：比例 → 电压（常量集中于 Adc_Calc 模块） */
+            uint32 mv = Adc_Calc_RawToMillivolt(*pLastSample);
+            TempMonitor_Update(mv);
+        }
     }
 }
 ```

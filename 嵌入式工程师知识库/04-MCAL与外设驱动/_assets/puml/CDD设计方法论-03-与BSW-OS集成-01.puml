@@ -1,0 +1,32 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title CDD 两种集成形态在调度链上的位置
+
+rectangle "OS 任务\n(Task_10ms 等)" as task <<purple>>
+rectangle "BSW Scheduler\n(SchM 生成)" as schm <<orange>>
+rectangle "RTE" as rte <<blue>>
+rectangle "形态 A：Cdd_Xxx\n(BSW 模块)" as cdda <<yellow>>
+rectangle "形态 B：Cdd_Yyy\n(SWC)" as cddb <<green>>
+rectangle "MCAL" as mcal <<orange>>
+rectangle "硬件" as hw <<green>>
+
+task --> schm : 周期到期
+schm --> cdda : Cdd_Xxx_MainFunction()
+cdda --> mcal
+mcal --> hw
+
+task --> rte : Runnable 映射
+rte --> cddb : Rte_Event → Runnable
+cddb --> mcal
+
+note bottom of cdda
+  形态 A：主函数签名固定，
+  由 SchM 周期表驱动；
+  可被其他 BSW 直接调用
+end note
+note bottom of cddb
+  形态 B：端口 + 事件驱动，
+  与应用同层，
+  只经 RTE 对外交际
+end note
+@enduml

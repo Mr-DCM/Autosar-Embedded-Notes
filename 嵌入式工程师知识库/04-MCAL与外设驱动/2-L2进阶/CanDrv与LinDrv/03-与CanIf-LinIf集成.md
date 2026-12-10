@@ -7,55 +7,13 @@
 
 ### 一次发送的全链路
 
-```plantuml
-@startuml
-title 一次 CAN 发送的完整链路：受理、上线、确认三级火箭
-skinparam defaultFontName "Microsoft YaHei"
-participant "Com\n(信号打包)" as COM
-participant "PduR\n(路由)" as PDUR
-participant "CanIf" as CIF
-participant "CanDrv" as CAN
-participant "CAN 控制器" as HW
-COM -> PDUR : 触发发送（I-PDU 就绪）
-PDUR -> CIF : CanIf_Transmit(PduId, PduInfo)
-CIF -> CIF : 查映射：PduId→Hth→控制器
-CIF -> CAN : Can_Write(Hth, PduInfo)
-alt 硬件对象有空位
-  CAN -> HW : 写入邮箱（ID+DLC+数据）
-  CAN --> CIF : CAN_OK（=已受理，非已上线）
-else 满员
-  CAN --> CIF : CAN_BUSY（背压，上层重试）
-end
-HW -> HW : 参与仲裁，胜出后逐位上线
-...总线传输...
-HW -> CAN : TX 完成中断（该邮箱空出）
-CAN -> CIF : CanIf_TxConfirmation(PduId)
-CIF -> PDUR : PduR_CanIfTxConfirmation
-PDUR -> COM : Com_TxConfirmation（信号级通知）
-note over COM,HW : 接收方向对称：HW RX 中断→CanDrv→CanIf_RxIndication→PduR→Com
-@enduml
-```
+![一次 CAN 发送的完整链路：受理、上线、确认三级火箭](../../_assets/svg/CanDrv与LinDrv-03-与CanIf-LinIf集成-01.svg)
 
 三级火箭：**受理（Can_Write 返回）→上线（仲裁成功）→确认（TxConfirmation）**，三个时点完全不同步——把它当同步流程理解的人，都会在"为什么发了却没确认"上栽跟头。
 
 ### ControllerMode 状态机与物理层
 
-```plantuml
-@startuml
-title CanIf 控制器模式状态机与物理层的对应
-skinparam defaultFontName "Microsoft YaHei"
-[*] --> UNINIT : 上电
-UNINIT --> STOPPED : Can_Init（配好控制器与 Hoh）
-STOPPED --> STARTED : Can_SetControllerMode(STARTED)
-STARTED --> STOPPED : Can_SetControllerMode(STOPPED)
-STOPPED --> SLEEP : Can_SetControllerMode(SLEEP)
-SLEEP --> STOPPED : 唤醒后先回 STOPPED 再 STARTED
-STARTED --> SLEEP : 休眠请求（经 STOPPED 规范路径）
-note right of STOPPED : 总线无驱动，不收不发\n收发器仍可供电监听
-note right of STARTED : 正常收发，唯一可 Write 的状态
-note right of SLEEP : 收发器进待机（STB 拉高），\n低功耗+可被总线唤醒
-@enduml
-```
+![CanIf / CanDrv 控制器模式状态机](../../_assets/svg/CanDrv与LinDrv-03-与CanIf-LinIf集成-02.svg)
 
 要点：**只有 STARTED 才真正参与总线**；SLEEP 与 STOPPED 的差别在收发器电源模式（SLEEP=待机低功耗、可被唤醒中断拉回）；每次切换的生效以 `CanIf_ControllerModeIndication` 回调为准，不是 API 返回那一刻。
 
@@ -67,7 +25,7 @@ note right of SLEEP : 收发器进待机（STB 拉高），\n低功耗+可被总
 4. **Can_SetControllerMode(STARTED)**：控制器上线，等 ModeIndication；
 5. 此后 Com/CanNm 的收发才合法。
 
-LIN 侧同构：Lin_Init→LinIf_Init（含调度表注册）→LinIf_ScheduleTableRequest 起表（见 [02-LinDrv接口契约](02-LinDrv接口契约.md)）。
+LIN 侧同构：`Lin_Init` → `LinIf_Init`（含调度表注册）→ `LinIf_ScheduleRequest` 起表（见 [02-LinDrv接口契约](02-LinDrv接口契约.md)）。
 
 ## 双平台硬件单元对照
 
@@ -75,7 +33,7 @@ LIN 侧同构：Lin_Init→LinIf_Init（含调度表注册）→LinIf_ScheduleTa
 |---|---|---|
 | 上电后首步 | 报文 RAM 初始化+节点参数 | MB 清空+控制寄存器解锁（如需） |
 | STARTED 生效动作 | 节点使能+中断源挂接 | Module 进 Normal 模式 |
-| 唤醒路径 | 总线唤醒→节点→CanIf_WakeupNotification | FlexCAN 唤醒中断→同左 |
+| 唤醒路径 | 总线唤醒中断 → `EcuM_CheckWakeup` → `CanIf_CheckWakeup` → `Can_CheckWakeup` → `EcuM_SetWakeupEvent` | FlexCAN 唤醒中断 → 同左标准唤醒校验链 |
 | BusOff 上报 | 错误状态变化→CanIf_ControllerBusOff | 同左（EWRN/BOFF 阈值可配） |
 | 模式切换延迟 | 需等节点同步 | 需等 Freeze 退出 |
 | 与收发器联动 | Port 控 STB/EN 引脚 | 同左（CanTrcv 参与时另算） |
@@ -90,6 +48,16 @@ LIN 侧同构：Lin_Init→LinIf_Init（含调度表注册）→LinIf_ScheduleTa
 | CanIf_ControllerModeIndication | 模式切换确认回调 | 上行通知 CanSM | CanSM 状态机被卡：回调没透传 |
 | CanIf_SetPduMode | Pdu 级启停 | ONLINE/OFFLINE | Pdu OFFLINE 时静默丢弃，无报错 |
 | CanIf_TxConfirmation | 发送确认回调 | 中断上下文 | 在此做重发逻辑→重入 |
+
+在 DaVinci Configurator 集成工程中，部分唤醒滤波与硬件对象（`Hoh`）映射也在 `Can` 模块侧完成配置：
+
+![DaVinci CanGeneral 勾选 Generic Precopy 配置实例](../../../12-项目实战/2-L2进阶/AUTOSAR-CP项目手册/assets/ch06-99.png)
+
+> 图：在 `Can -> CanGeneral` 勾选 `Generic Precopy` 以生成 `Appl_GenericPrecopy` 回调，用于在 PNC 局部网络唤醒场景下于 Can 层预检 NM 报文（来源：[《AutoSAR CP开发学习资料》第6章](../../../../AutoSAR%20CP开发学习资料_2026_12_04.html#第-6-章-休眠唤醒与下电时序)）
+
+![DaVinci CanHardwareObjects 诊断接收邮箱配置实例](../../../12-项目实战/2-L2进阶/AUTOSAR-CP项目手册/assets/ch16-5.png)
+
+> 图：在 `Can -> CanConfigSet -> CanHardwareObjects` 配置诊断接收硬件对象（`CanHardwareObject_Test_Req_7AA_Rx`，`Id Value=0x7AA`、`Object Type=RECEIVE`）供 `CanIf` HRH 绑定实例（来源：[《AutoSAR CP开发学习资料》第16章](../../../../AutoSAR%20CP开发学习资料_2026_12_04.html#第-16-章-诊断报文路由配置)）
 
 ## 代码示例
 
@@ -123,7 +91,7 @@ void PduR_CanIfTxConfirmation(PduIdType CanTxPduId)     /* 确认回调（中断
 3. **SLEEP 前不进 STOPPED**：部分实现要求经 STOPPED 过渡，直跳 SLEEP 失败或收发器状态不齐；对策：按状态机图走规范路径。
 4. **BusOff 后没人恢复**：CanDrv 只报 CanIf_ControllerBusOff，恢复（等待→复位→重启）是 CanSM/应用的职责；只配驱动不配恢复策略=总线一挂永不回来。
 5. **TxConfirmation 没接 PduR**：CanIf 的确认没路由出去，上层重传逻辑失灵、队列积压；对策：PduR 路由表发送确认路径逐条核对。
-6. **LinIf 起表早于 Lin_Init**：调度表请求被拒或静默无效；对策：LinIf_Init 后再 ScheduleTableRequest，顺序写进启动代码模板。
+6. **LinIf 起表早于 Lin_Init**：调度表请求被拒或静默无效；对策：`LinIf_Init` 后再调用 `LinIf_ScheduleRequest`，顺序写进启动代码模板。
 
 ## 面试高频题
 
@@ -145,4 +113,4 @@ void PduR_CanIfTxConfirmation(PduIdType CanTxPduId)     /* 确认回调（中断
 
 ---
 
-维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图用 PlantUML 内嵌正文，规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。
+维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图统一以静态 SVG 存于本区 `_assets/svg/`（PlantUML 源码存 `_assets/puml/`），规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。

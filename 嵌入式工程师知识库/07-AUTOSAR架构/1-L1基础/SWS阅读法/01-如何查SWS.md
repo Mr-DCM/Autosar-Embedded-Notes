@@ -9,20 +9,7 @@
 
 ### AUTOSAR 文档家族：四类各管一层
 
-```plantuml
-@startuml
-title AUTOSAR 文档家族：从需求到配置定义的链条
-skinparam defaultFontName "Microsoft YaHei"
-rectangle "RS 需求规范\nRequirements Specification\n"这个模块为什么存在、要满足什么需求"" as RS
-rectangle "SWS 软件规范\nSoftware Specification\n"怎么实现：API、行为、配置项、时序"" as SWS
-rectangle "BSWMD 模块描述文件\n(arxml)\n"配置长什么样：容器/参数定义树"" as MD
-rectangle "TPS 模板规范\nTemplate/Topology\n"ARXML 语法与元模型怎么写"" as TPS
-RS ..> SWS : 需求被 SWS 条目引用
-SWS ..> MD : 配置项与 BSWMD 定义对应
-MD ..> TPS : 遵循 TPS 的元模型
-note bottom of SWS : 日常 90% 时间读的就是 SWS\n按模块一份（如 AUTOSAR_SWS_CANNetworkManagement）
-@enduml
-```
+![AUTOSAR 文档家族：从需求到配置定义的链条](../../_assets/svg/SWS阅读法-01-如何查SWS-01.svg)
 
 | 缩写 | 全称 | 回答什么问题 | 使用频率 |
 |---|---|---|---|
@@ -45,23 +32,7 @@ note bottom of SWS : 日常 90% 时间读的就是 SWS\n按模块一份（如 AU
 
 ### 带着问题查的三步法
 
-```plantuml
-@startuml
-title 查 SWS 三步法：从现象到原文
-skinparam defaultFontName "Microsoft YaHei"
-start
-:从问题提炼关键词\n（API 名 / 参数名 / 行为关键词）;
-if (知道 API 或参数名?) then (是)
-  :第一步：SWS 附录或 PDF 索引\n直接跳 API/配置项条目;
-else (否，只有现象)
-  :第一步：功能概述 + 目录扫描\n定位"关键机制"章节;
-endif
-:第二步：读条目正文\n注意 (SWS_xxx_00xxx) 编号与返回值表;
-:第三步：顺藤摸瓜\n条目引用的配置项→翻配置规范\n条目引用的需求→翻 RS;
-:把编号+页码记进工单/评审意见;
-stop
-@enduml
-```
+![查 SWS 三步法：从现象到原文](../../_assets/svg/SWS阅读法-01-如何查SWS-02.svg)
 
 ## 详解
 
@@ -71,7 +42,7 @@ stop
 
 1. **定文档**：下载 `AUTOSAR_SWS_CANNetworkManagement.pdf`（注意选对项目版本，如 R4.2.2）；
 2. **先看功能概述**里的状态机图：CanNm 有 BusSleep/Normal/RepeatMessage/PrepareSleep 等状态——确认"超时"对应哪条转移（NormalMessageTimeout / NM-Timeout Timer）；
-3. **在关键机制章节搜"Timeout"**：命中条目（如 `[SWS_CAN_00xxx]` Network Timeout Timer）：定义了超时后触发回调 `Nm_NetworkTimeout`→上层 NM 协调状态迁移，并给出与 `CanNmTimeoutTime` 的关系；
+3. **在关键机制章节搜"Timeout"**：命中条目（如 **`[SWS_CanNm_00109]`**，注意 CanNm 条目前缀为 `SWS_CanNm_00xxx`，`SWS_Can_00xxx` 属 MCAL CanDrv）：明确规定在 **Ready Sleep State（RSS）** 下 NM-Timeout 定时器到期后，CanNm 迁入 Prepare Bus-Sleep Mode 并向上层 Nm 调用 **`Nm_PrepareBusSleepMode()`**（而在 RMS/NOS 下超时仅重启定时器），并给出与 `CanNmTimeoutTime` 的关系；
 4. **跳到配置规范**查 `CanNmTimeoutTime`：类型/单位/取值范围/默认值——确认工程里配的 2s 是否合法；
 5. **闭环**：把条目编号写进排查记录——"按 SWS_xxx，超时后回调 X，当前配置 2s，行为符合规范，问题在上层"。
 
@@ -104,7 +75,7 @@ stop
 1. SWS、RS、BSWMD、TPS 分别是什么？查一个模块的配置参数范围应该看哪份？
    答：RS 讲模块存在的需求动机，SWS 讲 API/行为/配置/时序（主战场），BSWMD 是配置容器树的 arxml 形式化定义，TPS 管 ARXML 元模型语法。查参数范围看 SWS 的 Configuration Specification 章节，再与 BSWMD/配置工具定义互证。
 2. 描述一次你按 SWS 排查问题的经历（考察点：会不会用条目编号、能不能走"现象→机制→配置项"链路）。
-   答：以 CanNm 超时停发为例：先读功能概述确认状态机里"超时"对应哪条转移，再在关键机制章搜 Timeout 命中条目（如 [SWS_CAN_00xxx]，触发 Nm_NetworkTimeout 回调），最后到配置规范查 CanNmTimeoutTime 的类型/范围核对工程值，把条目编号写进排查记录闭环。
+   答：以 CanNm 超时停发为例：先读功能概述确认状态机里"超时"对应 Ready Sleep State 下的 NM-Timeout 转移，再在关键机制章搜 Timeout 命中条目 **`[SWS_CanNm_00109]`**（RSS 超时后迁入 Prepare Bus-Sleep Mode 并回调 **`Nm_PrepareBusSleepMode()`**），最后到配置规范查 `CanNmTimeoutTime` 的类型/范围核对工程值，把条目编号写进排查记录闭环。
 3. AUTOSAR 规范条目编号（SWS_xxx）有什么用？为什么引用规范要带编号？
    答：编号是条目的稳定 ID，PDF 里可直接检索，还能顺着引用挂回 RS 需求编号；页码换版本会漂移而编号不会，所以评审意见、工单引用一律带编号，换版本也能对得上。
 4. 项目锁 R4.2.2，你手上只有 R19-11 的文档，有什么风险？

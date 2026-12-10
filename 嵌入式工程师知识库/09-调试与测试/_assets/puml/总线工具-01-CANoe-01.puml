@@ -1,0 +1,18 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title CANoe 工程数据流（真实 ECU + 仿真节点混跑）
+top to bottom direction
+
+rectangle "被测 ECU\n(真实样件, TC377 / S32K)" as ECU <<green>>
+rectangle "Vector 硬件\nVN1630 通道 1" as VN <<orange>>
+rectangle "CANoe 总线内核\nChannel 1 (虚拟总线)" as BUS <<blue>>
+rectangle "仿真节点 A\n(CAPL .cbf, 扮演网关)" as NODEA <<purple>>
+rectangle "仿真节点 B\n(扮演其余 ECU)" as NODEB <<purple>>
+rectangle "分析窗口\nTrace / Graphic / Statistics" as WIN <<yellow>>
+
+ECU <--> VN : 真实物理 CAN
+VN <--> BUS : 硬件通道映射
+NODEA <--> BUS : 仿真报文
+NODEB <--> BUS : 仿真报文
+BUS --> WIN : 报文 / 信号 / 错误帧 全量分发
+@enduml

@@ -1,0 +1,27 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+
+title OS 内核三大件全景关系
+
+rectangle "应用任务层" {
+  rectangle "任务 A" as TA <<blue>>
+  rectangle "任务 B" as TB <<blue>>
+  rectangle "任务 C" as TC <<blue>>
+}
+
+package "OS 内核三大件" {
+  rectangle "调度器\n（排队上 CPU）" as Sched <<purple>>
+  rectangle "同步与通信\n（排队拿钥匙 / 等事件）" as Sync <<orange>>
+  rectangle "中断管理\n（打断与让位）" as Isr <<green>>
+}
+
+rectangle "CPU 硬件执行单元" as CPU <<yellow>>
+
+TA ..> Sched
+TB ..> Sched
+TC ..> Sched
+Sched ..> CPU : 喊号换人（上下文切换）
+Sync <.. Sched : 任务阻塞时挂去等待队列
+Isr --> Sync : ISR 只登记事件递给任务
+Isr ..> Sched : 事件到达触发重调度
+@enduml

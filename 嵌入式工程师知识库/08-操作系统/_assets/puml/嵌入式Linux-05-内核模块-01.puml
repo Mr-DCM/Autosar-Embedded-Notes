@@ -1,0 +1,19 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 内核模块生命周期 vs MCU 固件单体
+state "未加载\n（.ko 在文件系统里）" as S1 <<yellow>>
+state "已加载\n（符号并入内核符号表）" as S2 <<green>>
+state "已卸载" as S3 <<blue>>
+[*] --> S1
+S1 --> S2 : insmod/modprobe\nmodule_init 被调（注册驱动/字符设备...）
+S2 --> S3 : rmmod（引用计数=0）\nmodule_exit 被调（逆序注销）
+S2 --> S2 : 其他模块依赖它，引用计数 +1
+note right of S2
+  /proc/modules 与
+  /sys/module/<name>/ 可见
+end note
+note bottom of S3
+  MCU 对照：不存在运行时装卸状态机
+  固件烧录即整体生效，改任何一行都要重刷全镜像
+end note
+@enduml

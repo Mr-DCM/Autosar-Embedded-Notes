@@ -1,0 +1,44 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 开源工具在 ECU 开发工作流中的落点
+
+top to bottom direction
+
+package "上位机 / 总线分析" as BusTools {
+  rectangle "python-can\n跨平台 CAN 接口抽象" as B1 <<blue>>
+  rectangle "cantools\nDBC 解码 / 编码" as B2 <<blue>>
+  rectangle "SavvyCAN\n图形化 CAN 分析" as B3 <<blue>>
+  rectangle "BUSMASTER\nCAN/LIN/J1939 综合工具" as B4 <<blue>>
+  rectangle "can-utils\nLinux SocketCAN 命令行" as B5 <<blue>>
+  B1 -[hidden]right- B2
+  B2 -[hidden]right- B3
+  B4 -[hidden]right- B5
+  B1 -[hidden]down- B4
+}
+
+package "诊断与 UDS" as DiagTools {
+  rectangle "python-udsoncan\nUDS 客户端库" as D1 <<orange>>
+  rectangle "python-isotp\nISO-TP 传输层" as D2 <<orange>>
+  rectangle "CaringCaribou\nUDS 安全测试" as D3 <<red>>
+  D1 -[hidden]right- D2
+  D2 -[hidden]right- D3
+}
+
+package "内核与 AUTOSAR" as KernelTools {
+  rectangle "ERIKA3\n开源 OSEK / 多核 RTOS" as K1 <<purple>>
+  rectangle "TOPPERS（含 ATK2）\n开源 OSEK / AUTOSAR OS" as K2 <<purple>>
+  rectangle "Artop\n会员准入 AUTOSAR 元模型平台" as K3 <<purple>>
+  K1 -[hidden]right- K2
+  K2 -[hidden]right- K3
+}
+
+package "测试与构建" as TestTools {
+  rectangle "Unity / CppUTest\nC/C++ 单元测试框架" as T1 <<green>>
+  rectangle "GCC / binutils\n上游含 TriCore 后端" as T2 <<green>>
+  T1 -[hidden]right- T2
+}
+
+B4 .down.> D1 : 组合成脚本化诊断台
+D1 -[hidden]down- K1
+K1 .down.> T1 : 配套单元测试
+@enduml

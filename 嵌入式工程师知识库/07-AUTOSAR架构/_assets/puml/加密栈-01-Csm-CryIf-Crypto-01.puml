@@ -1,0 +1,31 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+left to right direction
+skinparam nodesep 28
+skinparam ranksep 24
+title 加密栈三层分工：Csm - CryIf - Crypto
+package "调用方" {
+  rectangle "SecOC" as SEC <<blue>>
+  rectangle "Dcm / 27\n安全访问" as DCM <<blue>>
+  rectangle "应用 SWC" as SWC <<blue>>
+}
+package "服务层（门面）" {
+  rectangle "Csm\n统一服务 API /\nChannel 队列 /\nJob 管理" as CSM <<green>>
+}
+package "抽象层（路由）" {
+  rectangle "CryIf\n按 ChannelId 转发\n到不同驱动" as CIF <<orange>>
+}
+package "驱动层（干活）" {
+  rectangle "Crypto Driver A\n（SHE / HSM 硬件）" as CRY1 <<purple>>
+  rectangle "Crypto Driver B\n（SWCL 软件实现）" as CRY2 <<purple>>
+}
+SEC --> CSM : Csm_MacGenerate\n/ Verify
+DCM --> CSM : Csm_RandomGen\n/ Verify
+SWC --> CSM : Csm_Encrypt\n/ Hash
+CSM --> CIF : CryIf_ProcessJob\n(chId, job)
+CIF --> CRY1 : Crypto_\nProcessJob
+CIF --> CRY2 : Crypto_\nProcessJob
+legend bottom
+  为什么拆：上层不关心算法在 HSM 还是软件里跑；换实现（软→硬）只改 CryIf 路由，上层零改动 —— 经典门面 + 策略分层
+endlegend
+@enduml

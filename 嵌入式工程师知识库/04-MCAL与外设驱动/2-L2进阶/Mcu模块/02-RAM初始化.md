@@ -7,7 +7,7 @@
 
 ### 为什么车规要专门初始化 RAM
 
-普通单片机 RAM 上电是随机值，`.bss` 清零后就万事大吉。但车规 MCU（TC377 的 DSPR/PSPR、S32K3 的 RAM）普遍带 **ECC（错误校验码）**：数据位和校验位一起存储，读出时校验。问题在于——**上电时数据和 ECC 校验位都是随机的**，随机数据配随机校验码，第一次读就大概率被判定"双位错误（不可纠正）"，直接触发异常/复位。所以必须先"写一遍"（写入会同步生成合法 ECC），让数据与校验位配套。
+普通单片机 RAM 上电是随机值，`.bss` 清零后就万事大吉。但车规 MCU（TC377 的 DSPR/PSPR、S32K14x 的 SRAM_L/U 与 S32K3 的 RAM）普遍带 **ECC（错误校验码）**：数据位和校验位一起存储，读出时校验。问题在于——**上电时数据和 ECC 校验位都是随机的**，随机数据配随机校验码，第一次读就大概率被判定"双位错误（不可纠正）"，直接触发异常/复位。所以必须先"写一遍"（写入会同步生成合法 ECC），让数据与校验位配套。
 
 除了 ECC，还有功能安全视角的第二个理由：**安全状态要求变量初值确定**。ISO 26262 语境下，未初始化内存读到随机值可能导致逻辑失控；把 RAM 刷成已知值（通常 0）是"确定初值"最直接的实现。
 
@@ -21,24 +21,7 @@ Mcu 把物理 RAM 划成若干 **RamSection（RAM 段）**（按 DSPR0/DSPR1/PSP
 
 ### 与 .bss 清零的关系（最容易混）
 
-```plantuml
-@startuml
-title 物理RAM初始化 与 .bss清零 的分工
-skinparam defaultFontName "Microsoft YaHei"
-participant "启动代码\n(SSW/startup.S)" as START
-participant "Mcu\n(MCAL)" as MCU
-participant "main 之后\n应用" as APP
-START -> START : 整段物理RAM初始化\n(生成合法ECC/刷默认值)
-START -> START : .data 搬运(RAM→RAM)\n.bss 清零(仅编译器可见变量)
-START -> APP : 跳 main
-APP -> MCU : Mcu_Init(含RamSection配置)
-opt 分层未在启动阶段刷完 / 二次初始化
-  APP -> MCU : Mcu_InitRamSection(section)
-  MCU --> APP : Mcu_GetRamState() 查询结果
-end
-note over START, MCU : 物理层(整段+ECC) 由启动阶段负责\n变量层(.bss/.data) 由启动代码负责\nMcu 提供"再来一遍"的标准入口
-@enduml
-```
+![物理 RAM 初始化与 .bss 清零的分工](../../_assets/svg/Mcu模块-02-RAM初始化-01.svg)
 
 一句话辨析：**.bss 清零针对"变量"（链接器知道的那部分），RAM 初始化针对"物理 RAM"（包括栈、保留区、链接器看不见的角落，以及 ECC 位）**。前者是 C 语言语义要求，后者是芯片与功能安全要求，两者是包含与互补关系，不是替代关系。
 
@@ -46,9 +29,9 @@ note over START, MCU : 物理层(整段+ECC) 由启动阶段负责\n变量层(.b
 
 | 通用概念 | TC377（AURIX TC3xx） | S32K |
 |---|---|---|
-| 带 ECC 的 RAM | DSPR（数据 RAM）、PSPR（程序 RAM），见 [02-DSRAM-PSPR-DSPR](../../../02-芯片与体系结构/2-L2进阶/TC377平台/存储器映射/02-DSRAM-PSPR-DSPR.md) | SRAM_U/SRAM_L（S32K3 带锁步与 ECC） |
+| 带 ECC 的 RAM | DSPR（数据 RAM）、PSPR（程序 RAM），见 [02-DSRAM-PSPR-DSPR](../../../02-芯片与体系结构/2-L2进阶/TC377平台/存储器映射/02-DSRAM-PSPR-DSPR.md) | S32K14x（Cortex-M4F）：`SRAM_L/SRAM_U` 均带硬件 ECC（由 ERM 监控）；S32K3xx：SRAM 带 ECC 与锁步；仅 S32K11x（M0+）无 SRAM ECC |
 | 谁先刷 RAM | **SSW（Startup Software）阶段**：BMI/引导头检查后、跳应用前，把 RAM 与 PLL 一起配好 | **启动钩子**：`SystemInit`/`startup` 在 main 之前按链接段清 .bss；整段 ECC 初始化由启动代码或安全库完成 |
-| RAM 上电状态 | 随机值 + 随机 ECC 位，未刷即读→双位错误 Trap | 随机值；带 ECC 的部分同理（S32K3），S32K1 无 ECC 的普通 SRAM 无此约束 |
+| RAM 上电状态 | 随机值 + 随机 ECC 位，未刷即读→双位错误 Trap | 随机值；S32K14x（`SRAM_L/U` 带 ERM 硬件 ECC）与 S32K3xx 同理须先写再读，**仅 S32K11x（Cortex-M0+）无 SRAM ECC** |
 | 标准化入口 | Mcu 提供 RamSection 配置与 `Mcu_InitRamSection` | 同左（Mcu 抽象抹平差异） |
 | 运行期校验 | ECC 单位错自动纠+可查状态，双位错进 Trap（见 [03-TC377-Trap分类](../../../02-芯片与体系结构/3-L3高级/异常与Trap/01-TC377-Trap分类与TIN.md)） | ECC/锁步相关错误走故障/复位路径 |
 
@@ -69,8 +52,8 @@ note over START, MCU : 物理层(整段+ECC) 由启动阶段负责\n变量层(.b
 /* 通用骨架：确认 RAM 已就绪，需要时对特定段做（再）初始化 */
 void App_InitMemory(void)
 {
-    /* 1. 查询整体 RAM 状态（多数平台启动阶段已刷，这里做确认） */
-    if (Mcu_GetRamState() != MCU_RAMSTATE_OK)
+    /* 1. 查询整体 RAM 状态（SWS_Mcu_00256：Mcu_RamStateType 仅包含 INVALID / VALID） */
+    if (Mcu_GetRamState() != MCU_RAMSTATE_VALID)
     {
         /* 未初始化/异常：按安全策略处理，不要硬着头皮往下跑 */
         Safety_Report(SEV_MEMORY_UNREADY);
@@ -78,9 +61,9 @@ void App_InitMemory(void)
 
     /* 2. 场景：某片 RAM 归应用自己管（如共享缓冲区），需要确定性复位时再刷 */
     /*    注意：段里不能有还活着的数据——刷之前先保证没人再用 */
-    Mcu_InitRamSection(McuConf_RamSection_SharedBuffer);
+    (void)Mcu_InitRamSection(McuConf_RamSection_SharedBuffer);
 
-    if (Mcu_GetRamState() != MCU_RAMSTATE_OK)
+    if (Mcu_GetRamState() != MCU_RAMSTATE_VALID)
     {
         Safety_Report(SEV_MEMORY_INIT_FAIL);
     }

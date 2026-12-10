@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="440" viewBox="0 0 1100 440">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 13px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 13px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 13px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 13px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 13px; font-weight: 700; fill: #8A6100; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #5A6B84; }
+      .num { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #FFFFFF; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1100" height="440" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="550" y="34" text-anchor="middle" class="title">踩坑案例库：一坑一档 6 阶段闭环沉淀流程</text>
+  <text x="550" y="54" text-anchor="middle" class="subtitle">把一次性排障成本转化为团队可复用的知识资产：现象留档 → 5Why 挖透 → 预防落地 → 反向反哺方法论</text>
+
+  <!-- Outer Subtle Container -->
+  <rect x="24" y="72" width="1052" height="346" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- Row 1: Stage 1 -> Stage 2 -> Stage 3 -->
+  <!-- Stage 1 -->
+  <rect x="44" y="92" width="302" height="126" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <circle cx="70" cy="116" r="13" fill="#4A78B8"/>
+  <text x="70" y="120" text-anchor="middle" class="num">01</text>
+  <text x="92" y="121" class="label-blue">问题闭环与回归验证</text>
+  <text x="60" y="150" class="body">· 根因修复合入并通过回归验证</text>
+  <text x="60" y="172" class="body">· 确认复现条件完全消除</text>
+  <text x="60" y="194" class="muted">避免在“尚未证实根因”时仓促结案</text>
+
+  <line x1="346" y1="155" x2="389" y2="155" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- Stage 2 -->
+  <rect x="398" y="92" width="302" height="126" rx="12" ry="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <circle cx="424" cy="116" r="13" fill="#7B5FB5"/>
+  <text x="424" y="120" text-anchor="middle" class="num">02</text>
+  <text x="446" y="121" class="label-purple">编写标准化故障档案</text>
+  <text x="414" y="150" class="body">· 现象一句话精准标题</text>
+  <text x="414" y="172" class="body">· 环境快照（芯片型号 + BSW 版本）</text>
+  <text x="414" y="194" class="body">· 定位时间线（含关键排除项表格）</text>
+
+  <line x1="700" y1="155" x2="743" y2="155" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- Stage 3 -->
+  <rect x="752" y="92" width="304" height="126" rx="12" ry="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <circle cx="778" cy="116" r="13" fill="#E07B39"/>
+  <text x="778" y="120" text-anchor="middle" class="num">03</text>
+  <text x="800" y="121" class="label-orange">根因剖析（5Why 追到底）</text>
+  <text x="768" y="150" class="body">· 第 1 问：为什么故障会发生？</text>
+  <text x="768" y="172" class="body">· 第 2 问：为什么设计/评审没拦住？</text>
+  <text x="768" y="194" class="body">· 第 3 问：为什么测试阶段没发现？</text>
+
+  <!-- Clean S-Channel Connector from Stage 3 bottom -> Stage 4 top (Zero Crossing) -->
+  <path d="M 904 218 L 904 244 L 195 244 L 195 264" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- Row 2: Stage 4 -> Stage 5 -> Stage 6 -->
+  <!-- Stage 4 -->
+  <rect x="44" y="272" width="302" height="126" rx="12" ry="12" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <circle cx="70" cy="296" r="13" fill="#BF9000"/>
+  <text x="70" y="300" text-anchor="middle" class="num">04</text>
+  <text x="92" y="301" class="label-yellow">修复 + 预防双举措落地</text>
+  <text x="60" y="330" class="body">· 修复动作：明确代码 / 配置改了什么</text>
+  <text x="60" y="352" class="body">· 预防机制：固化为检查项 / 用例 / 评审单</text>
+  <text x="60" y="374" class="muted">确保同类缺陷后续自动拦截</text>
+
+  <line x1="346" y1="335" x2="389" y2="335" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- Stage 5 -->
+  <rect x="398" y="272" width="302" height="126" rx="12" ry="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <circle cx="424" cy="296" r="13" fill="#5B9A4D"/>
+  <text x="424" y="300" text-anchor="middle" class="num">05</text>
+  <text x="446" y="301" class="label-green">统一编号规范入库</text>
+  <text x="414" y="330" class="body">· 按统一编号规则命名归档</text>
+  <text x="414" y="352" class="body">· 示例：01-掉电丢NvM.md</text>
+  <text x="414" y="374" class="muted">便于全局检索与新人快速按症状查表</text>
+
+  <line x1="700" y1="335" x2="743" y2="335" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- Stage 6 -->
+  <rect x="752" y="272" width="304" height="126" rx="12" ry="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <circle cx="778" cy="296" r="13" fill="#3F6F35"/>
+  <text x="778" y="300" text-anchor="middle" class="num">06</text>
+  <text x="800" y="301" class="label-green">双向反哺形成知识飞轮</text>
+  <text x="768" y="330" class="body">· 检查项合入团队评审清单</text>
+  <text x="768" y="352" class="body">· 复现场景合入自动化单元测试</text>
+  <text x="768" y="374" class="body">· 反向链接回对应调试方法论文档</text>
+</svg>

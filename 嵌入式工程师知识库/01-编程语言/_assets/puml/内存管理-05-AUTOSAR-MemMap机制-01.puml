@@ -1,0 +1,23 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title MemMap 落位全链路（从源码到物理内存）
+
+package "源码（硬件无关）" {
+  rectangle "模块代码\nCANIF_START_SEC_VAR_CLEARED\n#include CanIf_MemMap.h\nVAR(...)\nCANIF_STOP_SEC_VAR_CLEARED" as Src <<blue>>
+}
+package "MemMap.h / <Mip>_MemMap.h（生成器产出）" {
+  rectangle "逻辑段名 VAR_CLEARED\n-> 命名段 .bss.Core0_Var" as Map <<purple>>
+}
+package "链接脚本（.lsl / .ld）" {
+  rectangle "section .bss.Core0_Var\n-> Core0 DSPR 地址区间" as Lnk <<orange>>
+}
+package "物理内存" {
+  rectangle "Core0 DSPR" as C0 <<green>>
+  rectangle "Core1 DSPR" as C1 <<green>>
+  rectangle "DLMU / DAM0（共享）" as Sh <<yellow>>
+}
+
+Src --> Map : 预处理展开
+Map --> Lnk : 目标文件输入链接器
+Lnk --> C0 : 按地址定位
+@enduml

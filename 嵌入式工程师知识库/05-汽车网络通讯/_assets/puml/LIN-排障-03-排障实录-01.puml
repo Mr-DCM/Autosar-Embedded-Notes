@@ -1,0 +1,19 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 现场还原：软件延时生成 Break 被打断变窄
+autonumber
+
+participant "主任务" as MT
+participant "LinDrv\n(GPIO 软件延时)" as DRV
+participant "LIN 总线" as BUS
+participant "从机 ×3" as SLV
+
+MT -> DRV : 请求发送帧头
+DRV -> BUS : 拉低引脚开始 Break
+note over DRV : 高优先级中断抢占 200 µs
+DRV -> BUS : 恢复延时，Break 实际 11.3 位\n(< 规范 13 位下限)
+DRV -> BUS : Sync + PID 照发
+BUS -> SLV : 从机 Break 检测器不认\n(判定为普通数据/干扰)
+SLV -x BUS : 无人识别帧头 → 全体静默 (no response)
+note over MT : 主节点自以为发了帧头\n每槽按时轮询，全网空转
+@enduml

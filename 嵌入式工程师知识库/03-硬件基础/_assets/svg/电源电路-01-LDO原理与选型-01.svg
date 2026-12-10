@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="480" viewBox="0 0 1060 480">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4A78B8"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1060" height="480" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="530" y="34" text-anchor="middle" class="title">LDO 低压差线性稳压器内部负反馈闭环结构与热损耗原理</text>
+  <text x="530" y="54" text-anchor="middle" class="subtitle">本质：误差放大器比较 V_FB 与带隙基准 V_ref，实时调节串联调整管等效导通电阻，多余压差全部转为热量</text>
+
+  <!-- Left Panel: LDO Internal Circuit -->
+  <rect x="24" y="72" width="606" height="332" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="86" width="332" height="24" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="206" y="102" text-anchor="middle" class="label-blue">① LDO 内部负反馈稳压拓扑（串联调整管）</text>
+
+  <rect x="40" y="118" width="574" height="272" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- IC Boundary Dashed Box -->
+  <rect x="148" y="130" width="290" height="246" rx="12" ry="12" fill="#F8FAFC" stroke="#7A96BC" stroke-width="1.3" stroke-dasharray="5,3"/>
+  <text x="293" y="146" text-anchor="middle" class="small-muted" style="font-size:10px;">LDO 芯片内部</text>
+
+  <!-- Vin Badge & Input Line -->
+  <rect x="52" y="156" width="76" height="38" rx="6" ry="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+  <text x="90" y="173" text-anchor="middle" class="label-orange">V_in</text>
+  <text x="90" y="187" text-anchor="middle" class="small-muted" style="font-size:9.5px;">KL30 / 5 V</text>
+  <line x1="128" y1="175" x2="226" y2="175" stroke="#E07B39" stroke-width="2.4"/>
+
+  <!-- Pass Element (PMOS / Variable Resistor) -->
+  <rect x="226" y="154" width="134" height="44" rx="8" ry="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.8"/>
+  <text x="293" y="173" text-anchor="middle" class="label-orange">串联调整管 (PMOS)</text>
+  <text x="293" y="189" text-anchor="middle" class="small-muted" style="font-size:9.5px;">等效“实时可变电阻”</text>
+
+  <!-- Output Rail Vout -->
+  <line x1="360" y1="175" x2="548" y2="175" stroke="#4A78B8" stroke-width="2.4" marker-end="url(#arr-blue)"/>
+  <circle cx="394" cy="175" r="3.8" fill="#4A78B8"/>
+  <circle cx="464" cy="175" r="3.8" fill="#4A78B8"/>
+  <circle cx="548" cy="175" r="3.8" fill="#4A78B8"/>
+
+  <!-- Vout Badge -->
+  <rect x="550" y="156" width="54" height="38" rx="6" ry="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+  <text x="577" y="173" text-anchor="middle" class="label-green">V_out</text>
+  <text x="577" y="187" text-anchor="middle" class="small-muted" style="font-size:9.5px;">3.3 V</text>
+
+  <!-- Feedback Divider R1 / R2 inside IC (x=394) -->
+  <line x1="394" y1="175" x2="394" y2="210" stroke="#4A78B8" stroke-width="1.8"/>
+  <rect x="372" y="210" width="44" height="34" rx="4" ry="4" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+  <text x="394" y="231" text-anchor="middle" class="label-yellow" style="font-size:10.5px;">R₁</text>
+  <line x1="394" y1="244" x2="394" y2="288" stroke="#4A78B8" stroke-width="1.8"/>
+  <circle cx="394" cy="266" r="3.8" fill="#7B5FB5"/>
+  <text x="418" y="264" text-anchor="middle" class="label-purple" style="font-size:10px;">FB</text>
+
+  <rect x="372" y="288" width="44" height="34" rx="4" ry="4" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+  <text x="394" y="309" text-anchor="middle" class="label-yellow" style="font-size:10.5px;">R₂</text>
+  <line x1="394" y1="322" x2="394" y2="352" stroke="#5A6B84" stroke-width="1.8"/>
+  <line x1="382" y1="352" x2="406" y2="352" stroke="#5A6B84" stroke-width="2.0"/>
+  <line x1="386" y1="357" x2="402" y2="357" stroke="#5A6B84" stroke-width="1.5"/>
+  <line x1="390" y1="362" x2="398" y2="362" stroke="#5A6B84" stroke-width="1.2"/>
+
+  <!-- Error Amplifier Triangle (pointing UP toward Pass Element gate) -->
+  <polygon points="293,222 252,292 334,292" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.8"/>
+  <text x="293" y="268" text-anchor="middle" class="label-purple" style="font-size:10.5px;">误差</text>
+  <text x="293" y="282" text-anchor="middle" class="label-purple" style="font-size:10.5px;">放大器</text>
+  <text x="272" y="288" text-anchor="middle" class="label-red" style="font-size:11px;">−</text>
+  <text x="314" y="288" text-anchor="middle" class="label-green" style="font-size:11px;">+</text>
+
+  <!-- Gate Control Line from Error Amp to Pass Element -->
+  <line x1="293" y1="222" x2="293" y2="202" stroke="#7B5FB5" stroke-width="2.2" marker-end="url(#arr-purple)"/>
+
+  <!-- Feedback Wire from FB (394,266) -> bottom right input (+) of Error Amp (314,292) -->
+  <polyline points="394,266 352,266 352,312 314,312 314,292" fill="none" stroke="#7B5FB5" stroke-width="1.8"/>
+
+  <!-- Bandgap Reference Vref -> (-) input of Error Amp (272,292) -->
+  <rect x="164" y="308" width="90" height="42" rx="8" ry="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+  <text x="209" y="326" text-anchor="middle" class="label-green" style="font-size:11px;">带隙基准</text>
+  <text x="209" y="341" text-anchor="middle" class="small-muted" style="font-size:9.5px;">V_ref (≈1.2 V)</text>
+  <polyline points="254,328 272,328 272,292" fill="none" stroke="#5B9A4D" stroke-width="1.8"/>
+
+  <!-- Output Capacitor Cout (x=464) -->
+  <line x1="464" y1="175" x2="464" y2="246" stroke="#7B5FB5" stroke-width="2.0"/>
+  <line x1="450" y1="246" x2="478" y2="246" stroke="#7B5FB5" stroke-width="2.4"/>
+  <line x1="450" y1="254" x2="478" y2="254" stroke="#7B5FB5" stroke-width="2.4"/>
+  <line x1="464" y1="254" x2="464" y2="352" stroke="#7B5FB5" stroke-width="2.0"/>
+  <text x="484" y="248" text-anchor="start" font-size="10.5" class="label-purple">C_out</text>
+  <text x="484" y="263" text-anchor="start" font-size="9.5" class="small-muted">核对ESR</text>
+  <line x1="452" y1="352" x2="476" y2="352" stroke="#5A6B84" stroke-width="2.0"/>
+  <line x1="456" y1="357" x2="472" y2="357" stroke="#5A6B84" stroke-width="1.5"/>
+  <line x1="460" y1="362" x2="468" y2="362" stroke="#5A6B84" stroke-width="1.2"/>
+
+  <!-- Load Box (x=548) -->
+  <line x1="548" y1="175" x2="548" y2="232" stroke="#4A78B8" stroke-width="2.0"/>
+  <rect x="526" y="232" width="46" height="66" rx="6" ry="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <text x="549" y="260" text-anchor="middle" class="label-blue" style="font-size:10.5px;">负载</text>
+  <text x="549" y="276" text-anchor="middle" class="small-muted" style="font-size:9.5px;">MCU</text>
+  <line x1="548" y1="298" x2="548" y2="352" stroke="#5A6B84" stroke-width="2.0"/>
+  <line x1="536" y1="352" x2="560" y2="352" stroke="#5A6B84" stroke-width="2.0"/>
+  <line x1="540" y1="357" x2="556" y2="357" stroke="#5A6B84" stroke-width="1.5"/>
+  <line x1="544" y1="362" x2="552" y2="362" stroke="#5A6B84" stroke-width="1.2"/>
+
+  <!-- Right Panel: Key Equations & Thermal Insight -->
+  <rect x="646" y="72" width="390" height="332" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="662" y="86" width="276" height="24" rx="12" ry="12" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
+  <text x="800" y="102" text-anchor="middle" class="label-yellow">② 核心公式、效率瓶颈与车规选型要点</text>
+
+  <!-- Card 1: Output & Loss Formula -->
+  <rect x="662" y="120" width="358" height="90" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="841" y="142" text-anchor="middle" class="label-blue">输出电压与线性损耗</text>
+  <text x="841" y="164" text-anchor="middle" class="label-purple" style="font-size:12.5px;">V_out = V_ref × (1 + R₁ / R₂)</text>
+  <text x="841" y="185" text-anchor="middle" class="label-red" style="font-size:12px;">P_loss = (V_in − V_out) × I_out   ·   η ≈ V_out / V_in</text>
+  <text x="841" y="202" text-anchor="middle" class="small-muted" style="font-size:10px;">负载变大 V_out 欲跌 → 放大器调小调整管等效电阻即时补偿</text>
+
+  <!-- Card 2: Thermal Comparison -->
+  <rect x="662" y="220" width="358" height="86" rx="10" ry="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.3"/>
+  <text x="841" y="241" text-anchor="middle" font-size="11.5" class="label-red">大压差发热实算（100 mA，θ_ja=60°C/W）</text>
+  <text x="676" y="261" font-size="10.5" class="small">• 12V→3.3V：P=0.87W (η=27.5%) → T_j=137°C ✗</text>
+  <text x="676" y="280" font-size="10.5" class="label-green">• 先 Buck 5V 再 LDO：P=0.17W → T_j=95°C ✓</text>
+  <text x="676" y="297" font-size="10" class="small-muted">→ 催生“DCDC 粗降压 + LDO 精稳压”两级经典架构</text>
+
+  <!-- Card 3: Automotive Checklist -->
+  <rect x="662" y="316" width="358" height="74" rx="10" ry="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.3"/>
+  <text x="841" y="336" text-anchor="middle" font-size="11.5" class="label-green">车规 LDO 必盯四项指标</text>
+  <text x="676" y="355" font-size="10.5" class="small">① 耐压 ≥45V（扛抛负载） ② 全温最大 I_q（睡眠）</text>
+  <text x="676" y="374" font-size="10.5" class="small">③ 冷启 Dropout 裕量 ④ 高频 PSRR（滤 DCDC 纹波）</text>
+
+  <!-- Bottom Summary Bar -->
+  <rect x="24" y="418" width="1012" height="46" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.3"/>
+  <text x="530" y="438" text-anchor="middle" class="label-blue">软件接口联动：EN 使能脚控制多轨上电顺序与睡眠关断；PG（Power Good）状态脚上报欠压预警，联动 EcuM 受控下电</text>
+  <text x="530" y="455" text-anchor="middle" class="small">稳定性提醒：部分老式 LDO 对输出电容 ESR 有下限窗口要求，全 MLCC 方案须对照手册稳定性曲线核验，防环路自激振荡</text>
+</svg>

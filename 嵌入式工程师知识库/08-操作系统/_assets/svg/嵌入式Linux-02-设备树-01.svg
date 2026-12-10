@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="510" viewBox="0 0 1060 510" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#E07B39"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1060" height="510" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="530" y="36" text-anchor="middle" font-size="18" font-weight="bold" fill="#1F3A5F">设备树：从 dts 到 probe 的链路（对照 MCU 静态配置）</text>
+
+  <!-- Band 1: 编译与引导阶段 -->
+  <rect x="30" y="60" width="1000" height="132" rx="14" fill="#F7F9FC" stroke="#7A96BC" stroke-width="1.6"/>
+  <rect x="46" y="70" width="212" height="24" rx="6" fill="#7A96BC"/>
+  <text x="152" y="86" text-anchor="middle" font-size="12" font-weight="bold" fill="#FFFFFF">构建与引导阶段（主机 / U-Boot）</text>
+
+  <!-- soc.dtsi -->
+  <rect x="56" y="108" width="246" height="66" rx="12" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="179" y="135" text-anchor="middle" font-size="14" font-weight="bold" fill="#8A6100">soc.dtsi</text>
+  <text x="179" y="156" text-anchor="middle" font-size="11.5" fill="#8A6100">SoC 级公共描述（控制器基地址/中断）</text>
+
+  <!-- Arrow dtsi -> dts -->
+  <line x1="302" y1="141" x2="394" y2="141" stroke="#5A6B84" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arr)"/>
+  <text x="348" y="131" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#3D4E66">include + 覆盖</text>
+
+  <!-- board.dts -->
+  <rect x="398" y="108" width="246" height="66" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="521" y="135" text-anchor="middle" font-size="14" font-weight="bold" fill="#2F4B6E">board.dts</text>
+  <text x="521" y="156" text-anchor="middle" font-size="11.5" fill="#4A5A72">板级硬件描述（内存 / 外设 / 引脚复用）</text>
+
+  <!-- Arrow dts -> dtb -->
+  <line x1="644" y1="141" x2="740" y2="141" stroke="#5A6B84" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arr)"/>
+  <text x="692" y="131" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#3D4E66">dtc 编译</text>
+
+  <!-- board.dtb -->
+  <rect x="744" y="108" width="258" height="66" rx="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.8"/>
+  <text x="873" y="135" text-anchor="middle" font-size="14" font-weight="bold" fill="#B3541E">board.dtb</text>
+  <text x="873" y="156" text-anchor="middle" font-size="11.5" fill="#B3541E">扁平二进制设备树（U-Boot 搬运进内存）</text>
+
+  <!-- Connector from board.dtb down to Linux 内核 (routed cleanly on the RIGHT side -> enters unflatten from RIGHT or routes cleanly across gap without touching header!) -->
+  <!-- Wait: let's route cleanly down from board.dtb (x=873) into a horizontal channel at y=222 and enter unflatten_device_tree at x=190 (wait: header is at x=46..166, so x=190 or x=230 is 100% clear of header!) -->
+  <path d="M 873 174 L 873 218 L 220 218 L 220 296" fill="none" stroke="#E07B39" stroke-width="2" marker-end="url(#arr-orange)"/>
+  <rect x="424" y="205" width="246" height="24" rx="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.2"/>
+  <text x="547" y="221" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#B3541E">内核启动时通过寄存器传入 DTB 地址</text>
+
+  <!-- Band 2: Linux 内核 -->
+  <rect x="30" y="248" width="1000" height="148" rx="14" fill="#F7F9FC" stroke="#7B5FB5" stroke-width="1.6"/>
+  <rect x="46" y="258" width="144" height="24" rx="6" fill="#7B5FB5"/>
+  <text x="118" y="274" text-anchor="middle" font-size="12" font-weight="bold" fill="#FFFFFF">Linux 内核运行时</text>
+
+  <!-- Re-draw lower arrow segment over container background cleanly (at x=220, right of header x=46..190!) -->
+  <line x1="220" y1="248" x2="220" y2="296" stroke="#E07B39" stroke-width="2" marker-end="url(#arr-orange)"/>
+
+  <!-- Step 1: unflatten_device_tree -->
+  <rect x="56" y="300" width="268" height="76" rx="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <text x="190" y="329" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#5B3E96">unflatten_device_tree()</text>
+  <text x="190" y="350" text-anchor="middle" font-size="11.5" fill="#3D4E66">将二进制 dtb 解析为内核中的</text>
+  <text x="190" y="366" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#5B3E96">struct device_node 节点树</text>
+
+  <!-- Arrow PARSE -> BUS -->
+  <line x1="324" y1="338" x2="404" y2="338" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="364" y="325" text-anchor="middle" font-size="11" font-weight="bold" fill="#3D4E66">创建设备</text>
+  <text x="364" y="354" text-anchor="middle" font-size="10.5" fill="#4A5A72">platform_device</text>
+
+  <!-- Step 2: Platform 总线 -->
+  <rect x="408" y="300" width="248" height="76" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="532" y="329" text-anchor="middle" font-size="14" font-weight="bold" fill="#2F4B6E">Platform 总线匹配</text>
+  <text x="532" y="350" text-anchor="middle" font-size="11.5" fill="#3D4E66">拿设备节点的 compatible 属性</text>
+  <text x="532" y="366" text-anchor="middle" font-size="11.5" fill="#4A5A72">与已注册驱动的 of_match_table 比对</text>
+
+  <!-- Arrow BUS -> PROBE -->
+  <line x1="656" y1="338" x2="736" y2="338" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="696" y="325" text-anchor="middle" font-size="11" font-weight="bold" fill="#3F6F35">compatible</text>
+  <text x="696" y="354" text-anchor="middle" font-size="10.5" fill="#3F6F35">匹配后回调</text>
+
+  <!-- Step 3: xxx_probe -->
+  <rect x="740" y="300" width="262" height="76" rx="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.8"/>
+  <text x="871" y="329" text-anchor="middle" font-size="14" font-weight="bold" fill="#3F6F35">xxx_probe(pdev)</text>
+  <text x="871" y="350" text-anchor="middle" font-size="11.5" fill="#3D4E66">按节点资源（reg / irq / clk）</text>
+  <text x="871" y="366" text-anchor="middle" font-size="11.5" fill="#3F6F35">完成外设硬件初始化并注册驱动</text>
+
+  <!-- Bottom Comparison Callout: MCU vs Linux -->
+  <rect x="30" y="418" width="1000" height="70" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+  <rect x="46" y="430" width="114" height="24" rx="6" fill="#1F3A5F"/>
+  <text x="103" y="446" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#FFFFFF">MCU 静态对照</text>
+  <text x="176" y="447" font-size="12.5" font-weight="bold" fill="#1F3A5F">MCU（AUTOSAR MCAL / STM32 HAL）没有运行时“设备树解析 + 总线匹配”环节</text>
+  <text x="176" y="471" font-size="12" fill="#3D4E66">配置工具在编译前直接生成 xxx_Cfg.c 静态常量结构体数组，驱动 xxx_Init(&amp;xxx_Config) 启动时直接按指针读取硬件资源。</text>
+</svg>

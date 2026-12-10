@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="400" viewBox="0 0 1080 400">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4A78B8"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1080" height="400" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="540" y="34" text-anchor="middle" class="title">PLL 使能配置、锁定等待（含超时保护）与安全切换六步标准流程</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle">严守“先配系数 → 再使能 → 带超时等 LOCK → 再切系统源 → 读回确认”铁律，杜绝时钟毛刺与死循环</text>
+
+  <!-- Main Step Flow Panel -->
+  <rect x="24" y="72" width="1032" height="248" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- Step 1 -->
+  <rect x="38" y="96" width="144" height="92" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <text x="110" y="118" text-anchor="middle" class="label-blue">① 配置分频系数</text>
+  <text x="110" y="138" text-anchor="middle" class="small">PLL 未使能状态下</text>
+  <text x="110" y="155" text-anchor="middle" class="small">写 P / N / K 与分频比</text>
+  <text x="110" y="173" text-anchor="middle" class="small-muted" style="font-size:10px;">同步配好 Flash 等待态</text>
+  <line x1="182" y1="142" x2="204" y2="142" stroke="#4A78B8" stroke-width="2.0" marker-end="url(#arr-blue)"/>
+
+  <!-- Step 2 -->
+  <rect x="210" y="96" width="132" height="92" rx="10" ry="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+  <text x="276" y="118" text-anchor="middle" class="label-orange">② 使能 PLL</text>
+  <text x="276" y="138" text-anchor="middle" class="small">确认晶振已起振</text>
+  <text x="276" y="155" text-anchor="middle" class="small">置位 PLL 使能位</text>
+  <text x="276" y="173" text-anchor="middle" class="small-muted" style="font-size:10px;">VCO 开始捕获牵引</text>
+  <line x1="342" y1="142" x2="364" y2="142" stroke="#4A78B8" stroke-width="2.0" marker-end="url(#arr-blue)"/>
+
+  <!-- Step 3: Wait LOCK (with Timeout branch down) -->
+  <rect x="370" y="96" width="160" height="92" rx="10" ry="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.8"/>
+  <text x="450" y="118" text-anchor="middle" class="label-yellow">③ 轮询 LOCK 标志</text>
+  <text x="450" y="138" text-anchor="middle" class="small">等待环路锁定（μs~ms）</text>
+  <text x="450" y="155" text-anchor="middle" class="small">未锁前严禁使用输出</text>
+  <text x="450" y="173" text-anchor="middle" class="label-red" style="font-size:10px;">必须带超时计数器!</text>
+  <line x1="530" y1="142" x2="554" y2="142" stroke="#4A78B8" stroke-width="2.0" marker-end="url(#arr-blue)"/>
+
+  <!-- Timeout Protection Branch from Step 3 -->
+  <line x1="450" y1="188" x2="450" y2="234" stroke="#D9534F" stroke-width="2.0" marker-end="url(#arr-red)"/>
+  <text x="492" y="216" text-anchor="middle" class="label-red" style="font-size:10.5px;">超时未锁!</text>
+  <rect x="276" y="240" width="348" height="62" rx="8" ry="8" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.5"/>
+  <text x="450" y="261" text-anchor="middle" class="label-red">超时故障分支（防晶振虚焊导致启动死循环）</text>
+  <text x="450" y="280" text-anchor="middle" class="small">退出轮询 → 保持运行于片内备份 RC → 记录时钟故障 DTC / 进安全态</text>
+  <text x="450" y="295" text-anchor="middle" class="small-muted" style="font-size:9.5px;">避免无限 while(!LOCK) 触发看门狗反复复位，丢失诊断现场</text>
+
+  <!-- Step 4 -->
+  <rect x="560" y="96" width="144" height="92" rx="10" ry="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+  <text x="632" y="118" text-anchor="middle" class="label-purple">④ 稳定期校验</text>
+  <text x="632" y="138" text-anchor="middle" class="small">按 RM 要求等待</text>
+  <text x="632" y="155" text-anchor="middle" class="small">锁定检测稳定窗</text>
+  <text x="632" y="173" text-anchor="middle" class="small-muted" style="font-size:10px;">或分步升频防电流冲</text>
+  <line x1="704" y1="142" x2="726" y2="142" stroke="#4A78B8" stroke-width="2.0" marker-end="url(#arr-blue)"/>
+
+  <!-- Step 5 -->
+  <rect x="732" y="96" width="144" height="92" rx="10" ry="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+  <text x="804" y="118" text-anchor="middle" class="label-green">⑤ 切换系统源</text>
+  <text x="804" y="138" text-anchor="middle" class="small">先解锁写保护 Key</text>
+  <text x="804" y="155" text-anchor="middle" class="small">将多路器切至 PLL</text>
+  <text x="804" y="173" text-anchor="middle" class="small-muted" style="font-size:10px;">无毛刺切换至主频</text>
+  <line x1="876" y1="142" x2="898" y2="142" stroke="#4A78B8" stroke-width="2.0" marker-end="url(#arr-blue)"/>
+
+  <!-- Step 6 -->
+  <rect x="904" y="96" width="138" height="92" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <text x="973" y="118" text-anchor="middle" class="label-blue">⑥ 读回 + 开 CSS</text>
+  <text x="973" y="138" text-anchor="middle" class="small">读回状态确认切源</text>
+  <text x="973" y="155" text-anchor="middle" class="small">使能失锁监测中断</text>
+  <text x="973" y="173" text-anchor="middle" class="small-muted" style="font-size:10px;">保留内部 RC 作备份</text>
+
+  <!-- Step 4~6 Tip box bottom right -->
+  <rect x="652" y="240" width="390" height="62" rx="8" ry="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.3"/>
+  <text x="847" y="261" text-anchor="middle" font-size="11" class="label-green">AUTOSAR Mcu 映射（InitClock → DistributePllClock）</text>
+  <text x="847" y="280" text-anchor="middle" font-size="10.5" class="small">标准序：Mcu_InitClock() 启动 PLL → 轮询 Mcu_GetPllStatus()</text>
+  <text x="847" y="295" text-anchor="middle" font-size="9.5" class="small-muted">确认 MCU_PLL_LOCKED 后再调用 Mcu_DistributePllClock()</text>
+
+  <!-- Bottom Summary Bar -->
+  <rect x="24" y="334" width="1032" height="50" rx="10" ry="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.3"/>
+  <text x="540" y="355" text-anchor="middle" class="label-yellow">高危禁忌：升频至 200~300 MHz 前必须先更新 Flash 等待态（Wait States）；低功耗唤醒恢复须严格重复 ①~⑥ 顺序</text>
+  <text x="540" y="373" text-anchor="middle" class="small">实车排障提示：若唤醒后首帧 CAN 出现位错误或外设初始化偶发失败，优先检查是否未等 LOCK 就绪即提前启动通讯外设</text>
+</svg>

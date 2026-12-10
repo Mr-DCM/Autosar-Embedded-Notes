@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="430" viewBox="0 0 1080 430">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4A78B8"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1080" height="430" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="540" y="34" text-anchor="middle" class="title">ECU 电源前端三级递进防护链（MOV 粗钳 → 抛负载 TVS 精钳 → LC 高频滤波）</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle">分级防御哲学：先粗后细、各削一层威胁（能量 → 电压 → 频率），不可指望单颗器件包打天下</text>
+
+  <!-- Main Schematic Panel -->
+  <rect x="24" y="72" width="1032" height="278" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- Top White Schematic Area -->
+  <rect x="40" y="88" width="1000" height="154" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- KL30 Source -->
+  <rect x="54" y="128" width="78" height="42" rx="8" ry="8" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.6"/>
+  <text x="93" y="146" text-anchor="middle" class="label-red">KL30 输入</text>
+  <text x="93" y="162" text-anchor="middle" class="small-muted" style="font-size:9.5px;">含 60V+ 瞬态</text>
+
+  <!-- Main Power Bus Line y=149 -->
+  <line x1="132" y1="149" x2="170" y2="149" stroke="#E07B39" stroke-width="2.4"/>
+
+  <!-- Fuse / Series Limiting Element -->
+  <rect x="170" y="135" width="76" height="28" rx="6" ry="6" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+  <text x="208" y="153" text-anchor="middle" class="label-yellow" style="font-size:11px;">熔丝 / 限流</text>
+  <line x1="246" y1="149" x2="340" y2="149" stroke="#E07B39" stroke-width="2.4"/>
+
+  <!-- Stage 1: MOV Shunt to GND at x=340 -->
+  <circle cx="340" cy="149" r="4" fill="#E07B39"/>
+  <line x1="340" y1="149" x2="340" y2="168" stroke="#E07B39" stroke-width="2.0"/>
+  <rect x="278" y="168" width="124" height="42" rx="8" ry="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="340" y="186" text-anchor="middle" class="label-orange">① 压敏电阻 MOV</text>
+  <text x="340" y="202" text-anchor="middle" class="small-muted" style="font-size:10px;">高能粗钳（抗 J 级）</text>
+  <line x1="340" y1="210" x2="340" y2="225" stroke="#5A6B84" stroke-width="1.8"/>
+  <line x1="328" y1="225" x2="352" y2="225" stroke="#5A6B84" stroke-width="2.0"/>
+  <line x1="332" y1="230" x2="348" y2="230" stroke="#5A6B84" stroke-width="1.5"/>
+  <line x1="336" y1="235" x2="344" y2="235" stroke="#5A6B84" stroke-width="1.2"/>
+
+  <!-- Decoupling / Wire between MOV and TVS -->
+  <line x1="340" y1="149" x2="540" y2="149" stroke="#E07B39" stroke-width="2.4"/>
+  <rect x="412" y="137" width="60" height="24" rx="4" ry="4" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.2"/>
+  <text x="442" y="153" text-anchor="middle" class="small-muted" style="font-size:9.5px;">退耦/走线</text>
+
+  <!-- Stage 2: TVS Shunt to GND at x=540 -->
+  <circle cx="540" cy="149" r="4" fill="#D9534F"/>
+  <line x1="540" y1="149" x2="540" y2="168" stroke="#D9534F" stroke-width="2.0"/>
+  <rect x="470" y="168" width="140" height="42" rx="8" ry="8" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.6"/>
+  <text x="540" y="186" text-anchor="middle" class="label-red">② 抛负载 TVS</text>
+  <text x="540" y="202" text-anchor="middle" class="small-muted" style="font-size:10px;">ps~ns 级精细钳位</text>
+  <line x1="540" y1="210" x2="540" y2="225" stroke="#5A6B84" stroke-width="1.8"/>
+  <line x1="528" y1="225" x2="552" y2="225" stroke="#5A6B84" stroke-width="2.0"/>
+  <line x1="532" y1="230" x2="548" y2="230" stroke="#5A6B84" stroke-width="1.5"/>
+  <line x1="536" y1="235" x2="544" y2="235" stroke="#5A6B84" stroke-width="1.2"/>
+
+  <!-- Stage 3: LC Low-Pass Filter (x=660..840) -->
+  <line x1="540" y1="149" x2="660" y2="149" stroke="#7B5FB5" stroke-width="2.4"/>
+  <!-- Inductor L symbol (3 arcs) -->
+  <path d="M 660,149 Q 672,130 684,149 Q 696,130 708,149 Q 720,130 732,149 Q 744,130 756,149" fill="none" stroke="#7B5FB5" stroke-width="2.4"/>
+  <text x="708" y="128" text-anchor="middle" class="label-purple" style="font-size:11px;">③ 前端共模/差模电感 L</text>
+  <line x1="756" y1="149" x2="884" y2="149" stroke="#4A78B8" stroke-width="2.4" marker-end="url(#arr-blue)"/>
+
+  <!-- Filter Cap C to GND at x=804 -->
+  <circle cx="804" cy="149" r="4" fill="#7B5FB5"/>
+  <line x1="804" y1="149" x2="804" y2="180" stroke="#7B5FB5" stroke-width="2.0"/>
+  <line x1="788" y1="180" x2="820" y2="180" stroke="#7B5FB5" stroke-width="2.4"/>
+  <line x1="788" y1="188" x2="820" y2="188" stroke="#7B5FB5" stroke-width="2.4"/>
+  <line x1="804" y1="188" x2="804" y2="225" stroke="#7B5FB5" stroke-width="2.0"/>
+  <text x="848" y="188" text-anchor="middle" class="label-purple" style="font-size:10.5px;">滤波电容 C</text>
+  <text x="848" y="203" text-anchor="middle" class="small-muted" style="font-size:9.5px;">滤除 3a/3b</text>
+  <line x1="792" y1="225" x2="816" y2="225" stroke="#5A6B84" stroke-width="2.0"/>
+  <line x1="796" y1="230" x2="812" y2="230" stroke="#5A6B84" stroke-width="1.5"/>
+  <line x1="800" y1="235" x2="808" y2="235" stroke="#5A6B84" stroke-width="1.2"/>
+
+  <!-- Downstream Protected Stage -->
+  <rect x="890" y="118" width="134" height="64" rx="10" ry="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="957" y="142" text-anchor="middle" class="label-green">后级 DCDC / SBC</text>
+  <text x="957" y="160" text-anchor="middle" class="small">安全耐压域 (如 42 V)</text>
+  <text x="957" y="175" text-anchor="middle" class="small-muted" style="font-size:9.5px;">洁净供电 + 双向 EMI</text>
+
+  <!-- Bottom 3 Stage Explanation Cards inside Main Panel -->
+  <rect x="40" y="256" width="318" height="80" rx="10" ry="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+  <text x="199" y="276" text-anchor="middle" class="label-orange">第 1 级：削能量（MOV 压敏电阻）</text>
+  <text x="199" y="294" text-anchor="middle" class="small">先扛大能量浪涌（J 级），保护后级 TVS 不过载</text>
+  <text x="199" y="311" text-anchor="middle" class="small-muted">特点：耐能强，但响应较慢、钳位电压随电流漂移</text>
+  <text x="199" y="326" text-anchor="middle" class="small-muted">配合前级熔丝防止器件击穿后发生短路起火</text>
+
+  <rect x="380" y="256" width="318" height="80" rx="10" ry="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.4"/>
+  <text x="539" y="276" text-anchor="middle" class="label-red">第 2 级：削电压（抛负载专用 TVS）</text>
+  <text x="539" y="294" text-anchor="middle" class="small">响应速度 ps~ns 级，将残余高压精确钳位至安全值</text>
+  <text x="539" y="311" text-anchor="middle" class="small-muted">选型核心：钳位电压 V_c &lt; 后级 DCDC 最大耐压</text>
+  <text x="539" y="326" text-anchor="middle" class="small-muted">应对 Pulse 1 / 2a / 5a/5b 等全系列高压脉冲</text>
+
+  <rect x="720" y="256" width="320" height="80" rx="10" ry="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+  <text x="880" y="276" text-anchor="middle" class="label-purple">第 3 级：削频率（前端 LC 低通滤波）</text>
+  <text x="880" y="294" text-anchor="middle" class="small">滤除 Pulse 3a/3b（ns~μs 级开关弹跳高频毛刺群）</text>
+  <text x="880" y="311" text-anchor="middle" class="small-muted">同时阻止内部 DCDC 开关噪声反向窜出线束（EMC）</text>
+  <text x="880" y="326" text-anchor="middle" class="small-muted">参数需与 DCDC 开关频率交叉避开谐振峰</text>
+
+  <!-- Bottom Rule Bar -->
+  <rect x="24" y="366" width="1032" height="48" rx="10" ry="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.3"/>
+  <text x="540" y="387" text-anchor="middle" class="label-green">PCB 布局铁律：MOV 与 TVS 必须紧贴连接器入口摆放并短粗接地 —— 引线过长产生的寄生电感会让钳位电压“来不及护住后级”</text>
+  <text x="540" y="405" text-anchor="middle" class="small">源头治理不可省：板内继电器/电磁阀感性关断尖峰会直接从内侧打上电源轨，须在驱动侧就近加续流二极管或主动钳位</text>
+</svg>

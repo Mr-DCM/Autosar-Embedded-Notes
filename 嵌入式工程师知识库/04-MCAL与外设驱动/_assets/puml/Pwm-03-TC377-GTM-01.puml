@@ -1,0 +1,25 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title GTM 中与 MCAL Pwm 相关的最小视图（TC377）
+
+rectangle "MCAL Pwm\n逻辑通道" as PwmCh <<blue>>
+
+package "TC377 GTM 模块" {
+  rectangle "CMU\n时钟管理：产生固定频率时钟簇" as CMU <<purple>>
+  rectangle "TOM 子模块\n通道 0..15（16bit，普通 PWM 主力）" as TOM <<green>>
+  rectangle "ATOM 子模块\n通道 0..7（24bit，高精度/复杂波形）" as ATOM <<green>>
+  rectangle "DTM（可选）\n硬件死区插入" as DTM <<orange>>
+  rectangle "MAP / TOUTSEL\n输出映射：通道 → 引脚" as MAP <<orange>>
+}
+
+rectangle "芯片物理引脚\n(Port 复用配合)" as PIN <<yellow>>
+
+PwmCh --> TOM
+PwmCh --> ATOM
+CMU ..> TOM : 提供计数时钟（定分辨率）
+CMU ..> ATOM : 提供计数时钟
+TOM --> DTM
+ATOM --> DTM
+DTM --> MAP
+MAP --> PIN : 波形最终出口
+@enduml

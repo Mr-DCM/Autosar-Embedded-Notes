@@ -1,0 +1,28 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+skinparam ParticipantPadding 8
+title ComM→Nm→CanNm 请求链与睡眠指示链
+autonumber
+participant "应用/ComM用户" as APP <<green>>
+participant ComM <<yellow>>
+participant Nm <<purple>>
+participant CanNm <<blue>>
+participant "CAN总线" as BUS <<orange>>
+
+== 网络请求 ==
+APP -> ComM : ComM_RequestComMode\n(User, FULL)
+ComM -> Nm : Nm_NetworkRequest()
+Nm -> CanNm : CanNm_NetworkRequest()
+CanNm -> BUS : 进 Network Mode\n按 CanNmMsgCycleTime 发 NM PDU
+== 睡眠方向 ==
+APP -> ComM : ComM_RequestComMode\n(User, NO_COM) 全部释放
+ComM -> Nm : Nm_NetworkRelease()
+Nm -> CanNm : CanNm_NetworkRelease()
+CanNm -> CanNm : NetworkMode 超时\n→ PrepareBusSleep → BusSleep
+CanNm -> Nm : Nm_PrepareBusSleepMode /\nNm_BusSleepMode
+Nm -> ComM : ComM_Nm_PrepareBusSleepMode /\nComM_Nm_BusSleepMode
+ComM -> ComM : 无诊断/无请求\n→ 通知 CanSM 停通信并允许睡眠
+== 对端活动 ==
+BUS -> CanNm : 收到他人 NM PDU\n（重置接收超时）
+CanNm -> CanNm : 只要有人还在发，\n全网没人能进 BusSleep
+@enduml

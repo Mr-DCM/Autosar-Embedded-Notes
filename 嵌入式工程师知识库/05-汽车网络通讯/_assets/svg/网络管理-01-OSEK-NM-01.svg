@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="680" viewBox="0 0 1120 680" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+  <defs>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D9534F"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1120" height="680" fill="#FFFFFF"/>
+  <text x="560" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#1F3A5F">OSEK 直接 NM 状态机（OSEK NM 2.5.3 / ISO 17356-5 标准口径）</text>
+
+  <!-- Start -> NMOff -->
+  <circle cx="52" cy="82" r="9" fill="#1F3A5F"/>
+  <line x1="61" y1="82" x2="104" y2="82" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <rect x="108" y="58" width="112" height="48" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.8"/>
+  <text x="164" y="87" text-anchor="middle" font-size="14" font-weight="bold" fill="#2F4B6E">NMOff</text>
+
+  <!-- NMOn Outer Composite State -->
+  <rect x="20" y="142" width="896" height="516" rx="16" fill="#F7F9FC" stroke="#7A96BC" stroke-width="1.8"/>
+  <rect x="34" y="152" width="96" height="26" rx="8" fill="#E8EEF6" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="82" y="170" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1F3A5F">NMOn</text>
+
+  <!-- NMOff -> NMInit -->
+  <line x1="164" y1="106" x2="164" y2="180" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text x="176" y="130" text-anchor="start" font-size="12" font-weight="bold" fill="#3D4E66">上电 / NM_Start</text>
+
+  <!-- NMInit inside NMOn -->
+  <rect x="108" y="184" width="112" height="48" rx="12" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.8"/>
+  <text x="164" y="213" text-anchor="middle" font-size="14" font-weight="bold" fill="#8A6100">NMInit</text>
+
+  <!-- NMAwake Inner Composite State (widened to x=40..602 for generous label padding!) -->
+  <rect x="40" y="264" width="562" height="374" rx="14" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.6"/>
+  <rect x="54" y="274" width="96" height="26" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="102" y="292" text-anchor="middle" font-size="13" font-weight="bold" fill="#2F4B6E">NMAwake</text>
+
+  <!-- NMInit -> NMReset -->
+  <line x1="164" y1="232" x2="164" y2="306" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text x="176" y="254" text-anchor="start" font-size="12" font-weight="bold" fill="#3D4E66">初始化完成</text>
+
+  <!-- 1. NMReset -->
+  <rect x="122" y="310" width="214" height="58" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.8"/>
+  <text x="229" y="334" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#2F4B6E">NMReset</text>
+  <text x="229" y="355" text-anchor="middle" font-size="12" fill="#4A5A72">自检 / 确定节点可用性</text>
+
+  <!-- 2. NMNormal -->
+  <rect x="294" y="418" width="276" height="68" rx="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.8"/>
+  <text x="432" y="443" text-anchor="middle" font-size="14" font-weight="bold" fill="#3F6F35">NMNormal</text>
+  <text x="432" y="463" text-anchor="middle" font-size="11.5" fill="#3F6F35">参与逻辑环：Active(发令牌) / Passive(静默)</text>
+
+  <!-- 3. NMLimpHome -->
+  <rect x="60" y="536" width="194" height="84" rx="12" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.8"/>
+  <text x="157" y="560" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#A12F2B">NMLimpHome</text>
+  <text x="157" y="581" text-anchor="middle" font-size="11.5" fill="#A12F2B">收发持续失败，仅发 LimpHome</text>
+  <text x="157" y="601" text-anchor="middle" font-size="11" fill="#A12F2B">(含 LimpHomePrepSleep)</text>
+
+  <!-- 4. NMNormalPrepSleep -->
+  <rect x="304" y="544" width="266" height="76" rx="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.8"/>
+  <text x="437" y="568" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#B3541E">NMNormalPrepSleep</text>
+  <text x="437" y="589" text-anchor="middle" font-size="11.5" fill="#B3541E">已请求休眠 (Sleep.Ind)</text>
+  <text x="437" y="608" text-anchor="middle" font-size="11.5" fill="#B3541E">仍参与环等待全网一致</text>
+
+  <!-- 5. NMBusSleep (Top-Right) -->
+  <rect x="688" y="306" width="204" height="66" rx="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.8"/>
+  <text x="790" y="334" text-anchor="middle" font-size="14" font-weight="bold" fill="#5B3E96">NMBusSleep</text>
+  <text x="790" y="356" text-anchor="middle" font-size="11.5" fill="#5B3E96">总线休眠（停发停收 / 低功耗）</text>
+
+  <!-- 6. NMWaitBusSleep (Bottom-Right) -->
+  <rect x="682" y="544" width="214" height="76" rx="12" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.8"/>
+  <text x="789" y="568" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#8A6100">NMWaitBusSleep</text>
+  <text x="789" y="589" text-anchor="middle" font-size="11.5" fill="#8A6100">收/发 Sleep.Ack 后停发</text>
+  <text x="789" y="608" text-anchor="middle" font-size="11.5" fill="#8A6100">等 T_WaitBusSleep 超时</text>
+
+  <!-- Outside Right of NMOn: NMShutdown -> [*] -->
+  <rect x="976" y="308" width="124" height="62" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.8"/>
+  <text x="1038" y="344" text-anchor="middle" font-size="14" font-weight="bold" fill="#2F4B6E">NMShutdown</text>
+
+  <line x1="1038" y1="370" x2="1038" y2="432" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <circle cx="1038" cy="448" r="11" fill="#FFFFFF" stroke="#1F3A5F" stroke-width="2"/>
+  <circle cx="1038" cy="448" r="6.5" fill="#1F3A5F"/>
+
+  <!-- === ZERO-CROSSING, ZERO-OVERLAP TRANSITIONS === -->
+  <!-- NMReset -> NMNormal -->
+  <polyline points="282,368 282,394 384,394 384,414" fill="none" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <text x="392" y="388" text-anchor="start" font-size="11.5" font-weight="bold" fill="#3F6F35">自检通过 (发 Alive 入环)</text>
+
+  <!-- NMReset -> NMLimpHome -->
+  <line x1="150" y1="368" x2="150" y2="532" stroke="#D9534F" stroke-width="1.7" marker-end="url(#arr-red)"/>
+  <text x="142" y="454" text-anchor="end" font-size="11.5" font-weight="bold" fill="#A12F2B">本节点故障</text>
+
+  <!-- NMNormal <-> NMLimpHome -->
+  <polyline points="294,446 212,446 212,532" fill="none" stroke="#D9534F" stroke-width="1.6" marker-end="url(#arr-red)"/>
+  <text x="252" y="438" text-anchor="middle" font-size="11" font-weight="bold" fill="#A12F2B">故障超限</text>
+
+  <polyline points="236,536 236,474 290,474" fill="none" stroke="#5B9A4D" stroke-width="1.6" marker-end="url(#arr-green)"/>
+  <text x="244" y="514" text-anchor="start" font-size="11" font-weight="bold" fill="#3F6F35">故障恢复</text>
+
+  <!-- NMNormal <-> NMNormalPrepSleep (both labels placed cleanly inside NMAwake!) -->
+  <line x1="336" y1="486" x2="336" y2="540" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <text x="344" y="508" text-anchor="start" font-size="11" font-weight="bold" fill="#B3541E">GotoMode(BusSleep)</text>
+  <text x="344" y="525" text-anchor="start" font-size="11" fill="#B3541E">置 Sleep.Ind</text>
+
+  <line x1="482" y1="544" x2="482" y2="490" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <text x="490" y="518" text-anchor="start" font-size="11" font-weight="bold" fill="#3F6F35">GotoMode(Awake)</text>
+
+  <!-- NMNormalPrepSleep -> NMWaitBusSleep (STRAIGHT RIGHT!) -->
+  <line x1="570" y1="582" x2="678" y2="582" stroke="#E07B39" stroke-width="2" marker-end="url(#arr-orange)"/>
+  <text x="642" y="566" text-anchor="middle" font-size="11" font-weight="bold" fill="#B3541E">全网 Sleep.Ind</text>
+  <text x="642" y="601" text-anchor="middle" font-size="11" font-weight="bold" fill="#B3541E">+ Sleep.Ack</text>
+
+  <!-- NMWaitBusSleep -> NMNormal (clean up-left into open corridor!) -->
+  <polyline points="736,544 736,452 574,452" fill="none" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <rect x="614" y="426" width="128" height="40" rx="8" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.1"/>
+  <text x="678" y="443" text-anchor="middle" font-size="11" font-weight="bold" fill="#3F6F35">收到无 Ack 报文</text>
+  <text x="678" y="459" text-anchor="middle" font-size="11" font-weight="bold" fill="#3F6F35">或取消休眠</text>
+
+  <!-- NMWaitBusSleep -> NMBusSleep (STRAIGHT UP, generous space to right edge of NMOn x=916!) -->
+  <line x1="798" y1="544" x2="798" y2="376" stroke="#5A6B84" stroke-width="2" marker-end="url(#arr-slate)"/>
+  <text x="808" y="456" text-anchor="start" font-size="11.5" font-weight="bold" fill="#3D4E66">T_WaitBusSleep</text>
+  <text x="808" y="474" text-anchor="start" font-size="11.5" font-weight="bold" fill="#3D4E66">到期</text>
+
+  <!-- NMBusSleep -> NMReset (STRAIGHT LEFT across top corridor!) -->
+  <line x1="688" y1="339" x2="340" y2="339" stroke="#5A6B84" stroke-width="2" marker-end="url(#arr-slate)"/>
+  <rect x="462" y="324" width="126" height="28" rx="14" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="525" y="343" text-anchor="middle" font-size="12" font-weight="bold" fill="#2F4B6E">总线 / 应用唤醒</text>
+
+  <!-- NMBusSleep -> NMShutdown (STRAIGHT RIGHT!) -->
+  <line x1="892" y1="339" x2="972" y2="339" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text x="945" y="328" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#3D4E66">允许下电</text>
+
+  <!-- NMOn -> NMShutdown (Nm_Stop) -->
+  <polyline points="916,242 1038,242 1038,304" fill="none" stroke="#D9534F" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arr-red)"/>
+  <text x="984" y="232" text-anchor="middle" font-size="12" font-weight="bold" fill="#A12F2B">Nm_Stop（任意子态）</text>
+</svg>

@@ -1,0 +1,18 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title Alarm 生命周期与到期动作
+autonumber
+participant "OS tick\n(Counter)" as C <<orange>>
+participant "Alarm" as A <<blue>>
+participant "动作目标" as T <<green>>
+
+C -> A : 每 tick 递增，Alarm 到期计数=当前值
+A -> T : ActivateTask(Task_10ms)（最常用）
+A -> T : SetEvent(Task_Rx, EV_10ms)
+A -> A : IncrementCounter(软Counter2)（级联：造慢节拍）
+A -> T : CallbackFunction（SC1 回调，上下文=计数中断）
+note over A
+  到期后：cycle=0 为单次触发；
+  cycle>0 则按 cycle 自动递增重装
+end note
+@enduml

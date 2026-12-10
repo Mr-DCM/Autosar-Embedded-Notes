@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="430" viewBox="0 0 1060 430">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1060" height="430" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="530" y="34" text-anchor="middle" class="title">ECU 配置（ECUC）的逻辑总集树与物理多文件合成模型</text>
+  <text x="530" y="54" text-anchor="middle" class="subtitle">逻辑上是一棵覆盖全部 BSW/MCAL 模块的配置树 · 物理上拆分为多个 .arxml / .xdm 文件，由配置工具加载合成</text>
+
+  <!-- Main Panel: Logical Tree -->
+  <rect x="24" y="70" width="1012" height="228" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- Root Node -->
+  <rect x="330" y="86" width="400" height="44" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.8"/>
+  <text x="530" y="106" text-anchor="middle" class="label-blue" style="font-size:13.5px;">ECU 配置逻辑总集（ECUC 元模型根）</text>
+  <text x="530" y="122" text-anchor="middle" class="small-muted">工具加载后合成的“一整棵树” · 每个模块配置 = 定义 × 你的取值</text>
+
+  <!-- Fan-out Lines from Root to 5 Modules -->
+  <line x1="530" y1="130" x2="530" y2="152" stroke="#7A96BC" stroke-width="2.0"/>
+  <line x1="132" y1="152" x2="928" y2="152" stroke="#7A96BC" stroke-width="2.0"/>
+  <line x1="132" y1="152" x2="132" y2="174" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <line x1="331" y1="152" x2="331" y2="174" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <line x1="530" y1="152" x2="530" y2="174" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <line x1="729" y1="152" x2="729" y2="174" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <line x1="928" y1="152" x2="928" y2="174" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+
+  <!-- Module 1: Os -->
+  <rect x="44" y="180" width="176" height="100" rx="10" ry="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+  <text x="132" y="203" text-anchor="middle" class="label-green">Os 模块分支</text>
+  <text x="132" y="224" text-anchor="middle" class="small">OsTask / OsEvent</text>
+  <text x="132" y="242" text-anchor="middle" class="small">OsScheduleTable</text>
+  <text x="132" y="260" text-anchor="middle" class="small-muted">OsCounter / SpinLock</text>
+
+  <!-- Module 2: Com -->
+  <rect x="243" y="180" width="176" height="100" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <text x="331" y="203" text-anchor="middle" class="label-blue">Com 模块分支</text>
+  <text x="331" y="224" text-anchor="middle" class="small">ComSignal 信号定义</text>
+  <text x="331" y="242" text-anchor="middle" class="small">ComIPdu 组包与周期</text>
+  <text x="331" y="260" text-anchor="middle" class="small-muted">超时监控与回调</text>
+
+  <!-- Module 3: PduR -->
+  <rect x="442" y="180" width="176" height="100" rx="10" ry="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+  <text x="530" y="203" text-anchor="middle" class="label-orange">PduR 模块分支</text>
+  <text x="530" y="224" text-anchor="middle" class="small">PduRRoutingPaths</text>
+  <text x="530" y="242" text-anchor="middle" class="small">源 PDU ↔ 目的 PDU</text>
+  <text x="530" y="260" text-anchor="middle" class="small-muted">引用 EcuC 全局 PDU</text>
+
+  <!-- Module 4: CanIf / Can -->
+  <rect x="641" y="180" width="176" height="100" rx="10" ry="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+  <text x="729" y="203" text-anchor="middle" class="label-yellow">CanIf / Can 分支</text>
+  <text x="729" y="224" text-anchor="middle" class="small">CanIfTxPdu / RxPdu</text>
+  <text x="729" y="242" text-anchor="middle" class="small">CanController / HOH</text>
+  <text x="729" y="260" text-anchor="middle" class="small-muted">波特率与硬件滤波</text>
+
+  <!-- Module 5: NvM / Fee / Dcm -->
+  <rect x="840" y="180" width="176" height="100" rx="10" ry="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+  <text x="928" y="203" text-anchor="middle" class="label-purple">NvM / Fee / Dcm…</text>
+  <text x="928" y="224" text-anchor="middle" class="small">NvMBlockDescriptor</text>
+  <text x="928" y="242" text-anchor="middle" class="small">DcmDspDid / DemEvent</text>
+  <text x="928" y="260" text-anchor="middle" class="small-muted">及 EcuM / BswM 等</text>
+
+  <!-- Bottom Physical Storage Layer -->
+  <rect x="24" y="314" width="1012" height="100" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="44" y="326" width="336" height="22" rx="11" ry="11" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.1"/>
+  <text x="212" y="341" text-anchor="middle" class="label-purple">物理存储形态：按模块 / 按层级拆分为多个文件</text>
+
+  <rect x="44" y="358" width="214" height="42" rx="8" ry="8" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="151" y="376" text-anchor="middle" class="label-blue">Base 层（厂商默认 .xdm）</text>
+  <text x="151" y="392" text-anchor="middle" class="small-muted">MCAL/BSW 基础包，禁直接修改</text>
+
+  <rect x="280" y="358" width="224" height="42" rx="8" ry="8" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="392" y="376" text-anchor="middle" class="label-green">Extension 工程层（.arxml/.xdm）</text>
+  <text x="392" y="392" text-anchor="middle" class="small-muted">项目差异：报文 / 任务 / 引脚配置</text>
+
+  <rect x="526" y="358" width="214" height="42" rx="8" ry="8" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.2"/>
+  <text x="633" y="376" text-anchor="middle" class="label-orange">Variant 变体层（车型差异）</text>
+  <text x="633" y="392" text-anchor="middle" class="small-muted">左/右舵、高/低配，最高覆盖优先级</text>
+
+  <rect x="762" y="358" width="254" height="42" rx="8" ry="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.3"/>
+  <text x="889" y="376" text-anchor="middle" class="label-yellow">辨析：全局 ECUC ≠ EcuC BSW 模块</text>
+  <text x="889" y="392" text-anchor="middle" class="small-muted">后者仅存 EcucPduCollection 全局 PDU</text>
+</svg>

@@ -1,0 +1,20 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 中断进入时：硬件自动保存 vs 软件继续保存（双平台对比）
+
+participant "外设事件" as IRQ <<yellow>>
+participant "CPU 硬件" as HW <<purple>>
+participant "ISR / OS" as SW <<blue>>
+
+IRQ -> HW : 触发已使能中断
+activate HW
+alt TriCore（TC1.6.2P）
+  HW -> HW : 硬件自动保存 Upper Context\n(PCXI, PSW, A10-A15[含返回地址A11], D8-D15)\n到 CSA 链表
+else Cortex-M4/M7
+  HW -> HW : 硬件自动压栈 8 字\n(R0-R3, R12, LR, PC, xPSR)\n到当前活跃栈 (MSP 或 PSP)
+end
+HW -> SW : 跳转到向量表入口
+SW -> SW : 软件按需保存额外寄存器\n(M: R4-R11；TriCore: svlcx 保存 Lower Context)
+SW -> SW : 处理完毕，返回指令触发硬件恢复现场
+deactivate HW
+@enduml

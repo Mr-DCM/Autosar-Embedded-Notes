@@ -1,0 +1,17 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title trap 定位工作流（TC377）
+
+start
+:trap 入口保存现场（Upper Context 已入 CSA）;
+:① 取三元组\n• 读 D15 → TIN\n• 确定 Trap Class（入口向量即 Class）\n• 从上下文取出错 PC;
+:② 反查源码\n• PC → map 文件定位符号\n• addr2line / elf 工具 → 源码行;
+:③ 回溯调用栈\n• 沿 PCXI 遍历 CSA 链（TRACE32 stack unwind）\n• 得到调用链 → 圈定嫌疑代码;
+if (触发源明显?) then (是)
+  #EAF4E4:按根因清单归因 → 修复;
+else (否)
+  #FFF2CC:检查栈边界 / 保护区域 / 外设时钟状态\n加栈检测与 MPU 保护后复现;
+endif
+:回归验证 + 把根因写进复盘;
+stop
+@enduml

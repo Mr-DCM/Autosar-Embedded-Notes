@@ -1,0 +1,19 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 临界区守卫对象生命周期（含提前 return 路径）
+
+participant "业务函数" as F <<blue>>
+participant "CriticalGuard\n(栈对象)" as G <<green>>
+participant "硬件中断状态" as IRQ <<orange>>
+
+F -> G : 构造（作用域开头）
+G -> IRQ : 读取并保存 PRIMASK，执行 __disable_irq()
+F -> F : 正常业务逻辑...
+alt 检查失败，提前 return
+  F ->> G : 退出作用域，调用析构函数
+else 正常走到作用域结尾
+  F ->> G : 退出作用域，调用析构函数
+end
+G -> IRQ : 若原 PRIMASK == 0 则恢复开中断
+note over F, IRQ : 无论哪条 return 路径离开作用域，\n编译器保证析构执行——不依赖异常
+@enduml

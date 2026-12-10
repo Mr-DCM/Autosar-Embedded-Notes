@@ -7,21 +7,7 @@
 
 Git 的核心是**三区模型**：工作区（你正在改的文件）、暂存区（下次提交的快照草稿）、本地版本库（.git 里一条不可变历史），远端只是另一份库。理解三区，一半的 Git 困惑自动消失——**add 是拍照前取景，commit 才是按快门，push 是把照片寄给同事**。
 
-```plantuml
-@startuml
-title Git 三区 + 远端：一次提交的旅程
-skinparam defaultFontName "Microsoft YaHei"
-rectangle "工作区\n(正在编辑的文件)" as WT
-rectangle "暂存区 index\n(下次提交的草稿)" as IDX
-rectangle "本地版本库\n(.git 里的历史)" as LOC
-rectangle "远端 origin\n(GitLab 服务器)" as REM
-WT --> IDX : git add
-IDX --> LOC : git commit
-LOC --> REM : git push
-REM --> LOC : git fetch / pull
-LOC --> WT : git restore / checkout
-@enduml
-```
+![Git 三区 + 远端：一次提交的旅程](../../_assets/svg/Git与版本管理-01-Git基础-01.svg)
 
 两个嵌入式特有直觉：
 

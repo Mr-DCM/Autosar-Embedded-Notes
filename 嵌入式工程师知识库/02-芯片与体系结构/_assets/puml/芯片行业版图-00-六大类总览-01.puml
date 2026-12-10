@@ -1,0 +1,24 @@
+@startmindmap
+!include ../../../../tools/puml-theme-kb.iuml
+title 汽车芯片六大类（按工程师遇到的场景分）
+
+* 汽车芯片六大类
+** 1 MCU / 实时处理器
+*** AURIX TC3xx ｜ S32K ｜ RH850 ｜ SPC5 ｜ AM263x
+*** 你写驱动的芯片：MCAL/BSW 主战场
+** 2 SoC / 域控 / 智驾
+*** TDA4 ｜ Orin ｜ R-Car ｜ 8295 ｜ 征程 ｜ EyeQ
+*** 隔壁工种：座舱/智驾域，CP 工程师的升级接口
+** 3 收发器 / 物理层
+*** CAN: TJA ｜ TCAN ｜ TLE\nLIN ｜ 以太网 PHY: 88Q2112 ｜ DP83TC81x/TG72x ｜ TJA1101
+*** 你配置最多的非 MCU 芯片：唤醒/休眠/部分网络
+** 4 SBC / PMIC
+*** UJA/FS ｜ TLE926x/TLF ｜ TPS6538x
+*** ECU 心脏起搏器：供电+复位+看门狗+唤醒四合一
+** 5 模拟 / 电源 / 驱动
+*** LDO/DCDC ｜ 栅极驱动 ｜ 高边开关 ｜ 电机预驱
+*** 电源树与驱动链路：时序/EMC/诊断反馈的硬件侧
+** 6 专用 AFE / 传感器
+*** BMS: BQ ｜ LTC68xx ｜ MC33771 ｜ 雷达 AWR ｜ 音频 A2B
+*** 一颗芯片一个专业：懂接口与诊断即可
+@endmindmap

@@ -55,22 +55,21 @@
     /AUTOSAR/EcucDefs/Os/OsTask</DEFINITION-REF>    ← ② 抽屉类型：Os 的 Task 定义
   <PARAMETER-VALUES>
     <ECUC-NUMERICAL-PARAM-VALUE>
-      <SHORT-NAME>OsTaskActivation</SHORT-NAME>
-      <DEFINITION-REF .../OsTaskActivation</DEFINITION-REF>
-      <VALUE>1</VALUE>                              ← ③ 单次激活排队数=1
+      <DEFINITION-REF DEST="ECUC-INTEGER-PARAM-DEF">/AUTOSAR/EcucDefs/Os/OsTask/OsTaskActivation</DEFINITION-REF>
+      <VALUE>1</VALUE>                              ← ③ 单次激活排队数=1（参数值节点无 SHORT-NAME）
     </ECUC-NUMERICAL-PARAM-VALUE>
     ...
   </PARAMETER-VALUES>
   <REFERENCE-VALUES>
     <ECUC-REFERENCE-VALUE>
-      <SHORT-NAME>OsTaskScheduleRef</SHORT-NAME>
-      <VALUE-REF>/Os/OS/SchTbl_10ms</VALUE-REF>     ← ④ 它挂在哪个调度表
+      <DEFINITION-REF DEST="ECUC-REFERENCE-DEF">/AUTOSAR/EcucDefs/Os/OsTask/OsTaskEventRef</DEFINITION-REF>
+      <VALUE-REF DEST="ECUC-CONTAINER-VALUE">/Os/OS/Ev_10ms</VALUE-REF>     ← ④ 它等待哪个 OS 事件（注：调度表是 OsScheduleTable 反向引用 OsTask）
     </ECUC-REFERENCE-VALUE>
   </REFERENCE-VALUES>
 </ECUC-CONTAINER-VALUE>
 ```
 
-一眼读出四件事：这是 `TaskEt_10ms` 任务；激活排队 1 次；挂在 `SchTbl_10ms` 调度表上；整段属于 Os 模块值树。手读的目标就是练成这样"扫一眼出结论"。
+一眼读出四件事：这是 `TaskEt_10ms` 任务；激活排队 1 次；关联 `Ev_10ms` 事件；整段属于 Os 模块值树。手读的目标就是练成这样"扫一眼出结论"。
 
 ### ADMIN-DATA 与工具信息
 
@@ -86,7 +85,7 @@
 1. 打开 `CanIf.arxml`，搜 `SHORT-NAME` 含 `EngSpd` → 命中 `CanIfTxPduCfg_EngSpd` 容器；
 2. 展开其 `PARAMETER-VALUES`：读 `CanIfTxPduCanId = 291`（十进制，即 0x123）、`CanIfTxPduCanIdType = EXTENDED_CAN`；
 3. 交叉验证：打开 `Com.arxml` 搜同一报文名，看 IPdu 的 ID；再对通讯矩阵表（DBC/Excel）核对 0x123 是否等于矩阵规定值——三方对齐才算数；
-4. 顺带检查 `REFERENCE-VALUES` 里 `CanIfTxPduRefCanTxPdu` 指向的 Can 驱动对象是否存在（链断则 ID 再对也发不出去）。
+4. 顺带检查 `REFERENCE-VALUES` 里 `OsTaskEventRef` 或 CanIf 的 `CanIfTxPduBufferRef`（经 Buffer/HTH 指向 Can 驱动 `CanHardwareObject`）引用目标是否存在（链断则 ID 再对也发不出去）。
 
 > 练习答案模板：报文名 → CanIf 实例名 → CanId 值与类型 → Can 驱动引用 → 与矩阵比对结论。这五步就是配置工程师的"读配置基本法"。
 

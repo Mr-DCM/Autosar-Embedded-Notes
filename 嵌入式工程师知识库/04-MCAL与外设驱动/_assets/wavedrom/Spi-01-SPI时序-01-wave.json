@@ -1,0 +1,10 @@
+{
+  "signal": [
+    {"name": "CS", "wave": "10........1"},
+    {"name": "SCK(模式0)", "wave": "0.hlhlhlhl0", "node": "..a"},
+    {"name": "MOSI", "wave": "x3.4.5.6.xx", "data": ["B7", "B6", "B5", "B4"]},
+    {"name": "MISO", "wave": "x7.8.9.2.xx", "data": ["B7", "B6", "B5", "B4"]}
+  ],
+  "head": {"text": "SPI 模式 0（CPOL=0, CPHA=0）：上升沿采样，下降沿切换", "tick": 0},
+  "foot": {"text": "上升沿（如 a 处）采入数据；下降沿切换下一位"}
+}

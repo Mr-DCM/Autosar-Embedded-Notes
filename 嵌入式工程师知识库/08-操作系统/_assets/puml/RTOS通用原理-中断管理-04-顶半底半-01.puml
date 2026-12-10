@@ -1,0 +1,19 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+
+title 顶半 / 底半：一条数据的三段旅程
+autonumber
+
+participant "外设" as HW <<green>>
+participant "顶半 ISR" as TOP <<orange>>
+participant "交接区\n(环形 / 双缓冲)" as BUF <<yellow>>
+participant "底半任务" as BOT <<blue>>
+
+HW -> TOP : 数据就绪中断
+TOP -> TOP : 读 FIFO、清标志（µs 级）
+TOP -> BUF : 写入槽位 / 发布索引
+TOP -> BOT : 唤醒（信号量 / 任务通知 / SetEvent）
+note right of TOP : 到这里就必须退出 ISR
+BOT -> BUF : 取走整帧
+BOT -> BOT : 解析 / 算法 / 发送（ms 级亦可）
+@enduml

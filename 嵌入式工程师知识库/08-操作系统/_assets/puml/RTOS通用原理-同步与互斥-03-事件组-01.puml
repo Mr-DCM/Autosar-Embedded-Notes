@@ -1,0 +1,22 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+
+title 事件组：一个任务等待多路事件（汇聚解耦）
+autonumber
+
+participant "CAN ISR\n置 EV_CAN" as A <<orange>>
+participant "定时器 Alarm\n置 EV_TICK" as B <<green>>
+participant "故障检测\n置 EV_ERR" as C <<red>>
+participant "事件组\n(N 位告示板)" as EG <<purple>>
+participant "Task_Supervisor\n(WaitBits)" as T <<blue>>
+
+T -> EG : WaitBits(EV_CAN | EV_TICK | EV_ERR, 任一即返回)
+A -> EG : SetBitsFromISR(EV_CAN)
+B -> EG : SetBits(EV_TICK)
+EG -> T : 返回值 = 当前事件位（告知来源）
+
+note over EG : 位是"状态"不是"数据"：\n只记发生了哪类，不记几次、不带内容
+
+C -> EG : SetBits(EV_ERR)（T 正在处理，位保持置位）
+T -> EG : 下一轮 WaitBits 立即返回 EV_ERR
+@enduml

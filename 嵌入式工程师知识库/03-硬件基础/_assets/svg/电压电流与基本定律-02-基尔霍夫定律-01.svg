@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="470" viewBox="0 0 1080 470">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4A78B8"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1080" height="470" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="540" y="34" text-anchor="middle" class="title" font-size="18">ECU 供电树功耗预算：同级电源轨用 KCL 守恒，跨 DCDC 级用功率守恒</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle" font-size="12">核心辨析：KL30 实测仅 93 mA，5V 轨却有 201 mA 并不矛盾——DCDC 是功率转换器而非电流直通！</text>
+
+  <!-- Main Panel -->
+  <rect x="24" y="72" width="1032" height="328" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- Top Stage Equation Badges -->
+  <rect x="40" y="86" width="332" height="26" rx="12" ry="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.2"/>
+  <text x="206" y="103" text-anchor="middle" class="label-orange" font-size="10.5">功率守恒：P_in = 1.005W / 0.9 ≈ 1.117 W</text>
+
+  <rect x="386" y="86" width="290" height="26" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="531" y="103" text-anchor="middle" class="label-blue" font-size="10.5">5V 节点 KCL：201 mA = 50 + 30 + 121 mA</text>
+
+  <rect x="690" y="86" width="350" height="26" rx="12" ry="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="865" y="103" text-anchor="middle" class="label-green" font-size="10.5">LDO 节点 KCL：I_in(121mA) = I_out(120) + I_GND(1)</text>
+
+  <!-- White Schematic Box -->
+  <rect x="40" y="122" width="1000" height="262" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- KL30 Source -->
+  <rect x="54" y="196" width="108" height="64" rx="10" ry="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.6"/>
+  <text x="108" y="220" text-anchor="middle" class="label-red" font-size="13">KL30 (12V)</text>
+  <text x="108" y="240" text-anchor="middle" class="small" font-size="11">蓄电池输入</text>
+
+  <!-- Arrow KL30 -> DCDC -->
+  <line x1="162" y1="228" x2="246" y2="228" stroke="#E07B39" stroke-width="2.6" marker-end="url(#arr-orange)"/>
+  <rect x="172" y="196" width="66" height="24" rx="6" ry="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.1"/>
+  <text x="205" y="212" text-anchor="middle" class="label-orange" font-size="11">93 mA</text>
+  <text x="205" y="246" text-anchor="middle" class="small-muted" font-size="10">1.117 W</text>
+
+  <!-- DCDC Block -->
+  <rect x="252" y="182" width="154" height="92" rx="10" ry="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.8"/>
+  <text x="329" y="208" text-anchor="middle" class="label-orange" font-size="13">Buck DCDC</text>
+  <text x="329" y="228" text-anchor="middle" class="small" font-size="11">12 V ──▶ 5 V</text>
+  <text x="329" y="247" text-anchor="middle" class="label-yellow" font-size="11">效率 η = 90%</text>
+  <text x="329" y="264" text-anchor="middle" class="small-muted" font-size="10">损耗 ≈ 0.112 W</text>
+
+  <!-- DCDC GND Return -->
+  <line x1="329" y1="274" x2="329" y2="358" stroke="#5A6B84" stroke-width="2.0"/>
+  <circle cx="329" cy="358" r="3.6" fill="#5A6B84"/>
+
+  <!-- Arrow DCDC -> 5V KCL Node (x=512) -->
+  <line x1="406" y1="228" x2="508" y2="228" stroke="#4A78B8" stroke-width="2.8" marker-end="url(#arr-blue)"/>
+  <rect x="418" y="196" width="76" height="24" rx="6" ry="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="456" y="212" text-anchor="middle" class="label-blue" font-size="11.5">201 mA</text>
+  <text x="456" y="246" text-anchor="middle" class="small-muted" font-size="10">1.005 W</text>
+
+  <!-- 5V KCL Node Highlight Circle -->
+  <circle cx="516" cy="228" r="7" fill="#4A78B8" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="516" y="254" text-anchor="middle" class="label-blue" font-size="10.5">5V 节点</text>
+
+  <!-- 5V Vertical Distribution Bus (x=516, y=156..304) -->
+  <line x1="516" y1="156" x2="516" y2="304" stroke="#4A78B8" stroke-width="2.4"/>
+
+  <!-- Branch 1: CAN Transceiver (50mA) -->
+  <line x1="516" y1="156" x2="628" y2="156" stroke="#4A78B8" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <text x="572" y="148" text-anchor="middle" class="label-blue" font-size="11">50 mA</text>
+  <rect x="634" y="134" width="210" height="44" rx="8" ry="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+  <text x="739" y="153" text-anchor="middle" class="label-purple" font-size="12">CAN 收发器（常态 50 mA）</text>
+  <text x="739" y="170" text-anchor="middle" class="small-muted" font-size="10">待机模式可降至 ~15 μA</text>
+
+  <!-- Branch 2: Sensor Supply (30mA) -->
+  <line x1="516" y1="222" x2="628" y2="222" stroke="#4A78B8" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <text x="572" y="214" text-anchor="middle" class="label-blue" font-size="11">30 mA</text>
+  <rect x="634" y="200" width="210" height="44" rx="8" ry="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+  <text x="739" y="219" text-anchor="middle" class="label-yellow" font-size="12">外部 5V 传感器供电</text>
+  <text x="739" y="236" text-anchor="middle" class="small-muted" font-size="10">常态 30 mA（休眠可关断）</text>
+
+  <!-- Branch 3: LDO 5V -> 3.3V (121mA in -> 120mA out + 1mA GND) -->
+  <line x1="516" y1="304" x2="628" y2="304" stroke="#4A78B8" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <text x="572" y="295" text-anchor="middle" class="label-blue" font-size="11">121 mA</text>
+
+  <rect x="634" y="268" width="152" height="68" rx="10" ry="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="710" y="290" text-anchor="middle" class="label-green" font-size="12.5">线性 LDO</text>
+  <text x="710" y="308" text-anchor="middle" class="small" font-size="11">5 V ──▶ 3.3 V</text>
+  <text x="710" y="325" text-anchor="middle" class="label-red" font-size="10">发热 ≈ 0.20 W (η=66%)</text>
+
+  <!-- LDO GND Pin (1mA) -->
+  <line x1="710" y1="336" x2="710" y2="354" stroke="#5A6B84" stroke-width="1.8"/>
+  <text x="752" y="350" text-anchor="middle" class="small-muted" font-size="10">I_GND = 1 mA</text>
+
+  <!-- LDO Output to MCU (120mA) -->
+  <line x1="786" y1="302" x2="862" y2="302" stroke="#5B9A4D" stroke-width="2.4" marker-end="url(#arr-green)"/>
+  <text x="824" y="293" text-anchor="middle" class="label-green" font-size="11">120 mA</text>
+
+  <rect x="868" y="272" width="152" height="60" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="944" y="296" text-anchor="middle" class="label-blue" font-size="12.5">MCU + 3.3V 外设</text>
+  <text x="944" y="316" text-anchor="middle" class="small-muted" font-size="10.5">总负载 120 mA</text>
+
+  <!-- Common Return Rail KL31 -->
+  <line x1="108" y1="260" x2="108" y2="358" stroke="#5A6B84" stroke-width="2.0" stroke-dasharray="4,2"/>
+  <line x1="108" y1="358" x2="944" y2="358" stroke="#5A6B84" stroke-width="2.4"/>
+  <line x1="944" y1="332" x2="944" y2="358" stroke="#5A6B84" stroke-width="1.8"/>
+  <text x="500" y="374" text-anchor="middle" class="small-muted" font-size="10.5">所有支路电流汇入 KL31（车身搭铁地）返回 12V 蓄电池负极</text>
+
+  <!-- Bottom Rule Strip -->
+  <rect x="24" y="414" width="1032" height="40" rx="10" ry="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.3"/>
+  <text x="540" y="439" text-anchor="middle" class="label-yellow" font-size="12">工程铁律：线性 LDO 满足 I_in ≈ I_out（压差变热量），开关 DCDC 满足 P_in = P_out / η（降压升流）——做功耗预算表切勿跨级直加电流！</text>
+</svg>

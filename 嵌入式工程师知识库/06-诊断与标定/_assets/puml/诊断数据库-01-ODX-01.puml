@@ -1,0 +1,16 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title ODX 在诊断开发链路中的流转
+top to bottom direction
+
+rectangle "OEM 诊断规范\n(CANdela/ODX 编辑器)" as OEM <<blue>>
+rectangle "ODX 数据库\n(V/C/D/F/L 系列文件)" as ODX <<yellow>>
+rectangle "供应商 ECU 实现\n(Dcm 配置对照)" as SUP <<green>>
+rectangle "诊断仪/产线工具\n(CANdela/ODIS/自研)" as TOOL <<orange>>
+rectangle "仿真测试\n(CANoe.DiVa 等)" as TEST <<purple>>
+
+OEM --> ODX : 定义并发布
+ODX --> SUP : 服务/DID/会话依据
+ODX --> TOOL : 导入后"认识 ECU"
+ODX --> TEST : 生成测试用例
+@enduml

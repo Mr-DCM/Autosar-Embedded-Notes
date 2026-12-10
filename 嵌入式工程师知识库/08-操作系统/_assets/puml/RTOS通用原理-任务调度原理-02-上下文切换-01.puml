@@ -1,0 +1,21 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+
+title 一次抢占式上下文切换的全过程（异常入口触发）
+autonumber
+
+participant "低优任务 L (在跑)" as L <<blue>>
+participant "异常入口\n(PendSV / SysCall / Trap)" as EX <<orange>>
+participant "调度器" as SCH <<purple>>
+participant "高优任务 H (就绪)" as H <<green>>
+
+L -> L : 正在执行
+[-> EX : tick 到期 / 服务调用激活了 H
+EX -> L : 保存 L 的上下文压入 L 的栈
+EX -> SCH : 调度决策：从就绪集合选 H
+SCH -> SCH : 更新 TCB：L.sp = 当前栈顶；读出 H.sp
+SCH -> H : 从 H 的栈恢复上下文（最后弹 PC/PSW）
+H -> H : 从上次被打断处继续执行
+
+note over SCH : 换的本质是"栈指针"——TCB 存着每任务 sp，谁的栈谁做主
+@enduml

@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="550" viewBox="0 0 1080 550">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1080" height="550" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="540" y="34" text-anchor="middle" class="title">DCDC Buck 降压变换器标准拓扑（同步整流 vs 异步肖特基）与两阶段电流回路</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle">高频开关斩波 + LC 低通平均：S1 导通电感储能、S2/肖特基续流释能，CCM 稳态伏秒平衡满足 V_out = D × V_in</text>
+
+  <!-- ==================== LEFT PANEL: TRUE BUCK SCHEMATIC ==================== -->
+  <rect x="24" y="72" width="602" height="398" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="86" width="380" height="24" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="230" y="102" text-anchor="middle" class="label-blue">① 同步 / 异步 Buck 功率级拓扑与 PWM 闭环控制</text>
+
+  <rect x="40" y="118" width="570" height="338" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- Vin Badge -->
+  <rect x="50" y="152" width="70" height="38" rx="6" ry="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+  <text x="85" y="169" text-anchor="middle" class="label-orange">V_in</text>
+  <text x="85" y="183" text-anchor="middle" class="small-muted" style="font-size:9.5px;">12 V</text>
+
+  <!-- Top Power Rail from Vin -> Cin tap -> S1 -> SW -> L -> Vout -->
+  <line x1="120" y1="171" x2="188" y2="171" stroke="#E07B39" stroke-width="2.4"/>
+  <circle cx="146" cy="171" r="3.6" fill="#E07B39"/>
+
+  <!-- Input Cap Cin (x=146) -->
+  <line x1="146" y1="171" x2="146" y2="238" stroke="#7B5FB5" stroke-width="1.8"/>
+  <line x1="134" y1="238" x2="158" y2="238" stroke="#7B5FB5" stroke-width="2.2"/>
+  <line x1="134" y1="246" x2="158" y2="246" stroke="#7B5FB5" stroke-width="2.2"/>
+  <line x1="146" y1="246" x2="146" y2="334" stroke="#7B5FB5" stroke-width="1.8"/>
+  <text x="112" y="246" text-anchor="middle" class="label-purple" style="font-size:10px;">C_in</text>
+
+  <!-- High-Side Switch S1 (HS-MOS) -->
+  <rect x="176" y="148" width="96" height="46" rx="8" ry="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.8"/>
+  <text x="224" y="168" text-anchor="middle" class="label-orange">① S1 (HS-MOS)</text>
+  <text x="224" y="184" text-anchor="middle" class="small-muted" style="font-size:9.5px;">高边主开关</text>
+
+  <!-- Wire S1 -> SW Node (x=316) -->
+  <line x1="272" y1="171" x2="352" y2="171" stroke="#E07B39" stroke-width="2.6"/>
+  <circle cx="316" cy="171" r="4.5" fill="#D9534F"/>
+  <text x="316" y="149" text-anchor="middle" font-size="10.5" class="label-red">SW 节点</text>
+
+  <!-- Inductor L (x=352..448, 4 smooth humps) -->
+  <path d="M 352,171 Q 364,148 376,171 Q 388,148 400,171 Q 412,148 424,171 Q 436,148 448,171" fill="none" stroke="#BF9000" stroke-width="2.8"/>
+  <text x="400" y="144" text-anchor="middle" class="label-yellow" style="font-size:11px;">储能电感 L</text>
+  <line x1="364" y1="186" x2="432" y2="186" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <text x="398" y="201" text-anchor="middle" class="label-orange" style="font-size:10px;">I_L (连续三角波)</text>
+
+  <!-- Vout Rail -->
+  <line x1="448" y1="171" x2="544" y2="171" stroke="#4A78B8" stroke-width="2.6"/>
+  <circle cx="478" cy="171" r="3.8" fill="#4A78B8"/>
+  <circle cx="540" cy="171" r="3.8" fill="#4A78B8"/>
+
+  <!-- Vout Badge -->
+  <rect x="546" y="152" width="54" height="38" rx="6" ry="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+  <text x="573" y="169" text-anchor="middle" class="label-green">V_out</text>
+  <text x="573" y="183" text-anchor="middle" class="small-muted" style="font-size:9.5px;">5 V</text>
+
+  <!-- Freewheeling Branch from SW (x=316) down to GND rail (y=334) -->
+  <line x1="316" y1="171" x2="316" y2="218" stroke="#5B9A4D" stroke-width="2.4"/>
+  <!-- Synchronous S2 Box -->
+  <rect x="266" y="218" width="100" height="50" rx="8" ry="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.8"/>
+  <text x="316" y="239" text-anchor="middle" class="label-green">② S2 (LS-MOS)</text>
+  <text x="316" y="256" text-anchor="middle" class="small-muted" style="font-size:9.5px;">同步续流 (低损耗)</text>
+  <line x1="316" y1="268" x2="316" y2="334" stroke="#5B9A4D" stroke-width="2.4"/>
+
+  <!-- Asynchronous Schottky Diode Comparison Badge (next to S2, x=376..458) -->
+  <rect x="376" y="216" width="84" height="62" rx="8" ry="8" fill="#FFFDF5" stroke="#BF9000" stroke-width="1.2" stroke-dasharray="4,2"/>
+  <text x="418" y="231" text-anchor="middle" class="label-yellow" style="font-size:9.5px;">异步 Buck 替代</text>
+  <!-- Mini Schottky Symbol (Cathode UP to SW) -->
+  <line x1="408" y1="242" x2="428" y2="242" stroke="#8A6100" stroke-width="2.2"/>
+  <polygon points="418,242 409,258 427,258" fill="#FFF2CC" stroke="#8A6100" stroke-width="1.5"/>
+  <text x="418" y="272" text-anchor="middle" class="small-muted" style="font-size:9px;">肖特基(V_F≈0.4V)</text>
+
+  <!-- Output Cap Cout (x=478) -->
+  <line x1="478" y1="171" x2="478" y2="238" stroke="#7B5FB5" stroke-width="2.0"/>
+  <line x1="464" y1="238" x2="492" y2="238" stroke="#7B5FB5" stroke-width="2.4"/>
+  <line x1="464" y1="246" x2="492" y2="246" stroke="#7B5FB5" stroke-width="2.4"/>
+  <line x1="478" y1="246" x2="478" y2="334" stroke="#7B5FB5" stroke-width="2.0"/>
+  <text x="418" y="296" text-anchor="middle" font-size="10" class="label-purple">③ C_out (低ESR)</text>
+  <text x="418" y="310" text-anchor="middle" font-size="9" class="small-muted">平滑输出电压纹波</text>
+
+  <!-- Load R_L (x=540) -->
+  <line x1="540" y1="171" x2="540" y2="224" stroke="#4A78B8" stroke-width="2.0"/>
+  <rect x="520" y="224" width="42" height="62" rx="6" ry="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <text x="541" y="252" text-anchor="middle" class="label-blue" style="font-size:10.5px;">负载</text>
+  <text x="541" y="268" text-anchor="middle" class="small-muted" style="font-size:9.5px;">R_L</text>
+  <line x1="540" y1="286" x2="540" y2="334" stroke="#5A6B84" stroke-width="2.0"/>
+
+  <!-- Common Ground Bus y=334 -->
+  <line x1="120" y1="334" x2="564" y2="334" stroke="#5A6B84" stroke-width="2.4"/>
+  <circle cx="146" cy="334" r="3.4" fill="#5A6B84"/>
+  <circle cx="316" cy="334" r="3.4" fill="#5A6B84"/>
+  <circle cx="478" cy="334" r="3.4" fill="#5A6B84"/>
+  <circle cx="540" cy="334" r="3.4" fill="#5A6B84"/>
+  <line x1="316" y1="334" x2="316" y2="346" stroke="#5A6B84" stroke-width="2.0"/>
+  <line x1="302" y1="346" x2="330" y2="346" stroke="#5A6B84" stroke-width="2.0"/>
+  <line x1="307" y1="351" x2="325" y2="351" stroke="#5A6B84" stroke-width="1.5"/>
+  <text x="348" y="352" text-anchor="start" class="small-muted" style="font-size:10px;">PGND</text>
+
+  <!-- PWM Controller & Feedback Loop Box -->
+  <rect x="148" y="374" width="268" height="66" rx="10" ry="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+  <text x="282" y="396" text-anchor="middle" class="label-purple">PWM 控制器 + 互补死区驱动</text>
+  <text x="282" y="414" text-anchor="middle" class="small">调节占空比 D = t_on / T 稳压 V_out</text>
+  <text x="282" y="430" text-anchor="middle" class="small-muted" style="font-size:9.5px;">死区时间防 S1/S2 上下管直通短路</text>
+
+  <!-- Gate drive dashed arrows to S1 and S2 -->
+  <polyline points="200,374 200,200" fill="none" stroke="#7B5FB5" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#arr-purple)"/>
+  <polyline points="282,374 282,274" fill="none" stroke="#7B5FB5" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#arr-purple)"/>
+  <!-- Vout FB line back to PWM controller -->
+  <polyline points="573,190 573,407 422,407" fill="none" stroke="#7B5FB5" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr-purple)"/>
+  <text x="498" y="399" text-anchor="middle" class="label-purple" style="font-size:10px;">V_out 电压反馈</text>
+
+  <!-- ==================== RIGHT PANEL: 2 PHASES + WAVEFORM ==================== -->
+  <rect x="642" y="72" width="414" height="398" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="658" y="86" width="320" height="24" rx="12" ry="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="818" y="102" text-anchor="middle" class="label-green">② 导通/续流两阶段机理与电感电流波形</text>
+
+  <!-- Phase 1 Card -->
+  <rect x="658" y="120" width="382" height="72" rx="10" ry="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+  <text x="672" y="140" class="label-orange">阶段 1：导通储能期 t_on（S1 闭合 · S2 断开）</text>
+  <text x="672" y="159" class="small">回路：V_in → S1 → 电感 L → 负载/C_out → GND</text>
+  <text x="672" y="177" class="small-muted">电感两端压差 (V_in − V_out) &gt; 0，I_L 线性上升储能</text>
+
+  <!-- Phase 2 Card -->
+  <rect x="658" y="202" width="382" height="72" rx="10" ry="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+  <text x="672" y="222" class="label-green">阶段 2：关断续流期 t_off（S1 断开 · S2/二极管导通）</text>
+  <text x="672" y="241" class="small">回路：GND → S2 (或肖特基) → 电感 L → 负载 → GND</text>
+  <text x="672" y="259" class="small-muted">电感电流不能突变，经下管续流释能，I_L 线性下降</text>
+
+  <!-- Inductor Current Triangular Waveform Box -->
+  <rect x="658" y="284" width="382" height="172" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="849" y="303" text-anchor="middle" class="label-blue" style="font-size:11.5px;">CCM 电感电流波形 I_L(t) 与伏秒平衡</text>
+
+  <!-- Axes -->
+  <line x1="704" y1="398" x2="1018" y2="398" stroke="#5A6B84" stroke-width="1.5" marker-end="url(#arr-slate)"/>
+  <line x1="704" y1="398" x2="704" y2="314" stroke="#5A6B84" stroke-width="1.5" marker-end="url(#arr-slate)"/>
+  <text x="688" y="324" text-anchor="middle" class="small-muted" style="font-size:10px;">I_L</text>
+  <text x="1012" y="413" text-anchor="middle" class="small-muted" style="font-size:10px;">t</text>
+
+  <!-- Average I_out dashed line -->
+  <line x1="704" y1="358" x2="998" y2="358" stroke="#4A78B8" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="698" y="362" text-anchor="end" class="label-blue" style="font-size:9.5px;">I_out</text>
+
+  <!-- Triangular Current Waveform -->
+  <polyline points="712,380 772,334 852,380 912,334 992,380" fill="none" stroke="#E07B39" stroke-width="2.6" stroke-linejoin="round"/>
+  <!-- Highlight falling slopes in green -->
+  <line x1="772" y1="334" x2="852" y2="380" stroke="#3F6F35" stroke-width="2.6"/>
+  <line x1="912" y1="334" x2="992" y2="380" stroke="#3F6F35" stroke-width="2.6"/>
+
+  <!-- t_on / t_off labels -->
+  <line x1="772" y1="334" x2="772" y2="398" stroke="#CBD5E1" stroke-width="1.0" stroke-dasharray="2,2"/>
+  <line x1="852" y1="380" x2="852" y2="398" stroke="#CBD5E1" stroke-width="1.0" stroke-dasharray="2,2"/>
+  <text x="742" y="412" text-anchor="middle" class="label-orange" style="font-size:10px;">t_on (D·T)</text>
+  <text x="812" y="412" text-anchor="middle" class="label-green" style="font-size:10px;">t_off</text>
+  <text x="952" y="325" text-anchor="middle" font-size="10" class="label-red">峰峰纹波 ΔI_L</text>
+
+  <!-- Formula Strip inside Waveform Box -->
+  <rect x="674" y="422" width="350" height="26" rx="6" ry="6" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
+  <text x="849" y="439" text-anchor="middle" font-size="10.5" class="label-yellow">V_out = D·V_in  |  ΔI_L = (V_in−V_out)·D / (L·f_sw)</text>
+
+  <!-- Bottom Summary Bar -->
+  <rect x="24" y="484" width="1032" height="50" rx="10" ry="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.3"/>
+  <text x="540" y="505" text-anchor="middle" class="label-yellow">汽车 EMC 要点：开关频率 f_sw 须避开 AM 广播频段（150 kHz ~ 1.8 MHz），常选 400 kHz（低敏）或 2~2.2 MHz + 扩频（Spread Spectrum）</text>
+  <text x="540" y="523" text-anchor="middle" class="small">布局铁律：C_in → S1 → S2 → PGND 构成高频热回路（Hot Loop），面积必须压到最小；电感饱和电流须大于 I_out + ΔI_L/2 并留 20~30% 裕量</text>
+</svg>

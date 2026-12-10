@@ -1,0 +1,19 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title ISO 26262 V 模型左侧需求分解链
+top to bottom direction
+rectangle "HARA\n(危害分析)" as HARA <<red>>
+rectangle "功能安全概念 FSC\n(安全目标 + 安全机制)" as FSC <<orange>>
+rectangle "技术安全概念 TSC\n(系统级方案)" as TSC <<yellow>>
+rectangle "硬件安全需求 HWSR\n软件安全需求 SWSR" as SR <<blue>>
+rectangle "软硬件详细设计\n+ 编码实现" as IMP <<green>>
+HARA --> FSC : 为什么安全
+FSC --> TSC : 系统怎么保
+TSC --> SR : 软硬件分家
+SR --> IMP : 你在这里
+note right of IMP
+  V 右侧对应爬回去：
+  单元验证 → 集成验证 →
+  系统/整车确认 → Safety Case
+end note
+@enduml

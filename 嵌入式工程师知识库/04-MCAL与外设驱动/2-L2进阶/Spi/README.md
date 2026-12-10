@@ -23,6 +23,8 @@ SPI 时序与双平台实现（LPSPI、ASCLIN-SPI）。
 | 03 | [TC377-ASCLIN-SPI](03-TC377-ASCLIN-SPI.md) | L2 | [01-SPI时序](01-SPI时序.md) | ASC/LIN/SPI 三合一复用、输入源选择、与 QSPI 渊源 |
 | 04 | [MCAL配置要点](04-MCAL配置要点.md) | L2 | [02](02-S32K-LPSPI.md)+[03](03-TC377-ASCLIN-SPI.md) | Channel→Job→Sequence 三级结构与 IB/EB、同步/异步取舍 |
 
+> 项目实践见：[第12章 MCAL驱动开发实战](../../../12-项目实战/2-L2进阶/AUTOSAR-CP项目手册/12-MCAL驱动开发实战.md) · [第13章 SBC应用设计](../../../12-项目实战/2-L2进阶/AUTOSAR-CP项目手册/13-SBC应用设计.md) · [第14章 传感器与执行器应用设计](../../../12-项目实战/2-L2进阶/AUTOSAR-CP项目手册/14-传感器与执行器应用设计.md)
+
 ---
 
-维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图用 PlantUML 内嵌正文，规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。
+维护约定：笔记命名 `序号-主题.md`；真实截图放 `_images/`；流程/时序/状态/架构图统一以静态 SVG 存于本区 `_assets/svg/`（PlantUML 源码存 `_assets/puml/`），规范见 [图表规范与模板](../../../00-总览/图表规范与模板.md)。

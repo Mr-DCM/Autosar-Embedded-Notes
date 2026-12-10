@@ -1,0 +1,23 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title EcuM 生命周期中 WdgM / Wdg 的模式切换（骨架）
+autonumber
+
+participant "EcuM" as EcuM <<purple>>
+participant "WdgM" as WdgM <<purple>>
+participant "Wdg (MCAL)" as WDG <<orange>>
+participant "硬件 WDT" as HW <<green>>
+
+EcuM -> WDG : 启动早期 Wdg_Init（先开狗！）
+EcuM -> WdgM : Startup II：WdgM_Init（初始模式 = SLOW）
+note right of WdgM : 启动任务稀疏，先按宽松节奏喂
+EcuM -> WdgM : 进 RUN：WdgM_SetMode(NORMAL)
+WdgM -> WDG : Wdg_SetMode(FAST / NORMAL)
+loop RUN 期间
+  WdgM -> WdgM : WdgM_MainFunction 检查全部 SE
+  WdgM -> WDG : 健康 → Wdg_SetTriggerCondition(timeout)
+  WDG -> HW : 硬件喂狗序列
+end
+EcuM -> WdgM : 下电：WdgM_SetMode(SLOW / OFF)
+note right of WdgM : 放行慢下电任务；或最终停喂\n让硬件狗到期复位兜底
+@enduml

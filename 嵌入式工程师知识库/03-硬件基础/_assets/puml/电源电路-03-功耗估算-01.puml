@@ -1,0 +1,9 @@
+@startwbs
+!include ../../../../tools/puml-theme-kb.iuml
+title ECU 总功耗拆解树
+* ECU 总电流\n(按轨汇总 ÷ 电源效率折算回 12V 侧)
+** MCU 核心动态\nI ∝ 主频 × 电压² × 翻转率\n(运行几十~几百 mA / 深睡几 μA)
+** 外设与收发器\nCAN/LIN/PHY：正常 mA 级\n睡眠拉 STB 后降到 μA 级
+** IO 驱动与外部负载\nLED 每颗 2~10mA\n继电器线圈 + 传感器常供
+** 常电固定漏流\n上拉网络 Σ(V/R)\n+ KL30 分压 + LDO Iq
+@endwbs

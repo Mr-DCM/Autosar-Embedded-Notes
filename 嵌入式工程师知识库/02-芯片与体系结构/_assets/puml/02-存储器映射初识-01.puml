@@ -1,0 +1,28 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 地址空间鸟瞰（概念示意，真实分区查 DS）
+
+rectangle "0x00000000\n程序 Flash\n（代码/常量，非易失）" as F <<blue>>
+rectangle "0x1FFFxxxx 起\nSRAM\n（变量/栈/堆，易失）" as R <<green>>
+rectangle "0x4000xxxx 起\n外设寄存器区\n（GPIO/UART/定时器配置口）" as P <<orange>>
+rectangle "其余大片区域\n保留/未映射\n（误访问 → 总线错误）" as X <<red>>
+
+F -[hidden]down- R
+R -[hidden]down- P
+P -[hidden]down- X
+
+note right of F
+  链接脚本把 .text/.rodata 放这里
+  复位后 CPU 从这里取第一条指令
+end note
+
+note right of R
+  链接脚本把 .data/.bss/栈放这里
+  map 文件里查变量最终落在这一段
+end note
+
+note right of P
+  驱动代码读写的就是这段门牌
+  每个寄存器有固定偏移
+end note
+@enduml

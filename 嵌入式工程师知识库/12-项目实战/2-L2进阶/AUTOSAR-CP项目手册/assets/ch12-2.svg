@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1596" height="605" viewBox="0 0 1596 605" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444444"/></marker></defs>
+<rect x="0" y="0" width="1596" height="605" fill="#FFFFFF"/>
+<text x="670" y="33" text-anchor="middle" font-size="25.5" fill="#1F3A5F" font-weight="bold">GTM → ATOM 时钟树（触发周期的来历）</text>
+<text x="670" y="65" text-anchor="middle" font-size="19.2" fill="#666666">触发周期 = 10000 ticks ÷ 100MHz = 100µs（10kHz）</text>
+<rect x="67" y="134" width="302" height="159" rx="6" fill="#F2F2F2" stroke="#999999" stroke-width="1.4"/>
+<text x="218" y="206" text-anchor="middle" font-size="19.2" fill="#4D4D4D" font-weight="bold">fOSC</text>
+<text x="218" y="230" text-anchor="middle" font-size="17.0" fill="#4D4D4D">20MHz</text>
+<rect x="403" y="134" width="302" height="159" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="554" y="194" text-anchor="middle" font-size="19.2" fill="#2F4B6E" font-weight="bold">System PLL</text>
+<text x="554" y="219" text-anchor="middle" font-size="17.0" fill="#2F4B6E">P=0, N=29, K2=1</text>
+<text x="554" y="241" text-anchor="middle" font-size="17.0" fill="#2F4B6E">→ fPLL 150MHz</text>
+<rect x="739" y="134" width="336" height="159" rx="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<text x="907" y="194" text-anchor="middle" font-size="19.2" fill="#B3541E" font-weight="bold">CCUCON0.GTMDIV=1</text>
+<text x="907" y="219" text-anchor="middle" font-size="17.0" fill="#B3541E">÷1.5（编码 0=÷1，1=÷1.5）</text>
+<text x="907" y="241" text-anchor="middle" font-size="17.0" fill="#B3541E">→ fGTM 100MHz</text>
+<rect x="1108" y="134" width="336" height="159" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="1276" y="194" text-anchor="middle" font-size="19.2" fill="#3F6F35" font-weight="bold">CMU GCLK → CMU_CLK0</text>
+<text x="1276" y="219" text-anchor="middle" font-size="17.0" fill="#3F6F35">CLK_CNT=0（÷1）</text>
+<text x="1276" y="241" text-anchor="middle" font-size="17.0" fill="#3F6F35">→ ATOM1_4 = 100MHz</text>
+<line x1="369" y1="214" x2="403" y2="214" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<line x1="705" y1="214" x2="739" y2="214" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<line x1="1075" y1="214" x2="1108" y2="214" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<rect x="67" y="386" width="1461" height="84" rx="7" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+<text x="798" y="420" text-anchor="middle" font-size="19.2" fill="#8A6100" font-weight="bold">触发周期</text>
+<text x="798" y="444" text-anchor="middle" font-size="17.0" fill="#8A6100">CN0/CM0/SR0 = 10000 ticks @100MHz → 周期 100µs；CM1/SR1 = 5000 → 50% 占空比，下降沿每 100µs 一次。</text>
+</svg>

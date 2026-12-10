@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="410" viewBox="0 0 1080 410" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+  <defs>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D9534F"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1080" height="410" fill="#FFFFFF"/>
+  <text x="540" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#1F3A5F">TC377 看门狗体系：4 条 SCU 看门狗汇入 SMU 统一裁决</text>
+
+  <!-- Col 1: Service Sources -->
+  <rect x="24" y="126" width="212" height="76" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.8"/>
+  <text x="130" y="156" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#2F4B6E">各核应用 / MCAL Wdg</text>
+  <text x="130" y="179" text-anchor="middle" font-size="12" fill="#2F4B6E">(两步 Password+Modify 喂狗)</text>
+
+  <rect x="24" y="236" width="212" height="76" rx="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.8"/>
+  <text x="130" y="266" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#5B3E96">安全软件 STL</text>
+  <text x="130" y="289" text-anchor="middle" font-size="12" fill="#5B3E96">(自检流监督)</text>
+
+  <!-- Col 2: MODULE_SCU Container (header bar at top, arrows enter from LEFT well below header!) -->
+  <rect x="336" y="66" width="280" height="264" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.6"/>
+  <rect x="336" y="66" width="280" height="40" rx="14" fill="#E8EEF6" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="336" y="92" width="280" height="14" fill="#E8EEF6"/>
+  <line x1="336" y1="106" x2="616" y2="106" stroke="#AAB8CC" stroke-width="1.2"/>
+  <text x="476" y="85" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1F3A5F">MODULE_SCU</text>
+  <text x="476" y="101" text-anchor="middle" font-size="11" fill="#4A5A72">时钟源 fSPB / CON1.IRx 分频</text>
+
+  <rect x="356" y="122" width="240" height="84" rx="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.8"/>
+  <text x="476" y="147" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#3F6F35">WDTCPU0..2</text>
+  <text x="476" y="168" text-anchor="middle" font-size="12" fill="#3F6F35">3 个 CPU WDT（16bit 递增）</text>
+  <text x="476" y="189" text-anchor="middle" font-size="11.5" fill="#4A5A72">CON0 / CON1 / SR</text>
+
+  <rect x="356" y="232" width="240" height="84" rx="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.8"/>
+  <text x="476" y="257" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#3F6F35">WDTS（Safety WDT）</text>
+  <text x="476" y="278" text-anchor="middle" font-size="12" fill="#3F6F35">16bit 递增计数</text>
+  <text x="476" y="299" text-anchor="middle" font-size="11.5" fill="#4A5A72">控 Safety ENDINIT 保护</text>
+
+  <!-- Arrows Col 1 -> Col 2 -->
+  <line x1="236" y1="164" x2="352" y2="164" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text x="286" y="155" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#2F4B6E">Service CPU</text>
+  <text x="286" y="180" text-anchor="middle" font-size="11.5" fill="#4A5A72">WDT</text>
+
+  <line x1="236" y1="274" x2="352" y2="274" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text x="286" y="265" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#5B3E96">Service</text>
+  <text x="286" y="290" text-anchor="middle" font-size="11.5" fill="#4A5A72">Safety WDT</text>
+
+  <!-- Col 3: SMU -->
+  <rect x="706" y="144" width="166" height="150" rx="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.8"/>
+  <text x="789" y="188" text-anchor="middle" font-size="14" font-weight="bold" fill="#B3541E">SMU</text>
+  <text x="789" y="210" text-anchor="middle" font-size="13" font-weight="bold" fill="#B3541E">安全管理单元</text>
+  <text x="789" y="238" text-anchor="middle" font-size="11.5" fill="#B3541E">运行期配置：</text>
+  <text x="789" y="257" text-anchor="middle" font-size="11" fill="#B3541E">SMU_AGxCF0/1/2</text>
+  <text x="789" y="275" text-anchor="middle" font-size="11" fill="#B3541E">+ SMU_KEYS</text>
+
+  <!-- Arrows Col 2 -> Col 3 -->
+  <polyline points="596,164 654,164 654,196 702,196" fill="none" stroke="#D9534F" stroke-width="1.8" marker-end="url(#arr-red)"/>
+  <text x="660" y="150" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#A12F2B">溢出 / 访问异常</text>
+
+  <polyline points="596,274 654,274 654,244 702,244" fill="none" stroke="#D9534F" stroke-width="1.8" marker-end="url(#arr-red)"/>
+  <text x="660" y="294" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#A12F2B">安全告警</text>
+
+  <!-- Col 4: Final Action -->
+  <rect x="928" y="162" width="130" height="114" rx="12" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.8"/>
+  <text x="993" y="200" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#A12F2B">复位 / NMI</text>
+  <text x="993" y="223" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#A12F2B">FSP 引脚</text>
+  <text x="993" y="252" text-anchor="middle" font-size="11" fill="#A12F2B">按运行期策略裁决</text>
+
+  <!-- Arrow Col 3 -> Col 4 -->
+  <line x1="872" y1="219" x2="924" y2="219" stroke="#D9534F" stroke-width="2" marker-end="url(#arr-red)"/>
+  <text x="898" y="207" text-anchor="middle" font-size="11" font-weight="bold" fill="#A12F2B">裁决</text>
+
+  <!-- Bottom Banner -->
+  <rect x="24" y="348" width="1034" height="44" rx="10" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <text x="541" y="375" text-anchor="middle" font-size="12.5" fill="#3D4E66">功能安全提示：片内 4 条 WDT 共享片内电源/时钟域，外部独立安全监控需配合 SBC 芯片（如 TLF35584）窗口/问答狗联动 FSP 引脚</text>
+</svg>

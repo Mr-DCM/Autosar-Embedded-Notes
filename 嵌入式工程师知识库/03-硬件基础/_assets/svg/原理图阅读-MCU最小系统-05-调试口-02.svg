@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="430" viewBox="0 0 980 430">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 13px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 13px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 13px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 13px; font-weight: 700; fill: #5B3E96; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="980" height="430" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="490" y="34" text-anchor="middle" class="title" font-size="18">嵌入式调试链路四层架构与「连不上」故障分层定位</text>
+  <text x="490" y="54" text-anchor="middle" class="subtitle" font-size="12">排障先定层再动手：逐层向下定位断在哪一环，避免在物理层故障时盲改 IDE 工程配置</text>
+
+  <!-- Main Container -->
+  <rect x="24" y="72" width="932" height="338" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- Column Headers -->
+  <rect x="44" y="86" width="420" height="24" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="254" y="102" text-anchor="middle" class="label-blue" font-size="12">调试调用链路（自上而下）</text>
+
+  <rect x="524" y="86" width="412" height="24" rx="12" ry="12" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.2"/>
+  <text x="730" y="102" text-anchor="middle" class="label-red" font-size="12">该层中断时的典型现象与排查手段</text>
+
+  <!-- Layer 1: IDE / Flasher -->
+  <rect x="44" y="122" width="420" height="54" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="254" y="145" text-anchor="middle" class="label-blue" font-size="13">① 上位机 IDE / 烧写工具</text>
+  <text x="254" y="164" text-anchor="middle" class="small" font-size="11">J-Flash · S32DS · ADS · TRACE32 · 产线脚本</text>
+
+  <line x1="464" y1="149" x2="520" y2="149" stroke="#D9534F" stroke-width="1.6" stroke-dasharray="4,2" marker-end="url(#arr-red)"/>
+  <rect x="524" y="122" width="412" height="54" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="540" y="144" class="label-blue" font-size="11.5">常见故障：器件型号 / SWD vs JTAG 模式选错</text>
+  <text x="540" y="163" class="small-muted" font-size="10.5">→ 核对器件选型、驱动版本、烧写算法与 USB 授权状态</text>
+
+  <line x1="254" y1="176" x2="254" y2="196" stroke="#5A6B84" stroke-width="2.0" marker-start="url(#arr-slate)" marker-end="url(#arr-slate)"/>
+
+  <!-- Layer 2: Debug Probe -->
+  <rect x="44" y="198" width="420" height="54" rx="10" ry="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <text x="254" y="221" text-anchor="middle" class="label-purple" font-size="13">② 调试探针硬件 + SWD/JTAG 物理线</text>
+  <text x="254" y="240" text-anchor="middle" class="small" font-size="11">J-Link / ULINK / iC5000 → 排线 / 串阻 / 上拉 / ESD</text>
+
+  <line x1="464" y1="225" x2="520" y2="225" stroke="#D9534F" stroke-width="1.6" stroke-dasharray="4,2" marker-end="url(#arr-red)"/>
+  <rect x="524" y="198" width="412" height="54" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="540" y="220" class="label-purple" font-size="11.5">现象：完全扫不到 IDCODE（物理层断开）</text>
+  <text x="540" y="239" class="small-muted" font-size="10.5">→ 查 VTref 供电、10pin 线序插反、示波器看 SWCLK/SWDIO、降速至 &lt;1MHz</text>
+
+  <line x1="254" y1="252" x2="254" y2="272" stroke="#5A6B84" stroke-width="2.0" marker-start="url(#arr-slate)" marker-end="url(#arr-slate)"/>
+
+  <!-- Layer 3: Target MCU Debug Domain -->
+  <rect x="44" y="274" width="420" height="54" rx="10" ry="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="254" y="297" text-anchor="middle" class="label-orange" font-size="13">③ 目标 MCU 调试域（DP → AP → CoreSight）</text>
+  <text x="254" y="316" text-anchor="middle" class="small" font-size="11">Debug Port 识别 → Access Port 访问总线与内核调试控制</text>
+
+  <line x1="464" y1="301" x2="520" y2="301" stroke="#D9534F" stroke-width="1.6" stroke-dasharray="4,2" marker-end="url(#arr-red)"/>
+  <rect x="524" y="274" width="412" height="54" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="540" y="296" class="label-orange" font-size="11.5">现象：识别到 DP 但 Halt 内核失败</text>
+  <text x="540" y="315" class="small-muted" font-size="10.5">→ nRST 拉死、SWD 被复用或进休眠 → 用 Connect Under Reset</text>
+
+  <line x1="254" y1="328" x2="254" y2="348" stroke="#5A6B84" stroke-width="2.0" marker-start="url(#arr-slate)" marker-end="url(#arr-slate)"/>
+
+  <!-- Layer 4: CPU & Memory / Peripherals -->
+  <rect x="44" y="350" width="420" height="48" rx="10" ry="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="254" y="371" text-anchor="middle" class="label-green" font-size="13">④ 被调试的 CPU 内核 / Flash / 外设寄存器</text>
+  <text x="254" y="388" text-anchor="middle" class="small" font-size="11">读写内存、断点单步、擦写 Flash、查看外设状态</text>
+
+  <line x1="464" y1="374" x2="520" y2="374" stroke="#D9534F" stroke-width="1.6" stroke-dasharray="4,2" marker-end="url(#arr-red)"/>
+  <rect x="524" y="350" width="412" height="48" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="540" y="370" class="label-green" font-size="11.5">现象：能 Halt 但读不出内存 / 无法擦写 Flash</text>
+  <text x="540" y="388" class="small-muted" font-size="10.5">→ 检查安全锁口（FSEC / CSEc / HSM）、外设时钟门控或地址越界</text>
+</svg>

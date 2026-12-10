@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="500" viewBox="0 0 1080 500">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4A78B8"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1080" height="500" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="540" y="34" text-anchor="middle" class="title" font-size="18">ECU 电源树审图总览：KL30 主供电域 vs 常电休眠域</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle" font-size="12">审图自上而下核对三要素：每级耐压（抛负载残压 vs 额定耐压）· 电流余量 · 上电使能时序（对应 EcuM 状态机）</text>
+
+  <!-- Main Panel -->
+  <rect x="24" y="72" width="1032" height="352" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- Step 1: KL30 Entry -->
+  <rect x="44" y="176" width="136" height="84" rx="10" ry="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.8"/>
+  <text x="112" y="204" text-anchor="middle" class="label-red" font-size="13">KL30 常电</text>
+  <text x="112" y="224" text-anchor="middle" class="small" font-size="11">12 V（9~16 V）</text>
+  <text x="112" y="242" text-anchor="middle" class="small-muted" font-size="10">冷启 6V / 抛负载</text>
+
+  <!-- Step 2: Frontend Protection -->
+  <line x1="180" y1="218" x2="210" y2="218" stroke="#E07B39" stroke-width="2.4" marker-end="url(#arr-orange)"/>
+  <rect x="214" y="170" width="156" height="96" rx="10" ry="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="292" y="196" text-anchor="middle" class="label-yellow" font-size="12.5">入口前端防护</text>
+  <text x="292" y="216" text-anchor="middle" class="small" font-size="11">• TVS 瞬态钳位</text>
+  <text x="292" y="234" text-anchor="middle" class="small" font-size="11">• 防反接（肖特基/MOS）</text>
+  <text x="292" y="252" text-anchor="middle" class="small" font-size="11">• π 型 EMI 滤波</text>
+
+  <!-- Split to Main Buck (Top) and Standby LDO (Bottom) -->
+  <line x1="370" y1="218" x2="398" y2="218" stroke="#E07B39" stroke-width="2.4"/>
+  <circle cx="398" cy="218" r="4.2" fill="#E07B39"/>
+  <line x1="398" y1="158" x2="398" y2="354" stroke="#E07B39" stroke-width="2.2"/>
+
+  <!-- Upper Main Power Branch: Buck DCDC -> 5V Domain -->
+  <line x1="398" y1="158" x2="424" y2="158" stroke="#E07B39" stroke-width="2.2" marker-end="url(#arr-orange)"/>
+  <rect x="428" y="114" width="176" height="88" rx="10" ry="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="516" y="138" text-anchor="middle" class="label-orange" font-size="12.5">Buck DCDC 降压</text>
+  <text x="516" y="158" text-anchor="middle" class="small" font-size="11">12 V ──▶ 5 V 主轨</text>
+  <text x="516" y="176" text-anchor="middle" class="small-muted" font-size="10">输入耐压 ≥ 40 V</text>
+  <text x="516" y="191" text-anchor="middle" class="small-muted" font-size="10">效率高 · 受唤醒 EN 控制</text>
+
+  <!-- 5V Domain Spine (x=634) -->
+  <line x1="604" y1="158" x2="634" y2="158" stroke="#4A78B8" stroke-width="2.4"/>
+  <circle cx="634" cy="158" r="4.2" fill="#4A78B8"/>
+  <line x1="634" y1="112" x2="634" y2="274" stroke="#4A78B8" stroke-width="2.0"/>
+
+  <!-- 5V Load 1: MCU VDD (5V MCU like S32K1xx) -->
+  <line x1="634" y1="112" x2="664" y2="112" stroke="#4A78B8" stroke-width="2.0" marker-end="url(#arr-blue)"/>
+  <rect x="668" y="88" width="366" height="46" rx="8" ry="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <text x="851" y="108" text-anchor="middle" class="label-blue" font-size="12">5 V 域 → MCU VDD（若为 5V 器件，如 S32K1xx）</text>
+  <text x="851" y="125" text-anchor="middle" class="small-muted" font-size="10.5">配合每脚 100 nF 去耦 + VDDA 磁珠隔离滤波</text>
+
+  <!-- 5V Load 2: CAN/LIN Transceivers + Sensors -->
+  <line x1="634" y1="168" x2="664" y2="168" stroke="#4A78B8" stroke-width="2.0" marker-end="url(#arr-blue)"/>
+  <rect x="668" y="144" width="366" height="46" rx="8" ry="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+  <text x="851" y="164" text-anchor="middle" class="label-purple" font-size="12">5 V 域 → CAN / LIN 收发器 VCC &amp; 外部传感器供电</text>
+  <text x="851" y="181" text-anchor="middle" class="small-muted" font-size="10.5">注意传感器短路保护与限流（防拖垮整板 5V 轨）</text>
+
+  <!-- 5V Load 3: Secondary LDO 5V -> 3.3V Domain -->
+  <line x1="634" y1="274" x2="664" y2="274" stroke="#5B9A4D" stroke-width="2.0" marker-end="url(#arr-green)"/>
+  <rect x="668" y="246" width="144" height="56" rx="8" ry="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+  <text x="740" y="269" text-anchor="middle" class="label-green" font-size="12">二级 LDO 稳压</text>
+  <text x="740" y="288" text-anchor="middle" class="small" font-size="10.5">5 V → 3.3 V 域</text>
+
+  <line x1="812" y1="274" x2="836" y2="274" stroke="#5B9A4D" stroke-width="2.0" marker-end="url(#arr-green)"/>
+  <rect x="840" y="246" width="194" height="56" rx="8" ry="8" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.4"/>
+  <text x="937" y="269" text-anchor="middle" class="label-green" font-size="11.5">3.3 V 外设 / 低压 MCU</text>
+  <text x="937" y="288" text-anchor="middle" class="small-muted" font-size="10">低纹波 · 核对 LDO 压差发热</text>
+
+  <!-- Lower Standby Branch: Always-On Sleep LDO -->
+  <line x1="398" y1="354" x2="424" y2="354" stroke="#7B5FB5" stroke-width="2.2" marker-end="url(#arr-purple)"/>
+  <rect x="428" y="320" width="212" height="68" rx="10" ry="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <text x="534" y="344" text-anchor="middle" class="label-purple" font-size="12">休眠常电 LDO（超低静态 Iq）</text>
+  <text x="534" y="363" text-anchor="middle" class="small" font-size="10.5">KL30 直供 · μA 级静态功耗</text>
+  <text x="534" y="379" text-anchor="middle" class="small-muted" font-size="10">（或 SBC 内置常电稳压通道）</text>
+
+  <line x1="640" y1="354" x2="664" y2="354" stroke="#7B5FB5" stroke-width="2.0" marker-end="url(#arr-purple)"/>
+  <rect x="668" y="320" width="366" height="68" rx="10" ry="10" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.4"/>
+  <text x="851" y="344" text-anchor="middle" class="label-purple" font-size="12">MCU Standby 域 + 唤醒检测电路（KL15 / CAN Wake）</text>
+  <text x="851" y="364" text-anchor="middle" class="small" font-size="10.5">休眠时关闭主 Buck 省电，仅保留常电域监听唤醒事件</text>
+  <text x="851" y="380" text-anchor="middle" class="small-muted" font-size="10">唤醒触发后拉高主 Buck EN 脚，软件 EcuM 进入 Run 状态</text>
+
+  <!-- Dashed Feedback EN Arrow from Standby to Buck -->
+  <path d="M 516 320 L 516 205" fill="none" stroke="#7B5FB5" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arr-purple)"/>
+  <rect x="442" y="248" width="148" height="22" rx="6" ry="6" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.1"/>
+  <text x="516" y="263" text-anchor="middle" class="label-purple" font-size="10.5">唤醒使能 / Hold 保持</text>
+
+  <!-- Bottom Audit Checklist Strip -->
+  <rect x="24" y="438" width="1032" height="44" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.3"/>
+  <text x="540" y="465" text-anchor="middle" class="label-blue" font-size="12">软件工程师审图必查：① 各域测试点（TP）是否预留 · ② 唤醒源挂在常电域还是可关断域 · ③ LVD/SBC 复位阈值是否与 EcuM 对齐</text>
+</svg>

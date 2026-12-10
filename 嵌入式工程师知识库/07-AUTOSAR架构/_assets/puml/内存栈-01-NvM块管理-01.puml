@@ -1,0 +1,15 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 一次 NvM 作业的生命周期（以写为例）
+participant "应用 / RTE" as APP <<blue>>
+participant "NvM" as NVM <<green>>
+participant "NvM MainFunction\n（周期任务）" as MF <<green>>
+participant "MemIf → Fee" as FEE <<orange>>
+APP -> NVM : NvM_WriteBlock(BlockId, SrcPtr)
+NVM -> NVM : 作业入队（按 NvMBlockPriority）\n立即返回 E_OK（状态转 PENDING）
+MF -> FEE : 队列头作业出队\nMemIf_Write / Fee_Write(BlockNum, DataPtr)
+FEE --> MF : E_OK（Fee 侧入队并推进 Fls）
+MF -> MF : 周期轮询 / 等待底层完成
+FEE --> NVM : NvM_JobEndNotification /\nNvM_JobErrorNotification
+NVM --> APP : NvM_GetErrorStatus → NVM_REQ_OK\n（或 NvMSingleBlockCallback 回调）
+@enduml

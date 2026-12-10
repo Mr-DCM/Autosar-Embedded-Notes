@@ -1,0 +1,23 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title Port 的两个生命周期：初始化期大干一场，运行期只留两个口子
+participant "EcuM 启动流程" as ECUM <<purple>>
+participant "Port 模块" as PORT <<green>>
+participant "外设 / 引脚硬件" as HW <<yellow>>
+participant "运行期应用" as APP <<blue>>
+
+== 上电初始化期 ==
+ECUM -> PORT : Port_Init(&Port_Config)
+PORT -> HW : 逐脚写复用 / 方向 / 上下拉 / 驱动强度\n(先写初始电平，再使能输出)
+note right of PORT : 一次配置，全工程引脚定终身\n清单外的引脚保持复位默认态
+ECUM -> HW : 之后各外设 Init 才有效果\n(引脚已"接出去")
+
+== 运行期 ==
+APP -> PORT : Port_SetPinDirection(仅允许改向的脚)
+note right of PORT : 方向可变是特例不是常态\n默认关闭，防与外设复用打架
+
+== 低功耗唤醒后 ==
+ECUM -> PORT : Port_RefreshPortDirections()
+PORT -> HW : 把方向恢复为配置值\n(睡眠中部分配置可能被硬件复位)
+note right of PORT : 只恢复方向，不重配复用 / 上下拉\n覆盖运行期改动——用前读驱动包说明
+@enduml

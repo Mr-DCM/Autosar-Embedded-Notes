@@ -1,0 +1,14 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title BSW 五栈切片：横向五层，纵向五队
+skinparam nodesep 25
+rectangle "系统服务栈\nOs / EcuM / BswM\nWdgM / Det / Dlt\n谁何时跑、开关机、监督" as S1 <<blue>>
+rectangle "通讯服务栈\nCom / PduR / CanSM\nNM / CanIf\n打包、选路、总线状态" as S2 <<green>>
+rectangle "内存栈\nNvM / MemIf\nFee / Ea\n掉电不丢的数据" as S3 <<orange>>
+rectangle "IO 栈\nIoHwAb → Dio / Adc\nPwm / Icu\n外设读数转信号" as S4 <<yellow>>
+rectangle "加密栈\nCsm / CryIf / Crypto\n→ She / Hsm\n安全访问与 SecOC" as S5 <<purple>>
+S1 -[hidden]right- S2
+S2 -[hidden]right- S3
+S3 -[hidden]down- S4
+S4 -[hidden]right- S5
+@enduml

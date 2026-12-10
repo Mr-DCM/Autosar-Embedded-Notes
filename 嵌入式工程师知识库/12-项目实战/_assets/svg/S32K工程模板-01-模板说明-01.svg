@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="515" viewBox="0 0 1080 515">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#5A6B84"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1080" height="515" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="540" y="34" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="18" font-weight="bold" fill="#1F3A5F">S32K 工程模板仓库结构（三分天下隔离变化）</text>
+
+  <!-- Root Box -->
+  <rect x="405" y="54" width="270" height="56" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.8"/>
+  <text x="540" y="78" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="14" font-weight="bold" fill="#8A6100">s32k_ecu_proj</text>
+  <text x="540" y="99" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#8A6100">（Git 仓库根目录）</text>
+
+  <!-- Clean orthogonal tree bus (zero arrows touching ANY header!) -->
+  <line x1="540" y1="110" x2="540" y2="160" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <line x1="188" y1="134" x2="892" y2="134" stroke="#5A6B84" stroke-width="1.7"/>
+  <!-- Row 1 branches -->
+  <line x1="188" y1="134" x2="188" y2="160" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <line x1="892" y1="134" x2="892" y2="160" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <!-- Row 2 branches dropping cleanly through inter-card corridors x=364 and x=716 -->
+  <line x1="364" y1="134" x2="364" y2="306" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <line x1="716" y1="134" x2="716" y2="306" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arrow)"/>
+
+  <!-- Row 1 Card 1: 01_mcal_cfg -->
+  <rect x="30" y="162" width="316" height="114" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <rect x="30" y="162" width="316" height="34" rx="12" fill="#DCE8F6" stroke="#7A96BC" stroke-width="1.4"/>
+  <rect x="31" y="182" width="314" height="14" fill="#DCE8F6"/>
+  <line x1="30" y1="196" x2="346" y2="196" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="188" y="184" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#1F3A5F">01_mcal_cfg（生成区 · EB tresos）</text>
+  <text x="188" y="226" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#2F4B6E">Tresos 工程配置</text>
+  <text x="188" y="252" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#2F4B6E">.xdm 入库 · output/ 不入库</text>
+
+  <!-- Row 1 Card 2: 02_bsw -->
+  <rect x="382" y="162" width="316" height="114" rx="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <rect x="382" y="162" width="316" height="34" rx="12" fill="#E3D9F5" stroke="#7B5FB5" stroke-width="1.4"/>
+  <rect x="383" y="182" width="314" height="14" fill="#E3D9F5"/>
+  <line x1="382" y1="196" x2="698" y2="196" stroke="#7B5FB5" stroke-width="1.2"/>
+  <text x="540" y="184" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#4A2E85">02_bsw（第三方 · 静态源码+补丁）</text>
+  <text x="540" y="226" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#5B3E96">供应商 BSW / RTD / SDK</text>
+  <text x="540" y="252" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#5B3E96">按版本锁定 · patch 管补丁</text>
+
+  <!-- Row 1 Card 3: 03_app -->
+  <rect x="734" y="162" width="316" height="114" rx="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <rect x="734" y="162" width="316" height="34" rx="12" fill="#D8EBD0" stroke="#5B9A4D" stroke-width="1.4"/>
+  <rect x="735" y="182" width="314" height="14" fill="#D8EBD0"/>
+  <line x1="734" y1="196" x2="1050" y2="196" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="892" y="184" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#2E5A27">03_app（手写区 · 业务核心）</text>
+  <text x="892" y="226" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#3F6F35">SWC / CDD / 周期任务</text>
+  <text x="892" y="252" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#3F6F35">App_ / Cdd_ 隔离 · 自由演进</text>
+
+  <!-- Row 2 Card 4: 04_config (centered on x=364!) -->
+  <rect x="194" y="308" width="340" height="110" rx="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <rect x="194" y="308" width="340" height="34" rx="12" fill="#F9E1C8" stroke="#E07B39" stroke-width="1.4"/>
+  <rect x="195" y="328" width="338" height="14" fill="#F9E1C8"/>
+  <line x1="194" y1="342" x2="534" y2="342" stroke="#E07B39" stroke-width="1.2"/>
+  <text x="364" y="330" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#9A4212">04_config（数据资产）</text>
+  <text x="364" y="370" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#B3541E">矩阵与数据库</text>
+  <text x="364" y="396" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#B3541E">ARXML / DBC / CDD / A2L</text>
+
+  <!-- Row 2 Card 5: 05_tools (centered on x=716!) -->
+  <rect x="546" y="308" width="340" height="110" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <rect x="546" y="308" width="340" height="34" rx="12" fill="#DCE8F6" stroke="#7A96BC" stroke-width="1.4"/>
+  <rect x="547" y="328" width="338" height="14" fill="#DCE8F6"/>
+  <line x1="546" y1="342" x2="886" y2="342" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="716" y="330" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#1F3A5F">05_tools（自动化脚本）</text>
+  <text x="716" y="370" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#2F4B6E">工程自动化脚本</text>
+  <text x="716" y="396" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#2F4B6E">一键出包 / diff / 警告检查</text>
+
+  <!-- Bottom Note -->
+  <rect x="30" y="440" width="1020" height="56" rx="10" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.5"/>
+  <text x="540" y="464" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" font-weight="bold" fill="#1F3A5F">三分天下改动纪律：</text>
+  <text x="540" y="485" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#3D4E66">生成区改配置不手改代码；第三方只升级不改行；手写区只引用标准头文件与 MemMap 分段。</text>
+</svg>

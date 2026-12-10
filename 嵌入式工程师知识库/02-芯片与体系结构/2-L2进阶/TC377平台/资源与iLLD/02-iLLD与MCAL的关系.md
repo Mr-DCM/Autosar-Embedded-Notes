@@ -1,6 +1,6 @@
 # iLLD 与 MCAL 的关系
 
-> 一句话：MCAL（Microcontroller Abstraction Layer，微控制器抽象层）是 AUTOSAR 标准化、可移植的外设接口（EB tresos 配置生成），iLLD 是英飞凌私有底层库（裸驱/快速原型）；实际工程里基础栈跑 MCAL，CDD（Complex Device Driver）在 MCAL 覆盖不了的场景直接调 iLLD——两者共存要管住"时钟、重复初始化、中断优先级"三件事。
+> 一句话定位：MCAL（Microcontroller Abstraction Layer，微控制器抽象层）是 AUTOSAR 标准化、可移植的外设接口（EB tresos 配置生成），iLLD 是英飞凌私有底层库（裸驱/快速原型）；实际工程里基础栈跑 MCAL，CDD（Complex Device Driver）在 MCAL 覆盖不了的场景直接调 iLLD——两者共存要管住"时钟、重复初始化、中断优先级"三件事。
 > 等级：L2 ｜ 前置：[01-iLLD分层设计](01-iLLD分层设计.md)
 
 ## 原理
@@ -10,32 +10,7 @@
 - **MCAL**：AUTOSAR 定义的一组**标准 C 接口与配置语义**（Pwm/Adc/Spi/Icu/Port/Mcu…），由 EB tresos（Elektrobit 配置工具）生成配置代码，供应商提供实现。价值在**可移植**：换芯片换 MCAL 包，应用与 BSW 不动。
 - **iLLD**：英飞凌随 ADS（AURIX Development Studio）交付的**私有驱动库**，无标准接口约束，直接暴露硬件能力（如 GTM 的 ATOM/ARU 特性）。价值在**能力完整、上手快**，但不可移植。
 
-```plantuml
-@startuml
-title MCAL 与 iLLD 在 AUTOSAR 分层中的位置（共存视角）
-skinparam defaultFontName "Microsoft YaHei"
-package "SWC / RTE" {
-  [应用组件]
-  [RTE]
-}
-package "BSW（基础软件）" {
-  [MCAL 标准接口\nPwm/Adc/Spi/Icu...]
-  [CDD 复杂设备驱动]
-}
-package "厂商实现层" {
-  [英飞凌 MCAL 驱动\n(EB tresos 生成配置)]
-  [iLLD 私有底层库]
-}
-[外设硬件（GTM/EVADC/ASCLIN...）] as HW
-[应用组件] --> [RTE]
-[RTE] --> [MCAL 标准接口\nPwm/Adc/Spi/Icu...]
-[RTE] --> [CDD 复杂设备驱动]
-[MCAL 标准接口\nPwm/Adc/Spi/Icu...] --> [英飞凌 MCAL 驱动\n(EB tresos 生成配置)]
-[CDD 复杂设备驱动] --> [iLLD 私有底层库]
-[英飞凌 MCAL 驱动\n(EB tresos 生成配置)] --> HW
-[iLLD 私有底层库] --> HW
-@enduml
-```
+![MCAL 与 iLLD 在 AUTOSAR 分层中的位置](../../../_assets/svg/TC377平台-资源与iLLD-02-iLLD与MCAL的关系-01.svg)
 
 两条通路到同一批硬件——这就是"共存"的全部含义，也是全部风险来源。
 

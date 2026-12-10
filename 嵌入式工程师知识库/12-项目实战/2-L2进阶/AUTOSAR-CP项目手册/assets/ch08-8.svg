@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="592" viewBox="0 0 1800 592" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444444"/></marker></defs>
+<rect x="0" y="0" width="1800" height="592" fill="#FFFFFF"/>
+<text x="900" y="40" text-anchor="middle" font-size="28.8" fill="#1F3A5F" font-weight="bold">0x19 ReadDTCInformation 调用栈</text>
+<text x="900" y="78" text-anchor="middle" font-size="21.6" fill="#666666">Dcm 不自己存 DTC——全部问 Dem</text>
+<rect x="250" y="120" width="1300" height="111" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="900" y="166" text-anchor="middle" font-size="21.6" fill="#2F4B6E" font-weight="bold">Dcm_Svc19 → Dcm_DemIf.c 封装</text>
+<text x="900" y="195" text-anchor="middle" font-size="19.2" fill="#2F4B6E">Dem 接口族入口</text>
+<rect x="250" y="273" width="1300" height="138" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<text x="900" y="319" text-anchor="middle" font-size="21.6" fill="#B3541E" font-weight="bold">按子服务分拨 Dem 接口</text>
+<text x="900" y="348" text-anchor="middle" font-size="19.2" fill="#B3541E">Dem_GetNumberOfFilteredDTC / Dem_GetNextFilteredDTC</text>
+<text x="900" y="375" text-anchor="middle" font-size="19.2" fill="#B3541E">快照 Dem_GetNextFreezeFrameData / 扩展数据 Dem_GetNextExtendedDataRecord …</text>
+<rect x="250" y="453" width="1300" height="111" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="900" y="499" text-anchor="middle" font-size="21.6" fill="#3F6F35" font-weight="bold">Dem 从 Event Memory（Primary Entry）组装</text>
+<text x="900" y="528" text-anchor="middle" font-size="19.2" fill="#3F6F35">status byte / 快照 / 扩展数据返回</text>
+<line x1="900" y1="231" x2="900" y2="273" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+<line x1="900" y1="411" x2="900" y2="453" fill="none" stroke="#444444" stroke-width="2.6" marker-end="url(#arrow)"/>
+</svg>

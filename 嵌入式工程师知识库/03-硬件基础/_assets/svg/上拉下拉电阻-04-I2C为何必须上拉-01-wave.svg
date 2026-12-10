@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1097" height="314" viewBox="0 0 1097 314" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+  <rect x="0" y="0" width="1097" height="314" fill="#FFFFFF"/>
+  <text x="548.5" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#1F3A5F">I2C START/STOP 与数据位：SCL 高时 SDA 下跳=START、上跳=STOP</text>
+  <line x1="140.0" y1="84.0" x2="140.0" y2="276.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="172.8" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">0</text>
+  <line x1="205.5" y1="84.0" x2="205.5" y2="276.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="238.2" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">1</text>
+  <line x1="271.0" y1="84.0" x2="271.0" y2="276.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="303.8" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">2</text>
+  <line x1="336.5" y1="84.0" x2="336.5" y2="276.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="369.2" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">3</text>
+  <line x1="402.0" y1="84.0" x2="402.0" y2="276.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="434.8" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">4</text>
+  <line x1="467.5" y1="84.0" x2="467.5" y2="276.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="500.2" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">5</text>
+  <line x1="533.0" y1="84.0" x2="533.0" y2="276.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="565.8" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">6</text>
+  <line x1="598.5" y1="84.0" x2="598.5" y2="276.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="631.2" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">7</text>
+  <line x1="664.0" y1="84.0" x2="664.0" y2="276.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="696.8" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">8</text>
+  <line x1="729.5" y1="84.0" x2="729.5" y2="276.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="762.2" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">9</text>
+  <line x1="795.0" y1="84.0" x2="795.0" y2="276.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="827.8" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">10</text>
+  <line x1="860.5" y1="84.0" x2="860.5" y2="276.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="893.2" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">11</text>
+  <line x1="926.0" y1="84.0" x2="926.0" y2="276.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="958.8" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">12</text>
+  <line x1="991.5" y1="84.0" x2="991.5" y2="276.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="1024.2" y="78.0" text-anchor="middle" font-size="11" fill="#64748B">13</text>
+  <line x1="1057.0" y1="84.0" x2="1057.0" y2="276.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <rect x="16" y="92.0" width="1065" height="50.0" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="126.0" y="122.0" text-anchor="end" font-size="13.5" font-weight="bold" fill="#2F4B6E">SCL</text>
+  <line x1="140.0" y1="100.0" x2="271.0" y2="100.0" stroke="#2F4B6E" stroke-width="2"/>
+  <polyline points="271.0,134.0 271.0,100.0 303.8,100.0 303.8,134.0 336.5,134.0" fill="none" stroke="#5A6B84" stroke-width="1.8"/>
+  <polyline points="336.5,134.0 336.5,100.0 369.2,100.0 369.2,134.0 402.0,134.0" fill="none" stroke="#5A6B84" stroke-width="1.8"/>
+  <polyline points="402.0,134.0 402.0,100.0 434.8,100.0 434.8,134.0 467.5,134.0" fill="none" stroke="#5A6B84" stroke-width="1.8"/>
+  <polyline points="467.5,134.0 467.5,100.0 500.2,100.0 500.2,134.0 533.0,134.0" fill="none" stroke="#5A6B84" stroke-width="1.8"/>
+  <polyline points="533.0,134.0 533.0,100.0 565.8,100.0 565.8,134.0 598.5,134.0" fill="none" stroke="#5A6B84" stroke-width="1.8"/>
+  <polyline points="598.5,134.0 598.5,100.0 631.2,100.0 631.2,134.0 664.0,134.0" fill="none" stroke="#5A6B84" stroke-width="1.8"/>
+  <polyline points="664.0,134.0 664.0,100.0 696.8,100.0 696.8,134.0 729.5,134.0" fill="none" stroke="#5A6B84" stroke-width="1.8"/>
+  <polyline points="729.5,134.0 729.5,100.0 762.2,100.0 762.2,134.0 795.0,134.0" fill="none" stroke="#5A6B84" stroke-width="1.8"/>
+  <polyline points="795.0,134.0 795.0,100.0 827.8,100.0 827.8,134.0 860.5,134.0" fill="none" stroke="#5A6B84" stroke-width="1.8"/>
+  <line x1="860.5" y1="100.0" x2="1057.0" y2="100.0" stroke="#2F4B6E" stroke-width="2"/>
+  <rect x="16" y="158.0" width="1065" height="50.0" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="126.0" y="188.0" text-anchor="end" font-size="13.5" font-weight="bold" fill="#2F4B6E">SDA</text>
+  <line x1="140.0" y1="166.0" x2="205.5" y2="166.0" stroke="#2F4B6E" stroke-width="2"/>
+  <line x1="205.5" y1="166.0" x2="205.5" y2="200.0" stroke="#2F4B6E" stroke-width="2"/>
+  <line x1="205.5" y1="200.0" x2="271.0" y2="200.0" stroke="#2F4B6E" stroke-width="2"/>
+  <polygon points="271.0,183.0 277.0,166.0 789.0,166.0 795.0,183.0 789.0,200.0 277.0,200.0" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="533.0" y="187.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#3F6F35">D7..D0 (8bit)</text>
+  <line x1="795.0" y1="200.0" x2="926.0" y2="200.0" stroke="#2F4B6E" stroke-width="2"/>
+  <line x1="926.0" y1="200.0" x2="926.0" y2="166.0" stroke="#2F4B6E" stroke-width="2"/>
+  <line x1="926.0" y1="166.0" x2="1057.0" y2="166.0" stroke="#2F4B6E" stroke-width="2"/>
+  <rect x="16" y="224.0" width="1065" height="50.0" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="126.0" y="254.0" text-anchor="end" font-size="13.5" font-weight="bold" fill="#2F4B6E">阶段</text>
+  <polygon points="140.0,249.0 146.0,232.0 199.5,232.0 205.5,249.0 199.5,266.0 146.0,266.0" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="172.8" y="253.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#2F4B6E">空闲</text>
+  <polygon points="205.5,249.0 211.5,232.0 265.0,232.0 271.0,249.0 265.0,266.0 211.5,266.0" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="238.2" y="253.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#8A6100">START</text>
+  <polygon points="271.0,249.0 277.0,232.0 789.0,232.0 795.0,249.0 789.0,266.0 277.0,266.0" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="533.0" y="253.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#3F6F35">数据位</text>
+  <polygon points="795.0,249.0 801.0,232.0 854.5,232.0 860.5,249.0 854.5,266.0 801.0,266.0" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="827.8" y="253.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#B3541E">ACK(0)</text>
+  <polygon points="860.5,249.0 866.5,232.0 985.5,232.0 991.5,249.0 985.5,266.0 866.5,266.0" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <text x="926.0" y="253.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#5B3E96">STOP</text>
+  <polygon points="991.5,249.0 997.5,232.0 1051.0,232.0 1057.0,249.0 1051.0,266.0 997.5,266.0" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="1024.2" y="253.0" text-anchor="middle" font-size="12" font-weight="bold" fill="#2F4B6E">空闲</text>
+</svg>

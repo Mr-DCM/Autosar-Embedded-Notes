@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="430" viewBox="0 0 1060 430">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .small-muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11px; fill: #5A6B84; }
+    </style>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1060" height="430" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="530" y="34" text-anchor="middle" class="title">TC377 双 Bank PFlash 在线升级（OTA）与 DFlash0 UCB_SWAP 硬件切区</text>
+  <text x="530" y="54" text-anchor="middle" class="subtitle">物理双 Bank 支撑“执行与擦写互不阻塞” · 启动头 BMHD 与 Bank 交换配置均独立存放于 DFlash0 UCB 区</text>
+
+  <!-- Left Panel: PFlash A/B Program Image -->
+  <rect x="24" y="72" width="494" height="278" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="86" width="300" height="24" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="190" y="102" text-anchor="middle" class="label-blue">① PFlash 程序闪存（A/B 双镜像分区）</text>
+
+  <!-- Bank 0 Active -->
+  <rect x="44" y="124" width="454" height="86" rx="10" ry="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <rect x="58" y="136" width="132" height="24" rx="6" ry="6" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.1"/>
+  <text x="124" y="152" text-anchor="middle" class="label-green">Bank0（PF0）</text>
+  <text x="206" y="151" text-anchor="start" class="label-green">当前活跃分区（Active / XIP 运行）</text>
+  <text x="58" y="178" text-anchor="start" class="small">CPU 经 SRI 总线正常取指运行当前应用 + BSW，不受另一 Bank 擦写阻塞</text>
+  <text x="58" y="197" text-anchor="start" class="small-muted">升级校验失败或上电自检异常时，保持此 Bank 完好可立即回退</text>
+
+  <!-- Bank 1 Inactive / Receiving -->
+  <rect x="44" y="226" width="454" height="86" rx="10" ry="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <rect x="58" y="238" width="132" height="24" rx="6" ry="6" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.1"/>
+  <text x="124" y="254" text-anchor="middle" class="label-orange">Bank1（PF1）</text>
+  <text x="206" y="253" text-anchor="start" class="label-orange">非活跃分区（Inactive / 后台擦写新镜像）</text>
+  <text x="58" y="280" text-anchor="start" class="small">通过 DMU 命令序列擦除扇区（物理擦除态全 0x00）并按页写入 OTA 新程序</text>
+  <text x="58" y="299" text-anchor="start" class="small-muted">下载完成并读回校验 CRC32 / 签名通过后，才允许更新 UCB_SWAP 切换标记</text>
+
+  <text x="271" y="336" text-anchor="middle" class="small-muted">注：PFlash 带地址折叠 ECC，禁止直接盲读已擦除未编程区（判空用 DMU Verify Erased）</text>
+
+  <!-- Center Swap Arrow -->
+  <line x1="518" y1="212" x2="554" y2="212" stroke="#7B5FB5" stroke-width="2.4" marker-end="url(#arr-purple)"/>
+  <line x1="558" y1="232" x2="522" y2="232" stroke="#5B9A4D" stroke-width="2.4" marker-end="url(#arr-green)"/>
+
+  <!-- Right Panel: DFlash0 UCB Control Plane -->
+  <rect x="562" y="72" width="474" height="278" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="578" y="86" width="330" height="24" rx="12" ry="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.2"/>
+  <text x="743" y="102" text-anchor="middle" class="label-purple">② DFlash0 UCB（启动头与 Bank 交换控制区）</text>
+
+  <!-- UCB_BMHD -->
+  <rect x="582" y="124" width="434" height="90" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="598" y="146" text-anchor="start" class="label-blue">UCB_BMHD0..3_ORIG / COPY（4 组共 8 份冗余）</text>
+  <text x="598" y="168" text-anchor="start" class="small">• 存放启动头：BMI 模式、BMHDID (0xB359)、入口 STAD、CRC32</text>
+  <text x="598" y="187" text-anchor="start" class="small">• 上电 SSW 按 0_ORIG→0_COPY→...→3_COPY 顺序取首份有效头</text>
+  <text x="598" y="204" text-anchor="start" class="small-muted">（TC3xx 位于 DFlash0 UCB，区别于 TC2xx 放在 PFlash）</text>
+
+  <!-- UCB_SWAP -->
+  <rect x="582" y="226" width="434" height="90" rx="10" ry="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="598" y="248" text-anchor="start" class="label-yellow">UCB_SWAP_ORIG / COPY（硬件地址重映射表）</text>
+  <text x="598" y="270" text-anchor="start" class="small">• 镜像校验通过 → 写入新 Swap 标记（STD 标准 ↔ ALT 交替）</text>
+  <text x="598" y="289" text-anchor="start" class="small">• 复位后由 SSW 硬件透明交换 Bank0/Bank1 逻辑地址视图</text>
+  <text x="598" y="306" text-anchor="start" class="small-muted">• 新版本启动失败可直接切回原映射，实现无搬运秒级回滚</text>
+
+  <text x="799" y="338" text-anchor="middle" class="small-muted">UCB 写入确认字即固化，产线与 OTA 刷写须严格校验防锁片</text>
+
+  <!-- Bottom Summary Bar -->
+  <rect x="24" y="366" width="1012" height="46" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="530" y="385" text-anchor="middle" class="label-blue">OTA 完整闭环：运行 Bank0 期间擦写 Bank1 → 读回 CRC32 校验通过 → 更新 UCB_SWAP → 复位由 SSW 硬件切换映射</text>
+  <text x="530" y="402" text-anchor="middle" class="small-muted">相比单 Bank 搬运方案：无需整片拷贝，断电不停机、校验不过不切换、切区异常可立即回退旧 Bank</text>
+</svg>

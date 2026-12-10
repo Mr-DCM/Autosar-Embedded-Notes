@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="720" viewBox="0 0 1520 720" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444444"/></marker></defs>
+<rect x="0" y="0" width="1520" height="720" fill="#FFFFFF"/>
+<text x="608" y="32" text-anchor="middle" font-size="24.3" fill="#1F3A5F" font-weight="bold">1ms DAQ 成对双帧的时序成因</text>
+<text x="608" y="62" text-anchor="middle" font-size="18.2" fill="#666666">消费先跑队列空不发；生产后入队 → 下一 tick 任务发第一帧，确认 ISR 紧接着发第二帧</text>
+<rect x="96" y="104" width="192" height="72" rx="6" fill="#F2F2F2" stroke="#999999" stroke-width="1.4"/>
+<text x="192" y="148" text-anchor="middle" font-size="18.2" fill="#4D4D4D" font-weight="bold">tick T</text>
+<rect x="320" y="104" width="704" height="72" rx="6" fill="#F2F2F2" stroke="#999999" stroke-width="1.4"/>
+<text x="344" y="148" text-anchor="start" font-size="16.2" fill="#4D4D4D">消费先跑 → 队列空 → 不发</text>
+<rect x="1056" y="104" width="368" height="72" rx="6" fill="#F2F2F2" stroke="#999999" stroke-width="1.4"/>
+<text x="1080" y="148" text-anchor="start" font-size="16.2" fill="#4D4D4D">生产后跑 → 入队 DTO_N</text>
+<line x1="192" y1="176" x2="192" y2="204" fill="none" stroke="#444444" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="96" y="204" width="192" height="72" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="192" y="248" text-anchor="middle" font-size="18.2" fill="#3F6F35" font-weight="bold">tick T+1</text>
+<rect x="320" y="204" width="704" height="72" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="344" y="248" text-anchor="start" font-size="16.2" fill="#3F6F35">消费先跑 → 发 DTO_N（第一帧，任务路径）</text>
+<rect x="1056" y="204" width="368" height="72" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="1080" y="248" text-anchor="start" font-size="16.2" fill="#3F6F35">生产后跑 → 入队 DTO_N+1</text>
+<line x1="192" y1="276" x2="192" y2="305" fill="none" stroke="#444444" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="96" y="305" width="192" height="72" rx="6" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.4"/>
+<text x="192" y="349" text-anchor="middle" font-size="18.2" fill="#A12F2B" font-weight="bold">T+1 + 0.2ms</text>
+<rect x="320" y="305" width="704" height="72" rx="6" fill="#FDE9E7" stroke="#D9534F" stroke-width="1.4"/>
+<text x="344" y="349" text-anchor="start" font-size="16.2" fill="#A12F2B">TX 确认 ISR → 队列非空 → 发 DTO_N+1（第二帧，ISR）→ 成对！</text>
+<line x1="192" y1="377" x2="192" y2="406" fill="none" stroke="#444444" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="96" y="406" width="192" height="72" rx="6" fill="#F2F2F2" stroke="#999999" stroke-width="1.4"/>
+<text x="192" y="450" text-anchor="middle" font-size="18.2" fill="#4D4D4D" font-weight="bold">tick T+2</text>
+<rect x="320" y="406" width="704" height="72" rx="6" fill="#F2F2F2" stroke="#999999" stroke-width="1.4"/>
+<text x="344" y="450" text-anchor="start" font-size="16.2" fill="#4D4D4D">消费 → 队列空 → 不发</text>
+<rect x="1056" y="406" width="368" height="72" rx="6" fill="#F2F2F2" stroke="#999999" stroke-width="1.4"/>
+<text x="1080" y="450" text-anchor="start" font-size="16.2" fill="#4D4D4D">生产 → 入队 DTO_N+2</text>
+<line x1="192" y1="478" x2="192" y2="507" fill="none" stroke="#444444" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="96" y="507" width="192" height="72" rx="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<text x="192" y="551" text-anchor="middle" font-size="18.2" fill="#B3541E" font-weight="bold">tick T+3</text>
+<rect x="320" y="507" width="704" height="72" rx="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<text x="344" y="551" text-anchor="start" font-size="16.2" fill="#B3541E">同 T+1 ……循环</text>
+<line x1="192" y1="579" x2="192" y2="608" fill="none" stroke="#444444" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="48" y="632" width="1344" height="72" rx="7" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+<text x="720" y="660" text-anchor="middle" font-size="18.2" fill="#8A6100" font-weight="bold">为什么 10ms 通道没事</text>
+<text x="720" y="683" text-anchor="middle" font-size="16.2" fill="#8A6100">同样成对，但"对与对"间隔仍是 10ms，测得周期不变；1ms 通道成对后帧间距 0/2ms 交替，周期看起来就乱了。</text>
+</svg>

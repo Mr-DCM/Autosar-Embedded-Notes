@@ -1,0 +1,16 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 驱动链路：从 MCU 一路到负载
+
+rectangle "MCU\nPWM / GPIO" as MCU <<blue>>
+rectangle "栅极驱动 / 电机预驱\n(电平放大 + 保护)" as GATE <<purple>>
+rectangle "功率级\nMOS / IGBT / 智能高边" as PWR <<orange>>
+rectangle "负载\n电机 / 灯 / 阀 / 加热" as LOAD <<green>>
+rectangle "诊断反馈\n电流采样 → ADC" as DIAG <<yellow>>
+
+MCU --> GATE
+GATE --> PWR
+PWR --> LOAD
+PWR --> DIAG
+DIAG --> MCU : ADC 采样\n(开路/短路/过流判断)
+@enduml

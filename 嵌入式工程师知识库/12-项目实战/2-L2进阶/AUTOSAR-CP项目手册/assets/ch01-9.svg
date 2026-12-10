@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1330" viewBox="0 0 1500 1330" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#5A6B84"/></marker></defs>
+<rect x="0" y="0" width="1500" height="1330" fill="#FFFFFF"/>
+<text x="750" y="28" text-anchor="middle" font-size="24" font-weight="bold" fill="#1F3A5F">从零搭建 ECU 工程：十步总览</text>
+<rect x="370" y="70" width="760" height="96" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+<text x="750" y="109" text-anchor="middle" font-size="18" font-weight="bold" fill="#2F4B6E">① 环境</text>
+<text x="750" y="138" text-anchor="middle" font-size="16" fill="#41546E">装 SIP + MCAL 包 + 3 方工具（版本对齐）</text>
+<rect x="370" y="196" width="760" height="96" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+<text x="750" y="235" text-anchor="middle" font-size="18" font-weight="bold" fill="#2F4B6E">② 新建工程</text>
+<text x="750" y="264" text-anchor="middle" font-size="16" fill="#41546E">打开 DaVinci Configurator 新建 ECU 工程</text>
+<rect x="370" y="322" width="760" height="96" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+<text x="750" y="361" text-anchor="middle" font-size="18" font-weight="bold" fill="#2F4B6E">③ 基础文件</text>
+<text x="750" y="390" text-anchor="middle" font-size="16" fill="#41546E">导入 DBC &amp; CDD → 自动生成基础通信和诊断协议栈配置</text>
+<rect x="370" y="448" width="760" height="96" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+<text x="750" y="473" text-anchor="middle" font-size="18" font-weight="bold" fill="#2F4B6E">④ MCAL</text>
+<text x="750" y="502" text-anchor="middle" font-size="16" fill="#41546E">确认 DaVinci Configurator 已经导入 EB tresos 接口之后，</text>
+<text x="750" y="529" text-anchor="middle" font-size="16" fill="#41546E">可以使用 DaVinci Configurator 配置 MCAL 相关模块</text>
+<rect x="370" y="574" width="760" height="96" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+<text x="750" y="613" text-anchor="middle" font-size="18" font-weight="bold" fill="#2F4B6E">⑤ 通信栈</text>
+<text x="750" y="642" text-anchor="middle" font-size="16" fill="#41546E">Can → CanIf → Com → PduR → ComM → CanNm → CanSM 逐模块细化（邮箱、滤波、路由）</text>
+<rect x="370" y="700" width="760" height="96" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+<text x="750" y="739" text-anchor="middle" font-size="18" font-weight="bold" fill="#2F4B6E">⑥ 诊断栈</text>
+<text x="750" y="768" text-anchor="middle" font-size="16" fill="#41546E">Dcm / Dem（配服务 / 会话 / DTC）</text>
+<rect x="370" y="826" width="760" height="96" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+<text x="750" y="865" text-anchor="middle" font-size="18" font-weight="bold" fill="#2F4B6E">⑦ 系统栈</text>
+<text x="750" y="894" text-anchor="middle" font-size="16" fill="#41546E">EcuM / BswM（唤醒源、模式规则）</text>
+<rect x="370" y="952" width="760" height="96" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+<text x="750" y="991" text-anchor="middle" font-size="18" font-weight="bold" fill="#2F4B6E">⑧ OS</text>
+<text x="750" y="1020" text-anchor="middle" font-size="16" fill="#41546E">任务划分、周期、优先级、Runnable→Task 映射（DaVinci Developer 配置 ASWC）</text>
+<rect x="370" y="1078" width="760" height="96" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+<text x="750" y="1117" text-anchor="middle" font-size="18" font-weight="bold" fill="#2F4B6E">⑨ 生成 + 编译</text>
+<text x="750" y="1146" text-anchor="middle" font-size="16" fill="#41546E">全部生成 → 自写脚本调用 HighTec 编译 → 烧录</text>
+<rect x="370" y="1204" width="760" height="96" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+<text x="750" y="1243" text-anchor="middle" font-size="18" font-weight="bold" fill="#2F4B6E">⑩ 联调</text>
+<text x="750" y="1272" text-anchor="middle" font-size="16" fill="#41546E">CANoe 剩余总线仿真跑通信 / NM / 诊断 → 逐项验收</text>
+<polyline points="750,166 750,196" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="750,292 750,322" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="750,418 750,448" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="750,544 750,574" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="750,670 750,700" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="750,796 750,826" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="750,922 750,952" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="750,1048 750,1078" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+<polyline points="750,1174 750,1204" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#ah)"/>
+</svg>

@@ -1,0 +1,15 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title OSEK NM 跳边算法：后继失联时跳过它，直接传给下家
+autonumber
+
+participant "节点 0x01\n(持有令牌)" as A
+participant "节点 0x02\n(故障 / 掉线)" as B
+participant "节点 0x03\n(逻辑下下家)" as C
+
+A -> B : Ring (目的 = 0x02)
+note over B : 无响应——\nRing 超时定时器到期
+A -> C : Ring (目的 = 0x03)\n“跳过 0x02”
+note right of A : 连续 N 次跳过同一节点\n→ 全网宣告 0x02 掉线
+C -> A : Ring (目的 = 地址回绕后下家)\n逻辑环继续运转
+@enduml

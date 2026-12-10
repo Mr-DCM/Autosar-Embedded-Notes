@@ -1,0 +1,15 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title RT-Thread 分层：统一设备驱动框架是骨架
+top to bottom direction
+rectangle "应用 / 软件包（packages 在线仓库）" as App <<green>>
+rectangle "组件服务层\nFinSH / DFS / NET / POSIX 层" as Mid <<blue>>
+rectangle "统一设备驱动框架\nrt_device: open/read/write/control" as Drv <<purple>>
+rectangle "内核（调度 / IPC / 内存）" as K <<orange>>
+rectangle "芯片 BSP + 板级配置" as Bsp <<yellow>>
+App --> Mid
+Mid --> Drv
+Mid --> K
+Drv --> K
+Drv --> Bsp
+@enduml

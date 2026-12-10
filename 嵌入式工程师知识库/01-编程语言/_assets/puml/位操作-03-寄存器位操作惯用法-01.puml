@@ -1,0 +1,15 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 寄存器读-改-写丢失更新时序（ISR 抢断主循环）
+participant "主循环" as Main <<blue>>
+participant "CtrlReg" as Reg <<purple>>
+participant "Rx ISR" as Isr <<orange>>
+
+Main -> Reg : 读 *CtrlReg (得到 0x00)
+Main -> Main : 计算 0x00 | TXEN = 0x01
+Isr -> Reg : 写 *CtrlReg |= RXEN (reg=0x02)
+note over Isr : 期望 RXEN 保持
+Main -> Reg : 写回 0x01 (覆盖！)
+note over Reg : RXEN 位丢失，ISR 设置被吞
+Reg --> Isr : 实际 reg=0x01，RXEN=0
+@enduml

@@ -1,0 +1,23 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title CAPL 事件驱动模型：谁在什么时候调你的代码
+top to bottom direction
+
+rectangle "CANoe 测量内核（事件源调度）" as KERNEL <<yellow>> {
+  rectangle "测量启动\non start" as E1 <<blue>>
+  rectangle "报文到达\non message EngineData" as E2 <<blue>>
+  rectangle "定时器到期\non timer cycT" as E3 <<blue>>
+  rectangle "面板 / 按键\non sysvar Panel::Switch\non key 's'" as E4 <<blue>>
+}
+
+rectangle "CAPL 节点\n(编译为 .cbf 由 CAPL 运行时执行)" as CAPL <<purple>>
+database "DBC\n(报文 / 信号符号定义)" as DBC <<green>>
+rectangle "总线输出 / 调度反馈\noutput(msg) / setTimer() / write()" as OUT <<orange>>
+
+E1 --> CAPL
+E2 --> CAPL
+E3 --> CAPL
+E4 --> CAPL
+CAPL ..> DBC : 按符号名读写信号\nmsg.EngineSpeed
+CAPL --> OUT : 回调内执行发送、续命与日志
+@enduml

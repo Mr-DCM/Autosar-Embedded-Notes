@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="524" viewBox="0 0 1080 524">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .sec-title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 13px; font-weight: 700; }
+      .node-title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 13px; font-weight: 700; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+      .badge { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 10.5px; font-weight: 700; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.2 L 9.2 5 L 1 8.8 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.2 L 9.2 5 L 1 8.8 z" fill="#7B5FB5"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.2 L 9.2 5 L 1 8.8 z" fill="#E07B39"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1080" height="524" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="540" y="34" text-anchor="middle" class="title">MCAL 与 iLLD 在 AUTOSAR 分层中的位置（共存与分工视角）</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle">左翼走 AUTOSAR 标准 MCAL 栈保规范与安全认证 · 右翼走 CDD + iLLD 释放芯片特色与微秒级实时性</text>
+
+  <!-- ROW 1: SWC / RTE Layer -->
+  <rect x="24" y="70" width="1032" height="74" rx="12" fill="#F7F9FC" stroke="#7A96BC" stroke-width="1.4"/>
+  <rect x="40" y="80" width="144" height="20" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.1"/>
+  <text x="112" y="94" text-anchor="middle" class="badge" fill="#2F4B6E">应用与运行时层</text>
+
+  <rect x="206" y="82" width="320" height="50" rx="9" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="366" y="104" text-anchor="middle" class="node-title" fill="#2F4B6E">SWC 应用软件组件</text>
+  <text x="366" y="122" text-anchor="middle" class="muted">与硬件解耦的整车功能逻辑</text>
+
+  <line x1="526" y1="107" x2="574" y2="107" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <rect x="578" y="82" width="456" height="50" rx="9" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="806" y="104" text-anchor="middle" class="node-title" fill="#2F4B6E">RTE（Runtime Environment）</text>
+  <text x="806" y="122" text-anchor="middle" class="muted">统一路由标准 BSW 端口与 CDD 自定义端口</text>
+
+  <!-- Symmetric Planar Split from RTE down to Left Lane (x=276) and Right Lane (x=804) -->
+  <path d="M 806 132 L 806 158 L 276 158 L 276 178" fill="none" stroke="#7B5FB5" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+  <path d="M 806 158 L 806 178" fill="none" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+
+  <!-- LEFT LANE: AUTOSAR Standard MCAL Path (x=24..528) -->
+  <rect x="24" y="182" width="504" height="198" rx="14" fill="#F7F9FC" stroke="#7B5FB5" stroke-width="1.4"/>
+  <rect x="40" y="194" width="234" height="22" rx="11" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.1"/>
+  <text x="157" y="209" text-anchor="middle" class="badge" fill="#5B3E96">左翼：AUTOSAR 标准 MCAL 路线</text>
+
+  <!-- BSW: MCAL Standard Interface -->
+  <rect x="42" y="226" width="468" height="56" rx="9" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <text x="276" y="249" text-anchor="middle" class="node-title" fill="#5B3E96">BSW · MCAL 标准接口（Pwm / Adc / Spi / Icu / Can ...）</text>
+  <text x="276" y="269" text-anchor="middle" class="body">严格遵循 AUTOSAR SWS 规范 · 跨芯片平台移植成本低</text>
+
+  <line x1="276" y1="282" x2="276" y2="306" stroke="#7B5FB5" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+
+  <!-- Vendor Implementation: Infineon MCAL Driver -->
+  <rect x="42" y="310" width="468" height="56" rx="9" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.6"/>
+  <text x="276" y="333" text-anchor="middle" class="node-title" fill="#5B3E96">厂商实现层 · 英飞凌商用 MCAL 驱动</text>
+  <text x="276" y="353" text-anchor="middle" class="body">EB tresos 生成静态配置代码 · 提供 ISO 26262 ASIL D 安全包</text>
+
+  <!-- RIGHT LANE: CDD + iLLD Path (x=552..1056) -->
+  <rect x="552" y="182" width="504" height="198" rx="14" fill="#F7F9FC" stroke="#E07B39" stroke-width="1.4"/>
+  <rect x="568" y="194" width="234" height="22" rx="11" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.1"/>
+  <text x="685" y="209" text-anchor="middle" class="badge" fill="#B3541E">右翼：CDD + iLLD 特色定制路线</text>
+
+  <!-- BSW: CDD -->
+  <rect x="570" y="226" width="468" height="56" rx="9" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="804" y="249" text-anchor="middle" class="node-title" fill="#B3541E">BSW · CDD 复杂设备驱动（Complex Device Driver）</text>
+  <text x="804" y="269" text-anchor="middle" class="body">承接非标协议、硬实时中断与 MCAL 未覆盖的硬件高级特性</text>
+
+  <line x1="804" y1="282" x2="804" y2="306" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+
+  <!-- Vendor Implementation: iLLD -->
+  <rect x="570" y="310" width="468" height="56" rx="9" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="804" y="333" text-anchor="middle" class="node-title" fill="#B3541E">厂商实现层 · iLLD 私有底层库（免费开源参考）</text>
+  <text x="804" y="353" text-anchor="middle" class="body">轻量高效、上手快、适合 Demo 验证与精细控制（需自担安全验证）</text>
+
+  <!-- Dual Vertical Arrows into Hardware Layer -->
+  <line x1="276" y1="380" x2="276" y2="404" stroke="#7B5FB5" stroke-width="1.9" marker-end="url(#arr-purple)"/>
+  <line x1="804" y1="380" x2="804" y2="404" stroke="#E07B39" stroke-width="1.9" marker-end="url(#arr-orange)"/>
+
+  <!-- ROW 4: Hardware Layer -->
+  <rect x="24" y="408" width="1032" height="52" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.7"/>
+  <text x="540" y="431" text-anchor="middle" class="sec-title" fill="#3F6F35">TC377 芯片外设硬件层（GTM / EVADC / ASCLIN / QSPI / MCMCAN / Port / SRC ...）</text>
+  <text x="540" y="449" text-anchor="middle" class="muted">两套软件栈最终均落到同一套外设 SFR 寄存器：通过静态资源分配表隔离归属通道</text>
+
+  <!-- Bottom Warning Rule -->
+  <rect x="24" y="472" width="1032" height="38" rx="9" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.4"/>
+  <text x="540" y="495" text-anchor="middle" class="body" style="font-weight:700; fill:#A12F2B;">共存红线：同一工程允许 MCAL 与 iLLD 并存，但必须按模块/通道划清地盘——严禁两者同时初始化或改写同一外设 SFR、时钟或引脚！</text>
+</svg>

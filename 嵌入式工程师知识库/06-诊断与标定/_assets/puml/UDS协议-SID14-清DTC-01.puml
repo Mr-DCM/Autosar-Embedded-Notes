@@ -1,0 +1,29 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 0x14 清除诊断信息与回读验证流程
+autonumber
+participant "诊断仪" as TESTER <<blue>>
+participant "Dcm" as DCM <<green>>
+participant "Dem\n(故障账本)" as DEM <<purple>>
+
+TESTER -> DCM : 10 03 → 27 ...（清码常要求会话/解锁）
+DCM --> TESTER : 50 03 / 67 02
+TESTER -> DCM : 14 FF FF FF（全清）
+DCM -> DEM : Dem_SelectDTC + Dem_ClearDTC(0xFFFFFF)
+note right of DEM
+  重置状态位、删快照/扩展数据、
+  清发生/老化计数；置"自上次清除"基准
+end note
+alt 清除成功
+  DEM --> DCM : E_OK
+  DCM --> TESTER : 54（正响应，仅 1 字节）
+else 车况不满足 / 组不存在
+  DCM --> TESTER : 7F 14 22 / 7F 14 31
+end
+TESTER -> DCM : 19 02 FF（回读验证）
+DCM --> TESTER : 59 02 FF（已无立案记录，仅返回 AvailabilityMask）
+note over TESTER
+  注意 bit4/6 可能置"未测试"(0x50)，
+  并非故障复发
+end note
+@enduml

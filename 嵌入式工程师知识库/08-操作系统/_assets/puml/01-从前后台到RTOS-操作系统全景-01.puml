@@ -1,0 +1,15 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+
+title LED 状态机（第二次进化：事件驱动）
+
+state "正常闪烁态" as blink <<blue>>
+state "暂停态（灭 500ms）" as pause <<yellow>>
+
+[*] --> blink
+blink : 每 100ms 翻转一次
+pause : 保持熄灭，计时 500ms
+
+blink --> pause : 按键按下
+pause --> blink : 500ms 到
+@enduml

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1368" height="730" viewBox="0 0 1368 730" font-family="Microsoft YaHei, PingFang SC, Noto Sans SC, sans-serif">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#444444"/></marker></defs>
+<rect x="0" y="0" width="1368" height="730" fill="#FFFFFF"/>
+<text x="519" y="30" text-anchor="middle" font-size="21.9" fill="#1F3A5F" font-weight="bold">PNC 四态状态机</text>
+<text x="519" y="59" text-anchor="middle" font-size="16.4" fill="#666666">EIRA = 本 ECU 内部请求；ERA = 总线上其他节点请求；REQUESTED 对应工程常说的正常工作</text>
+<rect x="30" y="228" width="296" height="205" rx="6" fill="#F2F2F2" stroke="#999999" stroke-width="1.4"/>
+<text x="178" y="292" text-anchor="middle" font-size="16.4" fill="#4D4D4D" font-weight="bold">NO_COMMUNICATION</text>
+<text x="178" y="314" text-anchor="middle" font-size="14.6" fill="#4D4D4D">NO_COM · 无通信</text>
+<text x="178" y="335" text-anchor="middle" font-size="14.6" fill="#4D4D4D">本 PNC 未被请求</text>
+<text x="178" y="355" text-anchor="middle" font-size="14.6" fill="#4D4D4D">本簇报文不活跃</text>
+<text x="178" y="376" text-anchor="middle" font-size="14.6" fill="#4D4D4D">等待 EIRA / ERA 请求</text>
+<rect x="357" y="228" width="296" height="205" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+<text x="505" y="292" text-anchor="middle" font-size="16.4" fill="#3F6F35" font-weight="bold">REQUESTED</text>
+<text x="505" y="314" text-anchor="middle" font-size="14.6" fill="#3F6F35">REQUESTED · 已请求</text>
+<text x="505" y="335" text-anchor="middle" font-size="14.6" fill="#3F6F35">EIRA=1 或 ERA=1</text>
+<text x="505" y="355" text-anchor="middle" font-size="14.6" fill="#3F6F35">本簇报文收发活跃</text>
+<text x="505" y="376" text-anchor="middle" font-size="14.6" fill="#3F6F35">NM User Data 中 PNC 位置 1</text>
+<rect x="684" y="228" width="296" height="205" rx="6" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+<text x="832" y="292" text-anchor="middle" font-size="16.4" fill="#8A6100" font-weight="bold">READY_SLEEP</text>
+<text x="832" y="314" text-anchor="middle" font-size="14.6" fill="#8A6100">READY_SLEEP · 就绪睡眠</text>
+<text x="832" y="335" text-anchor="middle" font-size="14.6" fill="#8A6100">EIRA=0，ERA 仍可能为 1</text>
+<text x="832" y="355" text-anchor="middle" font-size="14.6" fill="#8A6100">本 ECU 不再主动请求</text>
+<text x="832" y="376" text-anchor="middle" font-size="14.6" fill="#8A6100">继续监听外部请求</text>
+<rect x="1010" y="228" width="296" height="205" rx="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+<text x="1159" y="292" text-anchor="middle" font-size="16.4" fill="#B3541E" font-weight="bold">PREPARE_SLEEP</text>
+<text x="1159" y="314" text-anchor="middle" font-size="14.6" fill="#B3541E">PREPARE_SLEEP · 准备睡眠</text>
+<text x="1159" y="335" text-anchor="middle" font-size="14.6" fill="#B3541E">EIRA=0 且 ERA=0</text>
+<text x="1159" y="355" text-anchor="middle" font-size="14.6" fill="#B3541E">启动 PncPrepareSleepTimer</text>
+<text x="1159" y="376" text-anchor="middle" font-size="14.6" fill="#B3541E">缓冲期容忍请求抖动</text>
+<line x1="326" y1="307" x2="357" y2="307" fill="none" stroke="#3F6F35" stroke-width="2.8" marker-end="url(#arrow)"/>
+<text x="342" y="277" text-anchor="middle" font-size="14.6" fill="#3F6F35" font-weight="bold">请求</text>
+<line x1="653" y1="307" x2="684" y2="307" fill="none" stroke="#B3541E" stroke-width="2.8" marker-end="url(#arrow)"/>
+<text x="668" y="270" text-anchor="middle" font-size="14.6" fill="#B3541E">EIRA=0</text>
+<text x="668" y="284" text-anchor="middle" font-size="14.6" fill="#B3541E">ERA=1</text>
+<line x1="980" y1="307" x2="1010" y2="307" fill="none" stroke="#B3541E" stroke-width="2.8" marker-end="url(#arrow)"/>
+<text x="995" y="270" text-anchor="middle" font-size="14.6" fill="#B3541E">EIRA=0</text>
+<text x="995" y="284" text-anchor="middle" font-size="14.6" fill="#B3541E">ERA=0</text>
+<polyline points="832,228 832,167 505,167 505,228" fill="none" stroke="#3F6F35" stroke-width="2.6" marker-end="url(#arrow)"/>
+<text x="668" y="155" text-anchor="middle" font-size="16.4" fill="#3F6F35">READY_SLEEP 期间 EIRA 或 ERA 再次置位 → REQUESTED</text>
+<polyline points="1159,433 1159,494 505,494 505,433" fill="none" stroke="#3F6F35" stroke-width="2.6" marker-end="url(#arrow)"/>
+<text x="832" y="483" text-anchor="middle" font-size="16.4" fill="#3F6F35">Prepare Sleep 计时内请求恢复 → REQUESTED</text>
+<polyline points="1159,433 1159,566 178,566 178,433" fill="none" stroke="#4D4D4D" stroke-width="2.6" stroke-dasharray="7,4" marker-end="url(#arrow)"/>
+<text x="668" y="554" text-anchor="middle" font-size="16.4" fill="#4D4D4D">Timer 到：按通道通信状态回 READY_SLEEP / NO_COM；Timer=0 时跳过 PREPARE_SLEEP</text>
+<rect x="91" y="608" width="1185" height="83" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+<text x="684" y="636" text-anchor="middle" font-size="21.0" fill="#2F4B6E" font-weight="bold">PNC 只管理“本簇报文”的活跃与睡眠，不直接进入总线级 Bus Sleep。</text>
+<text x="684" y="665" text-anchor="middle" font-size="16.4" fill="#4D4D4D">总线何时真正睡眠仍由全局 NM 状态机决定。</text>
+<text x="684" y="685" text-anchor="middle" font-size="16.4" fill="#4D4D4D">判定式：PNC 有请求 = EIRA OR ERA；两者都为 0 才允许进入 Prepare Sleep。</text>
+</svg>

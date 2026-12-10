@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="530" viewBox="0 0 1040 530">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#5A6B84"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1040" height="530" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="520" y="34" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="18" font-weight="bold" fill="#1F3A5F">TC377 工程模板仓库结构（通用骨架 + 平台特有件）</text>
+
+  <!-- Root Box -->
+  <rect x="385" y="56" width="270" height="58" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.8"/>
+  <text x="520" y="81" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="14" font-weight="bold" fill="#8A6100">tc377_ecu_proj</text>
+  <text x="520" y="102" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#8A6100">（Git 仓库根目录）</text>
+
+  <!-- Central vertical spine + 4 crisp horizontal branches (ZERO header slicing!) -->
+  <line x1="520" y1="114" x2="520" y2="366" stroke="#5A6B84" stroke-width="1.8"/>
+  <line x1="520" y1="214" x2="478" y2="214" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="520" y1="214" x2="562" y2="214" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="520" y1="366" x2="478" y2="366" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="520" y1="366" x2="562" y2="366" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Card 1: 01_mcal_cfg -->
+  <rect x="36" y="150" width="440" height="128" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <rect x="36" y="150" width="440" height="34" rx="12" fill="#DCE8F6" stroke="#7A96BC" stroke-width="1.4"/>
+  <rect x="37" y="170" width="438" height="14" fill="#DCE8F6"/>
+  <line x1="36" y1="184" x2="476" y2="184" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="54" y="172" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13.5" font-weight="bold" fill="#1F3A5F">01_mcal_cfg（EB tresos）</text>
+  <text x="256" y="210" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#2F4B6E">MCAL 多核配置</text>
+  <text x="256" y="233" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#2F4B6E">Mcu / Port / Adc / Pwm / GTM</text>
+  <text x="256" y="256" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#4A5A72">.xdm 入库 · 生成区只读</text>
+
+  <!-- Card 2: 02_bsw_iLLD -->
+  <rect x="564" y="150" width="440" height="128" rx="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <rect x="564" y="150" width="440" height="34" rx="12" fill="#E3D9F5" stroke="#7B5FB5" stroke-width="1.4"/>
+  <rect x="565" y="170" width="438" height="14" fill="#E3D9F5"/>
+  <line x1="564" y1="184" x2="1004" y2="184" stroke="#7B5FB5" stroke-width="1.2"/>
+  <text x="582" y="172" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13.5" font-weight="bold" fill="#4A2E85">02_bsw_iLLD（第三方）</text>
+  <text x="784" y="210" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#5B3E96">BSW 静态码与 iLLD 库</text>
+  <text x="784" y="233" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#5B3E96">按版本锁定</text>
+  <text x="784" y="256" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#5B3E96">明确外设归属（MCAL vs iLLD）</text>
+
+  <!-- Card 3: 03_app -->
+  <rect x="36" y="302" width="440" height="128" rx="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <rect x="36" y="302" width="440" height="34" rx="12" fill="#D8EBD0" stroke="#5B9A4D" stroke-width="1.4"/>
+  <rect x="37" y="322" width="438" height="14" fill="#D8EBD0"/>
+  <line x1="36" y1="336" x2="476" y2="336" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="54" y="324" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13.5" font-weight="bold" fill="#2E5A27">03_app（手写区）</text>
+  <text x="256" y="362" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#3F6F35">三核应用与 CDD</text>
+  <text x="256" y="385" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#3F6F35">CPU0 应用+安全 / CPU1 通讯</text>
+  <text x="256" y="408" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#3F6F35">CPU2 诊断标定 · MemMap 分段</text>
+
+  <!-- Card 4: 04_platform -->
+  <rect x="564" y="302" width="440" height="128" rx="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <rect x="564" y="302" width="440" height="34" rx="12" fill="#F9E1C8" stroke="#E07B39" stroke-width="1.4"/>
+  <rect x="565" y="322" width="438" height="14" fill="#F9E1C8"/>
+  <line x1="564" y1="336" x2="1004" y2="336" stroke="#E07B39" stroke-width="1.2"/>
+  <text x="582" y="324" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13.5" font-weight="bold" fill="#9A4212">04_platform（TC377 特有件）</text>
+  <text x="784" y="362" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="13" font-weight="bold" fill="#B3541E">高危平台底层配置</text>
+  <text x="784" y="385" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#B3541E">DFlash0 UCB (BMHD0~3) / lsl 脚本</text>
+  <text x="784" y="408" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#B3541E">trap 钩子（PCXI/A11） / 锁步与 CSA</text>
+
+  <!-- Bottom Note -->
+  <rect x="36" y="454" width="968" height="56" rx="10" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.5"/>
+  <text x="520" y="478" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" font-weight="bold" fill="#1F3A5F">与 S32K 模板的差异集中于 04_platform：</text>
+  <text x="520" y="499" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" fill="#3D4E66">UCB_BMHD 引导、CPU0/CPU1 硬件锁步、CSA、trap 与 GTM 独立成目录并走单独评审。</text>
+</svg>

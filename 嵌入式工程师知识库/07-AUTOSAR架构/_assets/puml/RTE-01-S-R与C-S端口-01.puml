@@ -1,0 +1,16 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+title 端口 - 接口 - 数据元素三层关系（以 S/R 为例）
+package "SWC 建模元素" {
+  rectangle "Port（端口实例）\nP_RawData\n（P-Port = 提供方）" as P1 <<blue>>
+  rectangle "PortInterface（接口定义）\nIRawDataIf" as I1 <<green>>
+  rectangle "DataElement（数据元素）\nVehSpd : uint16" as D1 <<orange>>
+  P1 --> I1 : 端口引用接口
+  I1 --> D1 : 接口含数据元素
+}
+note right of I1
+  接口是「图纸」，可被多个端口引用
+  端口是「墙上的插座」，属于某个 SWC
+  数据元素是「插座里走的电」
+end note
+@enduml

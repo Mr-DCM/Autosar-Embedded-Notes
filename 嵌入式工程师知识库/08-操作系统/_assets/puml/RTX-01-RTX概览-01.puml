@@ -1,0 +1,18 @@
+@startuml
+!include ../../../../tools/puml-theme-kb.iuml
+
+title RTX 在 ARM 生态里的位置
+
+rectangle "你的应用 / 中间件" as App <<blue>>
+rectangle "CMSIS-RTOS2 API\n(osThreadNew / osMutexNew …)" as Api <<purple>>
+rectangle "RTX5 内核\n(Apache 2.0 开源)" as Rtx <<orange>>
+rectangle "CMSIS-Core\n(SCB / SysTick / NVIC / MSP-PSP)" as Core <<green>>
+rectangle "Cortex-M 处理器" as Cpu <<yellow>>
+
+App --> Api
+Api --> Rtx
+Rtx --> Core
+Core --> Cpu
+
+note right of Rtx : 另一条路：应用直连 FreeRTOS 等内核\n（也可适配出 CMSIS-RTOS2 层）
+@enduml
