@@ -1,0 +1,254 @@
+' svg-diagram-pro 统一 PlantUML 7 色低饱和工程皮肤（白底高对比 + 防白底隐身 fork 条）
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "Microsoft YaHei"
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam linetype polyline
+skinparam roundcorner 14
+skinparam padding 8
+skinparam nodesep 75
+skinparam ranksep 56
+skinparam ActivityBarColor #5A6B84
+skinparam ActivityDiamondBackgroundColor #FFF2CC
+skinparam ActivityDiamondBorderColor #BF9000
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam packageTitleAlignment left
+hide stereotype
+
+<style>
+document {
+  BackgroundColor #FFFFFF
+}
+root {
+  FontName "Microsoft YaHei"
+  FontSize 13
+  FontColor #3D4E66
+  LineColor #5A6B84
+  LineThickness 1.6
+  Shadowing 0
+}
+title {
+  FontColor #1F3A5F
+  FontSize 18
+  FontStyle bold
+  Padding 10
+}
+arrow {
+  LineColor #5A6B84
+  LineThickness 1.6
+  FontColor #3D4E66
+  FontSize 12
+}
+package {
+  BackgroundColor #F7F9FC
+  LineColor #AAB8CC
+  LineThickness 1.4
+  FontColor #4A5A72
+  FontStyle bold
+  RoundCorner 14
+}
+rectangle {
+  BackgroundColor #EDF3FA
+  LineColor #7A96BC
+  FontColor #2F4B6E
+  RoundCorner 14
+  LineThickness 1.6
+  Padding 10
+}
+component {
+  BackgroundColor #EDF3FA
+  LineColor #7A96BC
+  FontColor #2F4B6E
+  RoundCorner 14
+  LineThickness 1.6
+}
+note {
+  BackgroundColor #F7F9FC
+  LineColor #AAB8CC
+  LineThickness 1.5
+  FontColor #3D4E66
+  RoundCorner 14
+  Padding 10
+}
+sequenceDiagram {
+  participant {
+    BackgroundColor #EDF3FA
+    LineColor #7A96BC
+    FontColor #2F4B6E
+    RoundCorner 12
+    LineThickness 1.6
+  }
+  box {
+    BackgroundColor #F7F9FC
+    LineColor #AAB8CC
+    FontColor #4A5A72
+    LineThickness 1.4
+  }
+  lifeLine {
+    LineColor #94A3B8
+    LineThickness 1.2
+  }
+  divider {
+    BackgroundColor #FFF2CC
+    LineColor #BF9000
+    FontColor #8A6100
+    FontStyle bold
+  }
+  group {
+    BackgroundColor #F7F9FC
+    LineColor #7A96BC
+    FontColor #2F4B6E
+  }
+  groupHeader {
+    BackgroundColor #EDF3FA
+    LineColor #7A96BC
+    FontColor #2F4B6E
+    FontStyle bold
+  }
+}
+stateDiagram {
+  state {
+    BackgroundColor #EDF3FA
+    LineColor #7A96BC
+    FontColor #2F4B6E
+    RoundCorner 14
+    LineThickness 1.6
+  }
+  stateBody {
+    BackgroundColor #F7F9FC
+    LineColor #7A96BC
+  }
+  start {
+    BackgroundColor #1F3A5F
+    LineColor #1F3A5F
+  }
+  end {
+    BackgroundColor #1F3A5F
+    LineColor #1F3A5F
+  }
+}
+activityDiagram {
+  activity {
+    BackgroundColor #EDF3FA
+    LineColor #7A96BC
+    FontColor #2F4B6E
+    RoundCorner 14
+    LineThickness 1.6
+    Padding 10
+  }
+  bar {
+    BackgroundColor #5A6B84
+    LineColor #5A6B84
+  }
+  activityBar {
+    BackgroundColor #5A6B84
+    LineColor #5A6B84
+  }
+  diamond {
+    BackgroundColor #FFF2CC
+    LineColor #BF9000
+    FontColor #8A6100
+    LineThickness 1.6
+  }
+  partition {
+    BackgroundColor #F7F9FC
+    LineColor #AAB8CC
+    FontColor #4A5A72
+    LineThickness 1.4
+  }
+  swimlane {
+    LineColor #AAB8CC
+    FontColor #1F3A5F
+    FontStyle bold
+  }
+  start {
+    BackgroundColor #1F3A5F
+  }
+  stop {
+    BackgroundColor #1F3A5F
+  }
+  end {
+    BackgroundColor #1F3A5F
+  }
+}
+mindmapDiagram {
+  node {
+    BackgroundColor #EDF3FA
+    LineColor #7A96BC
+    FontColor #2F4B6E
+    RoundCorner 12
+    LineThickness 1.5
+    Padding 8
+  }
+  :depth(0) {
+    BackgroundColor #1F3A5F
+    LineColor #1F3A5F
+    FontColor #FFFFFF
+    FontStyle bold
+  }
+  :depth(1) {
+    BackgroundColor #FDF0E3
+    LineColor #E07B39
+    FontColor #B3541E
+    FontStyle bold
+  }
+  :depth(2) {
+    BackgroundColor #EAF4E4
+    LineColor #5B9A4D
+    FontColor #3F6F35
+  }
+}
+wbsDiagram {
+  node {
+    BackgroundColor #EDF3FA
+    LineColor #7A96BC
+    FontColor #2F4B6E
+    RoundCorner 12
+    LineThickness 1.5
+    Padding 8
+  }
+  :depth(0) {
+    BackgroundColor #1F3A5F
+    LineColor #1F3A5F
+    FontColor #FFFFFF
+    FontStyle bold
+  }
+  :depth(1) {
+    BackgroundColor #F0EBFA
+    LineColor #7B5FB5
+    FontColor #5B3E96
+    FontStyle bold
+  }
+}
+.blue {
+  BackgroundColor #EDF3FA
+  LineColor #7A96BC
+  FontColor #2F4B6E
+}
+.green {
+  BackgroundColor #EAF4E4
+  LineColor #5B9A4D
+  FontColor #3F6F35
+}
+.orange {
+  BackgroundColor #FDF0E3
+  LineColor #E07B39
+  FontColor #B3541E
+}
+.purple {
+  BackgroundColor #F0EBFA
+  LineColor #7B5FB5
+  FontColor #5B3E96
+}
+.yellow {
+  BackgroundColor #FFF2CC
+  LineColor #BF9000
+  FontColor #8A6100
+}
+.red {
+  BackgroundColor #FCEAEA
+  LineColor #D9534F
+  FontColor #A12F2B
+}
+</style>

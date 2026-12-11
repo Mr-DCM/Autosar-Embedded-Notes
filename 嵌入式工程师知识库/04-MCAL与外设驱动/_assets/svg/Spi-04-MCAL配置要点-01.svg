@@ -1,1 +1,138 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="1086px" preserveAspectRatio="none" style="width:656px;height:1086px;background:#FFFFFF;" version="1.1" viewBox="0 0 656 1086" width="656px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="598" x="27.5" y="15"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="562" x="45.5" y="52.0459">Spi_AsyncTransmit &#19968;&#27425;&#35843;&#24230;&#65306;Sequence &#36880; Job&#12289;Job &#36880; Channel</text><ellipse cx="311.5" cy="90.7568" fill="#1F3A5F" rx="10" ry="10" style="stroke:#5A6B84;stroke-width:1.0;"/><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="238" x="192.5" y="120.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="202" x="210.5" y="152.5122">&#19978;&#23618;&#35843;&#29992; Spi_AsyncTransmit(Seq)</text><polygon fill="#FFF2CC" points="259,193.9146,364,193.9146,376,210.4934,364,227.0723,259,227.0723,247,210.4934,259,193.9146" style="stroke:#BF9000;stroke-width:1.6;"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="89" x="267" y="215.6699">HW Unit &#31354;&#38386;?</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="36" x="203" y="199.3528">&#21542;&#65306;&#24537;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="48" x="384" y="199.3528">&#26159;&#65306;&#31354;&#38386;</text><rect fill="#FCEAEA" height="53.1577" rx="7" ry="7" style="stroke:#D9534F;stroke-width:1.6;" width="289" x="11" y="237.0723"/><text fill="#A12F2B" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="253" x="29" y="268.8276">&#36820;&#22238; E_NOT_OK&#65288;&#24207;&#21015;&#24537;&#65292;&#25298;&#32477;&#26412;&#27425;&#35843;&#24230;&#65289;</text><ellipse cx="155.5" cy="336.23" fill="none" rx="11" ry="11" style="stroke:#5A6B84;stroke-width:1.0;"/><ellipse cx="155.5" cy="336.23" fill="#1F3A5F" rx="6" ry="6" style="stroke:#5A6B84;stroke-width:1.0;"/><rect fill="#FDF0E3" height="70.3154" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="236" x="349.5" y="237.0723"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="200" x="367.5" y="268.8276">Sequence &#32622; SPI_SEQ_PENDING</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="90" x="367.5" y="285.9854">&#21462;&#20986;&#31532;&#19968;&#20010; Job</text><rect fill="#EAF4E4" height="53.1577" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="291" x="322" y="386.3877"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="255" x="340" y="418.1431">Job &#24320;&#22987;&#65306;&#25289;&#20302; CS&#65288;&#25353; CsSelection &#24418;&#24577;&#65289;</text><rect fill="#EAF4E4" height="70.3154" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="265" x="335" y="503.5454"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="229" x="353" y="535.3008">Channel&#65306;&#35013;&#25968;&#25454;&#65288;IB &#25335;&#36125; / EB &#30452;&#24341;&#65289;</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="165" x="353" y="552.4585">&#25353; DataWidth &#36865;&#20837; TX FIFO</text><polygon fill="#FFF2CC" points="467.5,459.5454,479.5,471.5454,467.5,483.5454,455.5,471.5454,467.5,459.5454" style="stroke:#BF9000;stroke-width:1.6;"/><polygon fill="#FFF2CC" points="416.5,607.4926,518.5,607.4926,530.5,624.0714,518.5,640.6503,416.5,640.6503,404.5,624.0714,416.5,607.4926" style="stroke:#BF9000;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="479.5" y="661.3475">&#21542;</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="86" x="424.5" y="629.2479">&#36824;&#26377; Channel?</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="538.5" y="612.9308">&#26159;</text><rect fill="#F0EBFA" height="70.3154" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="229" x="353" y="675.6503"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="193" x="371" y="707.4056">&#31561;&#30828;&#20214;&#23436;&#25104;&#65288;TCF / &#38431;&#21015;&#20256;&#36755;&#23436;&#65289;</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="117" x="371" y="724.5634">&#25910;&#26041;&#21521;&#25968;&#25454;&#22238;&#22635;&#32531;&#20914;</text><rect fill="#EAF4E4" height="53.1577" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="281" x="327" y="765.9657"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="245" x="345" y="797.7211">&#37322;&#25918; CS&#65288;&#33509;&#26412; Job &#20026;&#26368;&#21518;&#19968;&#27493;&#25110;&#38750;&#36830;&#32493;&#65289;</text><polygon fill="#FFF2CC" points="467.5,342.3877,479.5,354.3877,467.5,366.3877,455.5,354.3877,467.5,342.3877" style="stroke:#BF9000;stroke-width:1.6;"/><polygon fill="#FFF2CC" points="431,839.1234,504,839.1234,516,855.7023,504,872.2811,431,872.2811,419,855.7023,431,839.1234" style="stroke:#BF9000;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="479.5" y="892.9784">&#21542;</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="57" x="439" y="860.8788">&#36824;&#26377; Job?</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="524" y="844.5616">&#26159;</text><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="194" x="370.5" y="907.2811"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="158" x="388.5" y="939.0365">Sequence &#32622; SPI_SEQ_OK</text><rect fill="#F0EBFA" height="53.1577" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="295" x="320" y="980.4388"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="259" x="338" y="1012.1942">&#22238;&#35843; SpiSeqEndNotification&#65288;&#20013;&#26029;&#19978;&#19979;&#25991;&#65289;</text><ellipse cx="467.5" cy="1064.5966" fill="none" rx="11" ry="11" style="stroke:#5A6B84;stroke-width:1.0;"/><ellipse cx="467.5" cy="1064.5966" fill="#1F3A5F" rx="6" ry="6" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="311.5" x2="311.5" y1="100.7568" y2="120.7568"/><polygon fill="#5A6B84" points="307.5,110.7568,311.5,120.7568,315.5,110.7568,311.5,114.7568" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="155.5" x2="155.5" y1="290.23" y2="325.23"/><polygon fill="#5A6B84" points="151.5,315.23,155.5,325.23,159.5,315.23,155.5,319.23" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="467.5" x2="467.5" y1="483.5454" y2="503.5454"/><polygon fill="#5A6B84" points="463.5,493.5454,467.5,503.5454,471.5,493.5454,467.5,497.5454" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="530.5" x2="612" y1="624.0714" y2="624.0714"/><polygon fill="#5A6B84" points="608,550.9926,612,540.9926,616,550.9926,612,546.9926" style="stroke:#5A6B84;stroke-width:1.6;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="612" x2="612" y1="471.5454" y2="624.0714"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="612" x2="479.5" y1="471.5454" y2="471.5454"/><polygon fill="#5A6B84" points="489.5,467.5454,479.5,471.5454,489.5,475.5454,485.5,471.5454" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="467.5" x2="467.5" y1="573.8608" y2="607.4926"/><polygon fill="#5A6B84" points="463.5,597.4926,467.5,607.4926,471.5,597.4926,467.5,601.4926" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="467.5" x2="467.5" y1="439.5454" y2="459.5454"/><polygon fill="#5A6B84" points="463.5,449.5454,467.5,459.5454,471.5,449.5454,467.5,453.5454" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="467.5" x2="467.5" y1="640.6503" y2="675.6503"/><polygon fill="#5A6B84" points="463.5,665.6503,467.5,675.6503,471.5,665.6503,467.5,669.6503" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="467.5" x2="467.5" y1="745.9657" y2="765.9657"/><polygon fill="#5A6B84" points="463.5,755.9657,467.5,765.9657,471.5,755.9657,467.5,759.9657" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="467.5" x2="467.5" y1="366.3877" y2="386.3877"/><polygon fill="#5A6B84" points="463.5,376.3877,467.5,386.3877,471.5,376.3877,467.5,380.3877" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="516" x2="630" y1="855.7023" y2="855.7023"/><polygon fill="#5A6B84" points="626,593.8608,630,583.8608,634,593.8608,630,589.8608" style="stroke:#5A6B84;stroke-width:1.6;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="630" x2="630" y1="354.3877" y2="855.7023"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="630" x2="479.5" y1="354.3877" y2="354.3877"/><polygon fill="#5A6B84" points="489.5,350.3877,479.5,354.3877,489.5,358.3877,485.5,354.3877" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="467.5" x2="467.5" y1="819.1234" y2="839.1234"/><polygon fill="#5A6B84" points="463.5,829.1234,467.5,839.1234,471.5,829.1234,467.5,833.1234" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="467.5" x2="467.5" y1="307.3877" y2="342.3877"/><polygon fill="#5A6B84" points="463.5,332.3877,467.5,342.3877,471.5,332.3877,467.5,336.3877" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="467.5" x2="467.5" y1="872.2811" y2="907.2811"/><polygon fill="#5A6B84" points="463.5,897.2811,467.5,907.2811,471.5,897.2811,467.5,901.2811" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="467.5" x2="467.5" y1="960.4388" y2="980.4388"/><polygon fill="#5A6B84" points="463.5,970.4388,467.5,980.4388,471.5,970.4388,467.5,974.4388" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="467.5" x2="467.5" y1="1033.5966" y2="1053.5966"/><polygon fill="#5A6B84" points="463.5,1043.5966,467.5,1053.5966,471.5,1043.5966,467.5,1047.5966" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="247" x2="155.5" y1="210.4934" y2="210.4934"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="155.5" x2="155.5" y1="210.4934" y2="237.0723"/><polygon fill="#5A6B84" points="151.5,227.0723,155.5,237.0723,159.5,227.0723,155.5,231.0723" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="376" x2="467.5" y1="210.4934" y2="210.4934"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="467.5" x2="467.5" y1="210.4934" y2="237.0723"/><polygon fill="#5A6B84" points="463.5,227.0723,467.5,237.0723,471.5,227.0723,467.5,231.0723" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="311.5" x2="311.5" y1="173.9146" y2="193.9146"/><polygon fill="#5A6B84" points="307.5,183.9146,311.5,193.9146,315.5,183.9146,311.5,187.9146" style="stroke:#5A6B84;stroke-width:1.0;"/><!--SRC=[TL9TJzfG6BxlhtXt1nVgFJCk4t5Z9k02Yxim8GMESh9wokWXo-vmYnF4APk8RYeRMzmdE6UCOrZbnwpdj5pv5_OMqBZeagRfITld-mPb2IsR930uE7HnSLtNZA5qTauRu2aoHmOUnGSfdXHEkKOWagQnsyPJbeXcL6RCKGvMCoVhDMV_kMXzEZFVHiZZB6490frS2UxfyJ-vURntJ_wKoXZH5CNWQeOhFgkv97u-mp_jyfUhm1v4yjw4uU6ubYKZ8mgT0S_TANZ0aDF-skfi7Dpo0afau14bbrcqttWL09_JBekjAWHYeN0q5fuuC_EYjIho6_Z-p5oMnTVsyOxShbyINN1fCYI9B006rzCAqGm27hdv0t5xP5te2tFsoHv49eEnIE1-R38G6Wk6xampiLeHYosxNiT8hEOtrxqBhAEXMTB5pf0qKJa-89QRYZ1pudCHEMInO9siW3-2QkLo0Vn6X6WamQdEG9nyaBdvlihP326iY_KF6kBrqqKmv-E2ND-NB_SGB3WAilZBETo18GYCWhrrACnrn9fcBisOojKfckGfx6TUBEn2z26C1yV3rpF1anJ52NYSzgRSBfpNYIrGevkL5vZEksruUnRjHi6krQtZ8x6tBFCbb1FrZwEGpkOxxCCotpkdQ_Yg9wTy92k_HUbLJpesA6hVRNDDl3XmrQIpcRH6-d9ydSKbMJxjnUKKTx5DDsoSOajkvqHfnTraOrVcAvsTgjEksiUDA_5TQmb1_cVd-kx34vSMYX-XR1oLEsRyFC2I8PtJ6PfGtI9HgzLio4e3TsyrYxAos1TroLjlV2n9P_u2]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="560" viewBox="0 0 1100 560">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 10.8px; fill: #2F4B6E; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1100" height="560" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="550" y="34" text-anchor="middle" class="title">MCAL Spi 三级嵌套结构与 Spi_AsyncTransmit 异步调度全链路</text>
+  <text x="550" y="54" text-anchor="middle" class="subtitle">Sequence（业务命令）⊃ Job（一次 CS 片选周期）⊃ Channel（IB/EB 数据段）——把软件命令流精准对齐硬件片选节奏</text>
+
+  <!-- Main Workspace Frame -->
+  <rect x="24" y="70" width="1052" height="412" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- ==================== COLUMN 1: ENTRY GATE (x=40..250) ==================== -->
+  <rect x="40" y="88" width="214" height="62" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <text x="147" y="111" text-anchor="middle" class="label-blue">① 上层提交异步序列</text>
+  <text x="147" y="131" text-anchor="middle" class="mono">Spi_AsyncTransmit(Seq)</text>
+
+  <line x1="147" y1="150" x2="147" y2="174" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+
+  <!-- Decision Box -->
+  <rect x="64" y="178" width="166" height="44" rx="22" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+  <text x="147" y="205" text-anchor="middle" class="label-yellow">HW Unit 空闲？</text>
+
+  <!-- Busy -> Reject (Red) -->
+  <line x1="147" y1="222" x2="147" y2="254" stroke="#D9534F" stroke-width="1.6" marker-end="url(#arr-red)"/>
+  <text x="168" y="242" class="label-red" style="font-size:11px;">否：忙</text>
+
+  <rect x="40" y="258" width="214" height="72" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.5"/>
+  <text x="147" y="280" text-anchor="middle" class="label-red">拒绝本次调度</text>
+  <text x="147" y="299" text-anchor="middle" class="mono" style="fill:#A12F2B;">返回 E_NOT_OK</text>
+  <text x="147" y="317" text-anchor="middle" class="muted">上层须检查返回值并排队重试</text>
+
+  <!-- Sync vs Async Side Reference Card -->
+  <rect x="40" y="352" width="214" height="110" rx="10" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <text x="147" y="375" text-anchor="middle" class="label-blue">对照：Spi_SyncTransmit</text>
+  <text x="147" y="396" text-anchor="middle" class="body">阻塞轮询硬件直至传完</text>
+  <text x="147" y="415" text-anchor="middle" class="body">不依赖中断 / OS 调度</text>
+  <text x="147" y="435" text-anchor="middle" class="label-orange" style="font-size:11px;">仅限启动早期读 ID / 刷写</text>
+  <text x="147" y="452" text-anchor="middle" class="muted">运行期任务禁止滥用防卡顿</text>
+
+  <!-- Arrow from Decision (Yes) into Column 2 Acceptance Banner -->
+  <line x1="230" y1="200" x2="294" y2="200" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <text x="262" y="191" text-anchor="middle" class="label-green" style="font-size:11px;">是：空闲</text>
+
+  <!-- ==================== COLUMN 2: 3-LEVEL NESTED ENGINE (x=300..800) ==================== -->
+  <!-- Top Acceptance Banner (Orange) directly on Yes path -->
+  <rect x="300" y="88" width="500" height="46" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+  <text x="550" y="108" text-anchor="middle" class="label-orange">② 受理成功：置 SPI_SEQ_PENDING → 调用立即返 E_OK（不阻塞，非传输完成！）</text>
+  <text x="550" y="125" text-anchor="middle" class="muted">硬件后台按下方「Sequence ⊃ Job ⊃ Channel」三级结构由水线中断 / DMA 自动接力搬运</text>
+
+  <line x1="550" y1="134" x2="550" y2="146" stroke="#E07B39" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+
+  <!-- Level 1 Outer Box: SpiSequence (Blue) -->
+  <rect x="300" y="150" width="500" height="312" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.7"/>
+  <rect x="316" y="160" width="268" height="22" rx="11" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="450" y="175" text-anchor="middle" class="label-blue" style="font-size:11.5px;">SpiSequence（外层循环：按序逐 Job）</text>
+  <text x="786" y="175" text-anchor="end" class="muted">例：读 NorFlash 一页</text>
+
+  <!-- Level 2 Middle Box: SpiJob (Green) -->
+  <rect x="320" y="190" width="460" height="220" rx="11" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <rect x="336" y="200" width="292" height="22" rx="11" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="482" y="215" text-anchor="middle" class="label-green" style="font-size:11.5px;">SpiJob（中层：绑定 SpiDevice · 一次 CS 周期）</text>
+
+  <!-- CS Pull Low Step -->
+  <rect x="338" y="228" width="424" height="28" rx="7" fill="#FFFFFF" stroke="#8EBE82" stroke-width="1.2"/>
+  <text x="550" y="246" text-anchor="middle" class="body"><tspan font-weight="700" fill="#3F6F35">拉低 CS 片选</tspan>（按 SpiCsSelection 形态装载波特率 / CPOL / CPHA）</text>
+
+  <!-- Level 3 Inner Box: SpiChannel (Purple) -->
+  <rect x="338" y="262" width="424" height="94" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+  <text x="550" y="281" text-anchor="middle" class="label-purple" style="font-size:11.5px;">SpiChannel（内层循环：逐段装数入 TX FIFO，收向回填）</text>
+
+  <rect x="354" y="290" width="188" height="56" rx="7" fill="#FFFFFF" stroke="#A994D1" stroke-width="1.2"/>
+  <text x="448" y="308" text-anchor="middle" class="label-purple" style="font-size:11.5px;">IB（Internal Buffer）</text>
+  <text x="448" y="324" text-anchor="middle" class="body">Spi_WriteIB / ReadIB 拷贝</text>
+  <text x="448" y="339" text-anchor="middle" class="muted">安全省心 · 短命令首选</text>
+
+  <rect x="558" y="290" width="188" height="56" rx="7" fill="#FFFFFF" stroke="#A994D1" stroke-width="1.2"/>
+  <text x="652" y="308" text-anchor="middle" class="label-purple" style="font-size:11.5px;">EB（External Buffer）</text>
+  <text x="652" y="324" text-anchor="middle" class="body">Spi_SetupEB 零拷贝直指</text>
+  <text x="652" y="339" text-anchor="middle" class="muted">高吞吐 · 缓冲须静态有效</text>
+
+  <!-- HW Finish & CS Release Step -->
+  <rect x="338" y="362" width="424" height="40" rx="7" fill="#FFFFFF" stroke="#8EBE82" stroke-width="1.2"/>
+  <text x="550" y="379" text-anchor="middle" class="body"><tspan font-weight="700" fill="#3F6F35">等硬件完成</tspan>（TC377 QSPI 相位标志 / S32K LPSPI TCF + DMA）</text>
+  <text x="550" y="395" text-anchor="middle" class="muted">释放 CS（仅末 Job 或非连续释放；多 Job 读命令须保 CS 连续）</text>
+
+  <!-- Sequence Loop Indicator inside bottom of Blue Box -->
+  <rect x="320" y="418" width="460" height="36" rx="8" fill="#FFFFFF" stroke="#9DB4D1" stroke-width="1.2"/>
+  <text x="550" y="434" text-anchor="middle" class="label-blue" style="font-size:10.5px;">还有下一 Job？→ 自动衔接：Job1（发命令+地址，保 CS）→ Job2（同 CS 收 256 B）</text>
+  <text x="550" y="448" text-anchor="middle" class="muted" style="font-size:10.5px;">整条 Sequence 结束前 HW Unit 持续保持忙态，避免其他任务插入打断时序</text>
+
+  <!-- Arrow from Column 2 Sequence Box into Column 3 Finish -->
+  <line x1="800" y1="274" x2="840" y2="274" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+
+  <!-- ==================== COLUMN 3: COMPLETION & CALLBACK (x=846..1060) ==================== -->
+  <rect x="846" y="148" width="214" height="86" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="953" y="172" text-anchor="middle" class="label-green">③ 全部 Job 完成</text>
+  <text x="953" y="194" text-anchor="middle" class="mono" style="fill:#3F6F35;">置 SPI_SEQ_OK</text>
+  <text x="953" y="216" text-anchor="middle" class="body">释放 HW Unit 归空闲</text>
+
+  <line x1="953" y1="234" x2="953" y2="266" stroke="#5B9A4D" stroke-width="1.7" marker-end="url(#arr-green)"/>
+
+  <rect x="846" y="272" width="214" height="128" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <text x="953" y="295" text-anchor="middle" class="label-purple">④ 完成回调通知</text>
+  <text x="953" y="314" text-anchor="middle" class="mono" style="fill:#5B3E96;">SpiSeqEndNotification</text>
+  <line x1="862" y1="324" x2="1044" y2="324" stroke="#A994D1" stroke-width="1"/>
+  <text x="953" y="344" text-anchor="middle" class="label-red" style="font-size:11px;">运行于中断上下文！</text>
+  <text x="953" y="364" text-anchor="middle" class="body">仅做置标志 / 计数 / 发事件</text>
+  <text x="953" y="384" text-anchor="middle" class="muted">解析与下一次发送回 Task</text>
+
+  <!-- Footer Engineering Redlines Bar -->
+  <rect x="24" y="494" width="1052" height="50" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="550" y="514" text-anchor="middle" class="label-blue">三项高频配置红线：① 多 Job 命令配 CS 连续（TC377 BACON.LAST / S32K CONT） ② EB 异步缓冲须静态分配 ③ 同步传输仅限启动早期</text>
+  <text x="550" y="534" text-anchor="middle" class="muted">数据长度不足时 Channel 会自动填充 SpiDefaultData（如 0xFF），读器件前务必核对 BufferLength 与真实帧长</text>
+</svg>

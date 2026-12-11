@@ -1,0 +1,22 @@
+@startuml
+title UDS 安全访问（0x27）标准交互时序
+autonumber
+participant "诊断仪\nTester" as T <<orange>>
+participant "Dcm\n诊断通信" as DCM <<blue>>
+participant "Security\nSeed/Key" as SEC <<purple>>
+
+== 解锁安全等级 ==
+T -> DCM : 27 01（RequestSeed）
+DCM -> SEC : 生成 4 字节真随机 Seed
+SEC --> DCM : Seed = A1 B2 C3 D4
+DCM --> T : 67 01 A1 B2 C3 D4
+T -> DCM : 27 02 <Key>（SendKey）
+DCM -> SEC : 校验 Key 匹配性
+alt 校验通过
+  SEC --> DCM : E_OK（解锁 Level 1）
+  DCM --> T : 67 02
+else 校验失败
+  SEC --> DCM : E_NOT_OK（失败计数 +1）
+  DCM --> T : 7F 27 35（超限返 0x36）
+end
+@enduml

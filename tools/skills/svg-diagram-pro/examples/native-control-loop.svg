@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="440" viewBox="0 0 1080 440">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 10.8px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 10.8px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1080" height="440" fill="#FFFFFF"/>
+
+  <text x="540" y="34" text-anchor="middle" class="title">典型嵌入式电机电流环闭环控制框图（Route A 原生 7 色标杆）</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle">前向通道严格 L→R 推进 · 负反馈采样走底部独立走廊零交叉回指求和点</text>
+
+  <rect x="24" y="70" width="1032" height="292" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- Reference Input -->
+  <rect x="44" y="132" width="114" height="60" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="101" y="156" text-anchor="middle" class="label-blue">目标电流 I_ref</text>
+  <text x="101" y="176" text-anchor="middle" class="muted">扭矩指令换算</text>
+
+  <line x1="158" y1="162" x2="196" y2="162" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+  <text x="177" y="152" text-anchor="middle" class="label-green" style="font-size:12px;">+</text>
+
+  <!-- Summing Junction -->
+  <circle cx="216" cy="162" r="18" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6" filter="url(#card-shadow)"/>
+  <text x="216" y="167" text-anchor="middle" class="label-blue" style="font-size:15px;">Σ</text>
+
+  <line x1="234" y1="162" x2="286" y2="162" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+  <text x="260" y="152" text-anchor="middle" class="mono">e(k)</text>
+
+  <!-- PI Controller -->
+  <rect x="292" y="124" width="182" height="76" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6" filter="url(#card-shadow)"/>
+  <text x="383" y="148" text-anchor="middle" class="label-blue">PI 电流调节器</text>
+  <text x="383" y="168" text-anchor="middle" class="body">比例 + 积分抗饱和限幅</text>
+  <text x="383" y="186" text-anchor="middle" class="mono">Ts = 100 us (10 kHz)</text>
+
+  <line x1="474" y1="162" x2="528" y2="162" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+  <text x="501" y="152" text-anchor="middle" class="mono">V_dq</text>
+
+  <!-- SVPWM + Inverter -->
+  <rect x="534" y="124" width="194" height="76" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6" filter="url(#card-shadow)"/>
+  <text x="631" y="148" text-anchor="middle" class="label-orange">SVPWM + 三相逆变桥</text>
+  <text x="631" y="168" text-anchor="middle" class="body">GTM/eMIOS 互补死区 PWM</text>
+  <text x="631" y="186" text-anchor="middle" class="mono">Deadtime = 1.5 us</text>
+
+  <line x1="728" y1="162" x2="782" y2="162" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+  <text x="755" y="152" text-anchor="middle" class="mono">U/V/W</text>
+
+  <!-- Motor Plant -->
+  <rect x="788" y="124" width="192" height="76" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6" filter="url(#card-shadow)"/>
+  <text x="884" y="148" text-anchor="middle" class="label-green">永磁同步电机 (PMSM)</text>
+  <text x="884" y="168" text-anchor="middle" class="body">定子绕组电感 / 电磁转矩</text>
+  <text x="884" y="186" text-anchor="middle" class="mono">输出: 实际相电流 I_abc</text>
+
+  <!-- Feedback Corridor (Bottom, Zero Crossing) -->
+  <path d="M 980 162 L 1020 162 L 1020 296 L 728 296" fill="none" stroke="#7B5FB5" stroke-width="1.7" marker-end="url(#arr-purple)"/>
+
+  <rect x="518" y="264" width="204" height="64" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="620" y="287" text-anchor="middle" class="label-purple">相电流采样 + Clark/Park</text>
+  <text x="620" y="306" text-anchor="middle" class="body">PWM 中点触发 ADC 同步采样</text>
+  <text x="620" y="320" text-anchor="middle" class="mono">I_abc → I_dq_fb</text>
+
+  <path d="M 518 296 L 216 296 L 216 184" fill="none" stroke="#7B5FB5" stroke-width="1.7" marker-end="url(#arr-purple)"/>
+  <text x="200" y="204" text-anchor="middle" class="label-purple" style="font-size:14px;">−</text>
+  <text x="368" y="286" text-anchor="middle" class="label-purple" style="font-size:11px;">负反馈 I_fb</text>
+
+  <!-- Footer Summary -->
+  <rect x="24" y="376" width="1032" height="46" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="396" text-anchor="middle" class="label-blue">实时约束：ADC 采样 + Clark/Park + PI + SVPWM 全部在 100 us 控制中断内闭环完成（预留 ≥ 30% CPU 余量）</text>
+  <text x="540" y="413" text-anchor="middle" class="muted">本样例同时展示 7 色语义分工、feDropShadow 轻阴影与零交叉底部负反馈走廊构图</text>
+</svg>

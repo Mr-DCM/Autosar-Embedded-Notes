@@ -1,0 +1,17 @@
+{
+  "head": { "text": "TC377 中断服务请求控制寄存器（SRCx · 32-bit 位域布局）" },
+  "reg": [
+    { "bits": 8, "name": "SRPN", "attr": "优先级 0..255", "type": 2 },
+    { "bits": 2, "name": "保留", "type": 1 },
+    { "bits": 1, "name": "SRE", "attr": "使能", "type": 4 },
+    { "bits": 3, "name": "TOS", "attr": "CPU0..2/DMA", "type": 6 },
+    { "bits": 2, "name": "保留", "type": 1 },
+    { "bits": 8, "name": "ECC / 保留", "attr": "硬件校验", "type": 1 },
+    { "bits": 1, "name": "SRR", "attr": "只读 rh", "type": 3 },
+    { "bits": 1, "name": "CLRR", "attr": "清挂起", "type": 5 },
+    { "bits": 1, "name": "SETR", "attr": "软触发", "type": 7 },
+    { "bits": 5, "name": "IOV / SWS / 保留", "attr": "溢出状态", "type": 1 }
+  ],
+  "foot": { "text": "硬件要点：SRR(bit 24) 为只读标志位，软件触发中断须写 SETR(bit 26)=1，清挂起写 CLRR(bit 25)=1" },
+  "config": { "bits": 32, "lanes": 2, "hspace": 1040 }
+}

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="640" viewBox="0 0 1120 640">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 19px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 13px; font-weight: 700; fill: #2F4B6E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 13px; font-weight: 700; fill: #5B3E96; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 13px; font-weight: 700; fill: #3F6F35; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#2F4B6E"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#6D4CB0"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1120" height="640" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="560" y="34" text-anchor="middle" class="title">路线 D 混合 3D 底图 + 确定性 SVG 精确叠层标准模板</text>
+  <text x="560" y="55" text-anchor="middle" class="subtitle">配合 compose_hybrid_png.py 自动替换 {{BASE_IMAGE_DATA_URI}} 并导出 2× Retina 高清 PNG</text>
+
+  <!-- Left Visual Frame (Motor / Physical Cutaway / Datasheet / Scope Capture) -->
+  <rect x="32" y="72" width="516" height="486" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+  <image x="70" y="95" width="440" height="440" preserveAspectRatio="xMidYMid meet" href="{{BASE_IMAGE_DATA_URI}}"/>
+
+  <!-- Example Exact Orthogonal Axes Centered at (cx=290, cy=315) -->
+  <line x1="110" y1="315" x2="508" y2="315" stroke="#2F4B6E" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arr-slate)"/>
+  <line x1="290" y1="490" x2="290" y2="112" stroke="#2F4B6E" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arr-slate)"/>
+  <line x1="290" y1="315" x2="468.4" y2="212.0" stroke="#6D4CB0" stroke-width="2.6" marker-end="url(#arr-purple)"/>
+  <line x1="290" y1="315" x2="188.0" y2="138.3" stroke="#6D4CB0" stroke-width="2.6" marker-end="url(#arr-purple)"/>
+  <polyline points="304.7,306.5 296.2,291.8 281.5,300.3" fill="none" stroke="#6D4CB0" stroke-width="1.8"/>
+  <circle cx="290" cy="315" r="3.5" fill="#1F3A5F" stroke="#FFFFFF" stroke-width="1.2"/>
+  <text x="290" y="544" text-anchor="middle" class="muted">底图圆心对齐 (290, 315) · 精确矢量轴与标注按几何坐标叠加</text>
+
+  <!-- Right Column: 3 Structured Engineering Cards -->
+  <g filter="url(#card-shadow)">
+    <rect x="572" y="72" width="516" height="148" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  </g>
+  <rect x="590" y="88" width="210" height="24" rx="12" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.1"/>
+  <text x="695" y="104" text-anchor="middle" class="label-blue">① 物理基准与静止参考系</text>
+  <text x="592" y="140" class="body">• 在此写明空间基准对齐关系（如 α 轴严格对齐 U 相磁轴 0°）</text>
+  <text x="592" y="166" class="body">• 底图由无字正视 3D 渲染或现成手册图/示波器截图提供</text>
+  <text x="592" y="192" class="muted">提示：严禁在 AI 底图中直接写中文或画精密相位波</text>
+
+  <g filter="url(#card-shadow)">
+    <rect x="572" y="238" width="516" height="150" rx="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+  </g>
+  <rect x="590" y="254" width="210" height="24" rx="12" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.1"/>
+  <text x="695" y="270" text-anchor="middle" class="label-purple">② 关键物理机制与动态耦合</text>
+  <text x="592" y="306" class="body">• d/q 轴、磁力线、热流或测量引线全部用确定性 SVG 坐标绘出</text>
+  <text x="592" y="332" class="body">• 90° / 120° 夹角由三角函数精确算点，经得起量角器复核</text>
+  <text x="592" y="358" class="muted">如需叠加精确正弦/波特曲线，调用 scripts/gen_math_curve.py</text>
+
+  <g filter="url(#card-shadow)">
+    <rect x="572" y="406" width="516" height="152" rx="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+  </g>
+  <rect x="590" y="422" width="210" height="24" rx="12" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.1"/>
+  <text x="695" y="438" text-anchor="middle" class="label-green">③ 核心方程与工程结论</text>
+  <text x="592" y="474" class="body">• 将核心控制方程、选型红线或实测约束收敛至独立高亮公式条</text>
+  <rect x="592" y="502" width="474" height="34" rx="8" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="829" y="524" text-anchor="middle" class="mono">Te = 1.5 · p · ψf · Iq   （确定性矢量字体，零乱码零锯齿）</text>
+
+  <!-- Bottom Engineering Summary Bar -->
+  <rect x="32" y="576" width="1056" height="44" rx="10" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.3"/>
+  <text x="560" y="596" text-anchor="middle" class="label-blue" style="font-size:12px;">一键合成：python scripts/compose_hybrid_png.py --base _ai_staging/base.jpg --overlay this.svg --out final.png --scale 2 --verify</text>
+  <text x="560" y="613" text-anchor="middle" class="muted">输出 2× 无边框 PNG，Markdown / PPT / HTML 三端直插，视觉风格与 svg-diagram-pro 100% 统一</text>
+</svg>

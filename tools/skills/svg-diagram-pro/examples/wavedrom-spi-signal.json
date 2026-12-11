@@ -1,0 +1,19 @@
+{
+  "head": {
+    "text": "SPI Mode 0（CPOL=0, CPHA=0）主从读写时序示例",
+    "tick": 0
+  },
+  "signal": [
+    { "name": "CS_N",   "wave": "10.......1" },
+    { "name": "SCLK",   "wave": "0.P.....0." },
+    { "name": "MOSI",   "wave": "x.322254x.", "data": ["CMD", "A1", "A0", "D7", "D6", "CRC"] },
+    { "name": "MISO",   "wave": "z...6644z.", "data": ["ST", "R7", "R6", "OK"] },
+    { "name": "采样点", "wave": "0.HHHHHH0.", "node": "..a....b.." }
+  ],
+  "edge": [
+    "a~b 上升沿采样数据 · 下降沿更新输出（6 拍时钟与 6 个采样脉冲一一对齐）"
+  ],
+  "foot": {
+    "text": "Mode 0 空闲低电平：CS_N 拉低满足 t_CSS 后出首个 SCLK 上升沿，末拍保持 t_CSH 后拉高释放"
+  }
+}

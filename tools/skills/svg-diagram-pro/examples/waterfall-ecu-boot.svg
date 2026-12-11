@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="520" viewBox="0 0 1080 520">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 11px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="1080" height="520" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="540" y="34" text-anchor="middle" class="title">AUTOSAR ECU 冷启动耗时瀑布图（骨架 ⑨ 标杆）</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle">典型车规 MCU 上电至首帧 CAN 报文发出（示意比例 · 目标预算 &lt;= 100 ms，高亮 Top 耗时瓶颈）</text>
+
+  <!-- Main Chart Container -->
+  <rect x="28" y="72" width="1024" height="364" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- Column Header Strip -->
+  <rect x="44" y="86" width="992" height="30" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.1"/>
+  <text x="60" y="106" class="label-blue">启动阶段 / 嵌套子项</text>
+  <text x="270" y="106" text-anchor="middle" class="mono">0 ms</text>
+  <text x="415" y="106" text-anchor="middle" class="mono">25 ms</text>
+  <text x="560" y="106" text-anchor="middle" class="mono">50 ms</text>
+  <text x="705" y="106" text-anchor="middle" class="mono">75 ms</text>
+  <text x="850" y="106" text-anchor="middle" class="mono">100 ms</text>
+  <text x="955" y="106" text-anchor="middle" class="label-blue">耗时 / 占比</text>
+
+  <!-- Row Backgrounds (drawn under vertical grid lines so ticks run continuously) -->
+  <rect x="44" y="128" width="992" height="40" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="44" y="176" width="992" height="40" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="44" y="224" width="992" height="40" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="44" y="272" width="992" height="44" rx="8" fill="#FFF8F1" stroke="#E07B39" stroke-width="1.2"/>
+  <rect x="44" y="324" width="992" height="40" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="44" y="372" width="992" height="40" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Continuous Vertical Grid Lines (0..100ms mapped to x=270..850, scale=5.8 px/ms) -->
+  <line x1="270" y1="120" x2="270" y2="424" stroke="#CBD5E1" stroke-width="1.1" stroke-dasharray="3,3" opacity="0.75"/>
+  <line x1="415" y1="120" x2="415" y2="424" stroke="#CBD5E1" stroke-width="1.1" stroke-dasharray="3,3" opacity="0.75"/>
+  <line x1="560" y1="120" x2="560" y2="424" stroke="#CBD5E1" stroke-width="1.1" stroke-dasharray="3,3" opacity="0.75"/>
+  <line x1="705" y1="120" x2="705" y2="424" stroke="#CBD5E1" stroke-width="1.1" stroke-dasharray="3,3" opacity="0.75"/>
+  <line x1="850" y1="120" x2="850" y2="424" stroke="#D9534F" stroke-width="1.4" stroke-dasharray="5,3" opacity="0.85"/>
+
+  <!-- Row 1: BootROM + HSM Secure Boot (0..18 ms -> x=270, w=104.4) -->
+  <text x="60" y="152" class="label-purple">1. BootROM + HSM 验签</text>
+  <g filter="url(#card-shadow)">
+    <rect x="270" y="136" width="104" height="24" rx="6" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+  </g>
+  <text x="322" y="152" text-anchor="middle" class="label-purple" style="font-size:11px;">18 ms</text>
+  <text x="955" y="152" text-anchor="middle" class="body">18 ms · 19%</text>
+
+  <!-- Row 2: Startup + RAM Init + PLL (18..28 ms -> x=374.4, w=58) -->
+  <text x="60" y="200" class="label-blue">2. Startup / RAM 清零 / PLL</text>
+  <g filter="url(#card-shadow)">
+    <rect x="374" y="184" width="58" height="24" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+  </g>
+  <text x="403" y="200" text-anchor="middle" class="label-blue" style="font-size:11px;">10 ms</text>
+  <text x="955" y="200" text-anchor="middle" class="body">10 ms · 11%</text>
+
+  <!-- Row 3: EcuM_Init + MCAL (28..42 ms -> x=432.4, w=81.2) -->
+  <text x="60" y="248" class="label-blue">3. EcuM_Init + MCAL 驱动</text>
+  <g filter="url(#card-shadow)">
+    <rect x="432" y="232" width="81" height="24" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+  </g>
+  <text x="472" y="248" text-anchor="middle" class="label-blue" style="font-size:11px;">14 ms</text>
+  <text x="955" y="248" text-anchor="middle" class="body">14 ms · 15%</text>
+
+  <!-- Row 4 (TOP BOTTLENECK): NvM_ReadAll (42..78 ms -> x=513.6, w=208.8) -->
+  <text x="60" y="298" class="label-orange">4. BSW · NvM_ReadAll (瓶颈)</text>
+  <g filter="url(#card-shadow)">
+    <rect x="514" y="282" width="209" height="24" rx="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  </g>
+  <text x="618" y="298" text-anchor="middle" class="label-orange" style="font-size:11px;">36 ms (DFlash 扫描 + CRC 校验)</text>
+  <text x="955" y="298" text-anchor="middle" class="label-orange">36 ms · 38%</text>
+
+  <!-- Row 5: StartOS + Rte_Start (78..88 ms -> x=722.4, w=58) -->
+  <text x="60" y="348" class="label-blue">5. StartOS + Rte_Start</text>
+  <g filter="url(#card-shadow)">
+    <rect x="722" y="332" width="58" height="24" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+  </g>
+  <text x="751" y="348" text-anchor="middle" class="label-blue" style="font-size:11px;">10 ms</text>
+  <text x="955" y="348" text-anchor="middle" class="body">10 ms · 11%</text>
+
+  <!-- Row 6: ComM FullCom + First CAN TX (88..94 ms -> x=780.4, w=34.8) -->
+  <text x="60" y="396" class="label-green">6. ComM 建链 + 首帧 CAN 发送</text>
+  <text x="772" y="396" text-anchor="end" class="muted">累计 94 ms →</text>
+  <g filter="url(#card-shadow)">
+    <rect x="780" y="380" width="35" height="24" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+  </g>
+  <text x="797.5" y="396" text-anchor="middle" class="label-green" style="font-size:10.5px;">6</text>
+  <text x="955" y="396" text-anchor="middle" class="label-green">6 ms · 6%</text>
+
+  <!-- Bottom Engineering Summary Bar -->
+  <rect x="28" y="452" width="1024" height="48" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.3"/>
+  <text x="540" y="473" text-anchor="middle" class="label-blue">优化结论：NvM_ReadAll 占总启动耗时 38%（36 ms），开启关键块优先加载 + 异步后台校验可压降 18～22 ms</text>
+  <text x="540" y="491" text-anchor="middle" class="muted">注：图中各阶段毫秒数为典型车规 ECU 示意比例；实测请用逻辑分析仪抓引脚翻转或 OS Trace 替换</text>
+</svg>
