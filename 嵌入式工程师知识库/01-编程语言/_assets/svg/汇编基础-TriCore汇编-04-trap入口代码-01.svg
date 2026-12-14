@@ -1,1 +1,136 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="798px" preserveAspectRatio="none" style="width:582px;height:798px;background:#FFFFFF;" version="1.1" viewBox="0 0 582 798" width="582px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="401" x="89" y="15"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="365" x="107" y="52.0459">TriCore trap &#20174;&#21457;&#29983;&#21040;&#36820;&#22238;&#30340;&#20840;&#27969;&#31243;&#65288;&#39592;&#26550;&#65289;</text><ellipse cx="281.75" cy="90.7568" fill="#1F3A5F" rx="10" ry="10" style="stroke:#5A6B84;stroke-width:1.0;"/><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="399" x="82.25" y="120.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="363" x="100.25" y="152.5122">&#26576;&#26465;&#25351;&#20196;&#35302;&#21457; trap&#65288;MPU/&#25351;&#20196;/&#19978;&#19979;&#25991;/&#24635;&#32447;/syscall/NMI&#8230;&#65289;</text><rect fill="#EDF3FA" height="87.4731" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="308" x="127.75" y="193.9146"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="78" x="145.75" y="225.6699">&#30828;&#20214;&#33258;&#21160;&#21709;&#24212;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="272" x="145.75" y="242.8276">&#8226; Upper Context &#23384;&#20837; CSA&#65292;PCXI &#35760;&#24405;&#20854;&#20301;&#32622;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="250" x="145.75" y="259.9854">&#8226; TIN &#20889;&#20837; D15&#65292;PC &#8592; BTV + Class &#215; 32</text><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="273" x="145.25" y="301.3877"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="237" x="163.25" y="333.1431">trap &#20837;&#21475;&#65306;&#31532;&#19968;&#26102;&#38388;&#25226; D15&#65288;TIN&#65289;&#23384;&#36208;</text><polygon fill="#FFF2CC" points="212.25,374.5454,351.25,374.5454,363.25,391.1243,351.25,407.7031,212.25,407.7031,200.25,391.1243,212.25,374.5454" style="stroke:#BF9000;stroke-width:1.6;"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="123" x="220.25" y="396.3008">&#38656;&#35201;&#23436;&#25972;&#23492;&#23384;&#22120;&#29616;&#22330;?</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="180.25" y="379.9836">&#26159;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="371.25" y="379.9836">&#21542;</text><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="250" x="12" y="417.7031"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="214" x="30" y="449.4585">svlcx &#25226; Lower Context &#20063;&#23384;&#20837; CSA</text><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="289" x="282" y="417.7031"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="253" x="300" y="449.4585">&#20445;&#30041;&#29616;&#26377; Upper Context&#65292;&#19981;&#39069;&#22806;&#21387; Lower</text><polygon fill="#FFF2CC" points="281.75,480.8608,293.75,492.8608,281.75,504.8608,269.75,492.8608,281.75,480.8608" style="stroke:#BF9000;stroke-width:1.6;"/><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="333" x="115.25" y="524.8608"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="297" x="133.25" y="556.6162">mfcr &#35835; PCXI &#8594; &#27839; CSA &#38142;&#21462;&#34987;&#20013;&#26029;&#30340; A11 / PSW</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="277" x="133.25" y="573.7739">&#25353; Class&#65288;0..7&#65289;/ TIN &#20998;&#31867;&#65306;&#35760;&#24405; / &#19978;&#25253; / &#22797;&#20301;</text><polygon fill="#FFF2CC" points="238.25,615.1763,325.25,615.1763,337.25,631.7551,325.25,648.334,238.25,648.334,226.25,631.7551,238.25,615.1763" style="stroke:#BF9000;stroke-width:1.6;"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="71" x="246.25" y="636.9316">&#21487;&#24674;&#22797;&#32487;&#32493;?</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="206.25" y="620.6145">&#26159;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="48" x="345.25" y="620.6145">&#33268;&#21629;&#38169;&#35823;</text><rect fill="#EAF4E4" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="256" x="11" y="658.334"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="220" x="29" y="690.0894">rslcx + rfe&#65306;&#24674;&#22797;&#29616;&#22330;&#24182;&#36820;&#22238;&#34987;&#20013;&#26029;&#22788;</text><rect fill="#FCEAEA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="275" x="287" y="658.334"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="239" x="305" y="690.0894">&#35760;&#24405;&#23849;&#28291;&#29616;&#22330;&#21518;&#22797;&#20301;&#65288;EcuM / Os &#19978;&#25253;&#65289;</text><polygon fill="#FFF2CC" points="281.75,721.4917,293.75,733.4917,281.75,745.4917,269.75,733.4917,281.75,721.4917" style="stroke:#BF9000;stroke-width:1.6;"/><ellipse cx="281.75" cy="776.4917" fill="none" rx="11" ry="11" style="stroke:#5A6B84;stroke-width:1.0;"/><ellipse cx="281.75" cy="776.4917" fill="#1F3A5F" rx="6" ry="6" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="281.75" x2="281.75" y1="100.7568" y2="120.7568"/><polygon fill="#5A6B84" points="277.75,110.7568,281.75,120.7568,285.75,110.7568,281.75,114.7568" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="281.75" x2="281.75" y1="173.9146" y2="193.9146"/><polygon fill="#5A6B84" points="277.75,183.9146,281.75,193.9146,285.75,183.9146,281.75,187.9146" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="281.75" x2="281.75" y1="281.3877" y2="301.3877"/><polygon fill="#5A6B84" points="277.75,291.3877,281.75,301.3877,285.75,291.3877,281.75,295.3877" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="200.25" x2="137" y1="391.1243" y2="391.1243"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="137" x2="137" y1="391.1243" y2="417.7031"/><polygon fill="#5A6B84" points="133,407.7031,137,417.7031,141,407.7031,137,411.7031" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="363.25" x2="426.5" y1="391.1243" y2="391.1243"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="426.5" x2="426.5" y1="391.1243" y2="417.7031"/><polygon fill="#5A6B84" points="422.5,407.7031,426.5,417.7031,430.5,407.7031,426.5,411.7031" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="137" x2="137" y1="470.8608" y2="492.8608"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="137" x2="269.75" y1="492.8608" y2="492.8608"/><polygon fill="#5A6B84" points="259.75,488.8608,269.75,492.8608,259.75,496.8608,263.75,492.8608" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="426.5" x2="426.5" y1="470.8608" y2="492.8608"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="426.5" x2="293.75" y1="492.8608" y2="492.8608"/><polygon fill="#5A6B84" points="303.75,488.8608,293.75,492.8608,303.75,496.8608,299.75,492.8608" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="281.75" x2="281.75" y1="354.5454" y2="374.5454"/><polygon fill="#5A6B84" points="277.75,364.5454,281.75,374.5454,285.75,364.5454,281.75,368.5454" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="281.75" x2="281.75" y1="504.8608" y2="524.8608"/><polygon fill="#5A6B84" points="277.75,514.8608,281.75,524.8608,285.75,514.8608,281.75,518.8608" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="226.25" x2="139" y1="631.7551" y2="631.7551"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="139" x2="139" y1="631.7551" y2="658.334"/><polygon fill="#5A6B84" points="135,648.334,139,658.334,143,648.334,139,652.334" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="337.25" x2="424.5" y1="631.7551" y2="631.7551"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="424.5" x2="424.5" y1="631.7551" y2="658.334"/><polygon fill="#5A6B84" points="420.5,648.334,424.5,658.334,428.5,648.334,424.5,652.334" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="139" x2="139" y1="711.4917" y2="733.4917"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="139" x2="269.75" y1="733.4917" y2="733.4917"/><polygon fill="#5A6B84" points="259.75,729.4917,269.75,733.4917,259.75,737.4917,263.75,733.4917" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="424.5" x2="424.5" y1="711.4917" y2="733.4917"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="424.5" x2="293.75" y1="733.4917" y2="733.4917"/><polygon fill="#5A6B84" points="303.75,729.4917,293.75,733.4917,303.75,737.4917,299.75,733.4917" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="281.75" x2="281.75" y1="595.1763" y2="615.1763"/><polygon fill="#5A6B84" points="277.75,605.1763,281.75,615.1763,285.75,605.1763,281.75,609.1763" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="281.75" x2="281.75" y1="745.4917" y2="765.4917"/><polygon fill="#5A6B84" points="277.75,755.4917,281.75,765.4917,285.75,755.4917,281.75,759.4917" style="stroke:#5A6B84;stroke-width:1.0;"/><!--SRC=[NP9BJnfX58RtyojEquscaQczf0ak6aenCQdMH6sxS4DnI4b783DZQtUOAY1oioAAzH8f8hKYj4526IYB_XCovvjXnL_eOKPxIsRnpPTptlE-ptTk-FmUSMb109kD__qfWO0eyy6bHN54UIKi2YElNzfyzCSfFaKKO5RoEGEI08ha3eAc9Z6rgMUEC5erEXdyUAZlhU9QYLskwAMDVYlQEoknmtg_jSvnikAM5CxEZjBiu9Z58vfQC4wBr6vAKUtaz1nltVDQ8wOrDbWsmhEGgZSxlFnEzhX5aP-QdEY6YgGtnjdrutDDhHkHCuoLS2k1pSoylnlAmrmmA4ZW3FWLOLa1BE_YsWauPnpzLdpQ-M82Z8igjhTnhQwr4thxmcgQdPW23ES6fOz7xvkbq0sduT7iCxW5Jj4jo_1p1-xUeS5cTAh4rAT-Qqy_FzSQ8RPJx-tKM2ncjKT9ZrpISEEoEiRvl33KsmyPnHMyYBFj6bPM1xvo9JrPnVtcms4Wr7uOOhkLOGx0BhyHFSimK7iIUFjN6EtxqPyyOvmWoW8CORfeDccT0tqxHufiV_rV21H7QoHw-GCiP36vOObIkt_1v-NiYrwF14P51PDED_m1sBVEO03qjdvWAclalsYDCikMwMt1CJeAF4pFF9_ti_Yw1ORYthRP7b1Utk8O3UjVLK9ZaQPwUayMEw435X94tGA2gGfRoTEDhfxgQlb_23TTZl5xhdjsoIkG56sQQUcgmyH6iMZZ1gjtxH0BgzTKZ4WDDzkzJCweM7BZJfV3vR1VlNxjCsk-jsGmdRHiKGwNPscIR3wLhooRcsPnafL0y1S0]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="540" viewBox="0 0 1100 540">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 11px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1100" height="540" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="550" y="34" text-anchor="middle" font-size="18" class="title">TriCore trap 从发生到返回的全流程</text>
+  <text x="550" y="54" text-anchor="middle" font-size="12" class="subtitle">同步异常经 BTV + Class × 32 分发，D15 传 TIN、实时 A11 存故障 PC，恢复须成对 rslcx + rfe</text>
+
+  <!-- 3. 阶段一容器：触发与硬件自动响应 -->
+  <rect x="24" y="72" width="1052" height="156" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <text x="42" y="94" font-size="12" class="label-blue">阶段一：同步指令触发、硬件自动响应与 Trap 入口保现场（L → R）</text>
+
+  <!-- Step 1: 指令触发 Trap -->
+  <rect x="42" y="106" width="212" height="106" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="48" y="112" width="200" height="24" rx="6" fill="#F9DEC5"/>
+  <text x="148" y="129" text-anchor="middle" font-size="12" class="label-orange">1. 指令触发同步 Trap</text>
+  <text x="56" y="154" font-size="11.5" class="body">• Class 0..7 同步异常：</text>
+  <text x="56" y="173" font-size="11" class="muted">  MPU/指令/CSA/总线/溢出/</text>
+  <text x="56" y="191" font-size="11" class="muted">  syscall (#const9) / NMI</text>
+
+  <line x1="254" y1="159" x2="284" y2="159" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+
+  <!-- Step 2: 硬件自动响应（3 动作） -->
+  <rect x="288" y="106" width="292" height="106" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="294" y="112" width="280" height="24" rx="6" fill="#E3DAF6"/>
+  <text x="434" y="129" text-anchor="middle" font-size="12" class="label-purple">2. 硬件自动响应（3 件事）</text>
+  <text x="302" y="153" font-size="11.5" class="body">• 原 Upper Context 存 CSA（链入 PCXI）</text>
+  <text x="302" y="172" font-size="11.5" class="body">• 本次故障/返回 PC 装入实时 A11</text>
+  <text x="302" y="191" font-size="11.5" class="body">• TIN 写入 D15；PC ← BTV + Class × 32</text>
+
+  <line x1="580" y1="159" x2="610" y2="159" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+
+  <!-- Step 3: 向量槽跳至 Handler -->
+  <rect x="614" y="106" width="208" height="106" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="620" y="112" width="196" height="24" rx="6" fill="#DCE8F6"/>
+  <text x="718" y="129" text-anchor="middle" font-size="12" class="label-blue">3. BTV 向量槽跳转</text>
+  <text x="628" y="154" font-size="11" class="mono">j trap_cX（每槽 32B）</text>
+  <text x="628" y="174" font-size="11.5" class="label-red">严禁用 jl（会覆盖实时 A11）</text>
+  <text x="628" y="193" font-size="10.5" class="muted">入口仅放无条件跳转指令</text>
+
+  <line x1="822" y1="159" x2="852" y2="159" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+
+  <!-- Step 4: 入口抢救 D15 -->
+  <rect x="856" y="106" width="202" height="106" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="862" y="112" width="190" height="24" rx="6" fill="#F9D6D5"/>
+  <text x="957" y="129" text-anchor="middle" font-size="12" class="label-red">4. 入口首步：存走 D15</text>
+  <text x="870" y="154" font-size="11" class="mono">mov d14, d15</text>
+  <text x="870" y="174" font-size="11.5" class="body">• 第一时间备份 TIN</text>
+  <text x="870" y="193" font-size="10.5" class="muted">后续任意指令都可能覆盖 D15</text>
+
+  <!-- 4. 阶段二容器：现场保存、取证与双出口 -->
+  <rect x="24" y="256" width="1052" height="202" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <text x="1058" y="276" text-anchor="end" font-size="12" class="label-blue">阶段二：按需压 Lower Context、沿 CSA 链取证与恢复 / 复位双出口</text>
+
+  <!-- Z 型正交折线从 Step 4 到 菱形 5 -->
+  <path d="M 957 212 L 957 242 L 122 242 L 122 282" fill="none" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+
+  <!-- 菱形 5：需要完整现场? -->
+  <polygon points="122,286 202,320 122,354 42,320" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6" filter="url(#card-shadow)"/>
+  <text x="122" y="324" text-anchor="middle" font-size="11.5" class="label-yellow">需完整现场?</text>
+
+  <!-- 分支 否 -> 直接进 Step 6（上端口 y=320） -->
+  <line x1="202" y1="320" x2="366" y2="320" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+  <text x="284" y="311" text-anchor="middle" font-size="11" class="muted">否：仅保留 Upper Context</text>
+
+  <!-- 分支 是 -> svlcx 卡 -> 进 Step 6（下端口 y=412，与 y=320 零交叉） -->
+  <line x1="122" y1="354" x2="122" y2="378" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+  <text x="132" y="370" font-size="11" class="label-blue">是</text>
+  <rect x="42" y="382" width="268" height="60" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="176" y="404" text-anchor="middle" font-size="12" class="label-blue">执行 svlcx 存 Lower Context</text>
+  <text x="176" y="425" text-anchor="middle" font-size="10.5" class="muted">将实时 A11（故障 PC）与 A2~A7/D0~D7 压入 CSA</text>
+  <path d="M 310 412 L 338 412 L 338 364 L 366 364" fill="none" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+
+  <!-- Step 6: 取证定位与处置 -->
+  <rect x="370" y="290" width="268" height="152" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="376" y="296" width="256" height="24" rx="6" fill="#DCE8F6"/>
+  <text x="504" y="313" text-anchor="middle" font-size="12" class="label-blue">5. 取证定位与最小处置</text>
+  <text x="384" y="338" font-size="11.5" class="body">• mfcr 读 PCXI → 沿字 0 回溯 CSA 链</text>
+  <text x="384" y="357" font-size="11.5" class="body">• Lower +0x04 = 故障 PC；Upper = 上层</text>
+  <text x="384" y="376" font-size="11.5" class="body">• 读 DSTR/DEADD，对照 UM 与 .map</text>
+  <text x="384" y="395" font-size="11.5" class="body">• 按 Class 0..7 与 TIN 记日志/上报</text>
+  <text x="384" y="415" font-size="10.5" class="label-red">禁止在 handler 内 printf / malloc</text>
+
+  <line x1="638" y1="366" x2="670" y2="366" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+
+  <!-- 菱形 7：可恢复继续? -->
+  <polygon points="738,328 802,366 738,404 674,366" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6" filter="url(#card-shadow)"/>
+  <text x="738" y="370" text-anchor="middle" font-size="11.5" class="label-yellow">可恢复?</text>
+
+  <!-- 出口 A：可恢复 -> rslcx + rfe -->
+  <path d="M 738 328 L 738 318 L 836 318" fill="none" stroke="#5B9A4D" stroke-width="1.7" marker-end="url(#arr-green)"/>
+  <text x="784" y="310" text-anchor="middle" font-size="11" class="label-green">是（如 syscall）</text>
+  <rect x="840" y="286" width="218" height="64" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="949" y="310" text-anchor="middle" font-size="12" class="label-green">rslcx（若曾 svlcx）+ rfe</text>
+  <text x="949" y="331" text-anchor="middle" font-size="11" class="body">从 CSA 恢复现场并跳回 A11</text>
+
+  <!-- 出口 B：致命错误 -> 存证复位 -->
+  <path d="M 738 404 L 738 416 L 836 416" fill="none" stroke="#D9534F" stroke-width="1.7" marker-end="url(#arr-red)"/>
+  <text x="784" y="408" text-anchor="middle" font-size="11" class="label-red">否（致命故障）</text>
+  <rect x="840" y="382" width="218" height="64" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="949" y="406" text-anchor="middle" font-size="12" class="label-red">存证后复位（Os / EcuM）</text>
+  <text x="949" y="427" text-anchor="middle" font-size="11" class="body">写 no-init RAM/DFlash 后受控复位</text>
+
+  <!-- 5. 底部工程总结栏 -->
+  <rect x="24" y="472" width="1052" height="52" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="550" y="493" text-anchor="middle" font-size="12" class="label-blue">排障三要素：Class（BTV 向量槽）+ TIN（入口保存的 D15）+ 故障 PC（入口实时 A11 / Lower CSA +0x04）</text>
+  <text x="550" y="512" text-anchor="middle" font-size="11" class="muted">严禁混用 rfe 与 ret（写反二次异常）；Class 7 (NMI) 不可被 disable 屏蔽，须查 SMU 报警状态</text>
+</svg>

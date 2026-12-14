@@ -1,1 +1,126 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="700px" preserveAspectRatio="none" style="width:759px;height:700px;background:#FFFFFF;" version="1.1" viewBox="0 0 759 700" width="759px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="421" x="162" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="385" x="180" y="42.0459">AUTOSAR &#25991;&#26723;&#23478;&#26063;&#65306;&#20174;&#38656;&#27714;&#21040;&#37197;&#32622;&#23450;&#20041;&#30340;&#38142;&#26465;</text><!--entity RS--><g id="elem_RS"><rect fill="#EDF3FA" height="87.4731" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="283" x="199.5" y="77.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="72" x="217.5" y="109.5122">RS &#38656;&#27714;&#35268;&#33539;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="167" x="217.5" y="126.6699">Requirements Specification</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="247" x="217.5" y="143.8276">&#12300;&#36825;&#20010;&#27169;&#22359;&#20026;&#20160;&#20040;&#23384;&#22312;&#12289;&#35201;&#28385;&#36275;&#20160;&#20040;&#38656;&#27714;&#12301;</text></g><!--entity SWS--><g id="elem_SWS"><rect fill="#EAF4E4" height="87.4731" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="278" x="202" y="254.2268"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="85" x="220" y="285.9822">SWS &#36719;&#20214;&#35268;&#33539;</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="138" x="220" y="303.1399">Software Specification</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="242" x="220" y="320.2976">&#12300;&#24590;&#20040;&#23454;&#29616;&#65306;API&#12289;&#34892;&#20026;&#12289;&#37197;&#32622;&#39033;&#12289;&#26102;&#24207;&#12301;</text></g><!--entity MD--><g id="elem_MD"><rect fill="#FDF0E3" height="87.4731" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="258" x="7" y="430.6968"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="134" x="25" y="462.4522">BSWMD &#27169;&#22359;&#25551;&#36848;&#25991;&#20214;</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="45" x="25" y="479.6099">(.arxml)</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="222" x="25" y="496.7676">&#12300;&#37197;&#32622;&#38271;&#20160;&#20040;&#26679;&#65306;&#23481;&#22120; / &#21442;&#25968;&#23450;&#20041;&#26641;&#12301;</text></g><!--entity TPS--><g id="elem_TPS"><rect fill="#F0EBFA" height="87.4731" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="228" x="22" y="607.1768"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="79" x="40" y="638.9322">TPS &#27169;&#26495;&#35268;&#33539;</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="139" x="40" y="656.0899">Template Specification</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="192" x="40" y="673.2476">&#12300;ARXML &#35821;&#27861;&#19982;&#20803;&#27169;&#22411;&#24590;&#20040;&#20889;&#12301;</text></g><g id="elem_GMN9"><path d="M340,451.2768 L340,497.5923 A7,7 0 0 0 347,504.5923 L745,504.5923 A7,7 0 0 0 752,497.5923 L752,454.2768 L742,444.2768 L347,444.2768 A7,7 0 0 0 340,451.2768 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><path d="M742,444.2768 L742,450.7768 A3.5,3.5 0 0 0 745.5,454.2768 L752,454.2768 L742,444.2768 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="173" x="354" y="471.0322">&#26085;&#24120; 90% &#26102;&#38388;&#35835;&#30340;&#23601;&#26159; SWS</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="375" x="354" y="488.1899">&#25353;&#27169;&#22359;&#19968;&#20221;&#65288;&#22914; AUTOSAR_SWS_CANNetworkManagement&#65289;</text></g><!--link RS to SWS--><g id="link_RS_SWS"><path d="M341,165.6168 C341,192.5668 341,221.1268 341,248.0268 " fill="none" id="RS-to-SWS" style="stroke:#5A6B84;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><polygon fill="#5A6B84" points="341,254.0268,345,245.0268,341,249.0268,337,245.0268,341,254.0268" style="stroke:#5A6B84;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="118" x="350" y="214.9241">&#38656;&#27714;&#34987; SWS &#26465;&#30446;&#24341;&#29992;</text></g><!--link SWS to MD--><g id="link_SWS_MD"><path d="M290.33,342.0968 C258.67,369.0368 222.6287,399.7075 191.0187,426.6175 " fill="none" id="SWS-to-MD" style="stroke:#5A6B84;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><polygon fill="#5A6B84" points="186.45,430.5068,195.8959,427.7186,190.2572,427.2657,190.7101,421.627,186.45,430.5068" style="stroke:#5A6B84;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="152" x="265.86" y="391.3941">&#37197;&#32622;&#39033;&#19982; BSWMD &#23450;&#20041;&#23545;&#24212;</text></g><!--link MD to TPS--><g id="link_MD_TPS"><path d="M136,518.5668 C136,545.5068 136,574.0668 136,600.9768 " fill="none" id="MD-to-TPS" style="stroke:#5A6B84;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><polygon fill="#5A6B84" points="136,606.9768,140,597.9768,136,601.9768,132,597.9768,136,606.9768" style="stroke:#5A6B84;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="89" x="145" y="567.8741">&#36981;&#24490; TPS &#20803;&#27169;&#22411;</text></g><!--link SWS to GMN9--><g id="link_SWS_GMN9"><path d="M404.49,342.1468 C426.15,356.8768 445,369.6968 445,369.6968 C445,369.6968 487.47,413.3168 517.33,443.9868 " fill="none" id="SWS-GMN9" style="stroke:#5A6B84;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/></g><!--SRC=[RP9HRz9G5CVV-HJN9IRwiEAhfY51VJ6HkL3CV21P2bwmMMcnN38V2ziK8eCOXmmSowfnafaLbYa2XV5XwBsK9xw2zrAwg5dIXtDk_Zc____qt9AKk9nz2G77-Qy_fAfonf_EfkHLz0gcuEfMZ9DevqCIaY48Feyy4u9XG3wz8yPNR7P9hJ8VDcohF3lIoKKU5pgplVtfoCHcm-uNfutTsSShqZHy6emZKKdI4IjX0RXYv_kkKzg9Ac7uEYjf5AQW313IC2ubfBY895M9AXEzv8phTk-Cj0pShDczWMtfTh-0pm_nKMkYvvpJ7B4CftlflhkJ9_h-2X0pWA9uFYPdOI3mjmDXGm3Eg6rRNS-2e2RGjgZ16_14BpEUUJmjTsZKuFeJHZLAr0ejtBGpeqzhKklYGSLZCmZF9pK8bN_f3uMDq6FWvY6LYZFkq6rIBr7b3YTgRrBotGLtERawTeEHaz-KZiq-hhU07-1AdbGxxfR9oGSFIWVplAfHqd-H8-i2GvBcs8iSWQcqBAAR8WV3Bq9FWTC-9vTLkrV6UplCxV7xvIhUrZqScyhpwQoMbXcFhflZ0ela3xn__EN7egStCFriuc5rUj3oiGScf6wfpjiW9G5tDsuitExZmO6FzapBK5IS-uMlpXRDjIkVej8KCHKXDGNKn19FQjzmhmVktxjDo-wizjDfM_GSSUU27BQP9ggGKj6xAjssHlDX0P_clHFVf9BDHy6rDOYsLMqh92fYSd6Yys7n3m00]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="476" viewBox="0 0 1080 476">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 10.5px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1080" height="476" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="540" y="34" text-anchor="middle" class="title" font-size="18">AUTOSAR 文档家族：从需求到配置定义的链条</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle" font-size="12">RS 定需求动机 → SWS 定行为与配置（日常 90% 主战场）→ BSWMD 落容器树 → TPS 管 ARXML 元模型语法</text>
+
+  <!-- 3. 主视觉区外框 -->
+  <rect x="24" y="70" width="1032" height="224" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- Card 1: RS (Blue) -->
+  <g filter="url(#card-shadow)">
+    <rect x="42" y="88" width="192" height="188" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="43" y="89" width="190" height="36" rx="9" fill="#DCE7F5"/>
+    <text x="138" y="111" text-anchor="middle" class="label-blue" font-size="12.5">RS 需求规范</text>
+    <text x="138" y="142" text-anchor="middle" class="mono" font-size="10">Requirements Spec</text>
+    <text x="138" y="166" text-anchor="middle" class="body" font-size="11">模块为什么存在、</text>
+    <text x="138" y="184" text-anchor="middle" class="body" font-size="11">要满足哪些功能需求</text>
+    <rect x="56" y="204" width="164" height="54" rx="8" fill="#FFFFFF" stroke="#9DB4D1" stroke-width="1.1"/>
+    <text x="138" y="224" text-anchor="middle" class="label-blue" font-size="10.5">使用频率：低</text>
+    <text x="138" y="244" text-anchor="middle" class="muted" font-size="10">仅需求溯源时顺编号翻查</text>
+  </g>
+
+  <!-- Card 2: SWS (Green, 主战场) -->
+  <g filter="url(#card-shadow)">
+    <rect x="310" y="88" width="192" height="188" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.8"/>
+    <rect x="311" y="89" width="190" height="36" rx="9" fill="#D8ECD0"/>
+    <text x="406" y="111" text-anchor="middle" class="label-green" font-size="12.5">SWS 软件规范 ★</text>
+    <text x="406" y="142" text-anchor="middle" class="mono" font-size="10">Software Specification</text>
+    <text x="406" y="166" text-anchor="middle" class="body" font-size="11">怎么实现：API 签名、</text>
+    <text x="406" y="184" text-anchor="middle" class="body" font-size="11">状态机、配置项与时序</text>
+    <rect x="324" y="204" width="164" height="54" rx="8" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.2"/>
+    <text x="406" y="224" text-anchor="middle" class="label-green" font-size="10.5">日常 90% 主战场</text>
+    <text x="406" y="244" text-anchor="middle" class="muted" font-size="10">按模块一份 (SWS_xxx_00xxx)</text>
+  </g>
+
+  <!-- Card 3: BSWMD (Orange) -->
+  <g filter="url(#card-shadow)">
+    <rect x="578" y="88" width="192" height="188" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+    <rect x="579" y="89" width="190" height="36" rx="9" fill="#F9E1CA"/>
+    <text x="674" y="111" text-anchor="middle" class="label-orange" font-size="12.5">BSWMD 模块描述</text>
+    <text x="674" y="142" text-anchor="middle" class="mono" font-size="10">.arxml 容器定义树</text>
+    <text x="674" y="166" text-anchor="middle" class="body" font-size="11">配置长什么样：容器、</text>
+    <text x="674" y="184" text-anchor="middle" class="body" font-size="11">参数与取值范围形式化</text>
+    <rect x="592" y="204" width="164" height="54" rx="8" fill="#FFFFFF" stroke="#E5A272" stroke-width="1.1"/>
+    <text x="674" y="224" text-anchor="middle" class="label-orange" font-size="10.5">使用频率：配置排障高</text>
+    <text x="674" y="244" text-anchor="middle" class="muted" font-size="10">与 tresos .xdm 规则互证</text>
+  </g>
+
+  <!-- Card 4: TPS (Purple) -->
+  <g filter="url(#card-shadow)">
+    <rect x="846" y="88" width="192" height="188" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+    <rect x="847" y="89" width="190" height="36" rx="9" fill="#E3DAF7"/>
+    <text x="942" y="111" text-anchor="middle" class="label-purple" font-size="12.5">TPS 模板规范</text>
+    <text x="942" y="142" text-anchor="middle" class="mono" font-size="10">Template Specification</text>
+    <text x="942" y="166" text-anchor="middle" class="body" font-size="11">ARXML 语法与元模型，</text>
+    <text x="942" y="184" text-anchor="middle" class="body" font-size="11">如 TPS_ECUC 规则</text>
+    <rect x="860" y="204" width="164" height="54" rx="8" fill="#FFFFFF" stroke="#A994D1" stroke-width="1.1"/>
+    <text x="942" y="224" text-anchor="middle" class="label-purple" font-size="10.5">使用频率：工具/手改时</text>
+    <text x="942" y="244" text-anchor="middle" class="muted" font-size="10">确认 XML 节点合法结构</text>
+  </g>
+
+  <!-- 虚线引用连线 (gap=76px: x=234..310, 502..578, 770..846) -->
+  <line x1="234" y1="182" x2="308" y2="182" stroke="#5A6B84" stroke-width="1.7" stroke-dasharray="5,3" marker-end="url(#arr-slate)"/>
+  <text x="272" y="170" text-anchor="middle" class="muted" font-size="10.5">需求被引用</text>
+
+  <line x1="502" y1="182" x2="576" y2="182" stroke="#5A6B84" stroke-width="1.7" stroke-dasharray="5,3" marker-end="url(#arr-slate)"/>
+  <text x="540" y="170" text-anchor="middle" class="muted" font-size="10.5">配置项对应</text>
+
+  <line x1="770" y1="182" x2="844" y2="182" stroke="#5A6B84" stroke-width="1.7" stroke-dasharray="5,3" marker-end="url(#arr-slate)"/>
+  <text x="808" y="170" text-anchor="middle" class="muted" font-size="10.5">遵循元模型</text>
+
+  <!-- 4. 中段：SWS 六大固定章节速索引 -->
+  <rect x="24" y="306" width="1032" height="94" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.3"/>
+  <text x="42" y="328" class="label-green" font-size="12">SWS 固定 6 章结构速索引（任何模块规范目录十年如一日，按问题直接跳章）：</text>
+
+  <rect x="42" y="340" width="154" height="46" rx="8" fill="#FFFFFF" stroke="#8EBE82" stroke-width="1.1"/>
+  <text x="119" y="360" text-anchor="middle" class="label-green" font-size="11">1. 功能概述</text>
+  <text x="119" y="377" text-anchor="middle" class="muted" font-size="10">分层位置 · 框图术语</text>
+
+  <rect x="210" y="340" width="154" height="46" rx="8" fill="#FFFFFF" stroke="#8EBE82" stroke-width="1.1"/>
+  <text x="287" y="360" text-anchor="middle" class="label-green" font-size="11">2. API 定义</text>
+  <text x="287" y="377" text-anchor="middle" class="muted" font-size="10">签名 · 返回值 · 前提</text>
+
+  <rect x="378" y="340" width="154" height="46" rx="8" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.4"/>
+  <text x="455" y="360" text-anchor="middle" class="label-green" font-size="11">3. 关键机制 ★</text>
+  <text x="455" y="377" text-anchor="middle" class="muted" font-size="10">状态机 · 超时 · 错反</text>
+
+  <rect x="546" y="340" width="154" height="46" rx="8" fill="#FFFFFF" stroke="#8EBE82" stroke-width="1.1"/>
+  <text x="623" y="360" text-anchor="middle" class="label-green" font-size="11">4. 配置项规范</text>
+  <text x="623" y="377" text-anchor="middle" class="muted" font-size="10">参数类型 · 范围 · 默认</text>
+
+  <rect x="714" y="340" width="154" height="46" rx="8" fill="#FFFFFF" stroke="#8EBE82" stroke-width="1.1"/>
+  <text x="791" y="360" text-anchor="middle" class="label-green" font-size="11">5. 时序与调度</text>
+  <text x="791" y="377" text-anchor="middle" class="muted" font-size="10">Init / MainFunction / ISR</text>
+
+  <rect x="882" y="340" width="156" height="46" rx="8" fill="#FFFFFF" stroke="#8EBE82" stroke-width="1.1"/>
+  <text x="960" y="360" text-anchor="middle" class="label-green" font-size="11">6. 约束与依赖</text>
+  <text x="960" y="377" text-anchor="middle" class="muted" font-size="10">模块边界 · 编译约束</text>
+
+  <!-- 5. 底部工程总结栏 -->
+  <rect x="24" y="414" width="1032" height="50" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="434" text-anchor="middle" class="label-blue" font-size="12">补充：EXP / TR（解释性/技术报告，如 EXP_LayeredSoftwareArchitecture）用于入门背景；版本线（R4.2.2 vs R19-11）必先锁定</text>
+  <text x="540" y="453" text-anchor="middle" class="muted" font-size="11">检索铁律：认条目编号 [SWS_xxx_00xxx] 不认页码（页码换版会漂移，编号可在 PDF 内跨版本精确检索与溯源）</text>
+</svg>

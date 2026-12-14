@@ -66,7 +66,7 @@
   <text x="695" y="438" text-anchor="middle" class="label-green">③ 核心方程与工程结论</text>
   <text x="592" y="474" class="body">• 将核心控制方程、选型红线或实测约束收敛至独立高亮公式条</text>
   <rect x="592" y="502" width="474" height="34" rx="8" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.2"/>
-  <text x="829" y="524" text-anchor="middle" class="mono">Te = 1.5 · p · ψf · Iq   （确定性矢量字体，零乱码零锯齿）</text>
+  <text x="829" y="524" text-anchor="middle" class="mono">T<tspan baseline-shift="sub" font-size="9">e</tspan> = 1.5 · p · ψ<tspan baseline-shift="sub" font-size="9">f</tspan> · I<tspan baseline-shift="sub" font-size="9">q</tspan>   （确定性矢量字体，零乱码零锯齿）</text>
 
   <!-- Bottom Engineering Summary Bar -->
   <rect x="32" y="576" width="1056" height="44" rx="10" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.3"/>

@@ -1,1 +1,140 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="295px" preserveAspectRatio="none" style="width:783px;height:295px;background:#FFFFFF;" version="1.1" viewBox="0 0 783 295" width="783px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="292" x="238.73" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="256" x="256.73" y="42.0459">A2L &#25991;&#20214;&#22312;&#26631;&#23450;&#24037;&#20855;&#38142;&#20013;&#30340;&#20301;&#32622;</text><!--entity SRC--><g id="elem_SRC"><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="154" x="7" y="77.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="39" x="25" y="109.5122">C &#28304;&#30721;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="118" x="25" y="126.6699">(&#26631;&#23450;/&#27979;&#37327;&#21464;&#37327;&#23450;&#20041;)</text></g><!--entity CC--><g id="elem_CC"><rect fill="#FDF0E3" height="70.3154" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="179" x="262.5" y="77.7568"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="96" x="280.5" y="109.5122">&#32534;&#35793;&#22120; + &#38142;&#25509;&#22120;</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="143" x="280.5" y="126.6699">(&#29983;&#25104; .map / .elf &#31526;&#21495;&#34920;)</text></g><!--entity GEN--><g id="elem_GEN"><rect fill="#F0EBFA" height="70.3154" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="170" x="575" y="77.7568"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="134" x="593" y="109.5122">&#22320;&#22336;&#25552;&#21462;&#33050;&#26412; / ASAP2</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="86" x="593" y="126.6699">(&#35299;&#26512;&#31526;&#21495;&#22320;&#22336;)</text></g><!--entity ECU--><g id="elem_ECU"><rect fill="#EAF4E4" height="70.3154" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="99" x="60.5" y="219.0668"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="26" x="78.5" y="250.8222">ECU</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="63" x="78.5" y="267.9799">(XCP &#20174;&#26426;)</text></g><!--entity CAPE--><g id="elem_CAPE"><rect fill="#EAF4E4" height="70.3154" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="99" x="302.5" y="219.0668"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="51" x="320.5" y="250.8222">CANape</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="63" x="320.5" y="267.9799">(XCP &#20027;&#26426;)</text></g><!--entity A2L--><g id="elem_A2L"><rect fill="#FFF2CC" height="70.3154" rx="7" ry="7" style="stroke:#BF9000;stroke-width:1.6;" width="158" x="548" y="219.0668"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="54" x="566" y="250.8222">A2L &#25991;&#20214;</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="122" x="566" y="267.9799">(&#22320;&#22336; + &#31867;&#22411; + &#25442;&#31639;)</text></g><!--link SRC to CC--><g id="link_SRC_CC"><path d="M161.16,112.9168 C192.7,112.9168 223.41,112.9168 256.15,112.9168 " fill="none" id="SRC-to-CC" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="262.15,112.9168,253.15,108.9168,257.15,112.9168,253.15,116.9168,262.15,112.9168" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="48" x="187.75" y="98.6141">&#32534;&#35793;&#38142;&#25509;</text></g><!--link CC to GEN--><g id="link_CC_GEN"><path d="M441.91,112.9168 C483.82,112.9168 527.43,112.9168 568.74,112.9168 " fill="none" id="CC-to-GEN" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="574.74,112.9168,565.74,108.9168,569.74,112.9168,565.74,116.9168,574.74,112.9168" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="80" x="468.25" y="98.6141">&#31526;&#21495;&#21517; &#8594; &#22320;&#22336;</text></g><!--link GEN to A2L--><g id="link_GEN_A2L"><path d="M651.84,148.3468 C646.77,169.7868 641.6427,191.4183 636.5627,212.8683 " fill="none" id="GEN-to-A2L" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="635.18,218.7068,641.1464,210.8709,636.3323,213.8414,633.3618,209.0273,635.18,218.7068" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="112" x="655.46" y="188.7641">&#29983;&#25104; ECU_ADDRESS</text></g><!--link ECU to CAPE--><g id="link_ECU_CAPE"><path d="M165.85,254.2268 C207.5,254.2268 254.59,254.2268 296.22,254.2268 " fill="none" id="ECU-CAPE" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="159.85,254.2268,168.85,258.2268,164.85,254.2268,168.85,250.2268,159.85,254.2268" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="302.22,254.2268,293.22,250.2268,297.22,254.2268,293.22,258.2268,302.22,254.2268" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="51" x="205.5" y="223.9241">XCP &#35835;&#20889;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="81" x="190.5" y="239.762">(&#22320;&#22336;&#26469;&#33258; A2L)</text></g><!--reverse link CAPE to A2L--><g id="link_CAPE_A2L"><path d="M407.8,254.2268 C448.43,254.2268 500.59,254.2268 547.63,254.2268 " fill="none" id="CAPE-backto-A2L" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="401.8,254.2268,410.8,258.2268,406.8,254.2268,410.8,250.2268,401.8,254.2268" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="60" x="444.75" y="239.9241">&#23548;&#20837;&#25968;&#25454;&#24211;</text></g><!--link SRC to ECU--><!--link CC to CAPE--><!--SRC=[RP1HQzDG5CVVyocEUt98KvWWKaeXPCKN6ML545GaMwvjQ9g4D6Nufh2jokWIdLPNkZcLQf6PpWVjR3O_ZFJUPD_2StjhLuiGmhtddl_ldF__Yc6jctMTW2odfvzdssOjxTIhPiehaof9LTPa0szIhM9OZkPgLR1idTI80zTlp1HTpQgCYpSbp_1C0ihIRM2jnYZwGJizTjIWOPiEkdHhSB7tQtJwDMvlZiwRyNaeIIvPzpIhX9e55TWmY8-UthUk2acQVT-vQFZKVyl_ONlqy_dY0cWrAAwgaCskcNMIoyqIuhDMqdz1ztjm3N0Is-tY6N7ngtViMG1oLNCW3J8n7q5y_8dwW-HzJn1L3hJHHsaEIJidzE09ymFgjvBDDkiS8q4fAeKbv2QVFxB3GA14ew3TogyWpgcxZZc7owjtK7TNBS0escMTeUZ7AlQNN4AiVzjLPKLpo5_5QJHLg4eX_t_9PVGe4qjX6l6tY1xku84rFyJX6m7XhTdiOsAQzWP291vhoZLAPI-LuubaG0GgefJKcLVkC3C9aGPD-Btz4iGmYJ-bT7l3mZO-0Tj4_EZoeRAyl9el5gMnuyjPt4q6kCca7z7j_UdgxA2RDBvmpg8aF4z44pJjdz6jBdjzmfeX7Uu92_VAXguJwy5a2Pmrtdskp75_0000]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="500" viewBox="0 0 1080 500">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+    <marker id="arr-yellow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#BF9000"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1080" height="500" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="540" y="34" text-anchor="middle" font-size="18" class="title">A2L 文件在标定工具链中的位置</text>
+  <text x="540" y="54" text-anchor="middle" font-size="12" class="subtitle">编译链接产出 .map / .elf 符号地址 → 后处理填充 A2L 字典 → CANape 据此通过 XCP 精准读写 ECU 内存</text>
+
+  <!-- 3. 主视觉容器 -->
+  <rect x="24" y="70" width="1032" height="344" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 上带标签：构建期生成流水线 -->
+  <rect x="44" y="82" width="256" height="24" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.1"/>
+  <text x="172" y="98" text-anchor="middle" font-size="11.5" class="label-blue">构建期：从源码到 A2L 与 .hex 同源产出</text>
+
+  <!-- 上排 4 站（y=118, h=102, w=198, 间距 66） -->
+  <!-- 1. C 源码 -->
+  <rect x="44" y="118" width="198" height="102" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="45" y="119" width="196" height="28" rx="9" fill="#DCE7F5"/>
+  <text x="143" y="138" text-anchor="middle" font-size="12" class="label-blue">1. C 源码变量定义</text>
+  <text x="143" y="162" text-anchor="middle" font-size="11" class="body">标定量进专用段（.calib）</text>
+  <text x="143" y="182" text-anchor="middle" font-size="11" class="body">测量量集中定义 + volatile</text>
+  <text x="143" y="202" text-anchor="middle" font-size="10.5" class="muted">防止被编译器优化或内联</text>
+
+  <!-- 2. 编译器 + 链接器 -->
+  <rect x="308" y="118" width="198" height="102" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="309" y="119" width="196" height="28" rx="9" fill="#F8DFC4"/>
+  <text x="407" y="138" text-anchor="middle" font-size="12" class="label-orange">2. 编译器 + 链接器</text>
+  <text x="407" y="162" text-anchor="middle" font-size="11" class="body">链接脚本固定 .calib 地址区</text>
+  <text x="407" y="182" text-anchor="middle" font-size="11" class="body">产出 .hex 与 .map / .elf</text>
+  <text x="407" y="202" text-anchor="middle" font-size="10.5" class="muted">携带完整符号名与绝对地址</text>
+
+  <!-- 3. 地址提取 / ASAP2 -->
+  <rect x="572" y="118" width="198" height="102" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="573" y="119" width="196" height="28" rx="9" fill="#E3D9F6"/>
+  <text x="671" y="138" text-anchor="middle" font-size="12" class="label-purple">3. 地址提取 / ASAP2</text>
+  <text x="671" y="162" text-anchor="middle" font-size="11" class="body">脚本解析 .map / .elf 符号表</text>
+  <text x="671" y="182" text-anchor="middle" font-size="11" class="body">自动回填 ECU_ADDRESS</text>
+  <text x="671" y="202" text-anchor="middle" font-size="10.5" class="muted">或 ARXML + MAP 双源合成</text>
+
+  <!-- 4. A2L 文件 -->
+  <rect x="836" y="118" width="200" height="102" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="837" y="119" width="198" height="28" rx="9" fill="#F9E5A3"/>
+  <text x="936" y="138" text-anchor="middle" font-size="12" class="label-yellow">4. A2L 字典（ASAM MCD-2）</text>
+  <text x="936" y="162" text-anchor="middle" font-size="11" class="body">变量名 + 地址 + DATATYPE</text>
+  <text x="936" y="182" text-anchor="middle" font-size="11" class="body">BYTE_ORDER + COMPU_METHOD</text>
+  <text x="936" y="202" text-anchor="middle" font-size="10.5" class="muted">含 RECORD_LAYOUT 与限值</text>
+
+  <!-- 下带标签：运行期标定闭环 -->
+  <rect x="44" y="256" width="232" height="24" rx="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.1"/>
+  <text x="160" y="272" text-anchor="middle" font-size="11.5" class="label-green">运行期：XCP-on-CAN 实时测量与标定</text>
+
+  <!-- 下排左：版本同源红线提示卡 -->
+  <rect x="44" y="292" width="198" height="102" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.4" filter="url(#card-shadow)"/>
+  <rect x="45" y="293" width="196" height="28" rx="9" fill="#F8D4D2"/>
+  <text x="143" y="312" text-anchor="middle" font-size="12" class="label-red">版本同源红线</text>
+  <text x="143" y="336" text-anchor="middle" font-size="11" class="body">.hex 与 .A2L 必须同构建入库</text>
+  <text x="143" y="356" text-anchor="middle" font-size="11" class="body">严禁 "新 hex + 旧 A2L"</text>
+  <text x="143" y="376" text-anchor="middle" font-size="10.5" class="muted">否则读到错误内存或报非法地址</text>
+
+  <!-- 下排中：ECU (XCP Slave) -->
+  <rect x="308" y="292" width="198" height="102" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="309" y="293" width="196" height="28" rx="9" fill="#D8EBD0"/>
+  <text x="407" y="312" text-anchor="middle" font-size="12" class="label-green">ECU（XCP Slave）</text>
+  <text x="407" y="336" text-anchor="middle" font-size="11" class="body">运行同版本 .hex 固件</text>
+  <text x="407" y="356" text-anchor="middle" font-size="11" class="body">按 RAM / Flash 页响应读写</text>
+  <text x="407" y="376" text-anchor="middle" font-size="10.5" class="muted">事件周期触发 DAQ 打包上报</text>
+
+  <!-- 下排右：CANape (XCP Master) -->
+  <rect x="836" y="292" width="200" height="102" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="837" y="293" width="198" height="28" rx="9" fill="#D8EBD0"/>
+  <text x="936" y="312" text-anchor="middle" font-size="12" class="label-green">CANape（XCP Master）</text>
+  <text x="936" y="336" text-anchor="middle" font-size="11" class="body">读取 MEASUREMENT（只读）</text>
+  <text x="936" y="356" text-anchor="middle" font-size="11" class="body">改写 CHARACTERISTIC（标定）</text>
+  <text x="936" y="376" text-anchor="middle" font-size="10.5" class="muted">按 A2L 换算展示物理量</text>
+
+  <!-- 正交连接箭头（零交叉） -->
+  <!-- 1 -> 2 -->
+  <path d="M 242 169 L 304 169" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text x="275" y="160" text-anchor="middle" font-size="10.5" class="muted">编译链接</text>
+
+  <!-- 2 -> 3 -->
+  <path d="M 506 169 L 568 169" fill="none" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <text x="539" y="160" text-anchor="middle" font-size="10.5" class="muted">.map/.elf</text>
+
+  <!-- 3 -> 4 -->
+  <path d="M 770 169 L 832 169" fill="none" stroke="#7B5FB5" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+  <text x="803" y="160" text-anchor="middle" font-size="10.5" class="muted">填充地址</text>
+
+  <!-- 2 -> ECU（烧写同版本 .hex） -->
+  <path d="M 407 220 L 407 288" fill="none" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <text x="417" y="258" font-size="10.5" class="muted">烧写同版本 .hex</text>
+
+  <!-- 4 -> CANape（导入数据库） -->
+  <path d="M 936 220 L 936 288" fill="none" stroke="#BF9000" stroke-width="1.8" marker-end="url(#arr-yellow)"/>
+  <text x="946" y="258" font-size="10.5" class="muted">导入 A2L 字典</text>
+
+  <!-- ECU <-> CANape（XCP-on-CAN 双向读写） -->
+  <path d="M 510 343 L 832 343" fill="none" stroke="#5B9A4D" stroke-width="2.0" marker-start="url(#arr-green)" marker-end="url(#arr-green)"/>
+  <text x="671" y="333" text-anchor="middle" font-size="11.5" class="label-green">XCP-on-CAN 按地址读写（地址与类型来自 A2L）</text>
+  <text x="671" y="362" text-anchor="middle" font-size="10.5" class="muted">SET_MTA / UPLOAD / DOWNLOAD / DAQ 周期上报</text>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="428" width="1032" height="54" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="449" text-anchor="middle" font-size="12" class="label-blue">核心条目对比：MEASUREMENT（测量量 · ECU 写 / 上位机只读）vs CHARACTERISTIC（标定量 · VALUE / CURVE / MAP · 上位机可写）</text>
+  <text x="540" y="468" text-anchor="middle" font-size="11" class="muted">小端芯片（TC377 / S32K）A2L 须配 BYTE_ORDER MSB_LAST；COMPU_METHOD（LINEAR / RAT_FUNC / TAB_VERB）负责原始值↔物理值换算</text>
+</svg>

@@ -1,1 +1,88 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="434px" preserveAspectRatio="none" style="width:363px;height:434px;background:#FFFFFF;" version="1.1" viewBox="0 0 363 434" width="363px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="345" x="5" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="309" x="23" y="42.0459">LED &#29366;&#24577;&#26426;&#65288;&#31532;&#20108;&#27425;&#36827;&#21270;&#65306;&#20107;&#20214;&#39537;&#21160;&#65289;</text><g id="blink"><rect fill="#EDF3FA" height="92.9146" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="151" x="109" y="153.7568"/><line style="stroke:#7A96BC;stroke-width:1.6;" x1="109" x2="260" y1="203.5137" y2="203.5137"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="90" x="139.5" y="185.8027">&#27491;&#24120;&#38378;&#28865;&#24577;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="115" x="122" y="230.269">&#27599; 100ms &#32763;&#36716;&#19968;&#27425;</text></g><g id="pause"><rect fill="#FFF2CC" height="92.9146" rx="7" ry="7" style="stroke:#BF9000;stroke-width:1.6;" width="209" x="80" y="335.6768"/><line style="stroke:#BF9000;stroke-width:1.6;" x1="80" x2="289" y1="385.4337" y2="385.4337"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="173" x="98" y="367.7227">&#26242;&#20572;&#24577;&#65288;&#28781; 500ms&#65289;</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="137" x="93" y="412.189">&#20445;&#25345;&#29060;&#28781;&#65292;&#35745;&#26102; 500ms</text></g><ellipse cx="184.5" cy="86.7568" fill="#1F3A5F" rx="10" ry="10" style="stroke:#1F3A5F;stroke-width:1.0;"/><!--link *start* to blink--><g id="link_*start*_blink"><path d="M184.5,96.8768 C184.5,109.2568 184.5,126.2368 184.5,147.2868 " fill="none" id="*start*-to-blink" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="184.5,153.2868,188.5,144.2868,184.5,148.2868,180.5,144.2868,184.5,153.2868" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link blink to pause--><g id="link_blink_pause"><path d="M131.01,246.8968 C113.52,261.8368 98.5,274.6768 98.5,274.6768 C98.5,274.6768 98.5,307.6768 98.5,307.6768 C98.5,307.6768 108.9578,316.6098 126.4478,331.5498 " fill="none" id="blink-to-pause" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="131.01,335.4468,126.7648,326.5599,127.2082,332.1993,121.5688,332.6428,131.01,335.4468" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="48" x="107.5" y="296.3741">&#25353;&#38190;&#25353;&#19979;</text></g><!--link pause to blink--><g id="link_pause_blink"><path d="M184.5,335.3468 C184.5,308.2968 184.5,280.1468 184.5,253.0768 " fill="none" id="pause-to-blink" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="184.5,247.0768,180.5,256.0768,184.5,252.0768,188.5,256.0768,184.5,247.0768" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="54" x="193.5" y="296.3741">500ms &#21040;</text></g><!--SRC=[FOxDIiD054RtynJNBeMaTU6cbAnqvniK5uaE63ff2faWtJKgqf-06x5GwwAuKKbRtOIGHl8oaqcooYiuQMfWk72vtpdV7EdzAs9VOv3bPlseQHAhER0D8j4RR62ffycws12YEYKOBixF89twVEJmPLX4uzJpMEXoRvN5hudxKaGB5ixOpiy_VvBfHn5D4BAeIZ4q-Fez2O9y_fNUEm9lW6g1HlH-3peTZTXOKUhauYvnbY9J-fqrdBPQXYLKUsIWsXOMo10JOjuA27MFBq6Ib4g6AcKR-FO9JaeGqdYN_Nei68bVeWfl0ulVkEkaZm-Ye8ZSRBFYSxzgGWT7wVoFStUIFs_4PC7iuAWhnNdFGJB-_WC0]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="430" viewBox="0 0 1060 430">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 11px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1060" height="430" fill="#FFFFFF"/>
+
+  <text x="530" y="34" text-anchor="middle" font-size="18" class="title">LED 状态机（第二次进化：事件驱动）</text>
+  <text x="530" y="54" text-anchor="middle" font-size="12" class="subtitle">1ms / 100ms 定时器节拍驱动状态迁移，彻底摆脱阻塞式 Delay_ms() 死等</text>
+
+  <!-- Main Container -->
+  <rect x="24" y="70" width="1012" height="278" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- Initial Node -->
+  <circle cx="76" cy="220" r="14" fill="#2F4B6E"/>
+  <circle cx="76" cy="220" r="7" fill="#EDF3FA"/>
+  <text x="76" y="196" text-anchor="middle" font-size="11.5" class="label-blue">上电复位</text>
+  <text x="76" y="252" text-anchor="middle" font-size="11" class="mono">SystemInit()</text>
+
+  <!-- State 1: Blink -->
+  <g filter="url(#card-shadow)">
+    <rect x="190" y="146" width="280" height="148" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  </g>
+  <rect x="191" y="147" width="278" height="32" rx="9" fill="#DCE8F6"/>
+  <text x="330" y="168" text-anchor="middle" font-size="12.5" class="label-blue">正常闪烁态（BLINK）</text>
+  <text x="208" y="200" font-size="11.5" class="body">• 周期动作：每 100ms 翻转 LED_Toggle()</text>
+  <text x="208" y="224" font-size="11.5" class="body">• 节拍来源：Timer_ISR 置位 tick_100ms</text>
+  <text x="208" y="248" font-size="11.5" class="body">• 执行特征：主循环轮询标志，不占死等</text>
+  <text x="208" y="272" font-size="11.5" class="body">• 进化定位：裸机事件驱动模型</text>
+
+  <!-- State 2: Pause -->
+  <g filter="url(#card-shadow)">
+    <rect x="720" y="146" width="280" height="148" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+  </g>
+  <rect x="721" y="147" width="278" height="32" rx="9" fill="#FBE6A2"/>
+  <text x="860" y="168" text-anchor="middle" font-size="12.5" class="label-yellow">暂停态 · 灭 500ms（PAUSE）</text>
+  <text x="738" y="200" font-size="11.5" class="body">• 状态动作：保持 LED 熄灭，计时 500ms</text>
+  <text x="738" y="224" font-size="11.5" class="body">• 计时基准：Timer_ISR 1ms 节拍累加</text>
+  <text x="738" y="248" font-size="11.5" class="body">• 记忆载体：状态变量记录当前所处阶段</text>
+  <text x="738" y="272" font-size="11.5" class="body">• 恢复条件：计时满 500ms 返回闪烁态</text>
+
+  <!-- Connectors & Transition Capsules -->
+  <!-- Init -> Blink -->
+  <path d="M 90 220 L 188 220" fill="none" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <text x="139" y="209" text-anchor="middle" font-size="11" class="muted">进入初始态</text>
+
+  <!-- Self Loop on Blink -->
+  <path d="M 250 146 L 250 118 L 410 118 L 410 144" fill="none" stroke="#7A96BC" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <rect x="228" y="84" width="204" height="24" rx="12" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="330" y="100" text-anchor="middle" font-size="11" class="label-blue">tick_100ms == 1 / LED_Toggle()</text>
+
+  <!-- Blink -> Pause -->
+  <path d="M 470 188 L 718 188" fill="none" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <rect x="505" y="154" width="180" height="24" rx="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.2"/>
+  <text x="595" y="170" text-anchor="middle" font-size="11.5" class="label-orange">按键按下 / 熄灭并计时</text>
+
+  <!-- Pause -> Blink -->
+  <path d="M 720 256 L 472 256" fill="none" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <rect x="515" y="266" width="160" height="24" rx="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="595" y="282" text-anchor="middle" font-size="11.5" class="label-green">500ms 到 / 恢复闪烁</text>
+
+  <!-- Footer Summary -->
+  <rect x="24" y="360" width="1012" height="52" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="530" y="381" text-anchor="middle" font-size="12" class="label-blue">裸机世界顶点：用状态机把"当前状态 + 触发事件 + 执行动作 + 下一状态"收成一张表</text>
+  <text x="530" y="400" text-anchor="middle" font-size="11" class="muted">演进边界：若多个模块各自存在阻塞等待或抢占优先级冲突，单主循环已难调度，需升级至 RTOS 多任务（第三次进化）</text>
+</svg>

@@ -1,1 +1,132 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="713px" preserveAspectRatio="none" style="width:951px;height:713px;background:#FFFFFF;" version="1.1" viewBox="0 0 951 713" width="951px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="229" x="354" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="193" x="372" y="42.0459">OS &#20869;&#26680;&#19977;&#22823;&#20214;&#20840;&#26223;&#20851;&#31995;</text><!--cluster ?????--><g id="cluster_&#24212;&#29992;&#20219;&#21153;&#23618;"><rect fill="#FFFFFF" height="127.16" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="408" x="537" y="282.0768"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="90" x="696" y="311.1227">&#24212;&#29992;&#20219;&#21153;&#23618;</text></g><!--cluster OS ?????--><g id="cluster_OS &#20869;&#26680;&#19977;&#22823;&#20214;"><path d="M13,76.7568 L142,76.7568 A10.5,10.5 0 0 1 149,83.7568 L156,122.5137 L487,122.5137 A7,7 0 0 1 494,129.5137 L494,570.1268 A7,7 0 0 1 487,577.1268 L13,577.1268 A7,7 0 0 1 6,570.1268 L6,83.7568 A7,7 0 0 1 13,76.7568 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.4;"/><line style="stroke:#AAB8CC;stroke-width:1.4;" x1="6" x2="156" y1="122.5137" y2="122.5137"/><text fill="#4A5A72" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="121" x="18" y="105.8027">OS &#20869;&#26680;&#19977;&#22823;&#20214;</text></g><!--entity TA--><g id="elem_TA"><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="75" x="553.5" y="340.0768"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="39" x="571.5" y="371.8322">&#20219;&#21153; A</text></g><!--entity TB--><g id="elem_TB"><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="74" x="704" y="340.0768"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="38" x="722" y="371.8322">&#20219;&#21153; B</text></g><!--entity TC--><g id="elem_TC"><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="75" x="853.5" y="340.0768"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="39" x="871.5" y="371.8322">&#20219;&#21153; C</text></g><!--entity Sched--><g id="elem_Sched"><rect fill="#F0EBFA" height="70.3154" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="132" x="346" y="490.8168"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="39" x="364" y="522.5722">&#35843;&#24230;&#22120;</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="96" x="364" y="539.7299">&#65288;&#25490;&#38431;&#19978; CPU&#65289;</text></g><!--entity Sync--><g id="elem_Sync"><rect fill="#FDF0E3" height="70.3154" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="180" x="298" y="331.4968"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="65" x="316" y="363.2522">&#21516;&#27493;&#19982;&#36890;&#20449;</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="144" x="316" y="380.4099">&#65288;&#25490;&#38431;&#25343;&#38053;&#21273; / &#31561;&#20107;&#20214;&#65289;</text></g><!--entity Isr--><g id="elem_Isr"><rect fill="#EAF4E4" height="70.3154" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="127" x="73.5" y="134.7568"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="52" x="91.5" y="166.5122">&#20013;&#26029;&#31649;&#29702;</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="91" x="91.5" y="183.6699">&#65288;&#25171;&#26029;&#19982;&#35753;&#20301;&#65289;</text></g><!--entity CPU--><g id="elem_CPU"><rect fill="#FFF2CC" height="53.1577" rx="7" ry="7" style="stroke:#BF9000;stroke-width:1.6;" width="145" x="339.5" y="654.1268"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="109" x="357.5" y="685.8822">CPU &#30828;&#20214;&#25191;&#34892;&#21333;&#20803;</text></g><!--link TA to Sched--><g id="link_TA_Sched"><path d="M569.96,393.6568 C547.16,421.8368 514,462.8168 514,462.8168 C514,462.8168 497.2638,473.0149 473.7938,487.3149 " fill="none" id="TA-to-Sched" style="stroke:#5A6B84;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><polygon fill="#5A6B84" points="468.67,490.4368,478.437,489.1699,472.9399,487.8353,474.2745,482.3381,468.67,490.4368" style="stroke:#5A6B84;stroke-width:1.0;"/></g><!--link TB to Sched--><g id="link_TB_Sched"><path d="M703.5,392.4468 C684.75,404.8368 666,417.2368 666,417.2368 C666,417.2368 582,462.8168 582,462.8168 C582,462.8168 531.5853,481.247 483.8453,498.697 " fill="none" id="TB-to-Sched" style="stroke:#5A6B84;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><polygon fill="#5A6B84" points="478.21,500.7568,488.0362,501.424,482.9061,499.0403,485.2898,493.9102,478.21,500.7568" style="stroke:#5A6B84;stroke-width:1.0;"/></g><!--link TC to Sched--><g id="link_TC_Sched"><path d="M853.06,392.7368 C834.46,405.0368 816,417.2368 816,417.2368 C816,417.2368 668,462.8168 668,462.8168 C668,462.8168 559.9405,489.0509 484.0905,507.4709 " fill="none" id="TC-to-Sched" style="stroke:#5A6B84;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><polygon fill="#5A6B84" points="478.26,508.8868,487.9498,510.65,483.1188,507.7069,486.0618,502.8759,478.26,508.8868" style="stroke:#5A6B84;stroke-width:1.0;"/></g><!--link Sched to CPU--><g id="link_Sched_CPU"><path d="M412,561.2468 C412,589.3968 412,622.6268 412,648.0968 " fill="none" id="Sched-to-CPU" style="stroke:#5A6B84;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><polygon fill="#5A6B84" points="412,654.0968,416,645.0968,412,649.0968,408,645.0968,412,654.0968" style="stroke:#5A6B84;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="132" x="421" y="614.8241">&#21898;&#21495;&#25442;&#20154;&#65288;&#19978;&#19979;&#25991;&#20999;&#25442;&#65289;</text></g><!--reverse link Sync to Sched--><g id="link_Sync_Sched"><path d="M363.8707,407.1262 C355.0807,421.5062 350,429.8168 350,429.8168 C350,429.8168 350,462.8168 350,462.8168 C350,462.8168 363.4,476.2468 377.74,490.6168 " fill="none" id="Sync-backto-Sched" style="stroke:#5A6B84;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><polygon fill="#5A6B84" points="367,402.0068,358.8932,407.5997,364.3923,406.273,365.719,411.772,367,402.0068" style="stroke:#5A6B84;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="132" x="359" y="451.5141">&#20219;&#21153;&#38459;&#22622;&#26102;&#25346;&#21435;&#31561;&#24453;&#38431;&#21015;</text></g><!--link Isr to Sync--><g id="link_Isr_Sync"><path d="M181.58,205.5068 C227.23,240.9268 293.0191,291.9694 338.6691,327.3794 " fill="none" id="Isr-to-Sync" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="343.41,331.0568,338.7503,322.38,339.4592,327.9923,333.847,328.7013,343.41,331.0568" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="131" x="263.97" y="254.7741">ISR &#21482;&#30331;&#35760;&#20107;&#20214;&#36882;&#32473;&#20219;&#21153;</text></g><!--link Isr to Sched--><g id="link_Isr_Sched"><path d="M136.33,205.5568 C135.75,235.5268 135,274.0768 135,274.0768 C135,274.0768 135,417.2368 135,417.2368 C135,417.2368 258.108,465.1221 340.058,496.9921 " fill="none" id="Isr-to-Sched" style="stroke:#5A6B84;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><polygon fill="#5A6B84" points="345.65,499.1668,338.7118,492.1768,340.99,497.3546,335.8122,499.6328,345.65,499.1668" style="stroke:#5A6B84;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="108" x="144" y="371.8541">&#20107;&#20214;&#21040;&#36798;&#35302;&#21457;&#37325;&#35843;&#24230;</text></g><!--SRC=[VL5DRzD04BtlhrXoZtEFeaXjJZs12DoufAwLHdMTo764AeHKjN8JvxE4ajOS02FQ14H2KALYsINzCpjh-zI_m3WBmL8GqbvcvysRzzuyg6YosjXHg2HbLi-eLjLwfjROLzF6hhAlfFUsfGfMX1WLGrNemoA54vD_S9bhmQSnys_0d73x6vZNmRLFYAx8Haah8p85tbbmDc6-3sq7lX-bw0j2QQ8lEdGZHKjr-cI3vdBRQaF9v_-9sXIepV-Z2W9L-8jwIKYj9E-LoWXQrxwcAPmVWtS5zkIPTd_RulrXTF6UkMrQUFJq_jPQiXVbNMK75zGQUarT4mAdNJwzP6u_EdpBxfm43U_SHSDBwDeqGuEfnRmE2bYH7cWoSbPrf5atvqxvQ1hCdE3qH11Qh_43buIpp-ndxm_9Lbr7ZhAkA9fmdk100pHmlk9ARer3fmkzDs0UByVYLYvteAXgzJdE4Jo59EM5JuA99uf2eX0vn7LCaAKmQiFW1-zzP9w76Z4rvdRug0cj9dwYHY9CIjBl2BDKN2swyC5vnyzlUFS8-Zvc0miJ0uFMEOajfTDvaK-MRXKVKnXy2Mm_dCr5Wj7XCF1jmRI4hnJ62vOGQCt3nI8SNy7WLTJiYHl_0W00]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="560" viewBox="0 0 1080 560">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1080" height="560" fill="#FFFFFF"/>
+
+  <text x="540" y="34" text-anchor="middle" font-size="18" class="title">OS 内核三大件全景关系</text>
+  <text x="540" y="54" text-anchor="middle" font-size="12" class="subtitle">剥掉各种 RTOS 的命名差异，内核核心职责都是"排队"：排队上 CPU、排队拿钥匙、打断与让位</text>
+
+  <!-- Band 1: Application Tasks -->
+  <rect x="24" y="70" width="1032" height="92" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="80" width="220" height="22" rx="11" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.1"/>
+  <text x="150" y="95" text-anchor="middle" font-size="11.5" class="label-blue">应用任务层（各自独立 for(;;) 循环）</text>
+
+  <g filter="url(#card-shadow)">
+    <rect x="110" y="108" width="220" height="44" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+    <rect x="430" y="108" width="220" height="44" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+    <rect x="750" y="108" width="220" height="44" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+  </g>
+  <text x="220" y="128" text-anchor="middle" font-size="12" class="label-blue">任务 A（如 Task_Key · 高优先级）</text>
+  <text x="220" y="144" text-anchor="middle" font-size="11" class="muted">急活随时抢占 CPU</text>
+  <text x="540" y="128" text-anchor="middle" font-size="12" class="label-blue">任务 B（如 Task_LED · 低优先级）</text>
+  <text x="540" y="144" text-anchor="middle" font-size="11" class="muted">阻塞延时 / 等信号让出 CPU</text>
+  <text x="860" y="128" text-anchor="middle" font-size="12" class="label-blue">任务 C（通信 / 采集任务）</text>
+  <text x="860" y="144" text-anchor="middle" font-size="11" class="muted">共用外设或收发消息队列</text>
+
+  <!-- Band 2: OS Kernel Three Pillars -->
+  <rect x="24" y="190" width="1032" height="194" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="200" width="160" height="22" rx="11" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.1"/>
+  <text x="120" y="215" text-anchor="middle" font-size="11.5" class="label-purple">OS 内核三大件</text>
+
+  <!-- Pillar 1: Scheduler -->
+  <g filter="url(#card-shadow)">
+    <rect x="48" y="238" width="286" height="132" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+  </g>
+  <rect x="49" y="239" width="284" height="32" rx="9" fill="#E3DAF7"/>
+  <text x="191" y="260" text-anchor="middle" font-size="12.5" class="label-purple">1. 调度器（排队上 CPU）</text>
+  <text x="64" y="290" font-size="11.5" class="body">• 维护就绪队列：按优先级喊号选人</text>
+  <text x="64" y="312" font-size="11.5" class="body">• 同级时间片轮转，阻塞则移至等待区</text>
+  <text x="64" y="334" font-size="11.5" class="body">• 上下文切换：存旧现场、恢复新现场</text>
+  <text x="64" y="356" font-size="11" class="muted">（切换耗时通常微秒级）</text>
+
+  <!-- Pillar 2: Sync & IPC -->
+  <g filter="url(#card-shadow)">
+    <rect x="418" y="238" width="268" height="132" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+  </g>
+  <rect x="419" y="239" width="266" height="32" rx="9" fill="#F9E0C8"/>
+  <text x="552" y="260" text-anchor="middle" font-size="12.5" class="label-orange">2. 同步与通信（排队拿钥匙）</text>
+  <text x="434" y="290" font-size="11.5" class="body">• 互斥锁：保护共享内存/外设防踩踏</text>
+  <text x="434" y="312" font-size="11.5" class="body">• 信号量 / 事件组 / 消息队列传数据</text>
+  <text x="434" y="334" font-size="11.5" class="body">• 钥匙归还时唤醒等待队列队首任务</text>
+  <text x="434" y="356" font-size="11" class="muted">（须防优先级反转与死锁）</text>
+
+  <!-- Pillar 3: Interrupt Management -->
+  <g filter="url(#card-shadow)">
+    <rect x="770" y="238" width="262" height="132" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+  </g>
+  <rect x="771" y="239" width="260" height="32" rx="9" fill="#D8EBD0"/>
+  <text x="901" y="260" text-anchor="middle" font-size="12.5" class="label-green">3. 中断管理（打断与让位）</text>
+  <text x="786" y="290" font-size="11.5" class="body">• 顶半快进快出：ISR 只登记不阻塞</text>
+  <text x="786" y="312" font-size="11.5" class="body">• 底半回任务干：安全递交事件至队列</text>
+  <text x="786" y="334" font-size="11.5" class="body">• 提供临界区关中断 / 锁调度保护</text>
+  <text x="786" y="356" font-size="11" class="muted">（中断优先级高于一切普通任务）</text>
+
+  <!-- Band 3: CPU Hardware -->
+  <g filter="url(#card-shadow)">
+    <rect x="24" y="422" width="1032" height="62" rx="12" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+  </g>
+  <text x="540" y="447" text-anchor="middle" font-size="13" class="label-yellow">CPU 硬件执行单元（单核同一时刻仅执行 1 个任务或 ISR）</text>
+  <text x="540" y="468" text-anchor="middle" font-size="11.5" class="body">PC / 通用寄存器 / 栈指针切换由硬件异常与内核汇编配合完成 · 外设硬件请求直接触发中断向量</text>
+
+  <!-- Orthogonal Zero-Crossing Arrows -->
+  <!-- Tasks A/B/C -> Collector Rail (y=176) -> Scheduler (x=150) -->
+  <path d="M 220 152 L 220 176 L 150 176 L 150 236" fill="none" stroke="#5A6B84" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#arr-slate)"/>
+  <path d="M 540 152 L 540 176 L 220 176" fill="none" stroke="#5A6B84" stroke-width="1.6" stroke-dasharray="5,3"/>
+  <path d="M 860 152 L 860 176 L 540 176" fill="none" stroke="#5A6B84" stroke-width="1.6" stroke-dasharray="5,3"/>
+  <text x="380" y="170" text-anchor="middle" font-size="10.5" class="muted">参与调度排队（就绪 / 让出 / 阻塞）</text>
+
+  <!-- ISR -> Scheduler (corridor y=214, drops at x=276, strictly right of x=150) -->
+  <path d="M 901 238 L 901 214 L 276 214 L 276 236" fill="none" stroke="#5B9A4D" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#arr-green)"/>
+  <text x="588" y="207" text-anchor="middle" font-size="11" class="label-green">事件到达唤醒高优任务 → 触发重调度</text>
+
+  <!-- Scheduler <-> Sync & IPC -->
+  <path d="M 334 282 L 416 282" fill="none" stroke="#7B5FB5" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#arr-purple)"/>
+  <text x="376" y="274" text-anchor="middle" font-size="10.5" class="muted">阻塞挂等待</text>
+  <path d="M 418 332 L 336 332" fill="none" stroke="#E07B39" stroke-width="1.6" marker-end="url(#arr-orange)"/>
+  <text x="376" y="324" text-anchor="middle" font-size="10.5" class="muted">唤醒回就绪</text>
+
+  <!-- ISR -> Sync & IPC -->
+  <path d="M 770 304 L 688 304" fill="none" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <text x="728" y="295" text-anchor="middle" font-size="10.5" class="label-green">ISR 登记</text>
+  <text x="728" y="320" text-anchor="middle" font-size="10.5" class="muted">递交事件</text>
+
+  <!-- Scheduler -> CPU -->
+  <path d="M 191 370 L 191 420" fill="none" stroke="#7B5FB5" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+  <text x="204" y="400" font-size="11" class="label-purple">喊号换人（上下文切换）</text>
+
+  <!-- CPU -> ISR -->
+  <path d="M 901 422 L 901 372" fill="none" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <text x="888" y="400" text-anchor="end" font-size="11" class="label-green">硬件中断随时打断当前任务</text>
+
+  <!-- Footer Summary -->
+  <rect x="24" y="498" width="1032" height="46" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="517" text-anchor="middle" font-size="12" class="label-blue">全景结论：FreeRTOS、OSEK/AUTOSAR OS、RT-Thread、VxWorks 的内核核心均围绕这三大件展开</text>
+  <text x="540" y="535" text-anchor="middle" font-size="11" class="muted">区别仅在配置形态（运行时动态创建 vs OSEK 编译期静态配置）与周边生态组件厚度</text>
+</svg>

@@ -1,1 +1,110 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="770px" preserveAspectRatio="none" style="width:481px;height:770px;background:#FFFFFF;" version="1.1" viewBox="0 0 481 770" width="481px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="455" x="6" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="419" x="24" y="42.0459">&#22495;&#38598;&#20013;&#26550;&#26500;&#37324;&#30340; SoC &#19982; MCU&#65306;&#20998;&#23618;&#20849;&#23384;&#65292;&#19981;&#26159;&#26367;&#20195;</text><!--cluster ???? / ???SoC?--><g id="cluster_&#20013;&#22830;&#35745;&#31639; / &#22495;&#25511;&#65288;SoC&#65289;"><path d="M28,76.7568 L234,76.7568 A10.5,10.5 0 0 1 241,83.7568 L248,122.5137 L467,122.5137 A7,7 0 0 1 474,129.5137 L474,407.6968 A7,7 0 0 1 467,414.6968 L28,414.6968 A7,7 0 0 1 21,407.6968 L21,83.7568 A7,7 0 0 1 28,76.7568 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.4;"/><line style="stroke:#AAB8CC;stroke-width:1.4;" x1="21" x2="248" y1="122.5137" y2="122.5137"/><text fill="#4A5A72" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="198" x="33" y="105.8027">&#20013;&#22830;&#35745;&#31639; / &#22495;&#25511;&#65288;SoC&#65289;</text></g><!--cluster ????MCU??????--><g id="cluster_&#23454;&#26102;&#22495;&#65288;MCU&#65292;&#20320;&#30340;&#20027;&#22330;&#65289;"><path d="M13,495.6968 L246,495.6968 A10.5,10.5 0 0 1 253,502.6968 L260,541.4537 L256,541.4537 A7,7 0 0 1 263,548.4537 L263,650.1668 A7,7 0 0 1 256,657.1668 L13,657.1668 A7,7 0 0 1 6,650.1668 L6,502.6968 A7,7 0 0 1 13,495.6968 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.4;"/><line style="stroke:#AAB8CC;stroke-width:1.4;" x1="6" x2="260" y1="541.4537" y2="541.4537"/><text fill="#4A5A72" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="225" x="18" y="524.7427">&#23454;&#26102;&#22495;&#65288;MCU&#65292;&#20320;&#30340;&#20027;&#22330;&#65289;</text></g><!--entity COCKPIT--><g id="elem_COCKPIT"><rect fill="#F0EBFA" height="87.4731" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="176" x="37" y="134.7568"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="55" x="55" y="166.5122">&#24231;&#33329; SoC</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="127" x="55" y="183.6699">8155 / 8295 / R-Car</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="140" x="55" y="200.8276">Linux / Android / QNX</text></g><!--entity AD--><g id="elem_AD"><rect fill="#F0EBFA" height="87.4731" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="170" x="288" y="134.7568"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="55" x="306" y="166.5122">&#26234;&#39550; SoC</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="115" x="306" y="183.6699">TDA4 / Orin / &#24449;&#31243;</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="134" x="306" y="200.8276">Linux / QNX + &#23454;&#26102;&#26680;</text></g><!--entity GW--><g id="elem_GW"><rect fill="#FDF0E3" height="87.4731" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="127" x="70.5" y="311.2268"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="64" x="88.5" y="342.9822">&#32593;&#20851; S32G</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="91" x="88.5" y="360.1399">A&#26680; + M7 &#38145;&#27493;</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="83" x="88.5" y="377.2976">&#26381;&#21153;&#21270; + &#23454;&#26102;</text></g><!--entity ECU--><g id="elem_ECU"><rect fill="#EDF3FA" height="87.4731" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="178" x="45" y="553.6968"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="136" x="63" y="585.4522">&#36710;&#36523; / &#24213;&#30424; / &#19977;&#30005; ECU</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="142" x="63" y="602.6099">TC377 / S32K / RH850</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="83" x="63" y="619.7676">AUTOSAR CP</text></g><g id="elem_GMN11"><path d="M13,709.1668 L13,755.4823 A7,7 0 0 0 20,762.4823 L248,762.4823 A7,7 0 0 0 255,755.4823 L255,712.1668 L245,702.1668 L138,702.1668 L134,641.5768 L130,702.1668 L20,702.1668 A7,7 0 0 0 13,709.1668 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><path d="M245,702.1668 L245,708.6668 A3.5,3.5 0 0 0 248.5,712.1668 L255,712.1668 L245,702.1668 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="191" x="27" y="728.9222">SoC &#36234;&#38598;&#20013;&#65292;&#20256;&#24863;&#22120;/&#25191;&#34892;&#22120;&#36793;&#30340;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="205" x="27" y="746.0799">&#23454;&#26102;&#25511;&#21046;&#19982;&#23433;&#20840;&#20210;&#35009;&#36234;&#31163;&#19981;&#24320; MCU</text></g><!--link COCKPIT to GW--><g id="link_COCKPIT_GW"><path d="M112.5288,228.4911 C108.7788,243.2111 107,250.2268 107,250.2268 C107,250.2268 107,283.2268 107,283.2268 C107,283.2268 109.7479,290.4423 115.3779,305.1723 " fill="none" id="COCKPIT-GW" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="114.01,222.6768,107.912,230.4108,112.7756,227.5221,115.6644,232.3858,114.01,222.6768" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="117.52,310.7768,118.0432,300.9419,115.7349,306.1064,110.5704,303.7981,117.52,310.7768" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="92" x="116" y="271.9241">&#20197;&#22826;&#32593; SOME-IP</text></g><!--link AD to GW--><g id="link_AD_GW"><path d="M309.1658,226.1172 C270.1558,254.6272 231,283.2268 231,283.2268 C231,283.2268 218.2571,292.5105 198.0671,307.2405 " fill="none" id="AD-GW" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="314.01,222.5768,304.3835,224.6579,309.9732,225.5271,309.1039,231.1168,314.01,222.5768" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="193.22,310.7768,202.8482,308.7038,197.2593,307.8299,198.1331,302.241,193.22,310.7768" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="130" x="281.96" y="271.9241">&#20197;&#22826;&#32593; SOME-IP / DDS</text></g><!--link GW to ECU--><g id="link_GW_ECU"><path d="M134,404.9568 C134,448.5868 134,503.7668 134,547.4068 " fill="none" id="GW-ECU" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="134,398.9568,130,407.9568,134,403.9568,138,407.9568,134,398.9568" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="134,553.4068,138,544.4068,134,548.4068,130,544.4068,134,553.4068" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="102" x="143" y="452.3941">CAN(FD)/LIN &#38271;&#23614;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="73" x="157.5" y="468.232">+ &#37096;&#20998;&#20197;&#22826;&#32593;</text></g><!--SRC=[TP9RRn9H4CVVzrECF6aQG5i9s3GaPAcLj5mi47tWXSjQDuLTGfV4n9Y8GeLAIKnQIql39Rs06b0q4kJMBxDdTtdYApW76XeJcsooSyxE_EO__vqxl12E9YCS60p6-IE9OdJ764_6edhf9HVZzDiX0uydHkAbA0UaKXcNTkLkKobtb79w_26ldgJ1Ax8WTmlWPFsJmGd9xfBsEv9fasPnCiZBtNsb-5qfNSdzCuQ91yFRmIqETCWWvosjLLDRHs2aOALGdmooo9eCSZfupG0akB0K5BQmhuxqwbgsJJi51Ci3ambBB8kFw6jJpmOJ0M635vAly6WJ8WcHZs3qrFLS1y4TODtikiVXWvMLU38HZt9MwxzevRWt_ZAQeNrssqCiTITuWOeQfTJ6nnis4c41IAki77MKQdTAjzbl1Ql3JoJp2xnBYsi1mOO5MEmqm_WWfJGl0e9oka_sQYJ_USwS0jUU8L1C88C2tzmuDij1ez2bgTDvULX5- -Lkdvps_cUQDhpKUj_e8Br3jLJ4GExcr8FViChwSLPsoMp6EzItJdryOZ7THvr-dzjhsmJMCrM3cIWd54tEn31pC_LwAvMw37B_Wfn_nLd1wtQkwXqUXbfo-sTiPRTx6JecJQ8Dbe6rkUu-jjypRZXSC3wy8Zz60M41nkyRk4np0YE84WSXKPB468WlhalfyccTlTbQKbC6LILT8SSDevAhQxKyHjhe3_eK4Ax_NA5EiXtSLzBAaKn3xl_Kpb98K2_xkAjay9RkyLy0]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="560" viewBox="0 0 1080 560">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1080" height="560" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="540" y="32" text-anchor="middle" font-size="18" class="title">域集中架构里的 SoC 与 MCU：分层共存，不是替代</text>
+  <text x="540" y="52" text-anchor="middle" font-size="12" class="subtitle">SoC 负责大算力服务化计算（软实时/MMU），MCU 负责确定性控制与功能安全仲裁（硬实时/CP）</text>
+
+  <!-- 3. 层1：中央计算 / 域控层 (SoC) -->
+  <rect x="24" y="68" width="1032" height="148" rx="14" fill="#F7F9FC" stroke="#A994D1" stroke-width="1.4"/>
+  <rect x="40" y="78" width="380" height="22" rx="11" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.1"/>
+  <text x="230" y="93" text-anchor="middle" font-size="11.5" class="label-purple">上层：中央计算 / 域控（SoC · 软实时 · 虚拟地址/服务化）</text>
+
+  <!-- 座舱 SoC -->
+  <rect x="40" y="108" width="350" height="96" rx="10" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="40" y="108" width="350" height="26" rx="10" fill="#F0EBFA"/>
+  <rect x="40" y="124" width="350" height="10" fill="#F0EBFA"/>
+  <text x="54" y="126" font-size="12.5" class="label-purple">座舱域 SoC（仪表 + 中控 + HUD 多屏）</text>
+  <text x="54" y="152" font-size="11.5" class="body">代表：高通 8155 / 8295 · R-Car · NXP i.MX 8</text>
+  <text x="54" y="171" font-size="11.5" class="body">算力：Cortex-A 多核 + GPU · 动态内存（MMU）</text>
+  <text x="54" y="190" font-size="11" class="muted">OS：Linux / Android / QNX + Hypervisor 虚拟化</text>
+
+  <!-- 智驾 SoC -->
+  <rect x="430" y="108" width="360" height="96" rx="10" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="430" y="108" width="360" height="26" rx="10" fill="#F0EBFA"/>
+  <rect x="430" y="124" width="360" height="10" fill="#F0EBFA"/>
+  <text x="444" y="126" font-size="12.5" class="label-purple">智驾域 SoC（感知 - 规划 - 控制计算）</text>
+  <text x="444" y="152" font-size="11.5" class="body">代表：TI TDA4 · Orin · 征程 J5/J6 · EyeQ</text>
+  <text x="444" y="171" font-size="11.5" class="body">算力：Cortex-A + NPU/DSP（TDA4 内置 R5F 核）</text>
+  <text x="444" y="190" font-size="11" class="muted">OS：Linux / QNX / AUTOSAR AP（C++ 服务化）</text>
+
+  <!-- 外挂伴飞安全 MCU -->
+  <rect x="838" y="108" width="202" height="96" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" stroke-dasharray="5 3" filter="url(#card-shadow)"/>
+  <text x="939" y="130" text-anchor="middle" font-size="12" class="label-blue">伴飞安全 MCU</text>
+  <text x="939" y="150" text-anchor="middle" font-size="11" class="body">外挂高 ASIL 监控核</text>
+  <text x="939" y="168" text-anchor="middle" font-size="11" class="body">看门狗 · E2E · 制动仲裁</text>
+  <text x="939" y="188" text-anchor="middle" font-size="10.5" class="muted">CP 切入智驾的现实入口</text>
+
+  <!-- 智驾 SoC <-> 伴飞安全 MCU -->
+  <path d="M 792 156 L 836 156" fill="none" stroke="#7A96BC" stroke-width="1.8" marker-start="url(#arr-blue)" marker-end="url(#arr-blue)"/>
+
+  <!-- 4. 层2：中央网关 / 跨界域控 -->
+  <rect x="24" y="254" width="1032" height="92" rx="14" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="46" y="278" font-size="12.5" class="label-orange">中层跨界枢纽：中央网关 / 区域控制芯片（一颗芯片同时装下“隔壁工种”和“CP 主场”）</text>
+  <rect x="46" y="288" width="470" height="44" rx="8" fill="#FFFFFF" stroke="#E5A272" stroke-width="1.2"/>
+  <text x="60" y="307" font-size="12" class="label-orange">A 核侧（服务化与协议路由）：Linux / 中间件</text>
+  <text x="60" y="324" font-size="11" class="muted">处理 SOME-IP 服务发现、DoIP 诊断代理、OTA 分发</text>
+  <rect x="540" y="288" width="500" height="44" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="554" y="307" font-size="12" class="label-blue">实时核侧（硬实时兜底）：S32G(M7 锁步) / DRA829(R5F 锁步)</text>
+  <text x="554" y="324" font-size="11" class="muted">运行 AUTOSAR CP，承接底层报文路由、网络管理与安全监控</text>
+
+  <!-- 层1 -> 层2 正交连线 -->
+  <path d="M 215 206 L 215 252" fill="none" stroke="#7B5FB5" stroke-width="1.8" marker-start="url(#arr-purple)" marker-end="url(#arr-purple)"/>
+  <text x="227" y="234" font-size="11" class="muted">车载以太网 SOME-IP / DoIP</text>
+
+  <path d="M 610 206 L 610 252" fill="none" stroke="#7B5FB5" stroke-width="1.8" marker-start="url(#arr-purple)" marker-end="url(#arr-purple)"/>
+  <text x="622" y="234" font-size="11" class="muted">车载以太网 SOME-IP / DDS</text>
+
+  <!-- 5. 层3：实时执行域 (MCU) -->
+  <rect x="24" y="384" width="1032" height="96" rx="14" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="46" y="407" font-size="12.5" class="label-blue">底层实时执行域：车身 / 底盘 / 三电 / 区域控制器（MCU · 微秒级硬实时 · AUTOSAR CP 你的主场）</text>
+
+  <rect x="46" y="418" width="316" height="48" rx="8" fill="#FFFFFF" stroke="#9DB4D1" stroke-width="1.2"/>
+  <text x="204" y="438" text-anchor="middle" font-size="11.5" class="label-blue">车身与区域控制（Zonal ECU）</text>
+  <text x="204" y="456" text-anchor="middle" font-size="11" class="muted">S32K / RH850 · 传感器采集与执行器驱动</text>
+
+  <rect x="382" y="418" width="316" height="48" rx="8" fill="#FFFFFF" stroke="#9DB4D1" stroke-width="1.2"/>
+  <text x="540" y="438" text-anchor="middle" font-size="11.5" class="label-blue">底盘与动力安全域（高 ASIL）</text>
+  <text x="540" y="456" text-anchor="middle" font-size="11" class="muted">AURIX TC377 / TC397 · 锁步 + SMU 实时控制</text>
+
+  <rect x="718" y="418" width="322" height="48" rx="8" fill="#FFFFFF" stroke="#9DB4D1" stroke-width="1.2"/>
+  <text x="879" y="438" text-anchor="middle" font-size="11.5" class="label-blue">三电与专用实时节点</text>
+  <text x="879" y="456" text-anchor="middle" font-size="11" class="muted">AM263x / C2000 · BMS 与电机闭环控制</text>
+
+  <!-- 层2 -> 层3 正交连线 -->
+  <path d="M 280 348 L 280 382" fill="none" stroke="#E07B39" stroke-width="1.8" marker-start="url(#arr-orange)" marker-end="url(#arr-orange)"/>
+  <text x="292" y="370" font-size="11" class="muted">CAN(FD) / LIN 长尾总线</text>
+
+  <path d="M 760 348 L 760 382" fill="none" stroke="#7A96BC" stroke-width="1.8" marker-start="url(#arr-blue)" marker-end="url(#arr-blue)"/>
+  <text x="772" y="370" font-size="11" class="muted">部分车载以太网（SoA 适配）</text>
+
+  <!-- 6. 底部工程总结栏 -->
+  <rect x="24" y="494" width="1032" height="48" rx="10" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.2"/>
+  <text x="540" y="514" text-anchor="middle" font-size="12.5" class="label-blue">核心结论：SoC 越集中，传感器/执行器边的硬实时控制与功能安全仲裁越离不开 MCU</text>
+  <text x="540" y="532" text-anchor="middle" font-size="11" class="muted">CP 工程师切入域控的最高性价比路径：CP 全栈深度 + 车载以太网（SOME-IP / DoIP）+ 跨核通信（S32G / TDA4 R5F）</text>
+</svg>

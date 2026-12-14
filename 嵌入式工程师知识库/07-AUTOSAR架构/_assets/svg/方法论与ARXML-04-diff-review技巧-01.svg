@@ -1,1 +1,133 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="772px" preserveAspectRatio="none" style="width:527px;height:772px;background:#FFFFFF;" version="1.1" viewBox="0 0 527 772" width="527px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="212" x="156" y="15"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="176" x="174" y="52.0459">&#37197;&#32622; diff review &#27969;&#31243;</text><ellipse cx="262.75" cy="90.7568" fill="#1F3A5F" rx="10" ry="10" style="stroke:#5A6B84;stroke-width:1.0;"/><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="173" x="176.25" y="120.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="137" x="194.25" y="152.5122">&#25343;&#21040;&#20004;&#29256; .arxml / .xdm</text><rect fill="#EDF3FA" height="87.4731" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="272" x="126.75" y="193.9146"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="91" x="144.75" y="225.6699">&#31532;&#19968;&#27493;&#65306;&#35268;&#33539;&#21270;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="236" x="144.75" y="242.8276">&#32479;&#19968;&#26684;&#24335;&#21270;&#65288;&#32553;&#36827; / &#23646;&#24615;&#39034;&#24207; / &#33258;&#38381;&#21512;&#65289;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="104" x="144.75" y="259.9854">&#25110;&#32463;&#24037;&#20855;&#37325;&#26032;&#23548;&#20986;</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="264" x="130.75" y="301.3877"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="103" x="148.75" y="333.1431">&#31532;&#20108;&#27493;&#65306;&#25991;&#26412; diff</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="228" x="148.75" y="350.3008">Beyond Compare / VS Code / git diff</text><rect fill="#EDF3FA" height="87.4731" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="262" x="131.75" y="391.7031"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="104" x="149.75" y="423.4585">&#31532;&#19977;&#27493;&#65306;&#36807;&#28388;&#22122;&#38899;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="226" x="149.75" y="440.6162">&#21482;&#30475; ECUC-CONTAINER-VALUE &#22686;&#21024;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="221" x="149.75" y="457.7739">&#19982; PARAMETER / REFERENCE &#20540;&#21464;&#21270;</text><polygon fill="#FFF2CC" points="180.25,499.1763,345.25,499.1763,357.25,515.7551,345.25,532.334,180.25,532.334,168.25,515.7551,180.25,499.1763" style="stroke:#BF9000;stroke-width:1.6;"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="149" x="188.25" y="520.9316">&#24046;&#24322;&#26159;&#21542;&#31526;&#21512;&#21464;&#26356;&#21333;&#39044;&#26399;?</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="148.25" y="504.6145">&#26159;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="365.25" y="504.6145">&#21542;</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="241" x="11" y="542.334"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="126" x="29" y="574.0894">&#25353; checklist &#36880;&#26465;&#35780;&#23457;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="205" x="29" y="591.2471">&#65288;&#36234;&#30028; / def-ref &#22833;&#37197; / &#24341;&#29992;&#26029;&#38142;&#65289;</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="244" x="272" y="542.334"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="208" x="290" y="574.0894">&#25171;&#22238;&#65306;&#20808;&#35299;&#37322;&#12300;&#35841;&#25913;&#30340;&#12289;&#20026;&#20160;&#20040;&#25913;&#12301;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="78" x="290" y="591.2471">&#20877;&#35848;&#25216;&#26415;&#35780;&#23457;</text><polygon fill="#FFF2CC" points="262.75,622.6494,274.75,634.6494,262.75,646.6494,250.75,634.6494,262.75,622.6494" style="stroke:#BF9000;stroke-width:1.6;"/><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="165" x="180.25" y="666.6494"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="129" x="198.25" y="698.4048">diff &#25253;&#21578;&#38543;&#21464;&#26356;&#21333;&#24402;&#26723;</text><ellipse cx="262.75" cy="750.8071" fill="none" rx="11" ry="11" style="stroke:#5A6B84;stroke-width:1.0;"/><ellipse cx="262.75" cy="750.8071" fill="#1F3A5F" rx="6" ry="6" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="262.75" x2="262.75" y1="100.7568" y2="120.7568"/><polygon fill="#5A6B84" points="258.75,110.7568,262.75,120.7568,266.75,110.7568,262.75,114.7568" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="262.75" x2="262.75" y1="173.9146" y2="193.9146"/><polygon fill="#5A6B84" points="258.75,183.9146,262.75,193.9146,266.75,183.9146,262.75,187.9146" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="262.75" x2="262.75" y1="281.3877" y2="301.3877"/><polygon fill="#5A6B84" points="258.75,291.3877,262.75,301.3877,266.75,291.3877,262.75,295.3877" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="262.75" x2="262.75" y1="371.7031" y2="391.7031"/><polygon fill="#5A6B84" points="258.75,381.7031,262.75,391.7031,266.75,381.7031,262.75,385.7031" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="168.25" x2="131.5" y1="515.7551" y2="515.7551"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="131.5" x2="131.5" y1="515.7551" y2="542.334"/><polygon fill="#5A6B84" points="127.5,532.334,131.5,542.334,135.5,532.334,131.5,536.334" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="357.25" x2="394" y1="515.7551" y2="515.7551"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="394" x2="394" y1="515.7551" y2="542.334"/><polygon fill="#5A6B84" points="390,532.334,394,542.334,398,532.334,394,536.334" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="131.5" x2="131.5" y1="612.6494" y2="634.6494"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="131.5" x2="250.75" y1="634.6494" y2="634.6494"/><polygon fill="#5A6B84" points="240.75,630.6494,250.75,634.6494,240.75,638.6494,244.75,634.6494" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="394" x2="394" y1="612.6494" y2="634.6494"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="394" x2="274.75" y1="634.6494" y2="634.6494"/><polygon fill="#5A6B84" points="284.75,630.6494,274.75,634.6494,284.75,638.6494,280.75,634.6494" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="262.75" x2="262.75" y1="479.1763" y2="499.1763"/><polygon fill="#5A6B84" points="258.75,489.1763,262.75,499.1763,266.75,489.1763,262.75,493.1763" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="262.75" x2="262.75" y1="646.6494" y2="666.6494"/><polygon fill="#5A6B84" points="258.75,656.6494,262.75,666.6494,266.75,656.6494,262.75,660.6494" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="262.75" x2="262.75" y1="719.8071" y2="739.8071"/><polygon fill="#5A6B84" points="258.75,729.8071,262.75,739.8071,266.75,729.8071,262.75,733.8071" style="stroke:#5A6B84;stroke-width:1.0;"/><!--SRC=[FL9DSn914BtlhnXloG6umy52QgsoIj729AUzO1ZCLfQ5Wet6swBWBh08ce0H44B2HwJuIla1WOty6EZPtHD_mG5YgkOmtTFp-htN_O0NzuMZ04Psk-F-IE6m47D4ZaA2JJh08MmxV6NdQSH8l2HWP2MpncqV1VXW44Nn6nw_HUHttBZAC3797vKO9ydCG1qknWqZfIAxFteS4f03sOy38HVZDBhTnLWclUPIBvdjXAbz0At8YSQqjagVww3dQ6AfguR-mvoLwKUuhXAvRTKdCCdHq5GwrjSUvDMbdk94eXQDQGv6JKYEB2LBYaCOwA1CxZfDj4qdKbH8fRlcp8cFyBkm642US2ZYZs8AkVUI1e7LxJKlhOl-4qtT4PqfPDg0RnshzfCJ8TSnAXd4UdOzDizpxuxxYPVrsVRSJtTP11TLKCyvSJ7-X5wuVUvdx0xhey0-zZ7hOxqUMY7ha3kZ6bqC7qHRCEg3_fwS3I3VChejgek-al8lo1QiYmIfr1vk8pe54MtHccq68IVHKcZ_0EyV2dnCGfQS9z_hvY01_JedKj_CFscZeD6M0HoqHN4GGUEQZcnbf5umJgz8iMUT_ANckHWin31ba6zjS5CdKAvIjP1KpVQbfQJdicOEu-JqnYWbvd9yCPuiflBYHgMPkPobHdpCcaELf6LI6MmOK4oH-iSurzj1qatudBPAkNj9SFk5r2zTT5F2aNy0]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="516" viewBox="0 0 1080 516">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 10.5px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1080" height="516" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="540" y="34" text-anchor="middle" font-size="18" class="title">ARXML / XDM 配置 Diff Review 标准流程</text>
+  <text x="540" y="54" text-anchor="middle" font-size="12" class="subtitle">配置即代码：先规范化消除 XML 序列化噪音，再对四种原子变化做基于变更单的结构化评审</text>
+
+  <!-- 3. 主视觉区容器 -->
+  <rect x="24" y="68" width="1032" height="346" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 第一行 L -> R：准备 → 规范化 → Diff → 过滤噪音 -->
+  <g filter="url(#card-shadow)">
+    <rect x="44" y="88" width="194" height="100" rx="10" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="44" y="88" width="194" height="24" rx="8" fill="#EDF3FA"/>
+    <text x="141" y="104" text-anchor="middle" font-size="12" class="label-blue">准备：获取两版配置</text>
+    <text x="141" y="128" text-anchor="middle" font-size="11" class="body">旧基线 vs 新版配置</text>
+    <text x="141" y="147" text-anchor="middle" font-size="10.5" class="mono">.arxml / .xdm</text>
+    <text x="141" y="168" text-anchor="middle" font-size="10.5" class="muted">推荐全量入 Git 追溯</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="284" y="88" width="224" height="100" rx="10" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.5"/>
+    <rect x="284" y="88" width="224" height="24" rx="8" fill="#EAF4E4"/>
+    <text x="396" y="104" text-anchor="middle" font-size="12" class="label-green">① 规范化（消序列化噪音）</text>
+    <text x="396" y="128" text-anchor="middle" font-size="11" class="body">统一缩进 / 属性顺序 / 自闭合</text>
+    <text x="396" y="147" text-anchor="middle" font-size="10.5" class="mono">XML Tools / xmllint --format</text>
+    <text x="396" y="168" text-anchor="middle" font-size="10.5" class="muted">或同工具同版本重导出（不动树）</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="554" y="88" width="206" height="100" rx="10" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="554" y="88" width="206" height="24" rx="8" fill="#EDF3FA"/>
+    <text x="657" y="104" text-anchor="middle" font-size="12" class="label-blue">② 文本 Diff</text>
+    <text x="657" y="128" text-anchor="middle" font-size="11" class="body">Beyond Compare / VS Code</text>
+    <text x="657" y="147" text-anchor="middle" font-size="10.5" class="mono">git diff / git log -p</text>
+    <text x="657" y="168" text-anchor="middle" font-size="10.5" class="muted">快速定位所有变动行段</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="806" y="88" width="230" height="100" rx="10" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.5"/>
+    <rect x="806" y="88" width="230" height="24" rx="8" fill="#F0EBFA"/>
+    <text x="921" y="104" text-anchor="middle" font-size="12" class="label-purple">③ 聚焦 4 类原子变化</text>
+    <text x="921" y="128" text-anchor="middle" font-size="10.5" class="body">1. VALUE 值变更 · 2. 容器增删</text>
+    <text x="921" y="147" text-anchor="middle" font-size="10.5" class="body">3. VALUE-REF 引用（隐蔽）</text>
+    <text x="921" y="168" text-anchor="middle" font-size="10.5" class="label-red">4. DEFINITION-REF（最危险）</text>
+  </g>
+
+  <!-- 第一行正交连线 -->
+  <path d="M 238 138 L 284 138" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <path d="M 508 138 L 554 138" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <path d="M 760 138 L 806 138" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- 向下转折进判定节点 -->
+  <path d="M 921 188 L 921 224" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- 第二行：判定节点（右侧） + 分支评审（左侧） -->
+  <g filter="url(#card-shadow)">
+    <rect x="786" y="224" width="250" height="80" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+    <text x="911" y="250" text-anchor="middle" font-size="12" class="label-yellow">差异是否符合变更单预期？</text>
+    <text x="911" y="272" text-anchor="middle" font-size="11" class="body">对照矩阵表号 / 工单 / 需求条目</text>
+    <text x="911" y="290" text-anchor="middle" font-size="10.5" class="muted">每条改动均须有明确来龙去脉</text>
+  </g>
+
+  <!-- 分支 是 (Green R -> L) -->
+  <path d="M 786 264 L 688 264" fill="none" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <text x="737" y="254" text-anchor="middle" font-size="11" class="label-green">是（符合）</text>
+
+  <g filter="url(#card-shadow)">
+    <rect x="394" y="224" width="294" height="80" rx="10" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.5"/>
+    <rect x="394" y="224" width="294" height="22" rx="8" fill="#EAF4E4"/>
+    <text x="541" y="239" text-anchor="middle" font-size="12" class="label-green">④ 按 Checklist 逐条技术评审</text>
+    <text x="541" y="263" text-anchor="middle" font-size="11" class="body">越界 / def-ref 失配 / VALUE-REF 断链</text>
+    <text x="541" y="281" text-anchor="middle" font-size="10.5" class="muted">tresos / ARTOP 差异报告兜底 + 零 Error 校验</text>
+    <text x="541" y="296" text-anchor="middle" font-size="10" class="muted">关联参数成对核对（CanId/Type · 周期/超时）</text>
+  </g>
+
+  <path d="M 394 264 L 324 264" fill="none" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+
+  <g filter="url(#card-shadow)">
+    <rect x="44" y="224" width="280" height="80" rx="10" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="44" y="224" width="280" height="22" rx="8" fill="#EDF3FA"/>
+    <text x="184" y="239" text-anchor="middle" font-size="12" class="label-blue">⑤ diff 报告随变更单归档</text>
+    <text x="184" y="263" text-anchor="middle" font-size="11" class="body">交付两件套：diff 报告 + 全量校验报告</text>
+    <text x="184" y="281" text-anchor="middle" font-size="10.5" class="muted">同步重新生成 .c / .h 并注明改动层归属</text>
+    <text x="184" y="296" text-anchor="middle" font-size="10" class="muted">（Extension / Variant 层，非 Base 层）</text>
+  </g>
+
+  <!-- 分支 否 (Red 向下左折) -->
+  <path d="M 911 304 L 911 360 L 688 360" fill="none" stroke="#D9534F" stroke-width="1.8" marker-end="url(#arr-red)"/>
+  <text x="798" y="350" text-anchor="middle" font-size="11" class="label-red">否（存在未授权 / 意外改动）</text>
+
+  <g filter="url(#card-shadow)">
+    <rect x="260" y="324" width="428" height="72" rx="10" fill="#FFFFFF" stroke="#D9534F" stroke-width="1.5"/>
+    <rect x="260" y="324" width="428" height="22" rx="8" fill="#FCEAEA"/>
+    <text x="474" y="339" text-anchor="middle" font-size="12" class="label-red">打回整改：先解释「谁改的、为什么改」，再谈技术评审</text>
+    <text x="474" y="362" text-anchor="middle" font-size="11" class="body">用 git log -p 追溯提交者 · 排查是否误改厂商 Base 层</text>
+    <text x="474" y="381" text-anchor="middle" font-size="10.5" class="muted">补齐变更单或回滚多余修改后，重新规范化进入流程</text>
+  </g>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="428" width="1032" height="72" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="451" text-anchor="middle" font-size="12" class="label-blue">评审铁律：VALUE-REF 变更等价于重接线（隐蔽最高）；DEFINITION-REF 异动在版本升级外多为事故苗头</text>
+  <text x="540" y="472" text-anchor="middle" font-size="11" class="body">① 规范化工具须固定且绝不重排元素语义，规范化后做内容级校验；② 跨版本升级 diff 按「批量 vs 个别」分组评审</text>
+  <text x="540" y="490" text-anchor="middle" font-size="10.5" class="muted">③ diff 干净 ≠ 配置正确：diff 只回答「变了什么」，不回答「对不对」，任何新基线均须独立跑通全量校验</text>
+</svg>

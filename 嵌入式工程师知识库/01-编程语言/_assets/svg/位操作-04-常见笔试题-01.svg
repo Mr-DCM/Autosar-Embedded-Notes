@@ -1,1 +1,182 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="571px" preserveAspectRatio="none" style="width:557px;height:571px;background:#FFFFFF;" version="1.1" viewBox="0 0 557 571" width="557px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="198" x="178" y="15"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="162" x="196" y="52.0459">&#20301;&#25805;&#20316;&#31508;&#35797;&#32771;&#28857;&#22320;&#22270;</text><rect fill="#1F3A5F" height="33.1577" rx="6" ry="6" style="stroke:#1F3A5F;stroke-width:1.5;" width="81" x="10" y="303.3877"/><text fill="#FFFFFF" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="65" x="18" y="325.1431">&#20301;&#25805;&#20316;&#31508;&#35797;</text><rect fill="#FDF0E3" height="33.1577" rx="6" ry="6" style="stroke:#E07B39;stroke-width:1.5;" width="81" x="141" y="117.3357"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="65" x="149" y="139.0911">&#35745;&#25968;&#19982;&#21028;&#23450;</text><rect fill="#EAF4E4" height="33.1577" rx="6" ry="6" style="stroke:#5B9A4D;stroke-width:1.5;" width="273" x="272" y="90.7568"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="257" x="280" y="112.5122">&#32479;&#35745; 1 &#30340;&#20010;&#25968; (popcount, Brian Kernighan)</text><path d="M222,133.9146 L232,133.9146 C247,133.9146 247,107.3357 262,107.3357 L272,107.3357 " fill="none" style="stroke:#E07B39;stroke-width:1.6;"/><rect fill="#EAF4E4" height="33.1577" rx="6" ry="6" style="stroke:#5B9A4D;stroke-width:1.5;" width="84" x="272" y="143.9146"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="68" x="280" y="165.6699">&#21028;&#26029; 2 &#30340;&#24130;</text><path d="M222,133.9146 L232,133.9146 C247,133.9146 247,160.4934 262,160.4934 L272,160.4934 " fill="none" style="stroke:#E07B39;stroke-width:1.6;"/><path d="M91,319.9666 L101,319.9666 C116,319.9666 116,133.9146 131,133.9146 L141,133.9146 " fill="none" style="stroke:#1F3A5F;stroke-width:1.6;"/><rect fill="#FDF0E3" height="33.1577" rx="6" ry="6" style="stroke:#E07B39;stroke-width:1.5;" width="68" x="141" y="223.6511"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="52" x="149" y="245.4065">&#20301;&#30340;&#37325;&#25490;</text><rect fill="#EAF4E4" height="33.1577" rx="6" ry="6" style="stroke:#5B9A4D;stroke-width:1.5;" width="81" x="259" y="197.0723"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="65" x="267" y="218.8276">&#20132;&#25442;&#30456;&#37051;&#20301;</text><path d="M209,240.23 L219,240.23 C234,240.23 234,213.6511 249,213.6511 L259,213.6511 " fill="none" style="stroke:#E07B39;stroke-width:1.6;"/><rect fill="#EAF4E4" height="33.1577" rx="6" ry="6" style="stroke:#5B9A4D;stroke-width:1.5;" width="137" x="259" y="250.23"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="121" x="267" y="271.9854">&#20301;&#21453;&#36716; (reverse bits)</text><path d="M209,240.23 L219,240.23 C234,240.23 234,266.8088 249,266.8088 L259,266.8088 " fill="none" style="stroke:#E07B39;stroke-width:1.6;"/><path d="M91,319.9666 L101,319.9666 C116,319.9666 116,240.23 131,240.23 L141,240.23 " fill="none" style="stroke:#1F3A5F;stroke-width:1.6;"/><rect fill="#FDF0E3" height="33.1577" rx="6" ry="6" style="stroke:#E07B39;stroke-width:1.5;" width="55" x="141" y="329.9666"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="39" x="149" y="351.7219">&#23383;&#33410;&#24207;</text><rect fill="#EAF4E4" height="33.1577" rx="6" ry="6" style="stroke:#5B9A4D;stroke-width:1.5;" width="136" x="246" y="303.3877"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="120" x="254" y="325.1431">16/32 &#20301;&#23383;&#33410;&#24207;&#32763;&#36716;</text><path d="M196,346.5454 L206,346.5454 C221,346.5454 221,319.9666 236,319.9666 L246,319.9666 " fill="none" style="stroke:#E07B39;stroke-width:1.6;"/><rect fill="#EAF4E4" height="33.1577" rx="6" ry="6" style="stroke:#5B9A4D;stroke-width:1.5;" width="77" x="246" y="356.5454"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="61" x="254" y="378.3008">&#22823;&#31471;&#8596;&#23567;&#31471;</text><path d="M196,346.5454 L206,346.5454 C221,346.5454 221,373.1243 236,373.1243 L246,373.1243 " fill="none" style="stroke:#E07B39;stroke-width:1.6;"/><path d="M91,319.9666 L101,319.9666 C116,319.9666 116,346.5454 131,346.5454 L141,346.5454 " fill="none" style="stroke:#1F3A5F;stroke-width:1.6;"/><rect fill="#FDF0E3" height="33.1577" rx="6" ry="6" style="stroke:#E07B39;stroke-width:1.5;" width="68" x="141" y="436.282"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="52" x="149" y="458.0374">&#20301;&#27573;&#19982;&#23439;</text><rect fill="#EAF4E4" height="33.1577" rx="6" ry="6" style="stroke:#5B9A4D;stroke-width:1.5;" width="97" x="259" y="409.7031"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="81" x="267" y="431.4585">&#32622;&#20301;&#31532; n &#20301;&#23439;</text><path d="M209,452.8608 L219,452.8608 C234,452.8608 234,426.282 249,426.282 L259,426.282 " fill="none" style="stroke:#E07B39;stroke-width:1.6;"/><rect fill="#EAF4E4" height="33.1577" rx="6" ry="6" style="stroke:#5B9A4D;stroke-width:1.5;" width="94" x="259" y="462.8608"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="78" x="267" y="484.6162">&#25552;&#21462;&#36830;&#32493;&#20301;&#27573;</text><path d="M209,452.8608 L219,452.8608 C234,452.8608 234,479.4397 249,479.4397 L259,479.4397 " fill="none" style="stroke:#E07B39;stroke-width:1.6;"/><path d="M91,319.9666 L101,319.9666 C116,319.9666 116,452.8608 131,452.8608 L141,452.8608 " fill="none" style="stroke:#1F3A5F;stroke-width:1.6;"/><rect fill="#FDF0E3" height="33.1577" rx="6" ry="6" style="stroke:#E07B39;stroke-width:1.5;" width="55" x="141" y="516.0186"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="39" x="149" y="537.7739">&#25216;&#24039;&#22411;</text><rect fill="#EAF4E4" height="33.1577" rx="6" ry="6" style="stroke:#5B9A4D;stroke-width:1.5;" width="194" x="246" y="516.0186"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="178" x="254" y="537.7739">&#19981;&#29992;&#20020;&#26102;&#21464;&#37327;&#20132;&#25442; (XOR swap)</text><path d="M196,532.5974 L206,532.5974 C221,532.5974 221,532.5974 236,532.5974 L246,532.5974 " fill="none" style="stroke:#E07B39;stroke-width:1.6;"/><path d="M91,319.9666 L101,319.9666 C116,319.9666 116,532.5974 131,532.5974 L141,532.5974 " fill="none" style="stroke:#1F3A5F;stroke-width:1.6;"/><!--SRC=[xLXRJnj757xVNp5DNmmgOE_5s5PKiMll5gMGHe54xUDuFTWZrZlRsJ6KH4WHhPegbUEgpQLAebIj8gLgWUIX5n94yrygreP_qHbxxNhDBg4eJViG119ppfplExSvExipFeEKrR5RgKDFUWkxjjEe830vEJNuPOGu_fJNg3iJh8RgQ6AvF8dvIcAOEGZixpNRtpJtznvqDcyTFBbzSEtJpiQpuC7JuFuVqlYeLXeV1mVRtxTlFztVkHbyyIZOliT5uw2p-nqNWmpetFjiV-SdhWSfZtWsQRZi7M1G35tmFg8khjQWEzOruTRjErj05YR1ims1pCduul1wittpw-wU_UUFsiqVElTt3ZTskR8dssi6hUR1tYP8KRI2g8z06JDVW89Ww-x1ZOtWUQkxCvETKkJk_hwuysAN6_Re7ptk_Fpapyzl1KzR_9-GlhtzgmXikmVGsTiMBcrk0hSB4uhRhQ-2rfs35myxkriz6s7Tld4j-FrnyF3BdfSxpSwj7_TtVcdV_IreVNjulTMB1QG-_E0Yy5UXDoRD85wri7BIJAIG_Z9sFKXX7PIXlLobF8-L8d481MzRtP-X7HMq11iEiuZBpiCw0cVciKs9JvOO-0ZE8dmcVky2le90HXbI-ZLO8QlOhO8bwFXeIEDW5x4r3m6FE6jYCQJh-cOJwY8ACkgGmeELYW3B3SbSKa4-yi2qDem0tMKXrB9I3VFczHcYY0W-IJhhipK7lIjHGXYuAW5W9EG3W6CIq5Fs8-wjGdEbf9hPB9VDyR12cQPdZPmQoXPhs5vsaU-3pAJOjp38KbfQ3y_GrIXcnb9qpOgmvleh4Gue4wV21HV236K44gIKh7QHJkf9N1H_CyeSq-F9WbMKaBXfAsyLetowRkIAnHW-DSgdwfe-BSV5TB77q6-7TOaYcq6t6cPfH1qVM2GlDgbxn4LkGldDagLOUZIAQJsVDOfHZsLBDRBcoJnObrp2NaNMj8Gg7V4X4h6FFcuWrqOb3AlYV0W_-4bXsCOU3FDmN2RYSn6VZH5Vv87vQ4tM-L-PV994FaXBV6BYcoU-pGIJWvUGq8LqGv1vLLUCNAon71fNy0eV8pJHLSkIYqTSDQnyEfqUTJMdPpD3qaYd2oe1xFspdBoa80FKMGIF2UAKnOu9WlSRWopIR5t1lzbcwh5jrdqI9j4FPck4VY0LzlonUcfhFeTjnlk7hGqdf2_xRt8I6G_z5eTraXpcALiygI3TuSCmSL_JwJzP0_Hs4ky46zUby68rN5Hn5tdzirIB53GNnb6e88_LKkcnKpPknA71ZIXXQ8LacKGogsIbJMMKp4nF6qf-bCnGD3LZlfHCJYGpTKirrL4opSZhQccKJB6obgA59Lqj-s_AUQ9ofaqZ9df3imnjb4mp53EVJNvMJ9QT1debDp6ELQK8kGbW_Qw8wucZ7S7127-DIBpgzXiwhfsFDZD7ynhKSvBG-lcCo-RHN7AqDUGuuUK-ULR7JUgZSvgZKLH9W2gQkZdYM2clAQeLXT8piYKR7EhiLFXwzUPJmF_eKy05Xz_oBytF0H6IUEhogsrQLYULb4Kni52PXmFIIa5D5z8QA2ui0g4UarBlNPXRaO5F6jH6_8hWCuhB3V7S7fFEmHK8Bl8Iu3eg0B5ABSwFWGMpBmIcku8fSUlyJKiwTtc-jmdC4hRW4TRTd5Kd3Cp00gBSCN1vNYhrlYPmKvk8-LS0bnQjYPmqnqzYWxzt5i2LcbGKXQTh1L0y_nS0]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="560" viewBox="0 0 1100 560">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 10.5px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1100" height="560" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="550" y="34" text-anchor="middle" font-size="18" class="title">位操作高频笔试 8 大考点地图</text>
+  <text x="550" y="54" text-anchor="middle" font-size="12" class="subtitle">涵盖 5 大题型与 CAN / UDS / DTC 汽车工程变体 · 明确“笔试能过 vs 量产红线”</text>
+
+  <!-- 3. 主视觉外框 -->
+  <rect x="24" y="70" width="1052" height="412" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 顶部总节点 -->
+  <g filter="url(#card-shadow)">
+    <rect x="330" y="86" width="440" height="48" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+    <text x="550" y="107" text-anchor="middle" font-size="13" font-weight="700" fill="#1F3A5F">嵌入式位操作高频笔试全景（8 题 · 5 大分类）</text>
+    <text x="550" y="124" text-anchor="middle" font-size="11" class="muted">统一前提：参数用无符号整型 uint32，移位用 1UL，宏参数全加括号</text>
+  </g>
+
+  <!-- 分流汇流总线（严格端点相接，零内部交叉） -->
+  <line x1="550" y1="134" x2="550" y2="158" stroke="#5A6B84" stroke-width="1.6"/>
+  <line x1="138" y1="158" x2="344" y2="158" stroke="#5A6B84" stroke-width="1.6"/>
+  <line x1="344" y1="158" x2="550" y2="158" stroke="#5A6B84" stroke-width="1.6"/>
+  <line x1="550" y1="158" x2="756" y2="158" stroke="#5A6B84" stroke-width="1.6"/>
+  <line x1="756" y1="158" x2="962" y2="158" stroke="#5A6B84" stroke-width="1.6"/>
+
+  <line x1="138" y1="158" x2="138" y2="181" stroke="#7A96BC" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <line x1="344" y1="158" x2="344" y2="181" stroke="#5B9A4D" stroke-width="1.6" marker-end="url(#arr-green)"/>
+  <line x1="550" y1="158" x2="550" y2="181" stroke="#E07B39" stroke-width="1.6" marker-end="url(#arr-orange)"/>
+  <line x1="756" y1="158" x2="756" y2="181" stroke="#7B5FB5" stroke-width="1.6" marker-end="url(#arr-purple)"/>
+  <line x1="962" y1="158" x2="962" y2="181" stroke="#D9534F" stroke-width="1.6" marker-end="url(#arr-red)"/>
+
+  <!-- 列 1: 计数与判定 -->
+  <g filter="url(#card-shadow)">
+    <rect x="42" y="184" width="192" height="282" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="42" y="184" width="192" height="28" rx="10" fill="#DCE8F5"/>
+    <text x="138" y="203" text-anchor="middle" font-size="12" class="label-blue">1. 计数与判定</text>
+
+    <rect x="52" y="222" width="172" height="114" rx="8" fill="#FFFFFF" stroke="#9DB4D1" stroke-width="1.2"/>
+    <text x="62" y="241" font-size="11.5" font-weight="700" fill="#2F4B6E">题1 统计 1 的个数</text>
+    <text x="62" y="258" font-size="10.5" class="body">Brian Kernighan 法：</text>
+    <text x="62" y="275" font-size="10.5" class="mono">x &amp;= (x - 1u); cnt++;</text>
+    <text x="62" y="294" font-size="10.5" class="muted">每次消最低位 1</text>
+    <text x="62" y="310" font-size="10.5" class="muted">复杂度 O(1 的个数)</text>
+    <text x="62" y="326" font-size="10" fill="#2F4B6E">车用：统计 DTC 故障数</text>
+
+    <rect x="52" y="346" width="172" height="108" rx="8" fill="#FFFFFF" stroke="#9DB4D1" stroke-width="1.2"/>
+    <text x="62" y="365" font-size="11.5" font-weight="700" fill="#2F4B6E">题2 判断 2 的幂</text>
+    <text x="62" y="384" font-size="10.5" class="mono">x!=0 &amp;&amp; !(x &amp; (x-1))</text>
+    <text x="62" y="403" font-size="10.5" class="body">陷阱：<tspan font-weight="700" fill="#A12F2B">必须先排除 0</tspan></text>
+    <text x="62" y="421" font-size="10.5" class="muted">仅含 1 个置位 bit</text>
+    <text x="62" y="438" font-size="10" fill="#2F4B6E">车用：CAN 滤波器对齐</text>
+  </g>
+
+  <!-- 列 2: 位的重排 -->
+  <g filter="url(#card-shadow)">
+    <rect x="248" y="184" width="192" height="282" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+    <rect x="248" y="184" width="192" height="28" rx="10" fill="#DAECCF"/>
+    <text x="344" y="203" text-anchor="middle" font-size="12" class="label-green">2. 位的重排（分治）</text>
+
+    <rect x="258" y="222" width="172" height="114" rx="8" fill="#FFFFFF" stroke="#8EBE82" stroke-width="1.2"/>
+    <text x="268" y="241" font-size="11.5" font-weight="700" fill="#3F6F35">题3 交换相邻位</text>
+    <text x="268" y="259" font-size="10.5" class="mono">(x &amp; 0xAAAAAAAAu)&gt;&gt;1</text>
+    <text x="268" y="275" font-size="10.5" class="mono">|(x &amp; 0x55555555u)&lt;&lt;1</text>
+    <text x="268" y="294" font-size="10.5" class="body">奇偶位拆出移位再合并</text>
+    <text x="268" y="311" font-size="10.5" class="muted">分治重排的基础子步</text>
+    <text x="268" y="327" font-size="10" fill="#3F6F35">车用：串行 LSB/MSB 转换</text>
+
+    <rect x="258" y="346" width="172" height="108" rx="8" fill="#FFFFFF" stroke="#8EBE82" stroke-width="1.2"/>
+    <text x="268" y="365" font-size="11.5" font-weight="700" fill="#3F6F35">题7 位反转 (reverse)</text>
+    <text x="268" y="384" font-size="10.5" class="mono">0xF0/0F → 0xCC/33 → AA/55</text>
+    <text x="268" y="403" font-size="10.5" class="body">4→2→1 逐级分治交换</text>
+    <text x="268" y="421" font-size="10.5" class="muted">严禁跳步或顺序写反</text>
+    <text x="268" y="438" font-size="10" fill="#3F6F35">车用：CRC-15 / LIN 反射</text>
+  </g>
+
+  <!-- 列 3: 字节序 -->
+  <g filter="url(#card-shadow)">
+    <rect x="454" y="184" width="192" height="282" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+    <rect x="454" y="184" width="192" height="28" rx="10" fill="#F9DFC7"/>
+    <text x="550" y="203" text-anchor="middle" font-size="12" class="label-orange">3. 字节序翻转</text>
+
+    <rect x="464" y="222" width="172" height="114" rx="8" fill="#FFFFFF" stroke="#E5A272" stroke-width="1.2"/>
+    <text x="474" y="241" font-size="11.5" font-weight="700" fill="#B3541E">题4 16/32 位翻转</text>
+    <text x="474" y="259" font-size="10.5" class="mono">((v &amp; 0xFFu) &lt;&lt; 24)</text>
+    <text x="474" y="275" font-size="10.5" class="mono">| ((v &amp; 0xFF00u) &lt;&lt; 8) ...</text>
+    <text x="474" y="294" font-size="10.5" class="body">务必用 0xFF 先截再移</text>
+    <text x="474" y="311" font-size="10.5" class="muted">避免高位挤出脏数据</text>
+    <text x="474" y="327" font-size="10" fill="#B3541E">不用 memcpy 跨平台更稳</text>
+
+    <rect x="464" y="346" width="172" height="108" rx="8" fill="#FFFFFF" stroke="#E5A272" stroke-width="1.2"/>
+    <text x="474" y="365" font-size="11.5" font-weight="700" fill="#B3541E">大端 ↔ 小端转换</text>
+    <text x="474" y="384" font-size="10.5" class="body">总线序：CAN 大端传输</text>
+    <text x="474" y="402" font-size="10.5" class="body">主机序：Cortex-M 小端</text>
+    <text x="474" y="420" font-size="10.5" class="muted">UDS 22/2E DID、31 长度</text>
+    <text x="474" y="438" font-size="10" fill="#B3541E">与 DTC 三字节拼装</text>
+  </g>
+
+  <!-- 列 4: 位段与安全宏 -->
+  <g filter="url(#card-shadow)">
+    <rect x="660" y="184" width="192" height="282" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+    <rect x="660" y="184" width="192" height="28" rx="10" fill="#E3DAF7"/>
+    <text x="756" y="203" text-anchor="middle" font-size="12" class="label-purple">4. 位段与安全宏</text>
+
+    <rect x="670" y="222" width="172" height="114" rx="8" fill="#FFFFFF" stroke="#A994D1" stroke-width="1.2"/>
+    <text x="680" y="241" font-size="11.5" font-weight="700" fill="#5B3E96">题6 置位/清零第 n 位</text>
+    <text x="680" y="259" font-size="10.5" class="mono">#define BIT(n) (1UL&lt;&lt;(n))</text>
+    <text x="680" y="275" font-size="10.5" class="mono">SET_BIT(r,n) ((r)|=BIT(n))</text>
+    <text x="680" y="294" font-size="10.5" class="body">1UL 防有符号 1&lt;&lt;31 UB</text>
+    <text x="680" y="311" font-size="10.5" class="muted">全参数加括号防优先级坑</text>
+    <text x="680" y="327" font-size="10" fill="#5B3E96">车用：置 IDE/RTR/IE 位</text>
+
+    <rect x="670" y="346" width="172" height="108" rx="8" fill="#FFFFFF" stroke="#A994D1" stroke-width="1.2"/>
+    <text x="680" y="365" font-size="11.5" font-weight="700" fill="#5B3E96">题8 提取连续位段</text>
+    <text x="680" y="384" font-size="10.5" class="mono">((x)&gt;&gt;(n))&amp;((1UL&lt;&lt;(w))-1UL)</text>
+    <text x="680" y="403" font-size="10.5" class="body">先右移 n 再用 w 位掩码</text>
+    <text x="680" y="421" font-size="10.5" class="muted">缺一不可（防脏位/混值）</text>
+    <text x="680" y="438" font-size="10" fill="#5B3E96">车用：提取 TC377 CAN ID</text>
+  </g>
+
+  <!-- 列 5: 技巧型与量产红线 -->
+  <g filter="url(#card-shadow)">
+    <rect x="866" y="184" width="192" height="282" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.5"/>
+    <rect x="866" y="184" width="192" height="28" rx="10" fill="#F8D7D7"/>
+    <text x="962" y="203" text-anchor="middle" font-size="12" class="label-red">5. 技巧型（量产警示）</text>
+
+    <rect x="876" y="222" width="172" height="114" rx="8" fill="#FFFFFF" stroke="#E29A97" stroke-width="1.2"/>
+    <text x="886" y="241" font-size="11.5" font-weight="700" fill="#A12F2B">题5 不用临时变量交换</text>
+    <text x="886" y="259" font-size="10.5" class="mono">if (a != b) {</text>
+    <text x="886" y="274" font-size="10.5" class="mono"> *a^=*b; *b^=*a; *a^=*b;</text>
+    <text x="886" y="289" font-size="10.5" class="mono">}</text>
+    <text x="886" y="308" font-size="10.5" class="body">利用 a^b^b = a 自反性</text>
+    <text x="886" y="326" font-size="10" fill="#A12F2B">必判 a!=b，否则直接清零</text>
+
+    <rect x="876" y="346" width="172" height="108" rx="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
+    <text x="886" y="365" font-size="11.5" font-weight="700" fill="#8A6100">笔试能过 · 量产要改</text>
+    <text x="886" y="384" font-size="10.5" class="body">• XOR swap 可读性差且</text>
+    <text x="886" y="400" font-size="10.5" class="body">  妨碍编译器别名分析</text>
+    <text x="886" y="418" font-size="10.5" class="body">• 现代编译器用 tmp 更快</text>
+    <text x="886" y="438" font-size="10" fill="#8A6100">MISRA 评审必打回炫技代码</text>
+  </g>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="496" width="1052" height="48" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="550" y="516" text-anchor="middle" font-size="12" class="label-blue">笔试答题模板：先声明 uint32 无符号防右移 UB → 给出核心位运算式 → 主动点明边界条件（0值 / 同地址 / 字节序）</text>
+  <text x="550" y="534" text-anchor="middle" font-size="11" class="muted">加分亮点：结合 CAN ID[28:0] 提取（FIELD_GET）、DTC 状态字节计数、UDS 大端转 Cortex-M 小端等汽车工程场景</text>
+</svg>

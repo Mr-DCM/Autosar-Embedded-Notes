@@ -1,1 +1,111 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="710px" preserveAspectRatio="none" style="width:580px;height:710px;background:#FFFFFF;" version="1.1" viewBox="0 0 580 710" width="580px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="562" x="5" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="526" x="23" y="42.0459">LDF &#21452;&#26680;&#24515;&#65306;&#24103;&#23450;&#20041;&#65288;&#20869;&#23481;&#65289;+ &#35843;&#24230;&#34920;&#65288;&#26102;&#38388;&#65289;&#20849;&#21516;&#20915;&#23450;&#24635;&#32447;&#34892;&#20026;</text><!--cluster LDF ???--><g id="cluster_LDF &#25968;&#25454;&#24211;"><path d="M75.06,76.7568 L176.06,76.7568 A10.5,10.5 0 0 1 183.06,83.7568 L190.06,122.5137 L333.06,122.5137 A7,7 0 0 1 340.06,129.5137 L340.06,390.5468 A7,7 0 0 1 333.06,397.5468 L75.06,397.5468 A7,7 0 0 1 68.06,390.5468 L68.06,83.7568 A7,7 0 0 1 75.06,76.7568 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.4;"/><line style="stroke:#AAB8CC;stroke-width:1.4;" x1="68.06" x2="190.06" y1="122.5137" y2="122.5137"/><text fill="#4A5A72" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="93" x="80.06" y="105.8027">LDF &#25968;&#25454;&#24211;</text></g><!--entity CONTENT--><g id="elem_CONTENT"><rect fill="#EAF4E4" height="87.4731" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="234" x="89.06" y="134.7568"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="119" x="107.06" y="166.5122">&#33410;&#28857; / &#20449;&#21495; / &#24103;&#23450;&#20041;</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="198" x="107.06" y="183.6699">(LIN_protocol / speed / Nodes /</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="105" x="107.06" y="200.8276">Signals / Frames)</text></g><!--entity SCHED--><g id="elem_SCHED"><rect fill="#FDF0E3" height="70.3154" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="241" x="83.56" y="311.2268"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="149" x="101.56" y="342.9822">&#35843;&#24230;&#34920; (Schedule_tables)</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="205" x="101.56" y="360.1399">&#25353;&#24207;&#25191;&#34892;&#30340;&#34920;&#39033; + &#27599;&#39033;&#24310;&#26102; (delay)</text></g><!--entity MASTER--><g id="elem_MASTER"><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="135" x="154.56" y="474.5468"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="91" x="172.56" y="506.3022">LIN &#20027;&#33410;&#28857;&#36719;&#20214;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="99" x="172.56" y="523.4599">(&#20309;&#26102;&#21457;&#21738;&#24103;&#24103;&#22836;)</text></g><!--entity SLAVE--><g id="elem_SLAVE"><rect fill="#F0EBFA" height="70.3154" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="196" x="233.06" y="633.8568"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="91" x="251.06" y="665.6122">LIN &#20174;&#33410;&#28857;&#37197;&#32622;</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="160" x="251.06" y="682.7699">(&#21738;&#20010; ID &#24212;&#31572;&#12289;&#24590;&#20040;&#25490;&#20449;&#21495;)</text></g><!--link CONTENT to SCHED--><g id="link_CONTENT_SCHED"><path d="M205.54,222.6468 C205.21,250.1068 204.8626,279.1873 204.5526,304.8073 " fill="none" id="CONTENT-to-SCHED" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="204.48,310.8068,208.5886,301.8559,204.5405,305.8072,200.5892,301.7591,204.48,310.8068" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="90" x="214.18" y="271.9241">&#34920;&#39033;&#24341;&#29992;&#24103;&#21517;/ID</text></g><!--link SCHED to MASTER--><g id="link_SCHED_MASTER"><path d="M207.92,381.9968 C210.96,409.2168 214.506,440.9837 217.536,468.1937 " fill="none" id="SCHED-to-MASTER" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="218.2,474.1568,221.1794,464.7694,217.6466,469.1876,213.2285,465.6548,218.2,474.1568" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="72" x="223.67" y="435.2441">&#39537;&#21160;&#26102;&#24207;&#25511;&#21046;</text></g><!--link CONTENT to SLAVE--><g id="link_CONTENT_SLAVE"><path d="M282.37,222.6768 C308.4,237.4068 331.06,250.2268 331.06,250.2268 C331.06,250.2268 362.06,311.2268 362.06,311.2268 C362.06,311.2268 395.06,572.8568 395.06,572.8568 C395.06,572.8568 395.06,605.8568 395.06,605.8568 C395.06,605.8568 385.5347,615.1172 370.7347,629.4872 " fill="none" id="CONTENT-to-SLAVE" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="366.43,633.6668,375.6735,630.2672,370.0173,630.1838,370.1006,624.5276,366.43,633.6668" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="120" x="387.94" y="435.2441">&#23450;&#20041;&#24103;&#26684;&#24335;&#19982;&#20449;&#21495;&#20301;&#22270;</text></g><!--link MASTER to SLAVE--><g id="link_MASTER_SLAVE"><path d="M220.4,545.0568 C219.71,559.4268 219.06,572.8568 219.06,572.8568 C219.06,572.8568 219.06,605.8568 219.06,605.8568 C219.06,605.8568 237.814,616.2649 263.594,630.5749 " fill="none" id="MASTER-to-SLAVE" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="268.84,633.4868,262.9123,625.6216,264.4683,631.0602,259.0297,632.6162,268.84,633.4868" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="144" x="228.06" y="594.5541">&#25353;&#35843;&#24230;&#34920;&#36718;&#35810;&#39537;&#21160;&#20840;&#32593;&#36890;&#20449;</text></g><!--SRC=[NP7VQzfG5CVVyrUS-UGewhiKeLJB1ETWofw44lLYfTSanFWmni2risXHqwvAmRtKCQOhJ5jMN8p9_6EMcyGd_uMTBBPqXGltt1_dyptVSvwLXGAj5Gc4mv67fOWYhKQaMeM6b0DI8Q73VBYC9qufAvH0Ahu7J6tRLnfR7g-D0TD6R3AmvgsrqMGd3JQPhutM5hWtnqp_vWx7U6rVpbQNTtZD6hVihCrEVcA6NLyu-j8TjYrDvpY9Bnpo9G813s_tR-pEXEaN0NZ70SYaeF122RK3xkcHSpI725ZB8LD_OV0WdnE2gMHwNv95HIo859-g4Y55tDDYaLGXaXCovPB0KmnXJ-OhfFey07mLTb-biubq5hQtIp8XGYpsHFBU20GpXGDIh56oh_1vYkavmMwtcAxQhH7wS0OVyTTgE8SjiASg1cmnG-iGB1BAl_N5Chil4d6K4cN44zHwpt6FnD01MDh2j-cQKsinGr-MsKSEKy_PnRNd5zVNEv_tSYUJJRn6O9xMFDnJrgBhirQDZcDEa8K8Ixk6P1oOtdD-zFxKFzZrhZLlsjrFVbCtXQPstYIGAzLaYNfaxhvFeL1iOoCAlc5cz9tUs2lhh1D9nZd_rVktAIyAg- -tx7JikS1sTKUiEVkVzqyj2lueaMHV6SnGBQthrsIP7VRvDxV1FSx02JnCo3KdxlIBByKQOySyNzK72FWB]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="500" viewBox="0 0 1080 500">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1080" height="500" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="540" y="34" text-anchor="middle" class="title" font-size="18">LDF 双核心：帧定义（内容）+ 调度表（时间）共同决定总线行为</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle" font-size="12">LIN_description_file：主从时间触发总线无自由仲裁，LDF 须同时规定“发什么”与“几点几分由主节点点名发”</text>
+
+  <!-- Left Container: LDF Database Dual Core -->
+  <rect x="24" y="70" width="468" height="346" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="82" width="240" height="24" rx="12" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
+  <text x="160" y="98" text-anchor="middle" class="label-yellow" font-size="11.5">① LDF 数据库双核心（时间 + 内容）</text>
+
+  <!-- Top-Left Card: Schedule Tables (Orange) -->
+  <g filter="url(#card-shadow)">
+    <rect x="42" y="118" width="432" height="122" rx="12" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.6"/>
+  </g>
+  <rect x="42" y="118" width="432" height="32" rx="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+  <text x="258" y="139" text-anchor="middle" class="label-orange" font-size="12.5">时间核心：调度表 Schedule_tables（LDF 灵魂）</text>
+  <text x="58" y="170" class="body" font-size="11">• 按序执行的帧表项 + 槽宽 delay（如 20 ms）</text>
+  <text x="58" y="190" class="body" font-size="11">• 多表切换：NormalPolling ↔ Diag (0x3C/0x3D) ↔ Sleep</text>
+  <text x="58" y="210" class="body" font-size="11">• 槽宽约束：delay ≥ 帧传输时间 + 抖动/重试余量（建议 ×1.3~1.4）</text>
+  <text x="58" y="229" class="muted" font-size="10.5">帧实际周期 = 该帧在调度表内的出现间隔 × 循环时间</text>
+
+  <!-- Vertical Arrow UP: CONTENT -> SCHED (zero-crossing rectangle layout!) -->
+  <line x1="258" y1="274" x2="258" y2="246" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <text x="270" y="264" text-anchor="start" class="label-green" font-size="11">表项引用帧名 / ID</text>
+
+  <!-- Bottom-Left Card: Content Definition (Green) -->
+  <g filter="url(#card-shadow)">
+    <rect x="42" y="278" width="432" height="124" rx="12" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.6"/>
+  </g>
+  <rect x="42" y="278" width="432" height="32" rx="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="258" y="299" text-anchor="middle" class="label-green" font-size="12.5">内容核心：节点 / 信号 / 帧定义</text>
+  <text x="58" y="330" class="body" font-size="11">• LIN_protocol / LIN_speed：协议版本与波特率（如 19.2 kbps）</text>
+  <text x="58" y="350" class="body" font-size="11">• Nodes：1 个 Master（时基/抖动）+ 多个 Slaves 列表</text>
+  <text x="58" y="370" class="body" font-size="11">• Signals / Frames：帧 ID（0~59）、发布者、字节数与信号 offset</text>
+  <text x="58" y="390" class="body" font-size="11">• Node_attributes：从节点诊断地址 NAD 与主从时间容差</text>
+
+  <!-- Horizontal Arrows: LDF -> Master / Slave (zero crossings!) -->
+  <line x1="478" y1="179" x2="612" y2="179" stroke="#E07B39" stroke-width="2.0" marker-end="url(#arr-orange)"/>
+  <text x="545" y="168" text-anchor="middle" class="label-orange" font-size="11">驱动时序控制</text>
+
+  <line x1="478" y1="340" x2="612" y2="340" stroke="#5B9A4D" stroke-width="2.0" marker-end="url(#arr-green)"/>
+  <text x="545" y="329" text-anchor="middle" class="label-green" font-size="11">定义帧格式/位图</text>
+
+  <!-- Right Container: LIN Bus Execution -->
+  <rect x="600" y="70" width="456" height="346" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="616" y="82" width="240" height="24" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="736" y="98" text-anchor="middle" class="label-blue" font-size="11.5">② LIN 总线主从协同执行</text>
+
+  <!-- Top-Right Card: Master Software (Blue) -->
+  <g filter="url(#card-shadow)">
+    <rect x="618" y="118" width="420" height="122" rx="12" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.6"/>
+  </g>
+  <rect x="618" y="118" width="420" height="32" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+  <text x="828" y="139" text-anchor="middle" class="label-blue" font-size="12.5">LIN 主节点软件（Master / LinIf 调度器）</text>
+  <text x="634" y="170" class="body" font-size="11">• 按调度表状态机准点发帧头（Break + Sync + PID）</text>
+  <text x="634" y="190" class="body" font-size="11">• 控制正常表 / 诊断表 / 睡眠表之间状态迁移</text>
+  <text x="634" y="210" class="body" font-size="11">• 严防多帧诊断（LinTp）中途误切回正常表导致腰斩</text>
+  <text x="634" y="229" class="muted" font-size="10.5">工具链：EB tresos / DaVinci 从 LDF 生成 LinIf 调度表容器</text>
+
+  <!-- Vertical Arrow DOWN: Master -> Slave -->
+  <line x1="828" y1="240" x2="828" y2="272" stroke="#7A96BC" stroke-width="2.0" marker-end="url(#arr-blue)"/>
+  <text x="840" y="261" text-anchor="start" class="label-blue" font-size="11">按调度表轮询帧头驱动通信</text>
+
+  <!-- Bottom-Right Card: Slave Config (Purple) -->
+  <g filter="url(#card-shadow)">
+    <rect x="618" y="278" width="420" height="124" rx="12" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.6"/>
+  </g>
+  <rect x="618" y="278" width="420" height="32" rx="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+  <text x="828" y="299" text-anchor="middle" class="label-purple" font-size="12.5">LIN 从节点配置（Slave / NCF）</text>
+  <text x="634" y="330" class="body" font-size="11">• 无总线发送主动权，仅在收到匹配 PID 帧头后应答</text>
+  <text x="634" y="350" class="body" font-size="11">• 依据 Frames 定义解包或填充响应字节与校验和</text>
+  <text x="634" y="370" class="body" font-size="11">• 响应耗时须落入主节点槽宽与 Node_attributes 容差内</text>
+  <text x="634" y="390" class="muted" font-size="10.5">仿真：CANoe.LIN 载入同一份 LDF 直接仿真主从全网逻辑</text>
+
+  <!-- Bottom Engineering Takeaway Bar -->
+  <rect x="24" y="430" width="1032" height="54" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="452" text-anchor="middle" class="label-blue" font-size="11.5">DBC vs LDF 本质分野：CAN 靠仲裁竞争，DBC 只描述“内容”；LIN 由主节点轮询，LDF 必须用调度表定义“时间”</text>
+  <text x="540" y="471" text-anchor="middle" class="body" font-size="11">最经典踩坑：帧已定义但漏进 Schedule_tables → 信号“存在但永不上总线”；主从 LDF 版本须同源受控</text>
+</svg>

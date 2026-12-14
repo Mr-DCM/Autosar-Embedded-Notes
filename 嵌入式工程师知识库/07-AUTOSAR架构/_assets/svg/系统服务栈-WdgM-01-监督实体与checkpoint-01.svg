@@ -1,1 +1,144 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="527px" preserveAspectRatio="none" style="width:1181px;height:527px;background:#FFFFFF;" version="1.1" viewBox="0 0 1181 527" width="1181px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="281" x="443" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="245" x="461" y="42.0459">WdgM &#20998;&#23618;&#65306;&#25171;&#21345;-&#21028;&#23450;-&#21890;&#29399;</text><!--cluster ?????--><g id="cluster_&#34987;&#30417;&#30563;&#23545;&#35937;"><rect fill="#EDF3FA" height="370" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="258" x="7" y="77.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="90" x="18" y="106.8027">&#34987;&#30417;&#30563;&#23545;&#35937;</text></g><!--cluster BSW ???--><g id="cluster_BSW &#26381;&#21153;&#23618;"><rect fill="#EDF3FA" height="172" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="221" x="430" y="176.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="101" x="441" y="205.8027">BSW &#26381;&#21153;&#23618;</text></g><!--cluster MCAL / ???--><g id="cluster_MCAL / &#25277;&#35937;&#23618;"><rect fill="#EDF3FA" height="154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="169" x="818" y="185.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="128" x="829" y="214.8027">MCAL / &#25277;&#35937;&#23618;</text></g><!--entity S1--><g id="elem_S1"><rect fill="#EAF4E4" height="80.3154" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="205" x="33.5" y="135.5968"/><rect fill="#EAF4E4" height="10" style="stroke:#5B9A4D;stroke-width:1.6;" width="15" x="218.5" y="140.5968"/><rect fill="#EAF4E4" height="2" style="stroke:#5B9A4D;stroke-width:1.6;" width="4" x="216.5" y="142.5968"/><rect fill="#EAF4E4" height="2" style="stroke:#5B9A4D;stroke-width:1.6;" width="4" x="216.5" y="146.5968"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="103" x="56.5" y="177.3522">SE1&#65306;Task_10ms</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="149" x="56.5" y="194.5099">CP: INIT &#8594; RUN &#8594; END</text></g><!--entity S2--><g id="elem_S2"><rect fill="#EAF4E4" height="80.3154" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="177" x="47.5" y="243.5968"/><rect fill="#EAF4E4" height="10" style="stroke:#5B9A4D;stroke-width:1.6;" width="15" x="204.5" y="248.5968"/><rect fill="#EAF4E4" height="2" style="stroke:#5B9A4D;stroke-width:1.6;" width="4" x="202.5" y="250.5968"/><rect fill="#EAF4E4" height="2" style="stroke:#5B9A4D;stroke-width:1.6;" width="4" x="202.5" y="254.5968"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="89" x="70.5" y="285.3522">SE2&#65306;Task_Init</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="121" x="70.5" y="302.5099">CP: BOOT &#8594; VALID</text></g><!--entity S3--><g id="elem_S3"><rect fill="#EAF4E4" height="80.3154" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="226" x="23" y="351.5968"/><rect fill="#EAF4E4" height="10" style="stroke:#5B9A4D;stroke-width:1.6;" width="15" x="229" y="356.5968"/><rect fill="#EAF4E4" height="2" style="stroke:#5B9A4D;stroke-width:1.6;" width="4" x="227" y="358.5968"/><rect fill="#EAF4E4" height="2" style="stroke:#5B9A4D;stroke-width:1.6;" width="4" x="227" y="362.5968"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="75" x="46" y="393.3522">SE3&#65306;&#20027;&#24490;&#29615;</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="170" x="46" y="410.5099">CP: A &#8594; B &#8594; C&#65288;&#21512;&#27861;&#39034;&#24207;&#65289;</text></g><!--entity WDGM--><g id="elem_WDGM"><rect fill="#EDF3FA" height="97.4731" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="189" x="446" y="235.0168"/><rect fill="#EDF3FA" height="10" style="stroke:#7A96BC;stroke-width:1.6;" width="15" x="615" y="240.0168"/><rect fill="#EDF3FA" height="2" style="stroke:#7A96BC;stroke-width:1.6;" width="4" x="613" y="242.0168"/><rect fill="#EDF3FA" height="2" style="stroke:#7A96BC;stroke-width:1.6;" width="4" x="613" y="246.0168"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="98" x="469" y="276.7722">WdgM &#30417;&#30563;&#24341;&#25806;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="133" x="469" y="293.9299">WdgM_MainFunction</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="52" x="469" y="311.0876">&#21608;&#26399;&#26816;&#26597;</text></g><!--entity WDG--><g id="elem_WDG"><rect fill="#F0EBFA" height="80.3154" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="137" x="834" y="243.5968"/><rect fill="#F0EBFA" height="10" style="stroke:#7B5FB5;stroke-width:1.6;" width="15" x="951" y="248.5968"/><rect fill="#F0EBFA" height="2" style="stroke:#7B5FB5;stroke-width:1.6;" width="4" x="949" y="250.5968"/><rect fill="#F0EBFA" height="2" style="stroke:#7B5FB5;stroke-width:1.6;" width="4" x="949" y="254.5968"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="81" x="857" y="285.3522">WdgIf / Wdg</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="26" x="857" y="302.5099">&#39537;&#21160;</text></g><!--entity HW--><g id="elem_HW"><rect fill="#FDF0E3" height="63.1577" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="116" x="1059" y="252.1768"/><rect fill="#FDF0E3" height="10" style="stroke:#E07B39;stroke-width:1.6;" width="15" x="1155" y="257.1768"/><rect fill="#FDF0E3" height="2" style="stroke:#E07B39;stroke-width:1.6;" width="4" x="1153" y="259.1768"/><rect fill="#FDF0E3" height="2" style="stroke:#E07B39;stroke-width:1.6;" width="4" x="1153" y="263.1768"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="60" x="1082" y="293.9322">&#30828;&#20214; WDT</text></g><!--link S1 to WDGM--><g id="link_S1_WDGM"><path d="M238.96,200.7868 C317.95,220.1768 414,243.7568 414,243.7568 C414,243.7568 421.7926,246.2471 439.9526,252.0271 " fill="none" id="S1-to-WDGM" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="445.67,253.8468,438.3071,247.3056,440.9055,252.3304,435.8808,254.9288,445.67,253.8468" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="115" x="290" y="184.4941">CheckpointReached</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="44" x="325.5" y="200.332">(SE, CP)</text></g><!--link S2 to WDGM--><g id="link_S2_WDGM"><path d="M224.83,283.7568 C290.06,283.7568 372.9,283.7568 439.54,283.7568 " fill="none" id="S2-to-WDGM" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="445.54,283.7568,436.54,279.7568,440.54,283.7568,436.54,287.7568,445.54,283.7568" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="24" x="335.5" y="272.4541">&#25171;&#21345;</text></g><!--link S3 to WDGM--><g id="link_S3_WDGM"><path d="M249.27,364.1968 C326.05,345.3468 414,323.7568 414,323.7568 C414,323.7568 421.7926,321.2666 439.9526,315.4866 " fill="none" id="S3-to-WDGM" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="445.67,313.6668,435.8808,312.5849,440.9055,315.1833,438.3071,320.208,445.67,313.6668" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="24" x="335.5" y="312.4541">&#25171;&#21345;</text></g><!--link WDGM to WDG--><g id="link_WDGM_WDG"><path d="M635.15,283.7568 C697.33,283.7568 771.54,283.7568 827.62,283.7568 " fill="none" id="WDGM-to-WDG" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="833.62,283.7568,824.62,279.7568,828.62,283.7568,824.62,287.7568,833.62,283.7568" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="64" x="702.5" y="256.4541">&#20840;&#20307;&#20581;&#24247; &#8594;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="117" x="676" y="272.292">SetTriggerCondition</text></g><!--link WDG to HW--><g id="link_WDG_HW"><path d="M971.32,283.7568 C999.5,283.7568 1025.85,283.7568 1052.8,283.7568 " fill="none" id="WDG-to-HW" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="1058.8,283.7568,1049.8,279.7568,1053.8,283.7568,1049.8,287.7568,1058.8,283.7568" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="24" x="1012" y="272.4541">&#21890;&#29399;</text></g><rect fill="none" height="43.1577" id="_legend" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="621" x="273" y="464.7568"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="595" x="286" y="491.5122">&#20219;&#19968; SE &#36829;&#35268; &#8594; &#26412;&#22320;&#29366;&#24577; FAILED / EXPIRED&#65307;&#20840;&#23616; EXPIRED / STOPPED &#8594; &#20572;&#27490;&#21890;&#29399; / &#35302;&#21457;&#22833;&#25928;&#21453;&#24212;</text><!--SRC=[PL9TJnD157tVNt7bIHDR15uC8IIbNNGJ2WrRhGarPDiTjfjkPpVRwPCnAKH9gG6iY2PGGig7L4MnCK5iY_uNqzcMf_u5RtUBWYQRdPbpvznpxxbpGwT98wSIyFi7_tpCD8tie9NB63wM8XdYIoVyEfu4WommO2ROkfPYeEesIJBTf48shLDBiPKCK5CbMMB1yDqheAtGT1zaEZC8n5Gj3Bomp6jBtUQMixB1Loi-NZZWdxTy_CrI-yLRmLAIQKKZCD3P-zZUBhLtzld9zqwjCW1F180vMHn2PbJ9fkU7xcIoSHgCZ88qBKNXr_8hc7qmxQxYTEWnA5cGXs1iJBC9eUFZ7dluaYrHdNdiYPaPZ_qmC2NrUSF_yaQGrpfhy1yVscid7Y_WaYRSVx3RBF2N1UVhvaMbpklhtUQAbsZaIgAdVvkRa6FWb5TviO9Mz5jppUcttDnqDjRYj0VDXnMTJkQewtYSybBLAUyw-tbdzz2LY8NkXL4aOUJ8TOrmC305W-0Kpz6-QpBI0kAunkd5-nelLY_pO1ehPrk6bsYkNJbkDKun47Klt8zXtCIPQhquMklpZNlgen1CaMJQCdNAPecIJ14rJc_Aucq8Hcu9QEQLczxG1JJcVz0zzM54-VDgwto3Bnxo-hUUot4g4nR5DwWHEsXILNVVOEzkZuFb8SLxH0RH25KXOJ9cPh3fLgFHEik3B4Bdvqxdw9axCwTypCjVsiLJ9xy8am5fIWoXBUAZY3GhXhhDRPJdjVmbW24vEXE9uAv7vejbvzEU9uUXpj4xlbxY1pLdiy3NLtdzjO05U6Ny1W00]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="510" viewBox="0 0 1080 510">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 11px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1080" height="510" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="540" y="34" text-anchor="middle" font-size="18" class="title">WdgM 分层架构：打卡 → 判定 → 喂狗链路</text>
+  <text x="540" y="54" text-anchor="middle" font-size="12" class="subtitle">从“CPU 活着就喂狗”升级为“程序流（Alive / Deadline / Logical）全对才续命”</text>
+
+  <!-- 3. 主视觉区 -->
+  <rect x="24" y="68" width="1032" height="364" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 4. 分层外框（透明底虚线框，不拦截箭头） -->
+  <!-- 左列：被监督对象 -->
+  <rect x="38" y="84" width="232" height="332" rx="12" fill="none" stroke="#8EBE82" stroke-width="1.3" stroke-dasharray="5,4"/>
+  <rect x="74" y="92" width="160" height="22" rx="11" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.1"/>
+  <text x="154" y="107" text-anchor="middle" font-size="11.5" class="label-green">被监督对象（SE 埋点）</text>
+
+  <!-- 中列：BSW 服务层 -->
+  <rect x="382" y="84" width="234" height="332" rx="12" fill="none" stroke="#9DB4D1" stroke-width="1.3" stroke-dasharray="5,4"/>
+  <rect x="424" y="92" width="150" height="22" rx="11" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.1"/>
+  <text x="499" y="107" text-anchor="middle" font-size="11.5" class="label-blue">BSW 服务层（决策）</text>
+
+  <!-- 右中列：MCAL / 抽象层 -->
+  <rect x="734" y="116" width="176" height="170" rx="12" fill="none" stroke="#A994D1" stroke-width="1.3" stroke-dasharray="5,4"/>
+  <rect x="750" y="124" width="144" height="22" rx="11" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.1"/>
+  <text x="822" y="139" text-anchor="middle" font-size="11.5" class="label-purple">MCAL / 抽象层（执行）</text>
+
+  <!-- 5. 核心节点卡片 -->
+  <g filter="url(#card-shadow)">
+    <!-- SE1 -->
+    <rect x="52" y="130" width="204" height="74" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+    <text x="154" y="152" text-anchor="middle" font-size="12.5" class="label-green">SE1：Task_10ms</text>
+    <text x="154" y="171" text-anchor="middle" font-size="11" class="body">CP：INIT → RUN → END</text>
+    <text x="154" y="189" text-anchor="middle" font-size="10.5" class="muted">Alive 监督（周期内打卡次数）</text>
+
+    <!-- SE2 -->
+    <rect x="52" y="220" width="204" height="74" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+    <text x="154" y="242" text-anchor="middle" font-size="12.5" class="label-green">SE2：Task_Init</text>
+    <text x="154" y="261" text-anchor="middle" font-size="11" class="body">CP：BOOT → VALID</text>
+    <text x="154" y="279" text-anchor="middle" font-size="10.5" class="muted">Deadline 监督（阶段耗时窗）</text>
+
+    <!-- SE3 -->
+    <rect x="52" y="310" width="204" height="74" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+    <text x="154" y="332" text-anchor="middle" font-size="12.5" class="label-green">SE3：主循环 / 模式机</text>
+    <text x="154" y="351" text-anchor="middle" font-size="11" class="body">CP：A → B → C（合法图）</text>
+    <text x="154" y="369" text-anchor="middle" font-size="10.5" class="muted">Logical 监督（控制流顺序）</text>
+
+    <!-- WdgM 监督引擎 -->
+    <rect x="396" y="140" width="206" height="124" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+    <text x="499" y="164" text-anchor="middle" font-size="12.5" class="label-blue">WdgM 监督引擎</text>
+    <text x="499" y="184" text-anchor="middle" font-size="11" class="mono">WdgM_MainFunction()</text>
+    <text x="499" y="205" text-anchor="middle" font-size="11" class="body">周期汇总全部 SE 状态：</text>
+    <text x="499" y="223" text-anchor="middle" font-size="11" class="body">· 全部健康 → 放行续命喂狗</text>
+    <text x="499" y="241" text-anchor="middle" font-size="11" class="body">· 任一违规 → 推进本地/全局态</text>
+
+    <!-- 违规分支卡 -->
+    <rect x="396" y="308" width="206" height="86" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.5"/>
+    <text x="499" y="330" text-anchor="middle" font-size="12" class="label-red">违规收口：失效反应</text>
+    <text x="499" y="350" text-anchor="middle" font-size="11" class="body">Local FAILED/EXPIRED →</text>
+    <text x="499" y="367" text-anchor="middle" font-size="11" class="body">Global STOPPED（停喂/复位）</text>
+    <text x="499" y="384" text-anchor="middle" font-size="10.5" class="muted">同步上报 Dem / 通知 BswM</text>
+
+    <!-- WdgIf / Wdg 驱动 -->
+    <rect x="746" y="156" width="152" height="104" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+    <text x="822" y="180" text-anchor="middle" font-size="12.5" class="label-purple">WdgIf / Wdg 驱动</text>
+    <text x="822" y="201" text-anchor="middle" font-size="11" class="mono">SetTriggerCondition</text>
+    <text x="822" y="221" text-anchor="middle" font-size="11" class="body">底层硬件寄存器操作</text>
+    <text x="822" y="239" text-anchor="middle" font-size="10.5" class="muted">刷新 WDT 剩余触发窗口</text>
+
+    <!-- 硬件 WDT -->
+    <rect x="954" y="156" width="90" height="104" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+    <text x="999" y="188" text-anchor="middle" font-size="12.5" class="label-orange">硬件 WDT</text>
+    <text x="999" y="210" text-anchor="middle" font-size="11" class="body">内部/外部</text>
+    <text x="999" y="228" text-anchor="middle" font-size="11" class="body">看门狗计时</text>
+    <text x="999" y="246" text-anchor="middle" font-size="10.5" class="muted">到期硬件复位</text>
+  </g>
+
+  <!-- 6. 前景连线（正交汇流，零交叉） -->
+  <!-- SE1/2/3 汇流总线 -->
+  <line x1="256" y1="167" x2="286" y2="167" stroke="#5B9A4D" stroke-width="1.6"/>
+  <line x1="256" y1="257" x2="286" y2="257" stroke="#5B9A4D" stroke-width="1.6"/>
+  <line x1="256" y1="347" x2="286" y2="347" stroke="#5B9A4D" stroke-width="1.6"/>
+  <line x1="286" y1="167" x2="286" y2="347" stroke="#5B9A4D" stroke-width="1.8"/>
+  <line x1="286" y1="204" x2="390" y2="204" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <rect x="292" y="160" width="96" height="36" rx="6" fill="#FFFFFF" stroke="#8EBE82" stroke-width="1"/>
+  <text x="340" y="175" text-anchor="middle" font-size="10.5" class="body">Checkpoint</text>
+  <text x="340" y="190" text-anchor="middle" font-size="10.5" class="body">Reached(SE,CP)</text>
+
+  <!-- WdgM -> 违规分支 -->
+  <line x1="499" y1="264" x2="499" y2="302" stroke="#D9534F" stroke-width="1.6" marker-end="url(#arr-red)"/>
+  <rect x="444" y="274" width="110" height="18" rx="6" fill="#FCEAEA" stroke="#D9534F" stroke-width="0.9"/>
+  <text x="499" y="287" text-anchor="middle" font-size="10.5" class="label-red">任一 SE 违规</text>
+
+  <!-- WdgM -> WdgIf/Wdg -->
+  <line x1="602" y1="204" x2="740" y2="204" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <rect x="614" y="160" width="118" height="36" rx="6" fill="#FFFFFF" stroke="#9DB4D1" stroke-width="1"/>
+  <text x="673" y="175" text-anchor="middle" font-size="10.5" class="label-blue">全体健康 →</text>
+  <text x="673" y="190" text-anchor="middle" font-size="10.5" class="mono">SetTriggerCond</text>
+
+  <!-- WdgIf/Wdg -> 硬件 WDT -->
+  <line x1="898" y1="208" x2="948" y2="208" stroke="#7B5FB5" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+  <rect x="905" y="182" width="42" height="18" rx="6" fill="#FFFFFF" stroke="#A994D1" stroke-width="0.9"/>
+  <text x="926" y="195" text-anchor="middle" font-size="10.5" class="body">喂狗</text>
+
+  <!-- 违规分支 -> 硬件 WDT 停喂复位 -->
+  <path d="M 602 351 H 999 V 266" fill="none" stroke="#D9534F" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#arr-red)"/>
+  <rect x="672" y="340" width="236" height="22" rx="6" fill="#FCEAEA" stroke="#D9534F" stroke-width="1"/>
+  <text x="790" y="355" text-anchor="middle" font-size="10.5" class="label-red">停止喂狗 → WDT 超时触发硬件复位兜底</text>
+
+  <!-- 7. 底部工程总结栏 -->
+  <rect x="24" y="446" width="1032" height="46" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="466" text-anchor="middle" font-size="12" class="label-blue">核心分工：WdgM 是决策层（按 Alive/Deadline/Logical 判“活对了”才喂），Wdg 是执行层，硬件 WDT 负责兜底复位</text>
+  <text x="540" y="483" text-anchor="middle" font-size="11" class="muted">埋点准则：checkpoint 必须放在“工作完成点”（如循环末 / 阶段完成点），放任务开头只能证明进入无法防死循环</text>
+</svg>

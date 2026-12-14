@@ -1,1 +1,119 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="700px" preserveAspectRatio="none" style="width:486px;height:700px;background:#FFFFFF;" version="1.1" viewBox="0 0 486 700" width="486px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="468" x="5" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="432" x="23" y="42.0459">&#38745;&#24577;&#20869;&#23384;&#24067;&#23616;&#65288;&#38142;&#25509;&#35270;&#35282;&#65289;&#65306;&#27599;&#19968;&#27573;&#37117;&#26377;&#21517;&#26377;&#22995;&#26377;&#36793;&#30028;</text><!--cluster Flash--><g id="cluster_Flash"><path d="M40.5,76.7568 L94.5,76.7568 A10.5,10.5 0 0 1 101.5,83.7568 L108.5,122.5137 L218.5,122.5137 A7,7 0 0 1 225.5,129.5137 L225.5,449.5468 A7,7 0 0 1 218.5,456.5468 L40.5,456.5468 A7,7 0 0 1 33.5,449.5468 L33.5,83.7568 A7,7 0 0 1 40.5,76.7568 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.4;"/><line style="stroke:#AAB8CC;stroke-width:1.4;" x1="33.5" x2="108.5" y1="122.5137" y2="122.5137"/><text fill="#4A5A72" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="46" x="45.5" y="105.8027">Flash</text></g><!--cluster RAM--><g id="cluster_RAM"><path d="M256.5,85.3368 L310.5,85.3368 A10.5,10.5 0 0 1 317.5,92.3368 L324.5,131.0937 L450.5,131.0937 A7,7 0 0 1 457.5,138.0937 L457.5,685.0168 A7,7 0 0 1 450.5,692.0168 L256.5,692.0168 A7,7 0 0 1 249.5,685.0168 L249.5,92.3368 A7,7 0 0 1 256.5,85.3368 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.4;"/><line style="stroke:#AAB8CC;stroke-width:1.4;" x1="249.5" x2="324.5" y1="131.0937" y2="131.0937"/><text fill="#4A5A72" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="46" x="261.5" y="114.3827">RAM</text></g><!--entity TEXT--><g id="elem_TEXT"><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="151" x="54" y="134.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="70" x="72" y="166.5122">.text &#20195;&#30721;&#27573;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="115" x="72" y="183.6699">(&#25353; MemMap &#20998;&#21306;)</text></g><!--entity RODATA--><g id="elem_RODATA"><rect fill="#EAF4E4" height="53.1577" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="109" x="75" y="261.0668"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="73" x="93" y="292.8222">.rodata &#24120;&#37327;</text></g><!--entity CALIB--><g id="elem_CALIB"><rect fill="#FFF2CC" height="70.3154" rx="7" ry="7" style="stroke:#BF9000;stroke-width:1.6;" width="161" x="49" y="370.2268"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="80" x="67" y="401.9822">&#26631;&#23450;&#27573; CALIB</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="125" x="67" y="419.1399">(&#29420;&#31435;&#27573;&#65292;&#21487;&#21333;&#29420;&#21047;&#20889;)</text></g><!--entity DATA--><g id="elem_DATA"><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="122" x="292.5" y="143.3368"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="86" x="310.5" y="175.0922">.data &#21021;&#20540;&#38750;&#38646;</text></g><!--entity BSS--><g id="elem_BSS"><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="115" x="296" y="261.0668"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="79" x="314" y="292.8222">.bss &#38646;&#21021;&#22987;&#21270;</text></g><!--entity NOINIT--><g id="elem_NOINIT"><rect fill="#FDF0E3" height="70.3154" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="109" x="299" y="370.2268"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="65" x="317" y="401.9822">NOINIT &#27573;</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="73" x="317" y="419.1399">(&#22797;&#20301;&#19981;&#28165;&#38646;)</text></g><!--entity APP--><g id="elem_APP"><rect fill="#F0EBFA" height="70.3154" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="177" x="265" y="496.5468"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="141" x="283" y="528.3022">&#21508; OS-Application &#20998;&#21306;</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="121" x="283" y="545.4599">(MPU &#21508;&#33258;&#21457;&#36890;&#34892;&#35777;)</text></g><!--entity STACK--><g id="elem_STACK"><rect fill="#EAF4E4" height="53.1577" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="128" x="289.5" y="622.8568"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="92" x="307.5" y="654.6122">&#20219;&#21153;&#26632; / &#20013;&#26029;&#26632;</text></g><!--link TEXT to RODATA--><!--link RODATA to CALIB--><!--link DATA to BSS--><!--link BSS to NOINIT--><!--link NOINIT to APP--><!--link APP to STACK--><!--SRC=[TP5TQzDW5CVlyoaUUwKNQRz06MHJeMZNiaOGr8kqUMZ3qYGaALD4I9dhovhOlR3XgfKEbOBQ5I_KQBDzcZnfSjMlu6aIPAGJGaZE-P_VEUT_RWbIHMpm6ANJcN-FBikYbb4QTP7MQxYEwUroMe0_Yj85NSGe69vvHfEqziZaBR5toNTZuNI2uollpMT_tFB7Hmkdkt06thJlsePtyIFOlVJUTyc1jNoFZ-7jN_sUdvWKfN2LRQwAKUg-o6cr57f98QJYYiv9LUYJIklukOxSsSVvg0cSfz9jp-oYFAxdEGMHJekOV-wa4ASXzjvZ5cMpPR61rzOI35NcEPr3nBQ3TZzKRnNkCYm3-ggAiPGiy4PjSZ60TcY3UPXRXwRpthVvrnv45ev9-bDYdK24T7wHrbdKFXG2xmKMHNa7WA-khRR5v5SNYqRg38dX1CCFmRkV8ISUwyOrofg6GBUi6VU8UHeMh9TA_z5l5dAREHP5hf5FbdjfkRRbsNl0Y8QE5Tcih4BD2e0Sl4Q54iqeYYXKE5sGfTXnuEMBZn3a_VONqZyCZ85_RlhJPeHbYaLWAWrL4LUOxcn6zi-zKGTba6jFlDC9V8TL9PRPU73j8c1WU5FwIKtWUImzu-KTYOulHyK7J2J3Ar0tPS0cQcbL8XmvGCL699Am1xNS9H4E1_qB]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="560" viewBox="0 0 1100 560">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 11px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1100" height="560" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="550" y="32" text-anchor="middle" font-size="18" class="title">静态内存布局（链接视角）：每一段都有名有姓有边界</text>
+  <text x="550" y="52" text-anchor="middle" font-size="12" class="subtitle">编译/链接期定死所有段地址与边界（.map 即判决书）· 实现确定性、可审计、碎片免疫与 MPU 硬件护体</text>
+
+  <!-- 3. 主视觉区 -->
+  <rect x="24" y="68" width="1052" height="408" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 列 1: Flash 非易失存储区 -->
+  <rect x="42" y="86" width="302" height="372" rx="12" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.4"/>
+  <rect x="42" y="86" width="302" height="22" rx="10" fill="#DCE7F5"/>
+  <text x="193" y="102" text-anchor="middle" font-size="12.5" class="label-blue">Flash（非易失存储区 · Linker 定址）</text>
+
+  <rect x="58" y="122" width="270" height="96" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="193" y="144" text-anchor="middle" font-size="12" font-weight="700" fill="#2F4B6E">.text 代码段（按 MemMap 分区）</text>
+  <text x="72" y="164" font-size="11.5" class="body">• 指令代码与中断向量表</text>
+  <text x="72" y="182" font-size="11.5" class="body">• 按 &lt;Mod&gt;_MemMap.h 归类到指定区</text>
+  <text x="72" y="200" font-size="11" class="muted">• 多核可绑定 Core0/Core1 专属程序段</text>
+
+  <rect x="58" y="232" width="270" height="84" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="193" y="254" text-anchor="middle" font-size="12" font-weight="700" fill="#3F6F35">.rodata 常量段（只读）</text>
+  <text x="72" y="274" font-size="11.5" class="body">• const 查找表 / 静态配置结构体</text>
+  <text x="72" y="294" font-size="11.5" class="body">• .data 初始值镜像（上电拷入 RAM）</text>
+
+  <rect x="58" y="330" width="270" height="112" rx="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="193" y="352" text-anchor="middle" font-size="12" font-weight="700" fill="#8A6100">CALIB 标定参数独立段</text>
+  <text x="72" y="374" font-size="11.5" class="body">• 独立 MemMap 段 + 独立 Flash 扇区</text>
+  <text x="72" y="394" font-size="11.5" class="body">• 支持 XCP/刷写工具单独更新标定值</text>
+  <text x="72" y="414" font-size="11" class="muted">• 与代码/数据严格隔离，防止误擦除</text>
+
+  <!-- 列 2: RAM 运行期静态布局 -->
+  <rect x="384" y="86" width="332" height="372" rx="12" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.4"/>
+  <rect x="384" y="86" width="332" height="22" rx="10" fill="#D5E9CB"/>
+  <text x="550" y="102" text-anchor="middle" font-size="12.5" class="label-green">RAM（运行期数据与栈 · 编译期分配）</text>
+
+  <rect x="400" y="122" width="300" height="52" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="550" y="142" text-anchor="middle" font-size="12" font-weight="700" fill="#2F4B6E">.data（初值非零）/ .bss（零初始化）</text>
+  <text x="550" y="162" text-anchor="middle" font-size="11.5" class="body">Startup 代码上电完成拷贝与清零初始化</text>
+
+  <rect x="400" y="184" width="300" height="62" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="550" y="204" text-anchor="middle" font-size="12" font-weight="700" fill="#B3541E">NOINIT 段（复位刻意不清零）</text>
+  <text x="550" y="222" text-anchor="middle" font-size="11.5" class="body">存看门狗复位前诊断快照 / 崩溃任务号</text>
+  <text x="550" y="238" text-anchor="middle" font-size="11" class="muted">纪律：写入须带 Magic + 校验和，验过才信</text>
+
+  <rect x="400" y="256" width="300" height="66" rx="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="550" y="276" text-anchor="middle" font-size="12" font-weight="700" fill="#5B3E96">各 OS-Application 分区（MPU 通行证）</text>
+  <text x="550" y="294" text-anchor="middle" font-size="11.5" class="body">核私有 RAM（如 TC377 DSPR）与跨核共享 SRAM</text>
+  <text x="550" y="310" text-anchor="middle" font-size="11" class="muted">每 App 读写区间在链接期定死并交 MPU 监管</text>
+
+  <rect x="400" y="332" width="300" height="58" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="550" y="352" text-anchor="middle" font-size="12" font-weight="700" fill="#3F6F35">任务栈 / 中断栈 + Static 内核对象</text>
+  <text x="550" y="372" text-anchor="middle" font-size="11" class="mono">FreeRTOS ...CreateStatic + Idle/Timer 回调</text>
+
+  <rect x="400" y="398" width="300" height="44" rx="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4" stroke-dasharray="5,3"/>
+  <text x="550" y="417" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8A6100">错峰共享缓冲（union 复用 / 固定池）</text>
+  <text x="550" y="433" text-anchor="middle" font-size="11" class="muted">Init 与 Run 峰值错开复用，须配交接同步点</text>
+
+  <!-- 列 3: 工程落地机制 -->
+  <rect x="756" y="86" width="302" height="372" rx="12" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.4"/>
+  <rect x="756" y="86" width="302" height="22" rx="10" fill="#E0D5F5"/>
+  <text x="907" y="102" text-anchor="middle" font-size="12.5" class="label-purple">静态治理与硬件护体机制</text>
+
+  <rect x="772" y="122" width="270" height="96" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="907" y="144" text-anchor="middle" font-size="12" font-weight="700" fill="#2F4B6E">1. AUTOSAR MemMap 解耦源码</text>
+  <text x="786" y="164" font-size="11" class="mono">#include "&lt;Mod&gt;_MemMap.h"</text>
+  <text x="786" y="182" font-size="11.5" class="body">→ 宏展开 #pragma section</text>
+  <text x="786" y="200" font-size="11.5" class="body">→ 链接脚本定址，同一源码跨核复用</text>
+
+  <rect x="772" y="232" width="270" height="100" rx="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="907" y="254" text-anchor="middle" font-size="12" font-weight="700" fill="#5B3E96">2. 静态边界 → MPU 硬件隔离</text>
+  <text x="786" y="274" font-size="11.5" class="body">• 基址 / 大小 / 权限编译期全部已知</text>
+  <text x="786" y="294" font-size="11.5" class="body">• 任务切换按所属 App 换装 MPU 权限</text>
+  <text x="786" y="314" font-size="11.5" class="body">• 非信任 App 越界 → ProtectionHook</text>
+
+  <rect x="772" y="346" width="270" height="96" rx="8" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="907" y="368" text-anchor="middle" font-size="12" font-weight="700" fill="#A12F2B">3. 动态内存“关进初始化笼子”</text>
+  <text x="786" y="388" font-size="11.5" class="body">• 运行期严禁 malloc/free 防碎片失效</text>
+  <text x="786" y="406" font-size="11.5" class="body">• 链接查 .map 确保无隐藏 malloc 引用</text>
+  <text x="786" y="424" font-size="11" class="muted">• 仅允许初始化阶段用 heap_1 固定池</text>
+
+  <!-- 简洁水平跨列连接箭头（零交叉） -->
+  <!-- Flash (.rodata .data镜像 y=274? Or Flash .data init -> RAM .data y=148) -->
+  <path d="M 328 288 L 364 288 L 364 148 L 400 148" fill="none" stroke="#7A96BC" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <!-- RAM OS-App (y=289) -> MPU 机制 (y=289) -->
+  <line x1="700" y1="289" x2="772" y2="289" stroke="#7B5FB5" stroke-width="1.7" marker-end="url(#arr-purple)"/>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="490" width="1052" height="50" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="550" y="510" text-anchor="middle" font-size="12.5" class="label-blue">静态分配核心收益：确定性（零分配失败）· 可审计（.map 即完整账本）· 碎片免疫 · 支撑 MPU 与 ISO 26262</text>
+  <text x="550" y="528" text-anchor="middle" font-size="11" class="muted">FreeRTOS 需设 configSUPPORT_STATIC_ALLOCATION=1 并提供 Idle/Timer 静态内存回调；多核跨核数据严禁放私有 DSPR</text>
+</svg>

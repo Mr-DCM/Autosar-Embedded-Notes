@@ -1,1 +1,164 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="927px" preserveAspectRatio="none" style="width:690px;height:927px;background:#FFFFFF;" version="1.1" viewBox="0 0 690 927" width="690px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="454" x="116.5" y="15"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="418" x="134.5" y="52.0459">BswM_MainFunction&#65306;&#19968;&#36718; DEFERRED &#35268;&#21017;&#35780;&#20272;</text><ellipse cx="401.375" cy="90.7568" fill="#1F3A5F" rx="10" ry="10" style="stroke:#5A6B84;stroke-width:1.0;"/><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="233" x="284.875" y="120.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="197" x="302.875" y="152.5122">BswM_MainFunction &#34987;&#21608;&#26399;&#35843;&#24230;</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="308" x="247.375" y="193.9146"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="249" x="265.375" y="225.6699">&#35835;&#21462;&#21508; ModeRequestPort &#24050;&#32531;&#23384;&#30340;&#27169;&#24335;&#20540;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="272" x="265.375" y="242.8276">(&#30001;&#21508;&#28304;&#32463; CurrentState / RequestMode &#25512;&#20837;)</text><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="186" x="308.375" y="328.23"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="150" x="326.375" y="359.9854">&#21462;&#19979;&#19968;&#26465; DEFERRED &#35268;&#21017;</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="196" x="303.375" y="401.3877"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="138" x="321.375" y="433.1431">&#35780;&#20272; LogicalExpression</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="160" x="321.375" y="450.3008">(&#24341;&#29992;&#30340;&#21508; ModeCondition)</text><polygon fill="#FFF2CC" points="298.375,491.7031,504.375,491.7031,516.375,516.8608,504.375,542.0186,298.375,542.0186,286.375,516.8608,298.375,491.7031" style="stroke:#BF9000;stroke-width:1.6;"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="84" x="306.375" y="513.4585">&#35302;&#21457;&#26465;&#20214;&#28385;&#36275;?</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="190" x="306.375" y="530.6162">&#22914;&#32467;&#26524;&#21464;&#21270;&#25110; CONDITION &#31574;&#30053;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="266.375" y="505.7202">&#26159;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="524.375" y="505.7202">&#21542;</text><polygon fill="#FFF2CC" points="153.25,552.0186,318.25,552.0186,330.25,568.5974,318.25,585.1763,153.25,585.1763,141.25,568.5974,153.25,552.0186" style="stroke:#BF9000;stroke-width:1.6;"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="149" x="161.25" y="573.7739">&#37197;&#20102;&#23545;&#24212;&#20998;&#25903; ActionList?</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="121.25" y="557.4568">&#26159;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="338.25" y="557.4568">&#21542;</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="218" x="11" y="595.1763"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="91" x="29" y="626.9316">&#25191;&#34892; ActionList</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="182" x="29" y="644.0894">(&#36880;&#26465; Action&#65292;&#21487;&#21547;&#25490;&#20182;&#21306;&#35831;&#27714;)</text><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="205" x="249" y="595.1763"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="169" x="267" y="626.9316">&#26080;&#23545;&#24212; ActionList&#65292;&#36339;&#36807;&#25191;&#34892;</text><polygon fill="#FFF2CC" points="235.75,675.4917,247.75,687.4917,235.75,699.4917,223.75,687.4917,235.75,675.4917" style="stroke:#BF9000;stroke-width:1.6;"/><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="140" x="165.75" y="719.4917"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="104" x="183.75" y="751.2471">&#26356;&#26032;&#35268;&#21017;&#21382;&#21490;&#32467;&#26524;</text><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="166" x="484" y="552.0186"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="130" x="502" y="583.7739">&#26465;&#20214;&#26410;&#28385;&#36275;&#65292;&#20445;&#25345;&#29616;&#29366;</text><polygon fill="#FFF2CC" points="401.375,782.6494,413.375,794.6494,401.375,806.6494,389.375,794.6494,401.375,782.6494" style="stroke:#BF9000;stroke-width:1.6;"/><polygon fill="#FFF2CC" points="401.375,284.23,413.375,296.23,401.375,308.23,389.375,296.23,401.375,284.23" style="stroke:#BF9000;stroke-width:1.6;"/><polygon fill="#FFF2CC" points="344.875,826.6494,457.875,826.6494,469.875,843.2283,457.875,859.8071,344.875,859.8071,332.875,843.2283,344.875,826.6494" style="stroke:#BF9000;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="413.375" y="880.5044">&#21542;</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="97" x="352.875" y="848.4048">&#36824;&#26377;&#26410;&#35780;&#20272;&#35268;&#21017;?</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="477.875" y="832.0876">&#26159;</text><ellipse cx="401.375" cy="905.8071" fill="none" rx="11" ry="11" style="stroke:#5A6B84;stroke-width:1.0;"/><ellipse cx="401.375" cy="905.8071" fill="#1F3A5F" rx="6" ry="6" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="401.375" x2="401.375" y1="100.7568" y2="120.7568"/><polygon fill="#5A6B84" points="397.375,110.7568,401.375,120.7568,405.375,110.7568,401.375,114.7568" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="401.375" x2="401.375" y1="173.9146" y2="193.9146"/><polygon fill="#5A6B84" points="397.375,183.9146,401.375,193.9146,405.375,183.9146,401.375,187.9146" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="401.375" x2="401.375" y1="381.3877" y2="401.3877"/><polygon fill="#5A6B84" points="397.375,391.3877,401.375,401.3877,405.375,391.3877,401.375,395.3877" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="141.25" x2="120" y1="568.5974" y2="568.5974"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="120" x2="120" y1="568.5974" y2="595.1763"/><polygon fill="#5A6B84" points="116,585.1763,120,595.1763,124,585.1763,120,589.1763" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="330.25" x2="351.5" y1="568.5974" y2="568.5974"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="351.5" x2="351.5" y1="568.5974" y2="595.1763"/><polygon fill="#5A6B84" points="347.5,585.1763,351.5,595.1763,355.5,585.1763,351.5,589.1763" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="120" x2="120" y1="665.4917" y2="687.4917"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="120" x2="223.75" y1="687.4917" y2="687.4917"/><polygon fill="#5A6B84" points="213.75,683.4917,223.75,687.4917,213.75,691.4917,217.75,687.4917" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="351.5" x2="351.5" y1="648.334" y2="687.4917"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="351.5" x2="247.75" y1="687.4917" y2="687.4917"/><polygon fill="#5A6B84" points="257.75,683.4917,247.75,687.4917,257.75,691.4917,253.75,687.4917" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="235.75" x2="235.75" y1="699.4917" y2="719.4917"/><polygon fill="#5A6B84" points="231.75,709.4917,235.75,719.4917,239.75,709.4917,235.75,713.4917" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="286.375" x2="235.75" y1="516.8608" y2="516.8608"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="235.75" x2="235.75" y1="516.8608" y2="552.0186"/><polygon fill="#5A6B84" points="231.75,542.0186,235.75,552.0186,239.75,542.0186,235.75,546.0186" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="516.375" x2="567" y1="516.8608" y2="516.8608"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="567" x2="567" y1="516.8608" y2="552.0186"/><polygon fill="#5A6B84" points="563,542.0186,567,552.0186,571,542.0186,567,546.0186" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="235.75" x2="235.75" y1="772.6494" y2="794.6494"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="235.75" x2="389.375" y1="794.6494" y2="794.6494"/><polygon fill="#5A6B84" points="379.375,790.6494,389.375,794.6494,379.375,798.6494,383.375,794.6494" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="567" x2="567" y1="605.1763" y2="794.6494"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="567" x2="413.375" y1="794.6494" y2="794.6494"/><polygon fill="#5A6B84" points="423.375,790.6494,413.375,794.6494,423.375,798.6494,419.375,794.6494" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="401.375" x2="401.375" y1="471.7031" y2="491.7031"/><polygon fill="#5A6B84" points="397.375,481.7031,401.375,491.7031,405.375,481.7031,401.375,485.7031" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="401.375" x2="401.375" y1="308.23" y2="328.23"/><polygon fill="#5A6B84" points="397.375,318.23,401.375,328.23,405.375,318.23,401.375,322.23" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="469.875" x2="664" y1="843.2283" y2="843.2283"/><polygon fill="#5A6B84" points="660,584.2291,664,574.2291,668,584.2291,664,580.2291" style="stroke:#5A6B84;stroke-width:1.6;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="664" x2="664" y1="296.23" y2="843.2283"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="664" x2="413.375" y1="296.23" y2="296.23"/><polygon fill="#5A6B84" points="423.375,292.23,413.375,296.23,423.375,300.23,419.375,296.23" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="401.375" x2="401.375" y1="806.6494" y2="826.6494"/><polygon fill="#5A6B84" points="397.375,816.6494,401.375,826.6494,405.375,816.6494,401.375,820.6494" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="401.375" x2="401.375" y1="264.23" y2="284.23"/><polygon fill="#5A6B84" points="397.375,274.23,401.375,284.23,405.375,274.23,401.375,278.23" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="401.375" x2="401.375" y1="859.8071" y2="894.8071"/><polygon fill="#5A6B84" points="397.375,884.8071,401.375,894.8071,405.375,884.8071,401.375,888.8071" style="stroke:#5A6B84;stroke-width:1.0;"/><!--SRC=[PP91Rn9H58NtyokkErWKzh1eAj2aIMaDkcnY45xjnEaCpZnIbrWfKgKCjNJ4IbLC2iIc3cqDL6OCVsRUczULVy4tFDIcJMOpoJtdVFVSTqzMSqenZo0IYVxxiAOfHhHGt5Jcy0RQH7FFdaHa_YTX6Ii8xXjRwSVfhAmk5jKSbZNrjtlaNPNOh- -GJ2scCfbK4bYlJAeVc5tst85auAoEfTWT7R2lfsI_JzkVsU0L6NVZKepP3Z4jqYX3MikZ37fUH0P-eEaOoEZ2Tm_8MSi_AjD-XxWcARbhQiXldlDnEcxuZWc9eguZ5J_4MOmW2ZDzO0MqtYSx9-6ufAC2oc898CQJlAkt79qUTswZnuC1mG_BsbCvbrLIBmewCWmEpcE9U-Wt-vpbBsj2K_Doi5KuaChh46AzBZ7tkRVd3AdJOSFB-JMLTBTzvu1-QXEpHMeMhLgGM5r9BZrQMbq1_ypo3q_2m5jN8KHRTfXR2RFhdJrlN27sJp9kacg5DcrOc9QuB1ju_ew4mzFT7klKRannwkjI8zXrONQs6Z5jqZYbzNUUOv7QcDaZUhuzNG00AGQ246bq_pk-_o80RfXo4pQwP9FN8cucvLMiIqBpyGUr1g9JKgyGyqAi7mpUIeZDgcf_4srnQszoJ6il_Vh0VpESAgR6ueAmjI7prnXYanPjxtALk9Q8uet8XkW3L0tFKWoi5Vu0]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="510" viewBox="0 0 1100 510">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 10.5px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1100" height="510" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="550" y="34" text-anchor="middle" class="title" font-size="18">BswM_MainFunction：一轮 DEFERRED 规则评估</text>
+  <text x="550" y="54" text-anchor="middle" class="subtitle" font-size="12">在 BswM 任务上下文按周期读取 ModeRequestPort 缓存，逐条评估表达式并触发对应分支 ActionList</text>
+
+  <!-- 3. 左侧入口链 -->
+  <g filter="url(#card-shadow)">
+    <rect x="24" y="130" width="184" height="70" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="25" y="131" width="182" height="24" rx="9" fill="#DCE7F5"/>
+    <text x="116" y="147" text-anchor="middle" class="label-blue" font-size="11.5">① 周期调度入口</text>
+    <text x="116" y="171" text-anchor="middle" class="mono" font-size="10.5">BswM_MainFunction()</text>
+    <text x="116" y="189" text-anchor="middle" class="muted" font-size="10.5">典型周期 10～20ms</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="24" y="236" width="184" height="92" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+    <rect x="25" y="237" width="182" height="24" rx="9" fill="#E4DCF5"/>
+    <text x="116" y="253" text-anchor="middle" class="label-purple" font-size="11.5">② 读取端口缓存</text>
+    <text x="116" y="276" text-anchor="middle" class="body" font-size="11">读取 ModeRequestPort</text>
+    <text x="116" y="294" text-anchor="middle" class="body" font-size="11">已缓存的最新模式值</text>
+    <text x="116" y="314" text-anchor="middle" class="muted" font-size="10">由源经 CurrentState/Request 推入</text>
+  </g>
+
+  <line x1="116" y1="200" x2="116" y2="230" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+
+  <!-- 4. 中央循环评估容器 -->
+  <rect x="240" y="76" width="714" height="354" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="256" y="88" width="230" height="24" rx="12" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="371" y="104" text-anchor="middle" class="label-blue" font-size="11.5">DEFERRED 规则逐条评估循环</text>
+
+  <!-- 步骤 3: 取下一条规则并评估 -->
+  <g filter="url(#card-shadow)">
+    <rect x="258" y="236" width="144" height="92" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="259" y="237" width="142" height="24" rx="9" fill="#DCE7F5"/>
+    <text x="330" y="253" text-anchor="middle" class="label-blue" font-size="11.5">③ 取规则并求值</text>
+    <text x="330" y="277" text-anchor="middle" class="body" font-size="11">取下一条 DEFERRED 规则</text>
+    <text x="330" y="295" text-anchor="middle" class="body" font-size="11">评估 LogicalExpression</text>
+    <text x="330" y="314" text-anchor="middle" class="muted" font-size="10">引用各 ModeCondition</text>
+  </g>
+
+  <!-- 入口进入循环 -->
+  <line x1="208" y1="282" x2="252" y2="282" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- 判断 1: 触发条件满足? -->
+  <g filter="url(#card-shadow)">
+    <rect x="436" y="242" width="128" height="80" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+    <text x="500" y="268" text-anchor="middle" class="label-yellow" font-size="11.5">触发条件满足？</text>
+    <text x="500" y="288" text-anchor="middle" class="body" font-size="10.5">结果变化或</text>
+    <text x="500" y="305" text-anchor="middle" class="mono" font-size="10">CONDITION 策略</text>
+  </g>
+  <line x1="402" y1="282" x2="430" y2="282" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+
+  <!-- 分支 否: 保持现状 (上路) -->
+  <g filter="url(#card-shadow)">
+    <rect x="598" y="132" width="166" height="54" rx="10" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.4"/>
+    <text x="681" y="155" text-anchor="middle" class="label-blue" font-size="11.5">条件未满足，保持现状</text>
+    <text x="681" y="173" text-anchor="middle" class="muted" font-size="10.5">不触发 ActionList</text>
+  </g>
+  <path d="M 500 242 L 500 159 L 592 159" fill="none" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <text x="540" y="151" text-anchor="middle" class="muted" font-size="10.5">否</text>
+
+  <!-- 分支 是: 配了对应分支 ActionList? -->
+  <g filter="url(#card-shadow)">
+    <rect x="602" y="242" width="144" height="80" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+    <text x="674" y="268" text-anchor="middle" class="label-yellow" font-size="11.5">配了对应分支</text>
+    <text x="674" y="286" text-anchor="middle" class="mono" font-size="11">ActionList？</text>
+    <text x="674" y="306" text-anchor="middle" class="muted" font-size="10">True / False 对应分支</text>
+  </g>
+  <line x1="564" y1="282" x2="596" y2="282" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <text x="580" y="274" text-anchor="middle" class="label-green" font-size="10.5">是</text>
+
+  <!-- 子分支 是: 执行 ActionList -->
+  <g filter="url(#card-shadow)">
+    <rect x="784" y="206" width="154" height="66" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+    <text x="861" y="227" text-anchor="middle" class="label-green" font-size="11.5">执行 ActionList</text>
+    <text x="861" y="245" text-anchor="middle" class="body" font-size="10.5">逐条执行 Action</text>
+    <text x="861" y="261" text-anchor="middle" class="muted" font-size="10">可含排他区请求</text>
+  </g>
+  <path d="M 746 264 L 764 264 L 764 239 L 778 239" fill="none" stroke="#5B9A4D" stroke-width="1.6" marker-end="url(#arr-green)"/>
+  <text x="763" y="231" text-anchor="middle" class="label-green" font-size="10.5">是</text>
+
+  <!-- 子分支 否: 跳过执行 -->
+  <g filter="url(#card-shadow)">
+    <rect x="784" y="288" width="154" height="52" rx="10" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.4"/>
+    <text x="861" y="311" text-anchor="middle" class="body" font-size="11">无对应 ActionList</text>
+    <text x="861" y="328" text-anchor="middle" class="muted" font-size="10.5">跳过执行</text>
+  </g>
+  <path d="M 746 300 L 764 300 L 764 314 L 778 314" fill="none" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <text x="763" y="330" text-anchor="middle" class="muted" font-size="10.5">否</text>
+
+  <!-- 更新规则历史结果 -->
+  <g filter="url(#card-shadow)">
+    <rect x="784" y="360" width="154" height="52" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+    <text x="861" y="383" text-anchor="middle" class="label-orange" font-size="11.5">更新规则历史结果</text>
+    <text x="861" y="401" text-anchor="middle" class="muted" font-size="10">供下轮 TRIGGERED 边沿比对</text>
+  </g>
+  <!-- 汇合到更新历史结果：右侧小走廊 -->
+  <path d="M 938 239 L 946 239 L 946 380 L 940 380" fill="none" stroke="#5B9A4D" stroke-width="1.5" marker-end="url(#arr-green)"/>
+  <line x1="861" y1="340" x2="861" y2="354" stroke="#5A6B84" stroke-width="1.5" marker-end="url(#arr-slate)"/>
+
+  <!-- 5. 右侧循环判定与退出 -->
+  <g filter="url(#card-shadow)">
+    <rect x="974" y="218" width="104" height="74" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+    <text x="1026" y="246" text-anchor="middle" class="label-purple" font-size="11.5">还有未评估</text>
+    <text x="1026" y="264" text-anchor="middle" class="label-purple" font-size="11.5">规则？</text>
+    <text x="1026" y="282" text-anchor="middle" class="muted" font-size="10">循环判据</text>
+  </g>
+
+  <!-- 保持现状 → 循环判定 -->
+  <path d="M 764 159 L 992 159 L 992 212" fill="none" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <!-- 更新历史结果 → 循环判定 -->
+  <path d="M 938 394 L 996 394 L 996 298" fill="none" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+
+  <!-- 循环回边 (是) 走底部外廊回到步骤③ -->
+  <path d="M 1026 292 L 1026 420 L 330 420 L 330 334" fill="none" stroke="#7B5FB5" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+  <rect x="642" y="408" width="96" height="22" rx="11" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.1"/>
+  <text x="690" y="423" text-anchor="middle" class="label-purple" font-size="10.5">是：下一条规则</text>
+
+  <!-- 退出 (否) → 结束 -->
+  <g filter="url(#card-shadow)">
+    <rect x="978" y="100" width="96" height="44" rx="22" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+    <text x="1026" y="126" text-anchor="middle" class="label-green" font-size="11.5">本轮结束</text>
+  </g>
+  <path d="M 1034 218 L 1034 150" fill="none" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <text x="1046" y="188" text-anchor="start" class="label-green" font-size="10.5">否</text>
+
+  <!-- 6. 底部工程总结栏 -->
+  <rect x="24" y="446" width="1052" height="46" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="550" y="465" text-anchor="middle" class="label-blue" font-size="11.5">工程要点：DEFERRED 规则在任务上下文按序评估，只触发满足条件的规则动作列表，动作须保持轻量防阻塞周期</text>
+  <text x="550" y="483" text-anchor="middle" class="muted" font-size="10.5">若规则 B 依赖规则 A 置位的内部模式量，需显式排定评估顺序或使用 IMMEDIATE 规则及时接力</text>
+</svg>

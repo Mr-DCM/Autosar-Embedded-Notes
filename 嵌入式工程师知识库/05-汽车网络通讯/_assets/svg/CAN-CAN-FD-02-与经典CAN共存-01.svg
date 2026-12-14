@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="580" viewBox="0 0 1100 580">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 10.5px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1100" height="580" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="550" y="34" text-anchor="middle" class="title" font-size="18">CAN-FD 与经典 CAN 混网冲突机理及三种共存路线</text>
+  <text x="550" y="54" text-anchor="middle" class="subtitle" font-size="12">同总线铁律：Legacy 经典节点收到 FD 帧即发主动错误帧砸场子 · 仅 FD Enabled 与 FD Tolerant 可同网共存</text>
+
+  <!-- Top Panel: Mixed-Bus Collision Mechanism -->
+  <rect x="24" y="70" width="1052" height="196" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="82" width="380" height="24" rx="12" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.2"/>
+  <text x="230" y="98" text-anchor="middle" class="label-red" font-size="11.5">① 同总线冲突机理：为何 Legacy 节点会拖垮 FD 总线</text>
+
+  <!-- CAN-FD Frame Anatomy Bar (top row inside panel) -->
+  <rect x="42" y="116" width="194" height="42" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+  <text x="139" y="134" text-anchor="middle" class="label-blue" font-size="11.5">SOF + 仲裁段（500 kbps）</text>
+  <text x="139" y="150" text-anchor="middle" class="muted" font-size="10">经典 / FD 节点此时位速率一致</text>
+
+  <rect x="242" y="116" width="160" height="42" rx="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="322" y="134" text-anchor="middle" class="label-yellow" font-size="11.5">FDF / EDL = 1（隐性）</text>
+  <text x="322" y="150" text-anchor="middle" class="muted" font-size="10">经典保留位 r0=0 → 当场违例</text>
+
+  <rect x="408" y="116" width="230" height="42" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+  <text x="523" y="134" text-anchor="middle" class="label-orange" font-size="11.5">BRS + 高速数据段（2~5 Mbps）</text>
+  <text x="523" y="150" text-anchor="middle" class="muted" font-size="10">被 500k 主动错误帧拦腰打断</text>
+
+  <!-- Downward collision arrows -->
+  <line x1="322" y1="158" x2="322" y2="188" stroke="#D9534F" stroke-width="1.8" marker-end="url(#arr-red)"/>
+  <line x1="523" y1="188" x2="523" y2="164" stroke="#D9534F" stroke-width="1.8" marker-end="url(#arr-red)"/>
+
+  <!-- Step boxes on bottom row of Top Panel -->
+  <g filter="url(#card-shadow)">
+    <rect x="42" y="192" width="320" height="60" rx="10" fill="#FFFFFF" stroke="#D9534F" stroke-width="1.4"/>
+  </g>
+  <text x="202" y="213" text-anchor="middle" class="label-red" font-size="11.5">1. Legacy 经典控制器硬解高速位流</text>
+  <text x="202" y="231" text-anchor="middle" class="body" font-size="10.5">按标称 500k 采样 → 触发 Stuff / Form / CRC 错误</text>
+  <text x="202" y="246" text-anchor="middle" class="muted" font-size="10">错误根源在控制器硬件状态机，非收发器问题</text>
+
+  <line x1="366" y1="222" x2="404" y2="222" stroke="#D9534F" stroke-width="1.8" marker-end="url(#arr-red)"/>
+
+  <g filter="url(#card-shadow)">
+    <rect x="410" y="192" width="316" height="60" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.5"/>
+  </g>
+  <text x="568" y="213" text-anchor="middle" class="label-red" font-size="11.5">2. 发出主动错误帧（6 个显性位）</text>
+  <text x="568" y="231" text-anchor="middle" class="body" font-size="10.5">以标称速率覆盖 FD 数据段 → FD 发送方被打断重传</text>
+  <text x="568" y="246" text-anchor="middle" class="muted" font-size="10">双方两败俱伤：单颗旧节点拖垮全网吞吐</text>
+
+  <line x1="730" y1="222" x2="768" y2="222" stroke="#D9534F" stroke-width="1.8" marker-end="url(#arr-red)"/>
+
+  <g filter="url(#card-shadow)">
+    <rect x="774" y="192" width="282" height="60" rx="10" fill="#FFFFFF" stroke="#D9534F" stroke-width="1.4"/>
+  </g>
+  <text x="915" y="213" text-anchor="middle" class="label-red" font-size="11.5">3. 错误计数器飙升 → Bus-Off</text>
+  <text x="915" y="231" text-anchor="middle" class="body" font-size="10.5">Error Active → Error Passive → Bus-Off</text>
+  <text x="915" y="246" text-anchor="middle" class="muted" font-size="10">待机非 /FD 收发器还可能被高速跳变“假醒”</text>
+
+  <!-- Right top note box inside Top Panel -->
+  <rect x="658" y="116" width="398" height="42" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="857" y="134" text-anchor="middle" class="label-blue" font-size="11">ISO 16845 三类节点定义</text>
+  <text x="857" y="150" text-anchor="middle" class="body" font-size="10.5">FD Enabled (收发 FD) · FD Tolerant (静默容忍) · Legacy (报错砸场)</text>
+
+  <!-- Bottom Panel: Three Coexistence Strategies -->
+  <rect x="24" y="280" width="1052" height="220" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="292" width="320" height="24" rx="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="200" y="308" text-anchor="middle" class="label-green" font-size="11.5">② 三条工程共存方案（按项目阶段选型）</text>
+
+  <!-- Strategy A: Full FD -->
+  <g filter="url(#card-shadow)">
+    <rect x="42" y="328" width="324" height="156" rx="12" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.5"/>
+  </g>
+  <rect x="42" y="328" width="324" height="32" rx="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+  <text x="204" y="349" text-anchor="middle" class="label-green" font-size="12.5">方案 A：全网 FD 化（新平台首选）</text>
+  <text x="58" y="382" class="body" font-size="11">• 全网 ECU 换用 FD Enabled 控制器（如 M_CAN）</text>
+  <text x="58" y="402" class="body" font-size="11">• 收发器按数据段速率选型（2M 常见 / 5M 严控拓扑）</text>
+  <text x="58" y="422" class="body" font-size="11">• 仲裁段仍沿用 500k 保证无损逐位仲裁</text>
+  <text x="58" y="446" class="label-green" font-size="10.5">典型速率：500k+2M / 1M+5M · 彻底消除混网隐患</text>
+  <text x="58" y="468" class="muted" font-size="10">适用：新架构平台，所有节点具备完整 FD 能力</text>
+
+  <!-- Strategy B: FD Tolerant & FD-passive -->
+  <g filter="url(#card-shadow)">
+    <rect x="388" y="328" width="324" height="156" rx="12" fill="#FFFFFF" stroke="#BF9000" stroke-width="1.5"/>
+  </g>
+  <rect x="388" y="328" width="324" height="32" rx="12" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+  <text x="550" y="349" text-anchor="middle" class="label-yellow" font-size="12.5">方案 B：经典节点容忍化（过渡期）</text>
+  <text x="404" y="382" class="body" font-size="11">• 控制器必须为硬件硅片级 FD Tolerant（非固件）</text>
+  <text x="404" y="402" class="body" font-size="11">• 检测到 FDF=1 时重置解码状态机、不发错误帧</text>
+  <text x="404" y="422" class="body" font-size="11">• PN 收发器须选 /FD 后缀（FD-passive 忽略 FD 帧）</text>
+  <text x="404" y="446" class="label-yellow" font-size="10.5">典型速率：500k+500k（不置 BRS）或 500k+2M 静默</text>
+  <text x="404" y="468" class="muted" font-size="10">注意：FD Tolerant 只做到“不砸场”，无法收发 FD 帧</text>
+
+  <!-- Strategy C: Gateway Isolation -->
+  <g filter="url(#card-shadow)">
+    <rect x="734" y="328" width="324" height="156" rx="12" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.5"/>
+  </g>
+  <rect x="734" y="328" width="324" height="32" rx="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+  <text x="896" y="349" text-anchor="middle" class="label-purple" font-size="12.5">方案 C：网关物理隔离（域架构常态）</text>
+  <text x="750" y="382" class="body" font-size="11">• Legacy 节点留在纯经典网段，与 FD 网段物理隔离</text>
+  <text x="750" y="402" class="body" font-size="11">• 网关按 PduR 语义路由：解包信号并重打包</text>
+  <text x="750" y="422" class="body" font-size="11">• DLC 降档（64B→8B）：需 CanTp 分段或拆多帧</text>
+  <text x="750" y="446" class="label-purple" font-size="10.5">网关瓶颈：长度拆分 + 限流抽样（防 2M 灌爆 500k）</text>
+  <text x="750" y="468" class="muted" font-size="10">附带：NM 唤醒透传策略需由网关按网段管理协调</text>
+
+  <!-- Bottom Engineering Takeaway Bar -->
+  <rect x="24" y="514" width="1052" height="52" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="550" y="535" text-anchor="middle" class="label-blue" font-size="11.5">混网准入三查（缺一不可）：① 查控制器硬件 FD / Tolerant 能力（仅换 FD 收发器无效）→ ② 查收发器速率档（2M / 5M）</text>
+  <text x="550" y="554" text-anchor="middle" class="body" font-size="11">→ ③ 查休眠 PN 收发器是否带 /FD (FD-passive) 防假醒 · Trace 见经典节点错误帧暴增首疑 FDF 撞车</text>
+</svg>

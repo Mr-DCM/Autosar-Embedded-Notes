@@ -1,1 +1,138 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="1136px" preserveAspectRatio="none" style="width:948px;height:1136px;background:#FFFFFF;" version="1.1" viewBox="0 0 948 1136" width="948px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="545" x="197.75" y="10"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="509" x="215.75" y="47.0459">PNC &#35831;&#27714;&#20256;&#25773;&#19982; IPduGroup &#32852;&#21160;&#65288;&#21151;&#33021;&#65306;&#20498;&#36710;&#38647;&#36798; PNC#2&#65289;</text><line style="stroke:#94A3B8;stroke-width:1.2;stroke-dasharray:5.0,5.0;" x1="53" x2="53" y1="141.0723" y2="1066.9385"/><line style="stroke:#94A3B8;stroke-width:1.2;stroke-dasharray:5.0,5.0;" x1="281" x2="281" y1="141.0723" y2="1066.9385"/><line style="stroke:#94A3B8;stroke-width:1.2;stroke-dasharray:5.0,5.0;" x1="545" x2="545" y1="141.0723" y2="1066.9385"/><line style="stroke:#94A3B8;stroke-width:1.2;stroke-dasharray:5.0,5.0;" x1="723" x2="723" y1="141.0723" y2="1066.9385"/><line style="stroke:#94A3B8;stroke-width:1.2;stroke-dasharray:5.0,5.0;" x1="895.5" x2="895.5" y1="141.0723" y2="1066.9385"/><rect fill="#EDF3FA" height="64.3154" rx="6" ry="6" style="stroke:#7A96BC;stroke-width:1.6;" width="96" x="5" y="75.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="66" x="20" y="104.5122">&#35302;&#21457; SW-C</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="33" x="36.5" y="121.6699">(R &#25377;)</text><rect fill="#EDF3FA" height="64.3154" rx="6" ry="6" style="stroke:#7A96BC;stroke-width:1.6;" width="96" x="5" y="1065.9385"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="66" x="20" y="1094.6938">&#35302;&#21457; SW-C</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="33" x="36.5" y="1111.8516">(R &#25377;)</text><rect fill="#EDF3FA" height="64.3154" rx="6" ry="6" style="stroke:#7A96BC;stroke-width:1.6;" width="168" x="197" y="75.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="138" x="212" y="104.5122">ComM/BswM/CanNm</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="77" x="242.5" y="121.6699">(&#20027;&#35831;&#27714; ECU)</text><rect fill="#EDF3FA" height="64.3154" rx="6" ry="6" style="stroke:#7A96BC;stroke-width:1.6;" width="168" x="197" y="1065.9385"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="138" x="212" y="1094.6938">ComM/BswM/CanNm</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="77" x="242.5" y="1111.8516">(&#20027;&#35831;&#27714; ECU)</text><rect fill="#EDF3FA" height="64.3154" rx="6" ry="6" style="stroke:#7A96BC;stroke-width:1.6;" width="168" x="461" y="75.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="138" x="476" y="104.5122">ComM/BswM/CanNm</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="64" x="513" y="121.6699">(&#20202;&#34920; ECU)</text><rect fill="#EDF3FA" height="64.3154" rx="6" ry="6" style="stroke:#7A96BC;stroke-width:1.6;" width="168" x="461" y="1065.9385"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="138" x="476" y="1094.6938">ComM/BswM/CanNm</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="64" x="513" y="1111.8516">(&#20202;&#34920; ECU)</text><rect fill="#EDF3FA" height="64.3154" rx="6" ry="6" style="stroke:#7A96BC;stroke-width:1.6;" width="168" x="639" y="75.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="138" x="654" y="104.5122">ComM/BswM/CanNm</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="77" x="684.5" y="121.6699">(&#34562;&#40483;&#22120; ECU)</text><rect fill="#EDF3FA" height="64.3154" rx="6" ry="6" style="stroke:#7A96BC;stroke-width:1.6;" width="168" x="639" y="1065.9385"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="138" x="654" y="1094.6938">ComM/BswM/CanNm</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="77" x="684.5" y="1111.8516">(&#34562;&#40483;&#22120; ECU)</text><rect fill="#EDF3FA" height="64.3154" rx="6" ry="6" style="stroke:#7A96BC;stroke-width:1.6;" width="81" x="855.5" y="75.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="29" x="881.5" y="104.5122">Com</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="51" x="870.5" y="121.6699">(&#21508; ECU)</text><rect fill="#EDF3FA" height="64.3154" rx="6" ry="6" style="stroke:#7A96BC;stroke-width:1.6;" width="81" x="855.5" y="1065.9385"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="29" x="881.5" y="1094.6938">Com</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="51" x="870.5" y="1111.8516">(&#21508; ECU)</text><polygon fill="#5A6B84" points="269,200.748,279,204.748,269,208.748,273,204.748" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="53" x2="275" y1="204.748" y2="204.748"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="68" y="183.6885">1</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="68" x="95" y="175.7695">&#35831;&#27714; PNC#2</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="161" x="95" y="191.6074">(ComM_RequestComMode)</text><line style="stroke:#5A6B84;stroke-width:1.6;" x1="281" x2="323" y1="266.4238" y2="266.4238"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="323" x2="323" y1="266.4238" y2="279.4238"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="282" x2="323" y1="279.4238" y2="279.4238"/><polygon fill="#5A6B84" points="292,275.4238,282,279.4238,292,283.4238,288,279.4238" style="stroke:#5A6B84;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="296" y="245.3643">2</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="207" x="323" y="237.4453">ComM &#36827; COMM_PNC_REQUESTED</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="181" x="323" y="253.2832">NM &#32622;&#20301; PNC#2=1, CBV.PNI=1</text><polygon fill="#5A6B84" points="884,337.0996,894,341.0996,884,345.0996,888,341.0996" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="281" x2="890" y1="341.0996" y2="341.0996"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="296" y="320.04">3</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="87" x="323" y="312.1211">BswM &#21551;&#38647;&#36798;&#32452;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="147" x="323" y="327.959">(Com_IpduGroupControl)</text><polygon fill="#5A6B84" points="533,382.9375,543,386.9375,533,390.9375,537,386.9375" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="281" x2="539" y1="386.9375" y2="386.9375"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="296" y="373.7969">4</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="118" x="323" y="373.7969">&#24191;&#25773; NM (PNC#2=1)</text><polygon fill="#5A6B84" points="711,428.7754,721,432.7754,711,436.7754,715,432.7754" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="281" x2="717" y1="432.7754" y2="432.7754"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="296" y="419.6348">5</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="128" x="323" y="419.6348">&#21516;&#19968;&#24103;&#24191;&#25773; (PNC#2=1)</text><polygon fill="#5A6B84" points="884,490.4512,894,494.4512,884,498.4512,888,494.4512" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="545" x2="890" y1="494.4512" y2="494.4512"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="560" y="473.3916">6</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="94" x="587" y="465.4727">&#36827; READY_SLEEP</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="87" x="587" y="481.3105">BswM &#21551;&#20202;&#34920;&#32452;</text><polygon fill="#5A6B84" points="884,552.127,894,556.127,884,560.127,888,556.127" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="723" x2="890" y1="556.127" y2="556.127"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="738" y="535.0674">7</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="94" x="765" y="527.1484">&#36827; READY_SLEEP</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="99" x="765" y="542.9863">BswM &#21551;&#34562;&#40483;&#22120;&#32452;</text><path d="M429,576.127 L429,639.127 A7,7 0 0 0 436,646.127 L831,646.127 A7,7 0 0 0 838,639.127 L838,579.127 L828,569.127 L436,569.127 A7,7 0 0 0 429,576.127 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><path d="M828,569.127 L828,575.627 A3.5,3.5 0 0 0 831.5,579.127 L838,579.127 L828,569.127 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="200" x="443" y="595.8823">[SWS_ComM_00930] &#35268;&#33539;&#20851;&#38190;&#65306;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="344" x="443" y="613.04">&#34987;&#21160;&#21442;&#19982;&#33410;&#28857;&#26080;&#20869;&#37096;&#35831;&#27714;&#26102;&#36827; COMM_PNC_READY_SLEEP</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="372" x="443" y="630.1978">&#33258;&#36523;&#25152;&#21457; NM &#25253;&#25991; PNC#2 &#24517;&#39035;&#20445;&#25345; 0&#65288;&#20005;&#31105;&#22238;&#20256;&#32622; 1 &#38450;&#27515;&#38145;&#65289;</text><rect fill="#FFFFFF" height="3" rx="7" ry="7" style="stroke:#FFFFFF;stroke-width:1.0;" width="941.5" x="0" y="681.179"/><line style="stroke:#5A6B84;stroke-width:0.8;" x1="0" x2="941.5" y1="681.179" y2="681.179"/><line style="stroke:#5A6B84;stroke-width:0.8;" x1="0" x2="941.5" y1="684.179" y2="684.179"/><rect fill="#FFFFFF" height="41.1577" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="86" x="427.75" y="661.6001"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="52" x="441.75" y="687.3555">&#21151;&#33021;&#32467;&#26463;</text><polygon fill="#5A6B84" points="269,746.5957,279,750.5957,269,754.5957,273,750.5957" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="53" x2="275" y1="750.5957" y2="750.5957"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="68" y="737.4551">8</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="68" x="95" y="737.4551">&#37322;&#25918; PNC#2</text><line style="stroke:#5A6B84;stroke-width:1.6;" x1="281" x2="323" y1="812.2715" y2="812.2715"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="323" x2="323" y1="812.2715" y2="825.2715"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="282" x2="323" y1="825.2715" y2="825.2715"/><polygon fill="#5A6B84" points="292,821.2715,282,825.2715,292,829.2715,288,825.2715" style="stroke:#5A6B84;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="296" y="791.2119">9</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="186" x="323" y="783.293">&#26412;&#22320;&#26080;&#35831;&#27714;&#65292;TX &#20301;&#22270; PNC#2 &#28165; 0</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="119" x="323" y="799.1309">&#20840;&#32593;&#26080;&#35831;&#27714;&#21518; EIRA=0</text><polygon fill="#5A6B84" points="884,882.9473,894,886.9473,884,890.9473,888,886.9473" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="281" x2="890" y1="886.9473" y2="886.9473"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="14" x="296" y="865.8877">10</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="174" x="330" y="857.9688">&#36827; PREPARE_SLEEP&#8594;NO_COM</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="99" x="330" y="873.8066">BswM &#20572;&#21457;&#19994;&#21153;&#32452;</text><polygon fill="#5A6B84" points="884,928.7852,894,932.7852,884,936.7852,888,932.7852" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="545" x2="890" y1="932.7852" y2="932.7852"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="14" x="560" y="919.6445">11</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="99" x="594" y="919.6445">BswM &#20572;&#21457;&#19994;&#21153;&#32452;</text><polygon fill="#5A6B84" points="884,974.623,894,978.623,884,982.623,888,978.623" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="723" x2="890" y1="978.623" y2="978.623"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="14" x="738" y="965.4824">12</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="99" x="772" y="965.4824">BswM &#20572;&#21457;&#19994;&#21153;&#32452;</text><path d="M199,998.623 L199,1044.623 A7,7 0 0 0 206,1051.623 L797,1051.623 A7,7 0 0 0 804,1044.623 L804,1001.623 L794,991.623 L206,991.623 A7,7 0 0 0 199,998.623 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><path d="M794,991.623 L794,998.123 A3.5,3.5 0 0 0 797.5,1001.623 L804,1001.623 L794,991.623 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="101" x="375" y="1018.3784">&#35813; PNC &#38598;&#32676;&#30561;&#30496;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="244" x="375" y="1035.5361">&#33410;&#28857;&#33509;&#20173;&#26377;&#20854;&#20182;&#27963;&#36291; PNC &#21017;&#32487;&#32493;&#20445;&#25345;&#22312;&#32447;</text><!--SRC=[XLHDJnfH5DtFhtYr6vl8zwfDQABZf24fI0UjRKf3K2SfASnG6DgjWFX1KT4IhO9LsY94g_OhYWx8VsdcpRnPyHVw7WC8kY1XmS0vzvvxpxbpBy3F1cDp730QJTsFA0Z1g2aS2mKDuXikn1dUpXW3-8aI0sAG0suN3T3PXV8h8TSEbCqJkRe67Ewvs9E840i35C_1TALPMuRfVPIiDskxS7uJrG-r_0MwlYRa-zPcRONonqI1ZuLck0X5XVqHCJ0R2Fjv4GoXyY5Stm2UQGFjvOTPe6IA3uQ0FmeyBDsFf8MGqpGM_U0qqNxU5S9ekIhfoW13J-aibzCoa2KTeMAbbs8TH465X5Rz1dVwMBOxB8o4sOKR33tXf2Wy1p0y9iB0e_OYzRLWDEdaOxbtCIugak_27FU08iWkWVmAK2DFQZbzcETZcMTJZ6UI6VVoBYTGwwToVLKlQBUC07hikT7jSjWjdJAOXykGQG3CdkcsgDA2tjpd2BUDf0LUZ0Z1dkvMJ8EN3UmuVW33xGuz01i1P3DoTHvMosraBynwqvuCm3AZuozzdgSCu_Ro7Jsw5rWFHUeDndUD81HU43aWlESYHEr8Mz4hpxJ7rzghsVpGPduDK7a1PP8mzKVBdU9uUddqzHX75gudS99HEg4cBfNj0xYOqf8LtHvb-_pMndkKeAKZT7MihCoJrEB5AEcIihMa6m1W8wKL9RcnfsJYm8olGgwMrCCup7_1juEj0XQWVVwjd4XQBawkmcu7-jseqYTbRn_OxVrnqPRIIgvzHVsvK0e_OE4d5gvBRjOoaoy0JWBCj-50gQQ0sSl3L4MjRtI1CBi660SxQZVt1uGCx6OPzoZBw9F-MznqJVZmdvtbnmjuOhcw2zD5tI_hxNZTGTW687eDj7GCH6UbrZj7oo-grz_LlQ9QEC1hRnc5FfPaQLKfhC3KkInjANybT95ieU7oZYgLLUb4NpuiLDIhndy0]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="640" viewBox="0 0 1100 640">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+      .msg { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 10.5px; font-weight: 600; fill: #1F3A5F; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1100" height="640" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="550" y="34" text-anchor="middle" class="title" font-size="18">PNC 请求传播与 IPduGroup 联动（功能：倒车雷达 PNC#2）</text>
+  <text x="550" y="54" text-anchor="middle" class="subtitle" font-size="12">CanNm 负责位图广播与 PN 过滤 · ComM 管理 PNC 四态 · BswM 按状态控制 Com IPduGroup 启停业务报文</text>
+
+  <!-- Main Sequence Container -->
+  <rect x="24" y="70" width="1052" height="486" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- Participant Lifelines (dashed, rendered behind messages) -->
+  <line x1="118" y1="132" x2="118" y2="550" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="5,4"/>
+  <line x1="320" y1="132" x2="320" y2="550" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="5,4"/>
+  <line x1="537" y1="132" x2="537" y2="550" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="5,4"/>
+  <line x1="750" y1="132" x2="750" y2="550" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="5,4"/>
+  <line x1="965" y1="132" x2="965" y2="550" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="5,4"/>
+
+  <!-- Participant Header Cards -->
+  <g filter="url(#card-shadow)">
+    <rect x="38" y="82" width="160" height="50" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+    <text x="118" y="103" text-anchor="middle" class="label-yellow" font-size="12.5">触发 SW-C</text>
+    <text x="118" y="121" text-anchor="middle" class="muted" font-size="10.5">倒车 R 挡应用请求</text>
+
+    <rect x="220" y="82" width="200" height="50" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+    <text x="320" y="103" text-anchor="middle" class="label-blue" font-size="12.5">主请求 ECU</text>
+    <text x="320" y="121" text-anchor="middle" class="muted" font-size="10.5">ComM / BswM / CanNm</text>
+
+    <rect x="442" y="82" width="190" height="50" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+    <text x="537" y="103" text-anchor="middle" class="label-purple" font-size="12.5">Com 模块（各 ECU）</text>
+    <text x="537" y="121" text-anchor="middle" class="muted" font-size="10.5">IPduGroup 业务报文开关</text>
+
+    <rect x="654" y="82" width="192" height="50" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+    <text x="750" y="103" text-anchor="middle" class="label-green" font-size="12.5">仪表 ECU（被动）</text>
+    <text x="750" y="121" text-anchor="middle" class="muted" font-size="10.5">ComM / BswM / CanNm</text>
+
+    <rect x="868" y="82" width="194" height="50" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+    <text x="965" y="103" text-anchor="middle" class="label-green" font-size="12.5">蜂鸣器 ECU（被动）</text>
+    <text x="965" y="121" text-anchor="middle" class="muted" font-size="10.5">ComM / BswM / CanNm</text>
+  </g>
+
+  <!-- Phase 1 Badge -->
+  <rect x="38" y="140" width="214" height="22" rx="11" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.1"/>
+  <text x="145" y="155" text-anchor="middle" class="label-blue" font-size="11">阶段一：主动请求与按需唤醒</text>
+
+  <!-- Step 1: SW-C -> 主请求 ECU -->
+  <line x1="118" y1="184" x2="314" y2="184" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <text x="216" y="177" text-anchor="middle" class="msg" font-size="10.5">① ComM_RequestComMode(PNC#2)</text>
+
+  <!-- Step 2: Self-loop on 主请求 ECU -->
+  <path d="M 320 200 L 348 200 L 348 224 L 326 224" fill="none" stroke="#7A96BC" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <text x="356" y="216" text-anchor="start" class="msg" font-size="10.5" fill="#2F4B6E">② ComM 进 COMM_PNC_REQUESTED · NM 置位 PNC#2=1, CBV.PNI=1</text>
+
+  <!-- Step 3: 主请求 ECU -> Com -->
+  <line x1="320" y1="250" x2="531" y2="250" stroke="#7B5FB5" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+  <text x="425" y="243" text-anchor="middle" class="msg" font-size="10.5" fill="#5B3E96">③ BswM 启雷达 IPduGroup</text>
+
+  <!-- Step 4: 主请求 ECU -> 仪表 ECU -->
+  <line x1="320" y1="280" x2="744" y2="280" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <text x="643" y="273" text-anchor="middle" class="msg" font-size="10.5">④ 广播 NM 帧 (PNC#2=1, PNI=1)</text>
+
+  <!-- Step 5: 主请求 ECU -> 蜂鸣器 ECU -->
+  <line x1="320" y1="310" x2="959" y2="310" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <text x="857" y="303" text-anchor="middle" class="msg" font-size="10.5">⑤ 同帧广播至蜂鸣器 (PNC#2=1)</text>
+
+  <!-- Step 6: 仪表 ECU -> Com -->
+  <line x1="750" y1="340" x2="543" y2="340" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <text x="646" y="333" text-anchor="middle" class="msg" font-size="10.5" fill="#3F6F35">⑥ 进 READY_SLEEP · 启仪表组</text>
+
+  <!-- Step 7: 蜂鸣器 ECU -> Com -->
+  <line x1="965" y1="370" x2="543" y2="370" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <text x="857" y="363" text-anchor="middle" class="msg" font-size="10.5" fill="#3F6F35">⑦ 进 READY_SLEEP · 启蜂鸣器组</text>
+
+  <!-- Phase 2 Divider -->
+  <line x1="38" y1="396" x2="418" y2="396" stroke="#AAB8CC" stroke-width="1.2" stroke-dasharray="6,4"/>
+  <line x1="682" y1="396" x2="1062" y2="396" stroke="#AAB8CC" stroke-width="1.2" stroke-dasharray="6,4"/>
+  <rect x="422" y="384" width="256" height="24" rx="12" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.2"/>
+  <text x="550" y="400" text-anchor="middle" class="label-blue" font-size="11">阶段二：功能结束 · 释放 PNC#2 与集群睡眠</text>
+
+  <!-- Step 8: SW-C -> 主请求 ECU -->
+  <line x1="118" y1="432" x2="314" y2="432" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <text x="216" y="425" text-anchor="middle" class="msg" font-size="10.5" fill="#B3541E">⑧ 释放 PNC#2（退出 R 挡）</text>
+
+  <!-- Step 9: Self-loop on 主请求 ECU -->
+  <path d="M 320 448 L 348 448 L 348 472 L 326 472" fill="none" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <text x="356" y="464" text-anchor="start" class="msg" font-size="10.5">⑨ 本地无请求 · TX 位图 PNC#2 清 0 · 全网无请求后 EIRA == 0</text>
+
+  <!-- Step 10: 主请求 ECU -> Com -->
+  <line x1="320" y1="496" x2="531" y2="496" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <text x="425" y="489" text-anchor="middle" class="msg" font-size="10.5">⑩ PREPARE_SLEEP→NO_COM 停雷达组</text>
+
+  <!-- Step 11: 仪表 ECU -> Com -->
+  <line x1="750" y1="522" x2="543" y2="522" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <text x="646" y="515" text-anchor="middle" class="msg" font-size="10.5">⑪ BswM 停发仪表业务组</text>
+
+  <!-- Step 12: 蜂鸣器 ECU -> Com -->
+  <line x1="965" y1="546" x2="543" y2="546" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <text x="857" y="539" text-anchor="middle" class="msg" font-size="10.5">⑫ BswM 停发蜂鸣器业务组</text>
+
+  <!-- Bottom Engineering Takeaway Bar -->
+  <rect x="24" y="568" width="1052" height="56" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.3"/>
+  <text x="550" y="590" text-anchor="middle" class="label-red" font-size="11.5">[SWS_ComM_00930] 防死锁铁律：被动参与节点无内部请求时进 COMM_PNC_READY_SLEEP，自身 NM 报文 PNC#2 必须保持 0（严禁回传置 1 防 Echo Deadlock）</text>
+  <text x="550" y="611" text-anchor="middle" class="body" font-size="11">集群下线收尾：全网 EIRA == 0 且走完 ComMPncPrepareSleepTimer 后各节点关闭对应 IPduGroup；若节点仍有其他活跃 PNC 则保持在线</text>
+</svg>

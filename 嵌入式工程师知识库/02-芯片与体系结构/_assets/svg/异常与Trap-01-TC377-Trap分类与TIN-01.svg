@@ -1,1 +1,163 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="665px" preserveAspectRatio="none" style="width:450px;height:665px;background:#FFFFFF;" version="1.1" viewBox="0 0 450 665" width="450px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="417" x="15" y="15"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="381" x="33" y="52.0459">trap &#20004;&#32423;&#20998;&#21457;&#65306;Class &#20915;&#23450;&#21521;&#37327;&#65292;TIN &#20915;&#23450;&#32454;&#33410;</text><ellipse cx="225" cy="90.7568" fill="#1F3A5F" rx="10" ry="10" style="stroke:#5A6B84;stroke-width:1.0;"/><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="143" x="153.5" y="120.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="107" x="171.5" y="152.5122">&#20986;&#38169;&#25351;&#20196;&#35302;&#21457; trap</text><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="285" x="82.5" y="193.9146"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="249" x="100.5" y="225.6699">&#30828;&#20214;&#20445;&#23384; Upper Context&#65288;PCXI &#8594; CSA&#65289;</text><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="254" x="98" y="267.0723"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="218" x="116" y="298.8276">&#25353; Trap Class (0~7) &#26597; BTV &#34920;&#21462;&#21521;&#37327;</text><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="287" x="81.5" y="340.23"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="251" x="99.5" y="371.9854">&#36339;&#36716;&#23545;&#24212; trap &#20837;&#21475;&#65288;OS &#27880;&#20876;&#30340;&#22788;&#29702;&#20989;&#25968;&#65289;</text><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="239" x="105.5" y="413.3877"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="203" x="123.5" y="445.1431">&#22788;&#29702;&#20989;&#25968;&#31532;&#19968;&#26102;&#38388;&#35835; D15 &#24471;&#21040; TIN</text><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="270" x="90" y="486.5454"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="234" x="108" y="518.3008">&#35835;&#21462;&#29616;&#22330;&#65288;&#20986;&#38169; PC / &#35775;&#38382;&#22320;&#22336; / PSW&#65289;</text><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="208" x="121" y="559.7031"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="172" x="139" y="591.4585">&#35760;&#24405; &#8594; &#19978;&#25253; &#8594; &#22797;&#20301;&#25110;&#33258;&#24674;&#22797;</text><ellipse cx="225" cy="643.8608" fill="none" rx="11" ry="11" style="stroke:#5A6B84;stroke-width:1.0;"/><ellipse cx="225" cy="643.8608" fill="#1F3A5F" rx="6" ry="6" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="225" x2="225" y1="100.7568" y2="120.7568"/><polygon fill="#5A6B84" points="221,110.7568,225,120.7568,229,110.7568,225,114.7568" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="225" x2="225" y1="173.9146" y2="193.9146"/><polygon fill="#5A6B84" points="221,183.9146,225,193.9146,229,183.9146,225,187.9146" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="225" x2="225" y1="247.0723" y2="267.0723"/><polygon fill="#5A6B84" points="221,257.0723,225,267.0723,229,257.0723,225,261.0723" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="225" x2="225" y1="320.23" y2="340.23"/><polygon fill="#5A6B84" points="221,330.23,225,340.23,229,330.23,225,334.23" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="225" x2="225" y1="393.3877" y2="413.3877"/><polygon fill="#5A6B84" points="221,403.3877,225,413.3877,229,403.3877,225,407.3877" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="225" x2="225" y1="466.5454" y2="486.5454"/><polygon fill="#5A6B84" points="221,476.5454,225,486.5454,229,476.5454,225,480.5454" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="225" x2="225" y1="539.7031" y2="559.7031"/><polygon fill="#5A6B84" points="221,549.7031,225,559.7031,229,549.7031,225,553.7031" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="225" x2="225" y1="612.8608" y2="632.8608"/><polygon fill="#5A6B84" points="221,622.8608,225,632.8608,229,622.8608,225,626.8608" style="stroke:#5A6B84;stroke-width:1.0;"/><!--SRC=[JP1FIm9X4CRl-occMntIEaIGfzekNKhG_boj5fAsNFGLEaL5xMvYQQ5kIH6LLiIsBXXcxbhV9NRUVJtv5Nfp8u8vp3CClsUU6KfkhydPTGb2eV1VaLHApeILx9OyIZQaBMbqSpMKv4eWII9BGD891RnspUyyegvYuQplLaKvaSa0gasqgbWywsc5lfkFpyt_Zdn7PRa3GSYGH9e8KwXrUgLBcjSyfyOU7pXY08q8K_wjwJajx_CQNovWKL6aD8YfRIBjaBwhHyMLEVXIpq6CJVVTOxvEyySG_pady1yUsvqS0NfJXvdu4h3R9onKWcluBdjhigw9ZNVib88CU5J7mZq7ByI0DfzGpVlLGwmT-aKLjIujsu79_ublcbvxZngjdl7A6WxCZay0VXYesy3J_hWq76xgdzfurU7a82b4HGW3ipvxXeLNDbxlSHcDBGTyPjdOBG-2UUqSpTK7BTPElEu9rIjCUwRxTrn6-FjIoZS0]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="610" viewBox="0 0 1100 610">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .label-slate { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3D4E66; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 10.5px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1100" height="610" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="550" y="34" text-anchor="middle" class="title" font-size="18">TC377 Trap 两级分发机制与 Class 0～7 分类全景</text>
+  <text x="550" y="54" text-anchor="middle" class="subtitle" font-size="12">Class（0～7）决定 BTV 向量入口，TIN 由硬件写入 D15 决定类内细分；“Class + TIN + 出错 PC”构成第一现场三元组</text>
+
+  <!-- 3. 上区：Trap 两级分发流水线 -->
+  <rect x="24" y="72" width="1052" height="142" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <text x="550" y="92" text-anchor="middle" class="label-blue" font-size="12.5">两级分发硬件链：Class 查向量 → 跳入口读 D15 取 TIN → 锁存三元组</text>
+
+  <rect x="38" y="104" width="172" height="96" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="38" y="104" width="172" height="24" rx="10" fill="#FBE0C6"/>
+  <rect x="38" y="118" width="172" height="10" fill="#FBE0C6"/>
+  <text x="124" y="121" text-anchor="middle" class="label-orange" font-size="11.5">1. 出错指令触发 Trap</text>
+  <text x="124" y="146" text-anchor="middle" class="body" font-size="11">同步异常精确进 Trap</text>
+  <text x="124" y="166" text-anchor="middle" class="body" font-size="11">出错 PC 指向肇事指令</text>
+  <text x="124" y="185" text-anchor="middle" class="muted" font-size="10.5">（区别于异步中断下一条）</text>
+
+  <rect x="238" y="104" width="180" height="96" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="238" y="104" width="180" height="24" rx="10" fill="#DCE8F6"/>
+  <rect x="238" y="118" width="180" height="10" fill="#DCE8F6"/>
+  <text x="328" y="121" text-anchor="middle" class="label-blue" font-size="11.5">2. 硬件存 Upper Context</text>
+  <text x="328" y="146" text-anchor="middle" class="body" font-size="11">高上下文自动入 CSA 链</text>
+  <text x="328" y="166" text-anchor="middle" class="mono" font-size="10.5">PCXI → 链回出错现场</text>
+  <text x="328" y="185" text-anchor="middle" class="muted" font-size="10.5">（含返回地址 A11 / PC）</text>
+
+  <rect x="446" y="104" width="192" height="96" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="446" y="104" width="192" height="24" rx="10" fill="#E3DAF7"/>
+  <rect x="446" y="118" width="192" height="10" fill="#E3DAF7"/>
+  <text x="542" y="121" text-anchor="middle" class="label-purple" font-size="11.5">3. Class 0~7 索引 BTV</text>
+  <text x="542" y="146" text-anchor="middle" class="body" font-size="11">按 Class 查 BTV 向量表</text>
+  <text x="542" y="166" text-anchor="middle" class="mono" font-size="10.5">硬件将 TIN 写入 D15</text>
+  <text x="542" y="185" text-anchor="middle" class="muted" font-size="10.5">跳转 OS 注册的 Class 入口</text>
+
+  <rect x="666" y="104" width="192" height="96" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="666" y="104" width="192" height="24" rx="10" fill="#F9E5A3"/>
+  <rect x="666" y="118" width="192" height="10" fill="#F9E5A3"/>
+  <text x="762" y="121" text-anchor="middle" class="label-yellow" font-size="11.5">4. 入口序言先读 D15</text>
+  <text x="762" y="146" text-anchor="middle" class="mono" font-size="10.5">tin = __getD15();</text>
+  <text x="762" y="166" text-anchor="middle" class="body" font-size="11">再取现场 PC / 访问地址</text>
+  <text x="762" y="185" text-anchor="middle" class="muted" font-size="10.5">（防后续 C 代码污染 D15）</text>
+
+  <rect x="886" y="104" width="176" height="96" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="886" y="104" width="176" height="24" rx="10" fill="#D4E8C9"/>
+  <rect x="886" y="118" width="176" height="10" fill="#D4E8C9"/>
+  <text x="974" y="121" text-anchor="middle" class="label-green" font-size="11.5">5. 存 NoInit → 处置</text>
+  <text x="974" y="146" text-anchor="middle" class="body" font-size="11">记录 Class + TIN + PC</text>
+  <text x="974" y="166" text-anchor="middle" class="body" font-size="11">外加任务号与 PSW 摘要</text>
+  <text x="974" y="185" text-anchor="middle" class="muted" font-size="10.5">上报 Dem → 复位或自恢复</text>
+
+  <path d="M 210 152 L 238 152" fill="none" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <path d="M 418 152 L 446 152" fill="none" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <path d="M 638 152 L 666 152" fill="none" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <path d="M 858 152 L 886 152" fill="none" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+
+  <!-- 4. 中区：TC1.6.2P Class 0~7 八大分类网格 -->
+  <rect x="24" y="228" width="1052" height="300" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <text x="550" y="250" text-anchor="middle" class="label-blue" font-size="12.5">TriCore TC1.6.2P Trap Class 0～7 官方分类与高频触发场景（具体 TIN 编号以芯片 UM 为准）</text>
+
+  <!-- Row 1: Class 0..3 (y=264..382) -->
+  <rect x="40" y="264" width="242" height="118" rx="10" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.4" filter="url(#card-shadow)"/>
+  <rect x="40" y="264" width="242" height="26" rx="10" fill="#E8EEF6"/>
+  <rect x="40" y="280" width="242" height="10" fill="#E8EEF6"/>
+  <text x="161" y="282" text-anchor="middle" class="label-slate" font-size="12">Class 0 · MMU 异常</text>
+  <text x="54" y="308" class="body" font-size="11">• 虚拟地址转换相关异常</text>
+  <text x="54" y="328" class="body" font-size="11">• TC377 无硬件 MMU 模块</text>
+  <text x="54" y="348" class="muted" font-size="10.5">• 车规 MCU 工程通常不使用</text>
+  <text x="54" y="368" class="muted" font-size="10.5">（保留类槽位占 BTV[0]）</text>
+
+  <rect x="298" y="264" width="242" height="118" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4" filter="url(#card-shadow)"/>
+  <rect x="298" y="264" width="242" height="26" rx="10" fill="#F9E5A3"/>
+  <rect x="298" y="280" width="242" height="10" fill="#F9E5A3"/>
+  <text x="419" y="282" text-anchor="middle" class="label-yellow" font-size="12">Class 1 · 内部保护</text>
+  <text x="312" y="308" class="body" font-size="11">• MPU 读写 / 取指越权</text>
+  <text x="312" y="328" class="body" font-size="11">• 非特权态写保护寄存器</text>
+  <text x="312" y="348" class="body" font-size="11">• 全局寄存器写保护违例</text>
+  <text x="312" y="368" class="muted" font-size="10.5">排查：核对 DPRx / CPRx 配置</text>
+
+  <rect x="556" y="264" width="242" height="118" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4" filter="url(#card-shadow)"/>
+  <rect x="556" y="264" width="242" height="26" rx="10" fill="#FBE0C6"/>
+  <rect x="556" y="280" width="242" height="10" fill="#FBE0C6"/>
+  <text x="677" y="282" text-anchor="middle" class="label-orange" font-size="12">Class 2 · 指令错误</text>
+  <text x="570" y="308" class="body" font-size="11">• 非法操作码（野函数指针）</text>
+  <text x="570" y="328" class="mono" font-size="10.5">• 数据非对齐访问 (TIN 4 ALN)</text>
+  <text x="570" y="348" class="body" font-size="11">• 非法操作数 / 无效本地地址</text>
+  <text x="570" y="368" class="muted" font-size="10.5">排查：检查函数指针与结构体强转</text>
+
+  <rect x="814" y="264" width="248" height="118" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4" filter="url(#card-shadow)"/>
+  <rect x="814" y="264" width="248" height="26" rx="10" fill="#E3DAF7"/>
+  <rect x="814" y="280" width="248" height="10" fill="#E3DAF7"/>
+  <text x="938" y="282" text-anchor="middle" class="label-purple" font-size="12">Class 3 · 上下文管理</text>
+  <text x="828" y="308" class="mono" font-size="10.5">• CSA 空闲链耗尽 (TIN 1 FCD)</text>
+  <text x="828" y="328" class="mono" font-size="10.5">• 调用深度超限 (PSW.CDC → CDO)</text>
+  <text x="828" y="348" class="mono" font-size="10.5">• CSA 下溢 (FCU) / 链表异常</text>
+  <text x="828" y="368" class="muted" font-size="10.5">排查：先查失控递归再谈扩 CSA 池</text>
+
+  <!-- Row 2: Class 4..7 (y=396..514) -->
+  <rect x="40" y="396" width="242" height="118" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.4" filter="url(#card-shadow)"/>
+  <rect x="40" y="396" width="242" height="26" rx="10" fill="#F6D1D0"/>
+  <rect x="40" y="412" width="242" height="10" fill="#F6D1D0"/>
+  <text x="161" y="414" text-anchor="middle" class="label-red" font-size="12">Class 4 · 系统总线与外设</text>
+  <text x="54" y="440" class="body" font-size="11">• 野地址写 / 关外设时钟读 (DSE/DAE)</text>
+  <text x="54" y="460" class="body" font-size="11">• 取指总线错 (PSE · 跳未映射区)</text>
+  <text x="54" y="480" class="body" font-size="11">• 内存完整性 / ECC 错 (PIE/DIE)</text>
+  <text x="54" y="500" class="muted" font-size="10.5">高频：memcpy 越界 / 外设时钟未开</text>
+
+  <rect x="298" y="396" width="242" height="118" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4" filter="url(#card-shadow)"/>
+  <rect x="298" y="396" width="242" height="26" rx="10" fill="#F9E5A3"/>
+  <rect x="298" y="412" width="242" height="10" fill="#F9E5A3"/>
+  <text x="419" y="414" text-anchor="middle" class="label-yellow" font-size="12">Class 5 · 断言陷阱</text>
+  <text x="312" y="440" class="body" font-size="11">• 算术溢出主动断言指令</text>
+  <text x="312" y="460" class="mono" font-size="10.5">• TRAPV  → TIN 1 (OVF)</text>
+  <text x="312" y="480" class="mono" font-size="10.5">• TRAPSV → TIN 2 (SOVF)</text>
+  <text x="312" y="500" class="muted" font-size="10.5">用于带符号/无符号计算保护检查</text>
+
+  <rect x="556" y="396" width="242" height="118" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4" filter="url(#card-shadow)"/>
+  <rect x="556" y="396" width="242" height="26" rx="10" fill="#D4E8C9"/>
+  <rect x="556" y="412" width="242" height="10" fill="#D4E8C9"/>
+  <text x="677" y="414" text-anchor="middle" class="label-green" font-size="12">Class 6 · 系统调用 (正常)</text>
+  <text x="570" y="440" class="mono" font-size="10.5">• 执行 SYSCALL const9 指令</text>
+  <text x="570" y="460" class="body" font-size="11">• const9 服务号由硬件写入 D15</text>
+  <text x="570" y="480" class="body" font-size="11">• AUTOSAR OS 服务受控入口</text>
+  <text x="570" y="500" class="label-green" font-size="10.5">重要：属正常机制，切勿当故障!</text>
+
+  <rect x="814" y="396" width="248" height="118" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.4" filter="url(#card-shadow)"/>
+  <rect x="814" y="396" width="248" height="26" rx="10" fill="#F6D1D0"/>
+  <rect x="814" y="412" width="248" height="10" fill="#F6D1D0"/>
+  <text x="938" y="414" text-anchor="middle" class="label-red" font-size="12">Class 7 · NMI 不可屏蔽</text>
+  <text x="828" y="440" class="body" font-size="11">• 硬件级严重故障触发</text>
+  <text x="828" y="460" class="body" font-size="11">• SMU 安全报警 / 锁步失配</text>
+  <text x="828" y="480" class="body" font-size="11">• 不可纠正 ECC 错误等</text>
+  <text x="828" y="500" class="label-red" font-size="10.5">注意：不可被 disable 指令屏蔽</text>
+
+  <!-- 5. 底部工程总结栏 -->
+  <rect x="24" y="542" width="1052" height="52" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="550" y="563" text-anchor="middle" class="label-blue" font-size="12">三元组排障口诀：Class 定大类方向（0～7）｜ TIN(D15) 收窄到具体行为 ｜ 出错 PC 对照 .map / addr2line 定位源码行</text>
+  <text x="550" y="582" text-anchor="middle" class="muted" font-size="11">与 Cortex-M 对照：TC377 用 BTV[Class] + D15(TIN) + CSA；Cortex-M 用 HardFault 固定向量 + CFSR(MM/BF/UF) + 自动压栈</text>
+</svg>

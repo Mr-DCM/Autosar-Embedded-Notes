@@ -1,1 +1,123 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="597px" preserveAspectRatio="none" style="width:550px;height:597px;background:#FFFFFF;" version="1.1" viewBox="0 0 550 597" width="550px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="532" x="5" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="496" x="23" y="42.0459">S32DS&#65306;&#22270;&#24418;&#37197;&#32622;&#29983;&#25104;&#20195;&#30721;&#65292;SDK/RTD &#25552;&#20379;&#39537;&#21160;&#65292;GCC &#32534;&#35793;</text><!--entity CT--><g id="elem_CT"><rect fill="#F0EBFA" height="70.3154" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="178" x="60.75" y="77.7568"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="105" x="78.75" y="109.5122">S32 Config Tools</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="142" x="78.75" y="126.6699">&#24341;&#33050;/&#26102;&#38047;/&#22806;&#35774;&#22270;&#24418;&#37197;&#32622;</text></g><!--entity Gen--><g id="elem_Gen"><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="199" x="50.25" y="237.0768"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="52" x="68.25" y="268.8322">&#29983;&#25104;&#20195;&#30721;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="163" x="68.25" y="285.9899">pin_mux.c / clock_config.c</text></g><!--entity SDK--><g id="elem_SDK"><rect fill="#EAF4E4" height="70.3154" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="144" x="324.75" y="237.0768"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="108" x="342.75" y="268.8322">SDK / RTD &#39537;&#21160;&#24211;</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="86" x="342.75" y="285.9899">(&#25353;&#38656;&#35013;&#36827;&#24037;&#31243;)</text></g><!--entity App--><g id="elem_App"><rect fill="#FDF0E3" height="53.1577" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="88" x="229.75" y="396.3868"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="52" x="247.75" y="428.1422">&#24212;&#29992;&#20195;&#30721;</text></g><!--entity MCU--><g id="elem_MCU"><rect fill="#FFF2CC" height="53.1577" rx="7" ry="7" style="stroke:#BF9000;stroke-width:1.6;" width="98" x="224.75" y="538.5468"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="62" x="242.75" y="570.3022">S32K &#33455;&#29255;</text></g><!--link CT to Gen--><g id="link_CT_Gen"><path d="M149.75,148.4368 C149.75,174.6668 149.75,204.5768 149.75,230.7868 " fill="none" id="CT-to-Gen" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="149.75,236.7868,153.75,227.7868,149.75,231.7868,145.75,227.7868,149.75,236.7868" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="24" x="158.75" y="197.7741">&#29983;&#25104;</text></g><!--link Gen to App--><g id="link_Gen_App"><path d="M178.51,307.7268 C200.97,334.6768 227.8678,366.9284 248.2778,391.4084 " fill="none" id="Gen-to-App" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="252.12,396.0168,249.4289,386.5428,248.9182,392.1765,243.2844,391.6657,252.12,396.0168" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="48" x="235.5" y="357.0841">&#32534;&#36827;&#24037;&#31243;</text></g><!--link SDK to App--><g id="link_SDK_App"><path d="M368.22,307.7268 C345.94,334.6768 319.2732,366.9127 299.0332,391.3927 " fill="none" id="SDK-to-App" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="295.21,396.0168,304.0276,391.6294,298.396,392.1634,297.8621,386.5318,295.21,396.0168" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="71" x="351.61" y="357.0841">&#25552;&#20379;&#22806;&#35774; API</text></g><!--link App to MCU--><g id="link_App_MCU"><path d="M273.75,450.0068 C273.75,475.1768 273.75,507.1068 273.75,532.2368 " fill="none" id="App-to-MCU" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="273.75,538.2368,277.75,529.2368,273.75,533.2368,269.75,529.2368,273.75,538.2368" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="214" x="282.75" y="499.2441">GCC &#32534;&#35793; + openSDA/J-Link &#28903;&#24405;&#35843;&#35797;</text></g><!--SRC=[NP5FIm916CRl-odUF1Mnks0t4K5MaB8Wqcw2r3RPuZYxw2xLhR0epUYV5cXWz8ViadKfCBKlqxZhoQ_Gp2wL2NEPzttczpplEnCQKR6rXa2IvDzZwZhEouQLnQAvWR98pAnA6hi9fcPY1F4PVoG-xDHelKUxjuFzOxlxR5SQ_SFJhuyx-sPts2d78p5vAH61_idfLwy-U7gbfIOhHnK5xCwbqpeJSaWrLqYQuNoC1ufErhKq9BXpaj1ErTchoVshjy5vGwRtbyvpRzJD1ojvK18G31fMpi0e51hbZMP94aCZgQor9QaWWufrDPDINIz9TIbHH1Xc5LjZ43O1Uy1dyDBJzaMIJFRBnS7rZdEtxtpMwVk3tJoQSYbS7GocSmYH_nZQhjYLffV5LOODWodr7EkFEyxuO-2KMdRnm5KkACjCkOqmrZUPKc3pYcB83Hm0RqQ1NtYHKmFkQdzo2JpINylx26-J45wS5NYPjxbB0Fu-1gP1Dn29HyBod3YlaGpOXKVQhJel1QTL_GO0]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="484" viewBox="0 0 1100 484">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+  </defs>
+
+  <!-- 白底画布 -->
+  <rect x="0" y="0" width="1100" height="484" fill="#FFFFFF"/>
+
+  <!-- 标题区 -->
+  <text x="550" y="34" font-size="18" text-anchor="middle" class="title">S32DS：图形配置生成代码，SDK/RTD 提供驱动，GCC 编译</text>
+  <text x="550" y="54" font-size="12" text-anchor="middle" class="subtitle">Eclipse CDT 底座 · S32 Config Tools 是一等公民 · 区分 S32K1 (SDK/PE) 与 S32K3 (RTD/EB tresos) 两代生态</text>
+
+  <!-- 主视觉区 -->
+  <rect x="24" y="72" width="1052" height="336" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 第 1 列：图形配置 + 驱动库 -->
+  <!-- 左上：S32 Config Tools -->
+  <rect x="46" y="96" width="234" height="132" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="47" y="97" width="232" height="30" rx="9" fill="#E3D9F6"/>
+  <text x="163" y="117" font-size="12.5" text-anchor="middle" class="label-purple">S32 Config Tools (图形配置)</text>
+  <text x="60" y="148" font-size="11" class="body">• Pins：引脚复用 / 上下拉配表</text>
+  <text x="60" y="168" font-size="11" class="body">• Clocks：PLL 分频与时钟树</text>
+  <text x="60" y="188" font-size="11" class="body">• Peripherals：外设初始化参数</text>
+  <text x="60" y="212" font-size="10.5" class="muted">S32K1 老版用 Processor Expert</text>
+
+  <!-- 左下：SDK / RTD 驱动库 -->
+  <rect x="46" y="254" width="234" height="132" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="47" y="255" width="232" height="30" rx="9" fill="#D9ECD0"/>
+  <text x="163" y="275" font-size="12.5" text-anchor="middle" class="label-green">SDK / RTD 驱动库 (二选一)</text>
+  <text x="60" y="306" font-size="11" class="body">• S32K1：S32 SDK（驱动+中间件）</text>
+  <text x="60" y="326" font-size="11" class="body">• S32K3：RTD (MCAL + 底层驱动)</text>
+  <text x="60" y="346" font-size="11" class="body">• 建工程按需勾选，避免全勾拖慢</text>
+  <text x="60" y="370" font-size="10.5" class="muted">S32K3 MCAL 常配 EB tresos</text>
+
+  <!-- 第 2 列（上）：生成代码 -->
+  <rect x="348" y="96" width="214" height="132" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="349" y="97" width="212" height="30" rx="9" fill="#DCE7F5"/>
+  <text x="455" y="117" font-size="12.5" text-anchor="middle" class="label-blue">生成 C 初始化代码</text>
+  <text x="362" y="148" font-size="11" class="body">• pin_mux.c / pin_mux.h</text>
+  <text x="362" y="168" font-size="11" class="body">• clock_config.c / .h</text>
+  <text x="362" y="188" font-size="11" class="body">• peripherals_config.c</text>
+  <text x="362" y="212" font-size="10.5" class="muted">必做：改配置后须点 Generate</text>
+
+  <!-- 第 3 列：应用代码 + 双构建配置 -->
+  <rect x="622" y="96" width="234" height="290" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="623" y="97" width="232" height="32" rx="9" fill="#FADEC4"/>
+  <text x="739" y="118" font-size="12.5" text-anchor="middle" class="label-orange">应用工程与构建 (GCC)</text>
+  <text x="638" y="150" font-size="11" class="body">• 业务源码调用驱动与初始化 API</text>
+  <text x="638" y="170" font-size="11" class="body">• 默认 GCC（S32K3 可选 GHS/IAR）</text>
+
+  <rect x="638" y="192" width="202" height="78" rx="8" fill="#FFFFFF" stroke="#E5A272" stroke-width="1.2"/>
+  <text x="739" y="212" font-size="11.5" text-anchor="middle" class="label-orange">Debug 配置 (Debug_*)</text>
+  <text x="650" y="232" font-size="10.5" class="body">• -O0 无优化 + 完整调试信息</text>
+  <text x="650" y="250" font-size="10.5" class="body">• 用于日常断点与单步排查</text>
+
+  <rect x="638" y="284" width="202" height="78" rx="8" fill="#FFFFFF" stroke="#E5A272" stroke-width="1.2"/>
+  <text x="739" y="304" font-size="11.5" text-anchor="middle" class="label-orange">Release 配置 (Release_*)</text>
+  <text x="650" y="324" font-size="10.5" class="body">• 开启优化、体积优先</text>
+  <text x="650" y="342" font-size="10.5" class="body">• 宏/路径与 Debug 各自独立</text>
+
+  <!-- 第 4 列：S32K 芯片 -->
+  <rect x="920" y="150" width="136" height="182" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="921" y="151" width="134" height="30" rx="9" fill="#FBE6A2"/>
+  <text x="988" y="171" font-size="12.5" text-anchor="middle" class="label-yellow">S32K 芯片</text>
+  <text x="932" y="204" font-size="11" class="body">• openSDA 板载</text>
+  <text x="932" y="222" font-size="10.5" class="muted">  (J-Link OB / P&amp;E)</text>
+  <text x="932" y="246" font-size="11" class="body">• 外接 J-Link</text>
+  <text x="932" y="264" font-size="10.5" class="muted">  (GDB Server)</text>
+  <text x="932" y="290" font-size="11" class="body">• Flash 烧录 +</text>
+  <text x="932" y="308" font-size="11" class="body">  断点/寄存器观测</text>
+
+  <!-- 100% 水平无交叉连线 -->
+  <!-- Config Tools -> 生成代码 -->
+  <path d="M 280 162 L 344 162" fill="none" stroke="#7B5FB5" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+  <text x="312" y="152" font-size="10.5" text-anchor="middle" class="muted">Generate</text>
+
+  <!-- 生成代码 -> 应用工程 -->
+  <path d="M 562 162 L 618 162" fill="none" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <text x="590" y="152" font-size="10.5" text-anchor="middle" class="muted">编进工程</text>
+
+  <!-- SDK/RTD -> 应用工程 (直通第 2 列下方空白走廊) -->
+  <path d="M 280 320 L 618 320" fill="none" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <rect x="382" y="308" width="142" height="22" rx="11" fill="#FFFFFF" stroke="#8EBE82" stroke-width="1"/>
+  <text x="453" y="323" font-size="10.5" text-anchor="middle" class="body">提供外设驱动 API</text>
+
+  <!-- 应用工程 -> S32K 芯片 -->
+  <path d="M 856 241 L 916 241" fill="none" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <text x="886" y="226" font-size="10.5" text-anchor="middle" class="muted">编译烧录</text>
+  <text x="886" y="257" font-size="10" text-anchor="middle" class="muted">GDB 调试</text>
+
+  <!-- 底部工程总结栏 -->
+  <rect x="24" y="420" width="1052" height="50" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="550" y="441" font-size="12" text-anchor="middle" class="label-blue">S32DS 高频避坑：导入工程先核对 SDK / RTD 版本匹配 · 改图形配置必执行 "Generate → 编译 → 烧录" 三连</text>
+  <text x="550" y="459" font-size="10.5" text-anchor="middle" class="muted">防配置漂移：在 Debug 下增加的宏定义与头文件路径不会同步至 Release，交付前必须切至 Release 全量编译与上板验证</text>
+</svg>

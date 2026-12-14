@@ -1,1 +1,136 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="345px" preserveAspectRatio="none" style="width:1013px;height:345px;background:#FFFFFF;" version="1.1" viewBox="0 0 1013 345" width="1013px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="362" x="318.985" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="326" x="336.985" y="42.0459">LDF &#33410;&#21306; &#8594; AUTOSAR &#37197;&#32622;&#30340;&#25644;&#36816;&#36335;&#32447;</text><!--entity LDF--><g id="elem_LDF"><rect fill="#EAF4E4" height="87.4731" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="246" x="370.5" y="77.7568"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="24" x="388.5" y="109.5122">LDF</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="162" x="388.5" y="126.6699">(nodes / frames / signals /</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="210" x="388.5" y="143.8276">schedule_tables / node_attributes)</text></g><!--entity LIF--><g id="elem_LIF"><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="63" x="7" y="286.2268"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="27" x="25" y="317.9822">LinIf</text></g><!--entity LSM--><g id="elem_LSM"><rect fill="#FDF0E3" height="53.1577" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="75" x="318" y="286.2268"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="39" x="336" y="317.9822">LinSM</text></g><!--entity COM--><g id="elem_COM"><rect fill="#F0EBFA" height="53.1577" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="111" x="577" y="286.2268"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="75" x="595" y="317.9822">Com / PduR</text></g><!--entity DCM--><g id="elem_DCM"><rect fill="#FFF2CC" height="53.1577" rx="7" ry="7" style="stroke:#BF9000;stroke-width:1.6;" width="65" x="859" y="286.2268"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="29" x="877" y="317.9822">Dcm</text></g><!--link LDF to LIF--><g id="link_LDF_LIF"><path d="M370.03,144.0068 C250.59,164.8168 87.5,193.2268 87.5,193.2268 C87.5,193.2268 65.972,245.3319 51.542,280.2419 " fill="none" id="LDF-to-LIF" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="49.25,285.7868,56.3847,278.9974,51.16,281.166,48.9914,275.9414,49.25,285.7868" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="120" x="146" y="214.9241">frames &#8594; LinIfFrame</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="219" x="96.5" y="230.762">schedule_tables &#8594; LinIfScheduleTable</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="124" x="144" y="246.5999">NAD/&#36229;&#26102; &#8594; &#20174;&#26426;&#21442;&#25968;</text></g><!--link LDF to LSM--><g id="link_LDF_LSM"><path d="M401.31,165.6768 C369.87,180.4068 342.5,193.2268 342.5,193.2268 C342.5,193.2268 342.5,258.2268 342.5,258.2268 C342.5,258.2268 344.4829,266.4266 347.8129,280.1266 " fill="none" id="LDF-to-LSM" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="349.23,285.9568,350.9911,276.2667,348.0491,281.0983,343.2175,278.1562,349.23,285.9568" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="179" x="351.5" y="230.9241">&#34920;&#32034;&#24341; &#8594; LinSM ScheduleTable</text></g><!--link LDF to COM--><g id="link_LDF_COM"><path d="M530.13,165.6768 C542.62,180.4068 553.5,193.2268 553.5,193.2268 C553.5,193.2268 588.5841,245.883 611.8341,280.793 " fill="none" id="LDF-to-COM" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="615.16,285.7868,613.5004,276.0788,612.3884,281.6253,606.8419,280.5133,615.16,285.7868" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="161" x="604.37" y="222.9241">signals &#8594; Signal / PDU &#24067;&#23616;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="98" x="635.87" y="238.762">encoding &#8594; &#25442;&#31639;</text></g><!--link LDF to DCM--><g id="link_LDF_DCM"><path d="M616.84,151.6768 C699.2,171.1568 792.5,193.2268 792.5,193.2268 C792.5,193.2268 836.7851,246.2706 865.9251,281.1806 " fill="none" id="LDF-to-DCM" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="869.77,285.7868,867.0735,276.3143,866.5659,281.9483,860.9319,281.4408,869.77,285.7868" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="144" x="853.97" y="230.9241">NAD / &#35786;&#26029;&#24103; &#8594; &#35786;&#26029;&#23547;&#22336;</text></g><!--SRC=[PP1DIm916CVlVeh9KntKkuWWBeAG6QxU15btHrsQdPNTMQARM7QGB0bCY3hafGwb1M6YXTybsfU-HJEZRgWmX-VbzppF_pyxAfQHfK0G3aVyHtGTcP6wfQ4GgK4DXexAOPLc0Q8I1C6-a09UksbVJC7t-JL85F9PCP43lwsE-pLqRy-SxhCtxteV8tSw3mGCA1C9L-bSa0uMyIxM5MY22AWOaiO3KwrY2T6eY4sv1XKBmHAHoeWt6LsI237KiaMWkHS4aiaLn69L0q8SZwzTK76wia3I32aZ2suHOcP1Y1bAw0PjR319NQEN3nKhny5abe5rowYZ3L2GDKu8IKQSG8JqOqe4cBvGACv5H5T6sLznVIcMRtlr- -AoaMVr8Zv8215lt7BwOuxyp2wTkwbzrNHwh_-7g9Sey1wUtFU1_TbRxQBLjMK-pon5_OzdjCXZPbie07joQhyrYXXYMLTKNEM4qncumxw_WdcE0YgEpdYZjdFpOayUERZCHZFxll47]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="500" viewBox="0 0 1080 500">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 11px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1080" height="500" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="540" y="34" text-anchor="middle" font-size="18" class="title">LDF 节区 → AUTOSAR BSW 配置的搬运路线</text>
+  <text x="540" y="54" text-anchor="middle" font-size="12" class="subtitle">LDF 一纸总账经工具导出 ARXML，分别映射至 LinSM / LinIf / Com·PduR / Dcm</text>
+
+  <!-- 3. 主视觉区 -->
+  <rect x="24" y="70" width="1032" height="352" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 左列：LDF 源文件外框 -->
+  <rect x="40" y="84" width="380" height="324" rx="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+  <text x="230" y="106" text-anchor="middle" font-size="12.5" class="label-green">LDF 描述文件（LIN 2.1 一纸总账）</text>
+  <text x="230" y="122" text-anchor="middle" font-size="11" class="mono">LIN_protocol_version · LIN_speed = 19.2 kbps</text>
+
+  <!-- 5 个 LDF 节区子卡 -->
+  <g filter="url(#card-shadow)">
+    <rect x="54" y="132" width="352" height="46" rx="8" fill="#FFFFFF" stroke="#8EBE82" stroke-width="1.2"/>
+    <text x="68" y="151" font-size="12" class="label-green">1. Nodes</text>
+    <text x="150" y="151" font-size="11" class="muted">静态拓扑</text>
+    <text x="68" y="169" font-size="11" class="body">Master (timebase, jitter) 与 Slaves 节点清单</text>
+
+    <rect x="54" y="186" width="352" height="46" rx="8" fill="#FFFFFF" stroke="#8EBE82" stroke-width="1.2"/>
+    <text x="68" y="205" font-size="12" class="label-green">2. Schedule_tables</text>
+    <text x="206" y="205" font-size="11" class="muted">动态剧本</text>
+    <text x="68" y="223" font-size="11" class="body">帧槽序列与槽延时（如 MotorSchedule / DiagSchedule）</text>
+
+    <rect x="54" y="240" width="352" height="46" rx="8" fill="#FFFFFF" stroke="#8EBE82" stroke-width="1.2"/>
+    <text x="68" y="259" font-size="12" class="label-green">3. Frames</text>
+    <text x="150" y="259" font-size="11" class="muted">帧与排布</text>
+    <text x="68" y="277" font-size="11" class="body">帧 ID / 发布者 / 长度 / 信号小端连续 bit offset</text>
+
+    <rect x="54" y="294" width="352" height="46" rx="8" fill="#FFFFFF" stroke="#8EBE82" stroke-width="1.2"/>
+    <text x="68" y="313" font-size="12" class="label-green">4. Signals &amp; Signal_encoding_types</text>
+    <text x="68" y="331" font-size="11" class="body">位宽 / 初值 / 发布-订阅关系 / 物理值 scale·offset</text>
+
+    <rect x="54" y="348" width="352" height="46" rx="8" fill="#FFFFFF" stroke="#8EBE82" stroke-width="1.2"/>
+    <text x="68" y="367" font-size="12" class="label-green">5. Node_attributes &amp; Diagnostic_*</text>
+    <text x="68" y="385" font-size="11" class="body">LIN_protocol / NAD / P2 / response_error / 0x3C·3D</text>
+  </g>
+
+  <!-- 中央汇流脊柱：工具链导出 ARXML（消除跨列交叉） -->
+  <g filter="url(#card-shadow)">
+    <rect x="448" y="112" width="144" height="278" rx="12" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.6"/>
+    <rect x="449" y="113" width="142" height="32" rx="11" fill="#DDE9F6"/>
+    <text x="520" y="134" text-anchor="middle" font-size="12" class="label-blue">ARXML 工具链</text>
+    <text x="520" y="172" text-anchor="middle" font-size="11" class="body">LDF Explorer /</text>
+    <text x="520" y="190" text-anchor="middle" font-size="11" class="body">OEM LDF 导出</text>
+    <text x="520" y="218" text-anchor="middle" font-size="11" class="mono">→ System ARXML</text>
+    <text x="520" y="246" text-anchor="middle" font-size="11" class="body">导入 EB tresos</text>
+    <text x="520" y="264" text-anchor="middle" font-size="11" class="body">或 DaVinci</text>
+    <rect x="458" y="294" width="124" height="78" rx="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.1"/>
+    <text x="520" y="314" text-anchor="middle" font-size="11" class="label-yellow">版本校验提醒</text>
+    <text x="520" y="332" text-anchor="middle" font-size="10.5" class="body">1.3 / 2.0 / 2.1·2.2A</text>
+    <text x="520" y="348" text-anchor="middle" font-size="10.5" class="body">版本混用会静默</text>
+    <text x="520" y="364" text-anchor="middle" font-size="10.5" class="body">丢失节点字段</text>
+  </g>
+
+  <!-- 左侧 5 条水平直箭头汇入中央脊柱 -->
+  <line x1="406" y1="155" x2="442" y2="155" stroke="#5B9A4D" stroke-width="1.6" marker-end="url(#arr-green)"/>
+  <line x1="406" y1="209" x2="442" y2="209" stroke="#5B9A4D" stroke-width="1.6" marker-end="url(#arr-green)"/>
+  <line x1="406" y1="263" x2="442" y2="263" stroke="#5B9A4D" stroke-width="1.6" marker-end="url(#arr-green)"/>
+  <line x1="406" y1="317" x2="442" y2="317" stroke="#5B9A4D" stroke-width="1.6" marker-end="url(#arr-green)"/>
+  <line x1="406" y1="371" x2="442" y2="371" stroke="#5B9A4D" stroke-width="1.6" marker-end="url(#arr-green)"/>
+
+  <!-- 右列：4 个 AUTOSAR 目标模块卡片 -->
+  <g filter="url(#card-shadow)">
+    <!-- 1. LinSM -->
+    <rect x="636" y="88" width="404" height="68" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+    <rect x="637" y="89" width="402" height="24" rx="9" fill="#FAE2C8"/>
+    <text x="650" y="105" font-size="12.5" class="label-orange">LinSM（LIN 状态管理）</text>
+    <text x="1026" y="105" text-anchor="end" font-size="11" class="muted">来源：Nodes + Schedule_tables</text>
+    <text x="650" y="128" font-size="11.5" class="body">• 网络通道模式与调度表索引（LinSMScheduleIndex）</text>
+    <text x="650" y="146" font-size="11" class="muted">• ComM → LinSM → LinIf 协同表切换与 Go-to-Sleep</text>
+
+    <!-- 2. LinIf -->
+    <rect x="636" y="166" width="404" height="76" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="637" y="167" width="402" height="24" rx="9" fill="#DDE9F6"/>
+    <text x="650" y="183" font-size="12.5" class="label-blue">LinIf（LIN 接口层）</text>
+    <text x="1026" y="183" text-anchor="end" font-size="11" class="muted">来源：Frames + Tables + Attr</text>
+    <text x="650" y="206" font-size="11.5" class="body">• frames → LinIfFrame + PDU 位排布 + 校验类型</text>
+    <text x="650" y="224" font-size="11" class="body">• schedule_tables → LinIfScheduleTable；Attr → 从机参数</text>
+
+    <!-- 3. Com / PduR -->
+    <rect x="636" y="252" width="404" height="72" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+    <rect x="637" y="253" width="402" height="24" rx="9" fill="#E3DAF6"/>
+    <text x="650" y="269" font-size="12.5" class="label-purple">Com / PduR（信号打包与路由）</text>
+    <text x="1026" y="269" text-anchor="end" font-size="11" class="muted">来源：Signals + Encoding</text>
+    <text x="650" y="292" font-size="11.5" class="body">• signals → Com Signal / ISignal + SignalToPduMapping</text>
+    <text x="650" y="310" font-size="11" class="muted">• encoding → 物理值换算规则（在 SWC/RTE 按整数放大实现）</text>
+
+    <!-- 4. Dcm -->
+    <rect x="636" y="334" width="404" height="68" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+    <rect x="637" y="335" width="402" height="24" rx="9" fill="#FCE8B2"/>
+    <text x="650" y="351" font-size="12.5" class="label-yellow">Dcm（诊断通信管理）</text>
+    <text x="1026" y="351" text-anchor="end" font-size="11" class="muted">来源：Node_attributes + Diag</text>
+    <text x="650" y="374" font-size="11.5" class="body">• configured_NAD / P2_min / ST_min / N_As·N_Cr 超时</text>
+    <text x="650" y="392" font-size="11" class="muted">• Diagnostic_frames（0x3C MasterReq / 0x3D SlaveResp）</text>
+  </g>
+
+  <!-- 中央脊柱向右分流至 4 个 AUTOSAR 模块（4 条零交叉水平直箭头） -->
+  <line x1="592" y1="126" x2="630" y2="126" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+  <line x1="592" y1="204" x2="630" y2="204" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+  <line x1="592" y1="288" x2="630" y2="288" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+  <line x1="592" y1="368" x2="630" y2="368" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="434" width="1032" height="48" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="454" text-anchor="middle" font-size="12.5" class="label-blue">核心差异：DBC 仅管报文平面目录，LDF 内置主从拓扑、Schedule_tables 剧本与 NAD/response_error</text>
+  <text x="540" y="472" text-anchor="middle" font-size="11" class="muted">一个 LIN 网段仅允许 1 份 LDF（主节点唯一）；LIN offset 为小端连续 bit 序，不可直译 DBC Motorola 规则</text>
+</svg>

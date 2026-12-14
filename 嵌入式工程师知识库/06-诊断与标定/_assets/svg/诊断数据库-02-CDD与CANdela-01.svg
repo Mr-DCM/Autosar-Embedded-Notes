@@ -1,1 +1,163 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="297px" preserveAspectRatio="none" style="width:997px;height:297px;background:#FFFFFF;" version="1.1" viewBox="0 0 997 297" width="997px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="310" x="336.75" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="274" x="354.75" y="42.0459">CDD / ODX / Dcm &#37197;&#32622;&#29983;&#25104;&#38142;&#36335;</text><!--entity TPL--><g id="elem_TPL"><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="130" x="62.5" y="77.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="87" x="80.5" y="109.5122">OEM &#35786;&#26029;&#27169;&#26495;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="94" x="80.5" y="126.6699">(Template .cdd)</text></g><!--entity CDS--><g id="elem_CDS"><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="134" x="357.5" y="77.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="98" x="375.5" y="109.5122">CANdela Studio</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="90" x="375.5" y="126.6699">(ECU &#21464;&#20307;&#32534;&#36753;)</text></g><!--entity CDD--><g id="elem_CDD"><rect fill="#FFF2CC" height="70.3154" rx="7" ry="7" style="stroke:#BF9000;stroke-width:1.6;" width="121" x="607" y="77.7568"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="85" x="625" y="109.5122">CDD &#24037;&#31243;&#25991;&#20214;</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="34" x="625" y="126.6699">(.cdd)</text></g><!--entity ODX--><g id="elem_ODX"><rect fill="#FFF2CC" height="70.3154" rx="7" ry="7" style="stroke:#BF9000;stroke-width:1.6;" width="110" x="628.5" y="221.0668"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="59" x="646.5" y="252.8222">ODX &#23548;&#20986;</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="74" x="646.5" y="269.9799">(.odx / .pdx)</text></g><!--entity GEN--><g id="elem_GEN"><rect fill="#F0EBFA" height="70.3154" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="161" x="344" y="221.0668"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="65" x="362" y="252.8222">&#37197;&#32622;&#29983;&#25104;&#22120;</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="125" x="362" y="269.9799">(DaVinci / EB tresos)</text></g><!--entity DCM--><g id="elem_DCM"><rect fill="#EAF4E4" height="70.3154" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="157" x="7" y="221.0668"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="59" x="25" y="252.8222">Dcm &#37197;&#32622;</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="121" x="25" y="269.9799">(DcmDsp &#26381;&#21153;/DID)</text></g><!--entity TEST--><g id="elem_TEST"><rect fill="#FDF0E3" height="70.3154" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="112" x="879.5" y="221.0668"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="76" x="897.5" y="252.8222">CANoe.DiVa</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="65" x="897.5" y="269.9799">&#31561;&#27979;&#35797;&#24037;&#20855;</text></g><!--link TPL to CDS--><g id="link_TPL_CDS"><path d="M192.68,112.9168 C241.43,112.9168 301.89,112.9168 351.16,112.9168 " fill="none" id="TPL-to-CDS" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="357.16,112.9168,348.16,108.9168,352.16,112.9168,348.16,116.9168,357.16,112.9168" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="72" x="239" y="98.6141">&#22522;&#20110;&#27169;&#26495;&#21019;&#24314;</text></g><!--link CDS to CDD--><g id="link_CDS_CDD"><path d="M491.87,112.9168 C527.82,112.9168 565.73,112.9168 600.65,112.9168 " fill="none" id="CDS-to-CDD" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="606.65,112.9168,597.65,108.9168,601.65,112.9168,597.65,116.9168,606.65,112.9168" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="48" x="525.25" y="98.6141">&#20445;&#23384;&#24037;&#31243;</text></g><!--link CDD to ODX--><g id="link_CDD_ODX"><path d="M671.41,148.4868 C673.91,170.5468 676.4649,193.0649 678.9549,215.0549 " fill="none" id="CDD-to-ODX" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="679.63,221.0168,682.592,211.6239,679.0674,216.0486,674.6428,212.524,679.63,221.0168" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="72" x="685.93" y="189.7641">&#23548;&#20986;&#26631;&#20934;&#26684;&#24335;</text></g><!--reverse link GEN to ODX--><g id="link_GEN_ODX"><path d="M511.38,256.2268 C551.31,256.2268 592.45,256.2268 628.2,256.2268 " fill="none" id="GEN-backto-ODX" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="505.38,256.2268,514.38,260.2268,510.38,256.2268,514.38,252.2268,505.38,256.2268" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="72" x="530.75" y="241.9241">&#23548;&#20837;&#35786;&#26029;&#25551;&#36848;</text></g><!--reverse link DCM to GEN--><g id="link_DCM_GEN"><path d="M170.13,256.2268 C224.01,256.2268 289.29,256.2268 343.65,256.2268 " fill="none" id="DCM-backto-GEN" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="164.13,256.2268,173.13,260.2268,169.13,256.2268,173.13,252.2268,164.13,256.2268" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="128" x="190" y="241.9241">&#29983;&#25104;&#26381;&#21153;/DID/&#20250;&#35805;&#37197;&#32622;</text></g><!--link ODX to TEST--><g id="link_ODX_TEST"><path d="M738.8,256.2268 C780.38,256.2268 831.15,256.2268 873.02,256.2268 " fill="none" id="ODX-to-TEST" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="879.02,256.2268,870.02,252.2268,874.02,256.2268,870.02,260.2268,879.02,256.2268" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="89" x="764.5" y="241.9241">&#19968;&#33268;&#24615;/&#22238;&#24402;&#27979;&#35797;</text></g><!--link TPL to DCM--><!--link CDS to GEN--><!--SRC=[RP9FJnD16CRl-ob6JdhONHCvDKqJtTaO4m6JLc8Y79REs6uw-oVx9-2DIor2i0hQe5Y10x6NMWzgJMdfb-bibs_XEqon5Kasc-pxlhztdkUPlMMxHHOJYZHD__j4diT2tOyTfaPbwb2rigRPyAM45TlrhS1oaEiH6b8VtPkVAGQMMn75-RjAP4UC8WDZfACb_0pUkEYWY-hkUF1j_FuesNfxiN-UTZkA4j1YPBabc9vRCXTGsjbE6ksaTP8qXolkxG9rV6P5eAz8o9qvP8MeyEGnocRNM4npkLdQkBz8ABDGFeg9xG5h6ayHhn-C1llZVYCzVoTn0-Tlna4hxvwEMpj9epOw-mKBfcUAPZRxaZBchV-B2NEyq-UrdW0yiW5MDPziI4vqR-Pce-0VMm1ZQnakmmRUV82YW8PUA9SyD1TXYHy7FhkcUPgfu8iE3dsKVDxbsoSwVeGbZOq5e4i1fUv_UNbKm_QojUAEsw-JdpjfvmCamAjTcREPBm3fmQsMnBcA25uDx58vKdENCMOGF-gDUc_aRV6jGtxMKqHZPWh3r6ZOvEq36QuYIYhnrbreYtWoa_YIungllKgE-xnVLqH3PVI5s27iow7gwUJlgDVJuNT5DAw6XCiCad5E4z17_KzffoaZaaklb5sw0sc_DzFQZsJpgyuFl_31dan1MdrUjWcXxkf4B1mXpLshWum_]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="516" viewBox="0 0 1080 516">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1080" height="516" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="540" y="34" text-anchor="middle" font-size="18" class="title">CDD / ODX / Dcm 配置单向生成链路（CANdela 工作流）</text>
+  <text x="540" y="54" text-anchor="middle" font-size="12" class="subtitle">CANdela 是编辑器 · CDD 是编辑态工程（真源）· ODX / PDX 是标准交付物 · Dcm 配置是单向下游产物</text>
+
+  <!-- 3. 主视觉区 -->
+  <rect x="24" y="68" width="1032" height="368" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- ROW 1 (y=96..218): 1. OEM模板 -> 2. CANdela Studio -> 3. CDD工程 -> 4A. Vector 生态 -->
+  <!-- Card 1: OEM 模板 (Blue) -->
+  <g filter="url(#card-shadow)">
+    <rect x="42" y="96" width="186" height="122" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="43" y="97" width="184" height="28" rx="9" fill="#DCE7F5"/>
+    <text x="135" y="116" text-anchor="middle" font-size="12.5" class="label-blue">1. OEM 诊断模板</text>
+    <text x="135" y="142" text-anchor="middle" font-size="11" font-weight="700" fill="#2F4B6E">Template (.cdd)</text>
+    <text x="56" y="164" font-size="11" class="body">• 强制服务 / DID 规范</text>
+    <text x="56" y="183" font-size="11" class="body">• 锁定项不可删改</text>
+    <text x="56" y="203" font-size="10.5" class="muted">预设会话与安全策略</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="228" y1="157" x2="294" y2="157" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text x="261" y="147" text-anchor="middle" font-size="10.5" class="muted">模板填空</text>
+
+  <!-- Card 2: CANdela Studio (Blue) -->
+  <g filter="url(#card-shadow)">
+    <rect x="296" y="96" width="204" height="122" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="297" y="97" width="202" height="28" rx="9" fill="#DCE7F5"/>
+    <text x="398" y="116" text-anchor="middle" font-size="12.5" class="label-blue">2. CANdela Studio</text>
+    <text x="398" y="142" text-anchor="middle" font-size="11" font-weight="700" fill="#2F4B6E">变体派生与编辑</text>
+    <text x="310" y="164" font-size="11" class="body">• 基础 ← 派生变体继承</text>
+    <text x="310" y="183" font-size="11" class="body">• 填 22/2E/19/31 矩阵</text>
+    <text x="310" y="203" font-size="10.5" class="muted">运行一致性检查防漏</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="500" y1="157" x2="564" y2="157" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text x="532" y="147" text-anchor="middle" font-size="10.5" class="muted">保存工程</text>
+
+  <!-- Card 3: CDD 工程文件 (Yellow - Hub) -->
+  <g filter="url(#card-shadow)">
+    <rect x="566" y="96" width="194" height="122" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+    <rect x="567" y="97" width="192" height="28" rx="9" fill="#F7E3A8"/>
+    <text x="663" y="116" text-anchor="middle" font-size="12.5" class="label-yellow">3. CDD 工程文件</text>
+    <text x="663" y="142" text-anchor="middle" font-size="11" font-weight="700" fill="#8A6100">唯一真源 (.cdd)</text>
+    <text x="580" y="164" font-size="11" class="body">• 含编辑态与变体树</text>
+    <text x="580" y="183" font-size="11" class="body">• 团队内部版本受控</text>
+    <text x="580" y="203" font-size="10.5" class="muted">一般不跨公司直接交付</text>
+  </g>
+
+  <!-- Arrow 3 -> 4A (Vector 生态直读) -->
+  <line x1="760" y1="157" x2="830" y2="157" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <text x="795" y="147" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B3541E">直读 .cdd</text>
+
+  <!-- Card 4A: Vector 诊断/仿真工具 (Orange) -->
+  <g filter="url(#card-shadow)">
+    <rect x="832" y="96" width="204" height="122" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+    <rect x="833" y="97" width="202" height="28" rx="9" fill="#FAE1CA"/>
+    <text x="934" y="116" text-anchor="middle" font-size="12.5" class="label-orange">4A. Vector 内部工具</text>
+    <text x="846" y="144" font-size="11" class="body">• CANoe 诊断面板仿真</text>
+    <text x="846" y="164" font-size="11" class="body">• CANdela 诊断仪联调</text>
+    <text x="846" y="184" font-size="11" class="body">• 团队内快速验证 DID</text>
+    <text x="846" y="204" font-size="10.5" class="muted">需 Vector 生态授权</text>
+  </g>
+
+  <!-- Vertical Drop Arrow: Card 3 (CDD) -> Card 4B (ODX / PDX / ARXML) -->
+  <line x1="663" y1="218" x2="663" y2="288" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text x="675" y="258" font-size="10.5" font-weight="700" fill="#8A6100">导出标准交换格式</text>
+
+  <!-- ROW 2 (y=290..414): [6. Dcm 配置] <- [5. 配置生成器] <- [4B. ODX/PDX/ARXML] -> [4C. DiVa / EOL] -->
+  <!-- Card 4B: ODX / PDX / ARXML 导出 (Yellow) -->
+  <g filter="url(#card-shadow)">
+    <rect x="566" y="290" width="194" height="124" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+    <rect x="567" y="291" width="192" height="28" rx="9" fill="#F7E3A8"/>
+    <text x="663" y="310" text-anchor="middle" font-size="12.5" class="label-yellow">4B. 标准导出交付物</text>
+    <text x="663" y="336" text-anchor="middle" font-size="11" font-weight="700" fill="#8A6100">.odx / .pdx / ARXML</text>
+    <text x="580" y="358" font-size="11" class="body">• .pdx 打包自包含防缺件</text>
+    <text x="580" y="378" font-size="11" class="body">• 诊断描述 ARXML 导出</text>
+    <text x="580" y="398" font-size="10.5" class="muted">先过检查再发版本冻结</text>
+  </g>
+
+  <!-- Arrow 4B -> 5 (Leftward to Configurator) -->
+  <line x1="566" y1="352" x2="502" y2="352" stroke="#7B5FB5" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+  <text x="534" y="342" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5B3E96">导入描述</text>
+
+  <!-- Card 5: 配置生成器 (Purple) -->
+  <g filter="url(#card-shadow)">
+    <rect x="296" y="290" width="204" height="124" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+    <rect x="297" y="291" width="202" height="28" rx="9" fill="#E3DAF5"/>
+    <text x="398" y="310" text-anchor="middle" font-size="12.5" class="label-purple">5. BSW 配置生成器</text>
+    <text x="398" y="336" text-anchor="middle" font-size="11" font-weight="700" fill="#5B3E96">DaVinci / EB tresos</text>
+    <text x="310" y="358" font-size="11" class="body">• 诊断导入插件增量更新</text>
+    <text x="310" y="378" font-size="11" class="body">• 映射服务 / DID / 权限</text>
+    <text x="310" y="398" font-size="10.5" class="muted">CDD 变更必重走导入链</text>
+  </g>
+
+  <!-- Arrow 5 -> 6 (Leftward to Dcm 配置) -->
+  <line x1="296" y1="352" x2="230" y2="352" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <text x="263" y="342" text-anchor="middle" font-size="10.5" font-weight="700" fill="#3F6F35">生成配置</text>
+
+  <!-- Card 6: Dcm 配置 (Green) -->
+  <g filter="url(#card-shadow)">
+    <rect x="42" y="290" width="186" height="124" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+    <rect x="43" y="291" width="184" height="28" rx="9" fill="#D8EAD0"/>
+    <text x="135" y="310" text-anchor="middle" font-size="12.5" class="label-green">6. Dcm 模块配置</text>
+    <text x="135" y="336" text-anchor="middle" font-size="11" font-weight="700" fill="#3F6F35">DcmDsp（下游产物）</text>
+    <text x="56" y="358" font-size="11" class="body">• 服务 / DID / 会话矩阵</text>
+    <text x="56" y="378" font-size="11" class="body">• 人工挂钩 RTE / 例程回调</text>
+    <text x="56" y="398" font-size="10.5" class="muted">禁止手改 Dcm 回填 CDD</text>
+  </g>
+
+  <!-- Arrow 4B -> 4C (Rightward to DiVa / EOL) -->
+  <line x1="760" y1="352" x2="830" y2="352" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <text x="795" y="342" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B3541E">测试/产线</text>
+
+  <!-- Card 4C: DiVa / 产线 EOL (Orange) -->
+  <g filter="url(#card-shadow)">
+    <rect x="832" y="290" width="204" height="124" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+    <rect x="833" y="291" width="202" height="28" rx="9" fill="#FAE1CA"/>
+    <text x="934" y="310" text-anchor="middle" font-size="12.5" class="label-orange">4C. 产线 EOL 与 DiVa</text>
+    <text x="846" y="338" font-size="11" class="body">• CANoe.DiVa 生成用例</text>
+    <text x="846" y="358" font-size="11" class="body">• 产线 EOL 设备直接消费</text>
+    <text x="846" y="378" font-size="11" class="body">• 覆盖负响应 / 安全惩罚</text>
+    <text x="846" y="398" font-size="10.5" class="muted">跨公司交付一律用 PDX</text>
+  </g>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="450" width="1032" height="48" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="470" text-anchor="middle" font-size="12.5" class="label-blue">工程铁律：单向流转（CDD/ODX 是唯一真源 → Dcm 配置是下游产物），改 CDD 必触发“导出 → 导入 → 编译”流水线并绑定版本号</text>
+  <text x="540" y="488" text-anchor="middle" font-size="10.5" class="muted">变体管理原则：公共定义放基础变体（改一处全家族生效），高/低配差异放派生变体；防止 Dcm 缺 DID 触发 NRC 0x31</text>
+</svg>

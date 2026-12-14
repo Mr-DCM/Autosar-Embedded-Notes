@@ -1,1 +1,140 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="472px" preserveAspectRatio="none" style="width:604px;height:472px;background:#FFFFFF;" version="1.1" viewBox="0 0 604 472" width="604px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="281" x="154.5" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="245" x="172.5" y="42.0459">ODX &#22312;&#35786;&#26029;&#24320;&#21457;&#38142;&#36335;&#20013;&#30340;&#27969;&#36716;</text><!--entity OEM--><g id="elem_OEM"><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="176" x="213.5" y="77.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="87" x="231.5" y="109.5122">OEM &#35786;&#26029;&#35268;&#33539;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="140" x="231.5" y="126.6699">(CANdela/ODX &#32534;&#36753;&#22120;)</text></g><!--entity ODX--><g id="elem_ODX"><rect fill="#FFF2CC" height="70.3154" rx="7" ry="7" style="stroke:#BF9000;stroke-width:1.6;" width="166" x="218.5" y="237.0768"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="72" x="236.5" y="268.8322">ODX &#25968;&#25454;&#24211;</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="130" x="236.5" y="285.9899">(V/C/D/F/L &#31995;&#21015;&#25991;&#20214;)</text></g><!--entity SUP--><g id="elem_SUP"><rect fill="#EAF4E4" height="70.3154" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="135" x="7" y="396.3868"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="99" x="25" y="428.1422">&#20379;&#24212;&#21830; ECU &#23454;&#29616;</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="93" x="25" y="445.2999">(Dcm &#37197;&#32622;&#23545;&#29031;)</text></g><!--entity TOOL--><g id="elem_TOOL"><rect fill="#FDF0E3" height="70.3154" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="169" x="217" y="396.3868"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="97" x="235" y="428.1422">&#35786;&#26029;&#20202;/&#20135;&#32447;&#24037;&#20855;</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="133" x="235" y="445.2999">(CANdela/ODIS/&#33258;&#30740;)</text></g><!--entity TEST--><g id="elem_TEST"><rect fill="#F0EBFA" height="70.3154" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="137" x="461" y="396.3868"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="52" x="479" y="428.1422">&#20223;&#30495;&#27979;&#35797;</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="101" x="479" y="445.2999">(CANoe.DiVa &#31561;)</text></g><!--link OEM to ODX--><g id="link_OEM_ODX"><path d="M301.5,148.4368 C301.5,174.6668 301.5,204.5768 301.5,230.7868 " fill="none" id="OEM-to-ODX" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="301.5,236.7868,305.5,227.7868,301.5,231.7868,297.5,227.7868,301.5,236.7868" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="60" x="310.5" y="197.7741">&#23450;&#20041;&#24182;&#21457;&#24067;</text></g><!--link ODX to SUP--><g id="link_ODX_SUP"><path d="M223.72,307.7668 C191.5,322.0768 161.5,335.3868 161.5,335.3868 C161.5,335.3868 135.0779,364.288 110.2079,391.498 " fill="none" id="ODX-to-SUP" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="106.16,395.9268,115.1844,391.9823,109.5333,392.2362,109.2794,386.585,106.16,395.9268" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="104" x="170.5" y="357.0841">&#26381;&#21153;/DID/&#20250;&#35805;&#20381;&#25454;</text></g><!--link ODX to TOOL--><g id="link_ODX_TOOL"><path d="M301.5,307.7568 C301.5,333.9868 301.5,363.8968 301.5,390.1068 " fill="none" id="ODX-to-TOOL" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="301.5,396.1068,305.5,387.1068,301.5,391.1068,297.5,387.1068,301.5,396.1068" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="36" x="310.5" y="357.0841">&#23548;&#20837;&#21518;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="52" x="235.6563" y="377.1212">&#35748;&#35782; ECU</text></g><!--link ODX to TEST--><g id="link_ODX_TEST"><path d="M351.54,307.7568 C389.55,333.9868 436.6618,366.4889 474.6418,392.6989 " fill="none" id="ODX-to-TEST" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="479.58,396.1068,474.4445,387.7028,475.4648,393.2669,469.9007,394.2872,479.58,396.1068" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="72" x="444.92" y="357.0841">&#29983;&#25104;&#27979;&#35797;&#29992;&#20363;</text></g><!--SRC=[NP5BQrf168RtvrTCNRKBdRs8K3mM0cajc8Gkkl4of8UEPyICbEvQ4fjRpOMefSOaBJGeeNe29J5USl9dvZip-HUTyOGK2xEOo_izt_j-yyHn2xHQ92WMmu-BCqRNSBbQeb7-ZfH8z7q-vkYJnHrE2ShORn1qUihR2Lfzc7w2_SFx8ryDFN7Jb-sDuEgpklrjSLP6dA4yuvoLKD6fa09tc6jPPfDpLpKeaac_H256TJVKr_MtxjFKyrT5GdFOD97Jbl8FuNllMGJbrf1H9n9vMYN9v1n5IuFcPL0VmFX88rPm2jlu1Lv4yiy4jhu5hKqnkNvWQ6qYyP5GoZxCKuH_3EC6DB-WT6ePmU1Kxbrgc5qeeVjQNTuEm1l9MZV4P9TVQyngXH1tdXAc4PCBBCPTERw3uJdKXdEv5h9ORLx87uqGjPJ9B6eMgsZ2Vy74v4vspeAhNUKrGmGZCTjPoI7PttweJcUNT7MvMYbJKssP8KMZoLdGk8xH5gDj65thFuARTSlScbVZFuw2JXrsVc9xmSPYsbRUYV1Fz1GVLJDh6k9DeNOE1tiHDVYblDc08lz4na4SoSPPi7KGUfMDdl1t_m80]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="516" viewBox="0 0 1080 516">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 11px; font-weight: 700; fill: #8A6100; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1080" height="516" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="540" y="34" text-anchor="middle" font-size="18" class="title">ODX 在诊断开发链路中的流转（ISO 22901 / ASAM MCD-2D）</text>
+  <text x="540" y="54" text-anchor="middle" font-size="12" class="subtitle">一句话分工：ODX 描述“ECU 说什么诊断话” · Dcm 实现“ECU 怎么说这些话” · 诊断仪与产线靠 ODX 听懂</text>
+
+  <!-- 3. 主视觉区 -->
+  <rect x="24" y="68" width="1032" height="368" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- Left Node: OEM 诊断规范 (Blue) -->
+  <g filter="url(#card-shadow)">
+    <rect x="42" y="154" width="194" height="196" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="43" y="155" width="192" height="28" rx="9" fill="#DCE7F5"/>
+    <text x="139" y="174" text-anchor="middle" font-size="12.5" class="label-blue">1. OEM 诊断规范</text>
+    <rect x="56" y="194" width="166" height="44" rx="7" fill="#FFFFFF" stroke="#9DB4D1" stroke-width="1.1"/>
+    <text x="139" y="213" text-anchor="middle" font-size="11" font-weight="700" fill="#2F4B6E">CANdela / ODX 编辑器</text>
+    <text x="139" y="230" text-anchor="middle" font-size="10.5" class="muted">跨公司唯一真源定义</text>
+    <text x="56" y="262" font-size="11" class="body">• 服务 / DID / 例程 / DTC</text>
+    <text x="56" y="282" font-size="11" class="body">• 会话与安全锁定等级</text>
+    <text x="56" y="302" font-size="11" class="body">• Bootloader 刷写序列</text>
+    <text x="56" y="328" font-size="10.5" class="muted">发布冻结版数据库目录</text>
+  </g>
+
+  <!-- Arrow Left -> Center -->
+  <line x1="236" y1="252" x2="314" y2="252" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text x="275" y="242" text-anchor="middle" font-size="10.5" class="muted">定义并发布</text>
+
+  <!-- Center Hub: ODX 数据库 (Yellow) -->
+  <g filter="url(#card-shadow)">
+    <rect x="316" y="88" width="298" height="328" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+    <rect x="317" y="89" width="296" height="30" rx="9" fill="#F7E3A8"/>
+    <text x="465" y="109" text-anchor="middle" font-size="12.5" class="label-yellow">2. ODX 数据库（打包交付为 .pdx）</text>
+
+    <!-- 5 Categories -->
+    <rect x="330" y="128" width="270" height="48" rx="7" fill="#FFFFFF" stroke="#D8B74B" stroke-width="1.1"/>
+    <text x="342" y="147" font-size="11" class="mono">ODX-V</text>
+    <text x="386" y="147" font-size="11" font-weight="700" fill="#2F4B6E">车辆拓扑</text>
+    <text x="342" y="165" font-size="10.5" class="muted">整车有哪些 ECU 及其诊断单元（OEM 平台组）</text>
+
+    <rect x="330" y="182" width="270" height="48" rx="7" fill="#FFFFFF" stroke="#D8B74B" stroke-width="1.1"/>
+    <text x="342" y="201" font-size="11" class="mono">ODX-C</text>
+    <text x="386" y="201" font-size="11" font-weight="700" fill="#2F4B6E">连接通信</text>
+    <text x="342" y="219" font-size="10.5" class="muted">总线类型、寻址方式与协议栈参数（网络组）</text>
+
+    <rect x="330" y="236" width="270" height="52" rx="7" fill="#FFFFFF" stroke="#BF9000" stroke-width="1.3"/>
+    <text x="342" y="255" font-size="11" class="mono">ODX-D</text>
+    <text x="386" y="255" font-size="11" font-weight="700" fill="#8A6100">诊断数据（核心工作量）</text>
+    <text x="342" y="274" font-size="10.5" class="body">DIAG-LAYER / SERVICE / PARAM / 状态机</text>
+
+    <rect x="330" y="294" width="270" height="48" rx="7" fill="#FFFFFF" stroke="#D8B74B" stroke-width="1.1"/>
+    <text x="342" y="313" font-size="11" class="mono">ODX-F</text>
+    <text x="386" y="313" font-size="11" font-weight="700" fill="#2F4B6E">闪刷数据</text>
+    <text x="342" y="331" font-size="10.5" class="muted">刷写数据块、格式与安全机制（BL / 诊断共管）</text>
+
+    <rect x="330" y="348" width="270" height="52" rx="7" fill="#FFFFFF" stroke="#D8B74B" stroke-width="1.1"/>
+    <text x="342" y="367" font-size="11" class="mono">ODX-L</text>
+    <text x="386" y="367" font-size="11" font-weight="700" fill="#2F4B6E">复用字典</text>
+    <text x="342" y="386" font-size="10.5" class="muted">可复用 DOP（类型 + 换算 + 单位 + 限值）</text>
+  </g>
+
+  <!-- 3 Straight Orthogonal Fanout Arrows from Center Hub Right Edge (x=614 -> x=738, gap=124px) -->
+  <!-- Top Arrow -->
+  <line x1="614" y1="138" x2="736" y2="138" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <text x="675" y="128" text-anchor="middle" font-size="10.5" font-weight="700" fill="#3F6F35">服务/DID/会话依据</text>
+
+  <!-- Mid Arrow -->
+  <line x1="614" y1="252" x2="736" y2="252" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <text x="675" y="242" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B3541E">导入后“认识 ECU”</text>
+
+  <!-- Bottom Arrow -->
+  <line x1="614" y1="366" x2="736" y2="366" stroke="#7B5FB5" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+  <text x="675" y="356" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5B3E96">生成回归测试用例</text>
+
+  <!-- Right Card 1: 供应商 ECU 实现 (Green) -->
+  <g filter="url(#card-shadow)">
+    <rect x="740" y="88" width="296" height="100" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+    <rect x="741" y="89" width="294" height="28" rx="9" fill="#D8EAD0"/>
+    <text x="888" y="108" text-anchor="middle" font-size="12.5" class="label-green">3A. 供应商 ECU 实现（Dcm）</text>
+    <text x="754" y="136" font-size="11" class="body">• DaVinci / EB tresos 插件导入配置</text>
+    <text x="754" y="155" font-size="11" class="body">• 生成 DcmDsp 服务 / DID / 会话矩阵</text>
+    <text x="754" y="174" font-size="10.5" class="muted">与 ODX 同源派生，防止字节序错位</text>
+  </g>
+
+  <!-- Right Card 2: 诊断仪 / 产线工具 (Orange) -->
+  <g filter="url(#card-shadow)">
+    <rect x="740" y="202" width="296" height="100" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+    <rect x="741" y="203" width="294" height="28" rx="9" fill="#FAE1CA"/>
+    <text x="888" y="222" text-anchor="middle" font-size="12.5" class="label-orange">3B. 诊断仪 / 产线 EOL 工具</text>
+    <text x="754" y="250" font-size="11" class="body">• CANdela / ODIS / 自研仪直接消费</text>
+    <text x="754" y="269" font-size="11" class="body">• 不依赖编辑器授权，按发布件冻结</text>
+    <text x="754" y="288" font-size="10.5" class="muted">支持读写 DID、读 DTC 与产线刷写</text>
+  </g>
+
+  <!-- Right Card 3: 仿真与回归测试 (Purple) -->
+  <g filter="url(#card-shadow)">
+    <rect x="740" y="316" width="296" height="100" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+    <rect x="741" y="317" width="294" height="28" rx="9" fill="#E3DAF5"/>
+    <text x="888" y="336" text-anchor="middle" font-size="12.5" class="label-purple">3C. 仿真与自动化测试</text>
+    <text x="754" y="364" font-size="11" class="body">• CANoe.DiVa 自动生成一致性用例</text>
+    <text x="754" y="383" font-size="11" class="body">• 自动校验负响应、S3 超时与安全惩罚</text>
+    <text x="754" y="402" font-size="10.5" class="muted">防变体继承层覆盖或屏蔽父层服务</text>
+  </g>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="450" width="1032" height="48" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="470" text-anchor="middle" font-size="12.5" class="label-blue">记忆口诀：DBC 管周期报文 · A2L 管内存标定（XCP）· ODX 管诊断问答（UDS）；跨公司交付选打包自包含的 .pdx</text>
+  <text x="540" y="488" text-anchor="middle" font-size="10.5" class="muted">Schema 细节：ISO 22901-1 不设独立 DIAG-DID 元素，DID 号与字段通过 REQUEST/RESPONSE 的 PARAM（CODED-CONST / TABLE-ROW）+ DOP 描述</text>
+</svg>

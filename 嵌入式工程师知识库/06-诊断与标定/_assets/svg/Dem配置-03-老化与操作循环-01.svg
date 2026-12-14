@@ -45,36 +45,36 @@
 
   <!-- Upper Branch: 本循环失败过 -->
   <path d="M 556 210 L 556 140 L 664 140" fill="none" stroke="#D9534F" stroke-width="1.8" marker-end="url(#arr-red)"/>
-  <rect x="478" y="156" width="156" height="22" rx="5" fill="#FCEAEA" stroke="#D9534F" stroke-width="1"/>
-  <text x="556" y="171" text-anchor="middle" font-size="11" font-weight="bold" fill="#A12F2B">出现过 testFailed</text>
+  <rect x="394" y="156" width="150" height="22" rx="5" fill="#FCEAEA" stroke="#D9534F" stroke-width="1"/>
+  <text x="469" y="171" text-anchor="middle" font-size="11" font-weight="bold" fill="#A12F2B">出现过 testFailed</text>
 
   <rect x="668" y="106" width="184" height="68" rx="14" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.8"/>
   <text x="760" y="135" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#A12F2B">本循环失败过</text>
   <text x="760" y="157" text-anchor="middle" font-size="11.5" fill="#A12F2B">aging 计数清零</text>
 
-  <!-- Loop back from FAIL -> CS (routed cleanly across the top) -->
-  <path d="M 760 106 L 760 72 L 164 72 L 164 208" fill="none" stroke="#D9534F" stroke-width="1.7" stroke-dasharray="5,3" marker-end="url(#arr-red)"/>
-  <rect x="372" y="60" width="184" height="24" rx="6" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.1"/>
-  <text x="464" y="76" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#A12F2B">下一循环（aging 重新计数）</text>
+  <!-- Loop back from FAIL -> CS (routed cleanly across the top, pill above line) -->
+  <path d="M 760 106 L 760 84 L 164 84 L 164 208" fill="none" stroke="#D9534F" stroke-width="1.7" stroke-dasharray="5,3" marker-end="url(#arr-red)"/>
+  <rect x="372" y="54" width="184" height="24" rx="6" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.1"/>
+  <text x="464" y="70" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#A12F2B">下一循环（aging 重新计数）</text>
 
   <!-- Lower Branch: 本循环通过 -->
   <path d="M 556 280 L 556 350 L 664 350" fill="none" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
-  <rect x="478" y="302" width="156" height="22" rx="5" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1"/>
-  <text x="556" y="317" text-anchor="middle" font-size="11" font-weight="bold" fill="#3F6F35">本循环测试全通过</text>
+  <rect x="394" y="302" width="150" height="22" rx="5" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1"/>
+  <text x="469" y="317" text-anchor="middle" font-size="11" font-weight="bold" fill="#3F6F35">本循环测试全通过</text>
 
   <rect x="668" y="316" width="184" height="68" rx="14" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.8"/>
   <text x="760" y="345" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#3F6F35">本循环通过</text>
   <text x="760" y="367" text-anchor="middle" font-size="11.5" fill="#3F6F35">aging 计数 + 1</text>
 
-  <!-- Loop back from PASS -> CS (routed cleanly along bottom-left) -->
-  <path d="M 712 384 L 712 422 L 164 422 L 164 282" fill="none" stroke="#5B9A4D" stroke-width="1.7" stroke-dasharray="5,3" marker-end="url(#arr-green)"/>
-  <rect x="356" y="410" width="176" height="24" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.1"/>
-  <text x="444" y="426" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#3F6F35">计数未满 → 下一循环</text>
+  <!-- Loop back from PASS -> CS (routed cleanly along bottom-left, pill below line) -->
+  <path d="M 712 384 L 712 404 L 164 404 L 164 282" fill="none" stroke="#5B9A4D" stroke-width="1.7" stroke-dasharray="5,3" marker-end="url(#arr-green)"/>
+  <rect x="356" y="414" width="176" height="24" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.1"/>
+  <text x="444" y="430" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#3F6F35">计数未满 → 下一循环</text>
 
   <!-- PASS -> AGED -> End -->
   <path d="M 852 350 L 892 350 L 892 280" fill="none" stroke="#7B5FB5" stroke-width="1.8" marker-end="url(#arr-purple)"/>
-  <rect x="858" y="302" width="122" height="22" rx="5" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1"/>
-  <text x="919" y="317" text-anchor="middle" font-size="11" font-weight="bold" fill="#5B3E96">连续 N 循环通过</text>
+  <rect x="904" y="302" width="122" height="22" rx="5" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1"/>
+  <text x="965" y="317" text-anchor="middle" font-size="11" font-weight="bold" fill="#5B3E96">连续 N 循环通过</text>
 
   <!-- State 6: AGED -->
   <rect x="876" y="198" width="162" height="80" rx="14" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="2"/>

@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="620" viewBox="0 0 1100 620">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 11px; fill: #1F3A5F; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1100" height="620" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="550" y="34" text-anchor="middle" font-size="18" class="title">嵌入式侵入式双向链表：哨兵节点、O(1) 断链与宿主反查</text>
+  <text x="550" y="54" text-anchor="middle" font-size="12" class="subtitle">零 malloc 静态对象挂载 · Sentinel 消除头节点特判 · container_of 偏移回退 vs owner 反向指针</text>
+
+  <!-- 3. 顶部面板：带哨兵的双向循环链表 & O(1) 删除改线 -->
+  <rect x="24" y="70" width="1052" height="240" rx="12" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4" filter="url(#card-shadow)"/>
+  <rect x="25" y="71" width="1050" height="28" rx="8" fill="#EDF3FA"/>
+  <text x="550" y="90" text-anchor="middle" font-size="12" class="label-blue">1. 哨兵节点（Sentinel）双向循环链表与 O(1) List_Remove 指针重连</text>
+
+  <!-- 4 个节点卡片（y=146..234, h=88） -->
+  <rect x="44" y="146" width="178" height="88" rx="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+  <text x="133" y="166" text-anchor="middle" font-size="12" class="label-yellow">sentinel (伪头节点)</text>
+  <text x="133" y="186" text-anchor="middle" font-size="11" class="mono">next / prev / owner=NULL</text>
+  <text x="133" y="205" text-anchor="middle" font-size="10.5" class="body">不存业务数据，消除头判空</text>
+  <text x="133" y="222" text-anchor="middle" font-size="10.5" class="muted">空链自指: next=prev=&amp;sentinel</text>
+
+  <rect x="302" y="146" width="186" height="88" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <text x="395" y="166" text-anchor="middle" font-size="12" class="label-blue">SwTimer A (静态池[0])</text>
+  <rect x="314" y="175" width="162" height="28" rx="5" fill="#FFFFFF" stroke="#9DB4D1" stroke-width="1.1"/>
+  <text x="395" y="193" text-anchor="middle" font-size="10.5" class="mono">ListNode: next / prev</text>
+  <text x="395" y="221" text-anchor="middle" font-size="10.5" class="body">deltaMs=10 | cb=TaskA</text>
+
+  <rect x="572" y="146" width="186" height="88" rx="8" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="665" y="166" text-anchor="middle" font-size="12" class="label-red">SwTimer B (待 O(1) 摘除)</text>
+  <rect x="584" y="175" width="162" height="28" rx="5" fill="#FFFFFF" stroke="#E29A97" stroke-width="1.1"/>
+  <text x="665" y="193" text-anchor="middle" font-size="10.5" class="mono">node-&gt;prev-&gt;next = next</text>
+  <text x="665" y="221" text-anchor="middle" font-size="10.5" class="label-red">摘除后置 next=prev=NULL</text>
+
+  <rect x="842" y="146" width="190" height="88" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <text x="937" y="166" text-anchor="middle" font-size="12" class="label-blue">SwTimer C (静态池[2])</text>
+  <rect x="854" y="175" width="166" height="28" rx="5" fill="#FFFFFF" stroke="#9DB4D1" stroke-width="1.1"/>
+  <text x="937" y="193" text-anchor="middle" font-size="10.5" class="mono">ListNode: next / prev</text>
+  <text x="937" y="221" text-anchor="middle" font-size="10.5" class="body">deltaMs=25 | cb=TaskC</text>
+
+  <!-- sentinel <-> A 双向实线连接 -->
+  <line x1="222" y1="176" x2="299" y2="176" stroke="#7A96BC" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <text x="262" y="169" text-anchor="middle" font-size="10.5" class="mono">next</text>
+  <line x1="302" y1="204" x2="225" y2="204" stroke="#5A6B84" stroke-width="1.5" marker-end="url(#arr-slate)"/>
+  <text x="262" y="220" text-anchor="middle" font-size="10.5" class="muted">prev</text>
+
+  <!-- 旧连接虚线 (跳过交叉检测) -->
+  <line x1="488" y1="190" x2="569" y2="190" stroke="#AAB8CC" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <line x1="758" y1="190" x2="839" y2="190" stroke="#AAB8CC" stroke-width="1.4" stroke-dasharray="4,3"/>
+
+  <!-- 顶部绕过 B 的 O(1) 重连走廊 (y=124) -->
+  <path d="M 446 146 V 124 H 886 V 143" fill="none" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)" marker-start="url(#arr-green)"/>
+  <text x="665" y="116" text-anchor="middle" font-size="11" class="label-green">O(1) 断链重连：A.next = C; C.prev = A（已知节点直接改指针，无需遍历找前驱）</text>
+
+  <!-- 底部环形闭合走廊 (y=252) -->
+  <path d="M 937 234 V 252 H 133 V 237" fill="none" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)" marker-start="url(#arr-slate)"/>
+  <text x="550" y="270" text-anchor="middle" font-size="11" class="body">环形闭合：C.next 指向 sentinel · sentinel.prev 指向 C（头插/尾插/删除完全统一分支）</text>
+  <text x="550" y="294" text-anchor="middle" font-size="10.5" class="muted">vs 顺序数组删除 O(n) 整体元素前移 · MCU 静态宿主数组（如 SwTimer Pool[N]）提供存储，零动态分配</text>
+
+  <!-- 4. 左下：外部容器式 vs 侵入式 + container_of -->
+  <rect x="24" y="322" width="516" height="224" rx="12" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.4" filter="url(#card-shadow)"/>
+  <rect x="25" y="323" width="514" height="28" rx="8" fill="#F0EBFA"/>
+  <text x="282" y="342" text-anchor="middle" font-size="12" class="label-purple">2. 外部容器式 vs 侵入式节点（container_of 偏移反查）</text>
+
+  <rect x="38" y="362" width="204" height="170" rx="8" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.2"/>
+  <text x="140" y="382" text-anchor="middle" font-size="11.5" class="label-blue">外部容器式（不推荐）</text>
+  <rect x="52" y="394" width="176" height="44" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="140" y="412" text-anchor="middle" font-size="10.5" class="mono">struct Node {</text>
+  <text x="140" y="429" text-anchor="middle" font-size="10.5" class="mono">  void *data; next; };</text>
+  <text x="140" y="460" text-anchor="middle" font-size="10.5" class="body">节点与对象需分配两次内存</text>
+  <text x="140" y="480" text-anchor="middle" font-size="10.5" class="body">删节点忘删对象 -&gt; 内存泄漏</text>
+  <text x="140" y="500" text-anchor="middle" font-size="10.5" class="label-red">违背 AUTOSAR 静态分配原则</text>
+
+  <rect x="256" y="362" width="270" height="170" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.3"/>
+  <text x="391" y="382" text-anchor="middle" font-size="11.5" class="label-green">侵入式宿主布局（零额外分配）</text>
+  <rect x="270" y="394" width="242" height="34" rx="5" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.2"/>
+  <text x="391" y="415" text-anchor="middle" font-size="10.5" class="mono">offset 0: ListNode node (&lt;- ptr)</text>
+  <rect x="270" y="432" width="242" height="28" rx="5" fill="#FFFFFF" stroke="#8EBE82" stroke-width="1"/>
+  <text x="391" y="450" text-anchor="middle" font-size="10.5" class="mono">+8B: uint32 timeoutMs / deltaMs</text>
+  <rect x="270" y="464" width="242" height="28" rx="5" fill="#FFFFFF" stroke="#8EBE82" stroke-width="1"/>
+  <text x="391" y="482" text-anchor="middle" font-size="10.5" class="mono">+12B: TimerCb callback / cbArg</text>
+  <text x="391" y="516" text-anchor="middle" font-size="10.5" class="label-purple">(type*)((char*)ptr - offsetof(type,mem))</text>
+
+  <!-- 5. 右下：MISRA-C 权衡 -->
+  <rect x="560" y="322" width="516" height="224" rx="12" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.4" filter="url(#card-shadow)"/>
+  <rect x="561" y="323" width="514" height="28" rx="8" fill="#FDF0E3"/>
+  <text x="818" y="342" text-anchor="middle" font-size="12" class="label-orange">3. MISRA-C:2012 工程权衡：写法 A (owner) vs 写法 B</text>
+
+  <rect x="574" y="362" width="488" height="80" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.3"/>
+  <text x="588" y="382" font-size="11.5" class="label-green">写法 A：节点内嵌 void *owner（AUTOSAR 栈首选，零 UB）</text>
+  <text x="586" y="403" font-size="10.5" class="body">优点：规避 Rule 11.3(Required) 异类指针强转与手写 offsetof UB(R21.2)</text>
+  <text x="586" y="424" font-size="10.5" class="body">代价：每节点 +4B；(SwTimer*)cur-&gt;owner 触 Rule 11.5(Advisory) 需备案</text>
+
+  <rect x="574" y="452" width="488" height="80" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.3"/>
+  <text x="586" y="472" font-size="11.5" class="label-orange">写法 B：标准 &lt;stddef.h&gt; offsetof + container_of（省 4B/节点）</text>
+  <text x="586" y="493" font-size="10.5" class="body">优点：内存最省，通用泛化；必须用 &lt;stddef.h&gt; offsetof (禁 ((TYPE*)0))</text>
+  <text x="586" y="514" font-size="10.5" class="body">代价：触 Rule 11.3 / 11.8(Required)，须立项 Deviation + 单元测试覆盖</text>
+
+  <!-- 6. 底部工程总结栏 -->
+  <rect x="24" y="558" width="1052" height="48" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="550" y="578" text-anchor="middle" font-size="12" class="label-blue">防错要点：Remove 后强制 next=prev=NULL · 遍历删节点先暂存 next = cur-&gt;next · 差分队列按 deltaMs 递增挂载才可 Tick break</text>
+  <text x="550" y="596" text-anchor="middle" font-size="10.5" class="muted">同对象挂多条链须放多个 ListNode 成员（如 timeoutNode + typeNode），不可放入 union；跨 ISR/任务写链表必关中断</text>
+</svg>

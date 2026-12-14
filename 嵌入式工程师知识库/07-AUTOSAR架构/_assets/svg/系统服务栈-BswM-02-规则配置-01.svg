@@ -1,1 +1,120 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="651px" preserveAspectRatio="none" style="width:880px;height:651px;background:#FFFFFF;" version="1.1" viewBox="0 0 880 651" width="880px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="467" x="199.5" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="431" x="217.5" y="42.0459">&#35268;&#21017;&#35299;&#21078;&#65306;&#20197;"KL15 OFF &#19988;&#24635;&#32447;&#38745;&#40664;&#8594;&#30561;&#30496;&#20934;&#22791;"&#20026;&#20363;</text><!--cluster BswMRule_PrepSleep--><g id="cluster_BswMRule_PrepSleep"><path d="M13,76.7568 L214,76.7568 A10.5,10.5 0 0 1 221,83.7568 L228,122.5137 L866,122.5137 A7,7 0 0 1 873,129.5137 L873,530.6968 A7,7 0 0 1 866,537.6968 L13,537.6968 A7,7 0 0 1 6,530.6968 L6,83.7568 A7,7 0 0 1 13,76.7568 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.4;"/><line style="stroke:#AAB8CC;stroke-width:1.4;" x1="6" x2="228" y1="122.5137" y2="122.5137"/><text fill="#4A5A72" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="193" x="18" y="105.8027">BswMRule_PrepSleep</text></g><!--entity C1--><g id="elem_C1"><rect fill="#EAF4E4" height="80.3154" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="239" x="21.5" y="134.7568"/><rect fill="#EAF4E4" height="10" style="stroke:#5B9A4D;stroke-width:1.6;" width="15" x="240.5" y="139.7568"/><rect fill="#EAF4E4" height="2" style="stroke:#5B9A4D;stroke-width:1.6;" width="4" x="238.5" y="141.7568"/><rect fill="#EAF4E4" height="2" style="stroke:#5B9A4D;stroke-width:1.6;" width="4" x="238.5" y="145.7568"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="81" x="44.5" y="176.5122">Condition C1</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="183" x="44.5" y="193.6699">ECUM_MODE == POST_RUN</text></g><!--entity C2--><g id="elem_C2"><rect fill="#EAF4E4" height="80.3154" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="225" x="335.5" y="134.7568"/><rect fill="#EAF4E4" height="10" style="stroke:#5B9A4D;stroke-width:1.6;" width="15" x="540.5" y="139.7568"/><rect fill="#EAF4E4" height="2" style="stroke:#5B9A4D;stroke-width:1.6;" width="4" x="538.5" y="141.7568"/><rect fill="#EAF4E4" height="2" style="stroke:#5B9A4D;stroke-width:1.6;" width="4" x="538.5" y="145.7568"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="81" x="358.5" y="176.5122">Condition C2</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="169" x="358.5" y="193.6699">CANSM_MODE == SILENT</text></g><!--entity C3--><g id="elem_C3"><rect fill="#EAF4E4" height="80.3154" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="222" x="635" y="134.7568"/><rect fill="#EAF4E4" height="10" style="stroke:#5B9A4D;stroke-width:1.6;" width="15" x="837" y="139.7568"/><rect fill="#EAF4E4" height="2" style="stroke:#5B9A4D;stroke-width:1.6;" width="4" x="835" y="141.7568"/><rect fill="#EAF4E4" height="2" style="stroke:#5B9A4D;stroke-width:1.6;" width="4" x="835" y="145.7568"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="81" x="658" y="176.5122">Condition C3</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="166" x="658" y="193.6699">NVM_PENDING == FALSE</text></g><!--entity LE--><g id="elem_LE"><rect fill="#FFF2CC" height="80.3154" rx="7" ry="7" style="stroke:#BF9000;stroke-width:1.6;" width="183" x="356.5" y="272.0668"/><rect fill="#FFF2CC" height="10" style="stroke:#BF9000;stroke-width:1.6;" width="15" x="519.5" y="277.0668"/><rect fill="#FFF2CC" height="2" style="stroke:#BF9000;stroke-width:1.6;" width="4" x="517.5" y="279.0668"/><rect fill="#FFF2CC" height="2" style="stroke:#BF9000;stroke-width:1.6;" width="4" x="517.5" y="283.0668"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="108" x="379.5" y="313.8222">LogicalExpression</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="127" x="379.5" y="330.9799">C1 AND C2 AND C3</text></g><!--entity AT--><g id="elem_AT"><rect fill="#EDF3FA" height="80.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="410" x="91" y="441.3868"/><rect fill="#EDF3FA" height="10" style="stroke:#7A96BC;stroke-width:1.6;" width="15" x="481" y="446.3868"/><rect fill="#EDF3FA" height="2" style="stroke:#7A96BC;stroke-width:1.6;" width="4" x="479" y="448.3868"/><rect fill="#EDF3FA" height="2" style="stroke:#7A96BC;stroke-width:1.6;" width="4" x="479" y="452.3868"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="94" x="114" y="483.1422">ActionList_True</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="354" x="114" y="500.2999">&#20572;&#35843;&#24230;&#34920;&#8594;NvM_WriteAll&#8594;ComM &#30561;&#30496;&#8594;EcuM &#35831;&#27714; SLEEP</text></g><!--entity AF--><g id="elem_AF"><rect fill="#F0EBFA" height="80.3154" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="212" x="576" y="441.3868"/><rect fill="#F0EBFA" height="10" style="stroke:#7B5FB5;stroke-width:1.6;" width="15" x="768" y="446.3868"/><rect fill="#F0EBFA" height="2" style="stroke:#7B5FB5;stroke-width:1.6;" width="4" x="766" y="448.3868"/><rect fill="#F0EBFA" height="2" style="stroke:#7B5FB5;stroke-width:1.6;" width="4" x="766" y="452.3868"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="97" x="599" y="483.1422">ActionList_False</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="156" x="599" y="500.2999">&#65288;&#24674;&#22797;&#36816;&#34892;&#24577;&#21160;&#20316;&#65292;&#21487;&#36873;&#65289;</text></g><g id="elem_GMN14"><path d="M212.5,589.6968 L212.5,636.0123 A7,7 0 0 0 219.5,643.0123 L372.5,643.0123 A7,7 0 0 0 379.5,636.0123 L379.5,592.6968 L369.5,582.6968 L300,582.6968 L296,522.0468 L292,582.6968 L219.5,582.6968 A7,7 0 0 0 212.5,589.6968 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><path d="M369.5,582.6968 L369.5,589.1968 A3.5,3.5 0 0 0 373,592.6968 L379.5,592.6968 L369.5,582.6968 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="130" x="226.5" y="609.4522">&#21160;&#20316;&#39034;&#24207;&#21363;&#21015;&#34920;&#39034;&#24207;&#65292;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="130" x="226.5" y="626.6099">&#36880;&#26465;&#25191;&#34892;&#65292;&#26080;&#33258;&#21160;&#22238;&#28378;</text></g><!--link C1 to LE--><g id="link_C1_LE"><path d="M230.62,215.4168 C270.8,233.1268 312.5894,251.5474 352.7794,269.2574 " fill="none" id="C1-to-LE" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="358.27,271.6768,351.6471,264.3873,353.6945,269.6606,348.4212,271.708,358.27,271.6768" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link C2 to LE--><g id="link_C2_LE"><path d="M448,215.4168 C448,233.1968 448,248.1468 448,265.9068 " fill="none" id="C2-to-LE" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="448,271.9068,452,262.9068,448,266.9068,444,262.9068,448,271.9068" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link C3 to LE--><g id="link_C3_LE"><path d="M659,215.4168 C620.01,233.1268 579.5733,251.4866 540.5633,269.1966 " fill="none" id="C3-to-LE" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="535.1,271.6768,544.9485,271.5986,539.6528,269.6099,541.6415,264.3142,535.1,271.6768" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link LE to AT--><g id="link_LE_AT"><path d="M403.94,352.6868 C387.61,367.2968 373,380.3868 373,380.3868 C373,380.3868 351.6182,408.211 330.0882,436.201 " fill="none" id="LE-to-AT" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="326.43,440.9568,335.0878,436.2619,329.4785,436.9937,328.7467,431.3843,326.43,440.9568" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="168" x="382" y="402.0841">&#34920;&#36798;&#24335;&#20026;&#30495;&#65288;&#25353;&#35268;&#21017;&#35302;&#21457;&#31574;&#30053;&#65289;</text></g><!--link LE to AF--><g id="link_LE_AF"><path d="M521.8,352.8768 C548.86,367.4168 573,380.3868 573,380.3868 C573,380.3868 604.0314,408.9078 634.5014,436.8978 " fill="none" id="LE-to-AF" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="638.92,440.9568,634.998,431.9226,635.2378,437.5743,629.586,437.8141,638.92,440.9568" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="120" x="617.26" y="402.0841">&#34920;&#36798;&#24335;&#20026;&#20551;&#65288;&#33509;&#37197;&#32622;&#65289;</text></g><!--SRC=[TP9TRz9G6CVl-HH7xc5Xn1kpBK4ePh4jP6Lw8QRXvOZD3cr3MwSnIy2N0Gx2DBgv2JfqZCL4f_721HZxBeRJbYk-Wazfc776f4cVfps_vtV-fxqYoHbYP37o- -SkBbrHY3Qd6ddYq-_ZFFQjfVqIT1vTqWb6TlSPhUpPtK-qkZCPx8_w7UzDDd0LnQ9HD3fzRHRxLkzytDeRzz_-sdnbjTfMyu2MD-bXsJiwxOs6MnurbLbBvJ3oNjVMkHM3O35UmAf0C5QzwB47eJjXHSvAkgJ8A1n8oanubHEvM8H1Yuie7XCIuiegVnUbD7YB5XPo1OpbfQLBt7nI3eTuuGyeBBCCdt2n-VzYmQJCt-B4ECD7blaR3XSDiGBZOi6_CLR9IPaKOHwg1QnfW8CoW49yn15CRy4fnpB0FSA4AEik6CeuCbRIT35HC71IfgMc_UqfxHtPxMCuDFu19zukI3eE4G9jMCbpo3r8w9YCmI7xvAVv_GaIM8Q9JnsX13ZInC3_6A8fee5YCgYOfO_qi6wVRzljcbaiqHV7exFcP52ZZPDniJePLDr9KPYa6WMLEBCsF139vrk241v8DQk2imgoEHNeho7Ol3qSqa43lhFL_E0OQzNPxt946o-jBplMcmw8Bh3e9OoMoe3PMvtnyxfrzjLPAYiwHcb5rvKyKkw12VAvMn-tUxJNeFKVjB8BGzmMyi22SN7RRBNDQXUYmXDpzy0kVmQAldjlzlSzMCuYP-vl]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="480" viewBox="0 0 1080 480">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 11px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1080" height="480" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="540" y="34" text-anchor="middle" class="title" font-size="18">规则解剖：以“KL15 OFF 且总线静默 → 睡眠准备”为例</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle" font-size="12">每条 BswM 规则均由“原子条件列表 + 两级布尔表达式 + 真/假动作列表”三段构成</text>
+
+  <!-- 3. 主容器：BswMRule_PrepSleep -->
+  <rect x="24" y="72" width="1032" height="328" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="84" width="186" height="24" rx="12" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="133" y="100" text-anchor="middle" class="mono" font-size="11.5">BswMRule_PrepSleep</text>
+
+  <!-- 左栏：三条条件 -->
+  <text x="156" y="128" text-anchor="middle" class="label-green" font-size="12">① 条件列表（ModeCondition）</text>
+
+  <g filter="url(#card-shadow)">
+    <rect x="44" y="140" width="224" height="68" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+    <rect x="45" y="141" width="222" height="24" rx="9" fill="#DCECD4"/>
+    <text x="156" y="157" text-anchor="middle" class="label-green" font-size="11.5">Condition C1</text>
+    <text x="156" y="182" text-anchor="middle" class="mono" font-size="11">ECUM_MODE == POST_RUN</text>
+    <text x="156" y="199" text-anchor="middle" class="muted" font-size="10">本地下电准备信号就绪</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="44" y="224" width="224" height="68" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+    <rect x="45" y="225" width="222" height="24" rx="9" fill="#DCECD4"/>
+    <text x="156" y="241" text-anchor="middle" class="label-green" font-size="11.5">Condition C2</text>
+    <text x="156" y="266" text-anchor="middle" class="mono" font-size="11">CANSM_MODE == SILENT</text>
+    <text x="156" y="283" text-anchor="middle" class="muted" font-size="10">CAN 总线已进入静默状态</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="44" y="308" width="224" height="68" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+    <rect x="45" y="309" width="222" height="24" rx="9" fill="#DCECD4"/>
+    <text x="156" y="325" text-anchor="middle" class="label-green" font-size="11.5">Condition C3</text>
+    <text x="156" y="350" text-anchor="middle" class="mono" font-size="11">NVM_PENDING == FALSE</text>
+    <text x="156" y="367" text-anchor="middle" class="muted" font-size="10">NvM 落盘任务已全部完成</text>
+  </g>
+
+  <!-- 中栏：LogicalExpression -->
+  <text x="442" y="128" text-anchor="middle" class="label-yellow" font-size="12">② 逻辑表达式</text>
+  <g filter="url(#card-shadow)">
+    <rect x="336" y="182" width="212" height="152" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+    <rect x="337" y="183" width="210" height="28" rx="9" fill="#FBE6A2"/>
+    <text x="442" y="201" text-anchor="middle" class="label-yellow" font-size="12">LogicalExpression</text>
+    <rect x="356" y="226" width="172" height="40" rx="8" fill="#FFFFFF" stroke="#D8B74B" stroke-width="1.2"/>
+    <text x="442" y="250" text-anchor="middle" class="mono" font-size="12">C1 AND C2 AND C3</text>
+    <text x="442" y="290" text-anchor="middle" class="body" font-size="11">仅两级结构：条件 + 布尔组合</text>
+    <text x="442" y="310" text-anchor="middle" class="muted" font-size="10.5">按 CONDITION / TRIGGERED 触发</text>
+  </g>
+
+  <!-- 左栏 → 中栏 正交均分端口 -->
+  <path d="M 268 174 L 302 174 L 302 222 L 330 222" fill="none" stroke="#5B9A4D" stroke-width="1.6" marker-end="url(#arr-green)"/>
+  <line x1="268" y1="258" x2="330" y2="258" stroke="#5B9A4D" stroke-width="1.6" marker-end="url(#arr-green)"/>
+  <path d="M 268 342 L 302 342 L 302 294 L 330 294" fill="none" stroke="#5B9A4D" stroke-width="1.6" marker-end="url(#arr-green)"/>
+
+  <!-- 右栏：ActionList_True & ActionList_False -->
+  <text x="854" y="128" text-anchor="middle" class="label-blue" font-size="12">③ 动作列表（ActionList）</text>
+
+  <g filter="url(#card-shadow)">
+    <rect x="670" y="140" width="368" height="128" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="671" y="141" width="366" height="26" rx="9" fill="#DCE7F5"/>
+    <text x="854" y="159" text-anchor="middle" class="label-blue" font-size="12">ActionList_True（表达式为真）</text>
+    <text x="854" y="185" text-anchor="middle" class="mono" font-size="11">1.停调度表 → 2.NvM_WriteAll → 3.ComM睡眠 → 4.EcuM SLEEP</text>
+    <rect x="690" y="202" width="328" height="48" rx="6" fill="#FFFFFF" stroke="#9DB4D1" stroke-width="1.1"/>
+    <text x="854" y="221" text-anchor="middle" class="label-orange" font-size="11">动作顺序即列表顺序，逐条执行，无自动回滚</text>
+    <text x="854" y="239" text-anchor="middle" class="muted" font-size="10.5">排序铁律：先发令开/停底层机制，后通知上层 SWC</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="670" y="286" width="368" height="90" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+    <rect x="671" y="287" width="366" height="26" rx="9" fill="#E4DCF5"/>
+    <text x="854" y="305" text-anchor="middle" class="label-purple" font-size="12">ActionList_False（表达式为假 · 若配置）</text>
+    <text x="854" y="331" text-anchor="middle" class="body" font-size="11">恢复运行态动作（如撤销 SLEEP_PENDING、重开调度表）</text>
+    <text x="854" y="352" text-anchor="middle" class="muted" font-size="10.5">注意：严禁偷懒用 False 分支作兜底开启（如 0x28 通信控制误开 NM）</text>
+  </g>
+
+  <!-- 中栏 → 右栏 分支连线 -->
+  <path d="M 548 228 L 578 228 L 578 204 L 664 204" fill="none" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <text x="621" y="193" text-anchor="middle" class="label-blue" font-size="10.5">表达式为真</text>
+
+  <path d="M 548 292 L 578 292 L 578 342 L 664 342" fill="none" stroke="#7B5FB5" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#arr-purple)"/>
+  <text x="621" y="331" text-anchor="middle" class="label-purple" font-size="10.5">为假（可选）</text>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="414" width="1032" height="50" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="434" text-anchor="middle" class="label-blue" font-size="11.5">工程规范：整条睡眠策略应拆为“裁决置标志 → 静默确认 → 执行睡眠”多条规则接力，单一职责便于评审与排障</text>
+  <text x="540" y="452" text-anchor="middle" class="muted" font-size="10.5">排障必查三项：ModeRequestPort 初始值（BswMModeInitValue）、True/False 双分支对称性、内部模式量单写者原则</text>
+</svg>

@@ -1,1 +1,147 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="641px" preserveAspectRatio="none" style="width:546px;height:641px;background:#FFFFFF;" version="1.1" viewBox="0 0 546 641" width="546px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="338" x="102.75" y="15"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="302" x="120.75" y="52.0459">S32K &#22797;&#20301;&#21518;&#30828;&#20214;&#21462;&#21521;&#37327;&#19982;&#36719;&#20214;&#39318;&#21160;&#20316;</text><ellipse cx="160" cy="90.7568" fill="#1F3A5F" rx="10" ry="10" style="stroke:#5A6B84;stroke-width:1.0;"/><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="298" x="11" y="120.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="262" x="29" y="152.5122">&#22797;&#20301;&#28304;&#35302;&#21457;&#65288;POR/LVD/WDOG/&#36719;/&#35843;&#35797;&#8230;&#65289;</text><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="231" x="44.5" y="193.9146"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="195" x="62.5" y="225.6699">&#30828;&#20214;&#37322;&#25918;&#22797;&#20301;&#65292;&#20869;&#26680;&#20572;&#22312;&#22797;&#20301;&#29366;&#24577;</text><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="184" x="68" y="267.0723"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="148" x="86" y="298.8276">&#20174;&#21521;&#37327;&#34920;[0] &#21462; MSP &#21021;&#20540;</text><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="211" x="54.5" y="340.23"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="175" x="72.5" y="371.9854">&#20174;&#21521;&#37327;&#34920;[1] &#21462;&#22797;&#20301;&#21521;&#37327; &#8594; PC</text><path d="M308.5,403.3877 L308.5,446.7031 L288.5,450.7031 L308.5,454.7031 L308.5,498.0186 A0,0 0 0 0 308.5,498.0186 L534.5,498.0186 A0,0 0 0 0 534.5,498.0186 L534.5,413.3877 L524.5,403.3877 L308.5,403.3877 A0,0 0 0 0 308.5,403.3877 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><path d="M524.5,403.3877 L524.5,413.3877 L534.5,413.3877 L524.5,403.3877 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="91" x="322.5" y="430.1431">&#22797;&#20301;&#21407;&#22240;&#23492;&#23384;&#22120;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="189" x="322.5" y="447.3008">S32K1: RCM_SRS / RCM_SSRS</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="171" x="322.5" y="464.4585">S32K3: MC_RGM FES / DES</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="143" x="322.5" y="481.6162">&#27492;&#21051;&#36824;&#33021;&#35835;&#21040;&#26412;&#27425;&#22797;&#20301;&#28304;</text><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="257" x="31.5" y="424.1243"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="221" x="49.5" y="455.8796">&#24320;&#22987;&#25191;&#34892; Reset_Handler&#65288;&#36719;&#20214;&#25509;&#31649;&#65289;</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="274" x="23" y="518.0186"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="156" x="41" y="549.7739">&#21551;&#21160;&#20195;&#30721;&#31532;&#19968;&#20248;&#20808;&#32423;&#20043;&#19968;&#65306;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="238" x="41" y="566.9316">&#35835;&#22797;&#20301;&#21407;&#22240; &#8594; &#22791;&#20221;&#33267; NoInit / &#19978;&#25253; DTC</text><ellipse cx="160" cy="619.334" fill="none" rx="11" ry="11" style="stroke:#5A6B84;stroke-width:1.0;"/><ellipse cx="160" cy="619.334" fill="#1F3A5F" rx="6" ry="6" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="160" x2="160" y1="100.7568" y2="120.7568"/><polygon fill="#5A6B84" points="156,110.7568,160,120.7568,164,110.7568,160,114.7568" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="160" x2="160" y1="173.9146" y2="193.9146"/><polygon fill="#5A6B84" points="156,183.9146,160,193.9146,164,183.9146,160,187.9146" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="160" x2="160" y1="247.0723" y2="267.0723"/><polygon fill="#5A6B84" points="156,257.0723,160,267.0723,164,257.0723,160,261.0723" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="160" x2="160" y1="320.23" y2="340.23"/><polygon fill="#5A6B84" points="156,330.23,160,340.23,164,330.23,160,334.23" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="160" x2="160" y1="393.3877" y2="424.1243"/><polygon fill="#5A6B84" points="156,414.1243,160,424.1243,164,414.1243,160,418.1243" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="160" x2="160" y1="477.282" y2="518.0186"/><polygon fill="#5A6B84" points="156,508.0186,160,518.0186,164,508.0186,160,512.0186" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="160" x2="160" y1="588.334" y2="608.334"/><polygon fill="#5A6B84" points="156,598.334,160,608.334,164,598.334,160,602.334" style="stroke:#5A6B84;stroke-width:1.0;"/><!--SRC=[NL31RjD04BtxAuOFQ4pfBHoJKX24HWw20qLH8HQrSEqgsTuTbJQkspefWYf04B58annSN0cf2hKD_rBjh3Ud_0Bhc5O8QGypRzxCllTkQSOhVRkcGYudtpnYcdf3tjhUr1V8XhgfBhnvcTD49n6Dw2fKbkuy11mSqVW8EsxY-JIymFO9TewdhJQTk3mE138Tdg0pfd5FaXfalKwaVBR2BZjyDCJsyIooowkA_EXfKNvMN5sHnPhCptTuyE7A6iwY_RjIFhizRJdi_QziUnOTujukwq-msSFUE0CJvu9PJS6dePkfuDxu-UqN85H1gL86jB-W5VrFM9mJhesaA5pjlODoGH0nid1qmFP7t3i4HMsef7f_tQZfQbt8pWmozpJvxis56YPHeQwztY0IN2VZViNFVGpUubaNFuu5diQsc0UbKAfMb0h8MINAlxEbF9GALMMb1FUMqt5nEPsmim7Q8V_TvJin3qAqprdFPxvt4wQa6ZL81GZHdI2DFFoMz9k9xzE9HQCkxjh9vOZ-F13jBFgqPgHN_f4uzuo35WrZtle1Zyq7XaR4ztJYCESKYaz470rYRlq1]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="560" viewBox="0 0 1100 560">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 10.5px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1100" height="560" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="550" y="34" text-anchor="middle" class="title" font-size="18">S32K 复位后硬件取向量与软件首动作（溯源闭环）</text>
+  <text x="550" y="54" text-anchor="middle" class="subtitle" font-size="12">Cortex-M 无独立 ROM 引导软件，硬件直接取 MSP / PC；量产排障依赖“OS 启动前快照 → 写 1 清除 → 存 NoInit → 上报 DTC”</text>
+
+  <!-- 3. 上区：L->R 5 步硬件取向量与软件首动作 -->
+  <rect x="24" y="72" width="1052" height="176" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <text x="550" y="94" text-anchor="middle" class="label-blue" font-size="12.5">复位释放到复位原因锁存全景（硬件 1～3 步 → 软件 4～5 步）</text>
+
+  <!-- Step 1 -->
+  <rect x="38" y="108" width="178" height="122" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="38" y="108" width="178" height="26" rx="10" fill="#F6D1D0"/>
+  <rect x="38" y="124" width="178" height="10" fill="#F6D1D0"/>
+  <text x="127" y="126" text-anchor="middle" class="label-red" font-size="12">1. 复位源触发</text>
+  <text x="127" y="150" text-anchor="middle" class="body" font-size="11">POR / LVD / WDOG</text>
+  <text x="127" y="169" text-anchor="middle" class="body" font-size="11">SOFT / PIN / 调试复位</text>
+  <text x="127" y="188" text-anchor="middle" class="body" font-size="11">LOCKUP / 时钟丢失</text>
+  <text x="127" y="212" text-anchor="middle" class="muted" font-size="10.5">（触发源记入硬件状态位）</text>
+
+  <!-- Step 2 -->
+  <rect x="246" y="108" width="174" height="122" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="246" y="108" width="174" height="26" rx="10" fill="#F9E5A3"/>
+  <rect x="246" y="124" width="174" height="10" fill="#F9E5A3"/>
+  <text x="333" y="126" text-anchor="middle" class="label-yellow" font-size="12">2. 硬件释放复位</text>
+  <text x="333" y="152" text-anchor="middle" class="body" font-size="11">不经过任何引导软件</text>
+  <text x="333" y="171" text-anchor="middle" class="body" font-size="11">内核停在复位就绪态</text>
+  <text x="333" y="190" text-anchor="middle" class="body" font-size="11">按 BOOT_CFG 选模式</text>
+  <text x="333" y="212" text-anchor="middle" class="muted" font-size="10.5">（Flash 启动 / 串行 Boot）</text>
+
+  <!-- Step 3 -->
+  <rect x="450" y="108" width="192" height="122" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="450" y="108" width="192" height="26" rx="10" fill="#DCE8F6"/>
+  <rect x="450" y="124" width="192" height="10" fill="#DCE8F6"/>
+  <text x="546" y="126" text-anchor="middle" class="label-blue" font-size="12">3. 硬件自动取向量</text>
+  <text x="546" y="152" text-anchor="middle" class="mono" font-size="10.5">向量表[0] (+0x00) → MSP</text>
+  <text x="546" y="172" text-anchor="middle" class="mono" font-size="10.5">向量表[1] (+0x04) → PC</text>
+  <text x="546" y="192" text-anchor="middle" class="body" font-size="11">指向 Reset_Handler 入口</text>
+  <text x="546" y="212" text-anchor="middle" class="muted" font-size="10.5">（纯硬件行为，无软件参与）</text>
+
+  <!-- Step 4 -->
+  <rect x="672" y="108" width="186" height="122" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="672" y="108" width="186" height="26" rx="10" fill="#E3DAF7"/>
+  <rect x="672" y="124" width="186" height="10" fill="#E3DAF7"/>
+  <text x="765" y="126" text-anchor="middle" class="label-purple" font-size="12">4. Reset_Handler 接管</text>
+  <text x="765" y="152" text-anchor="middle" class="body" font-size="11">初始化栈 / RAM / .bss</text>
+  <text x="765" y="171" text-anchor="middle" class="body" font-size="11">此时复位原因寄存器</text>
+  <text x="765" y="190" text-anchor="middle" class="body" font-size="11">仍完整保留本次复位源</text>
+  <text x="765" y="212" text-anchor="middle" class="muted" font-size="10.5">（注意：NoInit 段不可清零）</text>
+
+  <!-- Step 5 -->
+  <rect x="888" y="108" width="174" height="122" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="888" y="108" width="174" height="26" rx="10" fill="#D4E8C9"/>
+  <rect x="888" y="124" width="174" height="10" fill="#D4E8C9"/>
+  <text x="975" y="126" text-anchor="middle" class="label-green" font-size="12">5. 软件首动作：溯源</text>
+  <text x="975" y="152" text-anchor="middle" class="body" font-size="11">OS 启动前读取复位源</text>
+  <text x="975" y="171" text-anchor="middle" class="body" font-size="11">备份至 NoInit RAM 区</text>
+  <text x="975" y="190" text-anchor="middle" class="body" font-size="11">写 1 清除累积状态位</text>
+  <text x="975" y="212" text-anchor="middle" class="label-green" font-size="10.5">Dem_SetEventStatus 上报</text>
+
+  <!-- 流水线箭头 -->
+  <path d="M 216 169 L 246 169" fill="none" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <path d="M 420 169 L 450 169" fill="none" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <path d="M 642 169 L 672 169" fill="none" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <path d="M 858 169 L 888 169" fill="none" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+
+  <!-- 4. 下区左半：S32K1 vs S32K3 复位原因寄存器对照 -->
+  <rect x="24" y="264" width="518" height="214" rx="12" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.3"/>
+  <text x="283" y="288" text-anchor="middle" class="label-blue" font-size="12.5">两代 S32K 复位原因寄存器对照（读后务必写 1 清除）</text>
+
+  <rect x="40" y="302" width="234" height="160" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4" filter="url(#card-shadow)"/>
+  <rect x="40" y="302" width="234" height="26" rx="10" fill="#DCE8F6"/>
+  <rect x="40" y="318" width="234" height="10" fill="#DCE8F6"/>
+  <text x="157" y="320" text-anchor="middle" class="label-blue" font-size="12">S32K1xx（Cortex-M4）</text>
+  <text x="54" y="348" class="body" font-size="11">• 模块：RCM（Reset Control）</text>
+  <text x="54" y="368" class="mono" font-size="10.5">• RCM_SRS ：最近一次复位源</text>
+  <text x="54" y="388" class="mono" font-size="10.5">• RCM_SSRS：Sticky 累积状态</text>
+  <text x="54" y="408" class="body" font-size="11">• 清除：向 SSRS 对应位写 1</text>
+  <text x="54" y="428" class="muted" font-size="10.5">• 兜底：BOOT_CFG 选串行 Boot</text>
+  <text x="54" y="448" class="muted" font-size="10.5">• 调试命令：per.dump RCM.SRS</text>
+
+  <rect x="292" y="302" width="234" height="160" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4" filter="url(#card-shadow)"/>
+  <rect x="292" y="302" width="234" height="26" rx="10" fill="#E3DAF7"/>
+  <rect x="292" y="318" width="234" height="10" fill="#E3DAF7"/>
+  <text x="409" y="320" text-anchor="middle" class="label-purple" font-size="12">S32K3xx（Cortex-M7）</text>
+  <text x="306" y="348" class="body" font-size="11">• 模块：MC_RGM 复位生成模块</text>
+  <text x="306" y="368" class="mono" font-size="10.5">• MC_RGM_FES：功能性复位事件</text>
+  <text x="306" y="388" class="mono" font-size="10.5">• MC_RGM_DES：破坏性复位事件</text>
+  <text x="306" y="408" class="body" font-size="11">• 清除：写 1 清除 FES / DES 位</text>
+  <text x="306" y="428" class="muted" font-size="10.5">• 管控：生命周期约束调试/刷写</text>
+  <text x="306" y="448" class="muted" font-size="10.5">• 对比：TC377 用 SCU_RSTSTAT</text>
+
+  <!-- 5. 下区右半：常见位排障指向 & NoInit 实操 -->
+  <rect x="558" y="264" width="518" height="214" rx="12" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.3"/>
+  <text x="817" y="288" text-anchor="middle" class="label-orange" font-size="12.5">复位源排障指向 &amp; NoInit 快照落地准则</text>
+
+  <rect x="574" y="302" width="242" height="160" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4" filter="url(#card-shadow)"/>
+  <rect x="574" y="302" width="242" height="26" rx="10" fill="#FBE0C6"/>
+  <rect x="574" y="318" width="242" height="10" fill="#FBE0C6"/>
+  <text x="695" y="320" text-anchor="middle" class="label-orange" font-size="12">典型复位位 → 排障方向</text>
+  <text x="588" y="348" class="body" font-size="11">• POR / LVD：电源波动/大负载瞬态</text>
+  <text x="588" y="368" class="body" font-size="11">• WDOG：跑飞未喂狗（非模块坏）</text>
+  <text x="588" y="388" class="body" font-size="11">• LOCKUP：HardFault 升级（查 CFSR）</text>
+  <text x="588" y="408" class="body" font-size="11">• SOFT：Bootloader/看门狗策略复位</text>
+  <text x="588" y="428" class="body" font-size="11">• PIN：外部复位脚毛刺 / EMC 干扰</text>
+  <text x="588" y="448" class="muted" font-size="10.5">• 调试复位：开发期干扰，统计须过滤</text>
+
+  <rect x="832" y="302" width="228" height="160" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4" filter="url(#card-shadow)"/>
+  <rect x="832" y="302" width="228" height="26" rx="10" fill="#D4E8C9"/>
+  <rect x="832" y="318" width="228" height="10" fill="#D4E8C9"/>
+  <text x="946" y="320" text-anchor="middle" class="label-green" font-size="12">ResetCause_Snapshot 准则</text>
+  <text x="846" y="348" class="body" font-size="11">1. 放 OS 启动前（防后续复位覆盖）</text>
+  <text x="846" y="368" class="body" font-size="11">2. 变量放链接脚本 NOLOAD NoInit</text>
+  <text x="846" y="388" class="body" font-size="11">3. 核对启动清零循环边界未误清</text>
+  <text x="846" y="408" class="body" font-size="11">4. 读后写 1 清除防下次混成累积值</text>
+  <text x="846" y="428" class="body" font-size="11">5. 映射为 Dem 事件上报 DTC</text>
+  <text x="846" y="448" class="muted" font-size="10.5">6. 每次改启动/低功耗必回归测试</text>
+
+  <!-- 6. 底部工程总结栏 -->
+  <rect x="24" y="492" width="1052" height="52" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="550" y="513" text-anchor="middle" class="label-blue" font-size="12">工程红线：先接调试器复现会触发调试复位冲掉第一现场；量产问题必须靠“NoInit 备份 + Dem 上报 DTC”留存证据</text>
+  <text x="550" y="532" text-anchor="middle" class="muted" font-size="11">对比 TC377：TC377 先跑 ROM SSW 校验 UCB_BMHD 再跳 STAD；S32K 无独立 SSW，直接硬件取向量表[0..1]</text>
+</svg>

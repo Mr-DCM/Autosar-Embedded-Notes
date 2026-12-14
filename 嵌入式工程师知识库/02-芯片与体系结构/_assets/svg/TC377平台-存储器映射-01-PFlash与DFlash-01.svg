@@ -1,1 +1,154 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="690px" preserveAspectRatio="none" style="width:578px;height:690px;background:#FFFFFF;" version="1.1" viewBox="0 0 578 690" width="578px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="451" x="56.5" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="415" x="74.5" y="42.0459">TC377 &#38750;&#26131;&#22833;&#23384;&#20648;&#19982; AUTOSAR &#36719;&#20214;&#25215;&#25509;&#65288;&#39592;&#26550;&#65289;</text><!--cluster AUTOSAR BSW--><g id="cluster_AUTOSAR BSW"><path d="M185,76.7568 L332,76.7568 A10.5,10.5 0 0 1 339,83.7568 L346,122.5137 L361,122.5137 A7,7 0 0 1 368,129.5137 L368,415.2268 A7,7 0 0 1 361,422.2268 L185,422.2268 A7,7 0 0 1 178,415.2268 L178,83.7568 A7,7 0 0 1 185,76.7568 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.4;"/><line style="stroke:#AAB8CC;stroke-width:1.4;" x1="178" x2="346" y1="122.5137" y2="122.5137"/><text fill="#4A5A72" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="139" x="190" y="105.8027">AUTOSAR BSW</text></g><!--cluster TC377 ?????--><g id="cluster_TC377 &#38750;&#26131;&#22833;&#23384;&#20648;"><path d="M13,446.2268 L172,446.2268 A10.5,10.5 0 0 1 179,453.2268 L186,491.9837 L564,491.9837 A7,7 0 0 1 571,498.9837 L571,675.5468 A7,7 0 0 1 564,682.5468 L13,682.5468 A7,7 0 0 1 6,675.5468 L6,453.2268 A7,7 0 0 1 13,446.2268 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.4;"/><line style="stroke:#AAB8CC;stroke-width:1.4;" x1="6" x2="186" y1="491.9837" y2="491.9837"/><text fill="#4A5A72" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="151" x="18" y="475.2727">TC377 &#38750;&#26131;&#22833;&#23384;&#20648;</text></g><!--entity NVM--><g id="elem_NVM"><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="110" x="218" y="134.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="74" x="236" y="166.5122">NvM &#22359;&#31649;&#29702;</text></g><!--entity FEE--><g id="elem_FEE"><rect fill="#F0EBFA" height="53.1577" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="158" x="194" y="243.9168"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="122" x="212" y="275.6722">Fee &#36923;&#36753;&#22359;/&#30952;&#25439;&#22343;&#34913;</text></g><!--entity FLS--><g id="elem_FLS"><rect fill="#FDF0E3" height="53.1577" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="108" x="219" y="353.0768"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="72" x="237" y="384.8322">Fls &#25830;&#20889;&#20316;&#19994;</text></g><!--entity DMU--><g id="elem_DMU"><rect fill="#FFF2CC" height="53.1577" rx="7" ry="7" style="stroke:#BF9000;stroke-width:1.6;" width="157" x="194.5" y="504.2268"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="121" x="212.5" y="535.9822">DMU &#25830;&#20889;&#21629;&#20196;/&#20445;&#25252;</text></g><!--entity PF0--><g id="elem_PF0"><rect fill="#EAF4E4" height="53.1577" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="117" x="22.5" y="613.3868"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="81" x="40.5" y="645.1422">PFlash Bank0</text></g><!--entity PF1--><g id="elem_PF1"><rect fill="#EAF4E4" height="53.1577" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="117" x="214.5" y="613.3868"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="81" x="232.5" y="645.1422">PFlash Bank1</text></g><!--entity DF--><g id="elem_DF"><rect fill="#EAF4E4" height="53.1577" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="148" x="407" y="613.3868"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="112" x="425" y="645.1422">DFlash0 / DFlash1</text></g><!--link NVM to FEE--><g id="link_NVM_FEE"><path d="M273,188.2768 C273,204.9968 273,220.6768 273,237.4268 " fill="none" id="NVM-to-FEE" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="273,243.4268,277,234.4268,273,238.4268,269,234.4268,273,243.4268" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link FEE to FLS--><g id="link_FEE_FLS"><path d="M273,297.4368 C273,314.1568 273,329.8268 273,346.5768 " fill="none" id="FEE-to-FLS" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="273,352.5768,277,343.5768,273,347.5768,269,343.5768,273,352.5768" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link FLS to DMU--><g id="link_FLS_DMU"><path d="M273,406.6368 C273,433.9268 273,470.5968 273,497.8768 " fill="none" id="FLS-to-DMU" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="273,503.8768,277,494.8768,273,498.8768,269,494.8768,273,503.8768" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link DMU to PF0--><g id="link_DMU_PF0"><path d="M226.52,557.7468 C196.56,574.4768 162.9692,593.2226 132.9592,609.9726 " fill="none" id="DMU-to-PF0" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="127.72,612.8968,137.5282,612.0033,132.086,610.46,133.6293,605.0177,127.72,612.8968" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link DMU to PF1--><g id="link_DMU_PF1"><path d="M273,557.7468 C273,574.4768 273,590.1468 273,606.8968 " fill="none" id="DMU-to-PF1" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="273,612.8968,277,603.8968,273,607.8968,269,603.8968,273,612.8968" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link DMU to DF--><g id="link_DMU_DF"><path d="M323.62,557.8868 C356.08,574.6168 392.7461,593.4993 425.1861,610.2093 " fill="none" id="DMU-to-DF" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="430.52,612.9568,424.3508,605.2796,426.075,610.6672,420.6874,612.3915,430.52,612.9568" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--SRC=[VP11Im9168Rlyok-lEig7Ro8eArxKfFCEgysg3YkikuM4K9qi0oIn4CMhI5PI53HHGGr_ypkgYV_GZEhcMK5StY7UPwFTxwrj9GWwXu6XuDR72MN8mKkhsQ9NKdXBBPdueuqlI4bhH0CsnlhRZTCj8PPhncjD-EvRfoqzMu5VB7jpQXl2yQ3LxtNCSj3i_8mxPzDdjfcepFjbn7AYucCcCHW-qJzqLqR72406ISKKKhIyRRmVWWCxMhqqXnTbcmW5Y2y4mAF9qvKxFL-PmMCONBS6xzNgS6DxjlcnPsXdOwRJKiK0W4gvbKvJrPLKW2pzcYKhlN1hTwzcGd1A1LoCcMOKFng_EklLxhpeTXyg54TwBqMfmyryxnbpMPl7iyX9YHtyBDCH21Y8GL-KSeuBJWYE2cSb36M_c5TSzRr5yjRh1CucAMPm0jBV14Xjb-xtSlMXTZAh1oC8hODbcbpnDgpJ8ijPTSYyy87]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="548" viewBox="0 0 1080 548">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 11px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-yellow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#BF9000"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1080" height="548" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="540" y="34" text-anchor="middle" class="title" font-size="18">TC377 非易失存储体系与 AUTOSAR BSW 承接架构</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle" font-size="12">PFlash 面向 XIP 取指与双 Bank OTA；DFlash0/1 承载 Fee 仿真 EEPROM 与 UCB 启动/保护配置（擦除态全 0x00）</text>
+
+  <!-- 3. 主视觉外框 -->
+  <rect x="24" y="72" width="1032" height="388" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 层 1：AUTOSAR BSW 存储栈 + CPU 取指 -->
+  <rect x="40" y="86" width="760" height="106" rx="10" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.2"/>
+  <text x="54" y="106" text-anchor="start" class="label-blue" font-size="12">AUTOSAR BSW 非易失存储栈（异步擦写通路）</text>
+
+  <g filter="url(#card-shadow)">
+    <rect x="54" y="116" width="206" height="64" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+    <text x="157" y="138" text-anchor="middle" class="label-blue" font-size="12">NvM（NVRAM 管理）</text>
+    <text x="157" y="157" text-anchor="middle" class="body" font-size="11">仅管理逻辑 Block ID</text>
+    <text x="157" y="173" text-anchor="middle" class="muted" font-size="10.5">屏蔽底层扇区与物理擦写</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="306" y="116" width="224" height="64" rx="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+    <text x="418" y="138" text-anchor="middle" class="label-purple" font-size="12">Fee（闪存仿真 EEPROM）</text>
+    <text x="418" y="157" text-anchor="middle" class="body" font-size="11">逻辑块映射 · 磨损均衡</text>
+    <text x="418" y="173" text-anchor="middle" class="muted" font-size="10.5">纯软件实现掉电冗余一致</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="576" y="116" width="210" height="64" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+    <text x="681" y="138" text-anchor="middle" class="label-orange" font-size="12">Fls（Flash 驱动 / iLLD）</text>
+    <text x="681" y="157" text-anchor="middle" class="body" font-size="11">组织擦扇区/页编程队列</text>
+    <text x="681" y="173" text-anchor="middle" class="muted" font-size="10.5">驱动 DMU 执行命令序列</text>
+  </g>
+
+  <!-- 右上：CPU SRI 取指通路 -->
+  <g filter="url(#card-shadow)">
+    <rect x="824" y="86" width="216" height="106" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="824" y="86" width="216" height="26" rx="10" fill="#DCE7F5"/>
+    <rect x="824" y="100" width="216" height="12" fill="#DCE7F5"/>
+    <text x="932" y="104" text-anchor="middle" class="label-blue" font-size="12">CPU SRI 总线取指 (XIP)</text>
+    <text x="932" y="134" text-anchor="middle" class="body" font-size="11.5">直接从活跃 PFlash Bank</text>
+    <text x="932" y="154" text-anchor="middle" class="body" font-size="11.5">片上执行 .text / .rodata</text>
+    <text x="932" y="176" text-anchor="middle" class="muted" font-size="10.5">带 Wait State 与地址折叠 ECC</text>
+  </g>
+
+  <!-- 层 2：DMU 硬件中枢 -->
+  <g filter="url(#card-shadow)">
+    <rect x="40" y="218" width="760" height="68" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+    <rect x="40" y="218" width="760" height="26" rx="10" fill="#FBE6A2"/>
+    <rect x="40" y="232" width="760" height="12" fill="#FBE6A2"/>
+    <text x="420" y="236" text-anchor="middle" class="label-yellow" font-size="12.5">DMU（Flash 管理单元：命令序列 + 硬件 Verify + 保护）</text>
+    <text x="420" y="261" text-anchor="middle" class="body" font-size="11.5">统一接收擦除/编程/校验命令序列 · 受 Safety ENDINIT 与 UCB 扇区写保护约束（擦除态全 0x00，编程 0→1）</text>
+    <text x="420" y="278" text-anchor="middle" class="muted" font-size="10.5">注：擦写 DFlash 不阻塞 PFlash 取指；擦写本核正在取指的 PFlash Bank 会导致取指 stall 或 Trap</text>
+  </g>
+
+  <!-- 层 3：物理 Flash 阵列 -->
+  <!-- DFlash0 -->
+  <g filter="url(#card-shadow)">
+    <rect x="40" y="314" width="248" height="132" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+    <rect x="40" y="314" width="248" height="28" rx="10" fill="#D5EACA"/>
+    <rect x="40" y="330" width="248" height="12" fill="#D5EACA"/>
+    <text x="164" y="333" text-anchor="middle" class="label-green" font-size="12.5">DFlash0（含 UCB 配置区）</text>
+    <text x="164" y="360" text-anchor="middle" class="body" font-size="11.5">• 4 KB 扇区 / 8 B 页 · 数据 ECC</text>
+    <text x="164" y="381" text-anchor="middle" class="mono" font-size="11">• UCB_BMHD0..3_ORIG/COPY</text>
+    <text x="164" y="402" text-anchor="middle" class="mono" font-size="11">• UCB_SWAP（双 Bank 切区）</text>
+    <text x="164" y="423" text-anchor="middle" class="mono" font-size="11">• PROCON（扇区写保护/密码）</text>
+  </g>
+
+  <!-- DFlash1 -->
+  <g filter="url(#card-shadow)">
+    <rect x="306" y="314" width="224" height="132" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+    <rect x="306" y="314" width="224" height="28" rx="10" fill="#D5EACA"/>
+    <rect x="306" y="330" width="224" height="12" fill="#D5EACA"/>
+    <text x="418" y="333" text-anchor="middle" class="label-green" font-size="12.5">DFlash1（纯数据闪存）</text>
+    <text x="418" y="362" text-anchor="middle" class="body" font-size="11.5">• Fee 逻辑块区 / 产线标定</text>
+    <text x="418" y="384" text-anchor="middle" class="body" font-size="11.5">• 高频擦写不危及程序区</text>
+    <text x="418" y="406" text-anchor="middle" class="body" font-size="11.5">• 读已擦除页返回 0x00</text>
+    <text x="418" y="428" text-anchor="middle" class="muted" font-size="10.5">ECC 状态置位 ALL0 标志</text>
+  </g>
+
+  <!-- PFlash Bank0 / Bank1 -->
+  <g filter="url(#card-shadow)">
+    <rect x="550" y="314" width="490" height="132" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="550" y="314" width="490" height="28" rx="10" fill="#DCE7F5"/>
+    <rect x="550" y="330" width="490" height="12" fill="#DCE7F5"/>
+    <text x="795" y="333" text-anchor="middle" class="label-blue" font-size="12.5">PFlash（程序闪存 · 16 KB 逻辑扇区 / 32 B 编程页 · 地址折叠 ECC）</text>
+
+    <rect x="568" y="354" width="218" height="54" rx="8" fill="#FFFFFF" stroke="#9DB4D1" stroke-width="1.2"/>
+    <text x="677" y="375" text-anchor="middle" class="label-blue" font-size="12">PFlash Bank0（STD/ALT）</text>
+    <text x="677" y="395" text-anchor="middle" class="body" font-size="11">存放 .text / .rodata（A 镜像）</text>
+
+    <rect x="804" y="354" width="218" height="54" rx="8" fill="#FFFFFF" stroke="#9DB4D1" stroke-width="1.2"/>
+    <text x="913" y="375" text-anchor="middle" class="label-blue" font-size="12">PFlash Bank1（STD/ALT）</text>
+    <text x="913" y="395" text-anchor="middle" class="body" font-size="11">双 Bank OTA 互备（B 镜像）</text>
+
+    <text x="795" y="432" text-anchor="middle" class="muted" font-size="11">直接读取已擦除未编程的 PFlash 区域会触发不可纠正 ECC Bus Trap（Class 4）</text>
+  </g>
+
+  <!-- 连线（全部正交零交叉） -->
+  <!-- BSW 横向 -->
+  <line x1="260" y1="148" x2="300" y2="148" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <line x1="530" y1="148" x2="570" y2="148" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- Fls -> DMU -->
+  <line x1="681" y1="180" x2="681" y2="212" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <text x="690" y="202" text-anchor="start" class="muted" font-size="10.5">命令序列</text>
+
+  <!-- DMU -> DFlash0 / DFlash1 / PFlash -->
+  <line x1="164" y1="286" x2="164" y2="308" stroke="#BF9000" stroke-width="1.8" marker-end="url(#arr-yellow)"/>
+  <line x1="418" y1="286" x2="418" y2="308" stroke="#BF9000" stroke-width="1.8" marker-end="url(#arr-yellow)"/>
+  <line x1="677" y1="286" x2="677" y2="308" stroke="#BF9000" stroke-width="1.8" marker-end="url(#arr-yellow)"/>
+  <text x="686" y="302" text-anchor="start" class="muted" font-size="10.5">OTA 擦写非活跃 Bank</text>
+
+  <!-- CPU SRI -> PFlash (穿过右侧开放走廊) -->
+  <line x1="932" y1="192" x2="932" y2="308" stroke="#7A96BC" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <text x="942" y="254" text-anchor="start" class="label-blue" font-size="11.5">XIP 高速取指</text>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="476" width="1032" height="56" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="497" text-anchor="middle" class="label-blue" font-size="12.5">关键差异与红线：TC377 的 BMHD 位于 DFlash0 UCB（非 PFlash）；判空须用 DMU Verify Erased，禁盲读未编程 PFlash</text>
+  <text x="540" y="518" text-anchor="middle" class="muted" font-size="11">工程协同：链接脚本、Fls、Fee 三处分区边界须同源定义；UCB 写确认字即固化，量产放最后烧写并双人复核</text>
+</svg>

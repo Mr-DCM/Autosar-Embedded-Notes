@@ -1,1 +1,129 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="664px" preserveAspectRatio="none" style="width:473px;height:664px;background:#FFFFFF;" version="1.1" viewBox="0 0 473 664" width="473px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="295" x="87.5" y="15"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="259" x="105.5" y="52.0459">ISO 26262 &#21151;&#33021;&#23433;&#20840;&#39535;&#21270;&#27969;&#27700;&#32447;</text><ellipse cx="123.5" cy="90.7568" fill="#1F3A5F" rx="10" ry="10" style="stroke:#5A6B84;stroke-width:1.0;"/><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="192" x="27.5" y="120.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="156" x="45.5" y="152.5122">&#26696;&#20363;&#65306;&#21049;&#36710;&#21161;&#21147;&#27010;&#29575;&#24615;&#22833;&#25928;</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="225" x="11" y="193.9146"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="66" x="29" y="225.6699">HARA &#20998;&#26512;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="189" x="29" y="242.8276">&#26292;&#38706;&#24230; E &#215; &#21487;&#25511;&#24615; C &#215; &#20005;&#37325;&#24230; S</text><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="188" x="29.5" y="284.23"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="152" x="47.5" y="315.9854">ASIL &#23450;&#32423;&#65288;&#20363;&#65306;ASIL D&#65289;</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="178" x="34.5" y="357.3877"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="74" x="52.5" y="389.1431">&#23433;&#20840;&#30446;&#26631; SG</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="142" x="52.5" y="406.3008">"&#22833;&#25928;&#20063;&#24517;&#39035;&#20445;&#20303;&#20943;&#36895;&#24230;"</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="208" x="19.5" y="447.7031"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="151" x="37.5" y="479.4585">&#21151;&#33021;&#23433;&#20840;&#38656;&#27714; &#8594; &#23433;&#20840;&#26426;&#21046;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="172" x="37.5" y="496.6162">&#26816;&#27979; / &#36890;&#20449;&#20445;&#25252; / &#20887;&#20313; / &#30417;&#25511;</text><path d="M229,534.4397 L229,569.1763 L209,573.1763 L229,577.1763 L229,611.9128 A0,0 0 0 0 229,611.9128 L461,611.9128 A0,0 0 0 0 461,611.9128 L461,544.4397 L451,534.4397 L229,534.4397 A0,0 0 0 0 229,534.4397 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><path d="M451,534.4397 L451,544.4397 L461,544.4397 L451,534.4397 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="78" x="243" y="561.1951">&#39535;&#21270;&#30340;&#26412;&#36136;&#65306;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="129" x="243" y="578.3528">&#25226;"&#20250;&#19981;&#20250;&#20986;&#20107;"&#30340;&#25285;&#24551;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="195" x="243" y="595.5105">&#21464;&#25104;&#21487;&#20889;&#12289;&#21487;&#27979;&#12289;&#21487;&#31639;&#30340;&#24037;&#31243;&#23545;&#35937;</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="171" x="38" y="538.0186"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="26" x="56" y="569.7739">&#39564;&#35777;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="135" x="56" y="586.9316">&#25925;&#38556;&#27880;&#20837; + &#22833;&#25928;&#29575;&#35745;&#31639;</text><ellipse cx="123.5" cy="642.9128" fill="none" rx="11" ry="11" style="stroke:#5A6B84;stroke-width:1.0;"/><ellipse cx="123.5" cy="642.9128" fill="#1F3A5F" rx="6" ry="6" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="123.5" x2="123.5" y1="100.7568" y2="120.7568"/><polygon fill="#5A6B84" points="119.5,110.7568,123.5,120.7568,127.5,110.7568,123.5,114.7568" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="123.5" x2="123.5" y1="173.9146" y2="193.9146"/><polygon fill="#5A6B84" points="119.5,183.9146,123.5,193.9146,127.5,183.9146,123.5,187.9146" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="123.5" x2="123.5" y1="264.23" y2="284.23"/><polygon fill="#5A6B84" points="119.5,274.23,123.5,284.23,127.5,274.23,123.5,278.23" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="123.5" x2="123.5" y1="337.3877" y2="357.3877"/><polygon fill="#5A6B84" points="119.5,347.3877,123.5,357.3877,127.5,347.3877,123.5,351.3877" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="123.5" x2="123.5" y1="427.7031" y2="447.7031"/><polygon fill="#5A6B84" points="119.5,437.7031,123.5,447.7031,127.5,437.7031,123.5,441.7031" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="123.5" x2="123.5" y1="518.0186" y2="538.0186"/><polygon fill="#5A6B84" points="119.5,528.0186,123.5,538.0186,127.5,528.0186,123.5,532.0186" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="123.5" x2="123.5" y1="608.334" y2="631.9128"/><polygon fill="#5A6B84" points="119.5,621.9128,123.5,631.9128,127.5,621.9128,123.5,625.9128" style="stroke:#5A6B84;stroke-width:1.0;"/><!--SRC=[JL7BRjDG4DtxAuPiKHE9HHVjAW84bP0gaMqtG2qQaJfLw-wTWcFNRfk2L48TGsgrUHGXXxG9D2R12_u4xepjLNw1CKO8tQkhUPypvzugAyygk-iovFE5VrUjLYixXQtTpSg2kY5loWildkRBx4bgMQt8i59QXJkBV02jTlnoXlu-wltaSe07RsbSey-ZA0Yb7VN9jYejaMUAx_Pywg0vYMTTj2xHQb5tBpeoIElXnP1Ep6LfwM7nSH7GhDE7upM5d57YNc7GXVlmemdO6D1HZwlXRkgAcqvY7ARP4ZSMIokF07qd2dhpwL-eFx5xy-a-vpDoKSkdCmDA3zQKN8Of9cqCzSJx9iBtOjP0ev5eRHwQItl-NylLQBW7F-jl80kG6w3vXKcUQpIseG29veZGup5aNR2BzQQOdR8HjLupRHwNV3o81pNkED4JnwNhFkeTk0qP3zOXzht8RovBIbMLORlyV4EL038v8-SLkP_YKP-tuY1PLavC7N5po2yQWGZiN5fYwnZsE8-DTsGUirvOF_sbrLBXndPcC09NujTErBTnC8c7dYGhwv1YybTLjtu3]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="540" viewBox="0 0 1080 540">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1080" height="540" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="540" y="34" text-anchor="middle" class="title" font-size="18">ISO 26262 功能安全“风险驯化”工程流水线</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle" font-size="12">以“刹车助力概率性失效”为例：将模糊安全担忧逐层驯化为可编码、可量化、可注入验证的 Safety Case</text>
+
+  <!-- 3. 主视觉容器 -->
+  <rect x="24" y="70" width="1032" height="398" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 阶段区胶囊标签 -->
+  <rect x="46" y="80" width="236" height="22" rx="11" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.1"/>
+  <text x="164" y="95" text-anchor="middle" class="muted" font-size="11">阶段 A：风险识别与安全目标确立（Part 3）</text>
+
+  <rect x="136" y="272" width="324" height="22" rx="11" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.1"/>
+  <text x="298" y="287" text-anchor="middle" class="muted" font-size="11">阶段 B：机制落位、量化算账与验证收口（Part 4/5/6/9）</text>
+
+  <!-- Row 1 Cards (y=110..240) -->
+  <!-- Card 1 -->
+  <g filter="url(#card-shadow)">
+    <rect x="46" y="110" width="308" height="130" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="46" y="110" width="308" height="28" rx="10" fill="#DCE7F5"/>
+    <rect x="46" y="128" width="308" height="10" fill="#DCE7F5"/>
+    <text x="200" y="129" text-anchor="middle" class="label-blue" font-size="12.5">1. 工程案例与失效现实</text>
+    <text x="64" y="158" class="body" font-size="11.5">• 案例：电子刹车助力概率性失灵</text>
+    <text x="64" y="178" class="body" font-size="11.5">• 概率 ~10^-6 / 次驾驶，路试极难复现</text>
+    <text x="64" y="198" class="body" font-size="11.5">• 小概率 × 百万辆基数 → 必然发生事故</text>
+    <text x="64" y="218" class="label-blue" font-size="11.5">底线：失效可发生，但不可演变为伤害</text>
+  </g>
+
+  <!-- Card 2 -->
+  <g filter="url(#card-shadow)">
+    <rect x="386" y="110" width="308" height="130" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+    <rect x="386" y="110" width="308" height="28" rx="10" fill="#F9E0C7"/>
+    <rect x="386" y="128" width="308" height="10" fill="#F9E0C7"/>
+    <text x="540" y="129" text-anchor="middle" class="label-orange" font-size="12.5">2. HARA 风险评估 &amp; ASIL 定级</text>
+    <text x="404" y="158" class="body" font-size="11.5">• 严重度 S3（可能致命）× 暴露率 E4</text>
+    <text x="404" y="178" class="body" font-size="11.5">• × 可控性 C3（难及时补救）→ ASIL D</text>
+    <text x="404" y="198" class="body" font-size="11.5">• 硬件硬指标：SPFM ≥ 99% · LFM ≥ 90%</text>
+    <text x="404" y="218" class="label-orange" font-size="11.5">失效率底线：PMHF &lt; 10 FIT</text>
+  </g>
+
+  <!-- Card 3 -->
+  <g filter="url(#card-shadow)">
+    <rect x="726" y="110" width="308" height="130" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.5"/>
+    <rect x="726" y="110" width="308" height="28" rx="10" fill="#F7D6D5"/>
+    <rect x="726" y="128" width="308" height="10" fill="#F7D6D5"/>
+    <text x="880" y="129" text-anchor="middle" class="label-red" font-size="12.5">3. 安全目标 SG &amp; 安全状态</text>
+    <text x="744" y="158" class="body" font-size="11.5">• SG-01 (ASIL D)：防非预期制动力丢失</text>
+    <text x="744" y="178" class="body" font-size="11.5">• 容错时间间隔预算：FTTI ≤ 100 ms</text>
+    <text x="744" y="198" class="body" font-size="11.5">• Safe State：切断异常助力电机扭矩</text>
+    <text x="744" y="218" class="label-red" font-size="11.5">兜底：切机械/ESC 备份建压 + 亮告警灯</text>
+  </g>
+
+  <!-- Row 2 Cards (y=302..446) -->
+  <!-- Card 4 -->
+  <g filter="url(#card-shadow)">
+    <rect x="46" y="302" width="308" height="144" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+    <rect x="46" y="302" width="308" height="28" rx="10" fill="#E3DAF7"/>
+    <rect x="46" y="320" width="308" height="10" fill="#E3DAF7"/>
+    <text x="200" y="321" text-anchor="middle" class="label-purple" font-size="12.5">4. 需求分解与安全机制落位</text>
+    <text x="64" y="352" class="body" font-size="11.5">• 通信防错/伪造：E2E + SecOC (CMAC)</text>
+    <text x="64" y="374" class="body" font-size="11.5">• 程序流监控：WdgM + 外部 SBC 窗口狗</text>
+    <text x="64" y="396" class="body" font-size="11.5">• 算力位翻转：TC377 Lockstep + SMU</text>
+    <text x="64" y="418" class="body" font-size="11.5">• 共核防踩踏：MPU 分区 + FFI 隔离论证</text>
+  </g>
+
+  <!-- Card 5 -->
+  <g filter="url(#card-shadow)">
+    <rect x="386" y="302" width="308" height="144" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+    <rect x="386" y="302" width="308" height="28" rx="10" fill="#FBE6A2"/>
+    <rect x="386" y="320" width="308" height="10" fill="#FBE6A2"/>
+    <text x="540" y="321" text-anchor="middle" class="label-yellow" font-size="12.5">5. 量化度量与流程纪律</text>
+    <text x="404" y="352" class="body" font-size="11.5">• 硬件算账：FMEDA (SPFM/LFM) + FTA</text>
+    <text x="404" y="374" class="body" font-size="11.5">• 编码约束：MISRA-C + 双向追溯 RTM</text>
+    <text x="404" y="396" class="body" font-size="11.5">• 结构覆盖：ASIL D 需分支 + MC/DC</text>
+    <text x="404" y="418" class="body" font-size="11.5">• 独立性与工具：DFA 共因 + TCL 鉴定</text>
+  </g>
+
+  <!-- Card 6 -->
+  <g filter="url(#card-shadow)">
+    <rect x="726" y="302" width="308" height="144" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+    <rect x="726" y="302" width="308" height="28" rx="10" fill="#D5EACA"/>
+    <rect x="726" y="320" width="308" height="10" fill="#D5EACA"/>
+    <text x="880" y="321" text-anchor="middle" class="label-green" font-size="12.5">6. 故障注入验证 &amp; Safety Case</text>
+    <text x="744" y="352" class="body" font-size="11.5">• 台架 / HIL 故障注入测试（FIT）实测</text>
+    <text x="744" y="374" class="body" font-size="11.5">• 录波验证 FDTI + FRTI ≤ FTTI (100 ms)</text>
+    <text x="744" y="396" class="body" font-size="11.5">• 全周期客观证据收口进 Safety Case</text>
+    <text x="744" y="418" class="label-green" font-size="11.5">• 通过 ASIL D I3 级独立确认评审放行</text>
+  </g>
+
+  <!-- 正交连线（位于前层） -->
+  <line x1="354" y1="175" x2="381" y2="175" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <line x1="694" y1="175" x2="721" y2="175" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <path d="M 880 240 L 880 262 L 100 262 L 100 297" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <line x1="354" y1="374" x2="381" y2="374" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <line x1="694" y1="374" x2="721" y2="374" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- 回廊胶囊标签（压在转折线正中，有矩形底保护） -->
+  <rect x="405" y="250" width="270" height="22" rx="11" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="265" text-anchor="middle" class="label-blue" font-size="11">逐层分解：SG → FSR → TSR → HSR / SSR</text>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="478" width="1032" height="48" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="498" text-anchor="middle" class="label-blue" font-size="12">驯化本质：把“会不会出事”的担忧，转化为可写（需求）、可算（FMEDA/FTA）、可测（MC/DC+FIT）的工程对象</text>
+  <text x="540" y="516" text-anchor="middle" class="muted" font-size="11">核心规律：等级越高越不信任单一机制——单点故障能拦截（SPFM）、潜伏故障能自检（LFM）、主备通道无共因（DFA/FFI）</text>
+</svg>

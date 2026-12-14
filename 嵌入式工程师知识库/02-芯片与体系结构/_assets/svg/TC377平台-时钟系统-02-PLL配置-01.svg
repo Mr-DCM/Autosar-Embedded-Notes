@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="588" viewBox="0 0 1100 588">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .sec-title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; }
+      .node-title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+      .badge { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 10.5px; font-weight: 700; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 10.5px; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.2 L 9.2 5 L 1 8.8 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.2 L 9.2 5 L 1 8.8 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.2 L 9.2 5 L 1 8.8 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.2 L 9.2 5 L 1 8.8 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.2 L 9.2 5 L 1 8.8 z" fill="#7B5FB5"/>
+    </marker>
+    <marker id="arr-yellow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.2 L 9.2 5 L 1 8.8 z" fill="#BF9000"/>
+    </marker>
+  </defs>
+
+  <!-- White Canvas -->
+  <rect x="0" y="0" width="1100" height="588" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="550" y="34" text-anchor="middle" class="title" font-size="18">AURIX TC377 双 PLL 分频链、锁定闸门与安全切频流程</text>
+  <text x="550" y="54" text-anchor="middle" class="subtitle" font-size="12">f_DCO = f_OSC × N / P (典型 400～800 MHz) → f_PLL = f_DCO / K2 → CCUCON0/1 分发 · 必须先等 LOCK==1 再切源爬坡</text>
+
+  <!-- UPPER BAND: Dual PLL Hardware Divider Chain (y=72..314) -->
+  <rect x="24" y="72" width="1052" height="242" rx="14" fill="#F7F9FC" stroke="#BF9000" stroke-width="1.4"/>
+  <rect x="40" y="84" width="334" height="22" rx="11" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.1"/>
+  <text x="207" y="99" text-anchor="middle" class="badge" font-size="10.5" fill="#8A6100">① SYSPLL 与 PERPLL 倍频/分频链路（公式与算例）</text>
+
+  <!-- Clock Source: OSC -->
+  <rect x="40" y="142" width="108" height="122" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6" filter="url(#card-shadow)"/>
+  <text x="94" y="172" text-anchor="middle" class="node-title" font-size="12" fill="#2F4B6E">外部晶振</text>
+  <text x="94" y="194" text-anchor="middle" class="mono" font-size="12" style="font-weight:700; fill:#1F3A5F;">f_OSC</text>
+  <text x="94" y="216" text-anchor="middle" class="body" font-size="11">例: 20 MHz</text>
+  <text x="94" y="238" text-anchor="middle" class="muted" font-size="10">需等起振稳定</text>
+
+  <!-- TOP TRACK: SYSPLL -> CCUCON0 -> Core Domains -->
+  <rect x="176" y="122" width="90" height="72" rx="9" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="221" y="144" text-anchor="middle" class="node-title" font-size="12" fill="#2F4B6E">PDIV (P)</text>
+  <text x="221" y="163" text-anchor="middle" class="body" font-size="11">输入预分频</text>
+  <text x="221" y="181" text-anchor="middle" class="mono" font-size="10.5" fill="#5A6B84">例: P = 1</text>
+
+  <rect x="290" y="122" width="152" height="72" rx="9" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6" filter="url(#card-shadow)"/>
+  <text x="366" y="143" text-anchor="middle" class="node-title" font-size="12" fill="#8A6100">VCO / DCO (×N)</text>
+  <text x="366" y="162" text-anchor="middle" class="mono" font-size="10.5" fill="#8A6100">f_DCO = f_OSC × N / P</text>
+  <text x="366" y="180" text-anchor="middle" class="muted" font-size="10" style="fill:#8A6100;">400～800 MHz (N=40→800)</text>
+
+  <rect x="466" y="122" width="102" height="72" rx="9" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="517" y="143" text-anchor="middle" class="node-title" font-size="12" fill="#5B3E96">K2DIV (K2)</text>
+  <text x="517" y="162" text-anchor="middle" class="body" font-size="11">后分频 / 爬坡</text>
+  <text x="517" y="180" text-anchor="middle" class="mono" font-size="10.5" fill="#5B3E96">例: K2 = 4</text>
+
+  <rect x="586" y="122" width="92" height="72" rx="9" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="632" y="143" text-anchor="middle" class="node-title" font-size="12" fill="#3F6F35">f_PLL0</text>
+  <text x="632" y="162" text-anchor="middle" class="body" font-size="11">例: 200 MHz</text>
+  <text x="632" y="180" text-anchor="middle" class="muted" font-size="10">上限 300 MHz</text>
+
+  <!-- LOCK Gate Pill cleanly centered with 7px breathing gap on both sides -->
+  <rect x="685" y="124" width="62" height="20" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.2"/>
+  <text x="716" y="138" text-anchor="middle" class="badge" font-size="10" fill="#A12F2B">LOCK==1</text>
+
+  <rect x="754" y="122" width="114" height="72" rx="9" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="811" y="143" text-anchor="middle" class="node-title" font-size="12" fill="#2F4B6E">CCUCON0</text>
+  <text x="811" y="162" text-anchor="middle" class="body" font-size="11">切源 + 域分频</text>
+  <text x="811" y="180" text-anchor="middle" class="muted" font-size="10">f_BACK ↔ f_PLL0</text>
+
+  <rect x="892" y="122" width="168" height="72" rx="9" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="976" y="143" text-anchor="middle" class="node-title" font-size="12" fill="#3F6F35">内核与系统域</text>
+  <text x="976" y="162" text-anchor="middle" class="body" font-size="11">fCPU0/1/2 · fSRI</text>
+  <text x="976" y="180" text-anchor="middle" class="muted" font-size="10">fSPB · fGTM (严控上限)</text>
+
+  <!-- BOTTOM TRACK: PERPLL -> CCUCON1 -> Peripheral Domains -->
+  <rect x="176" y="218" width="388" height="74" rx="9" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="370" y="241" text-anchor="middle" class="node-title" font-size="12" fill="#B3541E">PERPLL 外设独立 PLL（PDIV P → VCO 倍频 N → 后分频 K2）</text>
+  <text x="370" y="261" text-anchor="middle" class="body" font-size="11">与 SYSPLL 解耦：改内核主频时不牵动通信波特率与采样节拍</text>
+  <text x="370" y="279" text-anchor="middle" class="muted" font-size="10.5">同样受 VCO 区间约束，须检 PERPLLSTAT.LOCK 锁定</text>
+
+  <rect x="586" y="218" width="92" height="74" rx="9" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="632" y="241" text-anchor="middle" class="node-title" font-size="11.5" fill="#B3541E">f_PLL1 / 2</text>
+  <text x="632" y="261" text-anchor="middle" class="body" font-size="11">外设时钟基准</text>
+  <text x="632" y="279" text-anchor="middle" class="muted" font-size="10">防波特率漂移</text>
+
+  <rect x="754" y="218" width="114" height="74" rx="9" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="811" y="241" text-anchor="middle" class="node-title" font-size="12" fill="#2F4B6E">CCUCON1</text>
+  <text x="811" y="261" text-anchor="middle" class="body" font-size="11">外设源选分频</text>
+  <text x="811" y="279" text-anchor="middle" class="muted" font-size="10">按域核对 DS 上限</text>
+
+  <rect x="892" y="218" width="168" height="74" rx="9" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="976" y="241" text-anchor="middle" class="node-title" font-size="12" fill="#B3541E">通信与采集外设域</text>
+  <text x="976" y="261" text-anchor="middle" class="body" font-size="11">fCAN / fASCLIN</text>
+  <text x="976" y="279" text-anchor="middle" class="muted" font-size="10">fQSPI / fADC 采样节拍</text>
+
+  <!-- Planar Connectors in Upper Band (Zero Crossings) -->
+  <path d="M 148 182 L 162 182 L 162 158 L 172 158" fill="none" stroke="#7A96BC" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <path d="M 148 222 L 162 222 L 162 255 L 172 255" fill="none" stroke="#E07B39" stroke-width="1.6" marker-end="url(#arr-orange)"/>
+
+  <line x1="266" y1="158" x2="286" y2="158" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="442" y1="158" x2="462" y2="158" stroke="#7B5FB5" stroke-width="1.6" marker-end="url(#arr-purple)"/>
+  <line x1="568" y1="158" x2="582" y2="158" stroke="#5B9A4D" stroke-width="1.6" marker-end="url(#arr-green)"/>
+  <line x1="678" y1="162" x2="750" y2="162" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <line x1="868" y1="158" x2="888" y2="158" stroke="#5B9A4D" stroke-width="1.6" marker-end="url(#arr-green)"/>
+
+  <line x1="564" y1="255" x2="582" y2="255" stroke="#E07B39" stroke-width="1.6" marker-end="url(#arr-orange)"/>
+  <line x1="678" y1="255" x2="750" y2="255" stroke="#E07B39" stroke-width="1.6" marker-end="url(#arr-orange)"/>
+  <line x1="868" y1="255" x2="888" y2="255" stroke="#E07B39" stroke-width="1.6" marker-end="url(#arr-orange)"/>
+
+  <!-- LOWER BAND: 5-Step Lock Check, Ramp-Up & Safe Clock Switch (y=328..506) -->
+  <rect x="24" y="328" width="1052" height="178" rx="14" fill="#F7F9FC" stroke="#7A96BC" stroke-width="1.4"/>
+  <rect x="40" y="340" width="380" height="22" rx="11" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.1"/>
+  <text x="230" y="355" text-anchor="middle" class="badge" font-size="10.5" fill="#2F4B6E">② 安全切频与 K2 阶跃爬坡五步时序（严禁不等锁直接切源）</text>
+
+  <!-- Step 1 -->
+  <rect x="40" y="374" width="188" height="116" rx="9" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="134" y="398" text-anchor="middle" class="node-title" font-size="12" fill="#2F4B6E">Step 1 · 安全起点</text>
+  <text x="134" y="422" text-anchor="middle" class="body" font-size="11">运行于内部 RC / f_BACK</text>
+  <text x="134" y="443" text-anchor="middle" class="body" font-size="11">完成最小系统初始化</text>
+  <text x="134" y="464" text-anchor="middle" class="muted" font-size="10.5">等待外部 OSC 起振稳定</text>
+
+  <!-- Step 2 -->
+  <rect x="248" y="374" width="188" height="116" rx="9" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="342" y="398" text-anchor="middle" class="node-title" font-size="12" fill="#8A6100">Step 2 · 写 PLL 参数</text>
+  <text x="342" y="422" text-anchor="middle" class="body" font-size="11">配置 SYSPLLCON0 / 1</text>
+  <text x="342" y="443" text-anchor="middle" class="body" font-size="11">设 P, N 与较大初值 K2</text>
+  <text x="342" y="464" text-anchor="middle" class="muted" font-size="10.5">(旁路/预分频用 K1DIV)</text>
+
+  <!-- Step 3 -->
+  <rect x="456" y="374" width="188" height="116" rx="9" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.6" filter="url(#card-shadow)"/>
+  <text x="550" y="398" text-anchor="middle" class="node-title" font-size="12" fill="#A12F2B">Step 3 · 锁定闸门</text>
+  <text x="550" y="422" text-anchor="middle" class="body" font-size="11" style="fill:#A12F2B; font-weight:700;">轮询 SYSPLLSTAT.LOCK</text>
+  <text x="550" y="443" text-anchor="middle" class="body" font-size="11">必须带硬件超时保护</text>
+  <text x="550" y="464" text-anchor="middle" class="muted" font-size="10.5" style="fill:#A12F2B;">未锁定禁切源（防跑飞）</text>
+
+  <!-- Step 4 -->
+  <rect x="664" y="374" width="188" height="116" rx="9" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="758" y="398" text-anchor="middle" class="node-title" font-size="12" fill="#5B3E96">Step 4 · 切源与爬坡</text>
+  <text x="758" y="422" text-anchor="middle" class="body" font-size="11">CCUCON0 切至 f_PLL</text>
+  <text x="758" y="443" text-anchor="middle" class="body" font-size="11">按阶跃逐级降低 K2DIV</text>
+  <text x="758" y="464" text-anchor="middle" class="muted" font-size="10.5">平稳升至目标主频 (防突跃)</text>
+
+  <!-- Step 5 -->
+  <rect x="872" y="374" width="188" height="116" rx="9" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="966" y="398" text-anchor="middle" class="node-title" font-size="12" fill="#3F6F35">Step 5 · 校验与兜底</text>
+  <text x="966" y="422" text-anchor="middle" class="body" font-size="11">验 fSPB / fGTM 与粒度</text>
+  <text x="966" y="443" text-anchor="middle" class="body" font-size="11">同步 PFlash 等待周期</text>
+  <text x="966" y="464" text-anchor="middle" class="muted" font-size="10.5">失锁告警 → f_BACK + SMU</text>
+
+  <!-- Step Connectors -->
+  <line x1="228" y1="432" x2="244" y2="432" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="436" y1="432" x2="452" y2="432" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="644" y1="432" x2="660" y2="432" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="852" y1="432" x2="868" y2="432" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- Bottom Engineering Summary Bar -->
+  <rect x="24" y="520" width="1052" height="48" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.3"/>
+  <text x="550" y="540" text-anchor="middle" class="sec-title" font-size="12" fill="#1F3A5F">改频四步法与回归红线：定目标 → 选晶振 → 解满足 VCO 区间的 (P, N, K2) → 对照 DS 验上限</text>
+  <text x="550" y="558" text-anchor="middle" class="muted" font-size="10.5">每次改频须实测回归 CAN 波特率/采样点、PWM 周期分辨率、OS Tick 与失锁→SMU 保护链路（禁止盲抄评估板参数）</text>
+</svg>

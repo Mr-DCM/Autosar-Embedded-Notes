@@ -1,1 +1,215 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="1230px" preserveAspectRatio="none" style="width:1121px;height:1230px;background:#FFFFFF;" version="1.1" viewBox="0 0 1121 1230" width="1121px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="443" x="338" y="10"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="407" x="356" y="47.0459">&#24212;&#29992;&#25968;&#25454;&#21040; Flash &#30340;&#23436;&#25972;&#20889;&#38142;&#65288;&#21547;&#26174;&#24335;/&#38544;&#24335;&#21516;&#27493;&#65289;</text><rect fill="#F7F9FC" height="195.9868" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="414.5" x="10" y="216.9102"/><path d="M10,316.0635 L424.5,316.0635 L424.5,405.897 A7,7 0 0 1 417.5,412.897 L17,412.897 A7,7 0 0 1 10,405.897 L10,316.0635 " fill="#F7F9FC" style="stroke:none;stroke-width:1.0;"/><rect fill="#F7F9FC" height="211.8247" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="672" x="10" y="485.7349"/><path d="M10,600.7261 L682,600.7261 L682,690.5596 A7,7 0 0 1 675,697.5596 L17,697.5596 A7,7 0 0 1 10,690.5596 L10,600.7261 " fill="#F7F9FC" style="stroke:none;stroke-width:1.0;"/><rect fill="#F7F9FC" height="99.1533" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="341" x="566" y="999.5869"/><line style="stroke:#7A96BC;stroke-width:1.2;stroke-dasharray:5.0,5.0;" x1="66" x2="66" y1="141.0723" y2="1161.5781"/><line style="stroke:#5B9A4D;stroke-width:1.2;stroke-dasharray:5.0,5.0;" x1="383.5" x2="383.5" y1="141.0723" y2="1161.5781"/><line style="stroke:#5B9A4D;stroke-width:1.2;stroke-dasharray:5.0,5.0;" x1="624" x2="624" y1="141.0723" y2="1161.5781"/><line style="stroke:#E07B39;stroke-width:1.2;stroke-dasharray:5.0,5.0;" x1="856.5" x2="856.5" y1="141.0723" y2="1161.5781"/><line style="stroke:#7B5FB5;stroke-width:1.2;stroke-dasharray:5.0,5.0;" x1="1074" x2="1074" y1="141.0723" y2="1161.5781"/><rect fill="#EDF3FA" height="47.1577" rx="6" ry="6" style="stroke:#7A96BC;stroke-width:1.6;" width="92" x="20" y="92.9146"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="62" x="35" y="121.6699">&#24212;&#29992; / RTE</text><rect fill="#EDF3FA" height="47.1577" rx="6" ry="6" style="stroke:#7A96BC;stroke-width:1.6;" width="92" x="20" y="1160.5781"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="62" x="35" y="1189.3335">&#24212;&#29992; / RTE</text><rect fill="#EAF4E4" height="47.1577" rx="6" ry="6" style="stroke:#5B9A4D;stroke-width:1.6;" width="61" x="353.5" y="92.9146"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="31" x="368.5" y="121.6699">NvM</text><rect fill="#EAF4E4" height="47.1577" rx="6" ry="6" style="stroke:#5B9A4D;stroke-width:1.6;" width="61" x="353.5" y="1160.5781"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="31" x="368.5" y="1189.3335">NvM</text><rect fill="#EAF4E4" height="64.3154" rx="6" ry="6" style="stroke:#5B9A4D;stroke-width:1.6;" width="96" x="576" y="75.7568"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="66" x="591" y="104.5122">NvM Main</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="52" x="598" y="121.6699">&#65288;&#21608;&#26399;&#65289;</text><rect fill="#EAF4E4" height="64.3154" rx="6" ry="6" style="stroke:#5B9A4D;stroke-width:1.6;" width="96" x="576" y="1160.5781"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="66" x="591" y="1189.3335">NvM Main</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="52" x="598" y="1206.4912">&#65288;&#21608;&#26399;&#65289;</text><rect fill="#FDF0E3" height="47.1577" rx="6" ry="6" style="stroke:#E07B39;stroke-width:1.6;" width="51" x="831.5" y="92.9146"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="21" x="846.5" y="121.6699">Fee</text><rect fill="#FDF0E3" height="47.1577" rx="6" ry="6" style="stroke:#E07B39;stroke-width:1.6;" width="51" x="831.5" y="1160.5781"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="21" x="846.5" y="1189.3335">Fee</text><rect fill="#F0EBFA" height="64.3154" rx="6" ry="6" style="stroke:#7B5FB5;stroke-width:1.6;" width="82" x="1033" y="75.7568"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="16" x="1066" y="104.5122">Fls</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="52" x="1048" y="121.6699">&#65288;&#39537;&#21160;&#65289;</text><rect fill="#F0EBFA" height="64.3154" rx="6" ry="6" style="stroke:#7B5FB5;stroke-width:1.6;" width="82" x="1033" y="1160.5781"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="16" x="1066" y="1189.3335">Fls</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="52" x="1048" y="1206.4912">&#65288;&#39537;&#21160;&#65289;</text><line style="stroke:#5A6B84;stroke-width:1.6;" x1="66" x2="108" y1="188.9102" y2="188.9102"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="108" x2="108" y1="188.9102" y2="201.9102"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="67" x2="108" y1="201.9102" y2="201.9102"/><polygon fill="#5A6B84" points="77,197.9102,67,201.9102,77,205.9102,73,201.9102" style="stroke:#5A6B84;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="81" y="175.7695">1</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="84" x="108" y="175.7695">&#20462;&#25913; RAM &#25968;&#25454;</text><path d="M17,216.9102 L88,216.9102 L88,242.0679 L78,252.0679 L10,252.0679 L10,223.9102 A7,7 0 0 1 17,216.9102 " fill="#EDF3FA" style="stroke:#7A96BC;stroke-width:1.6;"/><rect fill="none" height="195.9868" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="414.5" x="10" y="216.9102"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="17" x="33" y="239.6655">alt</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="88" x="111" y="240.6655">[&#36816;&#34892;&#26399;&#21333;&#22359;&#20889;]</text><polygon fill="#5A6B84" points="372,304.0635,382,308.0635,372,312.0635,376,308.0635" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="66" x2="378" y1="308.0635" y2="308.0635"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="81" y="294.9229">2</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="141" x="108" y="294.9229">NvM_WriteBlock(Id, Src)</text><line style="stroke:#7A96BC;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="10" x2="424.5" y1="317.0635" y2="317.0635"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="156" x="23" y="338.8188">[&#19979;&#30005;&#25209;&#37327;&#20889;&#65288;WriteAll&#65289;]</text><polygon fill="#5A6B84" points="372,400.897,382,404.897,372,408.897,376,404.897" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="66" x2="378" y1="404.897" y2="404.897"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="81" y="383.8374">3</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="202" x="108" y="375.9185">NvM_SetRamBlockStatus(Id, TRUE)</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="201" x="108" y="391.7563">&#65288;&#19979;&#30005;&#30001; EcuM/BswM &#35843; WriteAll&#65289;</text><line style="stroke:#5A6B84;stroke-width:1.6;" x1="384" x2="426" y1="457.7349" y2="457.7349"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="426" x2="426" y1="457.7349" y2="470.7349"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="385" x2="426" y1="470.7349" y2="470.7349"/><polygon fill="#5A6B84" points="395,466.7349,385,470.7349,395,474.7349,391,470.7349" style="stroke:#5A6B84;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="399" y="444.5942">4</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="183" x="426" y="444.5942">&#20316;&#19994;&#20837;&#38431;&#65288;&#20248;&#20808;&#32423; / Immediate&#65289;</text><path d="M17,485.7349 L88,485.7349 L88,510.8926 L78,520.8926 L10,520.8926 L10,492.7349 A7,7 0 0 1 17,485.7349 " fill="#EDF3FA" style="stroke:#7A96BC;stroke-width:1.6;"/><rect fill="none" height="211.8247" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="672" x="10" y="485.7349"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="17" x="33" y="508.4902">alt</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="170" x="111" y="509.4902">[&#26174;&#24335;&#21516;&#27493;&#65288;Explicit Sync&#65289;]</text><polygon fill="#5A6B84" points="77,588.7261,67,592.7261,77,596.7261,73,592.7261" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="71" x2="623" y1="592.7261" y2="592.7261"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="91" y="571.6665">5</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="185" x="118" y="563.7476">&#35843; WriteRamBlockToNvCallback</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="134" x="118" y="579.5854">&#23433;&#20840;&#25335;&#36125;&#33267; NvM Mirror</text><line style="stroke:#7A96BC;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="10" x2="682" y1="601.7261" y2="601.7261"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="172" x="23" y="623.4814">[&#38544;&#24335;&#21516;&#27493;&#65288;Implicit Sync&#65289;]</text><polygon fill="#5A6B84" points="395,685.5596,385,689.5596,395,693.5596,391,689.5596" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="389" x2="623" y1="689.5596" y2="689.5596"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="409" y="668.5">6</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="146" x="436" y="660.5811">&#30452;&#35835;&#20849;&#20139; Permanent RAM</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="120" x="436" y="676.4189">&#65288;&#20889;&#26399;&#38388;&#38450;&#24182;&#21457;&#20462;&#25913;&#65289;</text><polygon fill="#5A6B84" points="395,738.3975,385,742.3975,395,746.3975,391,742.3975" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="389" x2="623" y1="742.3975" y2="742.3975"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="409" y="729.2568">7</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="149" x="436" y="729.2568">&#35745;&#31639; / &#38468;&#21152; CRC&#65288;&#33509;&#20351;&#33021;&#65289;</text><polygon fill="#5A6B84" points="845,784.2354,855,788.2354,845,792.2354,849,788.2354" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="624" x2="851" y1="788.2354" y2="788.2354"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="639" y="775.0947">8</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="100" x="666" y="775.0947">Fee_Write(&#36923;&#36753;&#22359;)</text><line style="stroke:#5A6B84;stroke-width:1.6;" x1="857" x2="899" y1="834.0732" y2="834.0732"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="899" x2="899" y1="834.0732" y2="847.0732"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="858" x2="899" y1="847.0732" y2="847.0732"/><polygon fill="#5A6B84" points="868,843.0732,858,847.0732,868,851.0732,864,847.0732" style="stroke:#5A6B84;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="872" y="820.9326">9</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="160" x="899" y="820.9326">&#20837; Fee &#38431;&#21015;&#65288;&#21487;&#33021;&#25159;&#21306;&#20132;&#25442;&#65289;</text><polygon fill="#5A6B84" points="1062,888.9111,1072,892.9111,1062,896.9111,1066,892.9111" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="857" x2="1068" y1="892.9111" y2="892.9111"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="14" x="872" y="879.7705">10</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="116" x="906" y="879.7705">Fls_Write / Fls_Erase</text><polygon fill="#5A6B84" points="868,934.749,858,938.749,868,942.749,864,938.749" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;stroke-dasharray:2.0,2.0;" x1="862" x2="1073" y1="938.749" y2="938.749"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="14" x="882" y="925.6084">11</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="48" x="916" y="925.6084">&#23436;&#25104;&#20013;&#26029;</text><polygon fill="#5A6B84" points="395,980.5869,385,984.5869,395,988.5869,391,984.5869" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;stroke-dasharray:2.0,2.0;" x1="389" x2="856" y1="984.5869" y2="984.5869"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="14" x="409" y="971.4463">12</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="143" x="443" y="971.4463">NvM_JobEndNotification</text><path d="M573,999.5869 L650,999.5869 L650,1024.7446 L640,1034.7446 L566,1034.7446 L566,1006.5869 A7,7 0 0 1 573,999.5869 " fill="#EDF3FA" style="stroke:#7A96BC;stroke-width:1.6;"/><rect fill="none" height="99.1533" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="341" x="566" y="999.5869"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="23" x="589" y="1022.3423">opt</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="221" x="673" y="1023.3423">[&#20889;&#39564;&#35777;&#65288;NvMWriteVerification&#65289;]</text><polygon fill="#5A6B84" points="845,1086.7402,855,1090.7402,845,1094.7402,849,1090.7402" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="624" x2="851" y1="1090.7402" y2="1090.7402"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="14" x="639" y="1077.5996">13</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="159" x="673" y="1077.5996">&#22238;&#35835; Fee_Read &#19982; RAM &#27604;&#23545;</text><polygon fill="#5A6B84" points="77,1139.5781,67,1143.5781,77,1147.5781,73,1143.5781" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;stroke-dasharray:2.0,2.0;" x1="71" x2="383" y1="1143.5781" y2="1143.5781"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="14" x="91" y="1130.4375">14</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="244" x="125" y="1130.4375">GetErrorStatus&#8594;OK / SingleBlockCallback</text><!--SRC=[TLDTJnD157tVNp7o18cbxuIG8DaQr5RI8hwGc6axmeRPtMPtYlgcuQk5OeiMMxv4ZCGgeGMjIak1_s8wszqd_e9tTcc12CackvivzznxppbpHz5YD1adgBVNttcOhbFJdqYgrCScYKfyKz5U1VuafZ1A4A_dM_cIjNfWBPTvwW05A3OdKMjzbfSprcgLpwyvxq_F6ocUsxEAfxoHzJlhENZnNCRQtprlf2MSPBgMLAF4a1BOO4fCIM2DeIwF6VbHU5JkGjX4WoCZgBy_IfDaOE0wD3GTT16XiI0W9Wn2j1iWA8WLRLmJmwoKhCrjQEvM1GEt5GK8SH41MGQ8Rc1juh_U0MgwdCwtGxvOQdC67aMW8f4q4bHKYD5z0-u6VQXvLhRoDHGU329FDmbJXkopdBsJWR7uyYhVAe1m4a8NTMAlFWGhF7jgA8pSetfigdiuVXT5Z5YFHAX9KFDegPN_PQLhpa8MQc4W5pf8gT3u1gO8OM6ikbGHXbdIT0b7mq_a7dSVZx2LFqHoB1dqtpDV195zC8EkqX8jBWd63d7pPBDvjCxdTftYjk1e5FbSgbN_2YuEgog9AvWHrtDOs8j3EmSf-MM2WgWCHLvfCMzcCAOZMgTrU-XHFJGzX2cDujZKkCRBQJvNifR-sDKjU-4dSkrM34CtF7ckXourhDxIp5kZjL6rAyTyxh1PtqCZn52nHi1hSCoBp_mQ-EGKgaxn1w_zvjaLpzAs95UfxF9Egro0_PsrMRxu2Gs5Xu31NjfjdfpPCoUYn8EBZFKXI9pdSRVp-jW-NO4az4ZYg8C0SGKAWS8yLH3JP2j0PAKNUARUh7-nbZyBqdODv11OgUcnmXpYMpQmIIHnvhlaXVkQoZMFzgqF-rxrjRWyqAEo5W_fJ7ckn31JT4tI4mo9-_qzOrVUm200SvkC4QC3kghjHP-DZw2jksYOu3W4zwrt5IfvNgbTHghZ_7t2P66abzA_y-yUFuGr8eesGRsRq4x1Fm00]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="620" viewBox="0 0 1100 620">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 10.5px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+    <marker id="arr-yellow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#BF9000"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1100" height="620" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="550" y="34" text-anchor="middle" font-size="18" class="title">应用数据到 Flash 的完整写链（含显式 / 隐式同步）</text>
+  <text x="550" y="54" text-anchor="middle" font-size="12" class="subtitle">写延迟 = 队列等待 + NvM 节拍 + Fee 调度 + Flash 物理写/擦 +（可选）回读 · 显隐同步只决定 RAM↔NvM 数据交换方式</text>
+
+  <!-- 3. 主视觉区容器 -->
+  <rect x="24" y="68" width="1052" height="422" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 阶段标签胶囊 -->
+  <rect x="50" y="80" width="176" height="24" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="138" y="96" text-anchor="middle" font-size="12" class="label-blue">1. 应用 / RTE 触发</text>
+
+  <rect x="276" y="80" width="308" height="24" rx="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="430" y="96" text-anchor="middle" font-size="12" class="label-green">2. NvM 队列 · 显隐同步 · CRC</text>
+
+  <rect x="632" y="80" width="186" height="24" rx="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.2"/>
+  <text x="725" y="96" text-anchor="middle" font-size="12" class="label-orange">3. Fee 调度与队列</text>
+
+  <rect x="858" y="80" width="200" height="24" rx="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.2"/>
+  <text x="958" y="96" text-anchor="middle" font-size="12" class="label-purple">4. Fls 物理擦写与中断</text>
+
+  <!-- Stage 1: 应用层 / RTE -->
+  <g filter="url(#card-shadow)">
+    <rect x="50" y="118" width="176" height="48" rx="10" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="50" y="118" width="176" height="22" rx="8" fill="#EDF3FA"/>
+    <text x="138" y="133" text-anchor="middle" font-size="12" class="label-blue">修改应用 RAM 数据</text>
+    <text x="138" y="155" text-anchor="middle" font-size="11" class="body">仅改内存，尚未自动落盘</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="50" y="186" width="176" height="62" rx="10" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.5"/>
+    <rect x="50" y="186" width="176" height="22" rx="8" fill="#EAF4E4"/>
+    <text x="138" y="201" text-anchor="middle" font-size="12" class="label-green">分支 A：运行期单块写</text>
+    <text x="138" y="222" text-anchor="middle" font-size="10.5" class="mono">NvM_WriteBlock(Id, Src)</text>
+    <text x="138" y="238" text-anchor="middle" font-size="10.5" class="muted">立即入队并返回 E_OK</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="50" y="266" width="176" height="72" rx="10" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.5"/>
+    <rect x="50" y="266" width="176" height="22" rx="8" fill="#F0EBFA"/>
+    <text x="138" y="281" text-anchor="middle" font-size="12" class="label-purple">分支 B：下电批量写</text>
+    <text x="138" y="302" text-anchor="middle" font-size="10.5" class="mono">SetRamBlockStatus(TRUE)</text>
+    <text x="138" y="318" text-anchor="middle" font-size="10.5" class="body">EcuM/BswM 下电调 WriteAll</text>
+    <text x="138" y="332" text-anchor="middle" font-size="10.5" class="muted">跳过未标脏/锁定块</text>
+  </g>
+
+  <!-- Stage 2: NvM 队列 + 显隐同步 + CRC -->
+  <g filter="url(#card-shadow)">
+    <rect x="276" y="118" width="308" height="52" rx="10" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.5"/>
+    <rect x="276" y="118" width="308" height="22" rx="8" fill="#EAF4E4"/>
+    <text x="430" y="133" text-anchor="middle" font-size="11.5" class="label-green">NvM 作业入队（按 Priority / Immediate）</text>
+    <text x="430" y="157" text-anchor="middle" font-size="11" class="body">NvM_MainFunction() 每周期出队推进作业</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="276" y="194" width="148" height="104" rx="10" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="276" y="194" width="148" height="22" rx="8" fill="#EDF3FA"/>
+    <text x="350" y="209" text-anchor="middle" font-size="11.5" class="label-blue">显式同步 (Sync=TRUE)</text>
+    <text x="350" y="232" text-anchor="middle" font-size="10.5" class="mono">WriteRamBlockToNv</text>
+    <text x="350" y="248" text-anchor="middle" font-size="11" class="body">回调内临界区原子拷贝</text>
+    <text x="350" y="264" text-anchor="middle" font-size="11" class="body">至独立 NvM Mirror</text>
+    <text x="350" y="284" text-anchor="middle" font-size="10.5" class="label-green">低风险：防并发撕裂</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="436" y="194" width="148" height="104" rx="10" fill="#FFFFFF" stroke="#BF9000" stroke-width="1.5"/>
+    <rect x="436" y="194" width="148" height="22" rx="8" fill="#FFF2CC"/>
+    <text x="510" y="209" text-anchor="middle" font-size="11.5" class="label-yellow">隐式同步 (Sync=FALSE)</text>
+    <text x="510" y="232" text-anchor="middle" font-size="10.5" class="mono">Permanent RAM Block</text>
+    <text x="510" y="248" text-anchor="middle" font-size="11" class="body">直读应用共享内存块</text>
+    <text x="510" y="264" text-anchor="middle" font-size="11" class="body">省一份 Mirror RAM</text>
+    <text x="510" y="284" text-anchor="middle" font-size="10.5" class="label-red">高风险：写期禁并发改</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="276" y="318" width="308" height="44" rx="10" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.5"/>
+    <rect x="276" y="318" width="308" height="20" rx="8" fill="#EAF4E4"/>
+    <text x="430" y="332" text-anchor="middle" font-size="11.5" class="label-green">计算并附加 CRC（若 NvMBlockUseCrc 使能）</text>
+    <text x="430" y="352" text-anchor="middle" font-size="10.5" class="body">CRC8 / CRC16 / CRC32 随数据一并提交下层</text>
+  </g>
+
+  <!-- Stage 3: Fee -->
+  <g filter="url(#card-shadow)">
+    <rect x="632" y="294" width="186" height="68" rx="10" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.5"/>
+    <rect x="632" y="294" width="186" height="22" rx="8" fill="#FDF0E3"/>
+    <text x="725" y="309" text-anchor="middle" font-size="12" class="label-orange">Fee_Write 入 Fee 队列</text>
+    <text x="725" y="330" text-anchor="middle" font-size="11" class="body">按逻辑块追加写新记录</text>
+    <text x="725" y="348" text-anchor="middle" font-size="10.5" class="muted">扇区将满时触发扇区交换</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="632" y="178" width="186" height="84" rx="10" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.5"/>
+    <rect x="632" y="178" width="186" height="22" rx="8" fill="#FDF0E3"/>
+    <text x="725" y="193" text-anchor="middle" font-size="12" class="label-orange">Fee 调度下发物理层</text>
+    <text x="725" y="216" text-anchor="middle" font-size="11" class="body">Fee_MainFunction 串行推进</text>
+    <text x="725" y="234" text-anchor="middle" font-size="11" class="body">组装块头（块号+序号+CRC）</text>
+    <text x="725" y="251" text-anchor="middle" font-size="10.5" class="muted">避免下电窗口撞上交换</text>
+  </g>
+
+  <!-- Stage 4: Fls -->
+  <g filter="url(#card-shadow)">
+    <rect x="858" y="178" width="200" height="84" rx="10" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.5"/>
+    <rect x="858" y="178" width="200" height="22" rx="8" fill="#F0EBFA"/>
+    <text x="958" y="193" text-anchor="middle" font-size="12" class="label-purple">Fls_Write / Fls_Erase</text>
+    <text x="958" y="216" text-anchor="middle" font-size="11" class="body">Data Flash 物理编程/擦除</text>
+    <text x="958" y="234" text-anchor="middle" font-size="11" class="label-red">最大延迟源：擦除达百 ms 级</text>
+    <text x="958" y="251" text-anchor="middle" font-size="10.5" class="muted">扇区交换时集中爆发</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="858" y="294" width="200" height="68" rx="10" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.5"/>
+    <rect x="858" y="294" width="200" height="22" rx="8" fill="#F0EBFA"/>
+    <text x="958" y="309" text-anchor="middle" font-size="12" class="label-purple">Fls 中断 → 逐层上报</text>
+    <text x="958" y="330" text-anchor="middle" font-size="11" class="body">Fls 完成中断 → Fee 通知</text>
+    <text x="958" y="348" text-anchor="middle" font-size="10.5" class="mono">NvM_JobEndNotification</text>
+  </g>
+
+  <!-- 底部回环：验证、重试与结果反馈 (R -> L) -->
+  <g filter="url(#card-shadow)">
+    <rect x="742" y="402" width="316" height="72" rx="10" fill="#FFFFFF" stroke="#BF9000" stroke-width="1.5"/>
+    <rect x="742" y="402" width="316" height="22" rx="8" fill="#FFF2CC"/>
+    <text x="900" y="417" text-anchor="middle" font-size="12" class="label-yellow">[可选 opt] 写验证 NvMWriteVerification</text>
+    <text x="900" y="440" text-anchor="middle" font-size="11" class="body">调 Fee_Read 回读并与 RAM/Mirror 比对</text>
+    <text x="900" y="458" text-anchor="middle" font-size="10.5" class="muted">防掉电瞬间半写入/位翻转（代价：写耗时近翻倍）</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="372" y="402" width="322" height="72" rx="10" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.5"/>
+    <rect x="372" y="402" width="322" height="22" rx="8" fill="#EAF4E4"/>
+    <text x="533" y="417" text-anchor="middle" font-size="12" class="label-green">写重试与终态裁决 (MaxNumOfWriteRetries)</text>
+    <text x="533" y="440" text-anchor="middle" font-size="11" class="body">写/验证失败自动重写 N 次；耗尽报 NVM_REQ_NOT_OK</text>
+    <text x="533" y="458" text-anchor="middle" font-size="10.5" class="muted">成功则置作业状态为 NVM_REQ_OK（释放队列）</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="50" y="402" width="274" height="72" rx="10" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="50" y="402" width="274" height="22" rx="8" fill="#EDF3FA"/>
+    <text x="187" y="417" text-anchor="middle" font-size="12" class="label-blue">5. 应用侧结果确认（真正落盘）</text>
+    <text x="187" y="440" text-anchor="middle" font-size="10.5" class="mono">NvM_GetErrorStatus → NVM_REQ_OK</text>
+    <text x="187" y="458" text-anchor="middle" font-size="10.5" class="muted">或触发 NvMSingleBlockCallback 回调通知</text>
+  </g>
+
+  <!-- 正交连线：Stage 1 内部与 Stage 1 -> Stage 2 -->
+  <path d="M 138 166 L 138 186" fill="none" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <path d="M 50 142 L 36 142 L 36 302 L 50 302" fill="none" stroke="#7B5FB5" stroke-width="1.6" marker-end="url(#arr-purple)"/>
+  <!-- Nested orthogonal routing to avoid crossing: 1B uses outer-left x=240 to upper port y=134; 1C uses inner-right x=256 to lower port y=156 -->
+  <path d="M 226 217 L 240 217 L 240 134 L 276 134" fill="none" stroke="#5B9A4D" stroke-width="1.6" marker-end="url(#arr-green)"/>
+  <path d="M 226 302 L 256 302 L 256 156 L 276 156" fill="none" stroke="#7B5FB5" stroke-width="1.6" marker-end="url(#arr-purple)"/>
+
+  <!-- Stage 2 内部：入队 -> 显/隐同步 -> CRC -->
+  <path d="M 350 170 L 350 194" fill="none" stroke="#7A96BC" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <path d="M 510 170 L 510 194" fill="none" stroke="#BF9000" stroke-width="1.6" marker-end="url(#arr-yellow)"/>
+  <path d="M 350 298 L 350 318" fill="none" stroke="#5B9A4D" stroke-width="1.6" marker-end="url(#arr-green)"/>
+  <path d="M 510 298 L 510 318" fill="none" stroke="#5B9A4D" stroke-width="1.6" marker-end="url(#arr-green)"/>
+
+  <!-- Stage 2 -> Stage 3 -> Stage 4 -->
+  <path d="M 584 340 L 632 340" fill="none" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <path d="M 725 294 L 725 262" fill="none" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <path d="M 818 220 L 858 220" fill="none" stroke="#7B5FB5" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+  <path d="M 958 262 L 958 294" fill="none" stroke="#7B5FB5" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+
+  <!-- Stage 4 -> Return Corridor (R -> L) -->
+  <path d="M 958 362 L 958 402" fill="none" stroke="#BF9000" stroke-width="1.8" marker-end="url(#arr-yellow)"/>
+  <path d="M 742 438 L 694 438" fill="none" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <path d="M 372 438 L 324 438" fill="none" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="504" width="1052" height="98" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.3"/>
+  <rect x="38" y="516" width="136" height="22" rx="11" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.1"/>
+  <text x="106" y="531" text-anchor="middle" font-size="11" class="label-red">掉电窗口与排障红线</text>
+  <text x="188" y="531" font-size="11.5" class="label-blue">T_write（NvM/Fee 队列 + 扇区交换 + 重试）+ 裕量 ≤ T_hold（KL30 断电后 DCDC 维持时间，典型 50～200 ms）</text>
+  <text x="38" y="556" font-size="11" class="body">① 写返回 E_OK 仅代表成功入队，下电前须等 NVM_REQ_OK；EcuMNvramWriteAllTimeout（Fixed）或 BswM 下电超时（Flex）必须 &lt; T_hold。</text>
+  <text x="38" y="575" font-size="11" class="body">② NvM 周期（5～10 ms）× 队列深度 + Fee 物理时间 = 小块写百 ms+ 延迟原因；避免下电窗口集中触发 Fee 扇区交换。</text>
+  <text x="38" y="594" font-size="11" class="body">③ 读侧排障区分：NVM_REQ_INTEGRITY_FAILED = 读到 CRC 坏数据（走冗余/默认值恢复），NVM_REQ_NOT_OK = 写/擦物理失败重试耗尽。</text>
+</svg>

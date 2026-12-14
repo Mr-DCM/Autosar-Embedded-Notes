@@ -1,1 +1,117 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="706px" preserveAspectRatio="none" style="width:1106px;height:706px;background:#FFFFFF;" version="1.1" viewBox="0 0 1106 706" width="1106px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="432" x="330" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="396" x="348" y="42.0459">SE &#26412;&#22320;&#30417;&#30563;&#29366;&#24577;&#26426;&#65288;AUTOSAR SWS_WdgM&#65289;</text><ellipse cx="19" cy="115.6368" fill="#1F3A5F" rx="10" ry="10" style="stroke:#1F3A5F;stroke-width:1.0;"/><g id="DEACTIVATED"><rect fill="#F0EBFA" height="75.7568" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="165" x="25.5" y="259.3668"/><line style="stroke:#7B5FB5;stroke-width:1.6;" x1="25.5" x2="190.5" y1="309.1237" y2="309.1237"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="129" x="43.5" y="291.4127">DEACTIVATED</text></g><g id="OK"><rect fill="#EAF4E4" height="75.7568" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="63" x="398.5" y="440.1268"/><line style="stroke:#5B9A4D;stroke-width:1.6;" x1="398.5" x2="461.5" y1="489.8837" y2="489.8837"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="27" x="416.5" y="472.1727">OK</text></g><g id="FAILED"><rect fill="#FFF2CC" height="75.7568" rx="7" ry="7" style="stroke:#BF9000;stroke-width:1.6;" width="100" x="544" y="77.7568"/><line style="stroke:#BF9000;stroke-width:1.6;" x1="544" x2="644" y1="127.5137" y2="127.5137"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="64" x="562" y="109.8027">FAILED</text></g><g id="EXPIRED"><rect fill="#FCEAEA" height="75.7568" rx="7" ry="7" style="stroke:#D9534F;stroke-width:1.6;" width="114" x="678" y="621.7468"/><line style="stroke:#D9534F;stroke-width:1.6;" x1="678" x2="792" y1="671.5037" y2="671.5037"/><text fill="#A12F2B" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="78" x="696" y="653.7927">EXPIRED</text></g><g id="elem_GMN15"><path d="M719,83.8968 L719,147.37 A7,7 0 0 0 726,154.37 L956,154.37 A7,7 0 0 0 963,147.37 L963,86.8968 L953,76.8968 L726,76.8968 A7,7 0 0 0 719,83.8968 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><path d="M953,76.8968 L953,83.3968 A3.5,3.5 0 0 0 956.5,86.8968 L963,86.8968 L953,76.8968 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="112" x="733" y="103.6522">FAILED &#26159;"&#40644;&#29260;"&#65306;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="154" x="733" y="120.8099">&#20165; Alive &#30417;&#30563;&#32463;&#40644;&#29260;&#32531;&#20914;&#65292;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="207" x="733" y="137.9676">&#24674;&#22797;&#21363;&#22238; OK&#8212;&#8212;&#21247;&#30452;&#25509;&#24403;&#22797;&#20301;&#20381;&#25454;</text></g><g id="elem_GMN18"><path d="M867,627.8868 L867,691.36 A7,7 0 0 0 874,698.36 L1092,698.36 A7,7 0 0 0 1099,691.36 L1099,630.8868 L1089,620.8868 L874,620.8868 A7,7 0 0 0 867,627.8868 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><path d="M1089,620.8868 L1089,627.3868 A3.5,3.5 0 0 0 1092.5,630.8868 L1099,630.8868 L1089,620.8868 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="185" x="881" y="647.6422">EXPIRED &#26159;"&#32418;&#29260;"&#65288;&#38145;&#23384;&#24577;&#65289;&#65306;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="195" x="881" y="664.7999">&#19981;&#21487;&#24674;&#22797;&#33267; OK/DEACTIVATED&#65292;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="156" x="881" y="681.9576">&#25512;&#21319;&#20840;&#23616;&#29366;&#24577;&#35302;&#21457;&#31995;&#32479;&#21453;&#24212;</text></g><!--link *start* to DEACTIVATED--><g id="link_*start*_DEACTIVATED"><path d="M17.19,125.7768 C13.62,143.8368 6,182.3668 6,182.3668 C6,182.3668 6,231.3668 6,231.3668 C6,231.3668 21.5167,241.2476 44.1967,255.6676 " fill="none" id="*start*-to-DEACTIVATED" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="49.26,258.8868,43.8113,250.6825,45.0406,256.2041,39.519,257.4335,49.26,258.8868" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="63" x="58.5" y="204.0641">WdgM_Init</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="150" x="15" y="219.902">&#65288;&#33509;&#24403;&#21069;&#27169;&#24335;&#26410;&#21551;&#29992;&#35813; SE&#65289;</text></g><!--link DEACTIVATED to OK--><g id="link_DEACTIVATED_OK"><path d="M138.12,335.5368 C164.96,368.7468 200,412.1268 200,412.1268 C200,412.1268 329.0454,448.5277 392.2454,466.3577 " fill="none" id="DEACTIVATED-to-OK" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="398.02,467.9868,390.4442,461.6934,393.2078,466.6292,388.272,469.3929,398.02,467.9868" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="156" x="209" y="392.8241">WdgM_SetMode &#21551;&#29992;&#35813; SE</text></g><!--link OK to DEACTIVATED--><g id="link_OK_DEACTIVATED"><path d="M398.14,471.9168 C302.43,456.6168 24,412.1268 24,412.1268 C24,412.1268 24,363.1268 24,363.1268 C24,363.1268 36.2015,353.7044 54.8715,339.2844 " fill="none" id="OK-to-DEACTIVATED" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="59.62,335.6168,50.0521,337.9525,55.6629,338.6732,54.9422,344.2839,59.62,335.6168" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="102" x="33" y="392.8241">&#27169;&#24335;&#20999;&#25442;&#20572;&#29992;&#35813; SE</text></g><!--link OK to FAILED--><g id="link_OK_FAILED"><path d="M439.67,440.0868 C455.93,377.9968 487,259.3668 487,259.3668 C487,259.3668 530.8605,200.8572 562.5705,158.5672 " fill="none" id="OK-to-FAILED" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="566.17,153.7668,557.5705,158.5678,563.1705,157.7672,563.9711,163.3671,566.17,153.7668" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="161" x="496" y="302.4441">Alive &#36829;&#35268;&#65288;&#19988;&#23481;&#24046; Tol &gt; 0&#65289;</text></g><!--link FAILED to OK--><g id="link_FAILED_OK"><path d="M616.37,153.7668 C641.85,196.0568 680,259.3668 680,259.3668 C680,259.3668 680,335.1268 680,335.1268 C680,335.1268 534.5281,417.6851 467.1381,455.9351 " fill="none" id="FAILED-to-OK" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="461.92,458.8968,471.7216,457.933,466.2684,456.4287,467.7726,450.9755,461.92,458.8968" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="151" x="689" y="302.4441">&#19979;&#36718;&#24674;&#22797;&#65288;Alive &#25353;&#26102;&#25171;&#21345;&#65289;</text></g><!--link FAILED to EXPIRED--><g id="link_FAILED_EXPIRED"><path d="M644.39,142.9768 C723.27,184.2268 867,259.3668 867,259.3668 C867,259.3668 867,335.1268 867,335.1268 C867,335.1268 817,592.8868 817,592.8868 C817,592.8868 804.5515,602.8641 785.9515,617.7741 " fill="none" id="FAILED-to-EXPIRED" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="781.27,621.5268,790.7941,619.0187,785.1713,618.3995,785.7904,612.7767,781.27,621.5268" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="115" x="883.43" y="384.8241">Alive &#36830;&#32493;&#36829;&#35268;&#36229;&#23481;&#24046;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="141" x="870.43" y="400.662">&#25110; Deadline/Logical &#36829;&#35268;</text></g><!--link OK to EXPIRED--><g id="link_OK_EXPIRED"><path d="M461.78,497.7168 C512.81,527.7768 608.6096,584.1927 672.4896,621.8027 " fill="none" id="OK-to-EXPIRED" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="677.66,624.8468,671.9338,616.8337,673.3513,622.3101,667.8749,623.7276,677.66,624.8468" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="125" x="646.29" y="565.5841">Deadline/Logical &#36829;&#35268;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="162" x="627.79" y="581.422">&#65288;&#25110; Alive &#36829;&#35268;&#19988; Tol == 0&#65289;</text></g><!--link FAILED to DEACTIVATED--><g id="link_FAILED_DEACTIVATED"><path d="M543.83,126.3368 C449.26,144.6168 254,182.3668 254,182.3668 C254,182.3668 203.1211,222.0568 160.5411,255.2668 " fill="none" id="FAILED-to-DEACTIVATED" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="155.81,258.9568,165.3667,256.5759,159.7526,255.8818,160.4467,250.2677,155.81,258.9568" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="102" x="263" y="212.0641">&#27169;&#24335;&#20999;&#25442;&#20572;&#29992;&#35813; SE</text></g><!--link FAILED to GMN15--><g id="link_FAILED_GMN15"><path d="M644.27,115.6368 C661.41,115.6368 676.33,115.6368 676.33,115.6368 C676.33,115.6368 697.89,115.6368 718.95,115.6368 " fill="none" id="FAILED-GMN15" style="stroke:#5A6B84;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/></g><!--link EXPIRED to GMN18--><g id="link_EXPIRED_GMN18"><path d="M792.41,659.6168 C806.52,659.6168 817.67,659.6168 817.67,659.6168 C817.67,659.6168 843.82,659.6168 866.71,659.6168 " fill="none" id="EXPIRED-GMN18" style="stroke:#5A6B84;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/></g><!--SRC=[ZPFVRX915CRlzod6Nfe0NZSjoKOm8RQfAMXDh6cmZ7JZThUXYyOxI8g0iCK6eer0JR6rn5XGCOZiOj_5S6QsLxo2ixl3dpOnCPcRFUVCTtxdExCt96LJJiOmydfzawEfghphsqbkonvj2szZpxCdNebz2PgaoHY5WuZKla3jAwqUqFf7-hfBKcbIwu_Cd7W_iX8MLr5uBRon5eilZyoyyEZcO-Jn-54WADwEX1w8aM00pICxkn5I96rTOVUimYaCof3NIVCOp1AfVOOtRLffMkrJrivMsTMY6hwYiR2maqpioDZlvycLkomMJs2iJ49tnD2IK_eIoxBwOX8FFhmNMdKI2HnZKM5Ms8PbMfmnZBLbbHaq2oImj5t5vUUHA4lFCR8kwjRP7XjdsAj0wnVyRA68AYC_kcLFm8idwiDUmHgqIBe19xfjdID1YddohaloPT2FhrqQCq-x7L7ZtErfTJDkmtM5vDwY08x6P4d1lYKrBcr6PKusnfug_QFGsOajD3iN6yePPt7HdOUBNLshkp_8POdUW7HjwjZC8FzvGr7PeX9IV4j3wbDkjO36dfF3zjobiKVpnRcH-Px5XqQ6u_9dQPJSF3NByEhxo2oo8jTjq3jGFM9R-9Egi0E52rhzGVQT9tYY3mVwy7UTw2q1Ap5aKrn3uVOnkR6HDWpjDroOt6Kb3UU7x9zWBd6sdWwbjjlSodPOPz-C2Hnjlmbw5Z9D-9PoVodhx1EK3cZ7eCO7AEdGhqo8_W80]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="540" viewBox="0 0 1100 540">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-yellow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#BF9000"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1100" height="540" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="550" y="34" text-anchor="middle" font-size="18" class="title">SE 本地监督状态机（AUTOSAR SWS_WdgM）</text>
+  <text x="550" y="54" text-anchor="middle" font-size="12" class="subtitle">Alive 违规经 FAILED 黄牌缓冲（可恢复）；Deadline / Logical 违规或连续超容差则锁存 EXPIRED 红牌</text>
+
+  <!-- 3. 主视觉区 -->
+  <rect x="24" y="68" width="1052" height="394" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 4. 起始圆点 -->
+  <circle cx="48" cy="136" r="8" fill="#1F3A5F"/>
+
+  <!-- 5. 四个状态卡片 -->
+  <g filter="url(#card-shadow)">
+    <rect x="114" y="100" width="164" height="72" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
+    <text x="196" y="130" text-anchor="middle" font-size="12.5" class="label-purple">DEACTIVATED</text>
+    <text x="196" y="151" text-anchor="middle" font-size="11" class="muted">当前模式未启用该 SE</text>
+
+    <rect x="466" y="100" width="164" height="72" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+    <text x="548" y="130" text-anchor="middle" font-size="12.5" class="label-green">OK</text>
+    <text x="548" y="151" text-anchor="middle" font-size="11" class="muted">全部监督指标正常</text>
+
+    <rect x="466" y="284" width="164" height="72" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+    <text x="548" y="314" text-anchor="middle" font-size="12.5" class="label-yellow">FAILED（黄牌）</text>
+    <text x="548" y="335" text-anchor="middle" font-size="11" class="muted">Alive 违规容差缓冲态</text>
+
+    <rect x="868" y="192" width="176" height="74" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.8"/>
+    <text x="956" y="222" text-anchor="middle" font-size="12.5" class="label-red">EXPIRED（红牌）</text>
+    <text x="956" y="243" text-anchor="middle" font-size="11" class="muted">不可逆锁存 · 推升全局态</text>
+
+    <!-- 底部两张语义说明卡 -->
+    <rect x="38" y="382" width="496" height="66" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
+    <text x="286" y="405" text-anchor="middle" font-size="12" class="label-yellow">FAILED 黄牌缓冲规则：仅 Alive 监督经过此态</text>
+    <text x="286" y="424" text-anchor="middle" font-size="11" class="body">下轮按时打卡即可回 OK（免疫单次调度毛刺），严禁直接拿 FAILED 当复位依据</text>
+
+    <rect x="550" y="382" width="512" height="66" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.2"/>
+    <text x="806" y="405" text-anchor="middle" font-size="12" class="label-red">EXPIRED 红牌锁存规则：无法恢复至 OK / DEACTIVATED</text>
+    <text x="806" y="424" text-anchor="middle" font-size="11" class="body">任一 SE 进 EXPIRED 立即推升 Global EXPIRED，经 Tol 周期进 STOPPED 停喂复位</text>
+  </g>
+
+  <!-- 6. 平面零交叉转移边 -->
+  <!-- [*] -> DEACTIVATED -->
+  <line x1="56" y1="136" x2="108" y2="136" stroke="#7B5FB5" stroke-width="1.6" marker-end="url(#arr-purple)"/>
+  <rect x="36" y="102" width="70" height="20" rx="6" fill="#FFFFFF" stroke="#A994D1" stroke-width="0.9"/>
+  <text x="71" y="116" text-anchor="middle" font-size="10.5" class="body">WdgM_Init</text>
+
+  <!-- DEACTIVATED -> OK -->
+  <line x1="278" y1="118" x2="460" y2="118" stroke="#5B9A4D" stroke-width="1.7" marker-end="url(#arr-green)"/>
+  <rect x="296" y="106" width="150" height="20" rx="6" fill="#FFFFFF" stroke="#8EBE82" stroke-width="0.9"/>
+  <text x="371" y="120" text-anchor="middle" font-size="10.5" class="body">WdgM_SetMode 启用 SE</text>
+
+  <!-- OK -> DEACTIVATED -->
+  <line x1="466" y1="154" x2="284" y2="154" stroke="#7B5FB5" stroke-width="1.6" marker-end="url(#arr-purple)"/>
+  <rect x="312" y="143" width="118" height="20" rx="6" fill="#FFFFFF" stroke="#A994D1" stroke-width="0.9"/>
+  <text x="371" y="157" text-anchor="middle" font-size="10.5" class="body">模式切换停用 SE</text>
+
+  <!-- OK -> FAILED -->
+  <line x1="516" y1="172" x2="516" y2="278" stroke="#BF9000" stroke-width="1.7" marker-end="url(#arr-yellow)"/>
+  <rect x="380" y="216" width="128" height="22" rx="6" fill="#FFF2CC" stroke="#BF9000" stroke-width="0.9"/>
+  <text x="444" y="231" text-anchor="middle" font-size="10.5" class="label-yellow">Alive 违规 (Tol &gt; 0)</text>
+
+  <!-- FAILED -> OK -->
+  <line x1="580" y1="284" x2="580" y2="178" stroke="#5B9A4D" stroke-width="1.7" marker-end="url(#arr-green)"/>
+  <rect x="588" y="216" width="136" height="22" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="0.9"/>
+  <text x="656" y="231" text-anchor="middle" font-size="10.5" class="label-green">下轮恢复 (按时打卡)</text>
+
+  <!-- FAILED -> DEACTIVATED -->
+  <path d="M 466 320 H 196 V 178" fill="none" stroke="#7B5FB5" stroke-width="1.6" marker-end="url(#arr-purple)"/>
+  <rect x="256" y="309" width="132" height="22" rx="6" fill="#FFFFFF" stroke="#A994D1" stroke-width="0.9"/>
+  <text x="322" y="324" text-anchor="middle" font-size="10.5" class="body">模式切换停用该 SE</text>
+
+  <!-- OK -> EXPIRED -->
+  <path d="M 630 136 H 956 V 186" fill="none" stroke="#D9534F" stroke-width="1.7" marker-end="url(#arr-red)"/>
+  <rect x="672" y="125" width="236" height="22" rx="6" fill="#FCEAEA" stroke="#D9534F" stroke-width="0.9"/>
+  <text x="790" y="140" text-anchor="middle" font-size="10.5" class="label-red">Deadline / Logical 违规 (或 Tol == 0)</text>
+
+  <!-- FAILED -> EXPIRED -->
+  <path d="M 630 320 H 956 V 272" fill="none" stroke="#D9534F" stroke-width="1.7" marker-end="url(#arr-red)"/>
+  <rect x="678" y="309" width="224" height="22" rx="6" fill="#FCEAEA" stroke="#D9534F" stroke-width="0.9"/>
+  <text x="790" y="324" text-anchor="middle" font-size="10.5" class="label-red">连续 Alive 超 Tol / Deadline·Logical</text>
+
+  <!-- 7. 底部工程总结栏 -->
+  <rect x="24" y="476" width="1052" height="46" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="550" y="496" text-anchor="middle" font-size="12" class="label-blue">配置要点：WdgMFailedAliveSupervisionRefCycleTol 建议配 2～3 轮（配 0 等同取消黄牌，单次毛刺即复位）</text>
+  <text x="550" y="513" text-anchor="middle" font-size="11" class="muted">排障顺序：先查 WdgM_CheckpointReached 是否漏埋 → 再测实际任务周期漂移 → 核对 WdgMMainFunction 心跳与模式切换点</text>
+</svg>

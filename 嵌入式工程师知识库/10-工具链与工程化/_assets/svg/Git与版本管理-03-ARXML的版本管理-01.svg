@@ -1,1 +1,128 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="734px" preserveAspectRatio="none" style="width:485px;height:734px;background:#FFFFFF;" version="1.1" viewBox="0 0 485 734" width="485px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="452" x="15" y="15"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="416" x="33" y="52.0459">ARXML &#20914;&#31361;&#30340;&#26631;&#20934;&#35299;&#27861;&#65306;&#19981;&#25163;&#25913;&#65292;&#22238;&#24037;&#20855;&#37325;&#26032;&#23548;&#20986;</text><ellipse cx="242.5" cy="90.7568" fill="#1F3A5F" rx="10" ry="10" style="stroke:#5A6B84;stroke-width:1.0;"/><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="171" x="157" y="120.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="128" x="175" y="152.5122">&#20004;&#20154;&#37117;&#25913;&#20102; BSW &#37197;&#32622;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="135" x="175" y="169.6699">merge &#26102; ARXML &#20914;&#31361;</text><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="170" x="157.5" y="211.0723"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="134" x="175.5" y="242.8276">&#31105;&#27490;&#30452;&#25509;&#32534;&#36753;&#20914;&#31361;&#26631;&#35760;!</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="239" x="123" y="284.23"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="203" x="141" y="315.9854">&#25171;&#24320;&#37197;&#32622;&#24037;&#20855;(EB tresos / DaVinci)</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="117" x="141" y="333.1431">&#27604;&#23545;&#21452;&#26041;&#21442;&#25968;&#32423;&#24046;&#24322;</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="187" x="149" y="374.5454"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="151" x="167" y="406.3008">&#25353;&#21442;&#25968;(&#19981;&#26159;&#25353;&#25991;&#26412;&#22359;)&#20915;&#31574;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="78" x="167" y="423.4585">&#25321;&#20248;&#20445;&#30041;&#37197;&#32622;</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="176" x="154.5" y="464.8608"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="140" x="172.5" y="496.6162">&#29992;&#24037;&#20855;&#37325;&#26032;&#23548;&#20986; ARXML</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="78" x="172.5" y="513.7739">&#35206;&#30422;&#20914;&#31361;&#25991;&#20214;</text><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="221" x="132" y="555.1763"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="185" x="150" y="586.9316">&#37325;&#26032;&#29983;&#25104; BSW &#20195;&#30721; + &#32534;&#35793;&#39564;&#35777;</text><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="182" x="151.5" y="628.334"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="146" x="169.5" y="660.0894">&#24037;&#20855;&#35270;&#22270; diff &#22797;&#26680;&#21518;&#25552;&#20132;</text><ellipse cx="242.5" cy="712.4917" fill="none" rx="11" ry="11" style="stroke:#5A6B84;stroke-width:1.0;"/><ellipse cx="242.5" cy="712.4917" fill="#1F3A5F" rx="6" ry="6" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="242.5" x2="242.5" y1="100.7568" y2="120.7568"/><polygon fill="#5A6B84" points="238.5,110.7568,242.5,120.7568,246.5,110.7568,242.5,114.7568" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="242.5" x2="242.5" y1="191.0723" y2="211.0723"/><polygon fill="#5A6B84" points="238.5,201.0723,242.5,211.0723,246.5,201.0723,242.5,205.0723" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="242.5" x2="242.5" y1="264.23" y2="284.23"/><polygon fill="#5A6B84" points="238.5,274.23,242.5,284.23,246.5,274.23,242.5,278.23" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="242.5" x2="242.5" y1="354.5454" y2="374.5454"/><polygon fill="#5A6B84" points="238.5,364.5454,242.5,374.5454,246.5,364.5454,242.5,368.5454" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="242.5" x2="242.5" y1="444.8608" y2="464.8608"/><polygon fill="#5A6B84" points="238.5,454.8608,242.5,464.8608,246.5,454.8608,242.5,458.8608" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="242.5" x2="242.5" y1="535.1763" y2="555.1763"/><polygon fill="#5A6B84" points="238.5,545.1763,242.5,555.1763,246.5,545.1763,242.5,549.1763" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="242.5" x2="242.5" y1="608.334" y2="628.334"/><polygon fill="#5A6B84" points="238.5,618.334,242.5,628.334,246.5,618.334,242.5,622.334" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="242.5" x2="242.5" y1="681.4917" y2="701.4917"/><polygon fill="#5A6B84" points="238.5,691.4917,242.5,701.4917,246.5,691.4917,242.5,695.4917" style="stroke:#5A6B84;stroke-width:1.0;"/><!--SRC=[PP3BJi9058RtFCMumnXXhokDxdIZYRfWWrgqiLm2PIzUMeaW4A6WU25oKoAKg14i1LzcpfcouXMSMcDYJ2QJd3Dd_l__pfGOsf7YkmBnUBo_Hmw7fPWt4WzAi_A-41Hc3xOz8gzSiYXB0bbOsrfT8Q2yi5Q2NPzWHGLLiPfLV2rCp6lQJsFo7FCV4pC5vJlerU6qDrRJg7L1Dq4rN37P7vLTSxHVeuOnFXxoMMeeP75zaunFqspOyOM2GdHF85Xy_sCsxvfZZGIs7rZv3I_gpDIiKSvvuY6iJdUAJs3o4in3HyWnToyl4ZagnC8nuYLB_WsEB4xxGgZdGV-0J0erVXzXeSkC9lGwO1xPCgcaqtJRG2MTrwYfUFCCjyLfK5vPM-CIvq_KBD7FMrQuSXpjYFd7_z0EXozaDHHMrduoQoeTlFCVpY3Bt-DPzdiDT51bbGIP8JQYdXktKfPkqpkwLbE1yeZiYe40WLeQAtt8Nc0cIutQF5zkEF85]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="524" viewBox="0 0 1080 524">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+  </defs>
+
+  <!-- 白底画布 -->
+  <rect x="0" y="0" width="1080" height="524" fill="#FFFFFF"/>
+
+  <!-- 标题区 -->
+  <text x="540" y="34" font-size="18" text-anchor="middle" class="title">ARXML 冲突的标准解法：不手改，回工具重新导出</text>
+  <text x="540" y="54" font-size="12" text-anchor="middle" class="subtitle">把 ARXML 当“模型的序列化产物”而非手写源码 · 工具级参数比对 → 择优重导 → 生成并编译验证</text>
+
+  <!-- 外层主容器 -->
+  <rect x="24" y="72" width="1032" height="376" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 顶部红线警示胶囊 -->
+  <rect x="220" y="84" width="640" height="26" rx="13" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.3" stroke-dasharray="5,3"/>
+  <text x="540" y="101" font-size="11.5" text-anchor="middle" class="label-red">工程红线：严禁在文本编辑器中直接手解冲突标记（易破坏 XML 标签结构、GUID 与路径引用）</text>
+
+  <!-- 第一行：步骤 ① ② ③ (y=124..252) -->
+  <!-- ① Merge 发生 ARXML 冲突 -->
+  <rect x="48" y="124" width="280" height="128" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="49" y="125" width="278" height="30" rx="9" fill="#F8D4D3"/>
+  <text x="188" y="145" font-size="12.5" text-anchor="middle" class="label-red">① Merge 出现 ARXML 冲突</text>
+  <text x="64" y="176" font-size="11" class="body">• 双方并行修改 BSW 模型后合入</text>
+  <text x="64" y="196" font-size="11" class="body">• 噪音源：元素重排 / 默认值 / 缩进</text>
+  <text x="64" y="216" font-size="11" class="body">• 纯文本 diff 动辄数千行难以人工分辨</text>
+  <text x="64" y="236" font-size="10.5" class="muted">停手：保留双方基准版本，不改 XML 正文</text>
+
+  <!-- ② 打开配置工具比对参数差异 -->
+  <rect x="400" y="124" width="280" height="128" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="401" y="125" width="278" height="30" rx="9" fill="#E3D9F6"/>
+  <text x="540" y="145" font-size="12.5" text-anchor="middle" class="label-purple">② 打开配置工具参数级比对</text>
+  <text x="416" y="176" font-size="11" class="body">• 使用 EB tresos / DaVinci Comparison</text>
+  <text x="416" y="196" font-size="11" class="body">• 确认工具主版本与 schema 一致</text>
+  <text x="416" y="216" font-size="11" class="body">• 按容器与参数维度列出真实改动</text>
+  <text x="416" y="236" font-size="10.5" class="muted">屏蔽无关格式化与重排序噪音</text>
+
+  <!-- ③ 按参数语义决策择优保留 -->
+  <rect x="752" y="124" width="280" height="128" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="753" y="125" width="278" height="30" rx="9" fill="#FBE6A2"/>
+  <text x="892" y="145" font-size="12.5" text-anchor="middle" class="label-yellow">③ 按参数语义决策择优保留</text>
+  <text x="768" y="176" font-size="11" class="body">• 逐项核对双方参数修改意图</text>
+  <text x="768" y="196" font-size="11" class="body">• 在图形工具中合入对方有效配置</text>
+  <text x="768" y="216" font-size="11" class="body">• 校验模块间引用与约束一致性</text>
+  <text x="768" y="236" font-size="10.5" class="muted">只按参数选型，绝不按文本行块猜测</text>
+
+  <!-- 第二行：步骤 ④ ⑤ ⑥ (y=302..430) -->
+  <!-- ④ 工具重新导出 ARXML 覆盖 -->
+  <rect x="48" y="302" width="280" height="128" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="49" y="303" width="278" height="30" rx="9" fill="#DCE7F5"/>
+  <text x="188" y="323" font-size="12.5" text-anchor="middle" class="label-blue">④ 工具重导 ARXML 覆盖</text>
+  <text x="64" y="354" font-size="11" class="body">• 从配置工具执行 Export / Save 导出</text>
+  <text x="64" y="374" font-size="11" class="body">• 完整覆盖工作区冲突的 *.arxml</text>
+  <text x="64" y="394" font-size="11" class="body">• 保证 GUID、引用路径与 schema 合法</text>
+  <text x="64" y="414" font-size="10.5" class="muted">*.arxml 遵循 .gitattributes text 规范</text>
+
+  <!-- ⑤ 重新生成 BSW + 编译验证 -->
+  <rect x="400" y="302" width="280" height="128" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="401" y="303" width="278" height="30" rx="9" fill="#FADEC4"/>
+  <text x="540" y="323" font-size="12.5" text-anchor="middle" class="label-orange">⑤ 重新生成 BSW + 编译验证</text>
+  <text x="416" y="354" font-size="11" class="body">• 触发 Generate 输出最新 BSW C/H 代码</text>
+  <text x="416" y="374" font-size="11" class="body">• 运行工具链编译链接（确认 0 Error）</text>
+  <text x="416" y="394" font-size="11" class="body">• 防止 ARXML 与生成代码版本脱节</text>
+  <text x="416" y="414" font-size="10.5" class="muted">提交前必过：能生成 + 能编过</text>
+
+  <!-- ⑥ 工具视图复核后提交 -->
+  <rect x="752" y="302" width="280" height="128" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="753" y="303" width="278" height="30" rx="9" fill="#D9ECD0"/>
+  <text x="892" y="323" font-size="12.5" text-anchor="middle" class="label-green">⑥ 工具视图 diff 复核后提交</text>
+  <text x="768" y="354" font-size="11" class="body">• 用工具视图复查最终参数差异表</text>
+  <text x="768" y="374" font-size="11" class="body">• commit message 写明改动参数名</text>
+  <text x="768" y="394" font-size="11" class="body">• MR 附工具导出的差异报告供评审</text>
+  <text x="768" y="414" font-size="10.5" class="muted">完成干净可追溯的模型级合并</text>
+
+  <!-- 箭头连线（零交叉正交路径） -->
+  <!-- ① -> ② -->
+  <path d="M 328 188 L 396 188" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text x="362" y="178" font-size="10.5" text-anchor="middle" class="muted">加载工程</text>
+
+  <!-- ② -> ③ -->
+  <path d="M 680 188 L 748 188" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text x="714" y="178" font-size="10.5" text-anchor="middle" class="muted">差异清单</text>
+
+  <!-- ③ -> ④ (经中间通道 y=277 换行) -->
+  <path d="M 892 252 L 892 277 L 188 277 L 188 298" fill="none" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <rect x="444" y="266" width="192" height="20" rx="10" fill="#FFFFFF" stroke="#9DB4D1" stroke-width="1"/>
+  <text x="540" y="280" font-size="10.5" text-anchor="middle" class="body">参数合并确认后重新导出</text>
+
+  <!-- ④ -> ⑤ -->
+  <path d="M 328 366 L 396 366" fill="none" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <text x="362" y="356" font-size="10.5" text-anchor="middle" class="muted">重生成</text>
+
+  <!-- ⑤ -> ⑥ -->
+  <path d="M 680 366 L 748 366" fill="none" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <text x="714" y="356" font-size="10.5" text-anchor="middle" class="muted">编译通过</text>
+
+  <!-- 底部工程总结栏 -->
+  <rect x="24" y="460" width="1032" height="50" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="481" font-size="12" text-anchor="middle" class="label-blue">ARXML 仓库管理准则：*.arxml / *.xdm 真源入库 · generated/ 进 .gitignore（CI 用固定工具版本重生成）</text>
+  <text x="540" y="499" font-size="10.5" text-anchor="middle" class="muted">三层版本对齐：工具主版本（tresos/DaVinci） + AUTOSAR schema（R4.x） + 插件/BSW 包版本须写入 README 并全员同步</text>
+</svg>

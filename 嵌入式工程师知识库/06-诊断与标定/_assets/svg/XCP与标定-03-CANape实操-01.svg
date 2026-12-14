@@ -1,1 +1,151 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="968px" preserveAspectRatio="none" style="width:553px;height:968px;background:#FFFFFF;" version="1.1" viewBox="0 0 553 968" width="553px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="330" x="110.25" y="15"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="294" x="128.25" y="52.0459">CANape &#19968;&#27425;&#21488;&#26550;&#26631;&#23450;&#30340;&#23436;&#25972;&#25805;&#20316;&#38142;</text><ellipse cx="167" cy="90.7568" fill="#1F3A5F" rx="10" ry="10" style="stroke:#5A6B84;stroke-width:1.0;"/><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="312" x="11" y="120.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="276" x="29" y="152.5122">&#26032;&#24314;&#24037;&#31243;&#65292;&#28155;&#21152; Device &#8594; &#23548;&#20837; A2L&#65288;&#25968;&#25454;&#24211;&#65289;</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="291" x="21.5" y="193.9146"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="126" x="39.5" y="225.6699">&#37197;&#32622; Transport Layer</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="255" x="39.5" y="242.8276">(CAN &#36890;&#36947;/&#27874;&#29305;&#29575;/XCP ID/seed&amp;key DLL)</text><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="249" x="42.5" y="284.23"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="213" x="60.5" y="315.9854">Connect &#8212;&#8212; &#21457;&#20986; CONNECT &#21629;&#20196;</text><polygon fill="#FFF2CC" points="130,433.3877,204,433.3877,216,449.9666,204,466.5454,130,466.5454,118,449.9666,130,433.3877" style="stroke:#BF9000;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="179" y="487.2427">&#26159;</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="58" x="138" y="455.1431">&#36830;&#25509;&#25104;&#21151;?</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="224" y="438.8259">&#21542;</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="227" x="315.5" y="340.23"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="104" x="333.5" y="371.9854">&#25353;&#25490;&#26597;&#34920;&#36880;&#39033;&#26816;&#26597;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="191" x="333.5" y="389.1431">(ID/&#27874;&#29305;&#29575;/ECU &#20351;&#33021;/&#22320;&#22336;/DLL)</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="165" x="84.5" y="501.5454"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="129" x="102.5" y="533.3008">&#25302;&#27979;&#37327;&#37327;&#36827; DAQ &#21015;&#34920;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="104" x="102.5" y="550.4585">&#36873;&#20107;&#20214;&#36890;&#36947;&#19982;&#21608;&#26399;</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="167" x="83.5" y="591.8608"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="119" x="101.5" y="623.6162">Start Measurement</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="131" x="101.5" y="640.7739">(&#31034;&#27874;&#22120;/&#25968;&#20540;&#31383;&#30475;&#27874;&#24418;)</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="211" x="61.5" y="682.1763"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="91" x="79.5" y="713.9316">&#26631;&#23450;&#31383;&#21475;&#25913;&#21442;&#25968;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="175" x="79.5" y="731.0894">(DOWNLOAD &#21040; RAM page)</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="249" x="42.5" y="772.4917"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="213" x="60.5" y="804.2471">&#21488;&#26550;&#39564;&#35777; OK &#8594; Page Switcher &#22266;&#21270;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="172" x="60.5" y="821.4048">(RAM &#8594; Flash/NVM &#25345;&#20037;&#21270;)</text><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="215" x="59.5" y="862.8071"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="179" x="77.5" y="894.5625">&#25968;&#25454;&#35760;&#24405; BLF/MDF&#65292;&#23548;&#20986;&#20998;&#26512;</text><ellipse cx="167" cy="946.9648" fill="none" rx="11" ry="11" style="stroke:#5A6B84;stroke-width:1.0;"/><ellipse cx="167" cy="946.9648" fill="#1F3A5F" rx="6" ry="6" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="167" x2="167" y1="100.7568" y2="120.7568"/><polygon fill="#5A6B84" points="163,110.7568,167,120.7568,171,110.7568,167,114.7568" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="167" x2="167" y1="173.9146" y2="193.9146"/><polygon fill="#5A6B84" points="163,183.9146,167,193.9146,171,183.9146,167,187.9146" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="167" x2="167" y1="337.3877" y2="385.3877"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="216" x2="429" y1="449.9666" y2="449.9666"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="429" x2="429" y1="410.5454" y2="449.9666"/><polygon fill="#5A6B84" points="425,420.5454,429,410.5454,433,420.5454,429,416.5454" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="429" x2="429" y1="310.8088" y2="340.23"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="429" x2="291.5" y1="310.8088" y2="310.8088"/><polygon fill="#5A6B84" points="301.5,306.8088,291.5,310.8088,301.5,314.8088,297.5,310.8088" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="167" x2="167" y1="385.3877" y2="433.3877"/><polygon fill="#5A6B84" points="163,423.3877,167,433.3877,171,423.3877,167,427.3877" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="167" x2="167" y1="264.23" y2="284.23"/><polygon fill="#5A6B84" points="163,274.23,167,284.23,171,274.23,167,278.23" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="167" x2="167" y1="466.5454" y2="501.5454"/><polygon fill="#5A6B84" points="163,491.5454,167,501.5454,171,491.5454,167,495.5454" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="167" x2="167" y1="571.8608" y2="591.8608"/><polygon fill="#5A6B84" points="163,581.8608,167,591.8608,171,581.8608,167,585.8608" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="167" x2="167" y1="662.1763" y2="682.1763"/><polygon fill="#5A6B84" points="163,672.1763,167,682.1763,171,672.1763,167,676.1763" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="167" x2="167" y1="752.4917" y2="772.4917"/><polygon fill="#5A6B84" points="163,762.4917,167,772.4917,171,762.4917,167,766.4917" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="167" x2="167" y1="842.8071" y2="862.8071"/><polygon fill="#5A6B84" points="163,852.8071,167,862.8071,171,852.8071,167,856.8071" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="167" x2="167" y1="915.9648" y2="935.9648"/><polygon fill="#5A6B84" points="163,925.9648,167,935.9648,171,925.9648,167,929.9648" style="stroke:#5A6B84;stroke-width:1.0;"/><!--SRC=[LL9DRn9H5DtpAwuR0ujs4fUmCCYqYP6FQkl7efiflCYaT20pWwIxGMs1Ge6M0aeH-eKXZQ4aQbi6HlvBC_SDi-8l-A16Ot8tzvrttpdldFj0bCAnP8J0uYBtjzHuFAPmYUHMR46DaYsoiBcnABBEeOfgZ83F6nGI1CnRZNuxnLAVjgxfIGPx3Qln4Ni5Mlr1A_kcqRGhlnoAAiYgmqrhVHpgUDEnkldfg41lXhXt0Znv9uO9tEqU0bwDSAS3taV-wIXBgtswtqEzCXtbF0wtlRDl6JrOamL9ISHb5Vp2Df7N9ISJ0hRMiDCLZdu_it83gvZXtlXMu2dFAOH47cwIRU3zVfV78PC44LHm- -AIHC8gt6b7h01B1vZHmHSA1fTyQu07XZcyy3WsXF1cIf0ZuAQ572qUqdPdSjgrjR9zEg3d6ciPEoFvnxhaUmccCPvyC3Xizl6Bnlt7cugAp3ZdPDoYnGxDbd6l_TW5eW9EB7zrWHHNmKa_NRcOK_aQ_PctCoLMa_4nyDxdWDawer-NR2rdwdbpU7t_QVEsY0TTscmpZrPdFaE024fIPeb9AXDeNUXC87xkSinGr4RMPTrgvcT7nXcJvluJscKTI-VqQ82bz-mUc-D3huF-a9Tdl7ruuGr0GdXBPWFtMTkNXSbL6aBFvi6jC0nMKw8QZX8Py5Z7GeszCHkRmSinGObomLS1e8MqETXXw9nwdl2arqUZ2a_yoro0NsPxCTk2Z8xPNTegUzZkn1E_0G00]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="516" viewBox="0 0 1080 516">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1080" height="516" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="540" y="34" text-anchor="middle" font-size="18" class="title">CANape 一次台架标定的完整操作链</text>
+  <text x="540" y="54" text-anchor="middle" font-size="12" class="subtitle">操作主线：导入 A2L 建工程 → 配 Transport Layer 连 ECU → DAQ 测量 → RAM 改标定验证 → 固化 Flash 与录数归档</text>
+
+  <!-- 3. 主视觉区 -->
+  <rect x="24" y="68" width="1032" height="368" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- Retry loop path from Troubleshooting top back to Step 3 top (routed in top corridor y=88) -->
+  <path d="M 930 116 L 930 88 L 664 88 L 664 114" fill="none" stroke="#5A6B84" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#arr-slate)"/>
+  <text x="797" y="83" text-anchor="middle" font-size="10.5" class="muted">修正配置后重发 CONNECT</text>
+
+  <!-- Row 1: Step 1 (Blue) -->
+  <g filter="url(#card-shadow)">
+    <rect x="44" y="116" width="206" height="106" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="45" y="117" width="204" height="28" rx="9" fill="#DCE7F5"/>
+    <text x="147" y="136" text-anchor="middle" font-size="12.5" class="label-blue">1. 新建工程与导入 A2L</text>
+    <text x="58" y="164" font-size="11" class="body">• Add Device 导入 .a2l 库</text>
+    <text x="58" y="183" font-size="11" class="body">• 加载测量量 / 标定量树</text>
+    <text x="58" y="203" font-size="10.5" class="muted">确立地址、类型与物理换算</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="250" y1="169" x2="290" y2="169" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+
+  <!-- Row 1: Step 2 (Purple) -->
+  <g filter="url(#card-shadow)">
+    <rect x="292" y="116" width="228" height="106" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+    <rect x="293" y="117" width="226" height="28" rx="9" fill="#E3DAF5"/>
+    <text x="406" y="136" text-anchor="middle" font-size="12.5" class="label-purple">2. 配置 Transport Layer</text>
+    <text x="306" y="164" font-size="11" class="body">• XCP on CAN · 通道与波特率</text>
+    <text x="306" y="183" font-size="11" class="body">• CAN ID MASTER / SLAVE</text>
+    <text x="306" y="203" font-size="10.5" class="muted">指定 Seed &amp; Key DLL 解锁路径</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="520" y1="169" x2="562" y2="169" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+
+  <!-- Row 1: Step 3 (Yellow) -->
+  <g filter="url(#card-shadow)">
+    <rect x="564" y="116" width="200" height="106" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+    <rect x="565" y="117" width="198" height="28" rx="9" fill="#F8E4A8"/>
+    <text x="664" y="136" text-anchor="middle" font-size="12.5" class="label-yellow">3. 发起 Connect 握手</text>
+    <text x="578" y="164" font-size="11" class="body">• 发送 CONNECT / GET_STATUS</text>
+    <text x="578" y="183" font-size="11" class="body">• 可选 GET_SEED / UNLOCK</text>
+    <text x="578" y="203" font-size="10.5" class="muted">建立主从会话与写权限解锁</text>
+  </g>
+
+  <!-- Arrow 3 -> Fail Check (Red) -->
+  <line x1="764" y1="169" x2="822" y2="169" stroke="#D9534F" stroke-width="1.6" marker-end="url(#arr-red)"/>
+  <text x="793" y="160" text-anchor="middle" font-size="10.5" font-weight="700" fill="#A12F2B">失败(否)</text>
+
+  <!-- Row 1: Troubleshooting Card (Red) -->
+  <g filter="url(#card-shadow)">
+    <rect x="824" y="116" width="212" height="106" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.5"/>
+    <rect x="825" y="117" width="210" height="28" rx="9" fill="#F6D5D4"/>
+    <text x="930" y="136" text-anchor="middle" font-size="12.5" class="label-red">TOP 5 连不上排查</text>
+    <text x="838" y="164" font-size="11" class="body">1. ID 填反  2. 波特率不匹配</text>
+    <text x="838" y="183" font-size="11" class="body">3. ECU 未使能  4. A2L 地址错</text>
+    <text x="838" y="203" font-size="10.5" class="muted">5. DLL 错 (NRC 0x25 / 0x24)</text>
+  </g>
+
+  <!-- Z-corridor from Step 3 bottom down to Row 2 Step 4 -->
+  <path d="M 664 222 L 664 252 L 152 252 L 152 280" fill="none" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <rect x="336" y="241" width="144" height="22" rx="11" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="408" y="256" text-anchor="middle" font-size="11" class="label-green">连接成功（是）</text>
+
+  <!-- Row 2: Step 4 (Green) -->
+  <g filter="url(#card-shadow)">
+    <rect x="44" y="282" width="216" height="114" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+    <rect x="45" y="283" width="214" height="28" rx="9" fill="#D8EAD0"/>
+    <text x="152" y="302" text-anchor="middle" font-size="12.5" class="label-green">4. 拖量进 DAQ 列表</text>
+    <text x="58" y="330" font-size="11" class="body">• 绑定 ECU 支持的事件通道</text>
+    <text x="58" y="350" font-size="11" class="body">• 快量 10ms / 慢量 100ms 分组</text>
+    <text x="58" y="370" font-size="10.5" class="muted">省总线带宽，防 ODT 槽位超载</text>
+  </g>
+
+  <!-- Arrow 4 -> 5 -->
+  <line x1="260" y1="339" x2="302" y2="339" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+
+  <!-- Row 2: Step 5 (Blue) -->
+  <g filter="url(#card-shadow)">
+    <rect x="304" y="282" width="216" height="114" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="305" y="283" width="214" height="28" rx="9" fill="#DCE7F5"/>
+    <text x="412" y="302" text-anchor="middle" font-size="12.5" class="label-blue">5. Start Measurement</text>
+    <text x="318" y="330" font-size="11" class="body">• 下发 FREE / ALLOC / WRITE_DAQ</text>
+    <text x="318" y="350" font-size="11" class="body">• START_STOP 启动周期上传</text>
+    <text x="318" y="370" font-size="10.5" class="muted">示波器 / 数值窗实时观波形</text>
+  </g>
+
+  <!-- Arrow 5 -> 6 -->
+  <line x1="520" y1="339" x2="562" y2="339" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+
+  <!-- Row 2: Step 6 (Orange) -->
+  <g filter="url(#card-shadow)">
+    <rect x="564" y="282" width="224" height="114" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+    <rect x="565" y="283" width="222" height="28" rx="9" fill="#FAE1CA"/>
+    <text x="676" y="302" text-anchor="middle" font-size="12.5" class="label-orange">6. 在线改标定与固化</text>
+    <text x="578" y="330" font-size="11" class="body">• 改值 DOWNLOAD 到 RAM page</text>
+    <text x="578" y="350" font-size="11" class="body">• 验证 OK → Page Switcher 固化</text>
+    <text x="578" y="370" font-size="10.5" class="muted">COPY_CAL_PAGE / SET_REQ / PGM</text>
+  </g>
+
+  <!-- Arrow 6 -> 7 -->
+  <line x1="788" y1="339" x2="830" y2="339" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+
+  <!-- Row 2: Step 7 (Purple) -->
+  <g filter="url(#card-shadow)">
+    <rect x="832" y="282" width="204" height="114" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+    <rect x="833" y="283" width="202" height="28" rx="9" fill="#E3DAF5"/>
+    <text x="934" y="302" text-anchor="middle" font-size="12.5" class="label-purple">7. 数据记录与归档</text>
+    <text x="846" y="330" font-size="11" class="body">• Logger 录存 MDF4 / BLF</text>
+    <text x="846" y="350" font-size="11" class="body">• 带换算导出物理值 CSV</text>
+    <text x="846" y="370" font-size="10.5" class="muted">归档 .par/.dcm + A2L + hex</text>
+  </g>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="450" width="1032" height="48" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="470" text-anchor="middle" font-size="12.5" class="label-blue">工程铁律：RAM page 改值验证后必须固化到 Flash / NvM 否则断电丢失；诊断刷写前先停 DAQ 避免 XCP 流量拖超时 CanTp</text>
+  <text x="540" y="488" text-anchor="middle" font-size="10.5" class="muted">同源追溯三件套：变更参数集（.par/.dcm/.vcd/.cdfx）+ A2L + hex 同步入库；同一时刻 ECU 仅接受一个 Master 的 CONNECT 会话</text>
+</svg>

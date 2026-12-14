@@ -1,1 +1,158 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="858px" preserveAspectRatio="none" style="width:830px;height:858px;background:#FFFFFF;" version="1.1" viewBox="0 0 830 858" width="830px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="578" x="124.5" y="15"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="542" x="142.5" y="52.0459">TC377 &#22797;&#20301;&#21518; SSW &#24341;&#23548;&#21028;&#23450;&#27969;&#31243;&#65288;UCB_BMHD0..3 + HWCFG&#65289;</text><ellipse cx="441.125" cy="90.7568" fill="#1F3A5F" rx="10" ry="10" style="stroke:#5A6B84;stroke-width:1.0;"/><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="229" x="326.625" y="120.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="193" x="344.625" y="152.5122">&#33455;&#29255;&#22797;&#20301;&#65288;POR/&#22806;&#37096;/&#30475;&#38376;&#29399;&#8230;&#65289;</text><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="160" x="361.125" y="193.9146"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="124" x="379.125" y="225.6699">SSW &#23436;&#25104;&#26368;&#23567;&#21021;&#22987;&#21270;</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="279" x="301.625" y="267.0723"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="210" x="319.625" y="298.8276">&#25353;&#39034;&#24207;&#26657;&#39564; DFlash UCB_BMHD0..3</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="243" x="319.625" y="315.9854">&#65288;ORIG &#8594; COPY&#65292;&#39764;&#25968; + CRC + &#21453;&#30721;&#65289;</text><polygon fill="#FFF2CC" points="347.125,357.3877,535.125,357.3877,547.125,373.9666,535.125,390.5454,347.125,390.5454,335.125,373.9666,347.125,357.3877" style="stroke:#BF9000;stroke-width:1.6;"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="172" x="355.125" y="379.1431">&#25214;&#21040;&#26377;&#25928; BMHD &#19988;&#26657;&#39564;&#36890;&#36807;?</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="315.125" y="362.8259">&#26159;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="171" x="555.125" y="362.8259">&#21542;&#65292;8 &#20010; UCB_BMHD &#20840;&#37096;&#22833;&#25928;</text><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="234" x="117.75" y="400.5454"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="198" x="135.75" y="432.3008">&#35835;&#21462;&#35813; BMHD &#20013;&#30340; BMI &#19982; STAD</text><polygon fill="#FFF2CC" points="169.25,473.7031,300.25,473.7031,312.25,490.282,300.25,506.8608,169.25,506.8608,157.25,490.282,169.25,473.7031" style="stroke:#BF9000;stroke-width:1.6;"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="115" x="177.25" y="495.4585">BMI.PINDIS == 0?</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="137.25" y="479.1414">&#26159;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="320.25" y="479.1414">&#21542;</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="223" x="11" y="516.8608"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="187" x="29" y="548.6162">&#37319;&#26679;&#30828;&#20214;&#21551;&#21160;&#24341;&#33050; HWCFG[3..5]</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="131" x="29" y="565.7739">&#20915;&#23450;&#20869;&#37096; Flash &#25110; BSL</text><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="186" x="254" y="516.8608"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="150" x="272" y="548.6162">&#25353; BMI &#37197;&#32622;&#20915;&#23450;&#21551;&#21160;&#27169;&#24335;</text><polygon fill="#FFF2CC" points="234.75,597.1763,246.75,609.1763,234.75,621.1763,222.75,609.1763,234.75,597.1763" style="stroke:#BF9000;stroke-width:1.6;"/><polygon fill="#FFF2CC" points="165.25,641.1763,304.25,641.1763,316.25,657.7551,304.25,674.334,165.25,674.334,153.25,657.7551,165.25,641.1763" style="stroke:#BF9000;stroke-width:1.6;"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="123" x="173.25" y="662.9316">&#36873;&#25321;&#20869;&#37096; Flash &#21551;&#21160;?</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="133.25" y="646.6145">&#26159;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="73" x="324.25" y="646.6145">&#21542;&#65292;&#36827;&#20837; BSL</text><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="217" x="13" y="684.334"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="181" x="31" y="716.0894">&#36339;&#36716;&#33267; STAD&#65288;&#29992;&#25143;&#31243;&#24207;&#20837;&#21475;&#65289;</text><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="196" x="250" y="684.334"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="160" x="268" y="716.0894">&#36827;&#20837; ASC/CAN &#24341;&#23548;&#35013;&#36733;&#22120;</text><polygon fill="#FFF2CC" points="234.75,747.4917,246.75,759.4917,234.75,771.4917,222.75,759.4917,234.75,747.4917" style="stroke:#BF9000;stroke-width:1.6;"/><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="343" x="476" y="400.5454"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="307" x="494" y="432.3008">&#23433;&#20840;&#22238;&#36864;&#65306;&#25353; HWCFG/&#40664;&#35748;&#31574;&#30053;&#36827;&#20837; ASC/CAN BSL</text><polygon fill="#FFF2CC" points="441.125,781.4917,453.125,793.4917,441.125,805.4917,429.125,793.4917,441.125,781.4917" style="stroke:#BF9000;stroke-width:1.6;"/><ellipse cx="441.125" cy="836.4917" fill="none" rx="11" ry="11" style="stroke:#5A6B84;stroke-width:1.0;"/><ellipse cx="441.125" cy="836.4917" fill="#1F3A5F" rx="6" ry="6" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="441.125" x2="441.125" y1="100.7568" y2="120.7568"/><polygon fill="#5A6B84" points="437.125,110.7568,441.125,120.7568,445.125,110.7568,441.125,114.7568" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="441.125" x2="441.125" y1="173.9146" y2="193.9146"/><polygon fill="#5A6B84" points="437.125,183.9146,441.125,193.9146,445.125,183.9146,441.125,187.9146" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="441.125" x2="441.125" y1="247.0723" y2="267.0723"/><polygon fill="#5A6B84" points="437.125,257.0723,441.125,267.0723,445.125,257.0723,441.125,261.0723" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="157.25" x2="122.5" y1="490.282" y2="490.282"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="122.5" x2="122.5" y1="490.282" y2="516.8608"/><polygon fill="#5A6B84" points="118.5,506.8608,122.5,516.8608,126.5,506.8608,122.5,510.8608" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="312.25" x2="347" y1="490.282" y2="490.282"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="347" x2="347" y1="490.282" y2="516.8608"/><polygon fill="#5A6B84" points="343,506.8608,347,516.8608,351,506.8608,347,510.8608" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="122.5" x2="122.5" y1="587.1763" y2="609.1763"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="122.5" x2="222.75" y1="609.1763" y2="609.1763"/><polygon fill="#5A6B84" points="212.75,605.1763,222.75,609.1763,212.75,613.1763,216.75,609.1763" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="347" x2="347" y1="570.0186" y2="609.1763"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="347" x2="246.75" y1="609.1763" y2="609.1763"/><polygon fill="#5A6B84" points="256.75,605.1763,246.75,609.1763,256.75,613.1763,252.75,609.1763" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="234.75" x2="234.75" y1="453.7031" y2="473.7031"/><polygon fill="#5A6B84" points="230.75,463.7031,234.75,473.7031,238.75,463.7031,234.75,467.7031" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="153.25" x2="121.5" y1="657.7551" y2="657.7551"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="121.5" x2="121.5" y1="657.7551" y2="684.334"/><polygon fill="#5A6B84" points="117.5,674.334,121.5,684.334,125.5,674.334,121.5,678.334" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="316.25" x2="348" y1="657.7551" y2="657.7551"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="348" x2="348" y1="657.7551" y2="684.334"/><polygon fill="#5A6B84" points="344,674.334,348,684.334,352,674.334,348,678.334" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="121.5" x2="121.5" y1="737.4917" y2="759.4917"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="121.5" x2="222.75" y1="759.4917" y2="759.4917"/><polygon fill="#5A6B84" points="212.75,755.4917,222.75,759.4917,212.75,763.4917,216.75,759.4917" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="348" x2="348" y1="737.4917" y2="759.4917"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="348" x2="246.75" y1="759.4917" y2="759.4917"/><polygon fill="#5A6B84" points="256.75,755.4917,246.75,759.4917,256.75,763.4917,252.75,759.4917" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="234.75" x2="234.75" y1="621.1763" y2="641.1763"/><polygon fill="#5A6B84" points="230.75,631.1763,234.75,641.1763,238.75,631.1763,234.75,635.1763" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="335.125" x2="234.75" y1="373.9666" y2="373.9666"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="234.75" x2="234.75" y1="373.9666" y2="400.5454"/><polygon fill="#5A6B84" points="230.75,390.5454,234.75,400.5454,238.75,390.5454,234.75,394.5454" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="547.125" x2="647.5" y1="373.9666" y2="373.9666"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="647.5" x2="647.5" y1="373.9666" y2="400.5454"/><polygon fill="#5A6B84" points="643.5,390.5454,647.5,400.5454,651.5,390.5454,647.5,394.5454" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="234.75" x2="234.75" y1="771.4917" y2="793.4917"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="234.75" x2="429.125" y1="793.4917" y2="793.4917"/><polygon fill="#5A6B84" points="419.125,789.4917,429.125,793.4917,419.125,797.4917,423.125,793.4917" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="647.5" x2="647.5" y1="453.7031" y2="793.4917"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="647.5" x2="453.125" y1="793.4917" y2="793.4917"/><polygon fill="#5A6B84" points="463.125,789.4917,453.125,793.4917,463.125,797.4917,459.125,793.4917" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="441.125" x2="441.125" y1="337.3877" y2="357.3877"/><polygon fill="#5A6B84" points="437.125,347.3877,441.125,357.3877,445.125,347.3877,441.125,351.3877" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="441.125" x2="441.125" y1="805.4917" y2="825.4917"/><polygon fill="#5A6B84" points="437.125,815.4917,441.125,825.4917,445.125,815.4917,441.125,819.4917" style="stroke:#5A6B84;stroke-width:1.0;"/><!--SRC=[RP9lJzfG5CRVyodktcaMMnEok63C0YKgoIO4NCmobyND6iagc57VOoRG2gna0NJ85eZWEYD_5hAnI9dVnN1ksrTyXHrQL6QMDCtzS-xpFFTtxeDmvAsmjyaJXc5lFp4Q5MBixjwEC2DkyplypBitJ1Xd3Z4i2ZnPvPnpSmHgsK4_2xcF91HQ8w0LeAM1L8DcYVxSrzNqK9EUSvxNdcVBtbc6SPA7P7cDMrmQQhB34HCtteiEbt7OqkMKBOJb0N-GXLhH_A2oUZbj7gbw-kWwVeOdvXqkowIPeLAEbkFGLa3w0j_Ia2dY7it8PlKIBXLQgPhd6U9T53PYssJIVZs21lwWRubS9pyHpXzuCTGoPYDF2srCnWKv_8EIrIlxbbruYqnH-Gz8RLgMQK4Y8nqo-9st7SnuoRXAFPacY2U2bSUjQGSXBgFL0wLejEetvGszT81Z7muHqwhREuzb8srSOmA-5QylH1OMoEnz9TGoKobQwUhLYq7l5-HQSAWYOkEWP5DywMIOHw_M8v3i87189X0QiMzDfIBnX9wEd7WXnfCfo9sDDP6JbSPCPFL-StpMqgPg5JJ5EXFP36-DKvfncQQ__wDkb_ydhz7j6FqB8zMnxecmzRnAfIu-1EmB9EgWd5fa9r9X1uoh4zmRvRsHiHVS8Oxbt2lZPsMS9en-7pwhTm4dHHuZtlFRRXD8g9WNQZ-mRrPRe2dZ6fnyDUFneLOQKR0WicRls6ZMz4PHBzJl6Li4RQkO6Dtz2m00]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="580" viewBox="0 0 1100 580">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 10.5px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1100" height="580" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="550" y="34" text-anchor="middle" class="title" font-size="18">TC377 复位后 SSW 引导判定与 UCB_BMHD0..3 回退链</text>
+  <text x="550" y="54" text-anchor="middle" class="subtitle" font-size="12">ROM 内固化 SSW 依次校验 DFlash0 四组双备份引导头，按 BMI 与 HWCFG[3..5] 决定进 STAD 或安全回退 BSL</text>
+
+  <!-- 3. 主视觉区：SSW 引导判定流程图 (y=72..362) -->
+  <rect x="24" y="72" width="1052" height="290" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- Step 1: 芯片复位 & SSW -->
+  <rect x="38" y="100" width="160" height="114" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="38" y="100" width="160" height="26" rx="10" fill="#DCE8F6"/>
+  <rect x="38" y="116" width="160" height="10" fill="#DCE8F6"/>
+  <text x="118" y="118" text-anchor="middle" class="label-blue" font-size="12">1. 芯片复位 &amp; SSW</text>
+  <text x="118" y="142" text-anchor="middle" class="body" font-size="11">POR / 外部 / WDT 复位</text>
+  <text x="118" y="161" text-anchor="middle" class="body" font-size="11">ROM 内 SSW 启动固件</text>
+  <text x="118" y="180" text-anchor="middle" class="body" font-size="11">完成最小硬件初始化</text>
+  <text x="118" y="199" text-anchor="middle" class="muted" font-size="10.5">（出厂固化不可改写）</text>
+
+  <!-- Step 2: 顺序校验 UCB_BMHD0..3 -->
+  <rect x="232" y="90" width="246" height="134" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="232" y="90" width="246" height="26" rx="10" fill="#E3DAF7"/>
+  <rect x="232" y="106" width="246" height="10" fill="#E3DAF7"/>
+  <text x="355" y="108" text-anchor="middle" class="label-purple" font-size="12">2. 校验 DFlash0 UCB_BMHD0..3</text>
+  <text x="355" y="133" text-anchor="middle" class="mono" font-size="10.5">BMHD0_ORIG → COPY → ... → BMHD3_COPY</text>
+  <text x="355" y="153" text-anchor="middle" class="body" font-size="11">① 标识魔数 BMHDID == 0xB359</text>
+  <text x="355" y="172" text-anchor="middle" class="body" font-size="11">② CRC32 (CRCBMHD) + 反码 (CRCBMHD_N)</text>
+  <text x="355" y="191" text-anchor="middle" class="body" font-size="11">③ 含 CONFIRMATION 确认属性</text>
+  <text x="355" y="210" text-anchor="middle" class="muted" font-size="10.5">DFlash0 起始于 0xAF400000 附近（共 8 槽）</text>
+
+  <!-- Step 3: 判断有效 BMHD -->
+  <rect x="512" y="100" width="176" height="114" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="512" y="100" width="176" height="26" rx="10" fill="#F9E5A3"/>
+  <rect x="512" y="116" width="176" height="10" fill="#F9E5A3"/>
+  <text x="600" y="118" text-anchor="middle" class="label-yellow" font-size="12">3. 找到有效 BMHD?</text>
+  <text x="600" y="144" text-anchor="middle" class="body" font-size="11">首个校验通过即采纳</text>
+  <text x="600" y="163" text-anchor="middle" class="body" font-size="11">读取其 BMI 与 STAD</text>
+  <text x="600" y="182" text-anchor="middle" class="muted" font-size="10.5">是 → 右侧判定模式</text>
+  <text x="600" y="200" text-anchor="middle" class="muted" font-size="10.5">否（8 槽全废）→ 下方兜底</text>
+
+  <!-- Step 4: BMI.PINDIS 判定 -->
+  <rect x="722" y="100" width="164" height="114" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="722" y="100" width="164" height="26" rx="10" fill="#DCE8F6"/>
+  <rect x="722" y="116" width="164" height="10" fill="#DCE8F6"/>
+  <text x="804" y="118" text-anchor="middle" class="label-blue" font-size="12">4. BMI.PINDIS 判定</text>
+  <text x="804" y="143" text-anchor="middle" class="mono" font-size="10.5">PINDIS == 0 (默认)：</text>
+  <text x="804" y="161" text-anchor="middle" class="body" font-size="11">采样 HWCFG[3..5] 引脚</text>
+  <text x="804" y="179" text-anchor="middle" class="mono" font-size="10.5">(P14.3 / P10.5 / P10.6)</text>
+  <text x="804" y="198" text-anchor="middle" class="muted" font-size="10.5">PINDIS == 1：纯按 BMI</text>
+
+  <!-- Step 5A: 内部 Flash 启动 -->
+  <rect x="920" y="86" width="144" height="72" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="992" y="111" text-anchor="middle" class="label-green" font-size="12">内部 Flash 启动</text>
+  <text x="992" y="131" text-anchor="middle" class="body" font-size="11">跳转至 STAD 地址</text>
+  <text x="992" y="148" text-anchor="middle" class="muted" font-size="10.5">（量产用户程序入口）</text>
+
+  <!-- Step 5B: 进入 BSL -->
+  <rect x="920" y="180" width="144" height="74" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="992" y="204" text-anchor="middle" class="label-orange" font-size="12">进入 BSL 引导器</text>
+  <text x="992" y="224" text-anchor="middle" class="body" font-size="11">ASC 串口 / CAN 总线</text>
+  <text x="992" y="242" text-anchor="middle" class="muted" font-size="10.5">（产线烧录 / 救砖通道）</text>
+
+  <!-- 兜底失败路径 -->
+  <rect x="512" y="276" width="374" height="72" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="512" y="276" width="374" height="24" rx="10" fill="#F6D1D0"/>
+  <rect x="512" y="290" width="374" height="10" fill="#F6D1D0"/>
+  <text x="699" y="293" text-anchor="middle" class="label-red" font-size="12">安全回退：8 个 UCB_BMHD 全部失效 → 强制进 BSL</text>
+  <text x="699" y="317" text-anchor="middle" class="body" font-size="11">不随机跳飞；按 HWCFG/默认策略进 ROM ASC/CAN BSL</text>
+  <text x="699" y="336" text-anchor="middle" class="muted" font-size="10.5">（应用烧坏或擦写断电后仍可通过 BSL 救回）</text>
+
+  <!-- 正交连线（零交叉） -->
+  <path d="M 198 157 L 232 157" fill="none" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <path d="M 478 157 L 512 157" fill="none" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <path d="M 688 157 L 722 157" fill="none" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <text x="705" y="149" text-anchor="middle" class="label-green" font-size="11">是</text>
+
+  <path d="M 886 138 L 903 138 L 903 122 L 920 122" fill="none" stroke="#5B9A4D" stroke-width="1.7" marker-end="url(#arr-green)"/>
+  <path d="M 886 176 L 903 176 L 903 217 L 920 217" fill="none" stroke="#E07B39" stroke-width="1.7" marker-end="url(#arr-orange)"/>
+
+  <path d="M 600 214 L 600 276" fill="none" stroke="#D9534F" stroke-width="1.7" marker-end="url(#arr-red)"/>
+  <text x="618" y="250" class="label-red" font-size="11">否（8 槽全失效）</text>
+  <path d="M 886 312 L 992 312 L 992 254" fill="none" stroke="#D9534F" stroke-width="1.7" marker-end="url(#arr-red)"/>
+
+  <!-- 4. 中区：BMHD 字段布局 & 产线防变砖检查单 (y=376..494) -->
+  <rect x="24" y="376" width="632" height="118" rx="10" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.3"/>
+  <text x="340" y="398" text-anchor="middle" class="label-blue" font-size="12.5">DFlash0 UCB_BMHDx 核心字段结构（ORIG + COPY 互备，偏移以 UM 为准）</text>
+
+  <rect x="38" y="410" width="90" height="44" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="83" y="429" text-anchor="middle" class="mono" font-size="10.5">BMI</text>
+  <text x="83" y="445" text-anchor="middle" class="muted" font-size="10">+0x000 (16b)</text>
+
+  <rect x="132" y="410" width="96" height="44" rx="6" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
+  <text x="180" y="429" text-anchor="middle" class="mono" font-size="10.5">BMHDID</text>
+  <text x="180" y="445" text-anchor="middle" class="muted" font-size="10">0xB359 (+0x002)</text>
+
+  <rect x="232" y="410" width="104" height="44" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="284" y="429" text-anchor="middle" class="mono" font-size="10.5">STAD</text>
+  <text x="284" y="445" text-anchor="middle" class="muted" font-size="10">用户起始地址</text>
+
+  <rect x="340" y="410" width="98" height="44" rx="6" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.2"/>
+  <text x="389" y="429" text-anchor="middle" class="mono" font-size="10.5">CRCBMHD</text>
+  <text x="389" y="445" text-anchor="middle" class="muted" font-size="10">CRC32 正码</text>
+
+  <rect x="442" y="410" width="102" height="44" rx="6" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.2"/>
+  <text x="493" y="429" text-anchor="middle" class="mono" font-size="10.5">CRCBMHD_N</text>
+  <text x="493" y="445" text-anchor="middle" class="muted" font-size="10">CRC32 按位反码</text>
+
+  <rect x="548" y="410" width="94" height="44" rx="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.2"/>
+  <text x="595" y="429" text-anchor="middle" class="mono" font-size="10.5">CONFIRM</text>
+  <text x="595" y="445" text-anchor="middle" class="muted" font-size="10">UCB 确认字</text>
+
+  <text x="340" y="478" text-anchor="middle" class="muted" font-size="10.5">注：TC2xx 旧称 STADABM 位于 PFlash0；TC377 的 BMHD 位于 DFlash0 UCB 且含调试权限配置（DAP 禁用后只能靠 BSL）</text>
+
+  <rect x="670" y="376" width="406" height="118" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.3"/>
+  <text x="873" y="398" text-anchor="middle" class="label-orange" font-size="12.5">产线防变砖检查单（4 条硬纪律）</text>
+  <text x="688" y="420" class="body" font-size="11">1. 烧录顺序：应用镜像 → BMHD → UCB/BMI（防半成品锁死）</text>
+  <text x="688" y="440" class="body" font-size="11">2. 改写 UCB 前必先验证 ASC / CAN BSL 恢复通道可用</text>
+  <text x="688" y="460" class="body" font-size="11">3. 必须同时写 ORIG + COPY 双副本并管控 UCB 擦写次数</text>
+  <text x="688" y="480" class="body" font-size="11">4. 量产锁 DAP 前留调试开放工程件，供现场问题复现</text>
+
+  <!-- 5. 底部工程总结栏 -->
+  <rect x="24" y="508" width="1052" height="52" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="550" y="529" text-anchor="middle" class="label-blue" font-size="12">排查口诀：上电无反应先查 HWCFG[3..5] 与 UCB_BMHDx；每次上电进 BSL 多因 CRC 覆盖窗口 / 反码算错；DAP 失联查 UCB 调试档位</text>
+  <text x="550" y="548" text-anchor="middle" class="muted" font-size="11">TRACE32 查看：d.dump 0xAF400000 ++0x200 (BMHD0_ORIG) 与 0xAF400200 (BMHD0_COPY)</text>
+</svg>

@@ -1,1 +1,159 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="299px" preserveAspectRatio="none" style="width:1184px;height:299px;background:#FFFFFF;" version="1.1" viewBox="0 0 1184 299" width="1184px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="496" x="337" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="460" x="355" y="42.0459">&#19968;&#22359;&#20256;&#32479; ECU &#30340;&#33455;&#29255;&#37051;&#24231;&#65288;&#35841;&#25384;&#30528;&#35841;&#12289;&#36719;&#20214;&#20174;&#21738;&#30475;&#23427;&#20204;&#65289;</text><!--entity K--><g id="elem_K"><rect fill="#FCEAEA" height="53.1577" rx="7" ry="7" style="stroke:#D9534F;stroke-width:1.6;" width="97" x="7" y="159.3368"/><text fill="#A12F2B" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="61" x="25" y="191.0922">KL30 &#36710;&#30005;</text></g><!--entity PWR--><g id="elem_PWR"><rect fill="#FDF0E3" height="70.3154" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="150" x="185" y="77.7568"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="114" x="203" y="109.5122">&#31867;5&#65306;DCDC / LDO</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="39" x="203" y="126.6699">&#30005;&#28304;&#26641;</text></g><!--entity SBC--><g id="elem_SBC"><rect fill="#FFF2CC" height="70.3154" rx="7" ry="7" style="stroke:#BF9000;stroke-width:1.6;" width="198" x="161" y="222.7568"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="59" x="179" y="254.5122">&#31867;4&#65306;SBC</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="162" x="179" y="271.6699">&#20379;&#30005; + &#22797;&#20301; + WDT + &#21796;&#37266;</text></g><!--entity MCU--><g id="elem_MCU"><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="127" x="515" y="150.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="66" x="533" y="182.5122">&#31867;1&#65306;MCU</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="91" x="533" y="199.6699">&#65288;&#20320;&#30340;&#20027;&#25112;&#22330;&#65289;</text></g><!--entity TRC--><g id="elem_TRC"><rect fill="#F0EBFA" height="70.3154" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="142" x="840" y="77.7568"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="73" x="858" y="109.5122">&#31867;3&#65306;&#25910;&#21457;&#22120;</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="106" x="858" y="126.6699">TJA / TCAN / TLE</text></g><!--entity BUS--><g id="elem_BUS"><rect fill="#EAF4E4" height="70.3154" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="139" x="1039" y="77.7568"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="26" x="1057" y="109.5122">&#24635;&#32447;</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="103" x="1057" y="126.6699">CAN / LIN / ETH</text></g><!--entity DRV--><g id="elem_DRV"><rect fill="#FDF0E3" height="70.3154" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="136" x="843" y="222.7568"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="100" x="861" y="254.5122">&#31867;5&#65306;&#39640;&#36793; / &#26629;&#39537;</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="52" x="861" y="271.6699">&#36127;&#36733;&#39537;&#21160;</text></g><!--entity LOAD--><g id="elem_LOAD"><rect fill="#EAF4E4" height="70.3154" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="116" x="1050.5" y="222.7568"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="26" x="1068.5" y="254.5122">&#36127;&#36733;</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="80" x="1068.5" y="271.6699">&#30005;&#26426; / &#28783; / &#38400;</text></g><!--link K to PWR--><g id="link_K_PWR"><path d="M104.49,168.6168 C128.47,159.9768 152.3659,151.3626 179.1759,141.6926 " fill="none" id="K-to-PWR" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="184.82,139.6568,174.9967,138.9477,180.1166,141.3533,177.711,146.4732,184.82,139.6568" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link K to SBC--><g id="link_K_SBC"><path d="M104.49,202.9868 C121.45,209.0168 135.5359,214.0291 155.1359,220.9891 " fill="none" id="K-to-SBC" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="160.79,222.9968,153.6474,216.2158,156.0783,221.3237,150.9703,223.7546,160.79,222.9968" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link PWR to MCU--><g id="link_PWR_MCU"><path d="M335.21,130.0368 C389.74,142.6168 457.2037,158.1673 508.8437,170.0873 " fill="none" id="PWR-to-MCU" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="514.69,171.4368,506.8203,165.5151,509.8181,170.3123,505.0209,173.3101,514.69,171.4368" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="48" x="413" y="131.5741">&#21508;&#36712;&#20379;&#30005;</text></g><!--link SBC to MCU--><g id="link_SBC_MCU"><path d="M359.47,253.1268 C420.37,250.1668 487,246.9168 487,246.9168 C487,246.9168 499.9747,238.1804 519.8847,224.7604 " fill="none" id="SBC-to-MCU" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="524.86,221.4068,515.1613,223.1203,520.7139,224.2014,519.6327,229.754,524.86,221.4068" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="82" x="396" y="235.6141">&#22797;&#20301;/&#21890;&#29399;/&#21796;&#37266;</text></g><!--link MCU to TRC--><g id="link_MCU_TRC"><path d="M642.44,172.0168 C698.72,159.5868 775.2412,142.6807 833.7012,129.7707 " fill="none" id="MCU-to-TRC" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="839.56,128.4768,829.9092,126.5117,834.6776,129.555,831.6343,134.3235,839.56,128.4768" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="81" x="700.5" y="109.2241">TXD/RXD/STB</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="70" x="706" y="125.062">(CanTrcv &#31649;)</text></g><!--link TRC to BUS--><g id="link_TRC_BUS"><path d="M988.3,112.9168 C1006.69,112.9168 1014.5,112.9168 1032.8,112.9168 " fill="none" id="TRC-BUS" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="982.3,112.9168,991.3,116.9168,987.3,112.9168,991.3,108.9168,982.3,112.9168" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="1038.8,112.9168,1029.8,108.9168,1033.8,112.9168,1029.8,116.9168,1038.8,112.9168" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link MCU to DRV--><g id="link_MCU_DRV"><path d="M632.14,221.4068 C652.05,234.8268 670,246.9168 670,246.9168 C670,246.9168 765.5263,251.3024 836.5163,254.5524 " fill="none" id="MCU-to-DRV" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="842.51,254.8268,833.7023,250.4194,837.5152,254.5982,833.3365,258.4111,842.51,254.8268" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="124" x="679" y="235.6141">PWM/GPIO/ADC &#35786;&#26029;</text></g><!--link DRV to LOAD--><g id="link_DRV_LOAD"><path d="M979.28,257.9168 C1002.36,257.9168 1021.97,257.9168 1044.19,257.9168 " fill="none" id="DRV-to-LOAD" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="1050.19,257.9168,1041.19,253.9168,1045.19,257.9168,1041.19,261.9168,1050.19,257.9168" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--SRC=[TPBVRz9G5CVVxrzntPF6G3NJ5xAGG4jqqia2nVdG5mQLDNQtf2iQts1EtPZJJSc6asMOB8g_XajqcPJEFyQsjppnB-pSOXOYchItv-PyF-VUypsze9AyLYueE1pcpXzJrxKbhbHUr4BcWhAeXExFXrNO8LCrDGKx9nLtRyVfjQYrZnDy5jFT5R_MeMlF-ikMs_qmwAtwtwhUypRTgq3mkrBrxOvZ7JlM2_Vr9zfSTmyVEzQNGMyD8KsvPs9JnuPQN31nGJMKlAdg124Mv4WHZfj8YfDNi6-_f_KV4pYtX9DuQifG2j7eg8WUMTS7lLs15tZCOL58oGJqNdVJQsq5rEnS6ZZT0BqoXbu3D1FdPUASlWKCNyRkmOPZRq0m9qXiMp_eFtqL508T57gaQ9h-SApGLIWqmsTb0YOuTWkSSKuiRxNXDhlGRy136lXvhJn-ZKcWlVgn-tBBVTEMYNGh1hr8VEms-uY909VIxFXIsIXfVnNmAXRj_fB9K2zEipKXtGoeU3O3LD5G5F9Ft_gV6_xfJm2yrfF-noEP-D_tVTk6qAsrWmf2-iv__1jAXtutkr23LZkmzXkL01HJCM7aR9J4eL2KZUDF17uYDXmMCsyYsDrSyUtsS1I8sJsI2iR2kTlBT7s76qu5iHIJC6iYMBehS6buCr9S9XVv796C_0DC3zzTGe5tJ0bsd5EiiGZSPuQxCJkTucBm0_cTchVz5R4CKx0EpW00]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="490" viewBox="0 0 1080 490">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-yellow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#BF9000"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1080" height="490" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="540" y="32" text-anchor="middle" font-size="18" class="title">一块传统 ECU 的芯片邻座关系（谁挨着谁 · 软件从哪看它们）</text>
+  <text x="540" y="52" text-anchor="middle" font-size="12" class="subtitle">围绕主控 MCU（类 1），左侧接入供电与守护（类 4/5），右侧连接通信总线（类 3）与执行负载（类 5）</text>
+
+  <!-- 3. 主视觉区 -->
+  <rect x="24" y="68" width="1032" height="338" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 区域指示带 -->
+  <text x="206" y="92" text-anchor="middle" font-size="11" class="muted">供电与存活保障侧（KL30 → 多轨/守护）</text>
+  <text x="540" y="92" text-anchor="middle" font-size="11" class="muted">主控核心（CP 软件栈）</text>
+  <text x="890" y="92" text-anchor="middle" font-size="11" class="muted">对外交互与功率执行侧</text>
+
+  <!-- 左1：KL30 车电 -->
+  <rect x="38" y="190" width="106" height="94" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="91" y="226" text-anchor="middle" font-size="12.5" class="label-red">KL30 车电</text>
+  <text x="91" y="246" text-anchor="middle" font-size="11" class="body">常电 9～16V</text>
+  <text x="91" y="264" text-anchor="middle" font-size="10.5" class="muted">蓄电池直供</text>
+
+  <!-- 左2上：类5 DCDC/LDO -->
+  <rect x="196" y="110" width="156" height="104" rx="10" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="196" y="110" width="156" height="28" rx="10" fill="#FDF0E3"/>
+  <rect x="196" y="128" width="156" height="10" fill="#FDF0E3"/>
+  <text x="274" y="129" text-anchor="middle" font-size="12.5" class="label-orange">类 5：DCDC / LDO</text>
+  <text x="274" y="158" text-anchor="middle" font-size="11.5" class="body">电源树降压稳压</text>
+  <text x="274" y="177" text-anchor="middle" font-size="11" class="muted">5V 主轨 / 3.3V 数字轨</text>
+  <text x="274" y="195" text-anchor="middle" font-size="11" class="muted">5V 独立模拟采样轨</text>
+
+  <!-- 左2下：类4 SBC -->
+  <rect x="196" y="256" width="156" height="114" rx="10" fill="#FFFFFF" stroke="#BF9000" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="196" y="256" width="156" height="28" rx="10" fill="#FFF2CC"/>
+  <rect x="196" y="274" width="156" height="10" fill="#FFF2CC"/>
+  <text x="274" y="275" text-anchor="middle" font-size="12.5" class="label-yellow">类 4：SBC / PMIC</text>
+  <text x="274" y="304" text-anchor="middle" font-size="11.5" class="body">供电 + 复位 + WDT + 唤醒</text>
+  <text x="274" y="324" text-anchor="middle" font-size="11" class="muted">UJA / FS / TLE / TLF</text>
+  <text x="274" y="344" text-anchor="middle" font-size="11" class="muted">管住 ECU 活着与睡着</text>
+
+  <!-- 中央：类1 MCU -->
+  <rect x="454" y="114" width="176" height="254" rx="12" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.8" filter="url(#card-shadow)"/>
+  <rect x="454" y="114" width="176" height="34" rx="12" fill="#EDF3FA"/>
+  <rect x="454" y="136" width="176" height="12" fill="#EDF3FA"/>
+  <text x="542" y="136" text-anchor="middle" font-size="12.5" class="label-blue">类 1：MCU（主战场）</text>
+  <text x="542" y="170" text-anchor="middle" font-size="11.5" class="body">TC377 / S32K / RH850</text>
+  <rect x="470" y="186" width="144" height="38" rx="8" fill="#F7F9FC" stroke="#9DB4D1" stroke-width="1.1"/>
+  <text x="542" y="203" text-anchor="middle" font-size="11" class="label-blue">应用 / SW-C / CDD</text>
+  <text x="542" y="218" text-anchor="middle" font-size="10.5" class="muted">控制算法与故障诊断</text>
+  <rect x="470" y="234" width="144" height="38" rx="8" fill="#F7F9FC" stroke="#9DB4D1" stroke-width="1.1"/>
+  <text x="542" y="251" text-anchor="middle" font-size="11" class="label-blue">BSW 服务栈</text>
+  <text x="542" y="266" text-anchor="middle" font-size="10.5" class="muted">EcuM · WdgM · CanIf</text>
+  <rect x="470" y="282" width="144" height="38" rx="8" fill="#F7F9FC" stroke="#9DB4D1" stroke-width="1.1"/>
+  <text x="542" y="299" text-anchor="middle" font-size="11" class="label-blue">MCAL 外设驱动</text>
+  <text x="542" y="314" text-anchor="middle" font-size="10.5" class="muted">PWM · ADC · SPI · CAN</text>
+  <text x="542" y="346" text-anchor="middle" font-size="10.5" class="muted">跨域时通过以太网连类 2 SoC</text>
+
+  <!-- 右1上：类3 收发器 -->
+  <rect x="744" y="110" width="156" height="104" rx="10" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="744" y="110" width="156" height="28" rx="10" fill="#F0EBFA"/>
+  <rect x="744" y="128" width="156" height="10" fill="#F0EBFA"/>
+  <text x="822" y="129" text-anchor="middle" font-size="12.5" class="label-purple">类 3：收发器</text>
+  <text x="822" y="158" text-anchor="middle" font-size="11.5" class="body">TJA / TCAN / TLE</text>
+  <text x="822" y="177" text-anchor="middle" font-size="11" class="muted">TXD/RXD ↔ 差分总线</text>
+  <text x="822" y="195" text-anchor="middle" font-size="11" class="muted">睡眠 / 部分网络唤醒</text>
+
+  <!-- 右2上：总线 -->
+  <rect x="944" y="118" width="96" height="88" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="992" y="152" text-anchor="middle" font-size="12.5" class="label-green">整车总线</text>
+  <text x="992" y="172" text-anchor="middle" font-size="11" class="body">CAN / FD</text>
+  <text x="992" y="190" text-anchor="middle" font-size="11" class="body">LIN / ETH</text>
+
+  <!-- 右1下：类5 高边/栅驱 -->
+  <rect x="744" y="256" width="156" height="114" rx="10" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="744" y="256" width="156" height="28" rx="10" fill="#FDF0E3"/>
+  <rect x="744" y="274" width="156" height="10" fill="#FDF0E3"/>
+  <text x="822" y="275" text-anchor="middle" font-size="12.5" class="label-orange">类 5：高边 / 栅驱</text>
+  <text x="822" y="304" text-anchor="middle" font-size="11.5" class="body">功率放大与保护</text>
+  <text x="822" y="324" text-anchor="middle" font-size="11" class="muted">1ED / VND / DRV8</text>
+  <text x="822" y="344" text-anchor="middle" font-size="11" class="muted">电流镜 / 诊断脚反馈</text>
+
+  <!-- 右2下：负载 -->
+  <rect x="944" y="268" width="96" height="90" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="992" y="302" text-anchor="middle" font-size="12.5" class="label-green">执行负载</text>
+  <text x="992" y="322" text-anchor="middle" font-size="11" class="body">电机 / 车灯</text>
+  <text x="992" y="340" text-anchor="middle" font-size="11" class="body">电磁阀 / 加热</text>
+
+  <!-- 正交连线 -->
+  <!-- KL30 分流到 DCDC/LDO 与 SBC -->
+  <path d="M 144 237 L 170 237 L 170 162 L 194 162" fill="none" stroke="#D9534F" stroke-width="1.8" marker-end="url(#arr-red)"/>
+  <path d="M 170 237 L 170 313 L 194 313" fill="none" stroke="#D9534F" stroke-width="1.8" marker-end="url(#arr-red)"/>
+  <circle cx="170" cy="237" r="3.5" fill="#D9534F"/>
+
+  <!-- DCDC/LDO -> MCU -->
+  <path d="M 352 162 L 452 162" fill="none" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <text x="403" y="154" text-anchor="middle" font-size="11" class="muted">各轨供电</text>
+
+  <!-- SBC <-> MCU -->
+  <path d="M 354 313 L 452 313" fill="none" stroke="#BF9000" stroke-width="1.8" marker-start="url(#arr-yellow)" marker-end="url(#arr-yellow)"/>
+  <text x="403" y="302" text-anchor="middle" font-size="11" class="muted">复位 / 喂狗</text>
+  <text x="403" y="330" text-anchor="middle" font-size="11" class="muted">唤醒 / SPI</text>
+
+  <!-- MCU <-> 收发器 -->
+  <path d="M 632 162 L 742 162" fill="none" stroke="#7B5FB5" stroke-width="1.8" marker-start="url(#arr-purple)" marker-end="url(#arr-purple)"/>
+  <text x="687" y="151" text-anchor="middle" font-size="11" class="muted">TXD / RXD / STB</text>
+  <text x="687" y="179" text-anchor="middle" font-size="11" class="muted">(CanTrcv 管控)</text>
+
+  <!-- 收发器 <-> 总线 -->
+  <path d="M 902 162 L 942 162" fill="none" stroke="#5B9A4D" stroke-width="1.8" marker-start="url(#arr-green)" marker-end="url(#arr-green)"/>
+
+  <!-- MCU <-> 高边/栅驱 -->
+  <path d="M 632 313 L 742 313" fill="none" stroke="#E07B39" stroke-width="1.8" marker-start="url(#arr-orange)" marker-end="url(#arr-orange)"/>
+  <text x="687" y="302" text-anchor="middle" font-size="11" class="muted">PWM / GPIO</text>
+  <text x="687" y="330" text-anchor="middle" font-size="11" class="muted">ADC 诊断反馈</text>
+
+  <!-- 高边/栅驱 -> 负载 -->
+  <path d="M 900 313 L 942 313" fill="none" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="422" width="1032" height="50" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="443" text-anchor="middle" font-size="12.5" class="label-blue">一句话记清芯片邻座：MCU 四周全是配套芯片——供电看类 4/5 · 总线看类 3 · 负载看类 5</text>
+  <text x="540" y="461" text-anchor="middle" font-size="11" class="muted">类 2（域控 SoC）通常在另一块控制器板上，通过车载以太网（SOME-IP / DoIP）与 MCU 跨板交互；类 6（AFE）则垂直接入三电/雷达采样链</text>
+</svg>

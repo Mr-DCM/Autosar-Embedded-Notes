@@ -1,1 +1,119 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="916px" preserveAspectRatio="none" style="width:863px;height:916px;background:#FFFFFF;" version="1.1" viewBox="0 0 863 916" width="863px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="407" x="231.5" y="10"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="371" x="249.5" y="47.0459">&#22810;&#26680;&#21551;&#21160;&#24207;&#21015;&#65288;TC377 &#19977;&#26680;&#65292;Core0 &#20026;&#20027;&#26680;&#65289;</text><line style="stroke:#BF9000;stroke-width:1.2;stroke-dasharray:5.0,5.0;" x1="46" x2="46" y1="141.0723" y2="846.7578"/><line style="stroke:#7A96BC;stroke-width:1.2;stroke-dasharray:5.0,5.0;" x1="237" x2="237" y1="141.0723" y2="846.7578"/><line style="stroke:#5B9A4D;stroke-width:1.2;stroke-dasharray:5.0,5.0;" x1="477" x2="477" y1="141.0723" y2="846.7578"/><line style="stroke:#5B9A4D;stroke-width:1.2;stroke-dasharray:5.0,5.0;" x1="674" x2="674" y1="141.0723" y2="846.7578"/><rect fill="#FFF2CC" height="64.3154" rx="6" ry="6" style="stroke:#BF9000;stroke-width:1.6;" width="82" x="5" y="75.7568"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="26" x="33" y="104.5122">&#30828;&#20214;</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="52" x="20" y="121.6699">&#65288;&#22797;&#20301;&#65289;</text><rect fill="#FFF2CC" height="64.3154" rx="6" ry="6" style="stroke:#BF9000;stroke-width:1.6;" width="82" x="5" y="845.7578"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="26" x="33" y="874.5132">&#30828;&#20214;</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="52" x="20" y="891.6709">&#65288;&#22797;&#20301;&#65289;</text><rect fill="#EDF3FA" height="64.3154" rx="6" ry="6" style="stroke:#7A96BC;stroke-width:1.6;" width="82" x="196" y="75.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="37" x="218.5" y="104.5122">Core0</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="52" x="211" y="121.6699">&#65288;&#20027;&#26680;&#65289;</text><rect fill="#EDF3FA" height="64.3154" rx="6" ry="6" style="stroke:#7A96BC;stroke-width:1.6;" width="82" x="196" y="845.7578"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="37" x="218.5" y="874.5132">Core0</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="52" x="211" y="891.6709">&#65288;&#20027;&#26680;&#65289;</text><rect fill="#EAF4E4" height="64.3154" rx="6" ry="6" style="stroke:#5B9A4D;stroke-width:1.6;" width="82" x="436" y="75.7568"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="37" x="458.5" y="104.5122">Core1</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="52" x="451" y="121.6699">&#65288;&#20174;&#26680;&#65289;</text><rect fill="#EAF4E4" height="64.3154" rx="6" ry="6" style="stroke:#5B9A4D;stroke-width:1.6;" width="82" x="436" y="845.7578"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="37" x="458.5" y="874.5132">Core1</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="52" x="451" y="891.6709">&#65288;&#20174;&#26680;&#65289;</text><rect fill="#EAF4E4" height="64.3154" rx="6" ry="6" style="stroke:#5B9A4D;stroke-width:1.6;" width="82" x="633" y="75.7568"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="37" x="655.5" y="104.5122">Core2</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="52" x="648" y="121.6699">&#65288;&#20174;&#26680;&#65289;</text><rect fill="#EAF4E4" height="64.3154" rx="6" ry="6" style="stroke:#5B9A4D;stroke-width:1.6;" width="82" x="633" y="845.7578"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="37" x="655.5" y="874.5132">Core2</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="52" x="648" y="891.6709">&#65288;&#20174;&#26680;&#65289;</text><polygon fill="#5A6B84" points="225,200.748,235,204.748,225,208.748,229,204.748" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="46" x2="231" y1="204.748" y2="204.748"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="151" x="61" y="175.7695">&#22797;&#20301;&#65292;&#20165; Core0 &#20174;&#20837;&#21475;&#36305;&#36215;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="132" x="61" y="191.6074">&#65288;&#20174;&#26680;&#20572;&#22312;&#30828;&#20214;&#31561;&#24453;&#24577;&#65289;</text><line style="stroke:#5A6B84;stroke-width:1.6;" x1="237" x2="279" y1="266.4238" y2="266.4238"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="279" x2="279" y1="266.4238" y2="279.4238"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="238" x2="279" y1="279.4238" y2="279.4238"/><polygon fill="#5A6B84" points="248,275.4238,238,279.4238,248,283.4238,244,279.4238" style="stroke:#5A6B84;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="158" x="252" y="237.4453">&#21551;&#21160;&#20195;&#30721;&#65306;&#26102;&#38047; / &#26632; / &#27573;&#25335;&#36125;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="163" x="252" y="253.2832">EcuM_Init&#65288;&#26089;&#26399;&#39537;&#21160;&#21021;&#22987;&#21270;&#65289;</text><polygon fill="#5A6B84" points="465,321.2617,475,325.2617,465,329.2617,469,325.2617" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="237" x2="471" y1="325.2617" y2="325.2617"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="200" x="252" y="312.1211">StartCore(Core1, &amp;status) &#37322;&#25918;&#26680; 1</text><line style="stroke:#5A6B84;stroke-width:1.6;" x1="477" x2="519" y1="371.0996" y2="371.0996"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="519" x2="519" y1="371.0996" y2="384.0996"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="478" x2="519" y1="384.0996" y2="384.0996"/><polygon fill="#5A6B84" points="488,380.0996,478,384.0996,488,388.0996,484,384.0996" style="stroke:#5A6B84;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="167" x="492" y="357.959">&#20174;&#26680;&#23616;&#37096;&#21021;&#22987;&#21270; &#8594; EcuM_Init()</text><polygon fill="#5A6B84" points="662,425.9375,672,429.9375,662,433.9375,666,429.9375" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="237" x2="668" y1="429.9375" y2="429.9375"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="200" x="252" y="416.7969">StartCore(Core2, &amp;status) &#37322;&#25918;&#26680; 2</text><line style="stroke:#5A6B84;stroke-width:1.6;" x1="674" x2="716" y1="475.7754" y2="475.7754"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="716" x2="716" y1="475.7754" y2="488.7754"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="675" x2="716" y1="488.7754" y2="488.7754"/><polygon fill="#5A6B84" points="685,484.7754,675,488.7754,685,492.7754,681,488.7754" style="stroke:#5A6B84;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="167" x="689" y="462.6348">&#20174;&#26680;&#23616;&#37096;&#21021;&#22987;&#21270; &#8594; EcuM_Init()</text><line style="stroke:#5A6B84;stroke-width:1.6;" x1="237" x2="279" y1="534.6133" y2="534.6133"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="279" x2="279" y1="534.6133" y2="547.6133"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="238" x2="279" y1="547.6133" y2="547.6133"/><polygon fill="#5A6B84" points="248,543.6133,238,547.6133,248,551.6133,244,547.6133" style="stroke:#5A6B84;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="111" x="252" y="521.4727">StartOS(AppMode)</text><line style="stroke:#5A6B84;stroke-width:1.6;" x1="477" x2="519" y1="593.4512" y2="593.4512"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="519" x2="519" y1="593.4512" y2="606.4512"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="478" x2="519" y1="606.4512" y2="606.4512"/><polygon fill="#5A6B84" points="488,602.4512,478,606.4512,488,610.4512,484,606.4512" style="stroke:#5A6B84;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="129" x="492" y="580.3105">StartOS(DONOTCARE)</text><line style="stroke:#5A6B84;stroke-width:1.6;" x1="674" x2="716" y1="652.2891" y2="652.2891"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="716" x2="716" y1="652.2891" y2="665.2891"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="675" x2="716" y1="665.2891" y2="665.2891"/><polygon fill="#5A6B84" points="685,661.2891,675,665.2891,685,669.2891,681,665.2891" style="stroke:#5A6B84;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="129" x="689" y="639.1484">StartOS(DONOTCARE)</text><path d="M198,685.2891 L198,765.2891 A7,7 0 0 0 205,772.2891 L705,772.2891 A7,7 0 0 0 712,765.2891 L712,688.2891 L702,678.2891 L205,678.2891 A7,7 0 0 0 198,685.2891 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><path d="M702,678.2891 L702,684.7891 A3.5,3.5 0 0 0 705.5,688.2891 L712,688.2891 L702,678.2891 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="344" x="256.5" y="705.0444">StartOS &#20869;&#37096;&#20004;&#36947;&#20840;&#23616;&#21516;&#27493;&#23631;&#38556;&#65288;AUTOSAR_SWS_OS&#65289;&#65306;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="388" x="256.5" y="722.2021">&#9312; SyncPoint 1 [SWS_Os_00580]&#65306;&#20840;&#26680;&#23545;&#40784;&#21518;&#25165;&#36305; StartupHook</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="357" x="256.5" y="739.3599">&#9313; SyncPoint 2 [SWS_Os_00579]&#65306;&#20840;&#26680;&#23545;&#40784;&#21518;&#25165;&#25918;&#24320;&#35843;&#24230;&#22120;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="323" x="256.5" y="756.5176">OS &#20043;&#22806;&#30340; BSW &#21021;&#22987;&#21270;&#21516;&#27493;&#30001; EcuM_StartupTwo &#36127;&#36131;</text><line style="stroke:#5A6B84;stroke-width:1.6;" x1="237" x2="279" y1="815.7578" y2="815.7578"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="279" x2="279" y1="815.7578" y2="828.7578"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="238" x2="279" y1="828.7578" y2="828.7578"/><polygon fill="#5A6B84" points="248,824.7578,238,828.7578,248,832.7578,244,828.7578" style="stroke:#5A6B84;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="182" x="252" y="802.6172">StartupTwo &#8594; &#21508;&#26680;&#24182;&#34892;&#20219;&#21153;&#35843;&#24230;</text><!--SRC=[bP9VJzfW5CRl-HHdNYoIA4ANnMqn9eoPk0l7Obcyc0j1UBCrrfP0cV4EepWGK7H6Ce8H0cwOp3aI_w1LFupfMzehly9EMykwoCsIfabxplDxpddUzn4dHFbKZ837Cz9x957aaoFnr08_B7qY2sHuVix3uPTBuYIU06rMr5g7bexfUejURj9i-Uug6mey6Hq5fPF3qjrL8I0cY1S_BvMERFx9kUAHXCH5kNX4a62WM_-fo6Up0YffiwXS5x5Z0299c9o1iR4bmlFYulZulngJQKfwK5CIyA9aZa-HVWAV9P0td08V2Zuc217wAPX-2iQXm167nmtN5s3FNb3a3DplB6_Gp07TR6ZdMzhfkGD6bwkqsh8sxnxbw4r6JIyRoI2g1pHJLUH6juQbYbe-qxVtOGJKMjPu_pfLy-VQoTwiC15DJOLV2vo4UBLyg5RtzSEsSI3PFVeZJmkx3h0FmQo4UneJ3fgf3C7Zf1IHKaatw5_MrPqRd0zyBcor1VSpjzFwobyetAvjGyzwq6qxC0yScBuEZ0jRRS5_ENXjXo0xw8_7fyGOSJl7jMklWc-2eO1_UiBjjEfJ5KI9WFYP990z561SO3S1NSlWH4gdgIz_fPaM3aXB1VNeWBOtzKeLy_Q_2mLP_tIOdM73GHQ3nfD2_UrM3TWb8VfMvF0k-U2zMK-6lTwdpxmVi0TXniB75_frYPOsr5mHxuXbcufFYkAy2Qax88mJClgyFmIpfLTfxVSAlVnElxKGWaie5tdQtErMLk4bEmEzUArDkZjjA-Dxxz2Y2Dh9ldRIS14X1aOq3tAtkepJeQLLOuABCwsEzrwcwtNB-my0]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="624" viewBox="0 0 1080 624">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 10.5px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-yellow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#BF9000"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1080" height="624" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="540" y="34" text-anchor="middle" font-size="18" class="title">多核启动序列（TC377 三核，Core0 为主核）</text>
+  <text x="540" y="54" text-anchor="middle" font-size="12" class="subtitle">Core0 先行完成早期驱动初始化并用 StartCore 逐个拉起从核 · StartOS() 内建两道全核全局同步屏障</text>
+
+  <!-- 3. 主视觉区容器 -->
+  <rect x="24" y="68" width="1032" height="458" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 4 条生命线 (虚线无箭头，避免被审计视为交叉线段) -->
+  <line x1="120" y1="126" x2="120" y2="514" stroke="#BF9000" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <line x1="365" y1="126" x2="365" y2="514" stroke="#7A96BC" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <line x1="650" y1="126" x2="650" y2="514" stroke="#5B9A4D" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <line x1="935" y1="126" x2="935" y2="514" stroke="#5B9A4D" stroke-width="1.4" stroke-dasharray="5,4"/>
+
+  <!-- 顶部参与者卡片 -->
+  <g filter="url(#card-shadow)">
+    <rect x="50" y="80" width="140" height="44" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+    <text x="120" y="100" text-anchor="middle" font-size="12" class="label-yellow">硬件（复位）</text>
+    <text x="120" y="116" text-anchor="middle" font-size="10.5" class="muted">POR / BMHD 引导</text>
+  </g>
+  <g filter="url(#card-shadow)">
+    <rect x="275" y="80" width="180" height="44" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+    <text x="365" y="100" text-anchor="middle" font-size="12" class="label-blue">Core0（主核 · Lockstep）</text>
+    <text x="365" y="116" text-anchor="middle" font-size="10.5" class="muted">通信 / EcuM / BswM / NvM</text>
+  </g>
+  <g filter="url(#card-shadow)">
+    <rect x="560" y="80" width="180" height="44" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+    <text x="650" y="100" text-anchor="middle" font-size="12" class="label-green">Core1（从核 · Lockstep）</text>
+    <text x="650" y="116" text-anchor="middle" font-size="10.5" class="muted">ASIL 控制 / WdgM / E2E</text>
+  </g>
+  <g filter="url(#card-shadow)">
+    <rect x="845" y="80" width="180" height="44" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+    <text x="935" y="100" text-anchor="middle" font-size="12" class="label-green">Core2（从核 · 无 Lockstep）</text>
+    <text x="935" y="116" text-anchor="middle" font-size="10.5" class="muted">QM 算法 / 辅助诊断</text>
+  </g>
+
+  <!-- Step 1: 硬件复位 -> Core0 -->
+  <path d="M 120 154 L 365 154" fill="none" stroke="#BF9000" stroke-width="1.8" marker-end="url(#arr-yellow)"/>
+  <text x="242" y="146" text-anchor="middle" font-size="11" class="body">① 上电复位：仅 Core0 从入口跑起</text>
+  <rect x="605" y="138" width="380" height="22" rx="11" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.1"/>
+  <text x="795" y="153" text-anchor="middle" font-size="10.5" class="muted">从核 Core1 / Core2 处于硬件等待态（未释放）</text>
+
+  <!-- Step 2: Core0 早期初始化 -->
+  <rect x="260" y="172" width="210" height="42" rx="8" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.4"/>
+  <text x="365" y="190" text-anchor="middle" font-size="11" class="label-blue">② 启动代码：时钟 / 栈 / 段拷贝</text>
+  <text x="365" y="206" text-anchor="middle" font-size="10.5" class="body">EcuM_Init（早期全局外设初始化）</text>
+
+  <!-- Step 3: StartCore(Core1) -->
+  <path d="M 365 234 L 650 234" fill="none" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <text x="508" y="226" text-anchor="middle" font-size="11" class="mono">③ StartCore(Core1, &amp;status)</text>
+
+  <rect x="546" y="246" width="208" height="36" rx="8" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.4"/>
+  <text x="650" y="262" text-anchor="middle" font-size="11" class="label-green">④ 从核局部初始化 → EcuM_Init()</text>
+  <text x="650" y="276" text-anchor="middle" font-size="10" class="label-red">禁碰主核未就绪的共享外设</text>
+
+  <!-- Step 5: StartCore(Core2) -->
+  <path d="M 365 300 L 935 300" fill="none" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <text x="792" y="292" text-anchor="middle" font-size="11" class="mono">⑤ StartCore(Core2, &amp;status)</text>
+
+  <rect x="831" y="312" width="208" height="36" rx="8" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.4"/>
+  <text x="935" y="328" text-anchor="middle" font-size="11" class="label-green">⑥ 从核局部初始化 → EcuM_Init()</text>
+  <text x="935" y="342" text-anchor="middle" font-size="10" class="label-red">禁碰主核未就绪的共享外设</text>
+
+  <!-- Step 7: 各核调用 StartOS -->
+  <rect x="285" y="362" width="160" height="28" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.3"/>
+  <text x="365" y="380" text-anchor="middle" font-size="11" class="mono">StartOS(AppMode)</text>
+
+  <rect x="570" y="362" width="160" height="28" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.3"/>
+  <text x="650" y="380" text-anchor="middle" font-size="11" class="mono">StartOS(DONOTCARE)</text>
+
+  <rect x="855" y="362" width="160" height="28" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.3"/>
+  <text x="935" y="380" text-anchor="middle" font-size="11" class="mono">StartOS(DONOTCARE)</text>
+
+  <!-- Step 8: OS 内建两道同步屏障 -->
+  <rect x="260" y="402" width="778" height="64" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+  <text x="649" y="421" text-anchor="middle" font-size="12" class="label-purple">⑦ StartOS 内部两道全局同步屏障（AUTOSAR_SWS_OS 强制机制）</text>
+  <text x="649" y="440" text-anchor="middle" font-size="11" class="body">SyncPoint 1 [SWS_Os_00580]：全核对齐后才执行 StartupHook  →  SyncPoint 2 [SWS_Os_00579]：全核对齐后才放开调度器</text>
+  <text x="649" y="457" text-anchor="middle" font-size="10.5" class="muted">从核传入 DONOTCARE 自动跟随主核 AppMode；任一核未到达屏障则等待</text>
+
+  <!-- Step 9: EcuM_StartupTwo & 并行调度 -->
+  <rect x="260" y="478" width="778" height="36" rx="8" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.5"/>
+  <text x="649" y="500" text-anchor="middle" font-size="11.5" class="label-green">⑧ EcuM_StartupTwo（OS 外 BSW 初始化核间握手同步）→ 各核 OS-Application 并行任务调度</text>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="540" width="1032" height="68" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="562" text-anchor="middle" font-size="12" class="label-blue">集成铁律：① 只有主核可调用 StartCore 与初始化全局共享外设，下电通常由主核发起 ShutdownAllCores</text>
+  <text x="540" y="582" text-anchor="middle" font-size="11" class="body">② 检查 StartCore 返回 status == E_OK；③ 握手标志放共享非缓存 RAM 并加 volatile + 内存屏障；④ 全部核须在看门狗超限前完成拉起</text>
+  <text x="540" y="599" text-anchor="middle" font-size="10.5" class="muted">排障口诀：从核停等待态查主核 StartCore；进入口卡死查共享外设冲突；跑起后死等查核间握手标志与屏障</text>
+</svg>

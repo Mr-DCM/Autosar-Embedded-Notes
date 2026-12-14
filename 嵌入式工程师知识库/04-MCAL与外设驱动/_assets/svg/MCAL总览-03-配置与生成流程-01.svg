@@ -1,1 +1,145 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="717px" preserveAspectRatio="none" style="width:557px;height:717px;background:#FFFFFF;" version="1.1" viewBox="0 0 557 717" width="557px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="321" x="116.5" y="15"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="285" x="134.5" y="52.0459">EB tresos &#37197;&#32622;&#19982;&#20195;&#30721;&#29983;&#25104;&#20116;&#27493;&#27969;&#31243;</text><ellipse cx="156.5" cy="90.7568" fill="#1F3A5F" rx="10" ry="10" style="stroke:#5A6B84;stroke-width:1.0;"/><rect fill="#EDF3FA" height="87.4731" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="263" x="25" y="120.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="178" x="43" y="152.5122">1 &#23548;&#20837;&#33455;&#29255;&#25551;&#36848;&#25991;&#20214;&#19982; ARXML</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="227" x="43" y="169.6699">(&#21378;&#21830; .xdm &#25554;&#20214;&#32473;&#20986;"&#36825;&#39063;&#33455;&#29255;&#26377;&#20160;&#20040;")</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="208" x="43" y="186.8276">(&#26087;&#24037;&#31243; .arxml &#32473;&#20986;"&#19978;&#27425;&#24590;&#20040;&#37197;&#30340;")</text><rect fill="#EDF3FA" height="87.4731" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="237" x="38" y="228.23"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="77" x="56" y="259.9854">2 &#37197;&#32622;&#21508;&#27169;&#22359;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="160" x="56" y="277.1431">General &#23481;&#22120; = &#27169;&#22359;&#32423;&#21442;&#25968;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="201" x="56" y="294.3008">ConfigSet &#23481;&#22120; = &#24341;&#33050; / &#36890;&#36947;&#20998;&#37197;</text><polygon fill="#FFF2CC" points="79,401.7031,234,401.7031,246,418.282,234,434.8608,79,434.8608,67,418.282,79,401.7031" style="stroke:#BF9000;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="168.5" y="455.5581">&#26159;</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="139" x="87" y="423.4585">3 &#39564;&#35777; Validation &#36890;&#36807;?</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="254" y="407.1414">&#21542;</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="247" x="299" y="301.3877"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="104" x="317" y="333.1431">&#30475;&#25253;&#38169;&#28165;&#21333;&#24402;&#22240;&#65306;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="211" x="317" y="350.3008">&#24341;&#29992;&#38169; / &#36234;&#30028; / &#36164;&#28304;&#20914;&#31361; / &#21464;&#20307;&#19981;&#31526;</text><rect fill="#EDF3FA" height="87.4731" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="253" x="30" y="469.8608"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="98" x="48" y="501.6162">4 &#29983;&#25104; Generate</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="217" x="48" y="518.7739">&#20135;&#20986; *_Cfg.c/h&#12289;MemMap &#27573;&#26144;&#23556;&#12289;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="143" x="48" y="535.9316">&#37197;&#32622;&#32467;&#26500;&#20307;&#19982;&#21021;&#22987;&#21270;&#20989;&#25968;</text><rect fill="#EDF3FA" height="87.4731" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="291" x="11" y="577.334"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="64" x="29" y="609.0894">5 &#38598;&#25104;&#32534;&#35793;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="255" x="29" y="626.2471">&#29983;&#25104;&#29289; + &#21378;&#21830;&#38745;&#24577;&#23454;&#29616;&#28304;&#30721;&#19968;&#36215;&#36827; IDE &#24037;&#31243;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="169" x="29" y="643.4048">&#38745;&#24577;&#20195;&#30721;&#19981;&#21464;&#65292;&#21464;&#30340;&#20840;&#26159;&#37197;&#32622;</text><ellipse cx="156.5" cy="695.8071" fill="none" rx="11" ry="11" style="stroke:#5A6B84;stroke-width:1.0;"/><ellipse cx="156.5" cy="695.8071" fill="#1F3A5F" rx="6" ry="6" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="156.5" x2="156.5" y1="100.7568" y2="120.7568"/><polygon fill="#5A6B84" points="152.5,110.7568,156.5,120.7568,160.5,110.7568,156.5,114.7568" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="156.5" x2="156.5" y1="315.7031" y2="363.7031"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="246" x2="422.5" y1="418.282" y2="418.282"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="422.5" x2="422.5" y1="371.7031" y2="418.282"/><polygon fill="#5A6B84" points="418.5,381.7031,422.5,371.7031,426.5,381.7031,422.5,377.7031" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="422.5" x2="422.5" y1="271.9666" y2="301.3877"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="422.5" x2="275" y1="271.9666" y2="271.9666"/><polygon fill="#5A6B84" points="285,267.9666,275,271.9666,285,275.9666,281,271.9666" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="156.5" x2="156.5" y1="363.7031" y2="401.7031"/><polygon fill="#5A6B84" points="152.5,391.7031,156.5,401.7031,160.5,391.7031,156.5,395.7031" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="156.5" x2="156.5" y1="208.23" y2="228.23"/><polygon fill="#5A6B84" points="152.5,218.23,156.5,228.23,160.5,218.23,156.5,222.23" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="156.5" x2="156.5" y1="434.8608" y2="469.8608"/><polygon fill="#5A6B84" points="152.5,459.8608,156.5,469.8608,160.5,459.8608,156.5,463.8608" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="156.5" x2="156.5" y1="557.334" y2="577.334"/><polygon fill="#5A6B84" points="152.5,567.334,156.5,577.334,160.5,567.334,156.5,571.334" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="156.5" x2="156.5" y1="664.8071" y2="684.8071"/><polygon fill="#5A6B84" points="152.5,674.8071,156.5,684.8071,160.5,674.8071,156.5,678.8071" style="stroke:#5A6B84;stroke-width:1.0;"/><!--SRC=[HL9TJnf157tVNt7h4xGHqgyNIDEqrZHDwakRD7tOf5bbrOtBBe4r-iWQlaMW2YeWLjkWr5WWJL3a8_oOxftPVV8lzEeQJIQJcRdtp3tddlj8qHRKrP0CFf__VXcwhiRyaTMmEcqios5vUcNUfz1DC1H3bM7sBHXHEQR7m4bkyN7RwXUiuIz-PFBo3vOfMOCo-zDaFPEtDeMO8KKD8V0Ki3F2PDFETNWspOf5Uz9bksbhU45WUFFfwzn7KVDWOGChAV2jXyB0YjiKvSCgfWTJzgJg_Dox0nzahM7SkifCUGd2zaxniacLm2T5ryCgt26iVewT7xDuWH9lMDOIKzwW49KZicH0uDaTSombMEiO6tkYzbxMvAYa0hQliDg2L-06-E0KYnkiqXMr6LrRL9O-oyP33eugTg86Vd3YDSVSmKoA_WqAyzB2ofeK3K607sooNDCfLra_YLiL76zZ_UXwL1CrWl9oYoA4jYzol9A_EVGIR532r5z-Pj8LY_lMUCVgR_7patloQyiAUU1v3ivPtkwOy4LIbP1aABfsmyAUf5zxGOc11qidNj1q0pnil-CL0Y_0jGTSfOOiQXQ9Im_WyRUPnINVWd_vNzoSayDpKWHOkyVsZx2Re2THSvl5XpliC75Bg82P1fvkOduNqsDgJb08l0IddgBl-MZNxdmNDRSOp_w69-3wwZIgB6vY-v0NkgIIviNgn-tUfJsfmuTti-3wIDLkyzo98ktKXEjHddRo49Cj4kFI2T9iwP7_]--></g></svg>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="520" viewBox="0 0 1100 520">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 10.5px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1100" height="520" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="550" y="34" text-anchor="middle" font-size="18" class="title">EB tresos 配置与代码生成五步闭环流程</text>
+  <text x="550" y="54" text-anchor="middle" font-size="12" class="subtitle">核心世界观：配置持久化在 ARXML，*_Cfg.c/h 是工具投影（禁止手改） · 改配即回工具重生成</text>
+
+  <!-- 3. 主视觉区容器 -->
+  <rect x="24" y="72" width="1052" height="368" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 校验失败回环反馈走廊（顶部独立走廊，分段接入胶囊，零穿卡） -->
+  <polyline points="550,164 550,104 510,104" fill="none" stroke="#D9534F" stroke-width="1.8"/>
+  <polyline points="376,104 340,104 340,160" fill="none" stroke="#D9534F" stroke-width="1.8" marker-end="url(#arr-red)"/>
+  <rect x="376" y="88" width="134" height="32" rx="16" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.3" filter="url(#card-shadow)"/>
+  <text x="443" y="108" text-anchor="middle" font-size="11.5" class="label-red">否：回退修正配置</text>
+  <text x="564" y="108" text-anchor="start" font-size="10.5" class="muted">看报错清单归因（引用错 / 越界 / 资源冲突 / 变体不符）</text>
+
+  <!-- Step 1: 导入芯片描述文件与 ARXML -->
+  <g filter="url(#card-shadow)">
+    <rect x="44" y="164" width="174" height="226" rx="10" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.5"/>
+    <rect x="44" y="164" width="174" height="36" rx="10" fill="#F0EBFA"/>
+    <rect x="44" y="188" width="174" height="12" fill="#F0EBFA"/>
+    <text x="131" y="187" text-anchor="middle" font-size="12.5" class="label-purple">1. 导入描述与 ARXML</text>
+  </g>
+  <text x="131" y="224" text-anchor="middle" font-size="11" font-weight="700" fill="#5B3E96">芯片能力 + 工程持久化</text>
+  <rect x="56" y="238" width="150" height="58" rx="7" fill="#F7F9FC" stroke="#A994D1" stroke-width="1.1"/>
+  <text x="131" y="256" text-anchor="middle" font-size="10.5" class="mono">厂商 .xdm 插件</text>
+  <text x="131" y="274" text-anchor="middle" font-size="10.5" class="body">决定下拉项有什么</text>
+  <text x="131" y="290" text-anchor="middle" font-size="10" class="muted">(芯片外设与约束表)</text>
+  <rect x="56" y="308" width="150" height="66" rx="7" fill="#F7F9FC" stroke="#A994D1" stroke-width="1.1"/>
+  <text x="131" y="326" text-anchor="middle" font-size="10.5" class="mono">工程 .arxml 文件</text>
+  <text x="131" y="344" text-anchor="middle" font-size="10.5" class="body">记录"上次怎么配的"</text>
+  <text x="131" y="362" text-anchor="middle" font-size="10" class="muted">导入/导出/评审 diff</text>
+
+  <!-- Step 2: 配置各模块 -->
+  <g filter="url(#card-shadow)">
+    <rect x="254" y="164" width="174" height="226" rx="10" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="254" y="164" width="174" height="36" rx="10" fill="#EDF3FA"/>
+    <rect x="254" y="188" width="174" height="12" fill="#EDF3FA"/>
+    <text x="341" y="187" text-anchor="middle" font-size="12.5" class="label-blue">2. 配置各模块</text>
+  </g>
+  <text x="341" y="224" text-anchor="middle" font-size="11" font-weight="700" fill="#2F4B6E">三要素：参数 / 资源 / 变体</text>
+  <rect x="266" y="238" width="150" height="40" rx="7" fill="#F7F9FC" stroke="#9DB4D1" stroke-width="1.1"/>
+  <text x="341" y="255" text-anchor="middle" font-size="10.5" class="mono">General 容器</text>
+  <text x="341" y="271" text-anchor="middle" font-size="10.5" class="body">模块开关 / 分辨率 / Det</text>
+  <rect x="266" y="286" width="150" height="40" rx="7" fill="#F7F9FC" stroke="#9DB4D1" stroke-width="1.1"/>
+  <text x="341" y="303" text-anchor="middle" font-size="10.5" class="mono">ConfigSet 容器</text>
+  <text x="341" y="319" text-anchor="middle" font-size="10.5" class="body">引脚分配 / 通道占用</text>
+  <rect x="262" y="334" width="158" height="42" rx="7" fill="#EDF3FA" stroke="#9DB4D1" stroke-width="1.1"/>
+  <text x="341" y="351" text-anchor="middle" font-size="10.5" class="label-blue">变体策略 (Variant)</text>
+  <text x="341" y="368" text-anchor="middle" font-size="9.5" class="muted">PreCompile / Link / PostBuild</text>
+
+  <!-- Step 3: 验证 Validation -->
+  <g filter="url(#card-shadow)">
+    <rect x="464" y="164" width="174" height="226" rx="10" fill="#FFFFFF" stroke="#BF9000" stroke-width="1.5"/>
+    <rect x="464" y="164" width="174" height="36" rx="10" fill="#FFF2CC"/>
+    <rect x="464" y="188" width="174" height="12" fill="#FFF2CC"/>
+    <text x="551" y="187" text-anchor="middle" font-size="12.5" class="label-yellow">3. 验证 Validation</text>
+  </g>
+  <text x="551" y="224" text-anchor="middle" font-size="11" font-weight="700" fill="#8A6100">跨模块一致性检查</text>
+  <rect x="476" y="238" width="150" height="62" rx="7" fill="#FFFDF5" stroke="#D8B74B" stroke-width="1.1"/>
+  <text x="551" y="256" text-anchor="middle" font-size="10.5" font-weight="700" fill="#A12F2B">Error（阻塞生成）</text>
+  <text x="551" y="274" text-anchor="middle" font-size="10.5" class="body">引用缺失 / 引脚冲突</text>
+  <text x="551" y="291" text-anchor="middle" font-size="10.5" class="body">参数越界 / 变体混用</text>
+  <rect x="476" y="310" width="150" height="64" rx="7" fill="#FFF2CC" stroke="#D8B74B" stroke-width="1.1"/>
+  <text x="551" y="328" text-anchor="middle" font-size="10.5" class="label-yellow">Warning（不可无视）</text>
+  <text x="551" y="346" text-anchor="middle" font-size="10.5" class="body">默认值违背硬件约束</text>
+  <text x="551" y="363" text-anchor="middle" font-size="10" class="muted">必须逐条核对清零</text>
+
+  <!-- Step 4: 生成 Generate -->
+  <g filter="url(#card-shadow)">
+    <rect x="674" y="164" width="174" height="226" rx="10" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.5"/>
+    <rect x="674" y="164" width="174" height="36" rx="10" fill="#FDF0E3"/>
+    <rect x="674" y="188" width="174" height="12" fill="#FDF0E3"/>
+    <text x="761" y="187" text-anchor="middle" font-size="12.5" class="label-orange">4. 生成 Generate</text>
+  </g>
+  <text x="761" y="224" text-anchor="middle" font-size="11" font-weight="700" fill="#B3541E">工具翻译产出静态表/宏</text>
+  <rect x="686" y="238" width="150" height="44" rx="7" fill="#F7F9FC" stroke="#E5A272" stroke-width="1.1"/>
+  <text x="761" y="256" text-anchor="middle" font-size="10.5" class="mono">*_Cfg.c / *_Cfg.h</text>
+  <text x="761" y="273" text-anchor="middle" font-size="10.5" class="body">配置结构体 / 通道宏</text>
+  <rect x="686" y="290" width="150" height="40" rx="7" fill="#F7F9FC" stroke="#E5A272" stroke-width="1.1"/>
+  <text x="761" y="307" text-anchor="middle" font-size="10.5" class="mono">MemMap.h 段映射</text>
+  <text x="761" y="323" text-anchor="middle" font-size="10.5" class="body">版本信息与通知回调</text>
+  <rect x="686" y="338" width="150" height="36" rx="7" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.1"/>
+  <text x="761" y="360" text-anchor="middle" font-size="10.5" class="label-red">*_Cfg 结尾严禁手改！</text>
+
+  <!-- Step 5: 集成编译 -->
+  <g filter="url(#card-shadow)">
+    <rect x="884" y="164" width="174" height="226" rx="10" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.5"/>
+    <rect x="884" y="164" width="174" height="36" rx="10" fill="#EAF4E4"/>
+    <rect x="884" y="188" width="174" height="12" fill="#EAF4E4"/>
+    <text x="971" y="187" text-anchor="middle" font-size="12.5" class="label-green">5. 集成与编译</text>
+  </g>
+  <text x="971" y="224" text-anchor="middle" font-size="11" font-weight="700" fill="#3F6F35">静态源码 + 生成物入 IDE</text>
+  <rect x="896" y="238" width="150" height="58" rx="7" fill="#F7F9FC" stroke="#8EBE82" stroke-width="1.1"/>
+  <text x="971" y="256" text-anchor="middle" font-size="10.5" class="mono">厂商静态 &lt;Module&gt;.c</text>
+  <text x="971" y="274" text-anchor="middle" font-size="10.5" class="body">SWS API 实现本体</text>
+  <text x="971" y="290" text-anchor="middle" font-size="10" class="muted">静态代码不变，只改配置</text>
+  <rect x="896" y="308" width="150" height="66" rx="7" fill="#EAF4E4" stroke="#8EBE82" stroke-width="1.1"/>
+  <text x="971" y="328" text-anchor="middle" font-size="10.5" class="label-green">EcuM 统一按序 Init</text>
+  <text x="971" y="346" text-anchor="middle" font-size="10.5" class="body">全量 Rebuild 同步</text>
+  <text x="971" y="363" text-anchor="middle" font-size="10" class="muted">生成可执行 ELF / HEX</text>
+
+  <!-- 主干正交箭头（位于卡片间 36px 通道，文字在箭上方不压线） -->
+  <line x1="218" y1="277" x2="250" y2="277" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <line x1="428" y1="277" x2="460" y2="277" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <line x1="638" y1="277" x2="670" y2="277" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text x="654" y="266" text-anchor="middle" font-size="10.5" font-weight="700" fill="#3F6F35">是</text>
+  <line x1="848" y1="277" x2="880" y2="277" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- 流程辅助提示条 -->
+  <text x="550" y="420" text-anchor="middle" font-size="11" class="muted">两平台同构：TC377（EB tresos + Infineon 插件）与 S32K（EB tresos + NXP RTD/MCAL 插件）遵循同一五步闭环</text>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="454" width="1052" height="50" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="550" y="474" text-anchor="middle" font-size="12" class="label-blue">报错三分类排障：配置错（引用/越界 → 查通道与 .xdm 能力表）｜ 策略错（变体混用 → 统一变体）｜ 环境错（tresos×驱动包×编译器版本矩阵）</text>
+  <text x="550" y="493" text-anchor="middle" font-size="10.5" class="muted">口诀：_Cfg 结尾 = 生成物，手改必被覆盖；正确路径永远是「回工具改配置 → Validation 零告警 → 重新 Generate → 评审 ARXML diff」</text>
+</svg>

@@ -1,1 +1,138 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="496px" preserveAspectRatio="none" style="width:918px;height:496px;background:#FFFFFF;" version="1.1" viewBox="0 0 918 496" width="918px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="466" x="219" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="430" x="237" y="42.0459">S32K &#36719;&#20214;&#21253;&#29983;&#24577;&#65306;IDE / &#39537;&#21160;&#21253; / MCAL &#30340;&#19977;&#23618;&#20851;&#31995;</text><!--cluster S32K ?????nxp.com ???--><g id="cluster_S32K &#36719;&#20214;&#29983;&#24577;&#65288;nxp.com &#19979;&#36733;&#65289;"><path d="M13,164.9168 L299,164.9168 A10.5,10.5 0 0 1 306,171.9168 L313,210.6737 L904,210.6737 A7,7 0 0 1 911,217.6737 L911,481.9168 A7,7 0 0 1 904,488.9168 L13,488.9168 A7,7 0 0 1 6,481.9168 L6,171.9168 A7,7 0 0 1 13,164.9168 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.4;"/><line style="stroke:#AAB8CC;stroke-width:1.4;" x1="6" x2="313" y1="210.6737" y2="210.6737"/><text fill="#4A5A72" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="278" x="18" y="193.9627">S32K &#36719;&#20214;&#29983;&#24577;&#65288;nxp.com &#19979;&#36733;&#65289;</text></g><!--entity S32DS--><g id="elem_S32DS"><rect fill="#EDF3FA" height="87.4731" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="202" x="22" y="287.1768"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="114" x="40" y="318.9322">S32 Design Studio</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="110" x="40" y="336.0899">(S32DS&#65292;&#20813;&#36153; IDE</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="166" x="40" y="353.2476">&#38598;&#25104;&#32534;&#35793; / &#35843;&#35797; / SDK &#23548;&#20837;)</text></g><!--entity RTD--><g id="elem_RTD"><rect fill="#EAF4E4" height="87.4731" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="158" x="404" y="385.1768"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="68" x="422" y="416.9322">RTD &#39537;&#21160;&#21253;</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="107" x="422" y="434.0899">Real-Time Drivers</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="122" x="422" y="451.2476">&#35064;&#26426; / SDK &#39118;&#26684;&#39537;&#21160;</text></g><!--entity MCAL--><g id="elem_MCAL"><rect fill="#FDF0E3" height="87.4731" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="178" x="717" y="288.1768"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="121" x="735" y="319.9322">AUTOSAR MCAL &#21253;</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="121" x="735" y="337.0899">&#65288;RTD AUTOSAR &#29256;</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="142" x="735" y="354.2476">&#38656; EB tresos &#37197;&#32622;&#29983;&#25104;&#65289;</text></g><!--entity DevPkg--><g id="elem_DevPkg"><rect fill="#FFF2CC" height="87.4731" rx="7" ry="7" style="stroke:#BF9000;stroke-width:1.6;" width="173" x="396.5" y="223.1768"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="137" x="414.5" y="254.9322">Development Package</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="131" x="414.5" y="272.0899">&#26495;&#32423;&#31034;&#20363; / &#39537;&#21160;&#25972;&#21512;&#21253;</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="96" x="414.5" y="289.2476">&#65288;S32K1 &#31995;&#21015;&#65289;</text></g><!--entity Tresos--><g id="elem_Tresos"><rect fill="#F0EBFA" height="70.3154" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="176" x="395" y="77.7568"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="56" x="413" y="109.5122">EB tresos</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="140" x="413" y="126.6699">&#65288;Elektrobit &#37197;&#32622;&#24037;&#20855;&#65289;</text></g><!--link S32DS to RTD--><g id="link_S32DS_RTD"><path d="M224.2,358.3468 C280.98,373.8868 345.1931,391.4618 397.9131,405.9018 " fill="none" id="S32DS-to-RTD" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="403.7,407.4868,396.0764,401.2514,398.8776,406.166,393.963,408.9672,403.7,407.4868" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="97" x="261" y="356.9541">IDE &#20869;&#19979;&#36733; / &#38598;&#25104;</text></g><!--link S32DS to DevPkg--><g id="link_S32DS_DevPkg"><path d="M224.2,313.0068 C278.29,303.3368 338.4735,292.5721 390.1935,283.3321 " fill="none" id="S32DS-to-DevPkg" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="396.1,282.2768,386.5368,279.922,391.1779,283.1562,387.9438,287.7973,396.1,282.2768" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="72" x="273.5" y="276.3141">&#24037;&#31243;&#21019;&#24314;&#21521;&#23548;</text></g><!--link Tresos to MCAL--><g id="link_Tresos_MCAL"><path d="M535.93,148.3468 C591.65,186.3568 675.2637,243.4052 735.4437,284.4652 " fill="none" id="Tresos-to-MCAL" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="740.4,287.8468,735.22,279.4702,736.2698,285.0288,730.7112,286.0786,740.4,287.8468" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="65" x="611.5" y="185.0541">&#37197;&#32622; + &#29983;&#25104;</text></g><!--link RTD to MCAL--><g id="link_RTD_MCAL"><path d="M562.11,405.3168 C608.79,391.2068 662.4664,374.9821 710.8564,360.3621 " fill="none" id="RTD-to-MCAL" style="stroke:#5A6B84;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><polygon fill="#5A6B84" points="716.6,358.6268,706.8278,357.4007,711.8137,360.0729,709.1415,365.0588,716.6,358.6268" style="stroke:#5A6B84;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="72" x="608" y="357.5741">&#21516;&#28304;&#19981;&#21516;&#23553;&#35013;</text></g><!--SRC=[PL9TRz9G6BxlhtZbIcCeKUz8GuAM2pED2-0TDtmSkuR3QTCUDeqnsTGkPO3f4gV9DgC9BiuRsRB58HJzCvosNF4NF6q1KPDUd9w-pyVxFBscaYfkrX28OchvK4t3PaflDd2IRg06IjOheihV1AfIZA1mv_OQ1EF-PFITTIp_xKTlUsVc7jwNSv22wTTpjdVAx_dvuRti0_0FNqy6BNR-abaN_iL8431wGe5gOAZA1eMQQg0gLJKY27gvMYyh218h0WjscppLnQhMWCcW7Op7CxULWES2G0Wk4mN7A92HgIe42hHPKxKIkSxlvCBCxJ2h6rp-06wnHAP7kvxj-EwxeB_FJGPdhuB-0JyKv3LWVPTP9pSIK3OXme8aLN0JPJ9_Q-MByfzDIoIFoZXPL1i8P4FTH8PP8a5lu1qFvxJJtXllani38kuGBqcAWH3vbphxkFYeaCt7uKNiVFjmVl71RzbyYUDjoDq5QY1JCs5gTVtnjp0hsucYuH8HNf8qW_F-vrz6cmXhUWCH2kjnx2NYVVZb3x_uduUJd-rbazx19NFiXO-mcLl0QsJs-uKGvrglArpg6S9Os-9IBuGLgQNBY227KPqQMaMbSzFiweHPLmkkOhoF9EbDGyUXRI6k8PdCHA6bmmw1xLhnVn3QZEfS6PlxIGEdza_Rp3vYeo5pzdctmfm_78loISzTm4s8qnD24R6cRH5nESASZZTq9eCkFx2pdQ1d_GO0]--></g></svg>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="500" viewBox="0 0 1080 500">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1080" height="500" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="540" y="34" text-anchor="middle" class="title" font-size="18">S32K 软件包生态：IDE / 驱动包 / MCAL 的三层关系</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle" font-size="12">NXP 提供 IDE、RTD 与 MCAL 插件包；EB tresos 为 Elektrobit 配置工具（非 nxp.com 下载），RTD 与 MCAL 同源双封装</text>
+
+  <!-- 3. 左+中主区：nxp.com 下载范围 -->
+  <rect x="24" y="72" width="706" height="346" rx="14" fill="#F7F9FC" stroke="#7A96BC" stroke-width="1.4"/>
+  <rect x="42" y="84" width="248" height="24" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.1"/>
+  <text x="166" y="100" text-anchor="middle" class="label-blue" font-size="12">S32K 软件生态（nxp.com 官方下载）</text>
+
+  <!-- 右侧区：第三方配置工具（非 nxp.com） -->
+  <rect x="780" y="72" width="276" height="346" rx="14" fill="#F7F9FC" stroke="#7B5FB5" stroke-width="1.4" stroke-dasharray="6,4"/>
+  <rect x="796" y="84" width="244" height="24" rx="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.1"/>
+  <text x="918" y="100" text-anchor="middle" class="label-purple" font-size="12">第三方配置工具（非 nxp.com）</text>
+
+  <!-- 节点 1：S32DS（IDE） -->
+  <g filter="url(#card-shadow)">
+    <rect x="44" y="132" width="248" height="170" rx="10" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="44" y="132" width="248" height="34" rx="10" fill="#EDF3FA"/>
+    <rect x="44" y="154" width="248" height="12" fill="#EDF3FA"/>
+    <text x="168" y="154" text-anchor="middle" class="label-blue" font-size="12.5">S32 Design Studio (S32DS)</text>
+    <text x="168" y="188" text-anchor="middle" class="body" font-size="11.5">NXP 免费 Eclipse IDE</text>
+    <text x="168" y="210" text-anchor="middle" class="body" font-size="11.5">集成 GCC 编译 / 调试 / 烧录</text>
+    <text x="168" y="232" text-anchor="middle" class="body" font-size="11.5">Pins 引脚复用与时钟图形配置</text>
+    <text x="168" y="254" text-anchor="middle" class="body" font-size="11.5">内置 SDK / RTD 导入与工程向导</text>
+    <text x="168" y="282" text-anchor="middle" class="muted" font-size="11">定位：开发环境入口</text>
+  </g>
+
+  <!-- 节点 2：Development Package（Yellow） -->
+  <g filter="url(#card-shadow)">
+    <rect x="424" y="118" width="282" height="72" rx="10" fill="#FFFFFF" stroke="#BF9000" stroke-width="1.5"/>
+    <rect x="424" y="118" width="282" height="28" rx="10" fill="#FFF2CC"/>
+    <rect x="424" y="136" width="282" height="10" fill="#FFF2CC"/>
+    <text x="565" y="137" text-anchor="middle" class="label-yellow" font-size="12.5">Development Package（S32K1）</text>
+    <text x="565" y="162" text-anchor="middle" class="body" font-size="11.5">板级示例 / 驱动整合包（含 EVB 例程）</text>
+    <text x="565" y="180" text-anchor="middle" class="muted" font-size="11">快速验证外设与评估板</text>
+  </g>
+
+  <!-- 节点 3：RTD 驱动包（Green） -->
+  <g filter="url(#card-shadow)">
+    <rect x="424" y="206" width="282" height="78" rx="10" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.5"/>
+    <rect x="424" y="206" width="282" height="28" rx="10" fill="#EAF4E4"/>
+    <rect x="424" y="224" width="282" height="10" fill="#EAF4E4"/>
+    <text x="565" y="225" text-anchor="middle" class="label-green" font-size="12.5">RTD 驱动包（Real-Time Drivers）</text>
+    <text x="565" y="250" text-anchor="middle" class="body" font-size="11.5">裸机 / SDK 风格 C 驱动库（源码可读性好）</text>
+    <text x="565" y="269" text-anchor="middle" class="muted" font-size="11">适合非 AUTOSAR 裸机或轻量 RTOS 项目</text>
+  </g>
+
+  <!-- 节点 4：AUTOSAR MCAL 包（Orange） -->
+  <g filter="url(#card-shadow)">
+    <rect x="424" y="324" width="282" height="78" rx="10" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.5"/>
+    <rect x="424" y="324" width="282" height="28" rx="10" fill="#FDF0E3"/>
+    <rect x="424" y="342" width="282" height="10" fill="#FDF0E3"/>
+    <text x="565" y="343" text-anchor="middle" class="label-orange" font-size="12.5">AUTOSAR MCAL 插件包</text>
+    <text x="565" y="368" text-anchor="middle" class="body" font-size="11.5">RTD 的 AUTOSAR 标准接口封装版本</text>
+    <text x="565" y="387" text-anchor="middle" class="muted" font-size="11">遵循 AUTOSAR SWS · 供上层 BSW 复用</text>
+  </g>
+
+  <!-- 节点 5：EB tresos（Purple） -->
+  <g filter="url(#card-shadow)">
+    <rect x="798" y="314" width="240" height="88" rx="10" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.5"/>
+    <rect x="798" y="314" width="240" height="28" rx="10" fill="#F0EBFA"/>
+    <rect x="798" y="332" width="240" height="10" fill="#F0EBFA"/>
+    <text x="918" y="333" text-anchor="middle" class="label-purple" font-size="12.5">EB tresos（Elektrobit）</text>
+    <text x="918" y="358" text-anchor="middle" class="body" font-size="11.5">商业 MCAL 配置与代码生成工具</text>
+    <text x="918" y="376" text-anchor="middle" class="body" font-size="11.5">导入 MCAL 插件 → 生成 C/H 配置</text>
+    <text x="918" y="393" text-anchor="middle" class="muted" font-size="10.5">需单独从 Elektrobit 渠道获取</text>
+  </g>
+
+  <!-- 节点 6：版本矩阵提醒卡片（右侧上方） -->
+  <g filter="url(#card-shadow)">
+    <rect x="798" y="132" width="240" height="142" rx="10" fill="#FFFFFF" stroke="#D9534F" stroke-width="1.3"/>
+    <rect x="798" y="132" width="240" height="28" rx="10" fill="#FCEAEA"/>
+    <rect x="798" y="150" width="240" height="10" fill="#FCEAEA"/>
+    <text x="918" y="151" text-anchor="middle" class="label-orange" font-size="12" fill="#A12F2B">新手第一大坑：版本兼容矩阵</text>
+    <text x="918" y="180" text-anchor="middle" class="body" font-size="11">1. 严禁随手各装最新版</text>
+    <text x="918" y="200" text-anchor="middle" class="body" font-size="11">2. 先读 MCAL Release Notes</text>
+    <text x="918" y="220" text-anchor="middle" class="body" font-size="11">3. 核对 S32DS / RTD / tresos</text>
+    <text x="918" y="240" text-anchor="middle" class="body" font-size="11">4. S32K1 与 S32K3 资料不混用</text>
+    <text x="918" y="262" text-anchor="middle" class="muted" font-size="10.5">对照官方 RM + Data Sheet + Errata</text>
+  </g>
+
+  <!-- 连线与标注（严格正交无交叉） -->
+  <!-- S32DS -> DevPkg -->
+  <line x1="292" y1="158" x2="420" y2="158" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+  <rect x="308" y="130" width="100" height="22" rx="11" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1"/>
+  <text x="358" y="145" text-anchor="middle" class="muted" font-size="11">工程创建向导</text>
+
+  <!-- S32DS -> RTD -->
+  <line x1="292" y1="246" x2="420" y2="246" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+  <rect x="302" y="218" width="112" height="22" rx="11" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1"/>
+  <text x="358" y="233" text-anchor="middle" class="muted" font-size="11">IDE 内下载/集成</text>
+
+  <!-- RTD <-> MCAL 同源双封装 -->
+  <line x1="565" y1="286" x2="565" y2="320" stroke="#5B9A4D" stroke-width="1.7" stroke-dasharray="4,3" marker-start="url(#arr-green)" marker-end="url(#arr-green)"/>
+  <rect x="578" y="292" width="114" height="22" rx="11" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1"/>
+  <text x="635" y="307" text-anchor="middle" class="label-green" font-size="11">同源双封装对照</text>
+
+  <!-- EB tresos -> MCAL -->
+  <line x1="798" y1="366" x2="710" y2="366" stroke="#7B5FB5" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+  <rect x="718" y="334" width="68" height="22" rx="11" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1"/>
+  <text x="752" y="349" text-anchor="middle" class="label-purple" font-size="11">配置生成</text>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="432" width="1032" height="50" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="453" text-anchor="middle" class="label-blue" font-size="12.5">选型与归档建议：裸机/轻量选 RTD（对照源码理解外设），AUTOSAR 项目选 MCAL + EB tresos</text>
+  <text x="540" y="472" text-anchor="middle" class="muted" font-size="11">升级前必 diff 两版 Release Notes 的 Known Issues；工程 README 固定记录「RM 版本 + RTD/MCAL 版本 + S32DS 版本」</text>
+</svg>

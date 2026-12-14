@@ -1,1 +1,145 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="439px" preserveAspectRatio="none" style="width:1075px;height:439px;background:#FFFFFF;" version="1.1" viewBox="0 0 1075 439" width="1075px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="440" x="310.5" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="404" x="328.5" y="42.0459">BswM &#35268;&#21017;&#24341;&#25806;&#65306;&#26465;&#20214; &#8594; &#36923;&#36753;&#34920;&#36798;&#24335; &#8594; &#21160;&#20316;&#21015;&#34920;</text><!--cluster ?????--><g id="cluster_&#27169;&#24335;&#20449;&#21495;&#28304;"><rect fill="#EDF3FA" height="282" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="180" x="7" y="77.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="90" x="18" y="106.8027">&#27169;&#24335;&#20449;&#21495;&#28304;</text></g><!--cluster BswM--><g id="cluster_BswM"><rect fill="#EDF3FA" height="154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="849" x="220" y="126.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="55" x="231" y="155.8027">BswM</text></g><!--entity SWC--><g id="elem_SWC"><rect fill="#EAF4E4" height="80.3154" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="142" x="26" y="135.5968"/><rect fill="#EAF4E4" height="10" style="stroke:#5B9A4D;stroke-width:1.6;" width="15" x="148" y="140.5968"/><rect fill="#EAF4E4" height="2" style="stroke:#5B9A4D;stroke-width:1.6;" width="4" x="146" y="142.5968"/><rect fill="#EAF4E4" height="2" style="stroke:#5B9A4D;stroke-width:1.6;" width="4" x="146" y="146.5968"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="73" x="49" y="177.3522">SWC &#32463; RTE</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="86" x="49" y="194.5099">(&#27169;&#24335;&#35831;&#27714;&#31471;&#21475;)</text></g><!--entity BSW--><g id="elem_BSW"><rect fill="#F0EBFA" height="97.4731" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="148" x="23" y="246.0168"/><rect fill="#F0EBFA" height="10" style="stroke:#7B5FB5;stroke-width:1.6;" width="15" x="151" y="251.0168"/><rect fill="#F0EBFA" height="2" style="stroke:#7B5FB5;stroke-width:1.6;" width="4" x="149" y="253.0168"/><rect fill="#F0EBFA" height="2" style="stroke:#7B5FB5;stroke-width:1.6;" width="4" x="149" y="257.0168"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="59" x="46" y="287.7722">BSW &#27169;&#22359;</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="92" x="46" y="304.9299">(CanSM/NvM/</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="87" x="46" y="322.0876">EcuM/ComM)</text></g><!--entity COND--><g id="elem_COND"><rect fill="#EDF3FA" height="80.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="152" x="236" y="184.5968"/><rect fill="#EDF3FA" height="10" style="stroke:#7A96BC;stroke-width:1.6;" width="15" x="368" y="189.5968"/><rect fill="#EDF3FA" height="2" style="stroke:#7A96BC;stroke-width:1.6;" width="4" x="366" y="191.5968"/><rect fill="#EDF3FA" height="2" style="stroke:#7A96BC;stroke-width:1.6;" width="4" x="366" y="195.5968"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="96" x="259" y="226.3522">ModeCondition</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="26" x="259" y="243.5099">&#26465;&#20214;</text></g><!--entity LEXP--><g id="elem_LEXP"><rect fill="#FFF2CC" height="80.3154" rx="7" ry="7" style="stroke:#BF9000;stroke-width:1.6;" width="164" x="484" y="184.5968"/><rect fill="#FFF2CC" height="10" style="stroke:#BF9000;stroke-width:1.6;" width="15" x="628" y="189.5968"/><rect fill="#FFF2CC" height="2" style="stroke:#BF9000;stroke-width:1.6;" width="4" x="626" y="191.5968"/><rect fill="#FFF2CC" height="2" style="stroke:#BF9000;stroke-width:1.6;" width="4" x="626" y="195.5968"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="108" x="507" y="226.3522">LogicalExpression</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="65" x="507" y="243.5099">&#36923;&#36753;&#34920;&#36798;&#24335;</text></g><!--entity RULE--><g id="elem_RULE"><rect fill="#FDF0E3" height="80.3154" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="82" x="723" y="184.5968"/><rect fill="#FDF0E3" height="10" style="stroke:#E07B39;stroke-width:1.6;" width="15" x="785" y="189.5968"/><rect fill="#FDF0E3" height="2" style="stroke:#E07B39;stroke-width:1.6;" width="4" x="783" y="191.5968"/><rect fill="#FDF0E3" height="2" style="stroke:#E07B39;stroke-width:1.6;" width="4" x="783" y="195.5968"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="26" x="746" y="226.3522">Rule</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="26" x="746" y="243.5099">&#35268;&#21017;</text></g><!--entity ACT--><g id="elem_ACT"><rect fill="#FCEAEA" height="80.3154" rx="7" ry="7" style="stroke:#D9534F;stroke-width:1.6;" width="117" x="936" y="184.5968"/><rect fill="#FCEAEA" height="10" style="stroke:#D9534F;stroke-width:1.6;" width="15" x="1033" y="189.5968"/><rect fill="#FCEAEA" height="2" style="stroke:#D9534F;stroke-width:1.6;" width="4" x="1031" y="191.5968"/><rect fill="#FCEAEA" height="2" style="stroke:#D9534F;stroke-width:1.6;" width="4" x="1031" y="195.5968"/><text fill="#A12F2B" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="61" x="959" y="226.3522">ActionList</text><text fill="#A12F2B" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="52" x="959" y="243.5099">&#21160;&#20316;&#21015;&#34920;</text></g><!--link SWC to COND--><g id="link_SWC_COND"><path d="M168.33,191.9368 C189.9,196.8968 207.873,201.0306 229.763,206.0706 " fill="none" id="SWC-to-COND" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="235.61,207.4168,227.737,201.4995,230.7375,206.295,225.942,209.2955,235.61,207.4168" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link BSW to COND--><g id="link_BSW_COND"><path d="M171.3,270.6668 C192.12,263.8268 209.1201,258.2405 230.0501,251.3605 " fill="none" id="BSW-to-COND" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="235.75,249.4868,225.951,248.4974,231,251.0482,228.4492,256.0973,235.75,249.4868" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link COND to LEXP--><g id="link_COND_LEXP"><path d="M388.27,224.7568 C418.29,224.7568 446.92,224.7568 477.53,224.7568 " fill="none" id="COND-to-LEXP" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="483.53,224.7568,474.53,220.7568,478.53,224.7568,474.53,228.7568,483.53,224.7568" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="50" x="411" y="197.4541">AND/OR</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="24" x="424" y="213.292">&#32452;&#21512;</text></g><!--link LEXP to RULE--><g id="link_LEXP_RULE"><path d="M648.42,224.7568 C673.98,224.7568 695.08,224.7568 716.51,224.7568 " fill="none" id="LEXP-to-RULE" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="722.51,224.7568,713.51,220.7568,717.51,224.7568,713.51,228.7568,722.51,224.7568" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="29" x="671" y="213.4541">&#30495;/&#20551;</text></g><!--link RULE to ACT--><g id="link_RULE_ACT"><path d="M805.33,224.7568 C841.46,224.7568 888.87,224.7568 929.57,224.7568 " fill="none" id="RULE-to-ACT" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="935.57,224.7568,926.57,220.7568,930.57,224.7568,926.57,228.7568,935.57,224.7568" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="50" x="845.5" y="197.4541">&#30495;&#8594;True</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="85" x="828" y="213.292">&#20551;&#8594;False(&#21487;&#36873;)</text></g><rect fill="none" height="43.1577" id="_legend" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="520" x="270.5" y="376.7568"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="494" x="283.5" y="403.5122">&#21160;&#20316;&#31034;&#20363;&#65306;&#24320;/&#20851; CanSM&#12289;&#36215;&#20572;&#35843;&#24230;&#34920;&#12289;EcuM &#27169;&#24335;&#35831;&#27714;&#12289;&#21521; SWC &#21457;&#27169;&#24335;&#20999;&#25442;&#36890;&#30693;&#8230;</text><!--SRC=[NL9TQnD157tVNp7sgNr8LlH5IWYas_YKJIM9L71zs6J7xPB9pB8VLX5XezL6HPCeKYmf9NxKW0zHH0D9ZF-bPdOtJ_u5PsPB3S8-x3rppjnppvqB5guXtu0WdPRFFuyGvCgstq0fRmSsOAfUJLkiaX2yxG6F0CSoTpnWM0wiUHR1abktiAqxUWDWOa0Nsk3onINGqN6TWvUkI9xb8GWst5qLn9_sQEijdRu9Nx_yCpqCZ_hpoGzm-kGLM0IJUDQD-uDuDgFJji3eiy7yPu-s3XWisNgjhfiGh8I3FYFCV_LfUnIEEolWlWJ0pVAs0g996vGgUGsl9fnuE0g_Fem-3sdx_TejeBk0ip8Pqu4GPxDSjb7U1fnyTC1KYexBgboyeyeQpjTyLLP8Gqs4d9V9sBvZ8yYK3_xPuNETUL1P40h1XiK3qd0odP0hMyLDfgyY7oPz2yIqQZhAtxKTwBg2_by2GbV8txZ6TFSWGcGtKPPy13MS12aufUk5FECGbhXvTdjEhAXWkPw6bqCK_9nIONG76c8EdaWgbHKE9JxbUI4yyqgOM0UvugQyLT9mDDcZdPOaK7ui-g-3g7Siq-Q-94gEypu2PgkiE3uppOxP_rKTkN2LjeUBuEaQUrucn0Qe4iyZ3UOziHjz6CzdpzaBeTD0fe-_0R6Qtq4p_ZwYpLxyvH4Tdx216C8N1PRtpJ3QwOfLqtOtEQ6j_V35kqLm61r_F0rE9DOoQVmN]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="460" viewBox="0 0 1080 460">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 11px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1080" height="460" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="540" y="34" text-anchor="middle" class="title" font-size="18">BswM 规则引擎：条件 → 逻辑表达式 → 动作列表</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle" font-size="12">BswM 自身不保存状态机，仅按周期或事件对各源模式快照做布尔仲裁并派发动作</text>
+
+  <!-- 3. 左侧容器：模式信号源 -->
+  <rect x="24" y="74" width="234" height="306" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="86" width="120" height="24" rx="12" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.2"/>
+  <text x="100" y="102" text-anchor="middle" class="label-blue" font-size="12">模式信号源</text>
+
+  <!-- SWC 经 RTE -->
+  <g filter="url(#card-shadow)">
+    <rect x="38" y="124" width="206" height="106" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+    <rect x="39" y="125" width="204" height="28" rx="9" fill="#DCECD4"/>
+    <text x="141" y="143" text-anchor="middle" class="label-green" font-size="12.5">SWC 经 RTE（请求）</text>
+    <text x="141" y="168" text-anchor="middle" class="body" font-size="11">模式请求端口（意图）</text>
+    <text x="141" y="187" text-anchor="middle" class="mono" font-size="10.5">BswM_RequestMode</text>
+    <text x="141" y="206" text-anchor="middle" class="muted" font-size="10.5">例：SWC 请求休眠/切换模式</text>
+  </g>
+
+  <!-- BSW 模块 -->
+  <g filter="url(#card-shadow)">
+    <rect x="38" y="250" width="206" height="114" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+    <rect x="39" y="251" width="204" height="28" rx="9" fill="#E4DCF5"/>
+    <text x="141" y="269" text-anchor="middle" class="label-purple" font-size="12.5">BSW 模块（指示）</text>
+    <text x="141" y="294" text-anchor="middle" class="body" font-size="11">CanSM / NvM / EcuM / ComM</text>
+    <text x="141" y="313" text-anchor="middle" class="mono" font-size="10.5">BswM_*_CurrentState</text>
+    <text x="141" y="332" text-anchor="middle" class="muted" font-size="10.5">推入既成事实至 ModeRequestPort</text>
+    <text x="141" y="350" text-anchor="middle" class="muted" font-size="10.5">（或内部模式量规则链）</text>
+  </g>
+
+  <!-- 4. 右侧容器：BswM 规则引擎 -->
+  <rect x="304" y="74" width="752" height="306" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="320" y="86" width="186" height="24" rx="12" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="413" y="102" text-anchor="middle" class="label-blue" font-size="12">BswM（无状态纯规则引擎）</text>
+
+  <!-- 阶段 1: ModeCondition -->
+  <g filter="url(#card-shadow)">
+    <rect x="322" y="132" width="154" height="224" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="323" y="133" width="152" height="30" rx="9" fill="#DCE7F5"/>
+    <text x="399" y="152" text-anchor="middle" class="label-blue" font-size="12">ModeCondition</text>
+    <text x="399" y="180" text-anchor="middle" class="body" font-size="11">缓存于 ModeRequestPort</text>
+    <text x="399" y="200" text-anchor="middle" class="body" font-size="11">单条原子条件判定</text>
+    <rect x="334" y="216" width="130" height="44" rx="6" fill="#FFFFFF" stroke="#9DB4D1" stroke-width="1.1"/>
+    <text x="399" y="234" text-anchor="middle" class="mono" font-size="10.5">源 == 期望值</text>
+    <text x="399" y="251" text-anchor="middle" class="muted" font-size="10">输出 TRUE / FALSE</text>
+    <text x="399" y="290" text-anchor="middle" class="muted" font-size="10.5">需配可靠上电初值</text>
+    <text x="399" y="310" text-anchor="middle" class="mono" font-size="10">BswMModeInitValue</text>
+  </g>
+
+  <!-- 阶段 2: LogicalExpression -->
+  <g filter="url(#card-shadow)">
+    <rect x="526" y="156" width="148" height="176" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+    <rect x="527" y="157" width="146" height="30" rx="9" fill="#FBE6A2"/>
+    <text x="600" y="176" text-anchor="middle" class="label-yellow" font-size="12">LogicalExpression</text>
+    <text x="600" y="208" text-anchor="middle" class="body" font-size="11">多条条件布尔组合</text>
+    <rect x="540" y="224" width="120" height="34" rx="6" fill="#FFFFFF" stroke="#D8B74B" stroke-width="1.1"/>
+    <text x="600" y="245" text-anchor="middle" class="mono" font-size="11">AND / OR / NOT</text>
+    <text x="600" y="284" text-anchor="middle" class="muted" font-size="10.5">建议 2～4 条件组合</text>
+    <text x="600" y="302" text-anchor="middle" class="muted" font-size="10.5">避免深层嵌套难评审</text>
+  </g>
+
+  <!-- 阶段 3: Rule -->
+  <g filter="url(#card-shadow)">
+    <rect x="724" y="156" width="132" height="176" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+    <rect x="725" y="157" width="130" height="30" rx="9" fill="#FAE0C8"/>
+    <text x="790" y="176" text-anchor="middle" class="label-orange" font-size="12">BswMRule</text>
+    <text x="790" y="208" text-anchor="middle" class="body" font-size="11">绑定表达式与触发策略</text>
+    <rect x="736" y="224" width="108" height="44" rx="6" fill="#FFFFFF" stroke="#E5A272" stroke-width="1.1"/>
+    <text x="790" y="242" text-anchor="middle" class="mono" font-size="10.5">DEFERRED</text>
+    <text x="790" y="259" text-anchor="middle" class="mono" font-size="10.5">IMMEDIATE</text>
+    <text x="790" y="294" text-anchor="middle" class="muted" font-size="10.5">按 CONDITION /</text>
+    <text x="790" y="311" text-anchor="middle" class="muted" font-size="10.5">TRIGGERED 判定</text>
+  </g>
+
+  <!-- 阶段 4: ActionList -->
+  <g filter="url(#card-shadow)">
+    <rect x="906" y="140" width="134" height="208" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.5"/>
+    <rect x="907" y="141" width="132" height="30" rx="9" fill="#F8D7D7"/>
+    <text x="973" y="160" text-anchor="middle" class="label-red" font-size="12">ActionList</text>
+    <rect x="916" y="182" width="114" height="58" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.1"/>
+    <text x="973" y="202" text-anchor="middle" class="label-green" font-size="11">True 动作列表</text>
+    <text x="973" y="222" text-anchor="middle" class="body" font-size="10.5">按列表顺序逐条派发</text>
+    <rect x="916" y="252" width="114" height="58" rx="6" fill="#FFFFFF" stroke="#E29A97" stroke-width="1.1"/>
+    <text x="973" y="272" text-anchor="middle" class="label-red" font-size="11">False 列表（可选）</text>
+    <text x="973" y="292" text-anchor="middle" class="muted" font-size="10.5">用于退出恢复切回</text>
+    <text x="973" y="334" text-anchor="middle" class="muted" font-size="10">纯发令 · 不夹业务</text>
+  </g>
+
+  <!-- 5. 正交无交叉连线 -->
+  <line x1="244" y1="177" x2="316" y2="177" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <line x1="244" y1="307" x2="316" y2="307" stroke="#7B5FB5" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+
+  <line x1="476" y1="244" x2="520" y2="244" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text x="498" y="222" text-anchor="middle" class="muted" font-size="10.5">AND</text>
+  <text x="498" y="236" text-anchor="middle" class="muted" font-size="10.5">/ OR</text>
+
+  <line x1="674" y1="244" x2="718" y2="244" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text x="696" y="234" text-anchor="middle" class="muted" font-size="10.5">真/假</text>
+
+  <line x1="856" y1="211" x2="900" y2="211" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <text x="878" y="201" text-anchor="middle" class="label-green" font-size="10.5">True</text>
+
+  <line x1="856" y1="281" x2="900" y2="281" stroke="#5A6B84" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arr-slate)"/>
+  <text x="878" y="271" text-anchor="middle" class="muted" font-size="10.5">False</text>
+
+  <!-- 6. 底部工程总结栏 -->
+  <rect x="24" y="394" width="1032" height="50" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="414" text-anchor="middle" class="label-blue" font-size="12">工程定位：机制（EcuM）有状态，策略（BswM）无状态；所有动作均为对外模块调用</text>
+  <text x="540" y="433" text-anchor="middle" class="muted" font-size="11">动作示例：开/关 CanSM 通信、起停 SchM 调度表、调用 EcuM 下电/睡眠请求、向 SWC 发 RTE 模式切换通知</text>
+</svg>

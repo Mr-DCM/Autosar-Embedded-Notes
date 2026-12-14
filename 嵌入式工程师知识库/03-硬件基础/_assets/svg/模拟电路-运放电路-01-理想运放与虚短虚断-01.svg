@@ -107,7 +107,7 @@
 
   <!-- Non-Inverting Derivation Box -->
   <rect x="378" y="362" width="318" height="56" rx="8" ry="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
-  <text x="537" y="382" text-anchor="middle" class="label-green" style="font-size:11.5px;">(Vout − Vin)/Rf = Vin/Rg  ⇒  Vout = Vin·(1 + Rf/Rg)</text>
+  <text x="537" y="382" text-anchor="middle" class="label-green" font-size="10.5" style="font-size:10.5px;">(Vout−Vin)/Rf = Vin/Rg ⇒ Vout = Vin(1 + Rf/Rg)</text>
   <text x="537" y="402" text-anchor="middle" class="small">同相输出 · 输入阻抗极高 · Rf=0/Rg=∞ 即为电压跟随器</text>
 
   <!-- ==================== PANEL 3: INVERTING AMPLIFIER ==================== -->
@@ -158,7 +158,7 @@
 
   <!-- Inverting Derivation Box -->
   <rect x="746" y="362" width="314" height="56" rx="8" ry="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.2"/>
-  <text x="903" y="382" text-anchor="middle" class="label-orange" style="font-size:11.5px;">Vin/Rg + Vout/Rf = 0  ⇒  Vout = −Vin·(Rf/Rg)</text>
+  <text x="903" y="382" text-anchor="middle" class="label-orange" font-size="11" style="font-size:11px;">Vin/Rg + Vout/Rf = 0 ⇒ Vout = −Vin·(Rf/Rg)</text>
   <text x="903" y="402" text-anchor="middle" class="small">输出反相 · 输入阻抗 ≈ Rg · 易做多路加法/衰减</text>
 
   <!-- ==================== BOTTOM RULE BAR ==================== -->

@@ -1,1 +1,130 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="1066px" preserveAspectRatio="none" style="width:645px;height:1066px;background:#FFFFFF;" version="1.1" viewBox="0 0 645 1066" width="645px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="365" x="138.5" y="15"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="329" x="156.5" y="52.0459">TriCore &#24120;&#29992;&#25351;&#20196;&#20998;&#31867;&#22320;&#22270;&#65288;TC1.6.2P&#65289;</text><rect fill="#1F3A5F" height="33.1577" rx="6" ry="6" style="stroke:#1F3A5F;stroke-width:1.5;" width="109" x="10" y="551.1763"/><text fill="#FFFFFF" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="93" x="18" y="572.9316">TriCore &#25351;&#20196;&#38598;</text><rect fill="#FDF0E3" height="33.1577" rx="6" ry="6" style="stroke:#E07B39;stroke-width:1.5;" width="68" x="169" y="117.3357"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="52" x="177" y="139.0911">&#25968;&#25454;&#20256;&#36865;</text><rect fill="#EAF4E4" height="33.1577" rx="6" ry="6" style="stroke:#5B9A4D;stroke-width:1.5;" width="174" x="287" y="90.7568"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="158" x="295" y="112.5122">mov / movh / mov.a / lea</text><path d="M237,133.9146 L247,133.9146 C262,133.9146 262,107.3357 277,107.3357 L287,107.3357 " fill="none" style="stroke:#E07B39;stroke-width:1.6;"/><rect fill="#EAF4E4" height="33.1577" rx="6" ry="6" style="stroke:#5B9A4D;stroke-width:1.5;" width="182" x="287" y="143.9146"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="166" x="295" y="165.6699">ld / st&#65288;&#23485;&#24230;&#21518;&#32512; + .a/.da&#65289;</text><path d="M237,133.9146 L247,133.9146 C262,133.9146 262,160.4934 277,160.4934 L287,160.4934 " fill="none" style="stroke:#E07B39;stroke-width:1.6;"/><path d="M119,567.7551 L129,567.7551 C144,567.7551 144,133.9146 159,133.9146 L169,133.9146 " fill="none" style="stroke:#1F3A5F;stroke-width:1.6;"/><rect fill="#FDF0E3" height="33.1577" rx="6" ry="6" style="stroke:#E07B39;stroke-width:1.5;" width="42" x="169" y="223.6511"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="26" x="177" y="245.4065">&#31639;&#26415;</text><rect fill="#EAF4E4" height="33.1577" rx="6" ry="6" style="stroke:#5B9A4D;stroke-width:1.5;" width="162" x="261" y="197.0723"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="146" x="269" y="218.8276">add / sub / addi / add.a</text><path d="M211,240.23 L221,240.23 C236,240.23 236,213.6511 251,213.6511 L261,213.6511 " fill="none" style="stroke:#E07B39;stroke-width:1.6;"/><rect fill="#EAF4E4" height="33.1577" rx="6" ry="6" style="stroke:#5B9A4D;stroke-width:1.5;" width="261" x="261" y="250.23"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="245" x="269" y="271.9854">addx / subx + addc / subc&#65288;64&#20301;&#36827;&#20301;&#65289;</text><path d="M211,240.23 L221,240.23 C236,240.23 236,266.8088 251,266.8088 L261,266.8088 " fill="none" style="stroke:#E07B39;stroke-width:1.6;"/><path d="M119,567.7551 L129,567.7551 C144,567.7551 144,240.23 159,240.23 L169,240.23 " fill="none" style="stroke:#1F3A5F;stroke-width:1.6;"/><rect fill="#FDF0E3" height="33.1577" rx="6" ry="6" style="stroke:#E07B39;stroke-width:1.5;" width="94" x="169" y="329.9666"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="78" x="177" y="351.7219">&#36923;&#36753;&#19982;&#20301;&#25805;&#20316;</text><rect fill="#EAF4E4" height="33.1577" rx="6" ry="6" style="stroke:#5B9A4D;stroke-width:1.5;" width="145" x="313" y="303.3877"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="129" x="321" y="325.1431">and / or / xor / nand</text><path d="M263,346.5454 L273,346.5454 C288,346.5454 288,319.9666 303,319.9666 L313,319.9666 " fill="none" style="stroke:#E07B39;stroke-width:1.6;"/><rect fill="#EAF4E4" height="33.1577" rx="6" ry="6" style="stroke:#5B9A4D;stroke-width:1.5;" width="201" x="313" y="356.5454"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="185" x="321" y="378.3008">and.t / or.t / st.t / insert / extr</text><path d="M263,346.5454 L273,346.5454 C288,346.5454 288,373.1243 303,373.1243 L313,373.1243 " fill="none" style="stroke:#E07B39;stroke-width:1.6;"/><path d="M119,567.7551 L129,567.7551 C144,567.7551 144,346.5454 159,346.5454 L169,346.5454 " fill="none" style="stroke:#1F3A5F;stroke-width:1.6;"/><rect fill="#FDF0E3" height="33.1577" rx="6" ry="6" style="stroke:#E07B39;stroke-width:1.5;" width="42" x="169" y="418.282"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="26" x="177" y="440.0374">&#31227;&#20301;</text><rect fill="#EAF4E4" height="50.3154" rx="6" ry="6" style="stroke:#5B9A4D;stroke-width:1.5;" width="165" x="261" y="409.7031"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="149" x="269" y="431.4585">sh&#65288;&#36923;&#36753;&#65289;/ sha&#65288;&#31639;&#26415;&#65289;</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="117" x="269" y="448.6162">&#27491;&#25968;&#24038;&#31227;&#65292;&#36127;&#25968;&#21491;&#31227;</text><path d="M211,434.8608 L221,434.8608 C236,434.8608 236,434.8608 251,434.8608 L261,434.8608 " fill="none" style="stroke:#E07B39;stroke-width:1.6;"/><path d="M119,567.7551 L129,567.7551 C144,567.7551 144,434.8608 159,434.8608 L169,434.8608 " fill="none" style="stroke:#1F3A5F;stroke-width:1.6;"/><rect fill="#FDF0E3" height="33.1577" rx="6" ry="6" style="stroke:#E07B39;stroke-width:1.5;" width="81" x="169" y="533.1763"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="65" x="177" y="554.9316">&#27604;&#36739;&#19982;&#36339;&#36716;</text><rect fill="#EAF4E4" height="33.1577" rx="6" ry="6" style="stroke:#5B9A4D;stroke-width:1.5;" width="319" x="300" y="480.0186"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="303" x="308" y="501.7739">jeq / jne / jge / jlt / jge.u / jlt.u&#65288;&#20004;&#25805;&#20316;&#25968;&#30452;&#25509;&#36339;&#65289;</text><path d="M250,549.7551 L260,549.7551 C275,549.7551 275,496.5974 290,496.5974 L300,496.5974 " fill="none" style="stroke:#E07B39;stroke-width:1.6;"/><rect fill="#EAF4E4" height="33.1577" rx="6" ry="6" style="stroke:#5B9A4D;stroke-width:1.5;" width="190" x="300" y="533.1763"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="174" x="308" y="554.9316">eq / lt / lt.u&#65288;&#32467;&#26524;&#33853;&#23492;&#23384;&#22120;&#65289;</text><path d="M250,549.7551 L260,549.7551 C275,549.7551 275,549.7551 290,549.7551 L300,549.7551 " fill="none" style="stroke:#E07B39;stroke-width:1.6;"/><rect fill="#EAF4E4" height="33.1577" rx="6" ry="6" style="stroke:#5B9A4D;stroke-width:1.5;" width="134" x="300" y="586.334"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="118" x="308" y="608.0894">jz / jnz&#65288;&#30452;&#25509;&#27979;&#38646;&#65289;</text><path d="M250,549.7551 L260,549.7551 C275,549.7551 275,602.9128 290,602.9128 L300,602.9128 " fill="none" style="stroke:#E07B39;stroke-width:1.6;"/><path d="M119,567.7551 L129,567.7551 C144,567.7551 144,549.7551 159,549.7551 L169,549.7551 " fill="none" style="stroke:#1F3A5F;stroke-width:1.6;"/><rect fill="#FDF0E3" height="33.1577" rx="6" ry="6" style="stroke:#E07B39;stroke-width:1.5;" width="81" x="169" y="666.0706"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="65" x="177" y="687.8259">&#35843;&#29992;&#19982;&#36820;&#22238;</text><rect fill="#EAF4E4" height="33.1577" rx="6" ry="6" style="stroke:#5B9A4D;stroke-width:1.5;" width="214" x="300" y="639.4917"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="198" x="308" y="661.2471">call / calla / calli / ret&#65288;&#36208; CSA&#65289;</text><path d="M250,682.6494 L260,682.6494 C275,682.6494 275,656.0706 290,656.0706 L300,656.0706 " fill="none" style="stroke:#E07B39;stroke-width:1.6;"/><rect fill="#EAF4E4" height="33.1577" rx="6" ry="6" style="stroke:#5B9A4D;stroke-width:1.5;" width="213" x="300" y="692.6494"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="197" x="308" y="714.4048">jl disp24&#65288;&#36820;&#22238;&#22320;&#22336;&#22266;&#23450;&#20837; A11&#65289;</text><path d="M250,682.6494 L260,682.6494 C275,682.6494 275,709.2283 290,709.2283 L300,709.2283 " fill="none" style="stroke:#E07B39;stroke-width:1.6;"/><path d="M119,567.7551 L129,567.7551 C144,567.7551 144,682.6494 159,682.6494 L169,682.6494 " fill="none" style="stroke:#1F3A5F;stroke-width:1.6;"/><rect fill="#FDF0E3" height="33.1577" rx="6" ry="6" style="stroke:#E07B39;stroke-width:1.5;" width="113" x="169" y="772.386"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="97" x="177" y="794.1414">&#31995;&#32479;&#35843;&#29992;&#19982; trap</text><rect fill="#EAF4E4" height="33.1577" rx="6" ry="6" style="stroke:#5B9A4D;stroke-width:1.5;" width="260" x="332" y="745.8071"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="244" x="340" y="767.5625">syscall #const9&#65288;Class 6&#65292;TIN &#20837; D15&#65289;</text><path d="M282,788.9648 L292,788.9648 C307,788.9648 307,762.386 322,762.386 L332,762.386 " fill="none" style="stroke:#E07B39;stroke-width:1.6;"/><rect fill="#EAF4E4" height="33.1577" rx="6" ry="6" style="stroke:#5B9A4D;stroke-width:1.5;" width="86" x="332" y="798.9648"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="70" x="340" y="820.7202">debug / rfe</text><path d="M282,788.9648 L292,788.9648 C307,788.9648 307,815.5437 322,815.5437 L332,815.5437 " fill="none" style="stroke:#E07B39;stroke-width:1.6;"/><path d="M119,567.7551 L129,567.7551 C144,567.7551 144,788.9648 159,788.9648 L169,788.9648 " fill="none" style="stroke:#1F3A5F;stroke-width:1.6;"/><rect fill="#FDF0E3" height="33.1577" rx="6" ry="6" style="stroke:#E07B39;stroke-width:1.5;" width="81" x="169" y="878.7014"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="65" x="177" y="900.4568">&#21407;&#23376;&#35835;&#25913;&#20889;</text><rect fill="#EAF4E4" height="33.1577" rx="6" ry="6" style="stroke:#5B9A4D;stroke-width:1.5;" width="172" x="300" y="852.1226"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="156" x="308" y="873.8779">swap.w [a], d&#65288;&#21333;&#23383;&#20132;&#25442;&#65289;</text><path d="M250,895.2803 L260,895.2803 C275,895.2803 275,868.7014 290,868.7014 L300,868.7014 " fill="none" style="stroke:#E07B39;stroke-width:1.6;"/><rect fill="#EAF4E4" height="33.1577" rx="6" ry="6" style="stroke:#5B9A4D;stroke-width:1.5;" width="333" x="300" y="905.2803"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="317" x="308" y="927.0356">swapmsk.w / ldmst / cmpswap.w [a], e&#65288;&#29992; E[a] &#23545;&#65289;</text><path d="M250,895.2803 L260,895.2803 C275,895.2803 275,921.8591 290,921.8591 L300,921.8591 " fill="none" style="stroke:#E07B39;stroke-width:1.6;"/><path d="M119,567.7551 L129,567.7551 C144,567.7551 144,895.2803 159,895.2803 L169,895.2803 " fill="none" style="stroke:#1F3A5F;stroke-width:1.6;"/><rect fill="#FDF0E3" height="33.1577" rx="6" ry="6" style="stroke:#E07B39;stroke-width:1.5;" width="107" x="169" y="985.0168"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="91" x="177" y="1006.7722">&#21516;&#27493;&#19982;&#20013;&#26029;&#25511;&#21046;</text><rect fill="#EAF4E4" height="33.1577" rx="6" ry="6" style="stroke:#5B9A4D;stroke-width:1.5;" width="180" x="326" y="958.438"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="164" x="334" y="980.1934">dsync / isync&#65288;&#26080; msync&#65289;</text><path d="M276,1001.5957 L286,1001.5957 C301,1001.5957 301,975.0168 316,975.0168 L326,975.0168 " fill="none" style="stroke:#E07B39;stroke-width:1.6;"/><rect fill="#EAF4E4" height="33.1577" rx="6" ry="6" style="stroke:#5B9A4D;stroke-width:1.5;" width="224" x="326" y="1011.5957"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="208" x="334" y="1033.3511">enable / disable&#65288;&#25913; ICR.IE&#65289;/ nop</text><path d="M276,1001.5957 L286,1001.5957 C301,1001.5957 301,1028.1746 316,1028.1746 L326,1028.1746 " fill="none" style="stroke:#E07B39;stroke-width:1.6;"/><path d="M119,567.7551 L129,567.7551 C144,567.7551 144,1001.5957 159,1001.5957 L169,1001.5957 " fill="none" style="stroke:#1F3A5F;stroke-width:1.6;"/><!--SRC=[xLXRJzn657xthvWcBq3BiXVliekYAdjpamWY54Yagkt3h3qi3bwFOyzoYv2eqgPK3PGgf6aAJQ8sjuTogN8foKBoP_2oFEKlz8pjtUukDg5HcaeL4V5upipvldFpsR5FMWoRhAJgIWaRmWUgBcjbXQ1GgAVnnoZLh1wZNDAwsIWfaUwnGaY5cS1KfX4qRAfPQX9aRsxkBZsgNljcftBFdhkw-qV5Njcmbr- -tfeRpaP2YL1qyFNMjuBGrT1mz-ujNnMwkb3rnaPrVcrdw-xUx9Smxq8bEevw-7NK7K8OHerWPr5JO68nmBRNjkqN3-p5XTsjMVGX2k6Ua88v4UpQNRjPNLbt5B3YQ9GBS8LxrHr2kBuuwQvE0WJCP7Sc0tv2tDcUhxrQXgk7kZTRgRtyOMTp0KJLw_CxsoikYCuPg0cNIUUgWwI-4cBEcZDOp1bKtI8clo6Jp7IiVLW1H4V36WLcbmT8GMKKN9fptG71vtfrzJS8cFtd0r1wlNMjzkGEdtx_6APECDUNQY-lW8crFn_NjdztC2-IIq1sKIVyMdIk6dFlGsLt5Ye3oyxcFTShGDnTVb9Tk0yWhkjToC5mrBpTkvNhrTihjSLjU_qhU_Kd-zQZ-jQBqmxTDD_am5IVVhUt_CmBOctZ2bGBj_3Lahrysz6GiQQ13X-mD_8ycOJdkVPq0sM7qWrq3IcgPKH5lkH0y6hxPTPUVc6l_Mn_VH-b8v5w6Jokx5RkD1WHCw7KdJ1FMGxdSPdg5ai1L5R3beKI4DBXqsSHXyb5udLEXHJAHMxG2E6mzi8TUtMnjbwfBZsthzvo4IUm4Pf0d-4lFa8Ahyxv6_RgpPqNzwhplzPX-9wIDGRR88fAoUBHb4j6iohXGLjwXF8mG_RwSyyHU_5QTVK-hxpDrUgFgzM5X_RSCzSqQqhdHQlo4PIhD- -Yadll9Kx71Oqd7QB6x_YUfUVeTFPSw7JUgJ6T6i990dt0wmN2oPRMO8sfke5DN485B8yLJLhMbIpLeDAFIyw_fXqA6S5bZKbKPsTnYQ1Z0wfiKekECFGfFaNKO_vxXzHfWYAnfaMeUuLEg7eHZM3D8aqhcgeJDcKGP51jYa-QrXpRP6hgn4GHiMd1u4y-W2MRP3fLY4KCr1jlHi3w61V64yAe2ktGOiGabFC9mWcBJMdaOy6abA7B0aAPW7WWT400tCMwn-xCKu_bn7mY0R9-SCkJnTE9J5BqPCEZgZoc4oXKQAiW6sf4AIpCU5tvSYjcH8gbur8BQx8-u-wW0jKK40nw4Ofm96oQTC91EgmbVbxypHW5J0E2XOia872zKahAjlAbqvbaDkl39xRoYUbukZVgvzCvbw5U3ZE2IMI6zQ8NfRPbVyTQuYBJaa5reWUaFv-JObAwrOlUT2gHoRPQ79N4J29_E0jc19soTn6rU42MzjdGuh55BfM9BfESYely-U1sm9F2L5ari1U7WoBX7ml_QBJP4csej-Ta1luNw6GGUICi_e7nBnx_CkDCcZf2-9f7rmIP4jEnJD9NEUefA-euj14pq5H9YcRtcPgHKk5mkDtKP3eHQPAsL3gdui36Ful96nBIG3r5y05El6MoVPo0UcEOjHIR8_WtoqmyiCoSNy8W-aPlRQ5lIBa-_Ao-jJRqOPb1_R2fve3KPVzDJ5hQGxt4SOa6k_cM9HwK4AVvC9Ngx-dfFrm1k3kfSOYDCu9ti6fEAZ-BlFzU6cz9QDBpeqyX1Xlj27U-PU6s6DGu4GKqBOyi4aWcvQHmFjPEbW_tPcAfTh9CB2v6ycyaYmQIvTEIc1VRoUAPL5hCjPF5f8GKYtifdIXOH-ayL3h3-OoFzvcub8ctayKpiNmg4VnR4IfePV9EJcA0LJG9qGF0wbNXLnFxAmB0ABn611vrwmNjLyxxYndGZB9fQ45ezNZwHND_B05jYcYQTxWFxjL-dNf_dmOqaoW1KDbyEjzcM2uLZubIArGw4fMY6O0wqUEzNXrzN3hwk7JqSUb_-t5fK8FtnlC3_MYSc1O_ny7BKZWgXc8TagaYYHHG9872iJunt1UEGsw64L_k53e-6UmVZoABbasPS3vcgeKoFmbs2cVmE4RdoZfJIwGFyLd7y40d6ihNXIYlZwicrKlmxYwSkJ3WRaAdA1ioA7Cs9yJkZChG4371C7HXGCYvtwT0LQRy5xKFdH-MkfD2F_JsCYu2qVIea8MMnyofFfGz-nS0]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="580" viewBox="0 0 1100 580">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .label-slate { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 13px; font-weight: 700; fill: #1F3A5F; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 11px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1100" height="580" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="550" y="34" text-anchor="middle" font-size="18" class="title">TriCore 常用指令分类地图（TC1.6.2P · 9 大类速查）</text>
+  <text x="550" y="54" text-anchor="middle" font-size="12" class="subtitle">Load/Store 架构 · 先看后缀（.b/.h/.w/.d/.a/.da）定步长与目标类型 · 无 cmp 与 PSW.CC 条件码</text>
+
+  <!-- 3. 主视觉区：三列分域布局（y=72..496） -->
+  <!-- 左列容器：数据与运算 -->
+  <rect x="24" y="72" width="336" height="422" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="34" y="82" width="316" height="28" rx="8" fill="#E6EEF8"/>
+  <text x="192" y="101" text-anchor="middle" font-size="13" class="label-slate">一、数据传送、算术与位操作</text>
+
+  <!-- 1. 数据传送 -->
+  <rect x="40" y="122" width="304" height="112" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="46" y="128" width="292" height="24" rx="6" fill="#DCE8F6"/>
+  <text x="192" y="145" text-anchor="middle" font-size="12.5" class="label-blue">1. 数据传送（Load / Store）</text>
+  <text x="54" y="170" font-size="11" class="mono">mov / movh / mov.a / lea</text>
+  <text x="54" y="189" font-size="11.5" class="body">• movh.a + lea 两步构造 32 位地址</text>
+  <text x="54" y="208" font-size="11" class="mono">ld / st (.b/.h/.w/.d + .a/.da)</text>
+  <text x="54" y="225" font-size="10.5" class="muted">后缀决定后增量 [a4+] 步长（1/2/4/8B）</text>
+
+  <!-- 2. 算术 -->
+  <rect x="40" y="246" width="304" height="112" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="46" y="252" width="292" height="24" rx="6" fill="#DCE8F6"/>
+  <text x="192" y="269" text-anchor="middle" font-size="12.5" class="label-blue">2. 算术运算</text>
+  <text x="54" y="294" font-size="11" class="mono">add / sub / addi / add.a</text>
+  <text x="54" y="313" font-size="11.5" class="body">• 普通 add/sub 不更新进位标志 PSW.C</text>
+  <text x="54" y="332" font-size="11" class="mono">addx / subx + addc / subc</text>
+  <text x="54" y="349" font-size="10.5" class="muted">低字 addx 置 PSW.C，高字 addc 做 64 位进位</text>
+
+  <!-- 3. 逻辑与位操作 -->
+  <rect x="40" y="370" width="304" height="112" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="46" y="376" width="292" height="24" rx="6" fill="#E3DAF6"/>
+  <text x="192" y="393" text-anchor="middle" font-size="12.5" class="label-purple">3. 逻辑与位操作</text>
+  <text x="54" y="418" font-size="11" class="mono">and / or / xor / nand</text>
+  <text x="54" y="437" font-size="11" class="mono">and.t / or.t / st.t / insert / extr</text>
+  <text x="54" y="456" font-size="11.5" class="body">• 单比特位运算（abs18 窗口用 st.t）</text>
+  <text x="54" y="473" font-size="10.5" class="muted">insert / extr.u 用于位域打包解包</text>
+
+  <!-- 中列容器：移位、分支与调用 -->
+  <rect x="382" y="72" width="336" height="422" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="392" y="82" width="316" height="28" rx="8" fill="#E6EEF8"/>
+  <text x="550" y="101" text-anchor="middle" font-size="13" class="label-slate">二、移位、比较跳转与函数调用</text>
+
+  <!-- 4. 移位 -->
+  <rect x="398" y="122" width="304" height="112" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="404" y="128" width="292" height="24" rx="6" fill="#E3DAF6"/>
+  <text x="550" y="145" text-anchor="middle" font-size="12.5" class="label-purple">4. 移位与拼接提取</text>
+  <text x="412" y="170" font-size="11" class="mono">sh（逻辑补 0） / sha（算术补符号）</text>
+  <text x="412" y="189" font-size="11.5" class="body">• 移位方向：正数左移，负数右移</text>
+  <text x="412" y="208" font-size="11" class="mono">dextr d0, d2, d1, #pos</text>
+  <text x="412" y="225" font-size="10.5" class="muted">从 d2:d1 拼接值提取 32 位</text>
+
+  <!-- 5. 比较与跳转 -->
+  <rect x="398" y="246" width="304" height="112" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="404" y="252" width="292" height="24" rx="6" fill="#FCE8B2"/>
+  <text x="550" y="269" text-anchor="middle" font-size="12.5" class="label-yellow">5. 比较与跳转（无 cmp / CC）</text>
+  <text x="412" y="294" font-size="11" class="mono">jeq / jne / jge / jlt / jge.u / jlt.u</text>
+  <text x="412" y="313" font-size="11.5" class="body">• 两操作数直接比较并跳转（.a 比地址）</text>
+  <text x="412" y="332" font-size="11" class="mono">eq / lt / lt.u（结果写寄存器 0/1）</text>
+  <text x="412" y="349" font-size="10.5" class="muted">jz / jnz 直接测零跳转；j 无条件跳</text>
+
+  <!-- 6. 调用与返回 -->
+  <rect x="398" y="370" width="304" height="112" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="404" y="376" width="292" height="24" rx="6" fill="#D9ECD0"/>
+  <text x="550" y="393" text-anchor="middle" font-size="12.5" class="label-green">6. 调用与返回（联动 CSA）</text>
+  <text x="412" y="418" font-size="11" class="mono">call / calla / calli / ret</text>
+  <text x="412" y="437" font-size="11.5" class="body">• 返回地址入 A11，Upper Context 存 CSA</text>
+  <text x="412" y="456" font-size="11" class="mono">jl disp24（跳并存 A11，不切 CSA）</text>
+  <text x="412" y="473" font-size="10.5" class="label-red">防踩坑：jl ≠ jlt（有符号小于跳）</text>
+
+  <!-- 右列容器：系统、原子与同步 -->
+  <rect x="740" y="72" width="336" height="422" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="750" y="82" width="316" height="28" rx="8" fill="#E6EEF8"/>
+  <text x="908" y="101" text-anchor="middle" font-size="13" class="label-slate">三、系统 Trap、多核原子与同步</text>
+
+  <!-- 7. 系统调用与 trap -->
+  <rect x="756" y="122" width="304" height="112" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="762" y="128" width="292" height="24" rx="6" fill="#F9D6D5"/>
+  <text x="908" y="145" text-anchor="middle" font-size="12.5" class="label-red">7. 系统调用与 Trap</text>
+  <text x="770" y="170" font-size="11" class="mono">syscall #const9</text>
+  <text x="770" y="189" font-size="11.5" class="body">• 触发 Class 6 (SYS)，TIN 写入 D15</text>
+  <text x="770" y="208" font-size="11" class="mono">debug（软件断点） / rfe（Trap 返回）</text>
+  <text x="770" y="225" font-size="10.5" class="muted">OS 任务激活 / 核互斥 API 常用 syscall</text>
+
+  <!-- 8. 原子读改写 -->
+  <rect x="756" y="246" width="304" height="112" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="762" y="252" width="292" height="24" rx="6" fill="#F9DEC5"/>
+  <text x="908" y="269" text-anchor="middle" font-size="12.5" class="label-orange">8. 原子读改写（[a] 地址在前）</text>
+  <text x="770" y="294" font-size="11" class="mono">swap.w [a], d（单字交换）</text>
+  <text x="770" y="313" font-size="11" class="mono">swapmsk.w / ldmst / cmpswap.w [a], e</text>
+  <text x="770" y="332" font-size="11.5" class="body">• 用 64 位偶奇寄存器对 E[a]（如 d1:d0）</text>
+  <text x="770" y="349" font-size="10.5" class="muted">多核原子性保证条款需查芯片 UM</text>
+
+  <!-- 9. 同步与中断控制 -->
+  <rect x="756" y="370" width="304" height="112" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="762" y="376" width="292" height="24" rx="6" fill="#F9DEC5"/>
+  <text x="908" y="393" text-anchor="middle" font-size="12.5" class="label-orange">9. 同步与中断控制</text>
+  <text x="770" y="418" font-size="11" class="mono">dsync（访存完成） / isync（冲刷流水线）</text>
+  <text x="770" y="437" font-size="11.5" class="body">• TriCore 仅此两条同步指令，无 msync</text>
+  <text x="770" y="456" font-size="11" class="mono">enable / disable（改 ICR.IE）/ nop</text>
+  <text x="770" y="473" font-size="10.5" class="muted">disable 无法屏蔽 Class 7 NMI</text>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="510" width="1052" height="54" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="550" y="532" text-anchor="middle" font-size="12" class="label-blue">TriCore 读码三铁律：① 先译后缀定数据宽度与 A/D 目标；② 跳转直接比两操作数（无 cmp/CC）；③ 原子指令地址 [a] 在前</text>
+  <text x="550" y="551" text-anchor="middle" font-size="11" class="muted">重点避坑：sh/sha 正数左移、负数右移；jl 是跳转链接（存 A11），jlt 才是小于跳；改 CSFR 后必跟 isync</text>
+</svg>

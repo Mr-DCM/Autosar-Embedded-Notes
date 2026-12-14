@@ -1,1 +1,147 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="770px" preserveAspectRatio="none" style="width:617px;height:770px;background:#FFFFFF;" version="1.1" viewBox="0 0 617 770" width="617px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="577" x="18.5" y="15"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="541" x="36.5" y="52.0459">Bootloader &#36339;&#36716; App &#30340;&#26631;&#20934;&#39034;&#24207;&#65288;&#39034;&#24207;&#38169;&#20102; = &#20598;&#21457; HardFault&#65289;</text><ellipse cx="177" cy="90.7568" fill="#1F3A5F" rx="10" ry="10" style="stroke:#5A6B84;stroke-width:1.0;"/><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="190" x="82" y="120.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="154" x="100" y="152.5122">&#20851;&#24635;&#20013;&#26029;&#65288;PRIMASK=1&#65289;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="143" x="100" y="169.6699">&#24182;&#20572;&#25481;&#24050;&#24320;&#30340;&#22806;&#35774;&#20013;&#26029;&#28304;</text><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="289" x="32.5" y="211.0723"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="253" x="50.5" y="242.8276">&#65288;&#21487;&#36873;&#65289;&#25226; App &#21521;&#37327;&#34920;&#25335;&#21040; RAM &#23545;&#40784;&#22320;&#22336;</text><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="327" x="13.5" y="284.23"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="291" x="31.5" y="315.9854">SCB-&gt;VTOR = App &#21521;&#37327;&#34920;&#22522;&#22336;&#65288;&#25110; RAM &#21103;&#26412;&#65289;</text><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="264" x="45" y="357.3877"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" text-decoration="underline" textLength="37" x="63" y="389.1431">DSB();</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="187" x="104" y="389.1431">ISB();&#65288;&#23631;&#38556;&#65292;&#30830;&#20445;&#26032;&#22522;&#22336;&#29983;&#25928;&#65289;</text><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="314" x="20" y="430.5454"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="278" x="38" y="462.3008">MSP = *(uint32_t *)App_Base;&#65288;&#35835;&#34920;&#31532; 0 &#39033;&#65289;</text><path d="M363,493.7031 L363,528.4397 L343,532.4397 L363,536.4397 L363,571.1763 A0,0 0 0 0 363,571.1763 L605,571.1763 A0,0 0 0 0 605,571.1763 L605,503.7031 L595,493.7031 L363,493.7031 A0,0 0 0 0 363,493.7031 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><path d="M595,493.7031 L595,503.7031 L605,503.7031 L595,493.7031 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="205" x="377" y="520.4585">&#30446;&#26631;&#22320;&#22336; bit0 &#24517;&#39035; = 1&#65288;Thumb&#65289;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="107" x="377" y="537.6162">App &#20391;&#24314;&#35758;&#20877;&#25191;&#34892;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="159" x="377" y="554.7739">Cache &#32500;&#25252;&#19982;&#22806;&#35774;&#21453;&#21021;&#22987;&#21270;</text><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="332" x="11" y="505.8608"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="296" x="29" y="537.6162">&#36339;&#36716; ((void(*)(void))(*(uint32_t *)(App_Base+4)))()</text><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="225" x="64.5" y="591.1763"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="189" x="82.5" y="622.9316">App &#30340; Reset_Handler &#27491;&#24120;&#21551;&#21160;</text><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="195" x="79.5" y="664.334"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="159" x="97.5" y="696.0894">App &#21021;&#22987;&#21270;&#23436;&#25104;&#21518;&#24320;&#24635;&#20013;&#26029;</text><ellipse cx="177" cy="748.4917" fill="none" rx="11" ry="11" style="stroke:#5A6B84;stroke-width:1.0;"/><ellipse cx="177" cy="748.4917" fill="#1F3A5F" rx="6" ry="6" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="177" x2="177" y1="100.7568" y2="120.7568"/><polygon fill="#5A6B84" points="173,110.7568,177,120.7568,181,110.7568,177,114.7568" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="177" x2="177" y1="191.0723" y2="211.0723"/><polygon fill="#5A6B84" points="173,201.0723,177,211.0723,181,201.0723,177,205.0723" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="177" x2="177" y1="264.23" y2="284.23"/><polygon fill="#5A6B84" points="173,274.23,177,284.23,181,274.23,177,278.23" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="177" x2="177" y1="337.3877" y2="357.3877"/><polygon fill="#5A6B84" points="173,347.3877,177,357.3877,181,347.3877,177,351.3877" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="177" x2="177" y1="410.5454" y2="430.5454"/><polygon fill="#5A6B84" points="173,420.5454,177,430.5454,181,420.5454,177,424.5454" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="177" x2="177" y1="483.7031" y2="505.8608"/><polygon fill="#5A6B84" points="173,495.8608,177,505.8608,181,495.8608,177,499.8608" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="177" x2="177" y1="559.0186" y2="591.1763"/><polygon fill="#5A6B84" points="173,581.1763,177,591.1763,181,581.1763,177,585.1763" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="177" x2="177" y1="644.334" y2="664.334"/><polygon fill="#5A6B84" points="173,654.334,177,664.334,181,654.334,177,658.334" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="177" x2="177" y1="717.4917" y2="737.4917"/><polygon fill="#5A6B84" points="173,727.4917,177,737.4917,181,727.4917,177,731.4917" style="stroke:#5A6B84;stroke-width:1.0;"/><!--SRC=[LPBVQzfG5CVVyrVSlIKERVVZIUb0EqRBa1KjVHg4s8GP5XFHwvujh1gjDIbqmZgb2olO1urk7LMZRVyPpqtovB-mg-c4meLxB_TyljzpppdFPFLGAOaIYaGsrWjhcbBSo9ToIXXdfPmK_fo9oFJ6O1ah4afe6bOqGPGAo1lTU7Sz5C_daNlnbVoiGhNYMmuuncAc1mV__FlSgQ0j14UtO9oX7Q4WlXDA2bxCQWnJn481Cr4ulY7bwNpS9wq-9VTIkybu-ltM2nhpKON9BHorIRC6epymArCZk6fvzdqGJXmpnaGf1CR0BzSeGUhrLKPWdlbLmxEkoSa8z25AnPC81XF_peJs43fbYgMt4-4t1_iVKZI_9mXSEZI2gXAz5O2r0Mdtg3gbUFvjEi5oCSJpkwl3qlstuL-q5xE6QzdpXmvf3GC9z_oIVDC3BfdUepuXjYIh-DLB7gCGHqtvX52KbXBUO4gTtLuFRIBVcWJCOuLPzeicYso8M-qSnpvHOV_BF7_DqJSkngWQbb11_fJ534Bk3tlPcjMdKKR6cmWUZdrhIfEX5TRtiwLSPjaDjAh1_BuBKyUpRQYSabhNinhqOLiup4h8dVubzQlvk1aq08nJq3lGFO56Yv5K4IrTcUZZDA2KL9GmloEeea97XVH_mNWCvW3grx4WQ0s3tI2w2MQJjdSz1p4w75h-7m00]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="540" viewBox="0 0 1100 540">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 11px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1100" height="540" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="550" y="34" text-anchor="middle" font-size="18" class="title">Bootloader 跳转 App 的标准顺序（向量表重定位与栈切换）</text>
+  <text x="550" y="54" text-anchor="middle" font-size="12" class="subtitle">顺序绝对不可反：若先开中断再换 VTOR，窗口期内的中断会按旧表或已擦除 Flash 取向量导致偶发 HardFault</text>
+
+  <!-- 3. 主视觉区外框 -->
+  <rect x="24" y="70" width="1052" height="390" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 第一行标题胶囊：Bootloader 准备阶段 -->
+  <rect x="48" y="84" width="220" height="24" rx="12" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.2"/>
+  <text x="158" y="100" text-anchor="middle" font-size="11.5" class="label-red">阶段一：Bootloader 关中断与换表</text>
+
+  <!-- Row 1 Cards: x=48, 404, 760 | w=292, gap=64 | y=118..244 (h=126) -->
+  <!-- Step 1 -->
+  <g filter="url(#card-shadow)">
+    <rect x="48" y="118" width="292" height="126" rx="10" fill="#FFFFFF" stroke="#D9534F" stroke-width="1.5"/>
+    <rect x="48" y="118" width="292" height="34" rx="10" fill="#FCEAEA"/>
+    <rect x="48" y="142" width="292" height="10" fill="#FCEAEA"/>
+    <text x="194" y="140" text-anchor="middle" font-size="12.5" class="label-red">① 关总中断并停外设源</text>
+    <text x="64" y="172" font-size="11" class="mono">__disable_irq();  // PRIMASK = 1</text>
+    <text x="64" y="192" font-size="11.5" class="body">关闭已开的外设中断、SysTick 与标志</text>
+    <text x="64" y="212" font-size="11.5" class="body">避免 App 一开中断立刻进“陈年挂起”</text>
+    <text x="64" y="232" font-size="10.5" class="muted">关键：绝不可仅关 PRIMASK 而不停外设线</text>
+  </g>
+
+  <!-- Step 2 -->
+  <g filter="url(#card-shadow)">
+    <rect x="404" y="118" width="292" height="126" rx="10" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="404" y="118" width="292" height="34" rx="10" fill="#EDF3FA"/>
+    <rect x="404" y="142" width="292" height="10" fill="#EDF3FA"/>
+    <text x="550" y="140" text-anchor="middle" font-size="12.5" class="label-blue">②（可选）拷 App 表至 RAM</text>
+    <text x="420" y="172" font-size="11" class="mono">memcpy(RAM_VEC_BASE, APP_BASE, sz);</text>
+    <text x="420" y="192" font-size="11.5" class="body">对齐要求：不小于表大小的 2 的幂</text>
+    <text x="420" y="212" font-size="11.5" class="body">架构最低 128 B（VTOR.TBLOFF[31:7]）</text>
+    <text x="420" y="232" font-size="10.5" class="muted">例：80 个向量 = 320B → 须对齐到 512B</text>
+  </g>
+
+  <!-- Step 3 -->
+  <g filter="url(#card-shadow)">
+    <rect x="760" y="118" width="292" height="126" rx="10" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.5"/>
+    <rect x="760" y="118" width="292" height="34" rx="10" fill="#F0EBFA"/>
+    <rect x="760" y="142" width="292" height="10" fill="#F0EBFA"/>
+    <text x="906" y="140" text-anchor="middle" font-size="12.5" class="label-purple">③ 更新 VTOR 并执行屏障</text>
+    <text x="776" y="172" font-size="11" class="mono">SCB-&gt;VTOR = APP_BASE / RAM_VEC;</text>
+    <text x="776" y="192" font-size="11" class="mono">__DSB(); __ISB();</text>
+    <text x="776" y="212" font-size="11.5" class="body">数据同步 + 指令同步屏障缺一不可</text>
+    <text x="776" y="232" font-size="10.5" class="muted">确保此后任何异常严格按新表基址取向量</text>
+  </g>
+
+  <!-- Row 1 水平箭头 (gap=64px, y=181) -->
+  <line x1="340" y1="181" x2="398" y2="181" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text x="369" y="171" text-anchor="middle" font-size="10.5" class="muted">安全后</text>
+
+  <line x1="696" y1="181" x2="754" y2="181" stroke="#7B5FB5" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+  <text x="725" y="171" text-anchor="middle" font-size="10.5" class="muted">基址就绪</text>
+
+  <!-- 行间转场走廊 (y=244..310) -->
+  <path d="M 906 244 L 906 276 L 194 276 L 194 310" fill="none" stroke="#7B5FB5" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+  <text x="550" y="268" text-anchor="middle" font-size="11" class="label-purple">新向量表已生效 → 切换到 App 栈与控制权交接</text>
+
+  <!-- 第二行标题胶囊 -->
+  <rect x="48" y="284" width="128" height="24" rx="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="112" y="300" text-anchor="middle" font-size="11.5" class="label-green">阶段二：切栈与跳转</text>
+
+  <!-- Row 2 Cards: y=316..442 (h=126) -->
+  <!-- Step 4 -->
+  <g filter="url(#card-shadow)">
+    <rect x="48" y="316" width="292" height="126" rx="10" fill="#FFFFFF" stroke="#BF9000" stroke-width="1.5"/>
+    <rect x="48" y="316" width="292" height="34" rx="10" fill="#FFF2CC"/>
+    <rect x="48" y="340" width="292" height="10" fill="#FFF2CC"/>
+    <text x="194" y="338" text-anchor="middle" font-size="12.5" class="label-yellow">④ 切回特权 MSP 并装栈顶</text>
+    <text x="64" y="370" font-size="11" class="mono">__set_CONTROL(0u); __ISB();</text>
+    <text x="64" y="390" font-size="11" class="mono">__set_MSP(*(uint32_t *)APP_BASE);</text>
+    <text x="64" y="410" font-size="11.5" class="body">读 App 表第 0 项（栈顶）装入 MSP</text>
+    <text x="64" y="430" font-size="10.5" class="muted">注意：改 MSP 后切勿再读写旧栈局部变量</text>
+  </g>
+
+  <!-- Step 5 -->
+  <g filter="url(#card-shadow)">
+    <rect x="404" y="316" width="292" height="126" rx="10" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.5"/>
+    <rect x="404" y="316" width="292" height="34" rx="10" fill="#FDF0E3"/>
+    <rect x="404" y="340" width="292" height="10" fill="#FDF0E3"/>
+    <text x="550" y="338" text-anchor="middle" font-size="12.5" class="label-orange">⑤ 跳转至 App Reset_Handler</text>
+    <text x="420" y="370" font-size="11" class="mono">app_pc = *(uint32_t *)(APP_BASE+4);</text>
+    <text x="420" y="390" font-size="11.5" class="body">目标地址 bit0 必须 = 1（Thumb 态）</text>
+    <text x="420" y="410" font-size="11.5" class="body">若 bit0=0 会立即触发 INVSTATE UsageFault</text>
+    <text x="420" y="430" font-size="10.5" class="muted">M7 平台：跳转前须做 I-Cache 无效化维护</text>
+  </g>
+
+  <!-- Step 6 -->
+  <g filter="url(#card-shadow)">
+    <rect x="760" y="316" width="292" height="126" rx="10" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.5"/>
+    <rect x="760" y="316" width="292" height="34" rx="10" fill="#EAF4E4"/>
+    <rect x="760" y="340" width="292" height="10" fill="#EAF4E4"/>
+    <text x="906" y="338" text-anchor="middle" font-size="12.5" class="label-green">⑥ App 初始化后重开总中断</text>
+    <text x="776" y="370" font-size="11" class="mono">SCB-&gt;VTOR = (uint32_t)&amp;__Vectors;</text>
+    <text x="776" y="390" font-size="11.5" class="body">SystemInit 再次声明表基址（不靠残留）</text>
+    <text x="776" y="410" font-size="11.5" class="body">完成 .data/.bss 与外设初始化后开全局中断</text>
+    <text x="776" y="430" font-size="10.5" class="muted">工程推荐：跳转前用 SYSRESETREQ 做干净复位</text>
+  </g>
+
+  <!-- Row 2 水平箭头 (y=379) -->
+  <line x1="340" y1="379" x2="398" y2="379" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <text x="369" y="369" text-anchor="middle" font-size="10.5" class="muted">内联汇编</text>
+
+  <line x1="696" y1="379" x2="754" y2="379" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <text x="725" y="369" text-anchor="middle" font-size="10.5" class="muted">进入App</text>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="476" width="1052" height="48" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="550" y="496" text-anchor="middle" font-size="12" class="label-blue">OTA 防变砖与跨平台对照：Bootloader 本体表永不擦写；擦写 App 向量扇区期间必须关中断且 VTOR 指向 RAM 副本</text>
+  <text x="550" y="514" text-anchor="middle" font-size="11" class="muted">TriCore 差异：Cortex-M 单表按异常号索引；TC377 拆为 BTV（Trap 按类号）与 BIV（中断按优先级 SRPN 索引）</text>
+</svg>

@@ -32,10 +32,13 @@
   <rect x="40" y="82" width="380" height="24" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
   <text x="230" y="98" text-anchor="middle" class="label-blue">① 单个通信周期 Communication Cycle（周期计数 0 ~ 63 循环）</text>
 
-  <!-- Cycle Span Measurement Line -->
-  <line x1="46" y1="118" x2="1034" y2="118" stroke="#5A6B84" stroke-width="1.4" marker-start="url(#arr-slate)" marker-end="url(#arr-slate)"/>
+  <!-- Cycle Span Measurement Line (split cleanly around center pill) -->
+  <line x1="44" y1="112" x2="44" y2="124" stroke="#5A6B84" stroke-width="1.4"/>
+  <line x1="46" y1="118" x2="438" y2="118" stroke="#5A6B84" stroke-width="1.4" marker-start="url(#arr-slate)"/>
+  <line x1="642" y1="118" x2="1034" y2="118" stroke="#5A6B84" stroke-width="1.4" marker-end="url(#arr-slate)"/>
+  <line x1="1036" y1="112" x2="1036" y2="124" stroke="#5A6B84" stroke-width="1.4"/>
   <rect x="442" y="108" width="196" height="20" rx="10" ry="10" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.1"/>
-  <text x="540" y="122" text-anchor="middle" class="small" style="font-weight:700; fill:#1F3A5F;">1 个通信周期（典型 1 ~ 5 ms）</text>
+  <text x="540" y="122" text-anchor="middle" class="small" font-size="11" style="font-weight:700; fill:#1F3A5F;">1 个通信周期（典型 1 ~ 5 ms）</text>
 
   <!-- Segment 1: Static Segment (Blue, x=42..516, w=474) -->
   <rect x="42" y="136" width="474" height="148" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.7"/>
@@ -108,10 +111,11 @@
   <text x="976" y="245" text-anchor="middle" class="small-muted">频率/相位补偿</text>
   <text x="976" y="262" text-anchor="middle" class="small-muted">对齐下一周期</text>
 
-  <!-- Loop-back bar showing Cycle progression -->
-  <path d="M 976 284 L 976 318 L 116 318 L 116 288" fill="none" stroke="#4A78B8" stroke-width="1.7" marker-end="url(#arr-blue)"/>
+  <!-- Loop-back bar showing Cycle progression (split cleanly around label card) -->
+  <path d="M 976 284 L 976 318 L 750 318" fill="none" stroke="#4A78B8" stroke-width="1.7"/>
+  <path d="M 330 318 L 116 318 L 116 288" fill="none" stroke="#4A78B8" stroke-width="1.7" marker-end="url(#arr-blue)"/>
   <rect x="334" y="306" width="412" height="24" rx="12" ry="12" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.2"/>
-  <text x="540" y="322" text-anchor="middle" class="small" style="font-weight:700; fill:#2F4B6E;">NIT 校正完毕 → 准时切入下一周期（Cycle n+1），≥2 个冷启动节点牵头同步</text>
+  <text x="540" y="322" text-anchor="middle" class="small" font-size="11" style="font-weight:700; fill:#2F4B6E;">NIT 校正完毕 → 准时切入下一周期（Cycle n+1），≥2 个冷启动节点牵头同步</text>
 
   <!-- Bottom Left Card: Dual-Channel A/B Topology & Usage -->
   <rect x="24" y="364" width="528" height="156" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>

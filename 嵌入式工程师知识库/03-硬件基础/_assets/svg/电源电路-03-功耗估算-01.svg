@@ -1,1 +1,136 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="249px" preserveAspectRatio="none" style="width:808px;height:249px;background:#FFFFFF;" version="1.1" viewBox="0 0 808 249" width="808px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="185" x="280.5" y="15"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="149" x="298.5" y="52.0459">ECU &#24635;&#21151;&#32791;&#25286;&#35299;&#26641;</text><line style="stroke:#1F3A5F;stroke-width:1.6;" x1="118.5" x2="118.5" y1="151.0723" y2="171.0723"/><rect fill="#F0EBFA" height="67.4731" rx="6" ry="6" style="stroke:#7B5FB5;stroke-width:1.5;" width="217" x="10" y="171.0723"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="88" x="18" y="192.8276">MCU &#26680;&#24515;&#21160;&#24577;</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="156" x="18" y="209.9854">I &#8733; &#20027;&#39057; &#215; &#30005;&#21387;&#178; &#215; &#32763;&#36716;&#29575;</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="201" x="18" y="227.1431">(&#36816;&#34892;&#20960;&#21313;~&#20960;&#30334; mA / &#28145;&#30561;&#20960; &#956;A)</text><line style="stroke:#1F3A5F;stroke-width:1.6;" x1="342.5" x2="342.5" y1="151.0723" y2="171.0723"/><rect fill="#F0EBFA" height="67.4731" rx="6" ry="6" style="stroke:#7B5FB5;stroke-width:1.5;" width="191" x="247" y="171.0723"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="78" x="255" y="192.8276">&#22806;&#35774;&#19982;&#25910;&#21457;&#22120;</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="175" x="255" y="209.9854">CAN/LIN/PHY&#65306;&#27491;&#24120; mA &#32423;</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="151" x="255" y="227.1431">&#30561;&#30496;&#25289; STB &#21518;&#38477;&#21040; &#956;A &#32423;</text><line style="stroke:#1F3A5F;stroke-width:1.6;" x1="540" x2="540" y1="151.0723" y2="171.0723"/><rect fill="#F0EBFA" height="67.4731" rx="6" ry="6" style="stroke:#7B5FB5;stroke-width:1.5;" width="164" x="458" y="171.0723"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="110" x="466" y="192.8276">IO &#39537;&#21160;&#19982;&#22806;&#37096;&#36127;&#36733;</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="115" x="466" y="209.9854">LED &#27599;&#39063; 2~10mA</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="148" x="466" y="227.1431">&#32487;&#30005;&#22120;&#32447;&#22280; + &#20256;&#24863;&#22120;&#24120;&#20379;</text><line style="stroke:#1F3A5F;stroke-width:1.6;" x1="719.5" x2="719.5" y1="151.0723" y2="171.0723"/><rect fill="#F0EBFA" height="67.4731" rx="6" ry="6" style="stroke:#7B5FB5;stroke-width:1.5;" width="155" x="642" y="171.0723"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="78" x="650" y="192.8276">&#24120;&#30005;&#22266;&#23450;&#28431;&#27969;</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="98" x="650" y="209.9854">&#19978;&#25289;&#32593;&#32476; &#931;(V/R)</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="139" x="650" y="227.1431">+ KL30 &#20998;&#21387; + LDO Iq</text><line style="stroke:#1F3A5F;stroke-width:1.6;" x1="118.5" x2="719.5" y1="151.0723" y2="151.0723"/><rect fill="#1F3A5F" height="50.3154" rx="6" ry="6" style="stroke:#1F3A5F;stroke-width:1.5;" width="233" x="302.5" y="80.7568"/><text fill="#FFFFFF" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="69" x="310.5" y="102.5122">ECU &#24635;&#30005;&#27969;</text><text fill="#FFFFFF" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="217" x="310.5" y="119.6699">(&#25353;&#36712;&#27719;&#24635; &#247; &#30005;&#28304;&#25928;&#29575;&#25240;&#31639;&#22238; 12V &#20391;)</text><line style="stroke:#1F3A5F;stroke-width:1.6;" x1="419" x2="419" y1="131.0723" y2="151.0723"/><!--SRC=[xLXjRzDM5FxkNt76lhIWDY-sqoH24tPYhsLfgKYfXDGlJdBRMdLyZUsK5LG4Oe9Ie529hIiley2aTjB6nZH6r5S9llCZfjf9F-qlxDuqoUBKBbt5c2OHDKfzxhtFSyvppZs-zWdBLapxVCvYFb7rl5Og8EZk3ZN_R8mrAsIKYbgNFOwAg6iYrwsIAyPMRGs1b3e3xkKrP_PnzVA2U_DQTVcPkpJF76qCLEwzT5zU6T4xt5itgXihxelhn0XlNW4TMBthVZrJcRlkpdvRURxWFFWE8j5XsDvSxcIE7eL-Yh1KThQkEhChxcK2qWT_p3o2xVBQpjDvUBD0CPovcwz_hVs_jLRT-9604QxgrjtgarlEzINdzfLBvAUok0b50KBWldfHUVI4ME3jkb0ZSRx_flfySxiyvzxxtRapxookZEWfOI2KwHi83VQU_NFzlllJCwTSfkihgyiZEbbVURZathm1sI4HdBjpEuktdPbVA22TG37xJi7E3o-8qmIMuEzSNQd-zhYwiJ6YPwGqk3_VsNcw0D5BaN1H87XhopICnPNAwfRpS0QEmVRwallLOs8XjDkR3sfUbijqqeDLv_bzT_rEJT7jyYpneh8nNrbx26-VTGo7JdUEwCVWYmmR1cVc6b66W6NIfw3l77C2wGMQOkP4CzlMXAeRYgaK8QVa9yPCND8BAQnX4pwLQv-M6GKqgfGqMyQwFQ0K4HpfL_Ccjl2e3MULNgGUyP-RLIyWYB0jWzQuKi3dLNqCHXNDGYqZcgeZUyf0O61jYbwqZDLyosDJHoP4k9O1GoaKA5YynQRZ0hAG0JryAuAYJr0Z7sF6LLBXberCX2aVmnotx2aDVSQO6DjmaG4G0_G0s4U0tS56nBjNzULicfDYCMBBaB3gDbw8YN6kRXiQL_CJEh8iY7JJUTccIc5ckhxHBden8p8hyBA7DTwuek503ci5OXYiAnIXI8ffulCrf8DwuXV5tunHWcaGiPGn521SZvoGKru-GH3ZgPGF7-VbumHUw8dwnNHwbw5H3jECYVAsee_LLMeRzW_CeqiU5msi8pqW_L9QPcN16qMFa8Y9AQ_7KPaJOzB1F9XcT6o_3zNuW2pjyS4JiONEbP2UHsbL6QFxW_f1TegjvbL3gUkmdnB-MlYhqUPBjBcyFIVJv9l3NmQHDsNn5yQ_UFpBZ39fwYYYOtMw5iW49x1Yt7TnjBwue4wIDc86kYhBqTGULqKv4Gw7srsD2x58YzLJwPIA0Xl_J9Dt9AI9sekKVO8uPB9zWY3rPYksfzXgXd-ppBXzowns5moYR_PM3ttJIjUJs-cXLvC-dBT9_TXJhO8qRF-D9fxsq2XnfOY3mpnaYGSbfDPyR1Nh7sZt7wm0TcTYum0JfvcYgXUAYj6QL7eM-V2zbFSaD5wF8rb0XZtU4UuyPE5w76gUY0AQLfqi4aWcf-MmnBQJIU4UaKsqauaipqMaTv950yaaGUOahfsC5nC2bsudO-MOpFBrb99pyiTq7YYTOKdqYLxaPP5l9-D5Lah4WkyLtJcjXDxBIOnWZPa8wG5WZQhmgucz5K70C7cC23pgDWhQhvpt5ZD1CqgceGMXDVJqKtElbWHj2cbQ_N0VtAlzElNUFatGJ5G8W4f9WjJcM3h1ivpiXH8YKJag4gZZeVhZrSVt1V_7zmM36daSEDEVWKbaMlJsJCx0uIZNpNR8fWeooa4a1c4soOMJOHvIsI6WmvrCn-U3cSaeMBXavX4vIrYsgUPAz0RVoPnK9XKuNT9jjOYIGAywXlex8IirZ23fawg9zI9v96DE3lVlJe9UR6SDRDScnxWkKRKXYqpY60ptC-dTrmvaQHxJHfc4CqDoLvp9a2rR8W-eIRWmpgH89TlcL19I0ty1]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="556" viewBox="0 0 1100 556">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1100" height="556" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="550" y="34" text-anchor="middle" class="title" font-size="18">ECU 总功耗拆解树与 12V 侧电流折算模型</text>
+  <text x="550" y="54" text-anchor="middle" class="subtitle" font-size="12">按“器件 × 模式 × 电流 × 占空比”列支路账单 · 正常态管电源与热设计 · 睡眠态管整车暗电流（严格区分 Buck 与 LDO 折算）</text>
+
+  <!-- Main Container -->
+  <rect x="24" y="70" width="1052" height="410" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- Root Summary Card -->
+  <g filter="url(#card-shadow)">
+    <rect x="210" y="86" width="680" height="58" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="210" y="86" width="680" height="26" rx="10" ry="10" fill="#DCE7F5"/>
+    <text x="550" y="104" text-anchor="middle" class="label-blue" font-size="12">ECU 12V 侧总电流 = Σ(12V 直挂负载) + Σ(Buck 轨功率折算) + Σ(LDO 轨 1:1 透传)</text>
+    <text x="550" y="131" text-anchor="middle" class="body" font-size="11">单支路 = 器件 × 模式 × 全温电流 × 占空比 ｜ 正常态与睡眠态电源拓扑不同，须各自单独建表</text>
+  </g>
+
+  <!-- Orthogonal Tree Connectors (y=144 -> y=166 bus -> y=184 cards) -->
+  <line x1="550" y1="144" x2="550" y2="166" stroke="#5A6B84" stroke-width="1.8"/>
+  <line x1="162" y1="166" x2="938" y2="166" stroke="#5A6B84" stroke-width="1.8"/>
+  <line x1="162" y1="166" x2="162" y2="180" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <line x1="420" y1="166" x2="420" y2="180" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <line x1="680" y1="166" x2="680" y2="180" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <line x1="938" y1="166" x2="938" y2="180" stroke="#D9534F" stroke-width="1.8" marker-end="url(#arr-red)"/>
+
+  <!-- Branch 1: MCU Core & Peripherals -->
+  <g filter="url(#card-shadow)">
+    <rect x="42" y="184" width="240" height="172" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="42" y="184" width="240" height="28" rx="10" ry="10" fill="#DCE7F5"/>
+    <text x="162" y="203" text-anchor="middle" class="label-blue" font-size="12">① MCU 核心与片上外设</text>
+    <text x="56" y="232" class="label-blue" font-size="11">I ∝ 主频 × 电压² × 翻转率</text>
+    <text x="56" y="253" class="body" font-size="11">• 全速运行：几十～几百 mA</text>
+    <text x="56" y="272" class="body" font-size="11">• 降频裁剪：几～几十 mA</text>
+    <text x="56" y="291" class="body" font-size="11">• 待机（RAM+RTC）：百 μA～几 mA</text>
+    <text x="56" y="310" class="body" font-size="11">• 深度睡眠：几～几十 μA</text>
+    <text x="56" y="337" class="muted" font-size="10.5">关灯项：外设时钟门控 / GPIO 模拟态</text>
+  </g>
+
+  <!-- Branch 2: Transceivers & PHY -->
+  <g filter="url(#card-shadow)">
+    <rect x="300" y="184" width="240" height="172" rx="10" ry="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+    <rect x="300" y="184" width="240" height="28" rx="10" ry="10" fill="#D5EAD0"/>
+    <text x="420" y="203" text-anchor="middle" class="label-green" font-size="12">② 通信收发器与 PHY</text>
+    <text x="314" y="232" class="label-green" font-size="11">正常 mA 级 → 睡眠拉 STB 降 μA 级</text>
+    <text x="314" y="253" class="body" font-size="11">• CAN：正常几十 mA / 睡眠 μA 级</text>
+    <text x="314" y="272" class="body" font-size="11">• LIN：正常几 mA / 睡眠 &lt; 10 μA</text>
+    <text x="314" y="291" class="body" font-size="11">• 车载以太网 PHY：几十 mA</text>
+    <text x="314" y="310" class="body" font-size="11">• 总线活跃期 60Ω 终接有瞬时漏流</text>
+    <text x="314" y="337" class="muted" font-size="10.5">关灯项：进睡眠前确认收发器 STB 脚</text>
+  </g>
+
+  <!-- Branch 3: IO & External Loads -->
+  <g filter="url(#card-shadow)">
+    <rect x="560" y="184" width="240" height="172" rx="10" ry="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+    <rect x="560" y="184" width="240" height="28" rx="10" ry="10" fill="#F9DFC5"/>
+    <text x="680" y="203" text-anchor="middle" class="label-orange" font-size="12">③ IO 驱动与外部负载</text>
+    <text x="574" y="232" class="label-orange" font-size="11">区分“峰值动作”与“平均功耗”</text>
+    <text x="574" y="253" class="body" font-size="11">• 指示 LED：每颗 2～10 mA（必关）</text>
+    <text x="574" y="272" class="body" font-size="11">• 继电器线圈：百 mA 级 × 占空比</text>
+    <text x="574" y="291" class="body" font-size="11">• 外部传感器常供：mA 级</text>
+    <text x="574" y="310" class="body" font-size="11">• 无 EN 脚传感器须加高边开关</text>
+    <text x="574" y="337" class="muted" font-size="10.5">关灯项：关断非必要电源轨 EN 使能</text>
+  </g>
+
+  <!-- Branch 4: Always-On Leakage -->
+  <g filter="url(#card-shadow)">
+    <rect x="818" y="184" width="240" height="172" rx="10" ry="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.5"/>
+    <rect x="818" y="184" width="240" height="28" rx="10" ry="10" fill="#F9D6D5"/>
+    <text x="938" y="203" text-anchor="middle" class="label-red" font-size="12">④ 常电固定漏流（易爆表）</text>
+    <text x="832" y="232" class="label-red" font-size="11">直挂 KL30 常电，睡眠期持续漏电</text>
+    <text x="832" y="253" class="body" font-size="11">• 上拉网络：Σ(V / R) 持续漏流</text>
+    <text x="832" y="272" class="body" font-size="11">  例：10k 上拉 12V = 1.2 mA/脚！</text>
+    <text x="832" y="291" class="body" font-size="11">• KL30 分压：改 MΩ 级或开关切</text>
+    <text x="832" y="310" class="body" font-size="11">• 常电 LDO Iq：1～50 μA（全温最大）</text>
+    <text x="832" y="337" class="muted" font-size="10.5">隐形大户：调试器连着测永远偏高</text>
+  </g>
+
+  <!-- Topology Folding Rules (Bottom Row inside Container) -->
+  <g filter="url(#card-shadow)">
+    <rect x="42" y="372" width="498" height="92" rx="10" ry="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.3"/>
+    <rect x="42" y="372" width="498" height="24" rx="10" ry="10" fill="#F9E5A3"/>
+    <text x="58" y="389" class="label-yellow" font-size="11.5">电源拓扑折算 ①：Buck / DCDC 轨（按功率守恒折算回 12V 侧）</text>
+    <text x="58" y="414" class="label-blue" font-size="11">I_in = (V_out × I_out) / (V_in × η)</text>
+    <text x="58" y="432" class="body" font-size="11">例：5V / 0.22A（η=90%）→ 12V 侧输入 ≈ 0.102 A</text>
+    <text x="58" y="450" class="muted" font-size="10.5">主 Buck 仅正常态开启；睡眠关闭 Buck 后须按睡眠拓扑重新列账</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="560" y="372" width="498" height="92" rx="10" ry="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.3"/>
+    <rect x="560" y="372" width="498" height="24" rx="10" ry="10" fill="#E1D7F6"/>
+    <text x="576" y="389" class="label-purple" font-size="11.5">电源拓扑折算 ②：LDO 轨（线性稳压严禁按电压比折算！）</text>
+    <text x="576" y="414" class="label-blue" font-size="11">I_in = I_out + I_q （后级电流 1:1 透传至 12V 侧）</text>
+    <text x="576" y="432" class="body" font-size="11">例：常电 LDO 供 3.3V 深睡 20 μA + Iq 25 μA → 12V 实耗 45 μA</text>
+    <text x="576" y="450" class="muted" font-size="10.5">线性稳压多余压降全部发热消耗，绝不可按电压比缩小折算</text>
+  </g>
+
+  <!-- Bottom Engineering Takeaway Bar -->
+  <rect x="24" y="494" width="1052" height="46" rx="10" ry="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="550" y="513" text-anchor="middle" class="label-green" font-size="12">预算闭环：设计期按 85℃ 全温最大值建模（留 20%～30% 余量）→ 样件拔掉调试器串 μA 表实测 → 量产 EOL 监控</text>
+  <text x="550" y="531" text-anchor="middle" class="muted" font-size="10.5">波形排障口诀：“平台整体偏高”查外设时钟/STB/常电上拉，“周期尖峰”查 NvM 写回或任务周期唤醒</text>
+</svg>

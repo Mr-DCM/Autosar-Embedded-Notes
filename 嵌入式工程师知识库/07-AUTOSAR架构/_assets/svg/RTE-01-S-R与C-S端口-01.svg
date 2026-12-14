@@ -1,1 +1,109 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="572px" preserveAspectRatio="none" style="width:564px;height:572px;background:#FFFFFF;" version="1.1" viewBox="0 0 564 572" width="564px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="421" x="64.5" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="385" x="82.5" y="42.0459">&#31471;&#21475; - &#25509;&#21475; - &#25968;&#25454;&#20803;&#32032;&#19977;&#23618;&#20851;&#31995;&#65288;&#20197; S/R &#20026;&#20363;&#65289;</text><!--cluster SWC ????--><g id="cluster_SWC &#24314;&#27169;&#20803;&#32032;"><path d="M13,76.7568 L140,76.7568 A10.5,10.5 0 0 1 147,83.7568 L154,122.5137 L225,122.5137 A7,7 0 0 1 232,129.5137 L232,557.0168 A7,7 0 0 1 225,564.0168 L13,564.0168 A7,7 0 0 1 6,557.0168 L6,83.7568 A7,7 0 0 1 13,76.7568 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.4;"/><line style="stroke:#AAB8CC;stroke-width:1.4;" x1="6" x2="154" y1="122.5137" y2="122.5137"/><text fill="#4A5A72" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="119" x="18" y="105.8027">SWC &#24314;&#27169;&#20803;&#32032;</text></g><!--entity P1--><g id="elem_P1"><rect fill="#EDF3FA" height="87.4731" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="159" x="39.5" y="134.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="104" x="57.5" y="166.5122">Port&#65288;&#31471;&#21475;&#23454;&#20363;&#65289;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="68" x="57.5" y="183.6699">P_RawData</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="123" x="57.5" y="200.8276">&#65288;P-Port = &#25552;&#20379;&#26041;&#65289;</text></g><!--entity I1--><g id="elem_I1"><rect fill="#EAF4E4" height="70.3154" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="195" x="21.5" y="314.8068"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="159" x="39.5" y="346.5622">PortInterface&#65288;&#25509;&#21475;&#23450;&#20041;&#65289;</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="67" x="39.5" y="363.7199">IRawDataIf</text></g><!--entity D1--><g id="elem_D1"><rect fill="#FDF0E3" height="70.3154" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="192" x="22" y="477.6968"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="156" x="40" y="509.4522">DataElement&#65288;&#25968;&#25454;&#20803;&#32032;&#65289;</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="99" x="40" y="526.6099">VehSpd : uint16</text></g><g id="elem_GMN8"><path d="M291,318.2268 L291,381.7 A7,7 0 0 0 298,388.7 L550,388.7 A7,7 0 0 0 557,381.7 L557,321.2268 L547,311.2268 L298,311.2268 A7,7 0 0 0 291,318.2268 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><path d="M547,311.2268 L547,317.7268 A3.5,3.5 0 0 0 550.5,321.2268 L557,321.2268 L547,311.2268 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="208" x="305" y="337.9822">&#25509;&#21475;&#26159;&#12300;&#22270;&#32440;&#12301;&#65292;&#21487;&#34987;&#22810;&#20010;&#31471;&#21475;&#24341;&#29992;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="229" x="305" y="355.1399">&#31471;&#21475;&#26159;&#12300;&#22681;&#19978;&#30340;&#25554;&#24231;&#12301;&#65292;&#23646;&#20110;&#26576;&#20010; SWC</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="169" x="305" y="372.2976">&#25968;&#25454;&#20803;&#32032;&#26159;&#12300;&#25554;&#24231;&#37324;&#36208;&#30340;&#30005;&#12301;</text></g><!--link P1 to I1--><g id="link_P1_I1"><path d="M119,222.6968 C119,251.1368 119,281.8668 119,308.3768 " fill="none" id="P1-to-I1" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="119,314.3768,123,305.3768,119,309.3768,115,305.3768,119,314.3768" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="72" x="128" y="271.9241">&#31471;&#21475;&#24341;&#29992;&#25509;&#21475;</text></g><!--link I1 to D1--><g id="link_I1_D1"><path d="M118.79,385.4768 C118.62,412.6268 118.4176,444.267 118.2476,471.397 " fill="none" id="I1-to-D1" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="118.21,477.3968,122.2663,468.4221,118.2413,472.3969,114.2665,468.3719,118.21,477.3968" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="84" x="127.59" y="438.3941">&#25509;&#21475;&#21547;&#25968;&#25454;&#20803;&#32032;</text></g><!--link I1 to GMN8--><g id="link_I1_GMN8"><path d="M216.81,349.9668 C219.27,349.9668 220.67,349.9668 220.67,349.9668 C220.67,349.9668 260.88,349.9668 290.72,349.9668 " fill="none" id="I1-GMN8" style="stroke:#5A6B84;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/></g><!--SRC=[PP5FI-D06CRl-HIllQV5onv4Ux5xoAsqi5u4YUsq3OsJ4gViGGJn3rgjjeZAReMkkYjRjj0ghX3JqY_ZJAAdVWNVwGGf2ZaavFdzdYUJ6Olcx6gUG3oUUB-OuzZhYKfrpTPPYQmHlRmQj_19OnQp2OJTlcZy1Xs2azlevlmkEEw9lPtm_nNtQk9-M-mzX0-3yV203suXcyW0ztm-EXeFQrh5p9ND8e5OTcaHnC0FEjUAZC661k2I73Df4NjYQSTbg51zejTMWcMQNicOtrCcCvSflaxhCWSB43IQV7GPN3nXA0RcEgHdONv-rQwIPFApsA2Ck0KpHr2XFaJqMlofDcameWAZC14PKbHq2Q4VJJBqrSOpedBfz3bCFDz8ALl9mnnKBSfclqnaAIbpN1IeNRXIrvEoOouwMZ4y3yywQXG631L8oK2qjDcThj8sDUem0gvLB35m2aWWfgB1Z_xpLbrSZaBVUzuw7W_hej5_kUcAFotk_PlkGqGzHiZDJ-uTXgtTe74g_ByHUz_c_admguaiuF-JDLD35Ac0r_two-CTyk7P8y8QeNcGAzy0]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="504" viewBox="0 0 1080 504">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 10.5px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1080" height="504" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="540" y="34" text-anchor="middle" class="title" font-size="18">端口 - 接口 - 数据元素三层关系（以 S/R 为例）</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle" font-size="12">接口定义形状（可多端复用），端口决定方向（P/R）与 ComSpec 初值，数据元素/操作决定传输内容</text>
+
+  <!-- 3. 主视觉区外框：SWC 建模元素 (S/R 主线) -->
+  <rect x="24" y="70" width="1032" height="236" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="82" width="214" height="24" rx="12" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.1"/>
+  <text x="147" y="98" text-anchor="middle" class="label-blue" font-size="11.5">SWC 建模元素（S/R 数据流）</text>
+
+  <!-- Card 1: Port 端口实例 -->
+  <g filter="url(#card-shadow)">
+    <rect x="40" y="118" width="280" height="172" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="41" y="119" width="278" height="34" rx="9" fill="#DCE7F5"/>
+    <text x="180" y="140" text-anchor="middle" class="label-blue" font-size="12.5">1. Port（端口实例）</text>
+    <text x="56" y="172" class="mono" font-size="11">ppVehSpd (P-PORT-PROTOTYPE · 提供写)</text>
+    <text x="56" y="191" class="mono" font-size="11">rpVehSpd (R-PORT-PROTOTYPE · 需求读)</text>
+    <rect x="54" y="204" width="252" height="44" rx="8" fill="#FFFFFF" stroke="#9DB4D1" stroke-width="1.1"/>
+    <text x="180" y="222" text-anchor="middle" class="label-blue" font-size="11">ComSpec（端口专属属性）</text>
+    <text x="180" y="239" text-anchor="middle" class="mono" font-size="10.5">NONQUEUED-*-COM-SPEC · INIT-VALUE = 0</text>
+    <text x="180" y="274" text-anchor="middle" class="muted" font-size="11">比喻：墙上的插座（属于具体 SWC）</text>
+  </g>
+
+  <!-- Card 2: PortInterface 接口定义 -->
+  <g filter="url(#card-shadow)">
+    <rect x="416" y="118" width="252" height="172" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+    <rect x="417" y="119" width="250" height="34" rx="9" fill="#D8ECD0"/>
+    <text x="542" y="140" text-anchor="middle" class="label-green" font-size="12.5">2. PortInterface（接口定义）</text>
+    <text x="542" y="172" text-anchor="middle" class="mono" font-size="11">IRawVehSpdIf</text>
+    <text x="542" y="191" text-anchor="middle" class="mono" font-size="10.5">(SENDER-RECEIVER-INTERFACE)</text>
+    <rect x="430" y="204" width="224" height="44" rx="8" fill="#FFFFFF" stroke="#8EBE82" stroke-width="1.1"/>
+    <text x="542" y="222" text-anchor="middle" class="label-green" font-size="11">共享复用原则</text>
+    <text x="542" y="239" text-anchor="middle" class="body" font-size="10.5">仅定义形状（不写 InitValue）</text>
+    <text x="542" y="274" text-anchor="middle" class="muted" font-size="11">比喻：工程图纸（可被多端口引用）</text>
+  </g>
+
+  <!-- Card 3: DataElement 数据元素 -->
+  <g filter="url(#card-shadow)">
+    <rect x="764" y="118" width="276" height="172" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+    <rect x="765" y="119" width="274" height="34" rx="9" fill="#F9E1CA"/>
+    <text x="902" y="140" text-anchor="middle" class="label-orange" font-size="12.5">3. DataElement（数据元素）</text>
+    <text x="902" y="172" text-anchor="middle" class="mono" font-size="11">VehSpd : VehSpd_T</text>
+    <text x="902" y="191" text-anchor="middle" class="mono" font-size="10.5">(VARIABLE-DATA-PROTOTYPE)</text>
+    <rect x="778" y="204" width="248" height="44" rx="8" fill="#FFFFFF" stroke="#E5A272" stroke-width="1.1"/>
+    <text x="902" y="222" text-anchor="middle" class="label-orange" font-size="11">数据类型引用</text>
+    <text x="902" y="239" text-anchor="middle" class="mono" font-size="10.5">TYPE-TREF → IMPLEMENTATION-DATA-TYPE</text>
+    <text x="902" y="274" text-anchor="middle" class="muted" font-size="11">比喻：插座里流淌的电（具体数值）</text>
+  </g>
+
+  <!-- 连线与标签 (gap=96px: x=320..416 和 x=668..764) -->
+  <line x1="320" y1="204" x2="414" y2="204" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text x="368" y="192" text-anchor="middle" class="body" font-size="11">端口引用接口</text>
+  <text x="368" y="222" text-anchor="middle" class="muted" font-size="10">INTERFACE-TREF</text>
+
+  <line x1="668" y1="204" x2="762" y2="204" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text x="716" y="192" text-anchor="middle" class="body" font-size="11">接口含数据元素</text>
+  <text x="716" y="222" text-anchor="middle" class="muted" font-size="10">DATA-ELEMENTS</text>
+
+  <!-- 4. 中段：C/S 端口对称对照带 -->
+  <rect x="24" y="318" width="1032" height="106" rx="14" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.3"/>
+  <rect x="40" y="328" width="234" height="24" rx="12" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.1"/>
+  <text x="157" y="344" text-anchor="middle" class="label-purple" font-size="11.5">对称对照：C/S 端口三层（调用流）</text>
+
+  <rect x="40" y="362" width="280" height="48" rx="8" fill="#FFFFFF" stroke="#A994D1" stroke-width="1.2"/>
+  <text x="180" y="382" text-anchor="middle" class="label-purple" font-size="11.5">C/S Port（Client R-Port / Server P-Port）</text>
+  <text x="180" y="400" text-anchor="middle" class="muted" font-size="10.5">客户端 Rte_Call 发起委托，服务端执行回结果</text>
+
+  <rect x="416" y="362" width="252" height="48" rx="8" fill="#FFFFFF" stroke="#A994D1" stroke-width="1.2"/>
+  <text x="542" y="382" text-anchor="middle" class="label-purple" font-size="11.5">CLIENT-SERVER-INTERFACE</text>
+  <text x="542" y="400" text-anchor="middle" class="muted" font-size="10.5">定义可被多客户端调用的服务契约</text>
+
+  <rect x="764" y="362" width="276" height="48" rx="8" fill="#FFFFFF" stroke="#A994D1" stroke-width="1.2"/>
+  <text x="902" y="382" text-anchor="middle" class="label-purple" font-size="11.5">Operation（操作 = 入出参 + 返回值）</text>
+  <text x="902" y="400" text-anchor="middle" class="muted" font-size="10.5">返回 Std_ReturnType (E_OK / E_NOT_OK)</text>
+
+  <line x1="320" y1="386" x2="414" y2="386" stroke="#7B5FB5" stroke-width="1.6" marker-end="url(#arr-purple)"/>
+  <line x1="668" y1="386" x2="762" y2="386" stroke="#7B5FB5" stroke-width="1.6" marker-end="url(#arr-purple)"/>
+
+  <!-- 5. 底部工程总结栏 -->
+  <rect x="24" y="438" width="1032" height="50" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="458" text-anchor="middle" class="label-blue" font-size="12">建模操作顺序：先建 Interface（定义形状）→ 再给 SWC 开 P/R Port（配 ComSpec InitValue）→ 最后连 Assembly/Composition</text>
+  <text x="540" y="477" text-anchor="middle" class="muted" font-size="11">选型口诀：「状态/数值，谁来取都行」选 S/R；「做一件事并要结果」选 C/S ｜ 复合读写可用 PR-PORT-PROTOTYPE</text>
+</svg>

@@ -1,1 +1,132 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="708px" preserveAspectRatio="none" style="width:871px;height:708px;background:#FFFFFF;" version="1.1" viewBox="0 0 871 708" width="871px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="300" x="278.5" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="264" x="296.5" y="42.0459">S32K1xx RM &#32467;&#26500;&#22320;&#22270;&#65306;&#19977;&#22823;&#21306;</text><!--cluster ?????????--><g id="cluster_&#31995;&#32479;&#37197;&#32622;&#21306;&#65288;&#20808;&#35835;&#65289;"><rect fill="#EDF3FA" height="287.79" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="553" x="7" y="77.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="162" x="18" y="106.8027">&#31995;&#32479;&#37197;&#32622;&#21306;&#65288;&#20808;&#35835;&#65289;</text></g><!--cluster ????????--><g id="cluster_&#22806;&#35774;&#21306;&#65288;&#25353;&#38656;&#36827;&#65289;"><rect fill="#EDF3FA" height="144.31" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="776" x="27" y="389.5468"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="144" x="38" y="418.5927">&#22806;&#35774;&#21306;&#65288;&#25353;&#38656;&#36827;&#65289;</text></g><!--cluster ????????--><g id="cluster_&#23384;&#20648;&#19982;&#31995;&#32479;&#26381;&#21153;&#21306;"><rect fill="#EDF3FA" height="144.32" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="796" x="69" y="557.8568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="144" x="80" y="586.9027">&#23384;&#20648;&#19982;&#31995;&#32479;&#26381;&#21153;&#21306;</text></g><!--entity A1--><g id="elem_A1"><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="167" x="84.5" y="144.3368"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="117" x="102.5" y="176.0922">Chip Configuration</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="131" x="102.5" y="193.2499">&#27169;&#22359;&#23454;&#20363;&#28165;&#21333; / &#24046;&#24322;&#34920;</text></g><!--entity A2--><g id="elem_A2"><rect fill="#FFF2CC" height="87.4731" rx="7" ry="7" style="stroke:#BF9000;stroke-width:1.6;" width="189" x="326.5" y="135.7568"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="153" x="344.5" y="167.5122">&#26102;&#38047;&#65306;SCG + PCC + SIM</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="141" x="344.5" y="184.6699">SOSC/SIRC/FIRC/SPLL</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="78" x="344.5" y="201.8276">&#22806;&#35774;&#26102;&#38047;&#38376;&#25511;</text></g><!--entity A3--><g id="elem_A3"><rect fill="#F0EBFA" height="70.3154" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="290" x="23" y="279.2268"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="183" x="41" y="310.9822">&#20302;&#21151;&#32791;&#65306;SMC + PMC + AWIC</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="254" x="41" y="328.1399">HSRUN/RUN/VLPR/STOP1/STOP2/VLPS</text></g><!--entity A4--><g id="elem_A4"><rect fill="#EAF4E4" height="70.3154" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="156" x="388" y="279.2268"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="112" x="406" y="310.9822">&#24341;&#33050;&#19982;&#22797;&#29992;&#65306;PORT</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="120" x="406" y="328.1399">mux / &#19978;&#19979;&#25289; / &#28388;&#27874;</text></g><!--entity B1--><g id="elem_B1"><rect fill="#FDF0E3" height="70.3154" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="251" x="42.5" y="447.5468"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="26" x="60.5" y="479.3022">&#36890;&#35759;</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="215" x="60.5" y="496.4599">FlexCAN / LPUART / LPSPI / LPI2C</text></g><!--entity B2--><g id="elem_B2"><rect fill="#EAF4E4" height="70.3154" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="193" x="368.5" y="447.5468"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="77" x="386.5" y="479.3022">&#23450;&#26102;&#19982; PWM</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="157" x="386.5" y="496.4599">FTM / PDB / LPTMR / PIT</text></g><!--entity B3--><g id="elem_B3"><rect fill="#EAF4E4" height="70.3154" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="150" x="637" y="447.5468"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="26" x="655" y="479.3022">&#27169;&#25311;</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="114" x="655" y="496.4599">ADC / CMP / DAC</text></g><!--entity C1--><g id="elem_C1"><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="167" x="84.5" y="615.8568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="74" x="102.5" y="647.6122">Flash&#65306;FTFC</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="131" x="102.5" y="664.7699">&#32534;&#31243; / &#25830;&#38500; / EEE &#20223;&#30495;</text></g><!--entity C2--><g id="elem_C2"><rect fill="#FDF0E3" height="53.1577" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="201" x="326.5" y="624.4368"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="165" x="344.5" y="656.1922">DMA&#65306;eDMA + DMAMUX</text></g><!--entity C3--><g id="elem_C3"><rect fill="#FCEAEA" height="53.1577" rx="7" ry="7" style="stroke:#D9534F;stroke-width:1.6;" width="246" x="603" y="624.4368"/><text fill="#A12F2B" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="210" x="621" y="656.1922">&#30417;&#25511;&#65306;WDOG / EWM / CRC / &#22797;&#20301;</text></g><!--link A1 to A2--><!--link A3 to A4--><!--link A1 to A3--><!--link B1 to B2--><!--link B2 to B3--><!--link C1 to C2--><!--link C2 to C3--><!--link A3 to B1--><!--link B1 to C1--><!--SRC=[TP9HJzfG5CVV-odkU5sG03wQ9N0HHqQbQN4i6Nj0wQ2nt99Q8ikon1XDHCHaSygcJC92Pb-6IqmsCb2_3BSjJtw5dTikYzgPjAUt9pt_S_ex_qSAML5hHHdDp8J-NOQcgMkXQgsY1esoN963gyip2hnnXcAeCfAYaMVXUXs9FB971zRf5ktye2TND-FZoR11-sTqxpV76LeL6HfQrWn3gw2YeiihXg8HZgiMLbOB9Ha5x8kHFUfEjrlsvG1ARiOxT7l7EH_TZ1i1z9P3Y9KKI0aw1d1PgIAiaTTAgQONc52UM6QFVcdJmUdagcaDjsdh48KG_JMWuqsdPmPGOGt5mcXkRbcjoK-UtDMpsZ-d7xemiOGNq6CaO0nHIl5v8cKa799I8WubMP24T3fFQF_86LnvHTEsQUsVUV8Ha7yZgwgsVh_1v7AVxdQTZJRhmJDrmOsnN0hdoLD9N5eCiVjvMX13KZOZXDqOOGd94u-2UBMcLrNVz7Hyw6m1x7tQRzaVJMWXPCHidbHgTK0m6UvEXashsO2pDUfR5ryzlLdGA-coJ5mvG1DyMLQAHPcyqfLIsGZ2xx1yr9-VlVTzKLida8voxswjqsFaBTBQQqmx6yxroVzsETquTWRdUP9KvJgEBSAKQM4f9cRTWoIat6SgWjsfuso3cWwbVWg3OzW8K4123XQNpF9GAIJYRdsM5zbRAkkfHExy-sqZc3shsSsJM0B3zvWN82PYVtj7xrJ5_SJYZ1Y8-_Btq7p_H3TDcDIplDLfqTqUaFAXIQg5jJAiCvbDWaliyP5jDjaM3xvDF_VXC3y_ZoQZQxlJTGV43zaxmST0HOO7M0uYl_J2AuWyIDC-UG-sXgfS8hF0MkKOJYmoB62poMNBKs1CTBdebcC_4So8O3yHx1AvRIxFHF4m5_Sv2uV_0000]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="606" viewBox="0 0 1100 606">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1100" height="606" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="550" y="34" text-anchor="middle" font-size="18" class="title">S32K1xx RM 结构地图：三大区</text>
+  <text x="550" y="54" text-anchor="middle" font-size="12" class="subtitle">NXP S32K1xx 一本通（Cortex-M4F）· 推荐“系统配置区”作序章通读，外设区按需进入，存储与服务区按里程碑精读</text>
+
+  <!-- 3. 第一区：系统配置区（先读）(y=72..220) -->
+  <rect x="24" y="72" width="1052" height="148" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="42" y="80" width="248" height="24" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="166" y="96" text-anchor="middle" font-size="12" class="label-blue">① 系统配置区（先通读序章）</text>
+  <text x="306" y="96" font-size="11" class="muted">约百页建立三张全局图：时钟树 + 低功耗唤醒源 + 引脚复用，避免“没开时钟读全 0”</text>
+
+  <!-- A1: Chip Configuration -->
+  <rect x="42" y="112" width="236" height="94" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="43" y="113" width="234" height="26" rx="9" fill="#DCE7F5"/>
+  <text x="160" y="131" text-anchor="middle" font-size="12.5" class="label-blue">Chip Configuration</text>
+  <text x="160" y="156" text-anchor="middle" font-size="11.5" class="body">派生型号模块实例清单</text>
+  <text x="160" y="176" text-anchor="middle" font-size="11.5" class="body">各芯片通道数与资源差异表</text>
+  <text x="160" y="195" text-anchor="middle" font-size="11" class="muted">抄例程前必核通道是否存在</text>
+
+  <!-- A2: 时钟 SCG + PCC + SIM -->
+  <rect x="294" y="112" width="236" height="94" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="295" y="113" width="234" height="26" rx="9" fill="#FCE8B2"/>
+  <text x="412" y="131" text-anchor="middle" font-size="12.5" class="label-yellow">时钟：SCG + PCC + SIM</text>
+  <text x="412" y="156" text-anchor="middle" font-size="11.5" class="body">SOSC / SIRC / FIRC / SPLL</text>
+  <text x="412" y="176" text-anchor="middle" font-size="11.5" class="body">PCC 外设时钟门控使能</text>
+  <text x="412" y="195" text-anchor="middle" font-size="11" class="muted">经典坑：先开门控再读写外设</text>
+
+  <!-- A3: 低功耗 SMC + PMC + AWIC -->
+  <rect x="546" y="112" width="236" height="94" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="547" y="113" width="234" height="26" rx="9" fill="#E3DAF7"/>
+  <text x="664" y="131" text-anchor="middle" font-size="12.5" class="label-purple">低功耗：SMC + PMC + AWIC</text>
+  <text x="664" y="156" text-anchor="middle" font-size="11.5" class="body">HSRUN / RUN / VLPR / STOP / VLPS</text>
+  <text x="664" y="176" text-anchor="middle" font-size="11.5" class="body">PORT / LPTMR / RTC 唤醒源</text>
+  <text x="664" y="195" text-anchor="middle" font-size="11" class="muted">（S32K3 改由 WKPU 统一管理）</text>
+
+  <!-- A4: 引脚与复用 PORT -->
+  <rect x="798" y="112" width="260" height="94" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="799" y="113" width="258" height="26" rx="9" fill="#D5E9CB"/>
+  <text x="928" y="131" text-anchor="middle" font-size="12.5" class="label-green">引脚与复用：PORT</text>
+  <text x="928" y="156" text-anchor="middle" font-size="11.5" class="body">PCR[MUX] 功能复用与引脚中断</text>
+  <text x="928" y="176" text-anchor="middle" font-size="11.5" class="body">上下拉、数字滤波与斜率配置</text>
+  <text x="928" y="195" text-anchor="middle" font-size="11" class="muted">电气极限与封装脚位查 Data Sheet</text>
+
+  <!-- 箭头 Zone 1 -> Zone 2 -->
+  <line x1="550" y1="220" x2="550" y2="236" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- 4. 第二区：外设区（按需进）(y=238..374) -->
+  <rect x="24" y="238" width="1052" height="136" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="42" y="246" width="238" height="24" rx="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="161" y="262" text-anchor="middle" font-size="12" class="label-green">② 外设区（按任务逐模块进）</text>
+  <text x="296" y="262" font-size="11" class="muted">每章先读 Functional Description 框图再查寄存器（如 FlexCAN ESR1[ERROVR] 位域）</text>
+
+  <!-- B1: 通讯 -->
+  <rect x="42" y="278" width="320" height="84" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="43" y="279" width="318" height="26" rx="9" fill="#FAE2CC"/>
+  <text x="202" y="297" text-anchor="middle" font-size="12.5" class="label-orange">通讯外设</text>
+  <text x="202" y="322" text-anchor="middle" font-size="11.5" class="body">FlexCAN（CAN / CAN-FD）/ LPUART</text>
+  <text x="202" y="344" text-anchor="middle" font-size="11.5" class="body">LPSPI / LPI2C ·（S32K3 增 Enhanced Rx FIFO）</text>
+
+  <!-- B2: 定时与 PWM -->
+  <rect x="390" y="278" width="320" height="84" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="391" y="279" width="318" height="26" rx="9" fill="#D5E9CB"/>
+  <text x="550" y="297" text-anchor="middle" font-size="12.5" class="label-green">定时与 PWM</text>
+  <text x="550" y="322" text-anchor="middle" font-size="11.5" class="body">FTM 灵活定时器 / PDB 可编程延迟块</text>
+  <text x="550" y="344" text-anchor="middle" font-size="11.5" class="body">LPTMR 低功耗定时器 / PIT 周期中断定时器</text>
+
+  <!-- B3: 模拟 -->
+  <rect x="738" y="278" width="320" height="84" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="739" y="279" width="318" height="26" rx="9" fill="#D5E9CB"/>
+  <text x="898" y="297" text-anchor="middle" font-size="12.5" class="label-green">模拟外设</text>
+  <text x="898" y="322" text-anchor="middle" font-size="11.5" class="body">ADC 模数转换器 / CMP 模拟比较器</text>
+  <text x="898" y="344" text-anchor="middle" font-size="11.5" class="body">DAC 数模转换（S32K3 增 BCTU 触发链）</text>
+
+  <!-- 箭头 Zone 2 -> Zone 3 -->
+  <line x1="550" y1="374" x2="550" y2="390" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- 5. 第三区：存储与系统服务区 (y=392..528) -->
+  <rect x="24" y="392" width="1052" height="136" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="42" y="400" width="278" height="24" rx="12" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.2"/>
+  <text x="181" y="416" text-anchor="middle" font-size="12" class="label-red">③ 存储与系统服务区（按里程碑精读）</text>
+  <text x="336" y="416" font-size="11" class="muted">做 NVM / DMA / 看门狗与安全机制时整章细读，严防编程取指冲突与解锁超时</text>
+
+  <!-- C1: Flash FTFC -->
+  <rect x="42" y="432" width="320" height="84" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="43" y="433" width="318" height="26" rx="9" fill="#DCE7F5"/>
+  <text x="202" y="451" text-anchor="middle" font-size="12.5" class="label-blue">Flash：FTFC</text>
+  <text x="202" y="476" text-anchor="middle" font-size="11.5" class="body">命令写序列 / 擦写例程须放 RAM 执行</text>
+  <text x="202" y="498" text-anchor="middle" font-size="11.5" class="body">FlexRAM + DEPartition EEE 仿真 EEPROM</text>
+
+  <!-- C2: DMA -->
+  <rect x="390" y="432" width="320" height="84" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="391" y="433" width="318" height="26" rx="9" fill="#FAE2CC"/>
+  <text x="550" y="451" text-anchor="middle" font-size="12.5" class="label-orange">DMA：eDMA + DMAMUX</text>
+  <text x="550" y="476" text-anchor="middle" font-size="11.5" class="body">多通道直接内存访问与 TCD 传输描述符</text>
+  <text x="550" y="498" text-anchor="middle" font-size="11.5" class="body">DMAMUX 负责外设触发源通道路由映射</text>
+
+  <!-- C3: 监控 WDOG / EWM / CRC / 复位 -->
+  <rect x="738" y="432" width="320" height="84" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.6" filter="url(#card-shadow)"/>
+  <rect x="739" y="433" width="318" height="26" rx="9" fill="#F8D7D6"/>
+  <text x="898" y="451" text-anchor="middle" font-size="12.5" class="label-red">监控：WDOG / EWM / CRC / 复位</text>
+  <text x="898" y="476" text-anchor="middle" font-size="11.5" class="body">WDOG_CNT 写 0xD928C520 解锁（128 周期窗口）</text>
+  <text x="898" y="498" text-anchor="middle" font-size="11.5" class="body">复位向量表 / FSEC 闪存配置字段（启动入口）</text>
+
+  <!-- 6. 底部工程总结栏 -->
+  <rect x="24" y="540" width="1052" height="52" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="550" y="561" text-anchor="middle" font-size="12.5" class="label-blue">S32K3xx 跨代差异（两本不同的 RM）：Cortex-M7 多核 · PORT→SIUL2 · SCG/PCC→MC_CGM/MC_ME · FTM→eMIOS · 增 HSE-B / XRDC</text>
+  <text x="550" y="581" text-anchor="middle" font-size="11" class="muted">文档四件套：RM 查机制与寄存器 · Data Sheet 查引脚/电气/EEE 循环寿命 · Errata 对硅步进（如 1N83H）· S32K3 另配独立 Safety Manual</text>
+</svg>

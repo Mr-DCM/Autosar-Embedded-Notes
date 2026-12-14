@@ -1,1 +1,180 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="824px" preserveAspectRatio="none" style="width:512px;height:824px;background:#FFFFFF;" version="1.1" viewBox="0 0 512 824" width="512px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="359" x="75" y="15"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="323" x="93" y="52.0459">Fee &#36861;&#21152;&#20889;&#19982;&#30952;&#25439;&#22343;&#34913;&#65288;&#22403;&#22334;&#22238;&#25910;&#65289;&#30452;&#35273;</text><ellipse cx="250.5" cy="90.7568" fill="#1F3A5F" rx="10" ry="10" style="stroke:#5A6B84;stroke-width:1.0;"/><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="159" x="171" y="120.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="123" x="189" y="152.5122">&#19978;&#23618;&#35831;&#27714;&#26356;&#26032; BlockX</text><polygon fill="#FFF2CC" points="191.5,193.9146,309.5,193.9146,321.5,219.0723,309.5,244.23,191.5,244.23,179.5,219.0723,191.5,193.9146" style="stroke:#BF9000;stroke-width:1.6;"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="91" x="199.5" y="215.6699">&#27963;&#36291;&#39029;&#21097;&#20313;&#31354;&#38388;</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="102" x="199.5" y="232.8276">&#22815;&#25918; &#22359;&#22836;+&#25968;&#25454; ?</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="159.5" y="207.9316">&#22815;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="24" x="329.5" y="207.9316">&#39029;&#28385;</text><rect fill="#EAF4E4" height="70.3154" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="192" x="27" y="254.23"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="156" x="45" y="285.9854">&#22312;&#27963;&#36291;&#39029;&#23614;&#37096;&#36861;&#21152;&#20889;&#26032;&#21103;&#26412;</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="121" x="45" y="303.1431">(&#22359;&#22836; VALID + &#25968;&#25454;)</text><rect fill="#FDF0E3" height="70.3154" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="224" x="11" y="359.5454"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="188" x="29" y="391.3008">&#25226;&#26087;&#21103;&#26412;&#22359;&#22836;&#29366;&#24577;&#20301;&#25913; INVALID</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="180" x="29" y="408.4585">(&#21482;&#21160;&#20960;&#20010;&#23383;&#33410;&#65292;1&#8594;0&#65292;&#19981;&#29992;&#25830;)</text><rect fill="#FFF2CC" height="53.1577" rx="7" ry="7" style="stroke:#BF9000;stroke-width:1.6;" width="145" x="305.5" y="254.23"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="109" x="323.5" y="285.9854">&#35302;&#21457;&#22403;&#22334;&#22238;&#25910; (GC)</text><rect fill="#F0EBFA" height="70.3154" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="179" x="288.5" y="342.3877"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="143" x="306.5" y="374.1431">&#25361;&#25830;&#20889;&#35745;&#25968;&#26368;&#20302;&#30340;&#20581;&#24247;&#39029;</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="125" x="306.5" y="391.3008">(&#30952;&#25439;&#22343;&#34913;&#30340;&#26680;&#24515;&#19968;&#27493;)</text><rect fill="#FDF0E3" height="53.1577" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="246" x="255" y="447.7031"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="210" x="273" y="479.4585">Fls_Erase &#25830;&#20928;&#35813;&#39029;&#65288;+1 &#27425;&#25830;&#35745;&#25968;&#65289;</text><rect fill="#EAF4E4" height="70.3154" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="187" x="284.5" y="520.8608"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="151" x="302.5" y="552.6162">&#25226;&#27963;&#36291;&#39029;&#37324;&#20173; VALID &#30340;&#22359;</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="78" x="302.5" y="569.7739">&#25644;&#23478;&#20889;&#20837;&#26032;&#39029;</text><rect fill="#FDF0E3" height="53.1577" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="192" x="282" y="611.1763"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="156" x="300" y="642.9316">&#20999;&#25442;&#27963;&#36291;&#39029;&#65292;&#26087;&#39029;&#26631;&#35760;&#24453;&#25830;</text><polygon fill="#FFF2CC" points="250.5,674.334,262.5,686.334,250.5,698.334,238.5,686.334,250.5,674.334" style="stroke:#BF9000;stroke-width:1.6;"/><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="188" x="156.5" y="718.334"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="152" x="174.5" y="750.0894">&#20316;&#19994;&#23436;&#25104;&#65292;&#36880;&#23618;&#19978;&#25253; NvM</text><ellipse cx="250.5" cy="802.4917" fill="none" rx="11" ry="11" style="stroke:#5A6B84;stroke-width:1.0;"/><ellipse cx="250.5" cy="802.4917" fill="#1F3A5F" rx="6" ry="6" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="250.5" x2="250.5" y1="100.7568" y2="120.7568"/><polygon fill="#5A6B84" points="246.5,110.7568,250.5,120.7568,254.5,110.7568,250.5,114.7568" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="123" x2="123" y1="324.5454" y2="359.5454"/><polygon fill="#5A6B84" points="119,349.5454,123,359.5454,127,349.5454,123,353.5454" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="378" x2="378" y1="307.3877" y2="342.3877"/><polygon fill="#5A6B84" points="374,332.3877,378,342.3877,382,332.3877,378,336.3877" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="378" x2="378" y1="412.7031" y2="447.7031"/><polygon fill="#5A6B84" points="374,437.7031,378,447.7031,382,437.7031,378,441.7031" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="378" x2="378" y1="500.8608" y2="520.8608"/><polygon fill="#5A6B84" points="374,510.8608,378,520.8608,382,510.8608,378,514.8608" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="378" x2="378" y1="591.1763" y2="611.1763"/><polygon fill="#5A6B84" points="374,601.1763,378,611.1763,382,601.1763,378,605.1763" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="179.5" x2="123" y1="219.0723" y2="219.0723"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="123" x2="123" y1="219.0723" y2="254.23"/><polygon fill="#5A6B84" points="119,244.23,123,254.23,127,244.23,123,248.23" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="321.5" x2="378" y1="219.0723" y2="219.0723"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="378" x2="378" y1="219.0723" y2="254.23"/><polygon fill="#5A6B84" points="374,244.23,378,254.23,382,244.23,378,248.23" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="123" x2="123" y1="429.8608" y2="686.334"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="123" x2="238.5" y1="686.334" y2="686.334"/><polygon fill="#5A6B84" points="228.5,682.334,238.5,686.334,228.5,690.334,232.5,686.334" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="378" x2="378" y1="664.334" y2="686.334"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="378" x2="262.5" y1="686.334" y2="686.334"/><polygon fill="#5A6B84" points="272.5,682.334,262.5,686.334,272.5,690.334,268.5,686.334" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="250.5" x2="250.5" y1="173.9146" y2="193.9146"/><polygon fill="#5A6B84" points="246.5,183.9146,250.5,193.9146,254.5,183.9146,250.5,187.9146" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="250.5" x2="250.5" y1="698.334" y2="718.334"/><polygon fill="#5A6B84" points="246.5,708.334,250.5,718.334,254.5,708.334,250.5,712.334" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="250.5" x2="250.5" y1="771.4917" y2="791.4917"/><polygon fill="#5A6B84" points="246.5,781.4917,250.5,791.4917,254.5,781.4917,250.5,785.4917" style="stroke:#5A6B84;stroke-width:1.0;"/><!--SRC=[NP9TJzfG6CVl-odExY14dBVEkEpDnMJpSja5oO9wTCJQ4YXRTeSmBJHKSMCZ2YZTHD0WOCAWanU_ozBdj5pn5VQKCiGbJPgUq-Vt_Cx_F0y2mXeVMQV4wvsTF98eyk7PO6IRdv7UqsqwixNg3U0N9mKadf8bIebrsmEb27j7Xhvl_gmmzHGAigLfmsu2JkAGxqFkX6LQmsxIp3MjSfBZmf8_977pXgx0TSogjzbrZEMQx7k3FEN5jQstZyZ2mYeVeOkBN623k5YpOxNZ0-qN92-Ctf5vSJF8Ddq2d9soJ9z08GjdJG_xrc1gZJns4_GKY0jttHmXyv2ltDKt-eDuPUAB3I5PP_cgJt0v5FBcoQlbvyH379hR5jaCKIgW2RAOeh1isQbn2aobnQ8xHazbcTzaUMLKRjCEBa6fW5mqz4kuobfARDXDpVtP-_8GtuQkcfaA-te-meiXlx1fdvJoOKfSQCawsiZSAf_3mU5qXCJryjcew1FbUV7ZM2frY2myZbNJREryrEZjcyUVOQS4DstaeS_qjU0MA-fm6pVqABigZNZ1I2Z8KuUtn8VVlGZvKSR6ob6hNa88NgPdZh2gXejE8xpFU_xZVFvbFP1JHaST1shh5B8-WQMhK6kXA-oMC7tyxR-48I4pzSS4WcbXu7OcHTcgDQ2_Y-tlfoQi1pPmb7fvGp-6MeebqbWqYAPnid2-c58YAnzUJmrKM1A3Vm40]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="584" viewBox="0 0 1100 584">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+    <marker id="arr-yellow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#BF9000"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1100" height="584" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="550" y="34" text-anchor="middle" font-size="18" class="title">Fee 追加写与磨损均衡（垃圾回收 GC）机制</text>
+  <text x="550" y="54" text-anchor="middle" font-size="12" class="subtitle">用“追加写不覆写 + 选最低擦写计数页 GC + 页状态机”把先擦后写 Flash 模拟成随写随改 EEPROM</text>
+
+  <!-- 3. 上区：追加写 vs 垃圾回收决策流 (y=72..314) -->
+  <rect x="24" y="72" width="1052" height="242" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 入口 & 判断 -->
+  <rect x="42" y="96" width="160" height="72" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="42" y="96" width="160" height="24" rx="8" fill="#DCE7F5" stroke="#7A96BC" stroke-width="1.1"/>
+  <text x="122" y="112" text-anchor="middle" font-size="11.5" class="label-blue">1. 写请求入队</text>
+  <text x="122" y="136" text-anchor="middle" font-size="11" class="body">Fee_Write(BlockX)</text>
+  <text x="122" y="154" text-anchor="middle" font-size="10.5" class="muted">受理并返回 E_OK</text>
+
+  <line x1="202" y1="132" x2="238" y2="132" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+
+  <rect x="242" y="96" width="186" height="72" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="242" y="96" width="186" height="24" rx="8" fill="#FAE6A8" stroke="#BF9000" stroke-width="1.1"/>
+  <text x="335" y="112" text-anchor="middle" font-size="11.5" class="label-yellow">2. 检查活跃页空间</text>
+  <text x="335" y="136" text-anchor="middle" font-size="11" class="body">ActiveFree &gt;=</text>
+  <text x="335" y="154" text-anchor="middle" font-size="10.5" class="body">块头(Hdr) + BlockSize ?</text>
+
+  <!-- 分支 A：空间足够 (y=96..168) -->
+  <line x1="428" y1="132" x2="496" y2="132" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <rect x="434" y="106" width="56" height="20" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1"/>
+  <text x="462" y="120" text-anchor="middle" font-size="10.5" class="label-green">够用</text>
+
+  <rect x="500" y="96" width="204" height="72" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="500" y="96" width="204" height="24" rx="8" fill="#D5E9CB" stroke="#5B9A4D" stroke-width="1.1"/>
+  <text x="602" y="112" text-anchor="middle" font-size="11.5" class="label-green">3A. 尾部追加写新副本</text>
+  <text x="602" y="136" text-anchor="middle" font-size="11" class="body">写新块头(BlockX | VALID)</text>
+  <text x="602" y="154" text-anchor="middle" font-size="10.5" class="label-green">+ 新数据（顺序不可反）</text>
+
+  <line x1="704" y1="132" x2="732" y2="132" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+
+  <rect x="736" y="96" width="186" height="72" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="736" y="96" width="186" height="24" rx="8" fill="#FBE0C6" stroke="#E07B39" stroke-width="1.1"/>
+  <text x="829" y="112" text-anchor="middle" font-size="11.5" class="label-orange">4A. 失效旧副本块头</text>
+  <text x="829" y="136" text-anchor="middle" font-size="11" class="body">改旧块头状态 → INVALID</text>
+  <text x="829" y="154" text-anchor="middle" font-size="10.5" class="muted">仅写几字节，无需擦整页</text>
+
+  <!-- 分支 B：页满触发 GC (y=218..294) -->
+  <path d="M 335 168 L 335 198 L 136 198 L 136 216" fill="none" stroke="#BF9000" stroke-width="1.8" marker-end="url(#arr-yellow)"/>
+  <rect x="150" y="172" width="172" height="22" rx="9" fill="#FFF2CC" stroke="#BF9000" stroke-width="1"/>
+  <text x="236" y="187" text-anchor="middle" font-size="10.5" class="label-yellow">页满 → 触发垃圾回收 GC</text>
+
+  <rect x="42" y="220" width="190" height="74" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="42" y="220" width="190" height="24" rx="8" fill="#E3DAF7" stroke="#7B5FB5" stroke-width="1.1"/>
+  <text x="137" y="236" text-anchor="middle" font-size="11.5" class="label-purple">3B. 选擦写计数最低页</text>
+  <text x="137" y="260" text-anchor="middle" font-size="11" class="body">遍历页头 min(EraseCnt)</text>
+  <text x="137" y="278" text-anchor="middle" font-size="10.5" class="label-purple">磨损均衡核心一步</text>
+
+  <line x1="232" y1="257" x2="262" y2="257" stroke="#7B5FB5" stroke-width="1.6" marker-end="url(#arr-purple)"/>
+
+  <rect x="266" y="220" width="186" height="74" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="266" y="220" width="186" height="24" rx="8" fill="#FBE0C6" stroke="#E07B39" stroke-width="1.1"/>
+  <text x="359" y="236" text-anchor="middle" font-size="11.5" class="label-orange">4B. Fls_Erase 擦净新页</text>
+  <text x="359" y="260" text-anchor="middle" font-size="11" class="body">整扇区擦除候选页</text>
+  <text x="359" y="278" text-anchor="middle" font-size="10.5" class="muted">记录新页擦写计数 +1</text>
+
+  <line x1="452" y1="257" x2="482" y2="257" stroke="#E07B39" stroke-width="1.6" marker-end="url(#arr-orange)"/>
+
+  <rect x="486" y="220" width="218" height="74" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="486" y="220" width="218" height="24" rx="8" fill="#D5E9CB" stroke="#5B9A4D" stroke-width="1.1"/>
+  <text x="595" y="236" text-anchor="middle" font-size="11.5" class="label-green">5B. 搬迁仍 VALID 的块</text>
+  <text x="595" y="260" text-anchor="middle" font-size="11" class="body">只搬有效最新块 + 写 BlockX</text>
+  <text x="595" y="278" text-anchor="middle" font-size="10.5" class="muted">所有 INVALID 垃圾留旧页抛弃</text>
+
+  <line x1="704" y1="257" x2="732" y2="257" stroke="#5B9A4D" stroke-width="1.6" marker-end="url(#arr-green)"/>
+
+  <rect x="736" y="220" width="186" height="74" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="736" y="220" width="186" height="24" rx="8" fill="#DCE7F5" stroke="#7A96BC" stroke-width="1.1"/>
+  <text x="829" y="236" text-anchor="middle" font-size="11.5" class="label-blue">6B. 切换活跃/待擦页</text>
+  <text x="829" y="260" text-anchor="middle" font-size="11" class="body">新页置 ACTIVE 接收后续写</text>
+  <text x="829" y="278" text-anchor="middle" font-size="10.5" class="muted">旧页置 FULL/ERASE 待擦</text>
+
+  <!-- 右侧汇总上报 NvM 节点 -->
+  <rect x="954" y="138" width="106" height="114" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6" filter="url(#card-shadow)"/>
+  <text x="1007" y="170" text-anchor="middle" font-size="12" class="label-blue">5. 完成上报</text>
+  <text x="1007" y="192" text-anchor="middle" font-size="10.5" class="body">JobEnd 回调</text>
+  <text x="1007" y="210" text-anchor="middle" font-size="10.5" class="body">逐层通知 NvM</text>
+  <text x="1007" y="230" text-anchor="middle" font-size="10.5" class="label-green">MEMIF_JOB_OK</text>
+
+  <path d="M 922 132 L 1007 132 L 1007 136" fill="none" stroke="#5B9A4D" stroke-width="1.6" marker-end="url(#arr-green)"/>
+  <path d="M 922 257 L 1007 257 L 1007 254" fill="none" stroke="#7A96BC" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+
+  <!-- 4. 下区：物理页状态机与动态块头视图 (y=328..510) -->
+  <rect x="24" y="328" width="1052" height="182" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <text x="42" y="352" font-size="12" class="label-blue">虚拟页物理视图与页状态机（EMPTY → ACTIVE → FULL → ERASE · 重启扫页即可恢复一致视图）</text>
+
+  <!-- Page 0: ACTIVE -->
+  <rect x="42" y="366" width="448" height="128" rx="10" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="42" y="366" width="448" height="26" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="56" y="383" font-size="11.5" class="label-green">Page 0 · 状态 ACTIVE（当前追加页 · 擦写计数 102）</text>
+
+  <rect x="54" y="406" width="76" height="72" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.1"/>
+  <text x="92" y="434" text-anchor="middle" font-size="10.5" class="label-blue">页头</text>
+  <text x="92" y="452" text-anchor="middle" font-size="10" class="body">ACTIVE</text>
+  <text x="92" y="468" text-anchor="middle" font-size="10" class="muted">cnt=102</text>
+
+  <rect x="138" y="406" width="84" height="72" rx="6" fill="#FCEAEA" stroke="#E29A97" stroke-width="1.1"/>
+  <text x="180" y="434" text-anchor="middle" font-size="10.5" class="label-red">BlkX 旧</text>
+  <text x="180" y="452" text-anchor="middle" font-size="10" class="label-red">INVALID</text>
+  <text x="180" y="468" text-anchor="middle" font-size="10" class="muted">已失效</text>
+
+  <rect x="230" y="406" width="82" height="72" rx="6" fill="#EAF4E4" stroke="#8EBE82" stroke-width="1.1"/>
+  <text x="271" y="434" text-anchor="middle" font-size="10.5" class="label-green">BlkY</text>
+  <text x="271" y="452" text-anchor="middle" font-size="10" class="label-green">VALID</text>
+  <text x="271" y="468" text-anchor="middle" font-size="10" class="muted">有效副本</text>
+
+  <rect x="320" y="406" width="84" height="72" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.3"/>
+  <text x="362" y="434" text-anchor="middle" font-size="10.5" class="label-green">BlkX 新</text>
+  <text x="362" y="452" text-anchor="middle" font-size="10" class="label-green">VALID</text>
+  <text x="362" y="468" text-anchor="middle" font-size="10" class="muted">读取最新</text>
+
+  <rect x="412" y="406" width="66" height="72" rx="6" fill="#F7F9FC" stroke="#CBD5E1" stroke-width="1.1" stroke-dasharray="3,2"/>
+  <text x="445" y="439" text-anchor="middle" font-size="10" class="muted">空白</text>
+  <text x="445" y="455" text-anchor="middle" font-size="10" class="muted">追加区</text>
+
+  <!-- Page 1: EMPTY (Selected for GC) -->
+  <rect x="514" y="366" width="268" height="128" rx="10" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="514" y="366" width="268" height="26" rx="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.2"/>
+  <text x="528" y="383" font-size="11.5" class="label-purple">Page 1 · 状态 EMPTY（计数 98 最低 ★）</text>
+  <text x="648" y="424" text-anchor="middle" font-size="11" class="body">下轮 GC 优先选作目标页</text>
+  <text x="648" y="446" text-anchor="middle" font-size="10.5" class="label-purple">擦净后承接 BlkY、BlkX 新副本</text>
+  <text x="648" y="468" text-anchor="middle" font-size="10.5" class="muted">长期将各页擦写次数拉平</text>
+
+  <!-- Page 2: FULL / ERASE -->
+  <rect x="806" y="366" width="252" height="128" rx="10" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="806" y="366" width="252" height="26" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.2"/>
+  <text x="820" y="383" font-size="11.5" class="label-orange">Page 2 · FULL → ERASE（计数 105）</text>
+  <text x="932" y="424" text-anchor="middle" font-size="11" class="body">已无任何 VALID 块或已搬空</text>
+  <text x="932" y="446" text-anchor="middle" font-size="10.5" class="label-orange">等待 Fls_Erase 整扇区擦除</text>
+  <text x="932" y="468" text-anchor="middle" font-size="10.5" class="muted">擦除成功后切回 EMPTY 备用</text>
+
+  <!-- 5. 底部工程总结栏 -->
+  <rect x="24" y="520" width="1052" height="48" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="550" y="540" text-anchor="middle" font-size="12" class="label-blue">掉电一致性铁律：永远“先写新副本 (VALID)，后失效旧块头 (INVALID)”——半写数据无 VALID 尾标会被重启扫描自动丢弃</text>
+  <text x="550" y="558" text-anchor="middle" font-size="11" class="muted">设计提示：寿命估算按 (扇区上限 × 页数 × 页容量/块长) 留 10 倍裕量；GC 整页搬家耗时远超单块写，超时须按最坏 GC 预算</text>
+</svg>

@@ -1,1 +1,122 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="788px" preserveAspectRatio="none" style="width:891px;height:788px;background:#FFFFFF;" version="1.1" viewBox="0 0 891 788" width="891px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="347" x="270.5" y="15"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="311" x="288.5" y="52.0459">&#36861;&#19968;&#26465;&#20449;&#21495;&#30340;&#36335;&#24452;&#65306;&#20174;&#23439;&#21040; PduR &#36335;&#30001;</text><ellipse cx="440.5" cy="90.7568" fill="#1F3A5F" rx="10" ry="10" style="stroke:#5A6B84;stroke-width:1.0;"/><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="272" x="304.5" y="120.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="236" x="322.5" y="152.5122">SWC &#37324;&#25214;&#21040; Rte_Read / Rte_Write &#23439;&#21517;</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="208" x="336.5" y="193.9146"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="172" x="354.5" y="225.6699">&#25171;&#24320; Rte_&lt;Cmp&gt;.h &#30475;&#23439;&#22768;&#26126;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="135" x="354.5" y="242.8276">&#65288;&#31471;&#21475; + &#25968;&#25454;&#20803;&#32032;&#21517;&#65289;</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="139" x="371" y="284.23"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="103" x="389" y="315.9854">&#36339; Rte.c &#25214;&#23439;&#23450;&#20041;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="102" x="389" y="333.1431">&#65288;#define &#23637;&#24320;&#65289;</text><polygon fill="#FFF2CC" points="48,374.5454,122,374.5454,134,391.1243,122,407.7031,48,407.7031,36,391.1243,48,374.5454" style="stroke:#BF9000;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="48" x="97" y="428.4004">&#26412;&#26680;&#21464;&#37327;</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="58" x="56" y="396.3008">&#23637;&#24320;&#25351;&#21521;?</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="148" x="11" y="458.4792"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="82" x="29" y="490.2346">&#21516;&#26680; S/R &#30452;&#36830;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="112" x="29" y="507.3923">&#65288;&#26597;&#25552;&#20379;&#26041; SWC&#65289;</text><polygon fill="#FFF2CC" points="196.5,365.9666,373.5,365.9666,385.5,391.1243,373.5,416.282,196.5,416.282,184.5,391.1243,196.5,365.9666" style="stroke:#BF9000;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="36" x="297" y="436.9792">&#36890;&#20449;&#26632;</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="161" x="204.5" y="387.7219">&#23637;&#24320;&#21547; Com_ReceiveSignal</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="113" x="204.5" y="404.8796">/ Com_SendSignal</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="227" x="171.5" y="467.0581"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="146" x="189.5" y="498.8135">&#25343; SignalId &#26597; Com &#37197;&#32622;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="191" x="189.5" y="515.9712">&#8594; SignalToPduGroup &#8594; I-PDU</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="232" x="169" y="572.3735"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="134" x="187" y="604.1289">I-PDU &#32463; PduR &#36335;&#30001;&#34920;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="196" x="187" y="621.2866">&#8594; CanIf / Can &#39537;&#21160;&#65288;&#21457;&#36865;&#26041;&#21521;&#65289;</text><polygon fill="#FFF2CC" points="433,365.9666,607,365.9666,619,391.1243,607,416.282,433,416.282,421,391.1243,433,365.9666" style="stroke:#BF9000;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="24" x="532" y="436.9792">&#36328;&#26680;</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="158" x="441" y="387.7219">&#23637;&#24320;&#21547; IocRead / IocWrite</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="146" x="441" y="404.8796">&#25110; IocSend / IocReceive</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="104" x="627" y="379.9836">&#20854;&#20182;&#23439; / BSW &#26381;&#21153;</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="197" x="421.5" y="467.0581"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="161" x="439.5" y="498.8135">IOC &#36890;&#36947; &#8594; &#23545;&#26041;&#26680;&#30340; SWC</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="102" x="439.5" y="515.9712">&#65288;&#35814;&#35265; 03-IOC&#65289;</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="241" x="639" y="493.6392"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="152" x="657" y="525.3945">&#26597;&#23545;&#24212; BSW/Service &#25509;&#21475;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="205" x="657" y="542.5522">&#65288;&#22914; C/S &#35843;&#29992;&#12289;&#27169;&#24335;&#20999;&#25442;&#12289;NvM&#65289;</text><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="275" x="303" y="682.689"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="239" x="321" y="714.4443">&#32467;&#35770;&#65306;&#20449;&#21495;&#36335;&#24452; = &#23439;&#23450;&#20041;&#37324;&#30340;&#20989;&#25968;&#35843;&#29992;&#38142;</text><ellipse cx="440.5" cy="766.8467" fill="none" rx="11" ry="11" style="stroke:#5A6B84;stroke-width:1.0;"/><ellipse cx="440.5" cy="766.8467" fill="#1F3A5F" rx="6" ry="6" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="440.5" x2="440.5" y1="100.7568" y2="120.7568"/><polygon fill="#5A6B84" points="436.5,110.7568,440.5,120.7568,444.5,110.7568,440.5,114.7568" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="440.5" x2="440.5" y1="173.9146" y2="193.9146"/><polygon fill="#5A6B84" points="436.5,183.9146,440.5,193.9146,444.5,183.9146,440.5,187.9146" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="440.5" x2="440.5" y1="264.23" y2="284.23"/><polygon fill="#5A6B84" points="436.5,274.23,440.5,284.23,444.5,274.23,440.5,278.23" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="285" x2="285" y1="537.3735" y2="572.3735"/><polygon fill="#5A6B84" points="281,562.3735,285,572.3735,289,562.3735,285,566.3735" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="85" x2="85" y1="407.7031" y2="458.4792"/><polygon fill="#5A6B84" points="81,448.4792,85,458.4792,89,448.4792,85,452.4792" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="85" x2="85" y1="528.7947" y2="662.689"/><polygon fill="#5A6B84" points="81,652.689,85,662.689,89,652.689,85,656.689" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="285" x2="285" y1="416.282" y2="467.0581"/><polygon fill="#5A6B84" points="281,457.0581,285,467.0581,289,457.0581,285,461.0581" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="285" x2="285" y1="642.689" y2="662.689"/><polygon fill="#5A6B84" points="281,652.689,285,662.689,289,652.689,285,656.689" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="520" x2="520" y1="416.282" y2="467.0581"/><polygon fill="#5A6B84" points="516,457.0581,520,467.0581,524,457.0581,520,461.0581" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="520" x2="520" y1="537.3735" y2="662.689"/><polygon fill="#5A6B84" points="516,652.689,520,662.689,524,652.689,520,656.689" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="134" x2="184.5" y1="391.1243" y2="391.1243"/><polygon fill="#5A6B84" points="174.5,387.1243,184.5,391.1243,174.5,395.1243,178.5,391.1243" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="385.5" x2="421" y1="391.1243" y2="391.1243"/><polygon fill="#5A6B84" points="411,387.1243,421,391.1243,411,395.1243,415,391.1243" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="440.5" x2="440.5" y1="354.5454" y2="359.5454"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="440.5" x2="85" y1="359.5454" y2="359.5454"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="85" x2="85" y1="359.5454" y2="374.5454"/><polygon fill="#5A6B84" points="81,364.5454,85,374.5454,89,364.5454,85,368.5454" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="619" x2="759.5" y1="391.1243" y2="391.1243"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="759.5" x2="759.5" y1="391.1243" y2="493.6392"/><polygon fill="#5A6B84" points="755.5,483.6392,759.5,493.6392,763.5,483.6392,759.5,487.6392" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="759.5" x2="759.5" y1="563.9546" y2="662.689"/><polygon fill="#5A6B84" points="755.5,652.689,759.5,662.689,763.5,652.689,759.5,656.689" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="85" x2="759.5" y1="662.689" y2="662.689"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="440.5" x2="440.5" y1="662.689" y2="682.689"/><polygon fill="#5A6B84" points="436.5,672.689,440.5,682.689,444.5,672.689,440.5,676.689" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="440.5" x2="440.5" y1="735.8467" y2="755.8467"/><polygon fill="#5A6B84" points="436.5,745.8467,440.5,755.8467,444.5,745.8467,440.5,749.8467" style="stroke:#5A6B84;stroke-width:1.0;"/><!--SRC=[TL9TRn9157tdLrpZIni3Q-8RzICH4yE3sh2Qlf0OP0Ux4NO9NVfCRH5eWQL2IKEh1PjMJ0tGs4XRAFmNtPdTVUfVyCviMtqnsMJdtZlddZdtdbkg5azc5GA1W7Jp6RgUN9BIsLJIRooI5F6_UnDGCV8Pgf4au4mlhDCS-zInfXrg3ktMcZFiqydQvRXbZQgqPzBY0EQLR0GmRpUEVKj6B6FuWl922Dn2cPKc_4B48AyZ9AQ098uB6TKWmC6rofmlo4frEiw9olrGAlqmi0ZsxWOlxm_OTZMgNOwBzb6Vcljm1zZMW5LwDBzgdxGHVZakOGTd-8F30t7WX0ZijQopaW3ULaX2rP3jU0j9n7Kr0JDUoCe5MjjyD0ieNOCPjlkTjK-fkUqMp5aVG93MofW0MOg0lNFYJ3-BbcplW9arQxB3ccU0GaLJabmYVnlJsX64z1IAZXDrcSZgMosMZ6gIICf4KxpCDR6RQ-5yMRieMDd65BnwM04auo1mynNxeXVLVdtuU5LygUFSdsRqR1fuCkoVV_9gZkF52UoH-UzYd4xN0uTYMZY1Yy0_kD-EwNeN9L5pqysje1uSnt_aXFNurGhn93OOrLYnoICkoCjVwRtMvGoxE3yXAlm23P5hkIjryLhQFqCsBAAZ-0p5O9t-eVDr1UxUy-FjcsVW8_8_hL4JzueaZ-K5OBiLkjxnPhLtWAteUOCN99babjKu0LOzGBU8dlJmFOGa6Pp1gjte_aQHtGuTesqBhF85m-VBppmcJL4Jlg0zgZkzS-vkuNVFxF00Rao5fiOdqy856j7hwTOdSsXxFVq7]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="552" viewBox="0 0 1080 552">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 10.5px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1080" height="552" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="540" y="34" text-anchor="middle" class="title" font-size="18">追一条信号的路径：从 Rte 宏到 PduR 路由</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle" font-size="12">方法论口诀：宏名进 → 展开跟 → Id 查配置（信号真实路径 = Rte.c 宏展开后的调用链 + ARXML 配置引用）</text>
+
+  <!-- 3. 主视觉区外框 -->
+  <rect x="24" y="70" width="1032" height="406" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 左栏：三步追宏入口 -->
+  <g filter="url(#card-shadow)">
+    <rect x="42" y="92" width="364" height="86" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="43" y="93" width="362" height="30" rx="9" fill="#DCE7F5"/>
+    <text x="58" y="113" class="label-blue" font-size="12.5">① SWC 源码找宏名（宏名进）</text>
+    <text x="58" y="140" class="body" font-size="11.5">在应用组件中定位端口读写或调用宏：</text>
+    <text x="58" y="160" class="mono" font-size="10.5">Rte_Read_&lt;Cmp&gt;_&lt;Port&gt;_&lt;DE&gt;(&amp;val) / Rte_Write_*</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="42" y="206" width="364" height="86" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+    <rect x="43" y="207" width="362" height="30" rx="9" fill="#D8ECD0"/>
+    <text x="58" y="227" class="label-green" font-size="12.5">② 打开 Rte_&lt;Cmp&gt;.h 看声明</text>
+    <text x="58" y="254" class="body" font-size="11.5">核对该 SWC 的全部可用端口契约与数据类型：</text>
+    <text x="58" y="274" class="body" font-size="11.5">确认端口方向（P / R）及 DataElement 名称</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="42" y="320" width="364" height="96" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+    <rect x="43" y="321" width="362" height="30" rx="9" fill="#F9E1CA"/>
+    <text x="58" y="341" class="label-orange" font-size="12.5">③ 跳进 Rte.c 追 #define 展开（展开跟）</text>
+    <text x="58" y="368" class="body" font-size="11.5">严禁靠猜！展开后可能命中右侧 4 种真实路径之一：</text>
+    <text x="58" y="388" class="mono" font-size="10.5">本核缓冲 / Com_ReceiveSignal / Ioc* / BSW 服务</text>
+  </g>
+
+  <!-- 左侧竖向连接箭头 -->
+  <line x1="224" y1="178" x2="224" y2="204" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <line x1="224" y1="292" x2="224" y2="318" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- 右栏：4 条正交分流目标通道（零交叉） -->
+  <!-- Branch A: 本核变量 -->
+  <g filter="url(#card-shadow)">
+    <rect x="506" y="92" width="532" height="76" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="520" y="102" width="96" height="22" rx="11" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.0"/>
+    <text x="568" y="117" text-anchor="middle" class="label-blue" font-size="11">A · 本核变量</text>
+    <text x="628" y="117" class="label-blue" font-size="12">展开为本核共享缓冲（如 Rte_Rx_VehSpd_Buf）</text>
+    <text x="522" y="148" class="body" font-size="11.5">→ 同核 S/R 直连：在 Rte.c 中反向检索写同一缓冲变量的提供方 SWC</text>
+  </g>
+
+  <!-- Branch B: 通信栈 -->
+  <g filter="url(#card-shadow)">
+    <rect x="506" y="182" width="532" height="84" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+    <rect x="520" y="192" width="96" height="22" rx="11" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.0"/>
+    <text x="568" y="207" text-anchor="middle" class="label-green" font-size="11">B · 通信栈</text>
+    <text x="628" y="207" class="label-green" font-size="12">展开含 Com_ReceiveSignal / Com_SendSignal</text>
+    <text x="522" y="234" class="body" font-size="11.5">→ 拿 SignalId 查 Com 配置（SignalToPduGroup → I-PDU）</text>
+    <text x="522" y="253" class="body" font-size="11.5">→ 顺 I-PDU 查 PduR 路由表 → CanIf / CanDrv（总线收发确认）</text>
+  </g>
+
+  <!-- Branch C: 跨核 IOC -->
+  <g filter="url(#card-shadow)">
+    <rect x="506" y="280" width="532" height="76" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+    <rect x="520" y="290" width="96" height="22" rx="11" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.0"/>
+    <text x="568" y="305" text-anchor="middle" class="label-orange" font-size="11">C · 跨核 IOC</text>
+    <text x="628" y="305" class="label-orange" font-size="12">展开含 IocRead / IocWrite 或 IocSend / IocReceive</text>
+    <text x="522" y="336" class="body" font-size="11.5">→ 查 OS 配置 IocGroup 与共享 RAM 通道 → 定位另一核上的对端 SWC</text>
+  </g>
+
+  <!-- Branch D: 其他 BSW / C/S -->
+  <g filter="url(#card-shadow)">
+    <rect x="506" y="370" width="532" height="76" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+    <rect x="520" y="380" width="96" height="22" rx="11" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.0"/>
+    <text x="568" y="395" text-anchor="middle" class="label-purple" font-size="11">D · BSW / C-S</text>
+    <text x="628" y="395" class="label-purple" font-size="12">展开为服务分发 Wrapper 或模式管理调用</text>
+    <text x="522" y="426" class="body" font-size="11.5">→ 查对应 C/S ServerRunnable、BswM 模式切换或 NvM 块读写接口</text>
+  </g>
+
+  <!-- 正交分流汇流总线 (从 ③ 右端口 x=406, y=368 经 x=456 干线分流到 4 条泳道) -->
+  <line x1="406" y1="368" x2="456" y2="368" stroke="#5A6B84" stroke-width="2.0"/>
+  <path d="M 456 368 L 456 130 L 504 130" fill="none" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <path d="M 456 368 L 456 224 L 504 224" fill="none" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <path d="M 456 368 L 456 318 L 504 318" fill="none" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <path d="M 456 368 L 456 408 L 504 408" fill="none" stroke="#7B5FB5" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="488" width="1032" height="50" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="508" text-anchor="middle" class="label-blue" font-size="12">结论：信号真实路径 = Rte.c 宏定义里的函数调用链 + 配置 Id 映射（E2E 场景还含 ComXf / E2EXf 变换）</text>
+  <text x="540" y="527" text-anchor="middle" class="muted" font-size="11">工程红线：RTE 生成代码只读不改（再生成即覆盖且破坏 ISO 26262 可追溯性），所有行为调整一律回配置工具修改</text>
+</svg>

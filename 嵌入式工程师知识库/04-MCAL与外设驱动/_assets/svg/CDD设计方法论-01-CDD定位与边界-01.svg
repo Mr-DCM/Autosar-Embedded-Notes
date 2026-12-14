@@ -1,1 +1,161 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="751px" preserveAspectRatio="none" style="width:885px;height:751px;background:#FFFFFF;" version="1.1" viewBox="0 0 885 751" width="885px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="453" x="209" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="417" x="227" y="42.0459">CDD &#22312; AUTOSAR &#20998;&#23618;&#20013;&#30340;&#20301;&#32622;&#65288;&#26412;&#30693;&#35782;&#24211;&#21475;&#24452;&#65289;</text><!--entity swc--><g id="elem_swc"><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="109" x="399.5" y="77.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="73" x="417.5" y="109.5122">&#24212;&#29992;&#23618; SWC</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="60" x="417.5" y="126.6699">(&#19994;&#21153;&#36923;&#36753;)</text></g><!--entity rte--><g id="elem_rte"><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="136" x="386" y="205.0668"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="22" x="404" y="236.8222">RTE</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="100" x="404" y="253.9799">(&#31471;&#21475; / &#20107;&#20214;&#24635;&#32447;)</text></g><!--entity bsw--><g id="elem_bsw"><rect fill="#F0EBFA" height="87.4731" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="208" x="671" y="376.5468"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="29" x="689" y="408.3022">BSW</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="147" x="689" y="425.4599">&#26381;&#21153;&#23618;(NvM/Com/Os&#8230;)</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="172" x="689" y="442.6176">ECU&#25277;&#35937;&#23618;(IoHwAb/CanIf&#8230;)</text></g><!--entity cdd--><g id="elem_cdd"><rect fill="#FFF2CC" height="70.3154" rx="7" ry="7" style="stroke:#BF9000;stroke-width:1.6;" width="256" x="7" y="385.1168"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="85" x="25" y="416.8722">CDD &#22797;&#26434;&#39537;&#21160;</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="220" x="25" y="434.0299">DMA &#23553;&#35013; / &#19987;&#26377;&#22806;&#35774; / &#29305;&#27530;&#26102;&#24207;&#25511;&#21046;</text></g><!--entity mcal--><g id="elem_mcal"><rect fill="#FDF0E3" height="70.3154" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="135" x="336.5" y="565.1768"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="38" x="354.5" y="596.9322">MCAL</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="99" x="354.5" y="614.0899">(&#26631;&#20934;&#23492;&#23384;&#22120;&#38376;&#38754;)</text></g><!--entity hw--><g id="elem_hw"><rect fill="#EAF4E4" height="53.1577" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="124" x="113" y="692.4868"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="88" x="131" y="724.2422">MCU &#30828;&#20214;&#22806;&#35774;</text></g><g id="elem_GMN15"><path d="M338,371.3868 L338,416.2768 L263.45,420.2768 L338,424.2768 L338,469.1754 A7,7 0 0 0 345,476.1754 L589,476.1754 A7,7 0 0 0 596,469.1754 L596,374.3868 L586,364.3868 L345,364.3868 A7,7 0 0 0 338,371.3868 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><path d="M586,364.3868 L586,370.8868 A3.5,3.5 0 0 0 589.5,374.3868 L596,374.3868 L586,364.3868 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="65" x="352" y="391.1422">&#20004;&#26465;&#32426;&#24459;&#65306;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="191" x="352" y="408.2999">1) &#23545;&#19978;&#65306;SWC &#21482;&#32463; RTE &#35843; CDD</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="194" x="364" y="425.4576">&#65288;&#31105; SWC &#30452;&#25509;&#35064;&#35843; Cdd_ &#20989;&#25968;&#65289;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="179" x="352" y="442.6154">2) &#23545;&#19979;&#65306;&#33021;&#22797;&#29992; MCAL &#23601;&#22797;&#29992;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="209" x="364" y="459.7731">&#65288;&#22914; GPIO &#36208; Dio&#65292;&#19981;&#37325;&#20889;&#23492;&#23384;&#22120;&#65289;</text></g><!--link swc to rte--><g id="link_swc_rte"><path d="M454,148.4868 C454,166.0168 454,181.2468 454,198.7668 " fill="none" id="swc-to-rte" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="454,204.7668,458,195.7668,454,199.7668,450,195.7668,454,204.7668" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link rte to bsw--><g id="link_rte_bsw"><path d="M516.27,275.7668 C567.96,304.4368 636.4832,342.4463 692.0432,373.2663 " fill="none" id="rte-to-bsw" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="697.29,376.1768,691.3601,368.3132,692.9177,373.7514,687.4795,375.309,697.29,376.1768" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link rte to cdd--><g id="link_rte_cdd"><path d="M392.12,275.7668 C335.86,307.1668 258.5091,350.3425 202.2191,381.7625 " fill="none" id="rte-to-cdd" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="196.98,384.6868,206.7882,383.793,201.3459,382.2499,202.8891,376.8076,196.98,384.6868" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="132" x="350.71" y="325.0841">CDD &#21487;&#32463; RTE &#26292;&#38706;&#31471;&#21475;</text></g><!--link bsw to mcal--><g id="link_bsw_mcal"><path d="M685.19,464.3768 C619.46,495.9268 537.0694,535.471 477.1794,564.211 " fill="none" id="bsw-to-mcal" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="471.77,566.8068,481.6147,566.5193,476.2778,564.6436,478.1535,559.3068,471.77,566.8068" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link cdd to mcal--><g id="link_cdd_mcal"><path d="M187.18,455.8168 C234.7,487.2768 299.4867,530.1552 346.9567,561.5752 " fill="none" id="cdd-to-mcal" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="351.96,564.8868,346.6628,556.5838,347.7906,562.1271,342.2473,563.2549,351.96,564.8868" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="126" x="318.31" y="525.8741">&#21487;&#35843;&#29992;&#26631;&#20934; MCAL &#27169;&#22359;</text></g><!--link cdd to hw--><g id="link_cdd_hw"><path d="M139.67,455.9068 C147.79,516.1568 163.528,632.9807 170.728,686.3607 " fill="none" id="cdd-to-hw" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="171.53,692.3068,174.2911,682.8529,170.8616,687.3517,166.3629,683.9223,171.53,692.3068" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="108" x="172.73" y="605.5241">&#20063;&#21487;&#30452;&#25509;&#25805;&#20316;&#23492;&#23384;&#22120;</text></g><!--link mcal to hw--><g id="link_mcal_hw"><path d="M336.22,635.8868 C300.88,653.8968 263.706,672.8528 231.206,689.4128 " fill="none" id="mcal-to-hw" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="225.86,692.1368,235.695,691.6148,230.315,689.8668,232.063,684.4868,225.86,692.1368" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--SRC=[RL9TJzDW5BxlhpXo1HVRefU4aCoEw18H0opSB37xA6onQvUjS_6EZxd1S2ncA3AxuEJ3YR0FWwJio_zY-hxjhlONF6yhZHARNlJqVPxdVPvpphsu514pKG7SRe_pAh8ifZt9J49qAJ4X8RXUXDrnh3WbheW2y3uV4BK1ti3omf9t4SXsddGsTUtIgERqGSaODCVzRQfU64UdPYjFkXLIFYR3tBY_mt4f8QA4f3LKcI3TVME_WKnOMk63qgIkLKcnFbhlcSEtKnCGIaCw6u6PcR2O4MPd_sOkBiyXtlZMGc7mWDxTrNlNTBrdT7_Qn9GY_9VuS6abA56rXFVWlPDFNyvxU3dXMKZ_MZ-R2afpV80M1sR7ElJBZxFUi8SFIVvLTcm9XzDP54vcKadnZhJLb9CIhMsEldP8iH6KVFDU8EqDy_WrywXLgBf3JjwRpI6MniuDRHRfmJNfbkdU5x9zRSb7eb6KVoM8efpzLtwUzpx1pFHJWHJof9KZbn_8OMDqq1ZLFjlM4f6GY6GvXGpXBZa0Hlq2csGRiF0nbcGj9GWIWZdMQfThbdMEOzrZtnZM-MREfkt9brj6hmmu0w3Lgv7wtPu3nrh3aCm7n-2t1VAGOxQtSDgsVs1fW3Rgf7RWGD7FDEWtHqp_unNTEwMLaZvGdQoSfMKZEKwIqLWglXPJG5vbxZZ07f_GMjtedfFXxhXVnJ_tfu2qRdIjY2Kk6Veul_MEVbWS1E63-sgSRR0z1FjkyrYp0D7eSo250NtNPjiByE2F8DCtjmOuS0nbno7jZbqwakHi4nuzyo-0-QCDlhWyxh_HjTAeK2BvGoSMqnMaAB10lm40]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="580" viewBox="0 0 1100 580">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 11px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-yellow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#BF9000"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1100" height="580" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="550" y="34" text-anchor="middle" font-size="18" class="title">CDD 在 AUTOSAR 分层中的位置（本知识库口径）</text>
+  <text x="550" y="54" text-anchor="middle" font-size="12" class="subtitle">CDD 横跨 MCAL 与 BSW 之间：对上经 RTE 暴露端口（或受 BSW 直调），对下可复用标准 MCAL 或直操硬件寄存器</text>
+
+  <!-- 3. 主视觉容器 -->
+  <rect x="24" y="70" width="1052" height="432" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- ========== 左侧分层架构堆栈 (x=44..818) ========== -->
+  <!-- Layer 1: SWC -->
+  <g filter="url(#card-shadow)">
+    <rect x="44" y="84" width="774" height="54" rx="10" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="44" y="84" width="774" height="24" rx="10" fill="#EDF3FA"/>
+    <rect x="44" y="98" width="774" height="10" fill="#EDF3FA"/>
+    <text x="431" y="101" text-anchor="middle" font-size="12.5" class="label-blue">应用层 SWC（纯业务逻辑）</text>
+    <text x="431" y="125" text-anchor="middle" font-size="11.5" class="body">车灯状态机、控制策略、报警仲裁等（与芯片硬件无关；严禁直接 include CDD 头文件）</text>
+  </g>
+
+  <!-- SWC -> RTE -->
+  <line x1="431" y1="138" x2="431" y2="160" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- Layer 2: RTE -->
+  <g filter="url(#card-shadow)">
+    <rect x="44" y="164" width="774" height="54" rx="10" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="44" y="164" width="774" height="24" rx="10" fill="#EDF3FA"/>
+    <rect x="44" y="178" width="774" height="10" fill="#EDF3FA"/>
+    <text x="431" y="181" text-anchor="middle" font-size="12.5" class="label-blue">RTE（端口 / 事件总线）</text>
+    <text x="431" y="205" text-anchor="middle" font-size="11.5" class="body">P/R 端口与 Runnable 调度：Rte_Call_CddXxx_&lt;op&gt;() / Rte_Read() / Rte_Write()</text>
+  </g>
+
+  <!-- RTE -> BSW & RTE -> CDD -->
+  <line x1="235" y1="218" x2="235" y2="244" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <line x1="661" y1="218" x2="661" y2="244" stroke="#BF9000" stroke-width="1.8" marker-end="url(#arr-yellow)"/>
+  <text x="671" y="236" text-anchor="start" font-size="10.5" class="label-yellow">经 RTE 暴露端口</text>
+
+  <!-- Layer 3 Left: BSW -->
+  <g filter="url(#card-shadow)">
+    <rect x="44" y="248" width="382" height="94" rx="10" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.5"/>
+    <rect x="44" y="248" width="382" height="26" rx="10" fill="#F0EBFA"/>
+    <rect x="44" y="264" width="382" height="10" fill="#F0EBFA"/>
+    <text x="235" y="266" text-anchor="middle" font-size="12.5" class="label-purple">标准 BSW（服务层 / ECU 抽象层）</text>
+    <text x="235" y="292" text-anchor="middle" font-size="11.5" class="body">服务层：NvM / Com / Os / PduR / BswM</text>
+    <text x="235" y="311" text-anchor="middle" font-size="11.5" class="body">ECU 抽象层：IoHwAb / CanIf / LinIf / Fee</text>
+    <text x="235" y="330" text-anchor="middle" font-size="11" class="muted">标准栈已有能力一律配 BSW，勿自造轮子</text>
+  </g>
+
+  <!-- BSW <-> CDD horizontal arrow -->
+  <line x1="426" y1="295" x2="498" y2="295" stroke="#5A6B84" stroke-width="1.6" marker-start="url(#arr-slate)" marker-end="url(#arr-slate)"/>
+  <text x="464" y="285" text-anchor="middle" font-size="10.5" class="muted">BSW 直调</text>
+  <text x="464" y="311" text-anchor="middle" font-size="10.5" class="muted">PduR / SchM</text>
+
+  <!-- Layer 3 Right: CDD -->
+  <g filter="url(#card-shadow)">
+    <rect x="504" y="248" width="314" height="94" rx="10" fill="#FFFFFF" stroke="#BF9000" stroke-width="1.8"/>
+    <rect x="504" y="248" width="314" height="26" rx="10" fill="#FFF2CC"/>
+    <rect x="504" y="264" width="314" height="10" fill="#FFF2CC"/>
+    <text x="661" y="266" text-anchor="middle" font-size="12.5" class="label-yellow">CDD 复杂驱动（Cdd_&lt;模块&gt;）</text>
+    <text x="661" y="292" text-anchor="middle" font-size="11.5" class="body">芯片特有外设：DMA / GTM / eDMA 深度用法</text>
+    <text x="661" y="311" text-anchor="middle" font-size="11.5" class="body">微秒级确定性时序 / 专用外挂芯片协议</text>
+    <text x="661" y="330" text-anchor="middle" font-size="11" class="muted">横跨 BSW 与 MCAL 之间的“自留地”</text>
+  </g>
+
+  <!-- BSW -> MCAL & CDD -> MCAL -->
+  <line x1="235" y1="342" x2="235" y2="368" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <line x1="572" y1="342" x2="572" y2="368" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <text x="582" y="360" text-anchor="start" font-size="10.5" class="label-orange">复用 MCAL</text>
+
+  <!-- Layer 4: MCAL (x=44..648，留出右侧 x=648..818 给 CDD 直连硬件走廊) -->
+  <g filter="url(#card-shadow)">
+    <rect x="44" y="372" width="604" height="52" rx="10" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.5"/>
+    <rect x="44" y="372" width="604" height="22" rx="10" fill="#FDF0E3"/>
+    <rect x="44" y="384" width="604" height="10" fill="#FDF0E3"/>
+    <text x="346" y="388" text-anchor="middle" font-size="12" class="label-orange">MCAL（标准寄存器门面 · SWS 规范约束）</text>
+    <text x="346" y="411" text-anchor="middle" font-size="11" class="body">Dio / Port / Adc / Spi / Pwm / Gpt / Can / Lin（芯片厂商标准包覆盖部分）</text>
+  </g>
+
+  <!-- MCAL -> MCU 硬件 & CDD -> MCU 硬件（直穿右侧走廊，零交叉不碰 MCAL 卡） -->
+  <line x1="346" y1="424" x2="346" y2="448" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <line x1="734" y1="342" x2="734" y2="448" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <text x="744" y="395" text-anchor="start" font-size="10.5" class="label-green">直操寄存器</text>
+  <text x="744" y="411" text-anchor="start" font-size="10.5" class="muted">（仅特殊外设）</text>
+
+  <!-- Layer 5: MCU 硬件外设 -->
+  <g filter="url(#card-shadow)">
+    <rect x="44" y="452" width="774" height="38" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+    <text x="431" y="476" text-anchor="middle" font-size="12.5" class="label-green">MCU 硬件外设与寄存器（EVADC / GTM / BCTU / eDMA / 专有引脚与总线）</text>
+  </g>
+
+  <!-- ========== 右侧工程边界纪律专栏 (x=836..1060) ========== -->
+  <g filter="url(#card-shadow)">
+    <rect x="836" y="84" width="224" height="122" rx="10" fill="#FFFFFF" stroke="#D9534F" stroke-width="1.4"/>
+    <rect x="836" y="84" width="224" height="26" rx="10" fill="#FCEAEA"/>
+    <rect x="836" y="100" width="224" height="10" fill="#FCEAEA"/>
+    <text x="948" y="102" text-anchor="middle" font-size="12" class="label-red">红线 ① 对上只经 RTE</text>
+    <text x="850" y="128" font-size="11" class="body">• SWC 只能通过 RTE Port</text>
+    <text x="850" y="146" font-size="11" class="body">  调用 Rte_Call_CddXxx()</text>
+    <text x="850" y="166" font-size="11" class="label-red">• 严禁 SWC 裸调 Cdd_ 函数</text>
+    <text x="850" y="186" font-size="11" class="muted">静态检查禁止 include CDD.h</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="836" y="220" width="224" height="126" rx="10" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.4"/>
+    <rect x="836" y="220" width="224" height="26" rx="10" fill="#FDF0E3"/>
+    <rect x="836" y="236" width="224" height="10" fill="#FDF0E3"/>
+    <text x="948" y="238" text-anchor="middle" font-size="12" class="label-orange">红线 ② 对下不抢标准活</text>
+    <text x="850" y="264" font-size="11" class="body">• GPIO 走 Dio、存储走 NvM</text>
+    <text x="850" y="284" font-size="11" class="body">• 能复用 MCAL 绝不重写</text>
+    <text x="850" y="304" font-size="11" class="body">• 纯业务逻辑必须放回 SWC</text>
+    <text x="850" y="324" font-size="11" class="muted">先查配置参数/Callout 再建 CDD</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="836" y="360" width="224" height="130" rx="10" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.4"/>
+    <rect x="836" y="360" width="224" height="26" rx="10" fill="#EDF3FA"/>
+    <rect x="836" y="376" width="224" height="10" fill="#EDF3FA"/>
+    <text x="948" y="378" text-anchor="middle" font-size="12" class="label-blue">红线 ③ 命名与双平台隔离</text>
+    <text x="850" y="404" font-size="11" class="body">• 统一 Cdd_&lt;模块&gt; 命名前缀</text>
+    <text x="850" y="424" font-size="11" class="body">• 平台差异收口进 _Cfg.h 与</text>
+    <text x="850" y="442" font-size="11" class="mono">  Cdd/&lt;模块&gt;/&lt;平台&gt;/</text>
+    <text x="850" y="464" font-size="11" class="muted">• DMA/中断资源全工程建总表</text>
+  </g>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="516" width="1052" height="48" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="550" y="536" text-anchor="middle" font-size="12.5" class="label-blue">立项判断准绳：标准模块已覆盖走配置；芯片特有外设或微秒级时序进 CDD；纯业务逻辑回 SWC</text>
+  <text x="550" y="555" text-anchor="middle" font-size="11" class="muted">例外通路：BSW 模块（如 PduR）可直接调用 BSW 形态 CDD（如 Cdd_RxIndication / Cdd_TriggerTransmit 实现跨路路由）</text>
+</svg>

@@ -1,1 +1,162 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="656px" preserveAspectRatio="none" style="width:953px;height:656px;background:#FFFFFF;" version="1.1" viewBox="0 0 953 656" width="953px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="396" x="277" y="15"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="360" x="295" y="52.0459">&#20020;&#30028;&#21306;&#36873;&#22411;&#20915;&#31574;&#26641;&#65306;&#20808;&#38382;"&#38450;&#35841;"&#65292;&#20877;&#38382;"&#22810;&#38271;"</text><ellipse cx="482.375" cy="90.7568" fill="#1F3A5F" rx="10" ry="10" style="stroke:#5A6B84;stroke-width:1.0;"/><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="153" x="405.875" y="120.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="117" x="423.875" y="152.5122">&#35201;&#25377;&#20303;&#30340;&#23545;&#25163;&#26159;&#35841;&#65311;</text><polygon fill="#FFF2CC" points="441.875,193.9146,522.875,193.9146,534.875,210.4934,522.875,227.0723,441.875,227.0723,429.875,210.4934,441.875,193.9146" style="stroke:#BF9000;stroke-width:1.6;"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="65" x="449.875" y="215.6699">&#21482;&#25377;&#20219;&#21153;&#65311;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="409.875" y="199.3528">&#26159;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="100" x="542.875" y="199.3528">&#20219;&#21153; + ISR &#37117;&#35201;&#25377;</text><polygon fill="#FFF2CC" points="200,237.0723,294,237.0723,306,253.6511,294,270.23,200,270.23,188,253.6511,200,237.0723" style="stroke:#BF9000;stroke-width:1.6;"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="78" x="208" y="258.8276">&#20020;&#30028;&#21306;&#24456;&#30701;&#65311;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="168" y="242.5105">&#26159;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="72" x="314" y="242.5105">&#21542;&#65292;&#21487;&#33021;&#36739;&#38271;</text><rect fill="#EDF3FA" height="87.4731" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="227" x="11" y="280.23"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="39" x="29" y="311.9854">&#38145;&#35843;&#24230;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="191" x="29" y="329.1431">GetResource(RES_SCHEDULER)</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="110" x="29" y="346.3008">vTaskSuspendAll()</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="223" x="258" y="280.23"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="92" x="276" y="311.9854">&#20114;&#26021;&#37327; / &#20449;&#21495;&#37327;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="187" x="276" y="329.1431">&#65288;&#21487;&#38459;&#22622;&#65292;&#35753;&#31561;&#24453;&#32773;&#35753;&#20986; CPU&#65289;</text><polygon fill="#FFF2CC" points="247,377.7031,259,389.7031,247,401.7031,235,389.7031,247,377.7031" style="stroke:#BF9000;stroke-width:1.6;"/><polygon fill="#FFF2CC" points="633.75,237.0723,801.75,237.0723,813.75,253.6511,801.75,270.23,633.75,270.23,621.75,253.6511,633.75,237.0723" style="stroke:#BF9000;stroke-width:1.6;"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="152" x="641.75" y="258.8276">&#20020;&#30028;&#21306;&#26497;&#30701;&#65288;&#20960; &#181;s &#32423;&#65289;&#65311;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="601.75" y="242.5105">&#26159;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="821.75" y="242.5105">&#21542;</text><rect fill="#EDF3FA" height="87.4731" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="173" x="521" y="280.23"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="39" x="539" y="311.9854">&#20851;&#20013;&#26029;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="137" x="539" y="329.1431">SuspendAllInterrupts()</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="136" x="539" y="346.3008">taskENTER_CRITICAL()</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="228" x="714" y="280.23"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="104" x="732" y="311.9854">&#37325;&#26500;&#65306;&#32553;&#30701;&#20020;&#30028;&#21306;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="192" x="732" y="329.1431">&#25110;&#25913;"ISR &#21482;&#30331;&#35760;&#65292;&#20219;&#21153;&#20018;&#34892;&#22788;&#29702;"</text><polygon fill="#FFF2CC" points="717.75,377.7031,729.75,389.7031,717.75,401.7031,705.75,389.7031,717.75,377.7031" style="stroke:#BF9000;stroke-width:1.6;"/><polygon fill="#FFF2CC" points="482.375,411.7031,494.375,423.7031,482.375,435.7031,470.375,423.7031,482.375,411.7031" style="stroke:#BF9000;stroke-width:1.6;"/><polygon fill="#FFF2CC" points="435.375,455.7031,529.375,455.7031,541.375,472.282,529.375,488.8608,435.375,488.8608,423.375,472.282,435.375,455.7031" style="stroke:#BF9000;stroke-width:1.6;"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="78" x="443.375" y="477.4585">&#36305;&#22312;&#22810;&#26680;&#19978;&#65311;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="403.375" y="461.1414">&#26159;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="48" x="549.375" y="461.1414">&#21542;&#65292;&#21333;&#26680;</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="205" x="267.375" y="498.8608"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="130" x="285.375" y="530.6162">&#20851;&#26412;&#26680;&#20013;&#26029;&#25377;&#19981;&#20303;&#20182;&#26680;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="169" x="285.375" y="547.7739">&#38656;&#25442;&#29992;&#21407;&#23376;&#25805;&#20316;&#25110;&#26680;&#38388;&#33258;&#26059;&#38145;</text><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="205" x="492.375" y="498.8608"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="169" x="510.375" y="530.6162">&#37319;&#29992;&#19978;&#36848;&#21333;&#26680;&#20020;&#30028;&#21306;&#26041;&#26696;&#21363;&#21487;</text><polygon fill="#FFF2CC" points="482.375,579.1763,494.375,591.1763,482.375,603.1763,470.375,591.1763,482.375,579.1763" style="stroke:#BF9000;stroke-width:1.6;"/><ellipse cx="482.375" cy="634.1763" fill="none" rx="11" ry="11" style="stroke:#5A6B84;stroke-width:1.0;"/><ellipse cx="482.375" cy="634.1763" fill="#1F3A5F" rx="6" ry="6" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="482.375" x2="482.375" y1="100.7568" y2="120.7568"/><polygon fill="#5A6B84" points="478.375,110.7568,482.375,120.7568,486.375,110.7568,482.375,114.7568" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="188" x2="124.5" y1="253.6511" y2="253.6511"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="124.5" x2="124.5" y1="253.6511" y2="280.23"/><polygon fill="#5A6B84" points="120.5,270.23,124.5,280.23,128.5,270.23,124.5,274.23" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="306" x2="369.5" y1="253.6511" y2="253.6511"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="369.5" x2="369.5" y1="253.6511" y2="280.23"/><polygon fill="#5A6B84" points="365.5,270.23,369.5,280.23,373.5,270.23,369.5,274.23" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="124.5" x2="124.5" y1="367.7031" y2="389.7031"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="124.5" x2="235" y1="389.7031" y2="389.7031"/><polygon fill="#5A6B84" points="225,385.7031,235,389.7031,225,393.7031,229,389.7031" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="369.5" x2="369.5" y1="350.5454" y2="389.7031"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="369.5" x2="259" y1="389.7031" y2="389.7031"/><polygon fill="#5A6B84" points="269,385.7031,259,389.7031,269,393.7031,265,389.7031" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="621.75" x2="607.5" y1="253.6511" y2="253.6511"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="607.5" x2="607.5" y1="253.6511" y2="280.23"/><polygon fill="#5A6B84" points="603.5,270.23,607.5,280.23,611.5,270.23,607.5,274.23" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="813.75" x2="828" y1="253.6511" y2="253.6511"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="828" x2="828" y1="253.6511" y2="280.23"/><polygon fill="#5A6B84" points="824,270.23,828,280.23,832,270.23,828,274.23" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="607.5" x2="607.5" y1="367.7031" y2="389.7031"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="607.5" x2="705.75" y1="389.7031" y2="389.7031"/><polygon fill="#5A6B84" points="695.75,385.7031,705.75,389.7031,695.75,393.7031,699.75,389.7031" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="828" x2="828" y1="350.5454" y2="389.7031"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="828" x2="729.75" y1="389.7031" y2="389.7031"/><polygon fill="#5A6B84" points="739.75,385.7031,729.75,389.7031,739.75,393.7031,735.75,389.7031" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="429.875" x2="247" y1="210.4934" y2="210.4934"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="247" x2="247" y1="210.4934" y2="237.0723"/><polygon fill="#5A6B84" points="243,227.0723,247,237.0723,251,227.0723,247,231.0723" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="534.875" x2="717.75" y1="210.4934" y2="210.4934"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="717.75" x2="717.75" y1="210.4934" y2="237.0723"/><polygon fill="#5A6B84" points="713.75,227.0723,717.75,237.0723,721.75,227.0723,717.75,231.0723" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="247" x2="247" y1="401.7031" y2="423.7031"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="247" x2="470.375" y1="423.7031" y2="423.7031"/><polygon fill="#5A6B84" points="460.375,419.7031,470.375,423.7031,460.375,427.7031,464.375,423.7031" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="717.75" x2="717.75" y1="401.7031" y2="423.7031"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="717.75" x2="494.375" y1="423.7031" y2="423.7031"/><polygon fill="#5A6B84" points="504.375,419.7031,494.375,423.7031,504.375,427.7031,500.375,423.7031" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="482.375" x2="482.375" y1="173.9146" y2="193.9146"/><polygon fill="#5A6B84" points="478.375,183.9146,482.375,193.9146,486.375,183.9146,482.375,187.9146" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="423.375" x2="369.875" y1="472.282" y2="472.282"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="369.875" x2="369.875" y1="472.282" y2="498.8608"/><polygon fill="#5A6B84" points="365.875,488.8608,369.875,498.8608,373.875,488.8608,369.875,492.8608" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="541.375" x2="594.875" y1="472.282" y2="472.282"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="594.875" x2="594.875" y1="472.282" y2="498.8608"/><polygon fill="#5A6B84" points="590.875,488.8608,594.875,498.8608,598.875,488.8608,594.875,492.8608" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="369.875" x2="369.875" y1="569.1763" y2="591.1763"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="369.875" x2="470.375" y1="591.1763" y2="591.1763"/><polygon fill="#5A6B84" points="460.375,587.1763,470.375,591.1763,460.375,595.1763,464.375,591.1763" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="594.875" x2="594.875" y1="552.0186" y2="591.1763"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="594.875" x2="494.375" y1="591.1763" y2="591.1763"/><polygon fill="#5A6B84" points="504.375,587.1763,494.375,591.1763,504.375,595.1763,500.375,591.1763" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="482.375" x2="482.375" y1="435.7031" y2="455.7031"/><polygon fill="#5A6B84" points="478.375,445.7031,482.375,455.7031,486.375,445.7031,482.375,449.7031" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="482.375" x2="482.375" y1="603.1763" y2="623.1763"/><polygon fill="#5A6B84" points="478.375,613.1763,482.375,623.1763,486.375,613.1763,482.375,617.1763" style="stroke:#5A6B84;stroke-width:1.0;"/><!--SRC=[RP9BRzf04CVl_XHRJg0gS0-dYA8MAQegGswMeZGuAefZ43OzWtWO0XJIyYf2WAkK9b5vAAIAUGIaVXRlsZxn5JesAMbB9SlQdPt7_pSppqByCHSBiiZfT6q-CHpc15SaTiRjYE_OCtRdzAqp13UA4aCYno9LkTEg1LoO6l4SRkTnPgprQwHxiPetSJfhr0Sset6hZnAsrRo0CqNJW2-RHdLfeoX1F8gArAxUIv22h3wKj6OA3oSaboUD8OIivXqt5Jf1TbowCHrcCtmkWz61G0cFxE3be10oFJOgy2AhTVhRJWZj6fM4FahYQO_XNx8YpGhXMFIOjTDU_w7Vyyhxuc3VIpiO_dtWI3ZrnuG8omVtECxkS4Cuomaiw2ZtJ8hIK4y-w8iaG3ocLgSVIUsh8PMG2wbB6PVkuSpmgtaMd8t63Cjj2DG7rre_XnTfFPw6CvQcoFFcO3NFMHNuOEY4MjTPawBdoEUdaG6rh0PjiP9smcBDOgcBVluGa3Rz1jd-2u_JOrNfargVuP_OVBp8HgEnY2ZO0Lm4Rk_hW9S-zD2-WC-pj_yF- -y-IaNIJi5yjVarrD_8ONYIhP7An6QgXf5fdsVwO0JSQnnLkTNb0hvCQUMCxGzYwszowVSNk7K5oq6wYggSRsEO4AJrtNesKSoTK8gmD-eCDavXUACL9yKlMkKAV-ZWVfbyWiUMAQgh6FKxNReXzJniWPlwQvp5AhnR-Gr9Wc2ehIz7Q_DJhsiJ8cTnSGm3TJ-A5iHmv1S0]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="540" viewBox="0 0 1100 540">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 11px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1100" height="540" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="550" y="32" text-anchor="middle" font-size="18" class="title">临界区选型决策树：先问“防谁”，再问“多长”</text>
+  <text x="550" y="52" text-anchor="middle" font-size="12" class="subtitle">按并发对手与临界区时长选择最小够用原语 · 临界区内严禁执行任何阻塞操作</text>
+
+  <!-- 3. 主视觉外框 -->
+  <rect x="24" y="68" width="1052" height="390" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- Stage 1: 防护对手 -->
+  <rect x="42" y="210" width="146" height="90" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="42" y="210" width="146" height="22" rx="8" fill="#DCE7F5"/>
+  <text x="115" y="226" text-anchor="middle" font-size="12.5" class="label-blue">① 防护对手是谁？</text>
+  <text x="115" y="254" text-anchor="middle" font-size="11.5" class="body">共享资源会被哪些</text>
+  <text x="115" y="272" text-anchor="middle" font-size="11.5" class="body">执行流并发读写？</text>
+  <text x="115" y="290" text-anchor="middle" font-size="11" class="muted">任务 / Cat1·Cat2 ISR</text>
+
+  <!-- Stage 2 Top: 只挡任务 -->
+  <rect x="256" y="122" width="192" height="82" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="256" y="122" width="192" height="22" rx="8" fill="#F9E4A0"/>
+  <text x="352" y="138" text-anchor="middle" font-size="12.5" class="label-yellow">② 仅挡任务：临界区很短？</text>
+  <text x="352" y="164" text-anchor="middle" font-size="11.5" class="body">ISR 不访问该共享数据</text>
+  <text x="352" y="182" text-anchor="middle" font-size="11.5" class="body">只需阻止任务切换抢占</text>
+  <text x="352" y="198" text-anchor="middle" font-size="11" class="muted">对比：几行赋值 vs 长段逻辑</text>
+
+  <!-- Stage 2 Bottom: 任务 + ISR -->
+  <rect x="256" y="302" width="192" height="82" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="256" y="302" width="192" height="22" rx="8" fill="#F9E4A0"/>
+  <text x="352" y="318" text-anchor="middle" font-size="12.5" class="label-yellow">② 任务+ISR：极短(µs级)？</text>
+  <text x="352" y="344" text-anchor="middle" font-size="11.5" class="body">ISR 与任务都会读写数据</text>
+  <text x="352" y="362" text-anchor="middle" font-size="11.5" class="body">须评估最大关中断延迟</text>
+  <text x="352" y="378" text-anchor="middle" font-size="11" class="muted">超耗时将合并 SysTick / 丢帧</text>
+
+  <!-- Stage 3 Leaf 1: 锁调度 -->
+  <rect x="504" y="84" width="306" height="72" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="504" y="84" width="306" height="22" rx="8" fill="#D5E9CB"/>
+  <text x="657" y="100" text-anchor="middle" font-size="12.5" class="label-green">锁调度（挡任务、不关硬件中断）</text>
+  <text x="516" y="124" font-size="11" class="mono">AUTOSAR: GetResource(RES_SCHEDULER)</text>
+  <text x="516" y="142" font-size="11" class="mono">FreeRTOS: vTaskSuspendAll()/xTaskResumeAll()</text>
+
+  <!-- Stage 3 Leaf 2: 互斥量/信号量 -->
+  <rect x="504" y="168" width="306" height="72" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="504" y="168" width="306" height="22" rx="8" fill="#DCE7F5"/>
+  <text x="657" y="184" text-anchor="middle" font-size="12.5" class="label-blue">互斥量 / 信号量（可阻塞让出 CPU）</text>
+  <text x="516" y="208" font-size="11.5" class="body">适合较长互斥段，带优先级继承 / 天花板防反转</text>
+  <text x="516" y="226" font-size="11" class="mono">FreeRTOS: xSemaphoreTake(xMutex) · 禁用于 ISR</text>
+
+  <!-- Stage 3 Leaf 3: 关中断 -->
+  <rect x="504" y="256" width="306" height="94" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="504" y="256" width="306" height="22" rx="8" fill="#E0D5F5"/>
+  <text x="657" y="272" text-anchor="middle" font-size="12.5" class="label-purple">关中断（极短几 µs 级 · 计数配对）</text>
+  <text x="516" y="294" font-size="11" class="mono">AUTOSAR: SuspendOSInterrupts()  (仅挡 Cat2)</text>
+  <text x="516" y="312" font-size="11" class="mono">AUTOSAR: SuspendAllInterrupts() (挡含 Cat1)</text>
+  <text x="516" y="330" font-size="11" class="mono">FreeRTOS: taskENTER_CRITICAL()  (BASEPRI)</text>
+
+  <!-- Stage 3 Leaf 4: 重构缩短 -->
+  <rect x="504" y="362" width="306" height="78" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="504" y="362" width="306" height="22" rx="8" fill="#F6D0CF"/>
+  <text x="657" y="378" text-anchor="middle" font-size="12.5" class="label-red">禁止长关中断 · 必须重构临界区</text>
+  <text x="516" y="402" font-size="11.5" class="body">• 缩短临界区：仅保留“取索引 / 换指针”几条指令</text>
+  <text x="516" y="420" font-size="11.5" class="body">• 解耦：ISR 只登记通知，大块拷贝与格式化交任务</text>
+
+  <!-- Stage 4: 多核复核容器 -->
+  <rect x="850" y="84" width="210" height="356" rx="12" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.4" filter="url(#card-shadow)"/>
+  <rect x="850" y="84" width="210" height="22" rx="10" fill="#E6ECF5"/>
+  <text x="955" y="100" text-anchor="middle" font-size="12.5" class="label-blue">③ 部署核数复核</text>
+
+  <rect x="866" y="128" width="178" height="124" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.3"/>
+  <text x="955" y="150" text-anchor="middle" font-size="12" font-weight="700" fill="#3F6F35">单核 MCU</text>
+  <text x="955" y="172" text-anchor="middle" font-size="11.5" class="body">采用左侧单核原语即可</text>
+  <text x="955" y="192" text-anchor="middle" font-size="11.5" class="body">严格保证所有 return</text>
+  <text x="955" y="210" text-anchor="middle" font-size="11.5" class="body">分支都配对 Resume / Exit</text>
+  <text x="955" y="232" text-anchor="middle" font-size="11" class="muted">（建议宏包裹或统一出口）</text>
+
+  <rect x="866" y="274" width="178" height="148" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.3"/>
+  <text x="955" y="296" text-anchor="middle" font-size="12" font-weight="700" fill="#B3541E">多核并行（如 TC377）</text>
+  <text x="955" y="318" text-anchor="middle" font-size="11.5" class="body">关本核中断挡不住他核！</text>
+  <text x="955" y="340" text-anchor="middle" font-size="11.5" class="body">跨核共享必须换用：</text>
+  <text x="955" y="360" text-anchor="middle" font-size="11" class="mono">• 硬件原子操作 (Atomic)</text>
+  <text x="955" y="378" text-anchor="middle" font-size="11" class="mono">• 核间自旋锁 Spinlock</text>
+  <text x="955" y="396" text-anchor="middle" font-size="11" class="mono">• SPSC 无锁环形队列</text>
+
+  <!-- 正交连接线与无碰撞胶囊标签 -->
+  <!-- Stage 1 -> Stage 2 Top -->
+  <path d="M 188 238 L 214 238 L 214 163 L 256 163" fill="none" stroke="#5B9A4D" stroke-width="1.6" marker-end="url(#arr-green)"/>
+  <rect x="192" y="138" width="60" height="20" rx="6" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1"/>
+  <text x="222" y="152" text-anchor="middle" font-size="11" fill="#3F6F35">只挡任务</text>
+
+  <!-- Stage 1 -> Stage 2 Bottom -->
+  <path d="M 188 272 L 214 272 L 214 343 L 256 343" fill="none" stroke="#7B5FB5" stroke-width="1.6" marker-end="url(#arr-purple)"/>
+  <rect x="190" y="352" width="64" height="20" rx="6" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1"/>
+  <text x="222" y="366" text-anchor="middle" font-size="11" fill="#5B3E96">任务 + ISR</text>
+
+  <!-- Stage 2 Top -> Leaf 1 & Leaf 2 -->
+  <path d="M 448 146 L 466 146 L 466 120 L 504 120" fill="none" stroke="#5B9A4D" stroke-width="1.6" marker-end="url(#arr-green)"/>
+  <rect x="454" y="96" width="44" height="19" rx="6" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1"/>
+  <text x="476" y="109" text-anchor="middle" font-size="11" fill="#3F6F35">是·很短</text>
+
+  <path d="M 448 180 L 466 180 L 466 204 L 504 204" fill="none" stroke="#7A96BC" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <rect x="454" y="210" width="44" height="19" rx="6" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1"/>
+  <text x="476" y="223" text-anchor="middle" font-size="11" fill="#2F4B6E">否·较长</text>
+
+  <!-- Stage 2 Bottom -> Leaf 3 & Leaf 4 -->
+  <path d="M 448 326 L 466 326 L 466 303 L 504 303" fill="none" stroke="#7B5FB5" stroke-width="1.6" marker-end="url(#arr-purple)"/>
+  <rect x="454" y="279" width="44" height="19" rx="6" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1"/>
+  <text x="476" y="292" text-anchor="middle" font-size="11" fill="#5B3E96">是·极短</text>
+
+  <path d="M 448 360 L 466 360 L 466 401 L 504 401" fill="none" stroke="#D9534F" stroke-width="1.6" marker-end="url(#arr-red)"/>
+  <rect x="454" y="406" width="44" height="19" rx="6" fill="#FFFFFF" stroke="#D9534F" stroke-width="1"/>
+  <text x="476" y="419" text-anchor="middle" font-size="11" fill="#A12F2B">否·偏长</text>
+
+  <!-- Stage 3 -> Bus -> Stage 4 -->
+  <path d="M 810 120 L 828 120 L 828 401 L 810 401" fill="none" stroke="#AAB8CC" stroke-width="1.6"/>
+  <line x1="810" y1="204" x2="828" y2="204" stroke="#AAB8CC" stroke-width="1.6"/>
+  <line x1="810" y1="303" x2="828" y2="303" stroke="#AAB8CC" stroke-width="1.6"/>
+  <path d="M 828 190 L 866 190" fill="none" stroke="#5B9A4D" stroke-width="1.6" marker-end="url(#arr-green)"/>
+  <path d="M 828 348 L 866 348" fill="none" stroke="#E07B39" stroke-width="1.6" marker-end="url(#arr-orange)"/>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="472" width="1052" height="50" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="550" y="493" text-anchor="middle" font-size="12.5" class="label-blue">临界区 Code Review 五条铁律：短（几行赋值/换指针）· 无阻塞（禁 Delay/Wait/malloc/printf）· 进出配对 · 不调未知回调 · 时长有账</text>
+  <text x="550" y="512" text-anchor="middle" font-size="11" class="muted">风险提示：长时间关中断会合并挂起的 SysTick 节拍，导致系统时间变慢、周期任务抖动、外设 FIFO 溢出</text>
+</svg>

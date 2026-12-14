@@ -1,1 +1,113 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="527px" preserveAspectRatio="none" style="width:989px;height:527px;background:#FFFFFF;" version="1.1" viewBox="0 0 989 527" width="989px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="423" x="276" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="387" x="294" y="42.0459">Fixed &#19982; Flexible&#65306;&#30561;&#30496;/&#21796;&#37266;&#27969;&#31243;&#30340;&#20027;&#23548;&#26435;&#24046;&#24322;</text><!--cluster Fixed EcuM--><g id="cluster_Fixed EcuM"><path d="M13,85.3368 L124,85.3368 A10.5,10.5 0 0 1 131,92.3368 L138,131.0937 L345,131.0937 A7,7 0 0 1 352,138.0937 L352,374.8068 A7,7 0 0 1 345,381.8068 L13,381.8068 A7,7 0 0 1 6,374.8068 L6,92.3368 A7,7 0 0 1 13,85.3368 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.4;"/><line style="stroke:#AAB8CC;stroke-width:1.4;" x1="6" x2="138" y1="131.0937" y2="131.0937"/><text fill="#4A5A72" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="103" x="18" y="114.3827">Fixed EcuM</text></g><!--cluster Flexible EcuM--><g id="cluster_Flexible EcuM"><path d="M643,76.7568 L774,76.7568 A10.5,10.5 0 0 1 781,83.7568 L788,122.5137 L975,122.5137 A7,7 0 0 1 982,129.5137 L982,374.8068 A7,7 0 0 1 975,381.8068 L643,381.8068 A7,7 0 0 1 636,374.8068 L636,83.7568 A7,7 0 0 1 643,76.7568 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.4;"/><line style="stroke:#AAB8CC;stroke-width:1.4;" x1="636" x2="788" y1="122.5137" y2="122.5137"/><text fill="#4A5A72" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="123" x="648" y="105.8027">Flexible EcuM</text></g><!--entity FS--><g id="elem_FS"><rect fill="#EDF3FA" height="63.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="160" x="156" y="143.3368"/><rect fill="#EDF3FA" height="10" style="stroke:#7A96BC;stroke-width:1.6;" width="15" x="296" y="148.3368"/><rect fill="#EDF3FA" height="2" style="stroke:#7A96BC;stroke-width:1.6;" width="4" x="294" y="150.3368"/><rect fill="#EDF3FA" height="2" style="stroke:#7A96BC;stroke-width:1.6;" width="4" x="294" y="154.3368"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="104" x="179" y="185.0922">EcuM &#20869;&#24314;&#29366;&#24577;&#26426;</text></g><g id="elem_GMN4"><path d="M22,312.4968 L22,358.8123 A7,7 0 0 0 29,365.8123 L329,365.8123 A7,7 0 0 0 336,358.8123 L336,315.4968 L326,305.4968 L193.62,305.4968 L224.87,206.8968 L185.62,305.4968 L29,305.4968 A7,7 0 0 0 22,312.4968 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><path d="M326,305.4968 L326,311.9968 A3.5,3.5 0 0 0 329.5,315.4968 L336,315.4968 L326,305.4968 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="277" x="36" y="332.2522">WAKEUP/UP(RUN/POST_RUN)/SLEEP &#31561;&#29366;&#24577;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="225" x="36" y="349.4099">&#30001; EcuM &#33258;&#24049;&#25512;&#36827;&#65292;&#29992;&#25143;&#20165;&#22635;&#23569;&#37327;&#22238;&#35843;</text></g><!--entity UF--><g id="elem_UF"><rect fill="#EAF4E4" height="80.3154" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="261" x="665.5" y="134.7568"/><rect fill="#EAF4E4" height="10" style="stroke:#5B9A4D;stroke-width:1.6;" width="15" x="906.5" y="139.7568"/><rect fill="#EAF4E4" height="2" style="stroke:#5B9A4D;stroke-width:1.6;" width="4" x="904.5" y="141.7568"/><rect fill="#EAF4E4" height="2" style="stroke:#5B9A4D;stroke-width:1.6;" width="4" x="904.5" y="145.7568"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="158" x="688.5" y="176.5122">BswM &#35268;&#21017; + &#29992;&#25143; Callout</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="205" x="688.5" y="193.6699">(CheckWakeup/GoHalt/GoDown)</text></g><g id="elem_GMN9"><path d="M652,312.4968 L652,358.8123 A7,7 0 0 0 659,365.8123 L959,365.8123 A7,7 0 0 0 966,358.8123 L966,315.4968 L956,305.4968 L810.59,305.4968 L799.25,215.5568 L802.59,305.4968 L659,305.4968 A7,7 0 0 0 652,312.4968 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><path d="M956,305.4968 L956,311.9968 A3.5,3.5 0 0 0 959.5,315.4968 L966,315.4968 L956,305.4968 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="226" x="666" y="332.2522">&#21796;&#37266;&#26657;&#39564;&#12289;&#22238;&#30561;&#12289;Halt/Poll &#19982;&#19979;&#30005;&#26102;&#26426;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="277" x="666" y="349.4099">&#30001; BswM &#19982; Callout &#32534;&#25490;&#65292;EcuM &#25552;&#20379;&#26426;&#21046; API</text></g><!--entity RES--><g id="elem_RES"><rect fill="#FFF2CC" height="63.1577" rx="7" ry="7" style="stroke:#BF9000;stroke-width:1.6;" width="166" x="411" y="304.0768"/><rect fill="#FFF2CC" height="10" style="stroke:#BF9000;stroke-width:1.6;" width="15" x="557" y="309.0768"/><rect fill="#FFF2CC" height="2" style="stroke:#BF9000;stroke-width:1.6;" width="4" x="555" y="311.0768"/><rect fill="#FFF2CC" height="2" style="stroke:#BF9000;stroke-width:1.6;" width="4" x="555" y="315.0768"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="110" x="434" y="345.8322">&#21796;&#37266;/&#30561;&#30496;&#25191;&#34892;&#32467;&#26524;</text></g><!--entity BSWM--><g id="elem_BSWM"><rect fill="#F0EBFA" height="63.1577" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="149" x="419.5" y="458.8068"/><rect fill="#F0EBFA" height="10" style="stroke:#7B5FB5;stroke-width:1.6;" width="15" x="548.5" y="463.8068"/><rect fill="#F0EBFA" height="2" style="stroke:#7B5FB5;stroke-width:1.6;" width="4" x="546.5" y="465.8068"/><rect fill="#F0EBFA" height="2" style="stroke:#7B5FB5;stroke-width:1.6;" width="4" x="546.5" y="469.8068"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="93" x="442.5" y="500.5622">BswM / ComM</text></g><!--link FS to RES--><g id="link_FS_RES"><path d="M286.36,206.8968 C331.82,234.8668 393.24,272.6523 438.66,300.6023 " fill="none" id="FS-to-RES" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="443.77,303.7468,438.2014,295.6234,439.5117,301.1264,434.0087,302.4367,443.77,303.7468" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="84" x="404.7" y="264.7741">&#22266;&#23450;&#29366;&#24577;&#26426;&#36335;&#24452;</text></g><!--link UF to RES--><g id="link_UF_RES"><path d="M720.57,215.5568 C668.68,242.8368 606.0609,275.745 558.1609,300.925 " fill="none" id="UF-to-RES" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="552.85,303.7168,562.6776,303.0697,557.2758,301.3903,558.9551,295.9885,552.85,303.7168" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="72" x="672.08" y="264.7741">&#28789;&#27963;&#32534;&#25490;&#36335;&#24452;</text></g><!--link RES to BSWM--><g id="link_RES_BSWM"><path d="M494,367.5568 C494,394.0568 494,426.0368 494,452.5268 " fill="none" id="RES-to-BSWM" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="494,458.5268,498,449.5268,494,453.5268,490,449.5268,494,458.5268" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="191" x="503" y="419.5041">RUN / POST_RUN &#26399;&#38388;&#30340;&#27169;&#24335;&#20210;&#35009;</text></g><!--SRC=[RL9RRn9157xdLnpxrCR0lZSDIOkWHj5DaV1GZLbWR0d3BYcxeSQO54jRQWbe9JO2hIMQbDJOYocNi9lwOsHcbgV-1MTd4MjYiidEx3ddEzzbRwNK13QI27m-QVBecePpKjR8OA- -WZB8cuxxKlpcqLCwHX1AhQ4a3FiL266qbefZT6tLsK6BDOyaKliwsjgZdG9hxx9wSTWtoPb53pP8xvHORpnP9P5MbX5CkHZ1X16UWbSUW2Nd26HhavW3zhPBrmkqENW6IWv24PYRYsC3-VsyJzLq175DrxKCQ2zuaNy3YCq_24PbAIfFBqOVIVBZo9Fd_30ZHHu6WpAmxpikfEXbjGkn5-pj4zAxe9Ms_RDnRPLPhKrBlQ6vILhVoFdxqNQLD0xjymq-XDIaMEnvVKF0MFfD3GkvF8SzBfBI9xWDBY0458mrGt-gJWTMK28TKzB8o4ftjNiArldhZfPNPuJGQ8WBNLv5IFsVqcX8i1_xUzGQdPH_hHSuHMuyFmWqMSFOoMNOtsMr3jtlSWydcWKv9xGn8M3MHrhPuyg56xJwRdZLu0Ear8Lv-Vw_ifVSlPARCjqvjbjbPdwWXqr1VJ7eXFGISU0y9-yQ8K50ouH5VI4I2_E6hB6QnKwEF5Elro_6Pe4q1kIqFWdTxfsHgwA7k_6tXHKwzD9q2O_hJi5f4D2pmEFc2_ya3xJvURH_oNz0scuHgpeqVzXV2hy1]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="500" viewBox="0 0 1080 500">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 10.5px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1080" height="500" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="540" y="34" text-anchor="middle" class="title" font-size="18">Fixed 与 Flexible EcuM：睡眠 / 唤醒流程的主导权差异</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle" font-size="12">Startup I / II 初始化编排两者基本一致；核心分歧在于由谁主导运行态保持、唤醒校验与睡眠下电</text>
+
+  <!-- 3. 上带：Fixed EcuM -->
+  <rect x="24" y="72" width="1032" height="162" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="84" width="210" height="24" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="145" y="100" text-anchor="middle" class="label-blue" font-size="11.5">Fixed EcuM（EcuM 自建管家型）</text>
+
+  <g filter="url(#card-shadow)">
+    <rect x="40" y="118" width="296" height="100" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="41" y="119" width="294" height="26" rx="9" fill="#DCE7F5"/>
+    <text x="188" y="137" text-anchor="middle" class="label-blue" font-size="12">EcuM 内建状态机主导</text>
+    <text x="188" y="160" text-anchor="middle" class="mono" font-size="10.5">STARTUP → WAKEUP → UP(RUN/POST_RUN)</text>
+    <text x="188" y="178" text-anchor="middle" class="mono" font-size="10.5">→ SLEEP / SHUTDOWN</text>
+    <text x="188" y="200" text-anchor="middle" class="muted" font-size="10.5">按 EcuMWakeupSource 自动推进校验</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="386" y="118" width="296" height="100" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+    <rect x="387" y="119" width="294" height="26" rx="9" fill="#E4DCF5"/>
+    <text x="534" y="137" text-anchor="middle" class="label-purple" font-size="12">请求接口与用户参与度</text>
+    <text x="534" y="161" text-anchor="middle" class="mono" font-size="10.5">EcuM_RequestRUN / ReleaseRUN</text>
+    <text x="534" y="181" text-anchor="middle" class="body" font-size="11">请求计数归零即退出 RUN</text>
+    <text x="534" y="201" text-anchor="middle" class="muted" font-size="10.5">配置少、仅填少量 Callout，开箱即用</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="732" y="118" width="306" height="100" rx="10" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.4"/>
+    <rect x="733" y="119" width="304" height="26" rx="9" fill="#EEF2F7"/>
+    <text x="885" y="137" text-anchor="middle" class="label-blue" font-size="12">适用场景与局限</text>
+    <text x="885" y="162" text-anchor="middle" class="body" font-size="11">适用：简单传感器/执行器（上电即 RUN）</text>
+    <text x="885" y="182" text-anchor="middle" class="body" font-size="11">局限：策略焊死在状态机内，难适配</text>
+    <text x="885" y="200" text-anchor="middle" class="muted" font-size="10.5">部分网络（PN）/ 多睡眠档位 / 复杂快唤醒</text>
+  </g>
+
+  <line x1="336" y1="168" x2="380" y2="168" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <line x1="682" y1="168" x2="726" y2="168" stroke="#7B5FB5" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+
+  <!-- 4. 下带：Flexible EcuM -->
+  <rect x="24" y="248" width="1032" height="172" rx="14" fill="#F7F9FC" stroke="#5B9A4D" stroke-width="1.5"/>
+  <rect x="40" y="260" width="332" height="24" rx="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="206" y="276" text-anchor="middle" class="label-green" font-size="11.5">Flexible EcuM + BswM（策略与机制分离 · 主流）</text>
+
+  <g filter="url(#card-shadow)">
+    <rect x="40" y="294" width="296" height="110" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+    <rect x="41" y="295" width="294" height="26" rx="9" fill="#DCECD4"/>
+    <text x="188" y="313" text-anchor="middle" class="label-green" font-size="12">BswM 策略 + 用户 Callout 主导</text>
+    <text x="188" y="336" text-anchor="middle" class="body" font-size="11">• BswM 仲裁何时醒着、何时下电/睡眠</text>
+    <text x="188" y="356" text-anchor="middle" class="mono" font-size="10.5">EcuM_CheckWakeup / CheckValidation</text>
+    <text x="188" y="376" text-anchor="middle" class="body" font-size="11">• 唤醒校验、超时回睡由用户代码全权实现</text>
+    <text x="188" y="395" text-anchor="middle" class="muted" font-size="10">（如 DaVinci BswM ESH 七态模板）</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="386" y="294" width="296" height="110" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+    <rect x="387" y="295" width="294" height="26" rx="9" fill="#FAE0C8"/>
+    <text x="534" y="313" text-anchor="middle" class="label-orange" font-size="12">EcuM 仅做机制执行层</text>
+    <text x="534" y="336" text-anchor="middle" class="body" font-size="11">• BswM 汇总 ComM/KL15/诊断后直接发令：</text>
+    <text x="534" y="356" text-anchor="middle" class="mono" font-size="10.5">EcuM_SelectShutdownTarget</text>
+    <text x="534" y="374" text-anchor="middle" class="mono" font-size="10.5">+ EcuM_GoDown / GoHalt / GoPoll</text>
+    <text x="534" y="395" text-anchor="middle" class="muted" font-size="10.5">终位调 AL_SwitchOff / AL_Reset</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="732" y="294" width="306" height="110" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+    <rect x="733" y="295" width="304" height="26" rx="9" fill="#FBE6A2"/>
+    <text x="885" y="313" text-anchor="middle" class="label-yellow" font-size="12">现代项目首选与避坑红线</text>
+    <text x="885" y="337" text-anchor="middle" class="body" font-size="11">适用：域控、多睡眠档位、PN、快唤醒</text>
+    <text x="885" y="357" text-anchor="middle" class="body" font-size="11">注意：切换形态须删旧容器按新模板重建</text>
+    <text x="885" y="377" text-anchor="middle" class="muted" font-size="10.5">严禁 Fixed/Flex 配置容器混配，且须防</text>
+    <text x="885" y="394" text-anchor="middle" class="muted" font-size="10.5">“BswM 想睡而 EcuM 还醒着”打架</text>
+  </g>
+
+  <line x1="336" y1="349" x2="380" y2="349" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <line x1="682" y1="349" x2="726" y2="349" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+
+  <!-- 5. 底部工程总结栏 -->
+  <rect x="24" y="434" width="1032" height="50" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="454" text-anchor="middle" class="label-blue" font-size="11.5">一句话分工：BswM 决定“何时睡 / 何时醒着”（策略），Flexible EcuM 负责“怎么睡 / 怎么醒”（机制执行）</text>
+  <text x="540" y="472" text-anchor="middle" class="muted" font-size="10.5">排障辨形两步法：① 查生成代码有无内建 SLEEP 状态机；② 搜唤醒校验代码落点在 EcuM 生成文件（Fixed）还是用户/BswM（Flex）</text>
+</svg>

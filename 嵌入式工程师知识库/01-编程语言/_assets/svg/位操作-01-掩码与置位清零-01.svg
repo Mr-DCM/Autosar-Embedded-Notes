@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="620" viewBox="0 0 1100 620">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 11px; fill: #1F3A5F; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1100" height="620" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="550" y="34" text-anchor="middle" font-size="18" class="title">掩码生成、位操作四件套与 32 位寄存器位段组装</text>
+  <text x="550" y="54" text-anchor="middle" font-size="12" class="subtitle">BIT(n) = (1UL &lt;&lt; (n)) · 置位 |= / 清零 &amp;= ~ / 翻转 ^= / 测试 != 0u · TC377 MCMCAN T0 位段实例</text>
+
+  <!-- 3. 顶部左侧：单比特四件套 -->
+  <rect x="24" y="70" width="516" height="228" rx="12" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.4" filter="url(#card-shadow)"/>
+  <rect x="25" y="71" width="514" height="28" rx="8" fill="#EDF3FA"/>
+  <text x="282" y="90" text-anchor="middle" font-size="12.5" class="label-blue">1. 单比特四件套（以 8 位 R = 0x25, n = 3 为例）</text>
+
+  <rect x="38" y="108" width="238" height="32" rx="6" fill="#F7F9FC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="157" y="128" text-anchor="middle" font-size="11" class="mono">初始 R = 0b0010_0101 (b3=0)</text>
+
+  <rect x="286" y="108" width="240" height="32" rx="6" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
+  <text x="406" y="128" text-anchor="middle" font-size="11" class="mono">BIT(3) = 1UL&lt;&lt;3 = 0b0000_1000</text>
+
+  <rect x="38" y="148" width="488" height="30" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="50" y="167" font-size="11" class="label-green">置位 R |= BIT(3)</text>
+  <text x="180" y="167" font-size="11" class="mono">0010_0101 | 0000_1000 -&gt; 0010_1101 (b3=1, 其余不变)</text>
+
+  <rect x="38" y="184" width="488" height="30" rx="6" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.2"/>
+  <text x="50" y="203" font-size="11" class="label-red">清零 R &amp;= ~BIT(3)</text>
+  <text x="180" y="203" font-size="11" class="mono">0010_1101 &amp; 1111_0111 -&gt; 0010_0101 (先取反再与)</text>
+
+  <rect x="38" y="220" width="488" height="30" rx="6" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.2"/>
+  <text x="50" y="239" font-size="11" class="label-purple">翻转 R ^= BIT(3)</text>
+  <text x="180" y="239" font-size="11" class="mono">0010_0101 ^ 0000_1000 -&gt; 0010_1101 (b3 0&lt;-&gt;1)</text>
+
+  <rect x="38" y="256" width="488" height="30" rx="6" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
+  <text x="50" y="275" font-size="11" class="label-yellow">测试 != 0u</text>
+  <text x="180" y="275" font-size="11" class="mono">(R &amp; BIT(3)) != 0u  (结果是 0 或 BIT(3), 禁 == 1)</text>
+
+  <!-- 4. 顶部右侧：连续位段提取组装与 MISRA 红线 -->
+  <rect x="560" y="70" width="516" height="228" rx="12" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.4" filter="url(#card-shadow)"/>
+  <rect x="561" y="71" width="514" height="28" rx="8" fill="#F0EBFA"/>
+  <text x="818" y="90" text-anchor="middle" font-size="12.5" class="label-purple">2. 连续位段 [n, n+w) 提取组装与 MISRA 红线</text>
+
+  <rect x="574" y="108" width="488" height="52" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="588" y="127" font-size="11" class="label-blue">提取 FIELD_GET(reg, n, w)：先右移 n 位对齐最低位，再用 w 个 1 掩码截取</text>
+  <text x="588" y="147" font-size="11" class="mono">((reg) &gt;&gt; (n)) &amp; ((1UL &lt;&lt; (w)) - 1UL)   /* 约束 1 &lt;= w &lt; 32 */</text>
+
+  <rect x="574" y="168" width="488" height="56" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="588" y="187" font-size="11" class="label-green">组装 FIELD_SET(reg, n, w, val)：先清零旧位段，再或入截断后的新值</text>
+  <text x="588" y="208" font-size="11" class="mono">m = MASK(n, w); reg = (reg &amp; ~m) | (((uint32)(val) &lt;&lt; n) &amp; m);</text>
+
+  <rect x="574" y="232" width="488" height="54" rx="8" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.2"/>
+  <text x="588" y="252" font-size="11" class="label-red">MISRA-C:2012 三条移位铁律（避免 UB 与宏优先级事故）</text>
+  <text x="588" y="273" font-size="11" class="body">1UL 防 1&lt;&lt;31 有符号溢出(R1.3) · 宏参数全加括号(R12.1) · 移位 &lt; 32(R12.2)</text>
+
+  <!-- 5. 下部主区：32 位寄存器实例 TC377 MCMCAN T0 -->
+  <rect x="24" y="312" width="1052" height="234" rx="12" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4" filter="url(#card-shadow)"/>
+  <rect x="25" y="313" width="1050" height="28" rx="8" fill="#FDF0E3"/>
+  <text x="550" y="332" text-anchor="middle" font-size="12.5" class="label-orange">3. 32 位寄存器实例：TC377 MCMCAN TX Buffer Word T0（Bosch M_CAN）位段布局与拼装</text>
+
+  <!-- 32 位寄存器条（x=44..1056, w=1012） -->
+  <rect x="44" y="356" width="76" height="58" rx="4" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.5"/>
+  <text x="82" y="376" text-anchor="middle" font-size="11" class="mono">bit 31</text>
+  <text x="82" y="399" text-anchor="middle" font-size="12" class="label-red">ESI (1b)</text>
+
+  <rect x="120" y="356" width="114" height="58" rx="4" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+  <text x="177" y="376" text-anchor="middle" font-size="11" class="mono">bit 30</text>
+  <text x="177" y="399" text-anchor="middle" font-size="11.5" class="label-orange">XTD (1=扩展)</text>
+
+  <rect x="234" y="356" width="114" height="58" rx="4" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+  <text x="291" y="376" text-anchor="middle" font-size="11" class="mono">bit 29</text>
+  <text x="291" y="399" text-anchor="middle" font-size="11.5" class="label-yellow">RTR (1=远程)</text>
+
+  <rect x="348" y="356" width="286" height="58" rx="4" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <text x="491" y="376" text-anchor="middle" font-size="11" class="mono">bit 28 .. 18 (11 bit)</text>
+  <text x="491" y="399" text-anchor="middle" font-size="12" class="label-blue">标准帧 ID &lt;&lt; 18 (ID[28:18])</text>
+
+  <rect x="634" y="356" width="422" height="58" rx="4" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+  <text x="845" y="376" text-anchor="middle" font-size="11" class="mono">bit 17 .. 0 (18 bit)</text>
+  <text x="845" y="399" text-anchor="middle" font-size="12" class="label-green">扩展帧 ID 低 18 位（与高 11 位组成 ID[28:0]）</text>
+
+  <!-- 组装与提取卡片 -->
+  <rect x="44" y="430" width="496" height="102" rx="8" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.4"/>
+  <text x="60" y="452" font-size="12" class="label-blue">标准帧组装（11 位 ID 对齐高 11 位 ID[28:18]）</text>
+  <text x="60" y="475" font-size="11" class="mono">reg = (canId &amp; 0x000007FFUL) &lt;&lt; 18u;</text>
+  <text x="60" y="497" font-size="11" class="body">先用 CAN_STD_ID_MASK 截断防越界，再左移 18 位；</text>
+  <text x="60" y="517" font-size="11" class="body">远程帧再按需置位：if (isRtr) reg |= CAN_T0_RTR;</text>
+
+  <rect x="560" y="430" width="496" height="102" rx="8" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.4"/>
+  <text x="576" y="452" font-size="12" class="label-green">扩展帧组装（29 位 ID）与位段解析</text>
+  <text x="576" y="475" font-size="11" class="mono">reg = CAN_T0_XTD | (canId &amp; 0x1FFFFFFFUL);</text>
+  <text x="576" y="497" font-size="11" class="body">解析标志：isExt = ((reg &amp; CAN_T0_XTD) != 0u);</text>
+  <text x="576" y="517" font-size="11" class="body">提取 ID：标准帧 (reg &gt;&gt; 18u) &amp; 0x7FFUL；扩展帧 reg &amp; 0x1FFFFFFFUL</text>
+
+  <!-- 6. 底部工程总结栏 -->
+  <rect x="24" y="558" width="1052" height="48" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="550" y="578" text-anchor="middle" font-size="12" class="label-blue">工程要点：位段组装务必"先截断(&amp; MASK)再移位(|)"，防止越界污染高位标志（XTD / RTR / ESI）</text>
+  <text x="550" y="596" text-anchor="middle" font-size="10.5" class="muted">跨字节序场景（如 UDS 24-bit DTC 大端总线 &lt;-&gt; S32K 小端内存）禁用 memcpy，须用 (dtc &gt;&gt; 16) &amp; 0xFFu 显式移位拼装</text>
+</svg>

@@ -1,1 +1,124 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="523px" preserveAspectRatio="none" style="width:918px;height:523px;background:#FFFFFF;" version="1.1" viewBox="0 0 918 523" width="918px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="409" x="247.5" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="373" x="265.5" y="42.0459">AUTOSAR &#35268;&#33539;&#29256;&#22270;&#65306;&#19977;&#24179;&#21488; &#215; &#19971;&#31867;&#26680;&#24515;&#25991;&#26723;</text><!--cluster ??????--><g id="cluster_&#19977;&#22823;&#24179;&#21488;&#20307;&#31995;"><path d="M65,76.7568 L181,76.7568 A10.5,10.5 0 0 1 188,83.7568 L195,122.5137 L707,122.5137 A7,7 0 0 1 714,129.5137 L714,214.0768 A7,7 0 0 1 707,221.0768 L65,221.0768 A7,7 0 0 1 58,214.0768 L58,83.7568 A7,7 0 0 1 65,76.7568 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.4;"/><line style="stroke:#AAB8CC;stroke-width:1.4;" x1="58" x2="195" y1="122.5137" y2="122.5137"/><text fill="#4A5A72" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="108" x="70" y="105.8027">&#19977;&#22823;&#24179;&#21488;&#20307;&#31995;</text></g><!--cluster ????????????--><g id="cluster_&#25991;&#26723;&#31867;&#21035;&#65288;&#23448;&#26041;&#26680;&#24515;&#20998;&#31867;&#65289;"><path d="M13,245.0768 L237,245.0768 A10.5,10.5 0 0 1 244,252.0768 L251,290.8337 L904,290.8337 A7,7 0 0 1 911,297.8337 L911,508.7068 A7,7 0 0 1 904,515.7068 L13,515.7068 A7,7 0 0 1 6,508.7068 L6,252.0768 A7,7 0 0 1 13,245.0768 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.4;"/><line style="stroke:#AAB8CC;stroke-width:1.4;" x1="6" x2="251" y1="290.8337" y2="290.8337"/><text fill="#4A5A72" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="216" x="18" y="274.1227">&#25991;&#26723;&#31867;&#21035;&#65288;&#23448;&#26041;&#26680;&#24515;&#20998;&#31867;&#65289;</text></g><!--entity FD--><g id="elem_FD"><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="127" x="74.5" y="134.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="70" x="92.5" y="166.5122">Foundation</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="91" x="92.5" y="183.6699">&#36328;&#24179;&#21488;&#20844;&#20849;&#22522;&#30784;</text></g><!--entity CP--><g id="elem_CP"><rect fill="#EAF4E4" height="70.3154" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="170" x="277" y="134.7568"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="127" x="295" y="166.5122">Classic Platform (CP)</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="134" x="295" y="183.6699">&#20256;&#32479; ECU&#65292;&#26412;&#24211;&#20027;&#25112;&#22330;</text></g><!--entity AP--><g id="elem_AP"><rect fill="#F0EBFA" height="70.3154" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="176" x="522" y="134.7568"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="140" x="540" y="166.5122">Adaptive Platform (AP)</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="118" x="540" y="183.6699">&#39640;&#24615;&#33021;&#35745;&#31639; / POSIX</text></g><!--entity T1--><g id="elem_T1"><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="146" x="22" y="303.0768"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="110" x="40" y="334.8322">RS / SRS &#38656;&#27714;&#35268;&#33539;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="91" x="40" y="351.9899">&#27169;&#22359;&#20026;&#20160;&#20040;&#23384;&#22312;</text></g><!--entity T2--><g id="elem_T2"><rect fill="#EAF4E4" height="70.3154" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="237" x="243.5" y="303.0768"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="137" x="261.5" y="334.8322">SWS / ASWS &#36719;&#20214;&#35268;&#33539;</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="201" x="261.5" y="351.9899">API/&#34892;&#20026;/&#37197;&#32622;/&#26102;&#24207;&#65288;&#26085;&#24120; 90%&#65289;</text></g><!--entity T3--><g id="elem_T3"><rect fill="#FDF0E3" height="70.3154" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="124" x="556" y="303.0768"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="79" x="574" y="334.8322">TPS &#27169;&#26495;&#35268;&#33539;</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="88" x="574" y="351.9899">ARXML &#20803;&#27169;&#22411;</text></g><!--entity T4--><g id="elem_T4"><rect fill="#F0EBFA" height="70.3154" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="139" x="755.5" y="303.0768"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="71" x="773.5" y="334.8322">TR &#25216;&#26415;&#25253;&#21578;</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="103" x="773.5" y="351.9899">&#26041;&#27861;&#35770;/&#31034;&#20363;/&#36801;&#31227;</text></g><!--entity T5--><g id="elem_T5"><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="128" x="31" y="429.3868"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="92" x="49" y="461.1422">EXP &#35299;&#37322;&#24615;&#25991;&#26723;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="91" x="49" y="478.2999">&#20998;&#23618;&#26550;&#26500;&#24635;&#22270;&#31561;</text></g><!--entity T6--><g id="elem_T6"><rect fill="#FDF0E3" height="70.3154" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="179" x="234.5" y="429.3868"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="80" x="252.5" y="461.1422">PRS &#21327;&#35758;&#35268;&#33539;</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="143" x="252.5" y="478.2999">SOME/IP&#12289;DoIP &#31561;&#21327;&#35758;</text></g><!--entity T7--><g id="elem_T7"><rect fill="#FFF2CC" height="70.3154" rx="7" ry="7" style="stroke:#BF9000;stroke-width:1.6;" width="187" x="488.5" y="429.3868"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="151" x="506.5" y="461.1422">MOD / MMOD &#27169;&#22411;&#24037;&#20214;</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="104" x="506.5" y="478.2999">&#20803;&#27169;&#22411;&#19982;&#26631;&#20934;&#34013;&#22270;</text></g><!--link FD to CP--><g id="link_FD_CP"><path d="M201.97,169.9168 C208.43,169.9168 212.67,169.9168 212.67,169.9168 C212.67,169.9168 255.99,169.9168 276.64,169.9168 " fill="none" id="FD-CP" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link CP to AP--><g id="link_CP_AP"><path d="M447.42,169.9168 C459.18,169.9168 505.42,169.9168 521.66,169.9168 " fill="none" id="CP-AP" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link T1 to T2--><!--link T2 to T3--><!--link T3 to T4--><!--link T1 to T5--><!--link T5 to T6--><!--link T6 to T7--><!--link CP to T2--><!--SRC=[TP9jIzjG5CVVzrFS5GRRYvgjJcKWGgWAXPM6jZ9XtOlOPZMO9gLD9sCCghMsLfqCcPMjFXIL2cfT4JJsGL_ieopt9dtLhx1p6ojgAOI4UtBFx_pF_vndeXoIac413Gmmzu-gA5A2YIMZaaET5QA2OsvcG8IJJHLLIK3iLC3hPtt8B2-PQsbZ9OT_txGRltHj1LzVu8q_w6y1wLhQgDR9lePlqsGhIqe7Dfkgn92ge1b5LPKe2ejn8QIAYcopnVZG71yHa9qY3iiMHMzk6XTrE_fgGuZUvEK8rBPFAaavpDEye6nU7LjtSUOKPwfuhsQKKdR49z3aE1eTdP6ImjZOutINn2SIOWXn4gz-Kk9HzCB5lGpAUcFVgE-X2TTKkx56YgUujgbhTPBRniLQ1-ZY01Y92uBybCY6-PWgVXOU85cAR9riarJPJ3VDIice5123EA_VFTsXiPGMIyPZaYKGv3hYOcHMTK0XE4ErxfdbRDyUE6Hv2TRYt4cxaSELRR9rRTcCSyiGRpTMUZpp-Q6w7zwjOefK5wsv1MLoNC8x1LshwVMKVft3Pz3jSKTVu7KV-_plAOgb7xDvhjSlkooMSpDcQGrWJ2kpRZGh32bSuje6Q2I58wnfwEshvnrj5E_iPsQ0yoEGHNPkxy6-QSyxX3DfgdPtrSeVX7mb3Zaz0WC-HF8fKZmd-IFy8mzDWZqNFyrAZJ4EQ_hDAcFUBXZbkiLvytWC3pWJqnpizq4hcuSXMgO7PN0OLnV9xYNPNIAfEgozSNRNqL0VmpXm7Qzlc9LAjo6_rpF1kBb_gOLnnSqX85Z_BSvmtyuytd6mtaC_bXNuwWW60AgwtkZQTxAVnTbbStC7j5d04G1-4IH9cGSW466qZW-pOZWio1_lLYpWf75dRtoGnWTxus-USCBAl0pX8HeUwhq-JEF3lV4HkjbqrPzmdFy1]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="560" viewBox="0 0 1100 560">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 11px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1100" height="560" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="550" y="34" text-anchor="middle" font-size="18" class="title">AUTOSAR 规范版图：三平台 × 七类核心文档</text>
+  <text x="550" y="54" text-anchor="middle" font-size="12" class="subtitle">命名规律 AUTOSAR_&lt;类别&gt;_&lt;名称&gt; · Classic Platform (CP) 为本库主战场，日常排障与配置 90% 查 SWS</text>
+
+  <!-- 3. 区域一：三大平台体系 (y=72..196) -->
+  <rect x="24" y="72" width="1052" height="124" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="42" y="82" width="212" height="24" rx="12" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.2"/>
+  <text x="148" y="98" text-anchor="middle" font-size="12" class="label-blue">维度一：三大平台体系</text>
+  <text x="270" y="98" font-size="11" class="muted">先认准平台分区再查文档，严禁将 AP 的 ara::com 与 CP 的 Com 混用</text>
+
+  <!-- 平台卡 1: Foundation -->
+  <rect x="42" y="114" width="320" height="68" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="202" y="138" text-anchor="middle" font-size="12.5" class="label-blue">Foundation（公共基础）</text>
+  <text x="202" y="158" text-anchor="middle" font-size="11.5" class="body">跨平台共享基础：方法论、总览术语</text>
+  <text x="202" y="174" text-anchor="middle" font-size="11" class="muted">底层协议规范（PRS）与通用元模型</text>
+
+  <!-- 平台卡 2: Classic Platform (CP) -->
+  <rect x="390" y="114" width="320" height="68" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="2.2" filter="url(#card-shadow)"/>
+  <text x="550" y="138" text-anchor="middle" font-size="12.5" class="label-green">Classic Platform (CP) · 本库主战场</text>
+  <text x="550" y="158" text-anchor="middle" font-size="11.5" class="body">传统硬实时 ECU · C 语言 BSW / RTE / SWC</text>
+  <text x="550" y="174" text-anchor="middle" font-size="11" class="muted">版本：R4.x（如 R4.2.2）及 R19-11～R24-11</text>
+
+  <!-- 平台卡 3: Adaptive Platform (AP) -->
+  <rect x="738" y="114" width="320" height="68" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="898" y="138" text-anchor="middle" font-size="12.5" class="label-purple">Adaptive Platform (AP)</text>
+  <text x="898" y="158" text-anchor="middle" font-size="11.5" class="body">高性能计算域控 / POSIX 操作系统</text>
+  <text x="898" y="174" text-anchor="middle" font-size="11" class="muted">C++ 面向服务架构（ara::com 等）</text>
+
+  <!-- 区域间连接箭头 (y=196..226) -->
+  <line x1="550" y1="196" x2="550" y2="224" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <rect x="572" y="200" width="228" height="20" rx="10" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1"/>
+  <text x="686" y="214" text-anchor="middle" font-size="11" class="muted">每套平台下按 7 类前缀组织规范文件</text>
+
+  <!-- 4. 区域二：七类核心文档 (y=228..480) -->
+  <rect x="24" y="228" width="1052" height="252" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="42" y="238" width="234" height="24" rx="12" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.2"/>
+  <text x="159" y="254" text-anchor="middle" font-size="12" class="label-blue">维度二：七类核心文档（官方分类）</text>
+  <text x="292" y="254" font-size="11" class="muted">查行为进 SWS · 查 ARXML 语法进 TPS · 建全局流程先读 TR_Methodology</text>
+
+  <!-- 第一排 4 张卡 (y=272..364) -->
+  <!-- T1: RS / SRS -->
+  <rect x="42" y="272" width="238" height="92" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="43" y="273" width="236" height="28" rx="9" fill="#DCE7F5"/>
+  <text x="161" y="292" text-anchor="middle" font-size="12.5" class="label-blue">RS / SRS · 需求规范</text>
+  <text x="161" y="318" text-anchor="middle" font-size="11.5" class="body">定义模块存在的需求动机</text>
+  <text x="161" y="338" text-anchor="middle" font-size="11.5" class="body">SWS 条目向上追溯的设计源头</text>
+  <text x="161" y="355" text-anchor="middle" font-size="11" class="muted">例：AUTOSAR_SRS_CAN</text>
+
+  <!-- T2: SWS / ASWS (高亮主战场) -->
+  <rect x="302" y="272" width="238" height="92" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="2.2" filter="url(#card-shadow)"/>
+  <rect x="303" y="273" width="236" height="28" rx="9" fill="#D5E9CB"/>
+  <text x="421" y="292" text-anchor="middle" font-size="12.5" class="label-green">SWS / ASWS · 软件规范 ★</text>
+  <text x="421" y="318" text-anchor="middle" font-size="11.5" class="body">API / 状态机 / 行为 / 配置 / 时序</text>
+  <text x="421" y="338" text-anchor="middle" font-size="11.5" class="body">日常 90% 工程工作与裁决主战场</text>
+  <text x="421" y="355" text-anchor="middle" font-size="11" class="muted">引用带编号：[SWS_CanNm_00xxx]</text>
+
+  <!-- T3: TPS -->
+  <rect x="562" y="272" width="238" height="92" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="563" y="273" width="236" height="28" rx="9" fill="#FAE2CC"/>
+  <text x="681" y="292" text-anchor="middle" font-size="12.5" class="label-orange">TPS · 模板规范</text>
+  <text x="681" y="318" text-anchor="middle" font-size="11.5" class="body">ARXML 元模型与交换格式语法</text>
+  <text x="681" y="338" text-anchor="middle" font-size="11.5" class="body">System / BSWMD 描述文件基准</text>
+  <text x="681" y="355" text-anchor="middle" font-size="11" class="muted">例：AUTOSAR_TPS_BSWModuleDescription</text>
+
+  <!-- T4: TR -->
+  <rect x="822" y="272" width="236" height="92" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="823" y="273" width="234" height="28" rx="9" fill="#E3DAF7"/>
+  <text x="940" y="292" text-anchor="middle" font-size="12.5" class="label-purple">TR · 技术报告</text>
+  <text x="940" y="318" text-anchor="middle" font-size="11.5" class="body">开发方法论、工程示例与版本迁移</text>
+  <text x="940" y="338" text-anchor="middle" font-size="11.5" class="body">入门必先读 TR_Methodology</text>
+  <text x="940" y="355" text-anchor="middle" font-size="11" class="muted">建立 ECU 从描述到代码全局坐标</text>
+
+  <!-- 第二排 3 张卡 (y=378..466) -->
+  <!-- T5: EXP -->
+  <rect x="42" y="378" width="320" height="88" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="43" y="379" width="318" height="26" rx="9" fill="#DCE7F5"/>
+  <text x="202" y="397" text-anchor="middle" font-size="12.5" class="label-blue">EXP · 解释性文档</text>
+  <text x="202" y="422" text-anchor="middle" font-size="11.5" class="body">分层架构总图、设计背景与跨模块协作阐释</text>
+  <text x="202" y="444" text-anchor="middle" font-size="11" class="muted">例：AUTOSAR_EXP_LayeredSoftwareArchitecture</text>
+
+  <!-- T6: PRS -->
+  <rect x="390" y="378" width="320" height="88" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="391" y="379" width="318" height="26" rx="9" fill="#FAE2CC"/>
+  <text x="550" y="397" text-anchor="middle" font-size="12.5" class="label-orange">PRS · 协议规范</text>
+  <text x="550" y="422" text-anchor="middle" font-size="11.5" class="body">总线与车载网络报文/线缆协议本身的定义</text>
+  <text x="550" y="444" text-anchor="middle" font-size="11" class="muted">如 SOME/IP、DoIP、E2E Protocol 等通信规范</text>
+
+  <!-- T7: MOD / MMOD -->
+  <rect x="738" y="378" width="320" height="88" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="739" y="379" width="318" height="26" rx="9" fill="#FCE8B2"/>
+  <text x="898" y="397" text-anchor="middle" font-size="12.5" class="label-yellow">MOD / MMOD · 模型工件</text>
+  <text x="898" y="422" text-anchor="middle" font-size="11.5" class="body">形式化元模型与标准蓝图（Machine-Readable）</text>
+  <text x="898" y="444" text-anchor="middle" font-size="11" class="muted">供工具链导入校核（配合 BSWMD arxml 使用）</text>
+
+  <!-- 5. 底部工程总结栏 -->
+  <rect x="24" y="494" width="1052" height="52" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="550" y="515" text-anchor="middle" font-size="12.5" class="label-blue">版本与查表铁律：项目锁哪版，本地库就停在哪版（如 R4.2.2 vs R20-11），引用必写“版本号 + 条目编号”</text>
+  <text x="550" y="535" text-anchor="middle" font-size="11" class="muted">SWS 读法三段式：Functional Overview（约 10 页定坐标）→ 行为条目（核上下文 Reentrancy/ISR）→ 配置表与 BSWMD 互证</text>
+</svg>

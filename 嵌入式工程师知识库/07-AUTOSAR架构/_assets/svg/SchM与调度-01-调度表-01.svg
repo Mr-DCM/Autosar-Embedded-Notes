@@ -35,33 +35,37 @@
   <rect x="698" y="84" width="318" height="24" rx="12" ry="12" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
   <text x="857" y="100" text-anchor="middle" class="label-yellow">表长 Duration = 多周期最小公倍数（10 ms）</text>
 
-  <!-- Duration Span Arrow (x=104 to x=956 => 852px for 10ms => 85.2px/ms) -->
-  <!-- 0ms = 104, 1ms = 189, 5ms = 530, 10ms = 956 -->
-  <line x1="108" y1="128" x2="952" y2="128" stroke="#4A78B8" stroke-width="2.0" marker-start="url(#arr-blue)" marker-end="url(#arr-blue)"/>
+  <!-- Duration Span Arrow (split around label box so line doesn't pass behind card) -->
+  <line x1="108" y1="128" x2="424" y2="128" stroke="#4A78B8" stroke-width="2.0" marker-start="url(#arr-blue)"/>
+  <line x1="636" y1="128" x2="952" y2="128" stroke="#4A78B8" stroke-width="2.0" marker-end="url(#arr-blue)"/>
   <rect x="430" y="117" width="200" height="22" rx="6" ry="6" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.0"/>
   <text x="530" y="132" text-anchor="middle" class="label-blue">周期 Duration = 10 ms</text>
 
   <!-- Main Axis Bar -->
   <line x1="104" y1="176" x2="956" y2="176" stroke="#2F4B6E" stroke-width="3.6" stroke-linecap="round"/>
 
-  <!-- Ticks at 0ms, 1ms, 5ms, 10ms -->
+  <!-- Ticks at 0ms, 1ms, 5ms, 10ms (split at r=6 circles so zero segment crossing) -->
   <!-- 0ms (x=104) -->
-  <line x1="104" y1="164" x2="104" y2="216" stroke="#5B9A4D" stroke-width="2.2"/>
+  <line x1="104" y1="162" x2="104" y2="169" stroke="#5B9A4D" stroke-width="2.2"/>
+  <line x1="104" y1="183" x2="104" y2="216" stroke="#5B9A4D" stroke-width="2.2"/>
   <circle cx="104" cy="176" r="6" fill="#5B9A4D"/>
   <text x="104" y="156" text-anchor="middle" class="label-green">0 ms</text>
 
-  <!-- 1ms (x=274 spaced visually clean for card clarity; labeled 1ms) -->
-  <!-- Let's place 0ms=116, 1ms=352, 5ms=636, 10ms=920 so cards never crowd! -->
-  <!-- Wait: redrawing clean proportional-ish visual ticks at x=104 (0ms), x=330 (1ms), x=636 (5ms), x=956 (10ms) -->
-  <line x1="330" y1="164" x2="330" y2="216" stroke="#E07B39" stroke-width="2.2"/>
+  <!-- 1ms (x=330) -->
+  <line x1="330" y1="162" x2="330" y2="169" stroke="#E07B39" stroke-width="2.2"/>
+  <line x1="330" y1="183" x2="330" y2="216" stroke="#E07B39" stroke-width="2.2"/>
   <circle cx="330" cy="176" r="6" fill="#E07B39"/>
   <text x="330" y="156" text-anchor="middle" class="label-orange">1 ms（偏移 +1 ms）</text>
 
-  <line x1="636" y1="164" x2="636" y2="216" stroke="#5B9A4D" stroke-width="2.2"/>
+  <!-- 5ms (x=636) -->
+  <line x1="636" y1="162" x2="636" y2="169" stroke="#5B9A4D" stroke-width="2.2"/>
+  <line x1="636" y1="183" x2="636" y2="216" stroke="#5B9A4D" stroke-width="2.2"/>
   <circle cx="636" cy="176" r="6" fill="#5B9A4D"/>
   <text x="636" y="156" text-anchor="middle" class="label-green">5 ms（偏移 +5 ms）</text>
 
-  <line x1="956" y1="164" x2="956" y2="216" stroke="#7B5FB5" stroke-width="2.2"/>
+  <!-- 10ms (x=956) -->
+  <line x1="956" y1="162" x2="956" y2="169" stroke="#7B5FB5" stroke-width="2.2"/>
+  <line x1="956" y1="183" x2="956" y2="216" stroke="#7B5FB5" stroke-width="2.2"/>
   <circle cx="956" cy="176" r="6" fill="#7B5FB5"/>
   <text x="920" y="156" text-anchor="middle" class="label-purple">10 ms（周期终点）</text>
 

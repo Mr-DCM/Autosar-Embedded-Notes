@@ -1,1 +1,139 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="697px" preserveAspectRatio="none" style="width:910px;height:697px;background:#FFFFFF;" version="1.1" viewBox="0 0 910 697" width="910px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="414" x="240.75" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="378" x="258.75" y="42.0459">&#26632;&#20174;&#39640;&#22320;&#22336;&#24448;&#20302;&#22788;&#38271;&#65306;&#39044;&#31639;&#23601;&#26159;&#37327;&#36825;&#26465;&#26368;&#28145;&#36335;&#24452;</text><!--entity Top--><g id="elem_Top"><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="187" x="355.5" y="77.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="151" x="373.5" y="109.5122">&#39640;&#22320;&#22336;&#65288;&#26632;&#24213; / &#21021;&#22987; SP&#65289;</text></g><!--entity F1--><g id="elem_F1"><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="101" x="398.5" y="186.9168"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="65" x="416.5" y="218.6722">&#20219;&#21153;&#20837;&#21475;&#24103;</text></g><!--entity F2--><g id="elem_F2"><rect fill="#FDF0E3" height="53.1577" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="271" x="313.5" y="299.6468"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="235" x="331.5" y="331.4022">&#28145;&#23618;&#35843;&#29992;&#24103; A&#8594;B&#8594;C&#8594;D&#65288;&#21547;&#23616;&#37096;&#25968;&#32452;&#65289;</text></g><!--entity F3--><g id="elem_F3"><rect fill="#F0EBFA" height="53.1577" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="256" x="321" y="415.9668"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="220" x="339" y="447.7222">ISR &#24103;&#65288;&#33509;&#31471;&#21475;&#21387;&#20219;&#21153;&#26632;&#65289;&#215; &#23884;&#22871;&#23618;&#25968;</text></g><!--entity F4--><g id="elem_F4"><rect fill="#FFF2CC" height="53.1577" rx="7" ry="7" style="stroke:#BF9000;stroke-width:1.6;" width="192" x="353" y="528.6968"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="156" x="371" y="560.4522">&#23433;&#20840;&#20313;&#37327;&#65288;&#27700;&#20301;&#32447;&#35686;&#25106;&#21306;&#65289;</text></g><!--entity Bot--><g id="elem_Bot"><rect fill="#FCEAEA" height="53.1577" rx="7" ry="7" style="stroke:#D9534F;stroke-width:1.6;" width="193" x="352.5" y="637.8568"/><text fill="#A12F2B" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="157" x="370.5" y="669.6122">&#20302;&#22320;&#22336;&#65288;&#26632;&#30028; / &#28322;&#20986;&#21363;&#29190;&#65289;</text></g><g id="elem_GMN13"><path d="M659.5,303.0668 L659.5,322.2268 L584.78,326.2268 L659.5,330.2268 L659.5,349.3823 A7,7 0 0 0 666.5,356.3823 L895.5,356.3823 A7,7 0 0 0 902.5,349.3823 L902.5,306.0668 L892.5,296.0668 L666.5,296.0668 A7,7 0 0 0 659.5,303.0668 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><path d="M892.5,296.0668 L892.5,302.5668 A3.5,3.5 0 0 0 896,306.0668 L902.5,306.0668 L892.5,296.0668 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="130" x="673.5" y="322.8222">&#23616;&#37096;&#22823;&#25968;&#32452;&#26159;&#26632;&#28145;&#20027;&#29359;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="206" x="673.5" y="339.9799">&#65288;&#26597; map &#19982; -fstack-usage &#23450;&#20301;&#65289;</text></g><g id="elem_GMN16"><path d="M6,419.3868 L6,465.7023 A7,7 0 0 0 13,472.7023 L239,472.7023 A7,7 0 0 0 246,465.7023 L246,446.5468 L320.85,442.5468 L246,438.5468 L246,422.3868 L236,412.3868 L13,412.3868 A7,7 0 0 0 6,419.3868 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><path d="M236,412.3868 L236,418.8868 A3.5,3.5 0 0 0 239.5,422.3868 L246,422.3868 L236,412.3868 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="203" x="20" y="439.1422">&#31471;&#21475;&#30456;&#20851;&#65306;&#21387;&#20219;&#21153;&#26632; or &#29420;&#31435;&#20013;&#26029;&#26632;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="117" x="20" y="456.2999">&#20808;&#35835;&#31227;&#26893;&#23618;&#20877;&#22871;&#20844;&#24335;</text></g><!--link Top to F1--><!--link F1 to F2--><!--link F2 to F3--><!--link F3 to F4--><!--link F4 to Bot--><!--SRC=[RPBDRjf0483l-nJRt0rgoAcA8ZMj8lLMDRqrFH3OW1LZ8sCKzOOQ84xCJnILagH1RL8eI0GmIgiW3E7GDwayNdFY5Jek2a9M9U_1evrlPhxP9w8SaT9HHWE1uEBJ54LA1PFfX2HeSPPWmlvkGCG_GZHHanXrlkcsLPgsp-7AX5e67ZBsk0JrxBGocOqkfpTPtgs2sNVEUzEZiZkvS6hNpbN6kU-xzpruo1AYieWMbcE8MbbGPYCTkJ2iq205lGPDWsw_desELsWuHTygIRg-lYkbsSR6ShPjMN1o3Ra6bB_3eFdlxjRJ_rx5yj3_w9g7_5CBhzBdV_9dctXUu7c9nU6q3VtCzB3bL4nkPHyhRwqYJL4HukEzsdv3aOEPhj7WxPxNGScODuI3OFxlAeLV1MXKiIv2vxWGuf9fDIdvSD0zXbpB7b-WCa-5-TCU5_bmudP-EFeP58QBXjQGy859adBWSu4xM3B9AmKqwGnlu6W8nJkkvny9cug629L5CPzuPeLtSJ4QPVBxg78W2oYGe4D_S9MW2dymH70WVt2DO8- -8DOaH5OqHbKn5jUeikUPVKRdog7Ud5l79uEjuwhiWSLFUZkoDylN1as4azGUbAYmbzB2aNqXdGh768Nk9Kh2iVpa49BdA-5V1f2xmrUvl1kgg9GRjxnjs8EEyxc3eHqPShhRitZJSkf5N1ZaYzxcShSmAly5]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="560" viewBox="0 0 1100 560">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 11px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+    <marker id="arr-yellow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#BF9000"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1100" height="560" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="550" y="32" text-anchor="middle" font-size="18" class="title">栈从高地址往低处长：任务栈大小预算与三法定栈模型</text>
+  <text x="550" y="52" text-anchor="middle" font-size="12" class="subtitle">栈大小 = 最深调用链帧 + 端口相关中断帧 + 库函数暗栈 + 20%～30% 安全余量（三法交叉验证取最保守值）</text>
+
+  <!-- 3. 主视觉区 -->
+  <rect x="24" y="68" width="1052" height="408" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 左侧容器：栈纵向空间布局 -->
+  <rect x="42" y="86" width="644" height="372" rx="12" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.3"/>
+  <rect x="42" y="86" width="644" height="22" rx="10" fill="#E6ECF5"/>
+  <text x="364" y="102" text-anchor="middle" font-size="12.5" class="label-blue">栈生长方向与最深路径组成（High Addr → Low Addr）</text>
+
+  <!-- 左侧地址标尺与生长箭头 -->
+  <text x="100" y="136" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2F4B6E">高地址 High</text>
+  <text x="100" y="152" text-anchor="middle" font-size="11" class="muted">栈底 / 初始 SP</text>
+
+  <line x1="136" y1="164" x2="136" y2="410" stroke="#7A96BC" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <text x="92" y="278" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2F4B6E">压栈方向</text>
+  <text x="92" y="296" text-anchor="middle" font-size="11" class="muted">SP 地址递减</text>
+
+  <text x="100" y="428" text-anchor="middle" font-size="11.5" font-weight="700" fill="#A12F2B">低地址 Low</text>
+  <text x="100" y="444" text-anchor="middle" font-size="11" class="muted">栈界 / 溢出即爆</text>
+
+  <!-- 中央堆叠栈帧（严格对齐无间隙） -->
+  <!-- Frame 1: 任务入口帧 -->
+  <rect x="158" y="122" width="276" height="44" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="296" y="140" text-anchor="middle" font-size="12" font-weight="700" fill="#2F4B6E">任务入口帧（初始上下文）</text>
+  <text x="296" y="157" text-anchor="middle" font-size="11" class="muted">栈底起点 · 任务参数与初始寄存器现场</text>
+
+  <!-- Frame 2: 深层调用链 -->
+  <rect x="158" y="170" width="276" height="78" rx="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="296" y="190" text-anchor="middle" font-size="12" font-weight="700" fill="#B3541E">深层调用链帧 A → B → C → D</text>
+  <text x="296" y="210" text-anchor="middle" font-size="11.5" class="body">局部变量 / 局部数组 / 返回地址 / 浮点现场</text>
+  <text x="296" y="228" text-anchor="middle" font-size="11.5" class="body">+ 库函数暗栈（printf 族可达 1 KB+）</text>
+  <text x="296" y="242" text-anchor="middle" font-size="11" class="muted">最深路径含函数指针可达分支</text>
+
+  <!-- Frame 3: ISR 帧 -->
+  <rect x="158" y="252" width="276" height="66" rx="6" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="296" y="272" text-anchor="middle" font-size="12" font-weight="700" fill="#5B3E96">中断压栈帧（端口强相关）</text>
+  <text x="296" y="290" text-anchor="middle" font-size="11.5" class="body">Cortex-M PSP：必预留首层 32 B（FPU 104 B）</text>
+  <text x="296" y="308" text-anchor="middle" font-size="11.5" class="body">OSEK 多数端口：全额 ISR × 最深嵌套层数</text>
+
+  <!-- Frame 4: 安全余量与高水位线 -->
+  <rect x="158" y="322" width="276" height="66" rx="6" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="296" y="342" text-anchor="middle" font-size="12" font-weight="700" fill="#8A6100">安全余量与高水位警戒区（20%～30%）</text>
+  <text x="296" y="360" text-anchor="middle" font-size="11.5" class="body">预填 0xA5 花纹，未冲刷部分即剩余水位</text>
+  <text x="296" y="378" text-anchor="middle" font-size="11" class="muted">FreeRTOS 单位陷阱：深度按“字”不按“字节”</text>
+
+  <!-- Frame 5: 栈界 -->
+  <rect x="158" y="392" width="276" height="52" rx="6" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="296" y="412" text-anchor="middle" font-size="12" font-weight="700" fill="#A12F2B">低地址栈界（越界即发生栈溢出）</text>
+  <text x="296" y="432" text-anchor="middle" font-size="11.5" class="body">向下紧邻：他任务栈 / TCB / 全局变量</text>
+
+  <!-- 栈帧右侧注释卡（短直水平箭头，零交叉） -->
+  <rect x="460" y="168" width="212" height="82" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="472" y="188" font-size="11.5" font-weight="700" fill="#B3541E">三大栈杀手与编译变量</text>
+  <text x="472" y="206" font-size="11" class="body">• 局部大数组改 static 或池</text>
+  <text x="472" y="222" font-size="11" class="body">• 车规禁递归；-fstack-usage</text>
+  <text x="472" y="238" font-size="11" class="body">• -O0 与 -O2 栈深差 20%+</text>
+  <line x1="434" y1="209" x2="460" y2="209" stroke="#E07B39" stroke-width="1.5" marker-end="url(#arr-orange)"/>
+
+  <rect x="460" y="258" width="212" height="62" rx="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="472" y="276" font-size="11.5" font-weight="700" fill="#5B3E96">TriCore (TC377) 特例</text>
+  <text x="472" y="294" font-size="11" class="body">上下文切换走 CSA 链表</text>
+  <text x="472" y="310" font-size="11" class="body">CSA 池耗尽也会 Trap 误背锅</text>
+  <line x1="434" y1="286" x2="460" y2="286" stroke="#7B5FB5" stroke-width="1.5" marker-end="url(#arr-purple)"/>
+
+  <rect x="460" y="328" width="212" height="62" rx="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="472" y="346" font-size="11.5" font-weight="700" fill="#8A6100">FreeRTOS 单位 ×4 换算</text>
+  <text x="472" y="364" font-size="11" class="mono">xTaskCreate(usStackDepth)</text>
+  <text x="472" y="380" font-size="11" class="body">32位 MCU 512字 = 2048 字节</text>
+  <line x1="434" y1="356" x2="460" y2="356" stroke="#BF9000" stroke-width="1.5" marker-end="url(#arr-yellow)"/>
+
+  <!-- 右侧容器：三法会师定栈 -->
+  <rect x="702" y="86" width="358" height="372" rx="12" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.3"/>
+  <rect x="702" y="86" width="358" height="22" rx="10" fill="#E6ECF5"/>
+  <text x="881" y="102" text-anchor="middle" font-size="12.5" class="label-blue">三法交叉验证定栈流程</text>
+
+  <rect x="720" y="124" width="322" height="96" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="720" y="124" width="322" height="22" rx="8" fill="#DCE7F5"/>
+  <text x="881" y="140" text-anchor="middle" font-size="12.5" class="label-blue">1. 静态分析（算最坏上界 · 认证证据）</text>
+  <text x="734" y="164" font-size="11.5" class="body">• 调用图 + 反汇编 / 编译器 -fstack-usage</text>
+  <text x="734" y="184" font-size="11.5" class="body">• 人工补齐回调与函数指针间接调用分支</text>
+  <text x="734" y="204" font-size="11" class="muted">ISO 26262 要求闭合静态上界证明</text>
+
+  <rect x="720" y="234" width="322" height="98" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="720" y="234" width="322" height="22" rx="8" fill="#D5E9CB"/>
+  <text x="881" y="250" text-anchor="middle" font-size="12.5" class="label-green">2. 高水位法（0xA5 花纹实测历史余量）</text>
+  <text x="734" y="274" font-size="11.5" class="body">• 跑满典型工况 + 故障注入最坏分支</text>
+  <text x="734" y="294" font-size="11" class="mono">• FreeRTOS: uxTaskGetStackHighWaterMark()</text>
+  <text x="734" y="314" font-size="11" class="muted">局限：未跑到的错误分支测不到，须结合方法 1</text>
+
+  <rect x="720" y="346" width="322" height="98" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="720" y="346" width="322" height="22" rx="8" fill="#FAE0C6"/>
+  <text x="881" y="362" text-anchor="middle" font-size="12.5" class="label-orange">3. 经验值起步与量产验收红线</text>
+  <text x="734" y="386" font-size="11.5" class="body">• 控制任务 256~512B · 协议/诊断 2~4KB 起步</text>
+  <text x="734" y="406" font-size="11.5" class="body">• 验收：静态上界 ≤ 配置值 且 实测余量 ≥ 20%</text>
+  <text x="734" y="426" font-size="11" class="muted">OSEK 基本任务 run-to-completion 可共享栈</text>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="490" width="1052" height="50" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="550" y="510" text-anchor="middle" font-size="12.5" class="label-blue">工程定栈准则：必须以量产优化等级（如 -O2）实测，三法结论冲突时取更保守值；先放大跑通再收紧</text>
+  <text x="550" y="528" text-anchor="middle" font-size="11" class="muted">“栈多给的代价是几十字节 RAM，栈少给的代价是一台召回”</text>
+</svg>

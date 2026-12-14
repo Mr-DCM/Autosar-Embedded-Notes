@@ -1,1 +1,152 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="745px" preserveAspectRatio="none" style="width:676px;height:745px;background:#FFFFFF;" version="1.1" viewBox="0 0 676 745" width="676px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="543" x="59.69" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="507" x="77.69" y="42.0459">AUTOSAR OS &#22810;&#26680;&#24418;&#24577;&#65306;&#27599;&#26680;&#19968;&#20010;&#35843;&#24230;&#22120; + SpinLock + IOC</text><!--cluster Core 0--><g id="cluster_Core 0"><path d="M13,76.7568 L79,76.7568 A10.5,10.5 0 0 1 86,83.7568 L93,122.5137 L325,122.5137 A7,7 0 0 1 332,129.5137 L332,332.8068 A7,7 0 0 1 325,339.8068 L13,339.8068 A7,7 0 0 1 6,332.8068 L6,83.7568 A7,7 0 0 1 13,76.7568 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.4;"/><line style="stroke:#AAB8CC;stroke-width:1.4;" x1="6" x2="93" y1="122.5137" y2="122.5137"/><text fill="#4A5A72" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="58" x="18" y="105.8027">Core 0</text></g><!--cluster Core 1--><g id="cluster_Core 1"><path d="M344,425.3868 L410,425.3868 A10.5,10.5 0 0 1 417,432.3868 L424,471.1437 L492,471.1437 A7,7 0 0 1 499,478.1437 L499,730.5968 A7,7 0 0 1 492,737.5968 L344,737.5968 A7,7 0 0 1 337,730.5968 L337,432.3868 A7,7 0 0 1 344,425.3868 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.4;"/><line style="stroke:#AAB8CC;stroke-width:1.4;" x1="337" x2="424" y1="471.1437" y2="471.1437"/><text fill="#4A5A72" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="58" x="349" y="454.4327">Core 1</text></g><!--entity AppA--><g id="elem_AppA"><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="99" x="22.5" y="134.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="63" x="40.5" y="166.5122">OS-App A</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="54" x="40.5" y="183.6699">(Trusted)</text></g><!--entity Sched0--><g id="elem_Sched0"><rect fill="#F0EBFA" height="53.1577" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="87" x="26.5" y="270.6468"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="51" x="44.5" y="302.4022">&#35843;&#24230;&#22120; 0</text></g><!--entity XAct--><g id="elem_XAct"><rect fill="#FDF0E3" height="70.3154" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="119" x="196.5" y="134.7568"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="83" x="214.5" y="166.5122">Task &#28608;&#27963;&#35831;&#27714;</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="63" x="214.5" y="183.6699">CrossCore</text></g><!--entity AppB--><g id="elem_AppB"><rect fill="#EAF4E4" height="87.4731" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="129" x="353.5" y="483.3868"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="62" x="371.5" y="515.1422">OS-App B</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="81" x="371.5" y="532.2999">(Non-trusted</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="93" x="371.5" y="549.4576">MPU/&#26102;&#38388;&#20445;&#25252;)</text></g><!--entity Sched1--><g id="elem_Sched1"><rect fill="#F0EBFA" height="53.1577" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="87" x="396.5" y="668.4368"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="51" x="414.5" y="700.1922">&#35843;&#24230;&#22120; 1</text></g><!--entity Lock--><g id="elem_Lock"><rect fill="#FCEAEA" height="70.3154" rx="7" ry="7" style="stroke:#D9534F;stroke-width:1.6;" width="140" x="169" y="659.8568"/><text fill="#A12F2B" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="56" x="187" y="691.6122">SpinLock</text><text fill="#A12F2B" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="104" x="187" y="708.7699">&#20840;&#23616;&#36164;&#28304;&#33258;&#26059;&#20445;&#25252;</text></g><!--entity Ioc--><g id="elem_Ioc"><rect fill="#FFF2CC" height="70.3154" rx="7" ry="7" style="stroke:#BF9000;stroke-width:1.6;" width="159" x="347.5" y="262.0668"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="24" x="365.5" y="293.8222">IOC</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="123" x="365.5" y="310.9799">&#36328;&#24212;&#29992;/&#36328;&#26680;&#25968;&#25454;&#36890;&#36947;</text></g><!--link AppA to Sched0--><g id="link_AppA_Sched0"><path d="M71.45,205.4868 C71.12,226.0668 70.8058,245.7376 70.5058,264.5176 " fill="none" id="AppA-to-Sched0" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="70.41,270.5168,74.5532,261.5819,70.4899,265.5175,66.5543,261.4541,70.41,270.5168" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link AppB to Sched1--><g id="link_AppB_Sched1"><path d="M428.38,571.3068 C431.92,586.0368 435,598.8568 435,598.8568 C435,598.8568 436.8353,633.8451 438.3153,662.0251 " fill="none" id="AppB-to-Sched1" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="438.63,668.0168,442.1525,658.8194,438.3678,663.0237,434.1635,659.239,438.63,668.0168" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link XAct to Sched1--><g id="link_XAct_Sched1"><path d="M315.67,189.8068 C400.03,216.5068 544,262.0668 544,262.0668 C544,262.0668 544,347.8068 544,347.8068 C544,347.8068 541,409.3868 541,409.3868 C541,409.3868 520,570.8568 520,570.8568 C520,570.8568 483.4988,627.0554 460.0388,663.1654 " fill="none" id="XAct-to-Sched1" style="stroke:#5A6B84;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><polygon fill="#5A6B84" points="456.77,668.1968,465.0275,662.8289,459.494,664.004,458.3189,658.4705,456.77,668.1968" style="stroke:#5A6B84;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="72" x="570.38" y="382.0841">&#26680;&#38388;&#20013;&#26029;&#25237;&#36882;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="108" x="552.38" y="397.922">&#30446;&#26631;&#26680;&#26412;&#22320;&#25490;&#38431;&#35843;&#24230;</text></g><!--link AppA to Lock--><g id="link_AppA_Lock"><path d="M101.87,205.3768 C124.24,231.1868 151,262.0668 151,262.0668 C151,262.0668 209.8724,551.0176 230.7524,653.5176 " fill="none" id="AppA-to-Lock" style="stroke:#5A6B84;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><polygon fill="#5A6B84" points="231.95,659.3968,234.073,649.7795,230.952,654.4975,226.234,651.3764,231.95,659.3968" style="stroke:#5A6B84;stroke-width:1.0;"/></g><!--link AppB to Lock--><g id="link_AppB_Lock"><path d="M362.44,571.3068 C343.5,586.0368 327,598.8568 327,598.8568 C327,598.8568 300.2534,627.7815 275.0934,654.9915 " fill="none" id="AppB-to-Lock" style="stroke:#5A6B84;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><polygon fill="#5A6B84" points="271.02,659.3968,280.0671,655.5045,274.4145,655.7257,274.1933,650.0732,271.02,659.3968" style="stroke:#5A6B84;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="72" x="336" y="620.5541">&#24537;&#31561;&#30701;&#20020;&#30028;&#21306;</text></g><!--link AppA to Ioc--><g id="link_AppA_Ioc"><path d="M121.85,190.4868 C141.29,198.1168 159,205.0668 159,205.0668 C159,205.0668 282,233.0668 282,233.0668 C282,233.0668 308.3595,244.55 342.2095,259.3 " fill="none" id="AppA-to-Ioc" style="stroke:#5A6B84;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><polygon fill="#5A6B84" points="347.71,261.6968,341.0572,254.4346,343.1263,259.6995,337.8614,261.7686,347.71,261.6968" style="stroke:#5A6B84;stroke-width:1.0;"/></g><!--link Ioc to AppB--><g id="link_Ioc_AppB"><path d="M414.29,332.5768 C408.97,346.9568 404,360.3868 404,360.3868 C404,360.3868 404,409.3868 404,409.3868 C404,409.3868 408.1251,443.7796 412.1151,477.0296 " fill="none" id="Ioc-to-AppB" style="stroke:#5A6B84;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><polygon fill="#5A6B84" points="412.83,482.9868,415.7292,473.5744,412.2343,478.0225,407.7862,474.5275,412.83,482.9868" style="stroke:#5A6B84;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="105" x="413" y="390.0841">&#25968;&#25454;&#65288;+&#21487;&#36873;&#36890;&#30693;&#65289;</text></g><!--SRC=[TP5TQzDW5CVlyoaUUwMCfEsjb4BMgu5QCHruaPiiVUXAioSXBuZ88FE5sJcTpDMwEkcGAMNOjOFgGgtqo_HvabprAtYIs1ULGIxE2UVtF___UMvKYQevPOm48Jt_R5tNhBJXR6cylOctC5_R4AhGSNRLrZ0Irqj5INo0YXAYPorswj5VdvcxCnsrMEy0seddJhppeF-C3h_IumvQGP9H9NTqjGRbMh706OfQKoeOfGgwYL4cXPvm29bOjHLI0VrKKU95mq2YJ6wMJCUoSVbM2YaMWfyYokKsD0VdytyZYssPU5HIDt4v0yE6OnhQV-CbnQeXDdRPu6VGksANJsLIC7NBYWp5_4DHjO7MJG0YUliVqzdhJA-2wNiwuUt4k4pktbzFi-QFi3cOZ3-nlRDvb5NGhvWOa-kpP1TPiijPjhcbyTbnPK9VTEYb6tn_pePlWzrprdoLh8nLulldSYOkWy0I3WyYa-2gGuT7_b4d3HKy8MlqsUkBq6s5E-zYUarN0NwCDKr_13mNFmNFv_yScelppFii5zzF46Ozker0DRg1rsNlksol4Rg7Cl4_Nh3JtMZVoJTwqcTl3iCFxIH-iY5IY8md-hCErEZusE_M_NPtuWtynZxT7ou0yCf5VgCwvc1vd6SwUhb23tgXMuTaVllBT5J_3G00]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="540" viewBox="0 0 1080 540">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 10.5px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+    <marker id="arr-yellow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#BF9000"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1080" height="540" fill="#FFFFFF"/>
+
+  <text x="540" y="34" text-anchor="middle" font-size="18" class="title">AUTOSAR OS 多核形态：每核一个调度器 + SpinLock + IOC</text>
+  <text x="540" y="54" text-anchor="middle" font-size="12" class="subtitle">不是单调度器管多核，而是每核独立本地调度；跨核同步用 SpinLock、跨核数据走 IOC、跨核激活靠核间中断投递</text>
+
+  <!-- Left Container: Core 0 -->
+  <rect x="24" y="72" width="320" height="384" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="84" width="180" height="24" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.1"/>
+  <text x="130" y="100" text-anchor="middle" font-size="12" class="label-blue">Core 0（核 0 本地独立域）</text>
+
+  <!-- Core 0: OS-App A -->
+  <g filter="url(#card-shadow)">
+    <rect x="44" y="122" width="280" height="162" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  </g>
+  <rect x="45" y="123" width="278" height="32" rx="9" fill="#DCE8F6"/>
+  <text x="184" y="144" text-anchor="middle" font-size="12.5" class="label-blue">OS-App A（Trusted）</text>
+  <text x="60" y="176" font-size="11.5" class="body">• 全权限基础软件，不受 MPU 监控</text>
+  <text x="60" y="198" font-size="11.5" class="body">• 含本地 Task / ISR / Alarm / Counter</text>
+  <text x="60" y="220" font-size="11.5" class="body">• 读写核间共享变量前须获取 SpinLock</text>
+  <text x="60" y="242" font-size="11.5" class="body">• 通过 IOC 向 Core 1 安全发送数据</text>
+  <text x="60" y="264" font-size="10.5" class="mono">• ActivateTask(Task_Core1)</text>
+
+  <!-- Core 0: Scheduler 0 -->
+  <g filter="url(#card-shadow)">
+    <rect x="44" y="330" width="280" height="108" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+  </g>
+  <rect x="45" y="331" width="278" height="32" rx="9" fill="#E3DAF7"/>
+  <text x="184" y="352" text-anchor="middle" font-size="12.5" class="label-purple">调度器 0（Core 0 本地调度）</text>
+  <text x="60" y="384" font-size="11.5" class="body">• 独立维护 Core 0 就绪队列与抢占点</text>
+  <text x="60" y="405" font-size="11.5" class="body">• 挂载本地 ScheduleTable / Counter</text>
+  <text x="60" y="426" font-size="11.5" class="body">• 识别跨核激活请求 → 发核间中断</text>
+
+  <!-- Right Container: Core 1 -->
+  <rect x="736" y="72" width="320" height="384" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="752" y="84" width="180" height="24" rx="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.1"/>
+  <text x="842" y="100" text-anchor="middle" font-size="12" class="label-green">Core 1（核 1 本地独立域）</text>
+
+  <!-- Core 1: OS-App B -->
+  <g filter="url(#card-shadow)">
+    <rect x="756" y="122" width="280" height="162" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+  </g>
+  <rect x="757" y="123" width="278" height="32" rx="9" fill="#D8EBD0"/>
+  <text x="896" y="144" text-anchor="middle" font-size="12.5" class="label-green">OS-App B（Non-trusted）</text>
+  <text x="772" y="176" font-size="11.5" class="body">• 内存保护：MPU 约束防访问越界</text>
+  <text x="772" y="198" font-size="11.5" class="body">• 时间保护：执行预算 / 到达率监控</text>
+  <text x="772" y="220" font-size="11.5" class="body">• 服务保护：非法调用 OS API 拦截</text>
+  <text x="772" y="242" font-size="11.5" class="body">• 违规触发 ProtectionHook 裁决</text>
+  <text x="772" y="264" font-size="10.5" class="muted">（实现 QM 与 ASIL 免于干扰 FFI）</text>
+
+  <!-- Core 1: Scheduler 1 -->
+  <g filter="url(#card-shadow)">
+    <rect x="756" y="330" width="280" height="108" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+  </g>
+  <rect x="757" y="331" width="278" height="32" rx="9" fill="#E3DAF7"/>
+  <text x="896" y="352" text-anchor="middle" font-size="12.5" class="label-purple">调度器 1（Core 1 本地调度）</text>
+  <text x="772" y="384" font-size="11.5" class="body">• 接收核间中断投递的激活请求</text>
+  <text x="772" y="405" font-size="11.5" class="body">• 目标任务进入 Core 1 就绪队列排队</text>
+  <text x="772" y="426" font-size="11.5" class="body">• 执行时机由 Core 1 优先级独立决定</text>
+
+  <!-- Center Inter-Core Infrastructure -->
+  <rect x="372" y="72" width="336" height="384" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4" stroke-dasharray="5,3"/>
+  <rect x="442" y="84" width="196" height="24" rx="12" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.1"/>
+  <text x="540" y="100" text-anchor="middle" font-size="12" class="label-orange">核间同步与通信设施</text>
+
+  <!-- Center 1: SpinLock -->
+  <g filter="url(#card-shadow)">
+    <rect x="404" y="122" width="272" height="78" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.5"/>
+  </g>
+  <text x="540" y="145" text-anchor="middle" font-size="12.5" class="label-red">SpinLock（全局自旋锁）</text>
+  <text x="540" y="166" text-anchor="middle" font-size="11" class="body">忙等保护核间短临界区（几十指令级）</text>
+  <text x="540" y="185" text-anchor="middle" font-size="10.5" class="label-red">持锁期间禁止调用绝大多数 OS 服务</text>
+
+  <!-- Center 2: IOC -->
+  <g filter="url(#card-shadow)">
+    <rect x="404" y="214" width="272" height="78" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+  </g>
+  <text x="540" y="237" text-anchor="middle" font-size="12.5" class="label-yellow">IOC（跨应用/跨核数据通道）</text>
+  <text x="540" y="258" text-anchor="middle" font-size="11" class="body">静态配置单向队列/无锁数据传递</text>
+  <text x="540" y="277" text-anchor="middle" font-size="10.5" class="muted">支持可选跨核接收回调 / 事件通知</text>
+
+  <!-- Center 3: Cross-Core IRQ -->
+  <g filter="url(#card-shadow)">
+    <rect x="404" y="340" width="272" height="88" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+  </g>
+  <text x="540" y="365" text-anchor="middle" font-size="12.5" class="label-orange">核间中断（Cross-Core IRQ）</text>
+  <text x="540" y="386" text-anchor="middle" font-size="11" class="body">投递 CrossCore ActivateTask 请求</text>
+  <text x="540" y="406" text-anchor="middle" font-size="10.5" class="muted">激活返回 E_OK ≠ 目标任务已开始运行</text>
+
+  <!-- Zero-Crossing Orthogonal Connectors -->
+  <!-- Core 0 internal vertical -->
+  <path d="M 184 284 L 184 328" fill="none" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <text x="196" y="311" font-size="10.5" class="label-blue">触发本地/跨核调度</text>
+
+  <!-- Core 1 internal vertical -->
+  <path d="M 896 330 L 896 286" fill="none" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <text x="884" y="311" text-anchor="end" font-size="10.5" class="label-green">本地调度切入执行</text>
+
+  <!-- SpinLock <-> Apps -->
+  <path d="M 326 161 L 402 161" fill="none" stroke="#D9534F" stroke-width="1.8" marker-start="url(#arr-red)" marker-end="url(#arr-red)"/>
+  <path d="M 678 161 L 754 161" fill="none" stroke="#D9534F" stroke-width="1.8" marker-start="url(#arr-red)" marker-end="url(#arr-red)"/>
+
+  <!-- App A -> IOC -> App B -->
+  <path d="M 324 253 L 402 253" fill="none" stroke="#BF9000" stroke-width="1.8" marker-end="url(#arr-yellow)"/>
+  <path d="M 676 253 L 754 253" fill="none" stroke="#BF9000" stroke-width="1.8" marker-end="url(#arr-yellow)"/>
+
+  <!-- Sched 0 -> CrossCore IRQ -> Sched 1 -->
+  <path d="M 324 384 L 402 384" fill="none" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <path d="M 676 384 L 754 384" fill="none" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+
+  <!-- Footer Summary -->
+  <rect x="24" y="472" width="1032" height="52" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="493" text-anchor="middle" font-size="12" class="label-blue">AUTOSAR OS 四大扩展：ScheduleTable（绝对相位表）+ OS-Application（分区容错）+ 多核（SpinLock/IOC）+ 多源 Counter</text>
+  <text x="540" y="512" text-anchor="middle" font-size="11" class="muted">SC1～SC4 分级裁剪：SC4 集齐内存保护 + 时间保护 + 服务保护 + 多核标配；各核须各自配置 StartupHook / 自启动任务</text>
+</svg>

@@ -1,1 +1,132 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="702px" preserveAspectRatio="none" style="width:809px;height:702px;background:#FFFFFF;" version="1.1" viewBox="0 0 809 702" width="809px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="367" x="214" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="331" x="232" y="42.0459">FreeRTOS &#20219;&#21153;&#22235;&#24577;&#19982; OSEK &#29366;&#24577;&#26426;&#23545;&#29031;</text><g id="Running"><rect fill="#EAF4E4" height="75.7568" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="114" x="239" y="456.3068"/><line style="stroke:#5B9A4D;stroke-width:1.6;" x1="239" x2="353" y1="506.0637" y2="506.0637"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="78" x="257" y="488.3527">Running</text></g><g id="Ready"><rect fill="#EDF3FA" height="75.7568" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="91" x="370.5" y="291.5468"/><line style="stroke:#7A96BC;stroke-width:1.6;" x1="370.5" x2="461.5" y1="341.3037" y2="341.3037"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="55" x="388.5" y="323.5927">Ready</text></g><g id="Blocked"><rect fill="#FDF0E3" height="75.7568" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="107" x="82.5" y="108.7768"/><line style="stroke:#E07B39;stroke-width:1.6;" x1="82.5" x2="189.5" y1="158.5337" y2="158.5337"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="71" x="100.5" y="140.8227">Blocked</text></g><g id="Suspended"><rect fill="#FFF2CC" height="75.7568" rx="7" ry="7" style="stroke:#BF9000;stroke-width:1.6;" width="136" x="523" y="621.0568"/><line style="stroke:#BF9000;stroke-width:1.6;" x1="523" x2="659" y1="670.8137" y2="670.8137"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="100" x="541" y="653.1027">Suspended</text></g><ellipse cx="411" cy="146.6568" fill="#1F3A5F" rx="10" ry="10" style="stroke:#1F3A5F;stroke-width:1.0;"/><g id="elem_GMN16"><path d="M496,97.7568 L496,195.5454 A7,7 0 0 0 503,202.5454 L725,202.5454 A7,7 0 0 0 732,195.5454 L732,100.7568 L722,90.7568 L503,90.7568 A7,7 0 0 0 496,97.7568 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><path d="M722,90.7568 L722,97.2568 A3.5,3.5 0 0 0 725.5,100.7568 L732,100.7568 L722,90.7568 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="168" x="510" y="117.5122">&#23545;&#24212; OSEK Extended &#20219;&#21153;&#30340;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="182" x="510" y="134.6699">WAITING &#24577;&#65292;&#20294; OSEK &#21482;&#33021;&#30001;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="183" x="510" y="151.8276">WaitEvent &#36827;&#20837;&#19988;&#26080;&#36229;&#26102;&#21442;&#25968;&#65307;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="146" x="510" y="168.9854">FreeRTOS &#30340; Blocked &#26159;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="199" x="510" y="186.1431">"&#20219;&#24847;&#21516;&#27493;&#23545;&#35937; + &#21487;&#36873;&#36229;&#26102;"&#30340;&#27867;&#21270;</text></g><!--link *start* to Ready--><g id="link_*start*_Ready"><path d="M411.25,156.8668 C411.93,181.2568 413.6243,242.5591 414.8043,285.2591 " fill="none" id="*start*-to-Ready" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="414.97,291.2568,418.7199,282.1498,414.8319,286.2587,410.7229,282.3708,414.97,291.2568" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="186" x="423.09" y="252.2441">xTaskCreate / xTaskCreateStatic</text></g><!--link Ready to Running--><g id="link_Ready_Running"><path d="M370.31,345.7468 C340.08,355.8768 306,367.3068 306,367.3068 C306,367.3068 165,395.3068 165,395.3068 C165,395.3068 165,428.3068 165,428.3068 C165,428.3068 197.9631,444.6343 233.1631,462.0643 " fill="none" id="Ready-to-Running" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="238.54,464.7268,232.2496,457.1485,234.0592,462.5081,228.6996,464.3177,238.54,464.7268" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="144" x="174" y="417.0041">&#35843;&#24230;&#22120;&#36873;&#20013;&#65288;&#26368;&#39640;&#20248;&#20808;&#32423;&#65289;</text></g><!--link Running to Ready--><g id="link_Running_Ready"><path d="M323.4,456.0168 C342.89,429.5868 365.3992,399.056 384.9092,372.596 " fill="none" id="Running-to-Ready" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="388.47,367.7668,379.9094,372.6368,385.5027,371.7912,386.3483,377.3845,388.47,367.7668" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="169" x="375.75" y="417.0041">&#34987;&#26356;&#39640;&#20248;&#20808;&#32423;&#25250;&#21344; / &#26102;&#38388;&#29255;&#32791;&#23613;</text></g><!--link Running to Blocked--><g id="link_Running_Blocked"><path d="M238.82,468.2868 C196.8,449.9868 147,428.3068 147,428.3068 C147,428.3068 105,367.3068 105,367.3068 C105,367.3068 105,291.5468 105,291.5468 C105,291.5468 117.5659,233.2122 126.7559,190.5722 " fill="none" id="Running-to-Blocked" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="128.02,184.7068,122.2136,192.6621,126.9666,189.5946,130.034,194.3476,128.02,184.7068" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="210" x="114" y="334.6241">vTaskDelay / &#31561;&#38431;&#21015;&#12289;&#20449;&#21495;&#37327;&#12289;&#20107;&#20214;&#32452;</text></g><!--link Blocked to Ready--><g id="link_Blocked_Ready"><path d="M178.49,184.9568 C217.08,218.8368 268,263.5468 268,263.5468 C268,263.5468 321.4046,286.9584 364.8946,306.0184 " fill="none" id="Blocked-to-Ready" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="370.39,308.4268,363.7525,301.1506,365.8105,306.4198,360.5413,308.4778,370.39,308.4268" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="109" x="277" y="252.2441">&#36229;&#26102;&#21040;&#26399; / &#20107;&#20214;&#21040;&#26469;</text></g><!--link Ready to Suspended--><g id="link_Ready_Suspended"><path d="M461.96,349.5368 C507.98,368.6768 572,395.3068 572,395.3068 C572,395.3068 589,560.0568 589,560.0568 C589,560.0568 589.5464,586.9981 590.1164,614.6581 " fill="none" id="Ready-to-Suspended" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="590.24,620.6568,594.0537,611.5763,590.137,615.6579,586.0554,611.7412,590.24,620.6568" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="83" x="595.02" y="499.3741">vTaskSuspend</text></g><!--link Suspended to Ready--><g id="link_Suspended_Ready"><path d="M624.59,620.8468 C658.21,583.7168 705,532.0568 705,532.0568 C705,532.0568 705,456.3068 705,456.3068 C705,456.3068 630,395.3068 630,395.3068 C630,395.3068 530.532,365.1473 467.652,346.0873 " fill="none" id="Suspended-to-Ready" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="461.91,344.3468,469.3627,350.7856,466.695,345.7973,471.6833,343.1296,461.91,344.3468" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="79" x="714" y="499.3741">vTaskResume</text></g><!--link Running to Suspended--><g id="link_Running_Suspended"><path d="M353.23,526.7568 C401.9,553.6068 466.6365,589.3284 518.0765,617.7084 " fill="none" id="Running-to-Suspended" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="523.33,620.6068,517.382,612.7569,518.9521,618.1915,513.5175,619.7616,523.33,620.6068" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="83" x="478.92" y="581.7541">vTaskSuspend</text></g><!--link Blocked to Suspended--><g id="link_Blocked_Suspended"><path d="M116.4,184.9968 C80.08,254.1768 6,395.3068 6,395.3068 C6,395.3068 6,428.3068 6,428.3068 C6,428.3068 202,532.0568 202,532.0568 C202,532.0568 405.5214,597.9197 517.0914,634.0197 " fill="none" id="Blocked-to-Suspended" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="522.8,635.8668,515.4685,629.2904,518.0428,634.3276,513.0057,636.9019,522.8,635.8668" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="83" x="15" y="417.0041">vTaskSuspend</text></g><!--link Blocked to GMN16--><g id="link_Blocked_GMN16"><path d="M189.84,132.4268 C267.18,111.9868 400.5,76.7568 400.5,76.7568 C400.5,76.7568 421.5,76.7568 421.5,76.7568 C421.5,76.7568 455.92,89.2568 495.65,103.6768 " fill="none" id="Blocked-GMN16" style="stroke:#5A6B84;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/></g><!--SRC=[TLBVRz9G57xlNt7TemPu9mk9Fz0i9Yu14X-C3nrSMKDf5sZdU4C73X2j3sZHOZQMu8mBWSK5iPJiZx7tjdtYN_2Kjb0UblIXvvplEzztpZrtE27BopcCej7OwfD4aI_73kGY7v7sSH572djH3Y96uYGUeySbZ5EPtJGoPpFIwXDDezKtvlGZsaqddoAhDO6GzdGo-clLBvYon4eOfMH1u8GysjxE0rj8988yPdCLoExnCbub7_1Yje1pa1PBh91V5z9o-G0BkMMfWdbUV0sb5tTVeaWauRUAewCCMouyB66N40j7QUZ1PHaFjsJufkB87XyJ_GVv-jEfDitfS64qQA_gN7PDeqlg3Kk_M1XD9e27nUppIwfTXv6qTKu-d84oLIUEUcqrJ-ogIiRp3NemOHmTkluUOPwj0CKQDftkAMce_s2XDtsY_75E5FTVVs_E9jQinWJ43G-JEcYHnfZsJg691tR3xuFGiElT-Q9-OiFNhQ2mxgsWTI5iRmb9uR9Sn8mWmgEKkFo-XCHNmHOOXE1MYDxn3YXv97bDlFEoljK0yFp-JcRdsHC4fxKmskRydOSboY_xU6vrhbm8oqd9Gon8oBxHI7rWJZjKFVENexobdySBGmFSwdoXy-eXQ7S4fIsGf3M5V6hJuG0ysLTzT0z4Hd0MNgCj8D7V6cb_OS0aSkVv3m00]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="550" viewBox="0 0 1080 550">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 11px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-yellow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#BF9000"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1080" height="550" fill="#FFFFFF"/>
+
+  <text x="540" y="34" text-anchor="middle" font-size="18" class="title">FreeRTOS 任务四态与 OSEK 状态机对照</text>
+  <text x="540" y="54" text-anchor="middle" font-size="12" class="subtitle">平面零交叉拓扑：Running / Ready 与 OSEK 一一对应，Blocked 泛化自 WAITING，Suspended 与 OSEK SUSPENDED 语义截然不同</text>
+
+  <!-- Main FSM Zone -->
+  <rect x="24" y="70" width="1032" height="368" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- Initial Creation Node -->
+  <circle cx="60" cy="192" r="12" fill="#2F4B6E"/>
+  <circle cx="60" cy="192" r="6" fill="#EDF3FA"/>
+  <text x="60" y="168" text-anchor="middle" font-size="11" class="label-blue">创建任务</text>
+  <path d="M 72 192 L 148 192" fill="none" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <text x="110" y="182" text-anchor="middle" font-size="10.5" class="mono">xTaskCreate</text>
+  <text x="110" y="210" text-anchor="middle" font-size="10.5" class="mono">CreateStatic</text>
+
+  <!-- State 1: Ready (Top Left) -->
+  <g filter="url(#card-shadow)">
+    <rect x="150" y="142" width="172" height="100" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  </g>
+  <rect x="151" y="143" width="170" height="30" rx="9" fill="#DCE8F6"/>
+  <text x="236" y="163" text-anchor="middle" font-size="12.5" class="label-blue">Ready（就绪态）</text>
+  <text x="236" y="192" text-anchor="middle" font-size="11.5" class="body">已挂入就绪链表</text>
+  <text x="236" y="212" text-anchor="middle" font-size="11.5" class="body">等待调度器选中</text>
+  <text x="236" y="232" text-anchor="middle" font-size="10.5" class="muted">对应 OSEK: READY</text>
+
+  <!-- State 2: Running (Top Center) -->
+  <g filter="url(#card-shadow)">
+    <rect x="474" y="142" width="172" height="100" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+  </g>
+  <rect x="475" y="143" width="170" height="30" rx="9" fill="#D8EBD0"/>
+  <text x="560" y="163" text-anchor="middle" font-size="12.5" class="label-green">Running（运行态）</text>
+  <text x="560" y="192" text-anchor="middle" font-size="11.5" class="body">正在占用当前核 CPU</text>
+  <text x="560" y="212" text-anchor="middle" font-size="11.5" class="body">pxCurrentTCB 指向</text>
+  <text x="560" y="232" text-anchor="middle" font-size="10.5" class="muted">对应 OSEK: RUNNING</text>
+
+  <!-- State 3: Blocked (Top Right) -->
+  <g filter="url(#card-shadow)">
+    <rect x="798" y="142" width="184" height="100" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+  </g>
+  <rect x="799" y="143" width="182" height="30" rx="9" fill="#F9E0C8"/>
+  <text x="890" y="163" text-anchor="middle" font-size="12.5" class="label-orange">Blocked（阻塞态）</text>
+  <text x="890" y="192" text-anchor="middle" font-size="11.5" class="body">挂在延时或同步等待链</text>
+  <text x="890" y="212" text-anchor="middle" font-size="11.5" class="body">支持可选超时参数唤醒</text>
+  <text x="890" y="232" text-anchor="middle" font-size="10.5" class="muted">泛化自 OSEK: WAITING</text>
+
+  <!-- State 4: Suspended (Bottom Center) -->
+  <g filter="url(#card-shadow)">
+    <rect x="442" y="322" width="236" height="104" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+  </g>
+  <rect x="443" y="323" width="234" height="30" rx="9" fill="#FBE6A2"/>
+  <text x="560" y="343" text-anchor="middle" font-size="12.5" class="label-yellow">Suspended（挂起态）</text>
+  <text x="560" y="372" text-anchor="middle" font-size="11.5" class="body">被显式冻结，不参与调度</text>
+  <text x="560" y="392" text-anchor="middle" font-size="11.5" class="body">仅经 vTaskResume 恢复</text>
+  <text x="560" y="412" text-anchor="middle" font-size="10.5" class="label-orange">注意：与 OSEK SUSPENDED 语义不同</text>
+
+  <!-- Planar Zero-Crossing Edges -->
+  <!-- Ready -> Running -->
+  <path d="M 322 170 L 472 170" fill="none" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <text x="398" y="159" text-anchor="middle" font-size="10.5" class="label-green">调度器选中（最高优）</text>
+
+  <!-- Running -> Ready -->
+  <path d="M 474 214 L 324 214" fill="none" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <text x="398" y="232" text-anchor="middle" font-size="10.5" class="label-blue">被高优抢占 / 时间片耗尽</text>
+
+  <!-- Running -> Blocked -->
+  <path d="M 646 192 L 796 192" fill="none" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <text x="722" y="179" text-anchor="middle" font-size="10.5" class="mono">vTaskDelay</text>
+  <text x="722" y="210" text-anchor="middle" font-size="10.5" class="label-orange">等队列/信号量/事件</text>
+
+  <!-- Blocked -> Ready (Top Outer Corridor) -->
+  <path d="M 890 142 L 890 112 L 236 112 L 236 140" fill="none" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <rect x="464" y="80" width="200" height="22" rx="11" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.1"/>
+  <text x="564" y="95" text-anchor="middle" font-size="11" class="label-blue">超时到期 / 同步事件到来</text>
+
+  <!-- Running -> Suspended (Straight Vertical) -->
+  <path d="M 560 242 L 560 320" fill="none" stroke="#BF9000" stroke-width="1.8" marker-end="url(#arr-yellow)"/>
+  <text x="572" y="285" font-size="10.5" class="mono">vTaskSuspend()</text>
+
+  <!-- Ready -> Suspended (Inner Left Drop) -->
+  <path d="M 270 242 L 270 352 L 440 352" fill="none" stroke="#BF9000" stroke-width="1.6" marker-end="url(#arr-yellow)"/>
+  <text x="355" y="343" text-anchor="middle" font-size="10.5" class="mono">vTaskSuspend()</text>
+
+  <!-- Suspended -> Ready (Outer Left Return) -->
+  <path d="M 442 392 L 196 392 L 196 244" fill="none" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <text x="319" y="410" text-anchor="middle" font-size="10.5" class="mono">vTaskResume() / ResumeFromISR()</text>
+
+  <!-- Blocked -> Suspended (Right Drop) -->
+  <path d="M 890 242 L 890 374 L 680 374" fill="none" stroke="#BF9000" stroke-width="1.6" marker-end="url(#arr-yellow)"/>
+  <text x="785" y="365" text-anchor="middle" font-size="10.5" class="mono">vTaskSuspend()</text>
+
+  <!-- Bottom OSEK Comparison Cards -->
+  <rect x="24" y="450" width="508" height="84" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.3"/>
+  <text x="40" y="472" font-size="12.5" class="label-orange">对照 1：Blocked vs OSEK WAITING</text>
+  <text x="40" y="494" font-size="11" class="body">• OSEK：仅 Extended 任务由 WaitEvent 进入，无原生超时</text>
+  <text x="40" y="514" font-size="11" class="body">• FreeRTOS：任意任务可等同步对象，并原生支持超时唤醒</text>
+
+  <rect x="548" y="450" width="508" height="84" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.3"/>
+  <text x="564" y="472" font-size="12.5" class="label-yellow">对照 2：Suspended vs OSEK SUSPENDED（语义不同）</text>
+  <text x="564" y="494" font-size="11" class="body">• OSEK：未激活或已终止（ActivateTask / TerminateTask）</text>
+  <text x="564" y="514" font-size="11" class="body">• FreeRTOS：手动冻结（vTaskSuspend 进入 / Resume 拉回）</text>
+</svg>

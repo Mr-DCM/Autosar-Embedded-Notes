@@ -1,1 +1,168 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="439px" preserveAspectRatio="none" style="width:867px;height:439px;background:#FFFFFF;" version="1.1" viewBox="0 0 867 439" width="867px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="262" x="301" y="15"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="226" x="319" y="52.0459">MCU &#19978; C++ &#29305;&#24615;&#21462;&#33293;&#20915;&#31574;</text><ellipse cx="438" cy="90.7568" fill="#1F3A5F" rx="10" ry="10" style="stroke:#5A6B84;stroke-width:1.0;"/><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="151" x="362.5" y="120.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="115" x="380.5" y="152.5122">&#35780;&#20272;&#19968;&#20010; C++ &#29305;&#24615;</text><polygon fill="#FFF2CC" points="32,193.9146,238,193.9146,250,219.0723,238,244.23,32,244.23,20,219.0723,32,193.9146" style="stroke:#BF9000;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="147" y="264.9272">&#26159;</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="136" x="40" y="215.6699">&#38656;&#35201;&#22534;&#25110;&#36816;&#34892;&#26102;&#24211;&#25903;&#25345;?</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="190" x="40" y="232.8276">&#24322;&#24120;/RTTI/new/delete/&#21160;&#24577;&#23481;&#22120;</text><rect fill="#FCEAEA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="190" x="40" y="296.0679"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="26" x="58" y="327.8232">&#31105;&#29992;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="154" x="58" y="344.981">-fno-exceptions -fno-rtti</text><polygon fill="#FFF2CC" points="282,193.9146,497,193.9146,509,219.0723,497,244.23,282,244.23,270,219.0723,282,193.9146" style="stroke:#BF9000;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="401.5" y="264.9272">&#26159;</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="71" x="290" y="215.6699">&#32534;&#35793;&#26399;&#23637;&#24320;?</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="199" x="290" y="232.8276">constexpr/&#27169;&#26495;/enum class/&#37325;&#36733;</text><rect fill="#EAF4E4" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="114" x="332.5" y="296.0679"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="39" x="350.5" y="327.8232">&#25918;&#24515;&#29992;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="78" x="350.5" y="344.981">&#38646;&#36816;&#34892;&#26102;&#24320;&#38144;</text><polygon fill="#FFF2CC" points="541,193.9146,719,193.9146,731,219.0723,719,244.23,541,244.23,529,219.0723,541,193.9146" style="stroke:#BF9000;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="642" y="264.9272">&#26159;</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="162" x="549" y="215.6699">&#26377;&#21487;&#39044;&#27979;&#30340;&#23567;&#39069;&#36816;&#34892;&#26102;&#25104;&#26412;?</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="71" x="549" y="232.8276">&#34394;&#20989;&#25968;/&#24341;&#29992;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="739" y="207.9316">&#21542;</text><rect fill="#FFF2CC" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="179" x="540.5" y="296.0679"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="52" x="558.5" y="327.8232">&#35780;&#20272;&#21518;&#29992;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="143" x="558.5" y="344.981">&#25509;&#21475;&#23618;&#20801;&#35768;&#65292;&#28909;&#36335;&#24452;&#31105;&#27490;</text><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="105" x="751" y="278.5701"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="69" x="769" y="310.3254">&#22238;&#21040; C &#23376;&#38598;</text><ellipse cx="438" cy="417.3833" fill="none" rx="11" ry="11" style="stroke:#5A6B84;stroke-width:1.0;"/><ellipse cx="438" cy="417.3833" fill="#1F3A5F" rx="6" ry="6" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="438" x2="438" y1="100.7568" y2="120.7568"/><polygon fill="#5A6B84" points="434,110.7568,438,120.7568,442,110.7568,438,114.7568" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="135" x2="135" y1="244.23" y2="296.0679"/><polygon fill="#5A6B84" points="131,286.0679,135,296.0679,139,286.0679,135,290.0679" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="135" x2="135" y1="366.3833" y2="386.3833"/><polygon fill="#5A6B84" points="131,376.3833,135,386.3833,139,376.3833,135,380.3833" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="389.5" x2="389.5" y1="244.23" y2="296.0679"/><polygon fill="#5A6B84" points="385.5,286.0679,389.5,296.0679,393.5,286.0679,389.5,290.0679" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="389.5" x2="389.5" y1="366.3833" y2="386.3833"/><polygon fill="#5A6B84" points="385.5,376.3833,389.5,386.3833,393.5,376.3833,389.5,380.3833" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="630" x2="630" y1="244.23" y2="296.0679"/><polygon fill="#5A6B84" points="626,286.0679,630,296.0679,634,286.0679,630,290.0679" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="630" x2="630" y1="366.3833" y2="386.3833"/><polygon fill="#5A6B84" points="626,376.3833,630,386.3833,634,376.3833,630,380.3833" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="250" x2="270" y1="219.0723" y2="219.0723"/><polygon fill="#5A6B84" points="260,215.0723,270,219.0723,260,223.0723,264,219.0723" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="509" x2="529" y1="219.0723" y2="219.0723"/><polygon fill="#5A6B84" points="519,215.0723,529,219.0723,519,223.0723,523,219.0723" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="438" x2="438" y1="173.9146" y2="178.9146"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="438" x2="135" y1="178.9146" y2="178.9146"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="135" x2="135" y1="178.9146" y2="193.9146"/><polygon fill="#5A6B84" points="131,183.9146,135,193.9146,139,183.9146,135,187.9146" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="731" x2="803.5" y1="219.0723" y2="219.0723"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="803.5" x2="803.5" y1="219.0723" y2="278.5701"/><polygon fill="#5A6B84" points="799.5,268.5701,803.5,278.5701,807.5,268.5701,803.5,272.5701" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="803.5" x2="803.5" y1="331.7278" y2="386.3833"/><polygon fill="#5A6B84" points="799.5,376.3833,803.5,386.3833,807.5,376.3833,803.5,380.3833" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="135" x2="803.5" y1="386.3833" y2="386.3833"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="438" x2="438" y1="386.3833" y2="406.3833"/><polygon fill="#5A6B84" points="434,396.3833,438,406.3833,442,396.3833,438,400.3833" style="stroke:#5A6B84;stroke-width:1.0;"/><!--SRC=[PP51Rn9H4CVl-ocUyKBJm4jCJ_HWo0OI3rvClVLIuH4tBcy9-uWzxhP8QQLbJG5jeMen8Z7IfJ7MhLdAbs5ctvxy2hwYQOqcSvdCF_Fx_sVk63nlLWkCf5BqfeHbcJOjLqjcKZnb9PPyzYHbg4uJXZ0PUQW_9lDWZ-ZBooJQlKJd4xIwih4FzQ_HkAjfjjYe22qj_TeydCm3Pnvy_akxgXb5aeZxZXowyBwEZQwSUVAqYQyluCSXjdriklVNEOHR40JqqThQ0yhPSrfW9XECmju87HVEBk5ej4IKEquI-CPVqWYvczEpcMmc7GtTg3rQvyaYjv9iCy_Amh2uJHPzHGXZLMEcpQvTH65N-g-m_mxEEn0w2fjNIi4sonMAerCycL76goMIDpTicyOx-t8w_PUQpUHMiYjfR5_1R7i1ZdiNjv529suxjqJixqBBZmSr_FOoEgx1f1KFJcxKsF2m_qNPa4V7i3F5peH2s55B_ukQoztJzJyd1kzWmSM3Zz3w0ETRyCALPy7Fi1bjZ-Lt7wvgwYOu7losGHBW3Q-tfA7t5XeJeXCOUt6lhiQyO1JL_wpoBm00]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="540" viewBox="0 0 1080 540">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 11px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+    <marker id="arr-yellow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#BF9000"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1080" height="540" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="540" y="34" text-anchor="middle" font-size="18" class="title">MCU 上 C++ 特性取舍决策</text>
+  <text x="540" y="54" text-anchor="middle" font-size="12" class="subtitle">核心原则：选出编译期展开、零运行时成本子集上 MCU；重运行时与非确定性特性硬性禁用</text>
+
+  <!-- 3. 主视觉外框 -->
+  <rect x="24" y="70" width="1032" height="390" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 左侧入口卡 -->
+  <g filter="url(#card-shadow)">
+    <rect x="42" y="92" width="132" height="66" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+    <text x="108" y="121" text-anchor="middle" font-size="12.5" class="label-blue">待评估特性</text>
+    <text x="108" y="140" text-anchor="middle" font-size="11" class="muted">按运行成本分级</text>
+  </g>
+
+  <!-- 决策链节点（3 级判断） -->
+  <g filter="url(#card-shadow)">
+    <rect x="216" y="92" width="246" height="66" rx="10" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="216" y="92" width="246" height="24" rx="10" fill="#EDF3FA"/>
+    <text x="339" y="109" text-anchor="middle" font-size="12" class="label-blue">1. 依赖堆或重运行时库？</text>
+    <text x="339" y="135" text-anchor="middle" font-size="11" class="body">异常 / RTTI / new·delete / 动态容器</text>
+    <text x="339" y="151" text-anchor="middle" font-size="10.5" class="muted">（vector / map / string 等）</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="216" y="186" width="246" height="66" rx="10" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="216" y="186" width="246" height="24" rx="10" fill="#EDF3FA"/>
+    <text x="339" y="203" text-anchor="middle" font-size="12" class="label-blue">2. 仅在编译期完成展开？</text>
+    <text x="339" y="229" text-anchor="middle" font-size="11" class="body">constexpr / 模板 / enum class / 重载</text>
+    <text x="339" y="245" text-anchor="middle" font-size="10.5" class="muted">（类封装 / 命名空间 / std::array）</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="216" y="280" width="246" height="66" rx="10" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="216" y="280" width="246" height="24" rx="10" fill="#EDF3FA"/>
+    <text x="339" y="297" text-anchor="middle" font-size="12" class="label-blue">3. 有可预测小额运行时成本？</text>
+    <text x="339" y="323" text-anchor="middle" font-size="11" class="body">虚函数（vptr+查表） / 引用传参</text>
+    <text x="339" y="339" text-anchor="middle" font-size="10.5" class="muted">（需核对 Flash/RAM 与调用延迟）</text>
+  </g>
+
+  <!-- 右侧 4 个结论卡 -->
+  <!-- Row 1: 禁用 -->
+  <g filter="url(#card-shadow)">
+    <rect x="524" y="88" width="514" height="74" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.5"/>
+    <rect x="524" y="88" width="514" height="26" rx="10" fill="#F8D7D7"/>
+    <text x="540" y="106" font-size="12.5" class="label-red">禁用（重运行时型）</text>
+    <text x="1022" y="106" text-anchor="end" font-size="11" class="mono" fill="#A12F2B">-fno-exceptions -fno-rtti · heap=0</text>
+    <text x="540" y="132" font-size="11.5" class="body">异常展开时间不可预测且异常表占 Flash；RTTI 增元数据；堆分配产生碎片与非确定性</text>
+    <text x="540" y="150" font-size="11" class="muted">代表禁区：try/catch、dynamic_cast、new/delete、std::vector/map/string</text>
+  </g>
+
+  <!-- Row 2: 放心用 -->
+  <g filter="url(#card-shadow)">
+    <rect x="524" y="182" width="514" height="74" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+    <rect x="524" y="182" width="514" height="26" rx="10" fill="#DAECCF"/>
+    <text x="540" y="200" font-size="12.5" class="label-green">放心用（编译期完成型 · 零运行时开销）</text>
+    <text x="1022" y="200" text-anchor="end" font-size="11" class="mono" fill="#3F6F35">产物与手写 C 相当</text>
+    <text x="540" y="226" font-size="11.5" class="body">仅在编译期完成类型检查、名字修饰与常量表求值，不额外增加运行时 RAM/CPU 负担</text>
+    <text x="540" y="244" font-size="11" class="muted">注意：enum class 显式指定 : uint8_t；控制模板类型实例化数量防 Flash 膨胀</text>
+  </g>
+
+  <!-- Row 3: 评估后用 -->
+  <g filter="url(#card-shadow)">
+    <rect x="524" y="276" width="514" height="74" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+    <rect x="524" y="276" width="514" height="26" rx="10" fill="#FCE6A4"/>
+    <text x="540" y="294" font-size="12.5" class="label-yellow">评估后用（轻量运行时型 · 接口层允许）</text>
+    <text x="1022" y="294" text-anchor="end" font-size="11" class="mono" fill="#8A6100">热路径 / ISR 禁止虚调用</text>
+    <text x="540" y="320" font-size="11.5" class="body">引用本质为非空指针；虚函数成本 = 4B/对象 vptr + 1 张 Flash vtable + 间接跳转</text>
+    <text x="540" y="338" font-size="11" class="muted">工程约束：继承 ≤ 2 层（接口 + 实现），加 final 助编译器去虚化内联</text>
+  </g>
+
+  <!-- Row 4: 回到 C 子集 -->
+  <g filter="url(#card-shadow)">
+    <rect x="524" y="370" width="514" height="74" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="524" y="370" width="514" height="26" rx="10" fill="#DCE8F5"/>
+    <text x="540" y="388" font-size="12.5" class="label-blue">回到 C 子集（Classic AUTOSAR / 驱动基线）</text>
+    <text x="1022" y="388" text-anchor="end" font-size="11" class="mono">BSW / MCAL 全部 C99</text>
+    <text x="540" y="414" font-size="11.5" class="body">非必要不引入 C++ 抽象；构造/析构只做成员赋值，外设寄存器初始化统一放显式 Init()</text>
+    <text x="540" y="432" font-size="11" class="muted">规避跨编译单元静态对象构造顺序陷阱（main 前时钟未使能导致 HardFault）</text>
+  </g>
+
+  <!-- 左侧补充参考小卡（不干扰连线） -->
+  <g filter="url(#card-shadow)">
+    <rect x="42" y="186" width="132" height="258" rx="10" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.2"/>
+    <rect x="42" y="186" width="132" height="26" rx="10" fill="#EDF3FA"/>
+    <text x="108" y="204" text-anchor="middle" font-size="11.5" class="label-blue">AUTOSAR 分工</text>
+    <text x="54" y="232" font-size="11" font-weight="700" fill="#2F4B6E">Classic (CP)</text>
+    <text x="54" y="249" font-size="10.5" class="body">MCU / 无 MMU</text>
+    <text x="54" y="265" font-size="10.5" class="body">BSW/CDD 用 C99</text>
+    <text x="54" y="294" font-size="11" font-weight="700" fill="#5B3E96">Adaptive (AP)</text>
+    <text x="54" y="311" font-size="10.5" class="body">高算力 SoC</text>
+    <text x="54" y="327" font-size="10.5" class="body">受限 C++14/17</text>
+    <text x="54" y="343" font-size="10.5" class="muted">同样禁异常并</text>
+    <text x="54" y="358" font-size="10.5" class="muted">限制动态内存</text>
+    <text x="54" y="388" font-size="11" font-weight="700" fill="#A12F2B">隐蔽堆陷阱</text>
+    <text x="54" y="405" font-size="10.5" class="body">查 map 防 libc</text>
+    <text x="54" y="421" font-size="10.5" class="body">printf 拖入 _sbrk</text>
+  </g>
+
+  <!-- 连线与条件标签 -->
+  <line x1="174" y1="125" x2="213" y2="125" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+
+  <!-- D1 -> Row1 (是) -->
+  <line x1="462" y1="125" x2="521" y2="125" stroke="#D9534F" stroke-width="1.6" marker-end="url(#arr-red)"/>
+  <text x="492" y="116" text-anchor="middle" font-size="11" font-weight="700" fill="#A12F2B">是</text>
+
+  <!-- D1 -> D2 (否) -->
+  <line x1="339" y1="158" x2="339" y2="183" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <text x="350" y="175" font-size="11" class="muted">否</text>
+
+  <!-- D2 -> Row2 (是) -->
+  <line x1="462" y1="219" x2="521" y2="219" stroke="#5B9A4D" stroke-width="1.6" marker-end="url(#arr-green)"/>
+  <text x="492" y="210" text-anchor="middle" font-size="11" font-weight="700" fill="#3F6F35">是</text>
+
+  <!-- D2 -> D3 (否) -->
+  <line x1="339" y1="252" x2="339" y2="277" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <text x="350" y="269" font-size="11" class="muted">否</text>
+
+  <!-- D3 -> Row3 (是) -->
+  <line x1="462" y1="313" x2="521" y2="313" stroke="#BF9000" stroke-width="1.6" marker-end="url(#arr-yellow)"/>
+  <text x="492" y="304" text-anchor="middle" font-size="11" font-weight="700" fill="#8A6100">是</text>
+
+  <!-- D3 -> Row4 (否) -->
+  <path d="M 339 346 L 339 407 L 521 407" fill="none" stroke="#7A96BC" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <text x="350" y="376" font-size="11" class="muted">否</text>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="472" width="1032" height="50" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="493" text-anchor="middle" font-size="12" class="label-blue">合入前五项核对：1) 编译带 -fno-exceptions -fno-rtti  2) 链接脚本 heap=0  3) 禁用 vector/map/string</text>
+  <text x="540" y="512" text-anchor="middle" font-size="11" class="muted">4) 继承层次 ≤ 2 层（接口 + 实现）  5) 构造只赋值，外设初始化统一由 main 显式调用 Init()</text>
+</svg>

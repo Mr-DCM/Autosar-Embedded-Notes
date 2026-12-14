@@ -1,1 +1,112 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="701px" preserveAspectRatio="none" style="width:521px;height:701px;background:#FFFFFF;" version="1.1" viewBox="0 0 521 701" width="521px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="362" x="72.5" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="326" x="90.5" y="42.0459">AURIX TC3xx UM &#32467;&#26500;&#22320;&#22270;&#65306;&#20004;&#21367;&#22235;&#21306;</text><!--cluster Volume 1 ???--><g id="cluster_Volume 1 &#26550;&#26500;&#21367;"><path d="M38,76.7568 L191,76.7568 A10.5,10.5 0 0 1 198,83.7568 L205,122.5137 L507,122.5137 A7,7 0 0 1 514,129.5137 L514,374.6968 A7,7 0 0 1 507,381.6968 L38,381.6968 A7,7 0 0 1 31,374.6968 L31,83.7568 A7,7 0 0 1 38,76.7568 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.4;"/><line style="stroke:#AAB8CC;stroke-width:1.4;" x1="31" x2="205" y1="122.5137" y2="122.5137"/><text fill="#4A5A72" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="145" x="43" y="105.8027">Volume 1 &#26550;&#26500;&#21367;</text></g><!--cluster Volume 2 ???--><g id="cluster_Volume 2 &#22806;&#35774;&#21367;"><path d="M13,405.6968 L166,405.6968 A10.5,10.5 0 0 1 173,412.6968 L180,451.4537 L494,451.4537 A7,7 0 0 1 501,458.4537 L501,686.4868 A7,7 0 0 1 494,693.4868 L13,693.4868 A7,7 0 0 1 6,686.4868 L6,412.6968 A7,7 0 0 1 13,405.6968 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.4;"/><line style="stroke:#AAB8CC;stroke-width:1.4;" x1="6" x2="180" y1="451.4537" y2="451.4537"/><text fill="#4A5A72" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="145" x="18" y="434.7427">Volume 2 &#22806;&#35774;&#21367;</text></g><!--entity V1A--><g id="elem_V1A"><rect fill="#F0EBFA" height="87.4731" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="189" x="47.5" y="134.7568"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="65" x="65.5" y="166.5122">&#20869;&#26680;&#19982;&#20307;&#31995;</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="153" x="65.5" y="183.6699">TriCore &#26550;&#26500;&#27010;&#35272; / PSW /</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="110" x="65.5" y="200.8276">CSA &#19978;&#19979;&#25991; / Trap</text></g><!--entity V1B--><g id="elem_V1B"><rect fill="#EDF3FA" height="87.4731" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="187" x="311.5" y="134.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="52" x="329.5" y="166.5122">&#23384;&#20648;&#31995;&#32479;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="151" x="329.5" y="183.6699">PFlash / DFlash / DMU /</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="104" x="329.5" y="200.8276">&#20869;&#23384;&#26144;&#23556; / Cache</text></g><!--entity V1C--><g id="elem_V1C"><rect fill="#FDF0E3" height="87.4731" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="183" x="50.5" y="278.2268"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="65" x="68.5" y="309.9822">&#20013;&#26029;&#19982;&#20107;&#20214;</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="147" x="68.5" y="327.1399">IR &#27169;&#22359; / SRC &#20013;&#26029;&#33410;&#28857; /</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="78" x="68.5" y="344.2976">&#36335;&#30001;&#19982;&#20248;&#20808;&#32423;</text></g><!--entity V1D--><g id="elem_V1D"><rect fill="#FFF2CC" height="87.4731" rx="7" ry="7" style="stroke:#BF9000;stroke-width:1.6;" width="185" x="308.5" y="278.2268"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="52" x="326.5" y="309.9822">&#31995;&#32479;&#25511;&#21046;</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="134" x="326.5" y="327.1399">&#26102;&#38047; CCU / &#30005;&#28304;&#30417;&#25511; /</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="149" x="326.5" y="344.2976">&#22797;&#20301; BMI / UCB / &#30475;&#38376;&#29399;</text></g><!--entity V2A--><g id="elem_V2A"><rect fill="#EAF4E4" height="70.3154" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="240" x="22" y="463.6968"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="74" x="40" y="495.4522">&#23450;&#26102; / PWM</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="204" x="40" y="512.6099">GTM (TOM/ATOM/TIM) / GPT12</text></g><!--entity V2B--><g id="elem_V2B"><rect fill="#EAF4E4" height="70.3154" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="140" x="337" y="463.6968"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="26" x="355" y="495.4522">&#27169;&#25311;</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="104" x="355" y="512.6099">EVADC / DSADC</text></g><!--entity V2C--><g id="elem_V2C"><rect fill="#FDF0E3" height="87.4731" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="207" x="22.5" y="590.0168"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="65" x="40.5" y="621.7722">&#20018;&#34892;&#19982;&#32593;&#32476;</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="103" x="40.5" y="638.9299">ASCLIN / QSPI /</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="171" x="40.5" y="656.0876">MCMCAN (CAN / CAN-FD)</text></g><!--entity V2D--><g id="elem_V2D"><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="180" x="305" y="598.5968"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="52" x="323" y="630.3522">&#20854;&#20182;&#22806;&#35774;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="144" x="323" y="647.5099">GETH / SENT / DMA &#31561;</text></g><!--link V1A to V1B--><!--link V1C to V1D--><!--link V1A to V1C--><!--link V2A to V2B--><!--link V2C to V2D--><!--link V2A to V2C--><!--link V1C to V2A--><!--SRC=[TLBVJzfG57xlNt76apu0iNir9kKM7SdAc1HTClPGuGOQIqjgYIxBNeXiJiJCQS28yqTYfYyujsNOWVhNzBRuj7zXzq9dDj2akMtlET_tdNE-yqZLCrefYo4K2jyzbc5eI-5YgQ05hJmkuE3YGaYbVvobMXe68JKRUm4oUhoo0Ya9lEwsUx1AzYz8y-RtrPvZdv3Q9MasoKQ7uooZ29O12uPb6GN8gYREMAgXSrnHoImgEGo1EKCh5J1CW7lGPZorom2yuG1OfgBdg5w0lAkuHxPZRphNszwFRbgNJHKP9lOXxfToxtGDmf18paCuhQEa08wzxjXLj_wUNikcKWo0iWHp4m9CJXPBPb73KrD36grTKZwZx5xtCAqdfZLbAK-nujs7b6BSj1IQwUuUaOjLUekKJ1xxt17AlQ2LHfWTk-NMMwpwJjNfjjDwR1RSisFokK49ahC81WczzR9N_iKqUfTVlPrl372rIofhNkVKLq1KmJ0fxOZ6e6vtyvIiKG6tqRxzT0W8qPB1s_dfTZvwpIqQxNTmKdEkQn2HOZIOGX6Mib-zRPnvrOQl8rATrrZJZEM-3XjRy6LUpMQn_ifKStahoDhjHz0z4N4OapMMTHP0tDjHutaW9_NU-Ssznf_lqLwOi_DIMf-H9HYJdqbXWHroJ1gdaPc4FC4FwkQPkpaJOtruF7JSRfNQ6fqJHCJCJDAt3uey17BixxtZ3Mg3TxtbTVVJkf14JsDn2d-UJCJOA2Ka8I4EO-oWko34WzFYk4_xi5UaqdQwzK7JjAce_8JjGJGkzxTC0A_rmUSG_zqerjx8hFc-2_mzBl3YCCPtWU-xy9zpVoF27m00]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="550" viewBox="0 0 1100 550">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1100" height="550" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="550" y="34" text-anchor="middle" font-size="18" class="title">AURIX TC3xx UM 结构地图：两卷四区</text>
+  <text x="550" y="54" text-anchor="middle" font-size="12" class="subtitle">UM 讲 TC3xx 家族机制与寄存器（架构卷“水电图”+ 外设卷“房间说明书”）· 有没有/有多少外设查 TC37x Data Sheet</text>
+
+  <!-- 3. 左区：Volume 1 架构卷 (x=24..538, y=72..468) -->
+  <rect x="24" y="72" width="514" height="396" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="42" y="82" width="320" height="24" rx="12" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.2"/>
+  <text x="202" y="98" text-anchor="middle" font-size="12" class="label-purple">Volume 1 · 架构卷（房子水电图 · 通读后当字典）</text>
+
+  <!-- V1A: 内核与体系 -->
+  <rect x="42" y="120" width="232" height="156" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="43" y="121" width="230" height="30" rx="9" fill="#E3DAF7"/>
+  <text x="158" y="141" text-anchor="middle" font-size="12.5" class="label-purple">内核与体系</text>
+  <text x="158" y="172" text-anchor="middle" font-size="11.5" class="body">TriCore 1.6.x 架构概览</text>
+  <text x="158" y="194" text-anchor="middle" font-size="11.5" class="body">PSW 状态字 / CSA 上下文链表</text>
+  <text x="158" y="216" text-anchor="middle" font-size="11.5" class="body">Trap 分类 Class 0～7 与 TIN</text>
+  <text x="158" y="246" text-anchor="middle" font-size="11" class="muted">定位：跑飞 / 异常 Trap 排查</text>
+
+  <!-- V1B: 存储系统 -->
+  <rect x="288" y="120" width="232" height="156" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="289" y="121" width="230" height="30" rx="9" fill="#DCE7F5"/>
+  <text x="404" y="141" text-anchor="middle" font-size="12.5" class="label-blue">存储系统</text>
+  <text x="404" y="172" text-anchor="middle" font-size="11.5" class="body">PFlash / DFlash 扇区划分</text>
+  <text x="404" y="194" text-anchor="middle" font-size="11.5" class="body">DMU 存储管理与页编程时序</text>
+  <text x="404" y="216" text-anchor="middle" font-size="11.5" class="body">内存映射 / Cache 一致性</text>
+  <text x="404" y="246" text-anchor="middle" font-size="11" class="muted">定位：Flash 擦写失败 / MPU</text>
+
+  <!-- V1C: 中断与事件 -->
+  <rect x="42" y="294" width="232" height="156" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="43" y="295" width="230" height="30" rx="9" fill="#FAE2CC"/>
+  <text x="158" y="315" text-anchor="middle" font-size="12.5" class="label-orange">中断与事件</text>
+  <text x="158" y="346" text-anchor="middle" font-size="11.5" class="body">IR 中断路由器（Interrupt Router）</text>
+  <text x="158" y="368" text-anchor="middle" font-size="11.5" class="body">SRC 服务请求节点配置</text>
+  <text x="158" y="390" text-anchor="middle" font-size="11.5" class="body">多核路由 TOS 与优先级 SRPN</text>
+  <text x="158" y="420" text-anchor="middle" font-size="11" class="muted">定位：中断不进 / 优先级失效</text>
+
+  <!-- V1D: 系统控制 -->
+  <rect x="288" y="294" width="232" height="156" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.8" filter="url(#card-shadow)"/>
+  <rect x="289" y="295" width="230" height="30" rx="9" fill="#FCE8B2"/>
+  <text x="404" y="315" text-anchor="middle" font-size="12.5" class="label-yellow">系统控制（高危坑区）</text>
+  <text x="404" y="346" text-anchor="middle" font-size="11.5" class="body">CCU 时钟树（OSC / PLL）</text>
+  <text x="404" y="368" text-anchor="middle" font-size="11.5" class="body">EVRC 电源监控 / 上电复位阈值</text>
+  <text x="404" y="390" text-anchor="middle" font-size="11.5" class="body">BMI / UCB 引导头（DFlash0）</text>
+  <text x="404" y="420" text-anchor="middle" font-size="11" class="muted">⚠ 动 UCB 写错可能锁死芯片</text>
+
+  <!-- 4. 右区：Volume 2 外设卷 (x=562..1076, y=72..468) -->
+  <rect x="562" y="72" width="514" height="396" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="580" y="82" width="320" height="24" rx="12" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.2"/>
+  <text x="740" y="98" text-anchor="middle" font-size="12" class="label-green">Volume 2 · 外设卷（房间说明书 · 按用到模块进）</text>
+
+  <!-- V2A: 定时 / PWM -->
+  <rect x="580" y="120" width="232" height="156" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="581" y="121" width="230" height="30" rx="9" fill="#D5E9CB"/>
+  <text x="696" y="141" text-anchor="middle" font-size="12.5" class="label-green">定时 / PWM</text>
+  <text x="696" y="172" text-anchor="middle" font-size="11.5" class="body">GTM（TOM / ATOM / TIM）</text>
+  <text x="696" y="194" text-anchor="middle" font-size="11.5" class="body">GPT12 通用定时器单元</text>
+  <text x="696" y="216" text-anchor="middle" font-size="11.5" class="body">UM 仅讲芯片集成（时钟/引脚）</text>
+  <text x="696" y="246" text-anchor="middle" font-size="11" class="muted">深挖子模块需另查 GTM-IP 规范</text>
+
+  <!-- V2B: 模拟 -->
+  <rect x="826" y="120" width="232" height="156" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="827" y="121" width="230" height="30" rx="9" fill="#D5E9CB"/>
+  <text x="942" y="141" text-anchor="middle" font-size="12.5" class="label-green">模拟外设</text>
+  <text x="942" y="172" text-anchor="middle" font-size="11.5" class="body">EVADC 增强型模数转换</text>
+  <text x="942" y="194" text-anchor="middle" font-size="11.5" class="body">转换队列 / 门控 / 通道分组</text>
+  <text x="942" y="216" text-anchor="middle" font-size="11.5" class="body">DSADC Δ-Σ 模数转换器</text>
+  <text x="942" y="246" text-anchor="middle" font-size="11" class="muted">定位：采样不稳 / 触发串联</text>
+
+  <!-- V2C: 串行与网络 -->
+  <rect x="580" y="294" width="232" height="156" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="581" y="295" width="230" height="30" rx="9" fill="#FAE2CC"/>
+  <text x="696" y="315" text-anchor="middle" font-size="12.5" class="label-orange">串行与网络</text>
+  <text x="696" y="346" text-anchor="middle" font-size="11.5" class="body">MCMCAN（CAN / CAN-FD）</text>
+  <text x="696" y="368" text-anchor="middle" font-size="11.5" class="body">ASCLIN（UART / LIN）</text>
+  <text x="696" y="390" text-anchor="middle" font-size="11.5" class="body">QSPI 同步串行总线</text>
+  <text x="696" y="420" text-anchor="middle" font-size="11" class="muted">例：Table 356 查 NPCRx.RXSEL</text>
+
+  <!-- V2D: 其他外设 -->
+  <rect x="826" y="294" width="232" height="156" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="827" y="295" width="230" height="30" rx="9" fill="#DCE7F5"/>
+  <text x="942" y="315" text-anchor="middle" font-size="12.5" class="label-blue">其他外设</text>
+  <text x="942" y="346" text-anchor="middle" font-size="11.5" class="body">GETH 千兆以太网控制器</text>
+  <text x="942" y="368" text-anchor="middle" font-size="11.5" class="body">SENT 单边半字节传输接口</text>
+  <text x="942" y="390" text-anchor="middle" font-size="11.5" class="body">DMA 直接内存访问等</text>
+  <text x="942" y="420" text-anchor="middle" font-size="11" class="muted">先读 Functional Description</text>
+
+  <!-- 5. 底部工程总结栏 -->
+  <rect x="24" y="482" width="1052" height="54" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="550" y="503" text-anchor="middle" font-size="12.5" class="label-blue">反查三步法：索引页找章名 → 先读 Functional Description 建框图（不碰寄存器）→ 最后查寄存器位域与 iLLD 互证</text>
+  <text x="550" y="523" text-anchor="middle" font-size="11" class="muted">文档四件套分工：UM 查家族机制 · TC37x Data Sheet 查实例数/引脚复用/IO 电气参数 · Errata 按硅步进核勘误 · AppNote 找官方示例</text>
+</svg>

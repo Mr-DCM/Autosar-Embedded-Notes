@@ -68,7 +68,7 @@
   <!-- Main Protected KL30 Distribution Spine (x=422) -->
   <line x1="396" y1="202" x2="422" y2="202" stroke="#E07B39" stroke-width="2.6"/>
   <circle cx="422" cy="202" r="4.2" fill="#E07B39"/>
-  <line x1="422" y1="168" x2="422" y2="384" stroke="#E07B39" stroke-width="2.2"/>
+  <line x1="422" y1="168" x2="422" y2="299" stroke="#E07B39" stroke-width="2.2"/>
 
   <!-- Branch 1 (Top): DCDC 12V -> 5V -> LDOs -->
   <line x1="422" y1="168" x2="444" y2="168" stroke="#E07B39" stroke-width="2.2" marker-end="url(#arr-orange)"/>
@@ -94,33 +94,33 @@
   <text x="871" y="218" text-anchor="middle" class="label-blue" font-size="12">内核稳压 LDO / 片内 EVR（→ 1.25V）</text>
   <text x="871" y="238" text-anchor="middle" class="small" font-size="10.5">给 CPU 内核逻辑供电（如 TC377 片内 EVR 或外部核心 LDO）</text>
 
-  <!-- Branch 2 (Middle): KL15 Ignition Signal -->
+  <!-- Branch 2 (Middle): KL30 Voltage Sense Channel (grouped above KL15 so zero wire crossing) -->
+  <line x1="422" y1="299" x2="444" y2="299" stroke="#5B9A4D" stroke-width="2.2" marker-end="url(#arr-green)"/>
+  <rect x="448" y="268" width="204" height="62" rx="10" ry="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="550" y="291" text-anchor="middle" class="label-green" font-size="12">KL30 电压检测分压网络</text>
+  <text x="550" y="310" text-anchor="middle" class="small" font-size="10.5">47 kΩ / 4.7 kΩ（11:1）+ RC 滤波</text>
+
+  <line x1="652" y1="299" x2="704" y2="299" stroke="#5B9A4D" stroke-width="2.2" marker-end="url(#arr-green)"/>
+  <rect x="708" y="270" width="326" height="60" rx="10" ry="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="871" y="293" text-anchor="middle" class="label-green" font-size="12">MCU ADC 通道（ANxx）→ 软件换算</text>
+  <text x="871" y="312" text-anchor="middle" class="small" font-size="10.5">实时监控蓄电池电压（&lt;9V 报欠压，&gt;16V 报过压 DTC）</text>
+
+  <!-- Branch 3 (Bottom): KL15 Ignition Signal -->
   <!-- Note: KL15 comes from ignition switch (sourced from battery) -->
-  <rect x="44" y="280" width="136" height="58" rx="10" ry="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
-  <text x="112" y="303" text-anchor="middle" class="label-purple" font-size="12.5">KL15（点火电）</text>
-  <text x="112" y="321" text-anchor="middle" class="small-muted" font-size="10.5">钥匙 ON 档接通 12V</text>
-  <line x1="112" y1="248" x2="112" y2="278" stroke="#7B5FB5" stroke-width="1.8" stroke-dasharray="4,2" marker-end="url(#arr-purple)"/>
+  <rect x="44" y="350" width="136" height="58" rx="10" ry="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+  <text x="112" y="373" text-anchor="middle" class="label-purple" font-size="12.5">KL15（点火电）</text>
+  <text x="112" y="391" text-anchor="middle" class="small-muted" font-size="10.5">钥匙 ON 档接通 12V</text>
+  <line x1="112" y1="248" x2="112" y2="348" stroke="#7B5FB5" stroke-width="1.8" stroke-dasharray="4,2" marker-end="url(#arr-purple)"/>
 
-  <line x1="180" y1="309" x2="444" y2="309" stroke="#7B5FB5" stroke-width="2.0" marker-end="url(#arr-purple)"/>
-  <rect x="448" y="278" width="204" height="62" rx="10" ry="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
-  <text x="550" y="301" text-anchor="middle" class="label-purple" font-size="12">KL15 分压 / 比较整形</text>
-  <text x="550" y="320" text-anchor="middle" class="small" font-size="10.5">12V → 3.3V 逻辑电平 + RC 滤波</text>
+  <line x1="180" y1="379" x2="444" y2="379" stroke="#7B5FB5" stroke-width="2.0" marker-end="url(#arr-purple)"/>
+  <rect x="448" y="348" width="204" height="62" rx="10" ry="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+  <text x="550" y="371" text-anchor="middle" class="label-purple" font-size="12">KL15 分压 / 比较整形</text>
+  <text x="550" y="390" text-anchor="middle" class="small" font-size="10.5">12V → 3.3V 逻辑电平 + RC 滤波</text>
 
-  <line x1="652" y1="309" x2="704" y2="309" stroke="#7B5FB5" stroke-width="2.0" marker-end="url(#arr-purple)"/>
-  <rect x="708" y="280" width="326" height="58" rx="10" ry="10" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.4"/>
-  <text x="871" y="302" text-anchor="middle" class="label-purple" font-size="12">MCU Wakeup / GPIO 唤醒输入</text>
-  <text x="871" y="321" text-anchor="middle" class="small" font-size="10.5">判断"钥匙是否上电"，触发 EcuM 上下电状态机</text>
-
-  <!-- Branch 3 (Bottom): KL30 Voltage Sense Channel -->
-  <line x1="422" y1="384" x2="444" y2="384" stroke="#5B9A4D" stroke-width="2.2" marker-end="url(#arr-green)"/>
-  <rect x="448" y="354" width="204" height="62" rx="10" ry="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
-  <text x="550" y="377" text-anchor="middle" class="label-green" font-size="12">KL30 电压检测分压网络</text>
-  <text x="550" y="396" text-anchor="middle" class="small" font-size="10.5">47 kΩ / 4.7 kΩ（11:1）+ RC 滤波</text>
-
-  <line x1="652" y1="384" x2="704" y2="384" stroke="#5B9A4D" stroke-width="2.2" marker-end="url(#arr-green)"/>
-  <rect x="708" y="354" width="326" height="62" rx="10" ry="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
-  <text x="871" y="377" text-anchor="middle" class="label-green" font-size="12">MCU ADC 通道（ANxx）→ 软件换算</text>
-  <text x="871" y="396" text-anchor="middle" class="small" font-size="10.5">实时监控蓄电池电压（&lt;9V 报欠压，&gt;16V 报过压 DTC）</text>
+  <line x1="652" y1="379" x2="704" y2="379" stroke="#7B5FB5" stroke-width="2.0" marker-end="url(#arr-purple)"/>
+  <rect x="708" y="350" width="326" height="58" rx="10" ry="10" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.4"/>
+  <text x="871" y="372" text-anchor="middle" class="label-purple" font-size="12">MCU Wakeup / GPIO 唤醒输入</text>
+  <text x="871" y="391" text-anchor="middle" class="small" font-size="10.5">判断"钥匙是否上电"，触发 EcuM 上下电状态机</text>
 
   <!-- Bottom 3 Intuitions Summary Bar -->
   <rect x="24" y="452" width="1032" height="50" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.3"/>

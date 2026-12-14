@@ -1,1 +1,99 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="424px" preserveAspectRatio="none" style="width:1022px;height:424px;background:#FFFFFF;" version="1.1" viewBox="0 0 1022 424" width="1022px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="367" x="320.5" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="331" x="338.5" y="42.0459">&#36710;&#35268; MCU &#20116;&#22823;&#38453;&#33829;&#65306;&#21151;&#33021;&#22495; &#215; &#26550;&#26500;&#36335;&#32447;</text><!--cluster ? ARM / ??????--><g id="cluster_&#38750; ARM / &#29420;&#31435;&#26550;&#26500;&#38453;&#33829;"><path d="M13,76.7568 L217,76.7568 A10.5,10.5 0 0 1 224,83.7568 L231,122.5137 L464,122.5137 A7,7 0 0 1 471,129.5137 L471,409.0168 A7,7 0 0 1 464,416.0168 L13,416.0168 A7,7 0 0 1 6,409.0168 L6,83.7568 A7,7 0 0 1 13,76.7568 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.4;"/><line style="stroke:#AAB8CC;stroke-width:1.4;" x1="6" x2="231" y1="122.5137" y2="122.5137"/><text fill="#4A5A72" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="196" x="18" y="105.8027">&#38750; ARM / &#29420;&#31435;&#26550;&#26500;&#38453;&#33829;</text></g><!--cluster ARM ????--><g id="cluster_ARM &#25480;&#26435;&#38453;&#33829;"><path d="M521,76.7568 L652,76.7568 A10.5,10.5 0 0 1 659,83.7568 L666,122.5137 L1008,122.5137 A7,7 0 0 1 1015,129.5137 L1015,248.3868 A7,7 0 0 1 1008,255.3868 L521,255.3868 A7,7 0 0 1 514,248.3868 L514,83.7568 A7,7 0 0 1 521,76.7568 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.4;"/><line style="stroke:#AAB8CC;stroke-width:1.4;" x1="514" x2="666" y1="122.5137" y2="122.5137"/><text fill="#4A5A72" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="123" x="526" y="105.8027">ARM &#25480;&#26435;&#38453;&#33829;</text></g><!--entity IFX--><g id="elem_IFX"><rect fill="#F0EBFA" height="104.6309" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="182" x="22" y="134.7568"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="94" x="40" y="166.5122">&#33521;&#39134;&#20940; Infineon</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="133" x="40" y="183.6699">AURIX TC3xx / TC4xx</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="100" x="40" y="200.8276">TriCore &#33258;&#30740;&#20869;&#26680;</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="146" x="40" y="217.9854">&#21160;&#21147;/&#24213;&#30424;/&#36710;&#36523; &#39640;&#23433;&#38453;&#22320;</text></g><!--entity RNS--><g id="elem_RNS"><rect fill="#F0EBFA" height="104.6309" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="176" x="279" y="134.7568"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="79" x="297" y="166.5122">&#29790;&#33832; Renesas</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="128" x="297" y="183.6699">RH850 F1x/P1x/G3x</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="117" x="297" y="200.8276">V850E2M &#33258;&#30740;&#20869;&#26680;</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="140" x="297" y="217.9854">&#36710;&#36523;/&#24213;&#30424; &#26085;&#31995;&#23384;&#37327;&#26368;&#22823;</text></g><!--entity ST--><g id="elem_ST"><rect fill="#F0EBFA" height="104.6309" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="182" x="22" y="295.3868"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="45" x="40" y="327.1422">&#24847;&#27861; ST</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="146" x="40" y="344.2999">SPC56/58 (Power Arch)</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="117" x="40" y="361.4576">Stellar &#26032;&#24179;&#21488; (R52)</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="114" x="40" y="378.6154">&#21160;&#21147;/&#36710;&#36523; &#27431;&#31995;&#23384;&#37327;</text></g><!--entity NXP--><g id="elem_NXP"><rect fill="#EDF3FA" height="104.6309" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="194" x="530" y="134.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="70" x="548" y="166.5122">&#24681;&#26234;&#28006; NXP</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="134" x="548" y="183.6699">S32K1/K3 (Cortex-M)</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="158" x="548" y="200.8276">S32G (&#32593;&#20851;&#22495;&#25511; A53+M7)</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="146" x="548" y="217.9854">&#36710;&#36523;/&#32593;&#20851;/&#19977;&#30005; &#38271;&#23614;&#26368;&#24191;</text></g><!--entity TI--><g id="elem_TI"><rect fill="#EAF4E4" height="104.6309" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="200" x="799" y="134.7568"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="67" x="817" y="166.5122">&#24503;&#24030;&#20202;&#22120; TI</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="135" x="817" y="183.6699">AM263x (Cortex-R5F)</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="164" x="817" y="200.8276">Hercules TMS570 / C2000</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="84" x="817" y="217.9854">&#19977;&#30005;/&#24037;&#19994;&#36328;&#30028;</text></g><!--SRC=[TP9TJnf158Rl-HMdN44QN6IxweKn8QGeCMl8iZPSS8DqgiHr8CkIRj8qQIFMYaOqWOfVYqchKB4j3Q4eLhdeNs5cbwl-XGvWw5TCPYxcdCbvtlEUyo2EOqhwAOAH4Mvuj4H2IN79z8hYqfRG2d8jBup4sSkcnJK5WNLpPfKp8FhceTFAam_bRh5XxPp-_7v0iYLhzOQKIl1Z3wZnZHePg_d5RBLjjcGqjXnTH63l7XlWbKJWmDoyCAkRWs-34dPuOGDGKKoBuaL6ibkRNxll3RA-1G7yB8vH0aUmTruAX47syRhEYiY-HxeUmR8QzoLKfctzt3p9apThzEGoWacsGhA776aLpCCYrzFTgaAtMYIVDnYG7DNi44r1m1-6oSbaMaqgQ6hgRm7chc7jL4126AMYgGYMPYO4D_X7TIx8xZJFq4zOvB57_0SzWDsXWUwTclLhygdONS_HerVCipvPcWlTIwQP7AqN82H7S2Ze4yOuOG8SmSHpf89NZIqvMLX3YX9LWRwhaQiwoTN08GaUvx3jktxfHNd8xbD3yf_Gbxz7qniBtNvBZrVl6GTz_P7kjsZZ3ER2GIQ0zyoEShCyE9Zt6j9TehCVd0Q7URDBrkfi4-Xs6Rm2_r0STmvD6IIvpkM6cMz0jz0cjTkUArVjlZvMcmbSKDB_UK9kcwHfTAxFoNu5v03R1T4pnkj3lYJu6MK6gR6qWb8WYo5XtCsMnETnkzqHF01of7dQkJomcXMpiDK7oW76MrGHmZq_VW40]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="540" viewBox="0 0 1080 540">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1080" height="540" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="540" y="32" text-anchor="middle" font-size="18" class="title">车规 MCU 五大阵营：功能域 × 架构路线</text>
+  <text x="540" y="52" text-anchor="middle" font-size="12" class="subtitle">两条路线决定迁移成本：非 ARM 独立架构重安全积累，ARM 授权架构重工具链与外设复用</text>
+
+  <!-- 3. 路线 A：非 ARM / 独立架构阵营 -->
+  <rect x="24" y="68" width="1032" height="186" rx="14" fill="#F7F9FC" stroke="#A994D1" stroke-width="1.5"/>
+  <rect x="40" y="80" width="446" height="24" rx="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.2"/>
+  <text x="263" y="96" text-anchor="middle" font-size="12" class="label-purple">路线 A：非 ARM / 独立架构阵营（生态较封闭 · 安全认证积累厚）</text>
+
+  <!-- 卡 1：Infineon AURIX -->
+  <rect x="40" y="114" width="320" height="126" rx="10" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="40" y="114" width="320" height="28" rx="10" fill="#F0EBFA"/>
+  <rect x="40" y="132" width="320" height="10" fill="#F0EBFA"/>
+  <text x="56" y="133" font-size="12.5" class="label-purple">英飞凌 Infineon · AURIX TC3xx / TC4xx</text>
+  <text x="56" y="160" font-size="11.5" class="body">内核：TriCore 自研核（TC1.6.2P，多核+锁步）</text>
+  <text x="56" y="180" font-size="11.5" class="body">安全：锁步核 + SMU 故障管理 + HSM 独立核</text>
+  <text x="56" y="200" font-size="11.5" class="body">功能域：动力 / 底盘 / 高安全车身与网关</text>
+  <text x="56" y="220" font-size="11" class="muted">生态：TASKING / GHS / HighTec + iLLD / MCAL</text>
+
+  <!-- 卡 2：Renesas RH850 -->
+  <rect x="380" y="114" width="320" height="126" rx="10" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="380" y="114" width="320" height="28" rx="10" fill="#F0EBFA"/>
+  <rect x="380" y="132" width="320" height="10" fill="#F0EBFA"/>
+  <text x="396" y="133" font-size="12.5" class="label-purple">瑞萨 Renesas · RH850 (F1x / P1x / G3x)</text>
+  <text x="396" y="160" font-size="11.5" class="body">内核：V850E2M 自研核（单核～多核，按子族）</text>
+  <text x="396" y="180" font-size="11.5" class="body">安全：子族级锁步 + WDTA + ICU-M 安全引擎</text>
+  <text x="396" y="200" font-size="11.5" class="body">功能域：车身 / 底盘 / 动力（日系存量最大）</text>
+  <text x="396" y="220" font-size="11" class="muted">生态：CS+ / GHS / IAR + Renesas MCAL</text>
+
+  <!-- 卡 3：ST SPC5 & Stellar -->
+  <rect x="720" y="114" width="320" height="126" rx="10" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="720" y="114" width="320" height="28" rx="10" fill="#F0EBFA"/>
+  <rect x="720" y="132" width="320" height="10" fill="#F0EBFA"/>
+  <text x="736" y="133" font-size="12.5" class="label-purple">意法 ST · SPC56 / SPC58 &amp; Stellar</text>
+  <text x="736" y="160" font-size="11.5" class="body">内核：Power Arch e200 授权存量（1～3 核）</text>
+  <text x="736" y="180" font-size="11.5" class="body">安全：锁步（按料号）+ HSM（SPC58 部分）</text>
+  <text x="736" y="200" font-size="11.5" class="body">功能域：动力 / 车身欧系存量 · Stellar R52 接棒</text>
+  <text x="736" y="220" font-size="11" class="muted">生态：SPC5 Studio（Eclipse）+ GHS + ST MCAL</text>
+
+  <!-- 4. 路线 B：ARM 授权阵营 -->
+  <rect x="24" y="268" width="1032" height="186" rx="14" fill="#F7F9FC" stroke="#9DB4D1" stroke-width="1.5"/>
+  <rect x="40" y="280" width="476" height="24" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="278" y="296" text-anchor="middle" font-size="12" class="label-blue">路线 B：ARM 授权阵营（Cortex-M / R · 工具链通用 · 差异在外设与安全岛）</text>
+
+  <!-- 卡 4：NXP S32K & S32G -->
+  <rect x="40" y="314" width="320" height="126" rx="10" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="40" y="314" width="320" height="28" rx="10" fill="#EDF3FA"/>
+  <rect x="40" y="332" width="320" height="10" fill="#EDF3FA"/>
+  <text x="56" y="333" font-size="12.5" class="label-blue">恩智浦 NXP · S32K1/K3 &amp; S32G</text>
+  <text x="56" y="360" font-size="11.5" class="body">内核：M4F (K1) · M7 (K3) · A53+M7 锁步 (S32G)</text>
+  <text x="56" y="380" font-size="11.5" class="body">安全：CSEc (K1) / 锁步 + HSE 独立核 (K3)</text>
+  <text x="56" y="400" font-size="11.5" class="body">功能域：车身 / 底盘 / 网关 / 三电（长尾最广）</text>
+  <text x="56" y="420" font-size="11" class="muted">生态：S32DS + GCC + RTD / SDK（资料最全）</text>
+
+  <!-- 卡 5：TI AM263x / TMS570 / C2000 -->
+  <rect x="380" y="314" width="320" height="126" rx="10" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="380" y="314" width="320" height="28" rx="10" fill="#EAF4E4"/>
+  <rect x="380" y="332" width="320" height="10" fill="#EAF4E4"/>
+  <text x="396" y="333" font-size="12.5" class="label-green">德州仪器 TI · AM263x / TMS570 / C2000</text>
+  <text x="396" y="360" font-size="11.5" class="body">内核：Cortex-R5F 成对锁步（AM263x 双/四核）</text>
+  <text x="396" y="380" font-size="11.5" class="body">拓展：Hercules (R4F/R5F) · C2000 (C28x 电机)</text>
+  <text x="396" y="400" font-size="11.5" class="body">功能域：三电控制 / 工业与车规跨界</text>
+  <text x="396" y="420" font-size="11" class="muted">生态：CCS + TI ARM Clang + 第三方 AUTOSAR</text>
+
+  <!-- 卡 6：跨平台迁移评估对照 -->
+  <rect x="720" y="314" width="320" height="126" rx="10" fill="#FFFFFF" stroke="#BF9000" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="720" y="314" width="320" height="28" rx="10" fill="#FFF2CC"/>
+  <rect x="720" y="332" width="320" height="10" fill="#FFF2CC"/>
+  <text x="736" y="333" font-size="12.5" class="label-yellow">跨平台迁移评估：同路线 vs 跨路线</text>
+  <text x="736" y="360" font-size="11.5" class="body">同路线换核（如 S32K → AM263x）：工具链复用</text>
+  <text x="736" y="380" font-size="11.5" class="body">跨路线迁移（如 S32K → TC377 / RH850）：</text>
+  <text x="736" y="400" font-size="11.5" class="body">需重学：异常模型(Trap/Fault) + 时钟/外设</text>
+  <text x="736" y="420" font-size="11" class="muted">另注：国产 MCU 正加速切入车身与区域控制长尾</text>
+
+  <!-- 5. 底部工程总结栏 -->
+  <rect x="24" y="470" width="1032" height="50" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="491" text-anchor="middle" font-size="12.5" class="label-blue">迁移成本结论：C 语言 / OSEK OS / 总线诊断 / MCAL 分层概念约占七成功底，跨阵营全额保留</text>
+  <text x="540" y="509" text-anchor="middle" font-size="11" class="muted">新平台第一周 Checklist：拿齐 DS + RM + Errata → 跑通最小工程 → 过中断异常表（CSA/NVIC/FE）→ 对齐 MCAL 与 BSW 生态</text>
+</svg>

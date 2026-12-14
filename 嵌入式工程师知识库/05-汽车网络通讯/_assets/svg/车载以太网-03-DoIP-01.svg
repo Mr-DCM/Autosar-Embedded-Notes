@@ -1,1 +1,164 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="1002px" preserveAspectRatio="none" style="width:768px;height:1002px;background:#FFFFFF;" version="1.1" viewBox="0 0 768 1002" width="768px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="447" x="161.5" y="10"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="411" x="179.5" y="47.0459">DoIP &#35786;&#26029;&#25509;&#20837;&#20840;&#26223;&#65306;&#21457;&#29616; &#8594; &#36335;&#30001;&#28608;&#27963; &#8594; &#35786;&#26029;&#20250;&#35805;</text><rect fill="#F7F9FC" height="456.8521" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="751" x="10" y="388.9375"/><path d="M10,748.9561 L761,748.9561 L761,838.7896 A7,7 0 0 1 754,845.7896 L17,845.7896 A7,7 0 0 1 10,838.7896 L10,748.9561 " fill="#F7F9FC" style="stroke:none;stroke-width:1.0;"/><line style="stroke:#94A3B8;stroke-width:1.2;stroke-dasharray:5.0,5.0;" x1="54" x2="54" y1="141.0723" y2="933.105"/><line style="stroke:#94A3B8;stroke-width:1.2;stroke-dasharray:5.0,5.0;" x1="404.5" x2="404.5" y1="141.0723" y2="933.105"/><line style="stroke:#94A3B8;stroke-width:1.2;stroke-dasharray:5.0,5.0;" x1="683" x2="683" y1="141.0723" y2="933.105"/><rect fill="#EDF3FA" height="47.1577" rx="6" ry="6" style="stroke:#7A96BC;stroke-width:1.6;" width="69" x="20" y="92.9146"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="39" x="35" y="121.6699">&#35786;&#26029;&#20202;</text><rect fill="#EDF3FA" height="47.1577" rx="6" ry="6" style="stroke:#7A96BC;stroke-width:1.6;" width="69" x="20" y="932.105"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="39" x="35" y="960.8604">&#35786;&#26029;&#20202;</text><rect fill="#EDF3FA" height="47.1577" rx="6" ry="6" style="stroke:#7A96BC;stroke-width:1.6;" width="120" x="344.5" y="92.9146"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="90" x="359.5" y="121.6699">&#32593;&#20851; DoIP &#23454;&#20307;</text><rect fill="#EDF3FA" height="47.1577" rx="6" ry="6" style="stroke:#7A96BC;stroke-width:1.6;" width="120" x="344.5" y="932.105"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="90" x="359.5" y="960.8604">&#32593;&#20851; DoIP &#23454;&#20307;</text><rect fill="#EDF3FA" height="64.3154" rx="6" ry="6" style="stroke:#7A96BC;stroke-width:1.6;" width="135" x="616" y="75.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="56" x="655.5" y="104.5122">&#36710;&#20869; ECU</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="105" x="631" y="121.6699">(CAN / ETH &#35786;&#26029;)</text><rect fill="#EDF3FA" height="64.3154" rx="6" ry="6" style="stroke:#7A96BC;stroke-width:1.6;" width="135" x="616" y="932.105"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="56" x="655.5" y="960.8604">&#36710;&#20869; ECU</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="105" x="631" y="978.0181">(CAN / ETH &#35786;&#26029;)</text><polygon fill="#5A6B84" points="392.5,200.748,402.5,204.748,392.5,208.748,396.5,204.748" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="54.5" x2="398.5" y1="204.748" y2="204.748"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="69.5" y="183.6885">1</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="92" x="96.5" y="175.7695">UDP 13400 &#24191;&#25773;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="283" x="96.5" y="191.6074">&#36710;&#36742;&#35782;&#21035;&#35831;&#27714; (0x0001 / 0x0002 EID / 0x0003 VIN)</text><polygon fill="#5A6B84" points="65.5,262.4238,55.5,266.4238,65.5,270.4238,61.5,266.4238" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;stroke-dasharray:2.0,2.0;" x1="59.5" x2="403.5" y1="266.4238" y2="266.4238"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="79.5" y="245.3643">2</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="191" x="106.5" y="237.4453">UDP &#36710;&#36742;&#20844;&#21578; / &#35782;&#21035;&#21709;&#24212; (0x0004)</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="151" x="106.5" y="253.2832">VIN / &#36923;&#36753;&#22320;&#22336; / EID / GID</text><polygon fill="#5A6B84" points="392.5,308.2617,402.5,312.2617,392.5,316.2617,396.5,312.2617" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="54.5" x2="398.5" y1="312.2617" y2="312.2617"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="69.5" y="299.1211">3</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="149" x="96.5" y="299.1211">TCP 13400 &#24314;&#36830; (&#19977;&#27425;&#25569;&#25163;)</text><polygon fill="#5A6B84" points="392.5,369.9375,402.5,373.9375,392.5,377.9375,396.5,373.9375" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="54.5" x2="398.5" y1="373.9375" y2="373.9375"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="69.5" y="352.8779">4</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="125" x="96.5" y="344.959">&#36335;&#30001;&#28608;&#27963;&#35831;&#27714; (0x0005)</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="265" x="96.5" y="360.7969">&#28304;&#36923;&#36753;&#22320;&#22336; + Activation Type (1B) [+ OEM 4B]</text><path d="M17,388.9375 L88,388.9375 L88,414.0952 L78,424.0952 L10,424.0952 L10,395.9375 A7,7 0 0 1 17,388.9375 " fill="#EDF3FA" style="stroke:#7A96BC;stroke-width:1.6;"/><rect fill="none" height="456.8521" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="751" x="10" y="388.9375"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="17" x="33" y="411.6929">alt</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="88" x="111" y="412.6929">[&#36335;&#30001;&#28608;&#27963;&#21512;&#27861;]</text><polygon fill="#5A6B84" points="65.5,476.0908,55.5,480.0908,65.5,484.0908,61.5,480.0908" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;stroke-dasharray:2.0,2.0;" x1="59.5" x2="403.5" y1="480.0908" y2="480.0908"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="79.5" y="466.9502">5</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="187" x="106.5" y="466.9502">&#36335;&#30001;&#28608;&#27963;&#21709;&#24212; (0x0006, 0x10 &#25104;&#21151;)</text><polygon fill="#5A6B84" points="392.5,537.7666,402.5,541.7666,392.5,545.7666,396.5,541.7666" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="54.5" x2="398.5" y1="541.7666" y2="541.7666"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="69.5" y="520.707">6</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="101" x="96.5" y="512.7881">&#35786;&#26029;&#25253;&#25991; (0x8001)</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="156" x="96.5" y="528.626">[SA 2B][TA 2B][UDS: 10 03]</text><polygon fill="#5A6B84" points="65.5,583.6045,55.5,587.6045,65.5,591.6045,61.5,587.6045" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;stroke-dasharray:2.0,2.0;" x1="59.5" x2="403.5" y1="587.6045" y2="587.6045"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="79.5" y="574.4639">7</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="165" x="106.5" y="574.4639">&#35786;&#26029;&#25253;&#25991;&#27491;&#30830;&#35748; (0x8002 ACK)</text><polygon fill="#5A6B84" points="671.5,629.4424,681.5,633.4424,671.5,637.4424,675.5,633.4424" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="404.5" x2="677.5" y1="633.4424" y2="633.4424"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="419.5" y="620.3018">8</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="212" x="446.5" y="620.3018">&#32463;&#20869;&#37096; CAN/ETH &#36716;&#21457; (CanTp / DoIP)</text><polygon fill="#5A6B84" points="415.5,675.2803,405.5,679.2803,415.5,683.2803,411.5,679.2803" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;stroke-dasharray:2.0,2.0;" x1="409.5" x2="682.5" y1="679.2803" y2="679.2803"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="429.5" y="666.1396">9</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="138" x="456.5" y="666.1396">&#20869;&#37096; UDS &#21709;&#24212; [50 03 ...]</text><polygon fill="#5A6B84" points="65.5,736.9561,55.5,740.9561,65.5,744.9561,61.5,740.9561" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;stroke-dasharray:2.0,2.0;" x1="59.5" x2="403.5" y1="740.9561" y2="740.9561"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="14" x="79.5" y="719.8965">10</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="93" x="113.5" y="711.9775">0x8001 &#35786;&#26029;&#21709;&#24212;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="215" x="113.5" y="727.8154">[SA=ECU 2B][TA=Tester 2B][50 03 ...]</text><line style="stroke:#7A96BC;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="10" x2="761" y1="749.9561" y2="749.9561"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="192" x="23" y="771.7114">[&#28608;&#27963;&#25298;&#32477;&#25110;&#26410;&#28608;&#27963;&#21363;&#21457; 0x8001]</text><polygon fill="#5A6B84" points="65.5,833.7896,55.5,837.7896,65.5,841.7896,61.5,837.7896" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;stroke-dasharray:2.0,2.0;" x1="59.5" x2="403.5" y1="837.7896" y2="837.7896"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="14" x="79.5" y="816.73">11</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="257" x="113.5" y="808.811">0x0006 &#25298;&#32477;&#30721; / 0x8003 &#36127;&#30830;&#35748; (NACK=0x02)</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="227" x="113.5" y="824.6489">(&#22836;&#37096;&#26684;&#24335;&#38169;&#35823;&#25165;&#36820;&#22238; 0x0000 &#36890;&#29992; NACK)</text><path d="M9,864.7896 L9,910.7896 A7,7 0 0 0 16,917.7896 L441,917.7896 A7,7 0 0 0 448,910.7896 L448,867.7896 L438,857.7896 L16,857.7896 A7,7 0 0 0 9,864.7896 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><path d="M438,857.7896 L438,864.2896 A3.5,3.5 0 0 0 441.5,867.7896 L448,867.7896 L438,857.7896 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="362" x="43.25" y="884.5449">TCP &#38271;&#36830;&#25509;&#37197; Alive Check (0x0007/0x0008) &#19982;&#19981;&#27963;&#21160;&#23450;&#26102;&#22120;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="170" x="43.25" y="901.7026">(&#36229;&#26102;&#26080;&#27969;&#37327;&#21487;&#20851;&#38381; TCP &#36830;&#25509;)</text><!--SRC=[NLDTJnf157tVNt7h4viABAYjCT44WLZJb9gujW_e0-8c4d4XifZsJTk0Y454KIFrCzM6M64rMhK2ybyQPdPvwb_etGyja6moEpltd7lksJClGc8m79yHm6QpFpzI91AEsQFn-R1LcXNc1UlSj2s4EqOAIM41F97HCL3bDDqfqVKpai2dIFValzK2oUQKzKluazm4zKvMybUqlaHlAiO77T2e5bJvW0d4fOWOdvyM5XWc6bYGGi5GD21Aq6LMLSwx8103llrGgUL8ujheJyg7ZTgMNZNoiOEZzeCa4-1rJqoA5hVB1tRmyczC0QmEyJ8C3zOXXC80J7Z6mD7Jot50VjVfPcbIH0RrCQdAIPBwgSftzEeBMBXF7CSva4j_SO9trFEqwO4FepwMGJ8hSl8cfK524XSabyPAWuriPSX3tcJhPIT5HE9XSwcYFkR8_YKvMDBawjmZevuMbRpxMMNbGQqVWgLnlqelJcZsXAwkiIsLhTQtgU_3VlHXewtPIt05fT1YG0f5HE0_HmMmE8PPyB-4zzvtq3iynGJ2KXibsKZHwsq6e6NUjlFM4LzreqKE3cXgWwIFM4Irw3GYb3wZEojQUJ_wYmhzuovm3a_vUMEPy8mF039mFLCTFLlWjFHTEIchvLEJnmakzrlMh1y2BvOhbIocelcr21W9knw8sWK65YpkWCX7qMyjLnh6gxVG9Pe8r03cMFu-JGfU5rk774E_gSeercSPn1oQympoGamI5lHT2uqGZWbWU4VNDfNA0KtjqFrpqytCjIRIOE_ig1aC1aOvNjRZsA_5KRqvUhB3XqOCOgKJdRMGqniSXnvNIJNRpE-fianNCsezJxuT6cmS9h6Wv8lWq_qJn1b6Z4W2H1PHDj_zFudDxJfc4Az_Cv41LpYqA81xLWZEcR_zjLrV-bbetAytxZFQ8EaYAHVexYtPAw8KzJQ1xtJtcFvQRgvaILR6gztSBUdi1ZNx3m00]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="600" viewBox="0 0 1100 600">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+      .msg { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 10.5px; font-weight: 600; fill: #1F3A5F; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1100" height="600" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="550" y="34" text-anchor="middle" class="title" font-size="18">DoIP 诊断接入全景：发现 → 路由激活 → 诊断会话</text>
+  <text x="550" y="54" text-anchor="middle" class="subtitle" font-size="12">ISO 13400-2：UDP 13400 广播发现与公告 · TCP 13400 路由激活准入 · 网关解包 0x8001 后按逻辑地址路由 UDS</text>
+
+  <!-- Left Zone: Sequence Diagram -->
+  <rect x="24" y="70" width="690" height="446" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="82" width="290" height="24" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="185" y="98" text-anchor="middle" class="label-blue" font-size="11.5">① 发现、激活与诊断转发时序（端口 13400）</text>
+
+  <!-- Lifelines (dashed) -->
+  <line x1="102" y1="162" x2="102" y2="508" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="5,4"/>
+  <line x1="404" y1="162" x2="404" y2="508" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="5,4"/>
+  <line x1="624" y1="162" x2="624" y2="508" stroke="#94A3B8" stroke-width="1.3" stroke-dasharray="5,4"/>
+
+  <!-- Participant Cards -->
+  <g filter="url(#card-shadow)">
+    <rect x="36" y="114" width="132" height="48" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+    <text x="102" y="135" text-anchor="middle" class="label-blue" font-size="12">诊断仪 Tester</text>
+    <text x="102" y="152" text-anchor="middle" class="muted" font-size="10">外部测试仪 SA</text>
+
+    <rect x="316" y="114" width="176" height="48" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+    <text x="404" y="135" text-anchor="middle" class="label-purple" font-size="12">网关 DoIP 实体</text>
+    <text x="404" y="152" text-anchor="middle" class="muted" font-size="10">DoIP + PduR (0x0E80)</text>
+
+    <rect x="546" y="114" width="156" height="48" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+    <text x="624" y="135" text-anchor="middle" class="label-green" font-size="12">车内目标 ECU</text>
+    <text x="624" y="152" text-anchor="middle" class="muted" font-size="10">CAN / ETH 内部诊断</text>
+  </g>
+
+  <!-- Step 1: UDP Discovery -->
+  <line x1="102" y1="186" x2="398" y2="186" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <text x="253" y="179" text-anchor="middle" class="msg" font-size="10" fill="#B3541E">① UDP 广播识别 (0x0001 / EID 0x0002 / VIN 0x0003)</text>
+
+  <!-- Step 2: UDP Announcement -->
+  <line x1="404" y1="214" x2="108" y2="214" stroke="#E07B39" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arr-orange)"/>
+  <text x="253" y="207" text-anchor="middle" class="msg" font-size="10" fill="#B3541E">② UDP 公告/响应 (0x0004: VIN, 逻辑地址, EID/GID)</text>
+
+  <!-- Step 3: TCP Connect -->
+  <line x1="102" y1="242" x2="398" y2="242" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <text x="253" y="235" text-anchor="middle" class="msg" font-size="10.5">③ TCP 13400 建连（三次握手）</text>
+
+  <!-- Step 4: Routing Activation Request -->
+  <line x1="102" y1="270" x2="398" y2="270" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <text x="253" y="263" text-anchor="middle" class="msg" font-size="10">④ 路由激活请求 (0x0005: SA + Activation Type 1B)</text>
+
+  <!-- Alt Normal Frame (fill="none") -->
+  <rect x="36" y="280" width="666" height="168" rx="8" fill="none" stroke="#5B9A4D" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <rect x="44" y="284" width="150" height="18" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.0"/>
+  <text x="119" y="297" text-anchor="middle" class="label-green" font-size="10">alt：路由激活合法</text>
+
+  <!-- Step 5: Routing Activation Response -->
+  <line x1="404" y1="320" x2="108" y2="320" stroke="#5B9A4D" stroke-width="1.7" stroke-dasharray="4,3" marker-end="url(#arr-green)"/>
+  <text x="253" y="313" text-anchor="middle" class="msg" font-size="10.5" fill="#3F6F35">⑤ 路由激活响应 (0x0006, 0x10 激活成功)</text>
+
+  <!-- Step 6: Diagnostic Request 0x8001 -->
+  <line x1="102" y1="348" x2="398" y2="348" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <text x="253" y="341" text-anchor="middle" class="msg" font-size="10">⑥ 诊断报文 (0x8001: [SA 2B][TA 2B][UDS: 10 03])</text>
+
+  <!-- Step 7: 0x8002 ACK -->
+  <line x1="404" y1="376" x2="108" y2="376" stroke="#5B9A4D" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arr-green)"/>
+  <text x="253" y="369" text-anchor="middle" class="msg" font-size="10.5" fill="#3F6F35">⑦ 诊断报文正确认 (0x8002 ACK)</text>
+
+  <!-- Step 8: Internal Forward -->
+  <line x1="404" y1="392" x2="618" y2="392" stroke="#7B5FB5" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+  <text x="514" y="385" text-anchor="middle" class="msg" font-size="10" fill="#5B3E96">⑧ 内部转发 (CanTp / DoIP)</text>
+
+  <!-- Step 9: Internal Response -->
+  <line x1="624" y1="418" x2="410" y2="418" stroke="#7B5FB5" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arr-purple)"/>
+  <text x="514" y="411" text-anchor="middle" class="msg" font-size="10" fill="#5B3E96">⑨ 内部 UDS 响应 [50 03 ...]</text>
+
+  <!-- Step 10: 0x8001 Response -->
+  <line x1="404" y1="438" x2="108" y2="438" stroke="#5B9A4D" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arr-green)"/>
+  <text x="253" y="431" text-anchor="middle" class="msg" font-size="10" fill="#3F6F35">⑩ 0x8001 诊断响应 ([SA=ECU][TA=Tester][50 03])</text>
+
+  <!-- Alt Reject Frame (fill="none") -->
+  <rect x="36" y="454" width="456" height="52" rx="8" fill="none" stroke="#D9534F" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <rect x="44" y="458" width="224" height="18" rx="6" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.0"/>
+  <text x="156" y="471" text-anchor="middle" class="label-red" font-size="10">else：激活拒绝或未激活即发 0x8001</text>
+
+  <!-- Step 11: NACK -->
+  <line x1="404" y1="496" x2="108" y2="496" stroke="#D9534F" stroke-width="1.7" stroke-dasharray="4,3" marker-end="url(#arr-red)"/>
+  <text x="253" y="489" text-anchor="middle" class="msg" font-size="10" fill="#A12F2B">⑪ 0x0006 拒绝码 / 0x8003 负确认 (NACK=0x02)</text>
+
+  <!-- Right Zone: Protocol Format & Timers (widened for generous padding) -->
+  <rect x="728" y="70" width="348" height="446" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="744" y="82" width="244" height="24" rx="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.2"/>
+  <text x="866" y="98" text-anchor="middle" class="label-purple" font-size="11.5">② DoIP 报文结构与会话管理</text>
+
+  <!-- Card 1: 8B Header -->
+  <g filter="url(#card-shadow)">
+    <rect x="744" y="116" width="316" height="122" rx="10" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.4"/>
+  </g>
+  <rect x="744" y="116" width="316" height="28" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+  <text x="902" y="135" text-anchor="middle" class="label-blue" font-size="12">8 字节通用头部 + 诊断载荷</text>
+  <text x="758" y="162" class="body" font-size="10.5">• Proto Ver (1B)：0x02/0x03（发现可 0xFF）</text>
+  <text x="758" y="181" class="body" font-size="10.5">• Inverse Ver (1B)：协议版本按位取反校验</text>
+  <text x="758" y="200" class="body" font-size="10.5">• Payload Type (2B) + Length (4B 大端)</text>
+  <text x="758" y="219" class="body" font-size="10.5">• 0x8001 负载：[SA 2B][TA 2B][裸 UDS]</text>
+
+  <!-- Card 2: Control vs Data -->
+  <g filter="url(#card-shadow)">
+    <rect x="744" y="250" width="316" height="122" rx="10" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.4"/>
+  </g>
+  <rect x="744" y="250" width="316" height="28" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+  <text x="902" y="269" text-anchor="middle" class="label-orange" font-size="12">Control (0x0xxx) vs Data (0x8xxx)</text>
+  <text x="758" y="296" class="body" font-size="10.5">• 0x0001~0x0004：UDP 车辆识别与公告</text>
+  <text x="758" y="315" class="body" font-size="10.5">• 0x0005~0x0008：TCP 激活与 Alive Check</text>
+  <text x="758" y="334" class="body" font-size="10.5">• 0x8001~0x8003：诊断报文与正/负确认</text>
+  <text x="758" y="353" class="muted" font-size="10">AUTOSAR 栈：Dcm ↔ PduR ↔ DoIP ↔ SoAd</text>
+
+  <!-- Card 3: Timers & Flash -->
+  <g filter="url(#card-shadow)">
+    <rect x="744" y="384" width="316" height="120" rx="10" fill="#FFFFFF" stroke="#BF9000" stroke-width="1.4"/>
+  </g>
+  <rect x="744" y="384" width="316" height="28" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+  <text x="902" y="403" text-anchor="middle" class="label-yellow" font-size="12">TCP 保活与长刷写防断链</text>
+  <text x="758" y="430" class="body" font-size="10.5">• Alive Check (0x0007/0x0008) 检活连接</text>
+  <text x="758" y="449" class="body" font-size="10.5">• Initial / General Inactivity Timer 断链</text>
+  <text x="758" y="468" class="body" font-size="10.5">• 34/36/37 长静默须发 Alive 或调大超时</text>
+  <text x="758" y="487" class="muted" font-size="10">吞吐达 MB/s 级，比 CanTp 提速一个数量级</text>
+
+  <!-- Bottom Engineering Takeaway Bar -->
+  <rect x="24" y="530" width="1052" height="54" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.2"/>
+  <text x="550" y="552" text-anchor="middle" class="label-red" font-size="11.5">准入红线：未先完成 0x0005 路由激活直接发 0x8001，网关回 0x8003（NACK 0x02 无效源地址）并可关闭 TCP</text>
+  <text x="550" y="571" text-anchor="middle" class="body" font-size="11">仅协议版本/反码/长度或未知 Payload Type 等头部校验失败时才返回 0x0000 通用头部 NACK · 联调缺段先对照基线抓包</text>
+</svg>

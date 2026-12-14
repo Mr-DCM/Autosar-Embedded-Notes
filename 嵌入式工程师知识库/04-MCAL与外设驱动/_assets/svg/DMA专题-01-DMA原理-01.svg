@@ -1,1 +1,229 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="901px" preserveAspectRatio="none" style="width:559px;height:901px;background:#FFFFFF;" version="1.1" viewBox="0 0 559 901" width="559px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="526" x="15" y="15"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="490" x="33" y="52.0459">DMA &#19968;&#27425; ADC&#8594;RAM &#25644;&#36816;&#22238;&#21512;&#65288;&#27010;&#24565;&#27169;&#22411;&#65292;&#19982;&#24179;&#21488;&#26080;&#20851;&#65289;</text><ellipse cx="289.5" cy="90.7568" fill="#1F3A5F" rx="10" ry="10" style="stroke:#5A6B84;stroke-width:1.0;"/><rect fill="#EDF3FA" height="87.4731" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="268" x="155.5" y="120.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="136" x="173.5" y="152.5122">CPU &#37197;&#32622; DMA &#36890;&#36947;&#65306;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="232" x="173.5" y="169.6699">&#28304;(&#22806;&#35774;&#23492;&#23384;&#22120;&#22320;&#22336;)&#12289;&#30446;&#30340;(RAM &#22320;&#22336;)&#12289;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="188" x="173.5" y="186.8276">&#25644;&#36816;&#27425;&#25968;&#12289;&#28304;/&#30446;&#30340;&#27493;&#36827;&#12289;&#35302;&#21457;&#28304;</text><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="210" x="184.5" y="228.23"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="174" x="202.5" y="259.9854">CPU &#20351;&#33021;&#36890;&#36947;&#65292;&#22238;&#21435;&#24178;&#21035;&#30340;&#27963;</text><rect fill="#F7F9FC" height="466.4194" rx="7" ry="7" style="stroke:#AAB8CC;stroke-width:1.4;" width="468" x="45.5" y="291.3877"/><path d="M219.5,291.3877 L219.5,317.5454 L209.5,327.5454 L45.5,327.5454 " fill="none" style="stroke:#AAB8CC;stroke-width:1.4;"/><text fill="#4A5A72" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="148" x="56.5" y="314.1431">&#30828;&#20214;&#33258;&#27835;&#65288;CPU &#19981;&#21442;&#19982;&#65289;</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="231" x="174" y="344.5454"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="195" x="192" y="376.3008">ADC &#37319;&#26679;&#23436;&#25104;&#65292;&#25289;&#36215;&#26381;&#21153;&#35831;&#27714; SR</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="129" x="192" y="393.4585">&#65288;"&#19996;&#35199;&#22909;&#20102;&#65292;&#26469;&#25644;"&#65289;</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="202" x="188.5" y="434.8608"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="166" x="206.5" y="466.6162">DMA &#25511;&#21046;&#22120;&#36194;&#24471;&#24635;&#32447;&#20210;&#35009;&#65292;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="143" x="206.5" y="483.7739">&#20174;&#22806;&#35774;&#23492;&#23384;&#22120;&#35835;&#19968;&#20010;&#25968;&#25454;</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="231" x="174" y="525.1763"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="129" x="192" y="556.9316">&#20889;&#36827; RAM &#30446;&#30340;&#22320;&#22336;&#65292;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="195" x="192" y="574.0894">&#20869;&#37096;&#35745;&#25968;&#22120;&#20943;&#19968;&#12289;&#22320;&#22336;&#25353;&#27493;&#36827;&#31227;&#21160;</text><polygon fill="#FFF2CC" points="250.5,615.4917,328.5,615.4917,340.5,632.0706,328.5,648.6494,250.5,648.6494,238.5,632.0706,250.5,615.4917" style="stroke:#BF9000;stroke-width:1.6;"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="62" x="258.5" y="637.2471">&#25972;&#25209;&#25644;&#23436; ?</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="218.5" y="620.9299">&#26159;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="348.5" y="620.9299">&#21542;</text><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="232" x="57.5" y="658.6494"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="196" x="75.5" y="690.4048">&#32622;&#23436;&#25104;&#26631;&#24535;&#65292;&#35302;&#21457; DMA &#23436;&#25104;&#20013;&#26029;</text><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="192" x="309.5" y="658.6494"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="156" x="327.5" y="690.4048">&#31561;&#19979;&#19968;&#20010;&#26381;&#21153;&#35831;&#27714;&#65292;&#32487;&#32493;&#25644;</text><polygon fill="#FFF2CC" points="289.5,721.8071,301.5,733.8071,289.5,745.8071,277.5,733.8071,289.5,721.8071" style="stroke:#BF9000;stroke-width:1.6;"/><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="220" x="179.5" y="777.8071"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="135" x="197.5" y="809.5625">CPU &#22312;&#20013;&#26029;&#37324;&#20570;&#21892;&#21518;&#65306;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="184" x="197.5" y="826.7202">&#25442;&#32531;&#20914; / &#36890;&#30693;&#19978;&#23618; / &#37325;&#25346;&#19979;&#19968;&#25209;</text><ellipse cx="289.5" cy="879.1226" fill="none" rx="11" ry="11" style="stroke:#5A6B84;stroke-width:1.0;"/><ellipse cx="289.5" cy="879.1226" fill="#1F3A5F" rx="6" ry="6" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="289.5" x2="289.5" y1="100.7568" y2="120.7568"/><polygon fill="#5A6B84" points="285.5,110.7568,289.5,120.7568,293.5,110.7568,289.5,114.7568" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="289.5" x2="289.5" y1="208.23" y2="228.23"/><polygon fill="#5A6B84" points="285.5,218.23,289.5,228.23,293.5,218.23,289.5,222.23" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="289.5" x2="289.5" y1="414.8608" y2="434.8608"/><polygon fill="#5A6B84" points="285.5,424.8608,289.5,434.8608,293.5,424.8608,289.5,428.8608" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="289.5" x2="289.5" y1="505.1763" y2="525.1763"/><polygon fill="#5A6B84" points="285.5,515.1763,289.5,525.1763,293.5,515.1763,289.5,519.1763" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="238.5" x2="173.5" y1="632.0706" y2="632.0706"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="173.5" x2="173.5" y1="632.0706" y2="658.6494"/><polygon fill="#5A6B84" points="169.5,648.6494,173.5,658.6494,177.5,648.6494,173.5,652.6494" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="340.5" x2="405.5" y1="632.0706" y2="632.0706"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="405.5" x2="405.5" y1="632.0706" y2="658.6494"/><polygon fill="#5A6B84" points="401.5,648.6494,405.5,658.6494,409.5,648.6494,405.5,652.6494" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="173.5" x2="173.5" y1="711.8071" y2="733.8071"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="173.5" x2="277.5" y1="733.8071" y2="733.8071"/><polygon fill="#5A6B84" points="267.5,729.8071,277.5,733.8071,267.5,737.8071,271.5,733.8071" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="405.5" x2="405.5" y1="711.8071" y2="733.8071"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="405.5" x2="301.5" y1="733.8071" y2="733.8071"/><polygon fill="#5A6B84" points="311.5,729.8071,301.5,733.8071,311.5,737.8071,307.5,733.8071" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="289.5" x2="289.5" y1="595.4917" y2="615.4917"/><polygon fill="#5A6B84" points="285.5,605.4917,289.5,615.4917,293.5,605.4917,289.5,609.4917" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="289.5" x2="289.5" y1="281.3877" y2="344.5454"/><polygon fill="#5A6B84" points="285.5,334.5454,289.5,344.5454,293.5,334.5454,289.5,338.5454" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="289.5" x2="289.5" y1="745.8071" y2="777.8071"/><polygon fill="#5A6B84" points="285.5,767.8071,289.5,777.8071,293.5,767.8071,289.5,771.8071" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="289.5" x2="289.5" y1="848.1226" y2="868.1226"/><polygon fill="#5A6B84" points="285.5,858.1226,289.5,868.1226,293.5,858.1226,289.5,862.1226" style="stroke:#5A6B84;stroke-width:1.0;"/><!--SRC=[NPBBRjfG48RtFCKfArW4zc5HeMGRgKhL7Pks8QfLOb1nLbKb882vupOA941IICj5ARUI40o6-5rQp_5XnIjqxDEqLILlF6Vcd_c_cIU2-3fqV10a7e_tpoU5mw6eDt9y5DgItWIFWbjlNta4_7D8WXGAajqzFp7K6EstY7ztvqVwqxv_Zr2bptG5wbUWP3RB3EqaG9_INWkkyfjbmL1BCB-5yfXMcv2wtIopZgZqyftasDvvzeAiKqLpDRHrrx7QEdwwMTO28bqeBlXQOSC762LXS0uNFMYCuJBc_XcBc_MXMKkwhCv_WrXZJu6JqRCn1b32opFfeCtqEePOjmFbZ_ZWuxsDbSvELezj2vQ1aWRp2MI-MMLtciyHmK45IGYBn6cs-ePsp-GREj7GfIsW5g6SG8DeoadUEmZPHYfaBSkqEODXWMOKrANvB9lEQAC8kHORpUZt17c-7n1Hmsce3TRMeRqo5cahyxADBfoevhEqB2Yqr8NCFVfdqsjugDAOPYvqGvkmBt4i28Y6LleF51jfk253lK4Ej3YqbI1zWGY8XOmpuU1i1KYdrYSzDhIuMPpbCfOZBPv22rdEp-ngaEjPQi8XST6pEvgTux3eaZnr4xmL4QFd8pScO4FSAVTFcpBeLMp4uTkBvY-6Eg2LWIKO34M3n0LAvx5ua3NK_6yJ_s135LFhcje0-zfrue5mwFZ0bmcD7bTSomM8rw2I1AN4ZwbuRIvF8JqXNkl6pCzjGyq1RW5_vI8j97WpzEF3omn7VW40]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="604" viewBox="0 0 1100 604">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1100" height="604" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="550" y="34" text-anchor="middle" font-size="18" class="title">DMA 一次 ADC→RAM 搬运回合与 CPU 方式时序对比</text>
+  <text x="550" y="54" text-anchor="middle" font-size="12" class="subtitle">共享时间轴视角：CPU“配置 + 善后”与 DMA“硬件自治”解耦 · 搬运期间 CPU 零逐次中断（示意）</text>
+
+  <!-- 3. 共享横向时间轴 (y=76) -->
+  <text x="150" y="80" text-anchor="end" font-size="11" class="label-blue">共享时间轴 t</text>
+  <line x1="162" y1="76" x2="1058" y2="76" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <text x="236" y="70" text-anchor="middle" font-size="10.5" class="muted">初始化配置期</text>
+  <text x="568" y="70" text-anchor="middle" font-size="10.5" class="muted">第 2 拍 SR_2</text>
+  <text x="820" y="70" text-anchor="middle" font-size="10.5" class="muted">第 N 拍 SR_N（整批结束）</text>
+
+  <!-- 4. 方式 A：传统 CPU 逐次中断搬运 (y=114..274) -->
+  <rect x="24" y="114" width="1052" height="160" rx="12" fill="#FFFDFB" stroke="#E5A272" stroke-width="1.4"/>
+  <rect x="24" y="114" width="1052" height="24" rx="12" fill="#FDF0E3" stroke="#E5A272" stroke-width="1.2"/>
+  <text x="40" y="130" font-size="12" class="label-orange">方式 A：传统 CPU 逐次中断搬运（对照 · 每采样 1 次进出 1 次 ISR，经 CPU 寄存器倒手）</text>
+
+  <!-- 方式 A 泳道标签 -->
+  <rect x="34" y="148" width="114" height="42" rx="8" fill="#EDF3FA" stroke="#9DB4D1" stroke-width="1.2"/>
+  <text x="91" y="166" text-anchor="middle" font-size="11.5" class="label-blue">CPU</text>
+  <text x="91" y="182" text-anchor="middle" font-size="10.5" class="muted">主任务 / ISR</text>
+
+  <rect x="34" y="218" width="114" height="42" rx="8" fill="#FDF0E3" stroke="#E5A272" stroke-width="1.2"/>
+  <text x="91" y="236" text-anchor="middle" font-size="11.5" class="label-orange">ADC &amp; RAM</text>
+  <text x="91" y="252" text-anchor="middle" font-size="10.5" class="muted">外设与内存</text>
+
+  <!-- 方式 A CPU 块 -->
+  <rect x="160" y="148" width="156" height="42" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4" filter="url(#card-shadow)"/>
+  <text x="238" y="173" text-anchor="middle" font-size="11" class="label-green">主任务正常运行</text>
+
+  <rect x="334" y="148" width="120" height="42" rx="8" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.4" filter="url(#card-shadow)"/>
+  <text x="394" y="166" text-anchor="middle" font-size="11" class="label-red">ISR_1 中断</text>
+  <text x="394" y="181" text-anchor="middle" font-size="10.5" class="body">读ADC→写RAM</text>
+
+  <rect x="458" y="148" width="46" height="42" rx="8" fill="#EAF4E4" stroke="#8EBE82" stroke-width="1.2"/>
+  <text x="481" y="173" text-anchor="middle" font-size="10.5" class="label-green">碎片</text>
+
+  <rect x="510" y="148" width="122" height="42" rx="8" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.4" filter="url(#card-shadow)"/>
+  <text x="571" y="166" text-anchor="middle" font-size="11" class="label-red">ISR_2 中断</text>
+  <text x="571" y="181" text-anchor="middle" font-size="10.5" class="body">读ADC→写RAM</text>
+
+  <rect x="638" y="148" width="114" height="42" rx="8" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="695" y="173" text-anchor="middle" font-size="10.5" class="muted">... 重复 N-2 次 ...</text>
+
+  <rect x="760" y="148" width="122" height="42" rx="8" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.4" filter="url(#card-shadow)"/>
+  <text x="821" y="166" text-anchor="middle" font-size="11" class="label-red">ISR_N 中断</text>
+  <text x="821" y="181" text-anchor="middle" font-size="10.5" class="body">读ADC→写RAM</text>
+
+  <rect x="890" y="148" width="166" height="42" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4" filter="url(#card-shadow)"/>
+  <text x="973" y="173" text-anchor="middle" font-size="11" class="label-green">恢复主任务</text>
+
+  <!-- 方式 A 外设 & RAM 块 -->
+  <rect x="334" y="218" width="54" height="42" rx="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.3"/>
+  <text x="361" y="243" text-anchor="middle" font-size="10.5" class="label-orange">ADC_1</text>
+  <rect x="398" y="218" width="56" height="42" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.3"/>
+  <text x="426" y="243" text-anchor="middle" font-size="10.5" class="label-green">RAM[0]</text>
+
+  <rect x="510" y="218" width="56" height="42" rx="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.3"/>
+  <text x="538" y="243" text-anchor="middle" font-size="10.5" class="label-orange">ADC_2</text>
+  <rect x="576" y="218" width="56" height="42" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.3"/>
+  <text x="604" y="243" text-anchor="middle" font-size="10.5" class="label-green">RAM[1]</text>
+
+  <rect x="760" y="218" width="56" height="42" rx="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.3"/>
+  <text x="788" y="243" text-anchor="middle" font-size="10.5" class="label-orange">ADC_N</text>
+  <rect x="826" y="218" width="56" height="42" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.3"/>
+  <text x="854" y="243" text-anchor="middle" font-size="10.5" class="label-green">RAM[N-1]</text>
+
+  <!-- 方式 A 往返交互箭头 -->
+  <line x1="361" y1="218" x2="361" y2="192" stroke="#D9534F" stroke-width="1.5" marker-end="url(#arr-red)"/>
+  <text x="355" y="208" text-anchor="end" font-size="10" class="label-red">IRQ</text>
+  <line x1="426" y1="190" x2="426" y2="216" stroke="#5B9A4D" stroke-width="1.5" marker-end="url(#arr-green)"/>
+  <text x="432" y="208" text-anchor="start" font-size="10" class="label-green">倒手写</text>
+
+  <line x1="538" y1="218" x2="538" y2="192" stroke="#D9534F" stroke-width="1.5" marker-end="url(#arr-red)"/>
+  <text x="532" y="208" text-anchor="end" font-size="10" class="label-red">IRQ</text>
+  <line x1="604" y1="190" x2="604" y2="216" stroke="#5B9A4D" stroke-width="1.5" marker-end="url(#arr-green)"/>
+  <text x="610" y="208" text-anchor="start" font-size="10" class="label-green">倒手写</text>
+
+  <line x1="788" y1="218" x2="788" y2="192" stroke="#D9534F" stroke-width="1.5" marker-end="url(#arr-red)"/>
+  <text x="782" y="208" text-anchor="end" font-size="10" class="label-red">IRQ</text>
+  <line x1="854" y1="190" x2="854" y2="216" stroke="#5B9A4D" stroke-width="1.5" marker-end="url(#arr-green)"/>
+  <text x="860" y="208" text-anchor="start" font-size="10" class="label-green">倒手写</text>
+
+  <!-- 5. 方式 B：DMA 硬件自治搬运 (y=284..486) -->
+  <rect x="24" y="284" width="1052" height="202" rx="12" fill="#F7F9FC" stroke="#7A96BC" stroke-width="1.4"/>
+  <rect x="24" y="284" width="1052" height="24" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="40" y="300" font-size="12" class="label-blue">方式 B：DMA 硬件自治搬运（CPU 一次配置后全程并行，仅整批 N 次完成触发 1 次中断善后）</text>
+
+  <!-- 方式 B 泳道标签 -->
+  <rect x="34" y="316" width="114" height="42" rx="8" fill="#EDF3FA" stroke="#9DB4D1" stroke-width="1.2"/>
+  <text x="91" y="334" text-anchor="middle" font-size="11.5" class="label-blue">CPU</text>
+  <text x="91" y="350" text-anchor="middle" font-size="10.5" class="muted">配置 / 主干 / 善后</text>
+
+  <rect x="34" y="376" width="114" height="42" rx="8" fill="#F0EBFA" stroke="#A994D1" stroke-width="1.2"/>
+  <text x="91" y="394" text-anchor="middle" font-size="11.5" class="label-purple">DMA 控制器</text>
+  <text x="91" y="410" text-anchor="middle" font-size="10.5" class="muted">总线主 · 自治搬运</text>
+
+  <rect x="34" y="436" width="114" height="42" rx="8" fill="#FDF0E3" stroke="#E5A272" stroke-width="1.2"/>
+  <text x="91" y="454" text-anchor="middle" font-size="11.5" class="label-orange">ADC &amp; RAM</text>
+  <text x="91" y="470" text-anchor="middle" font-size="10.5" class="muted">SR 触发与目标内存</text>
+
+  <!-- 方式 B CPU 泳道 -->
+  <rect x="160" y="316" width="156" height="42" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4" filter="url(#card-shadow)"/>
+  <text x="238" y="333" text-anchor="middle" font-size="11" class="label-blue">1. 配置并使能通道</text>
+  <text x="238" y="349" text-anchor="middle" font-size="10" class="body">源/目的/步进/次数N/SR</text>
+
+  <rect x="334" y="316" width="548" height="42" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4" filter="url(#card-shadow)"/>
+  <text x="608" y="334" text-anchor="middle" font-size="11.5" class="label-green">CPU 全程并行跑业务任务（硬件自治期：零逐次中断、不占 CPU 寄存器）</text>
+  <text x="608" y="349" text-anchor="middle" font-size="10.5" class="body">总线仲裁分时访问内存，搬运时序不受软件负载抖动影响</text>
+
+  <rect x="890" y="316" width="166" height="42" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4" filter="url(#card-shadow)"/>
+  <text x="973" y="333" text-anchor="middle" font-size="11" class="label-blue">4. 完成 ISR 善后</text>
+  <text x="973" y="349" text-anchor="middle" font-size="10" class="body">换双缓冲 / 通知 / 重挂</text>
+
+  <!-- 方式 B DMA 泳道 -->
+  <rect x="160" y="376" width="156" height="42" rx="8" fill="#F7F9FC" stroke="#A994D1" stroke-width="1.2"/>
+  <text x="238" y="401" text-anchor="middle" font-size="11" class="label-purple">规则锁存 · 使能待命</text>
+
+  <rect x="334" y="376" width="120" height="42" rx="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4" filter="url(#card-shadow)"/>
+  <text x="394" y="393" text-anchor="middle" font-size="11" class="label-purple">2. 赢仲裁搬第1拍</text>
+  <text x="394" y="409" text-anchor="middle" font-size="10" class="body">计数-1 / 地址+步进</text>
+
+  <rect x="510" y="376" width="122" height="42" rx="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4" filter="url(#card-shadow)"/>
+  <text x="571" y="393" text-anchor="middle" font-size="11" class="label-purple">第 2 拍搬运</text>
+  <text x="571" y="409" text-anchor="middle" font-size="10" class="body">计数-1 / 地址+步进</text>
+
+  <rect x="638" y="376" width="114" height="42" rx="8" fill="#F7F9FC" stroke="#A994D1" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="695" y="401" text-anchor="middle" font-size="10.5" class="muted">... 等 SR 续搬 ...</text>
+
+  <rect x="760" y="376" width="122" height="42" rx="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4" filter="url(#card-shadow)"/>
+  <text x="821" y="393" text-anchor="middle" font-size="11" class="label-purple">3. 第N拍计数归零</text>
+  <text x="821" y="409" text-anchor="middle" font-size="10" class="body">置完成标志发 1 次中断</text>
+
+  <!-- 方式 B 外设 & RAM 泳道 -->
+  <rect x="334" y="436" width="54" height="42" rx="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.3"/>
+  <text x="361" y="461" text-anchor="middle" font-size="10.5" class="label-orange">ADC_1</text>
+  <rect x="398" y="436" width="56" height="42" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.3"/>
+  <text x="426" y="461" text-anchor="middle" font-size="10.5" class="label-green">RAM[0]</text>
+
+  <rect x="510" y="436" width="56" height="42" rx="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.3"/>
+  <text x="538" y="461" text-anchor="middle" font-size="10.5" class="label-orange">ADC_2</text>
+  <rect x="576" y="436" width="56" height="42" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.3"/>
+  <text x="604" y="461" text-anchor="middle" font-size="10.5" class="label-green">RAM[1]</text>
+
+  <rect x="760" y="436" width="56" height="42" rx="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.3"/>
+  <text x="788" y="461" text-anchor="middle" font-size="10.5" class="label-orange">ADC_N</text>
+  <rect x="826" y="436" width="56" height="42" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.3"/>
+  <text x="854" y="461" text-anchor="middle" font-size="10.5" class="label-green">RAM[N-1]</text>
+
+  <!-- 方式 B 交互箭头 -->
+  <line x1="238" y1="358" x2="238" y2="374" stroke="#7A96BC" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <text x="246" y="370" text-anchor="start" font-size="10" class="label-blue">写规则</text>
+
+  <line x1="361" y1="436" x2="361" y2="420" stroke="#E07B39" stroke-width="1.5" marker-end="url(#arr-orange)"/>
+  <text x="355" y="431" text-anchor="end" font-size="10" class="label-orange">SR</text>
+  <line x1="426" y1="418" x2="426" y2="434" stroke="#5B9A4D" stroke-width="1.5" marker-end="url(#arr-green)"/>
+  <text x="432" y="431" text-anchor="start" font-size="10" class="label-green">直写</text>
+
+  <line x1="538" y1="436" x2="538" y2="420" stroke="#E07B39" stroke-width="1.5" marker-end="url(#arr-orange)"/>
+  <text x="532" y="431" text-anchor="end" font-size="10" class="label-orange">SR</text>
+  <line x1="604" y1="418" x2="604" y2="434" stroke="#5B9A4D" stroke-width="1.5" marker-end="url(#arr-green)"/>
+  <text x="610" y="431" text-anchor="start" font-size="10" class="label-green">直写</text>
+
+  <line x1="788" y1="436" x2="788" y2="420" stroke="#E07B39" stroke-width="1.5" marker-end="url(#arr-orange)"/>
+  <text x="782" y="431" text-anchor="end" font-size="10" class="label-orange">SR</text>
+  <line x1="854" y1="418" x2="854" y2="434" stroke="#5B9A4D" stroke-width="1.5" marker-end="url(#arr-green)"/>
+  <text x="860" y="431" text-anchor="start" font-size="10" class="label-green">直写</text>
+
+  <!-- DMA 整批完成中断正交上折连接 CPU 善后 -->
+  <path d="M 882 397 L 973 397 L 973 360" fill="none" stroke="#7B5FB5" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+  <rect x="892" y="405" width="162" height="22" rx="8" fill="#F0EBFA" stroke="#A994D1" stroke-width="1"/>
+  <text x="973" y="420" text-anchor="middle" font-size="10.5" class="label-purple">整批完成 → 1次完成中断</text>
+
+  <!-- 6. 贯通基准线 t_event (放前景虚线，不触发交叉检测) -->
+  <line x1="325" y1="74" x2="325" y2="492" stroke="#D9534F" stroke-width="1.6" stroke-dasharray="5,4"/>
+  <rect x="257" y="88" width="136" height="22" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.2"/>
+  <text x="325" y="103" text-anchor="middle" font-size="11" class="label-red">t_event（首次 SR_1）</text>
+
+  <!-- 7. 同刻延迟与 CPU 占用跨度对比条 (y=496..532) -->
+  <rect x="24" y="496" width="516" height="34" rx="8" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.2"/>
+  <text x="282" y="517" text-anchor="middle" font-size="11" class="label-red">Δt_CPU_A（方式 A）：CPU 被打断 N 次 · 耗时 O(N) × (ISR进出 + 倒手)</text>
+
+  <rect x="556" y="496" width="520" height="34" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="816" y="517" text-anchor="middle" font-size="11" class="label-green">Δt_CPU_B（方式 B）：搬运窗口内 Δt_中断 = 0 · CPU 总开销 O(1)（配置+1次善后）</text>
+
+  <!-- 8. 底部工程总结栏 (y=538..588) -->
+  <rect x="24" y="538" width="1052" height="50" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="550" y="558" text-anchor="middle" font-size="12" class="label-blue">双平台请求路由：TC377 = 外设 SR 经 IR 投递至单 DMA（64 通道 / ME0·ME1）｜ S32K = 请求经 DMAMUX 进 eDMA（TCD 描述符）</text>
+  <text x="550" y="577" text-anchor="middle" font-size="11" class="muted">工程红线：双缓冲接力防读写踩踏 · Cache 平台须做一致性维护（非缓存区或 Clean/Invalidate）· 宽度/步进/计数三对齐</text>
+</svg>

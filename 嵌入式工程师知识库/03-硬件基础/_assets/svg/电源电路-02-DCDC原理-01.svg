@@ -46,15 +46,19 @@
   <text x="85" y="183" text-anchor="middle" class="small-muted" style="font-size:9.5px;">12 V</text>
 
   <!-- Top Power Rail from Vin -> Cin tap -> S1 -> SW -> L -> Vout -->
-  <line x1="120" y1="171" x2="188" y2="171" stroke="#E07B39" stroke-width="2.4"/>
-  <circle cx="146" cy="171" r="3.6" fill="#E07B39"/>
+  <line x1="120" y1="171" x2="176" y2="171" stroke="#E07B39" stroke-width="2.4"/>
+  <circle cx="136" cy="171" r="3.6" fill="#E07B39"/>
 
-  <!-- Input Cap Cin (x=146) -->
-  <line x1="146" y1="171" x2="146" y2="238" stroke="#7B5FB5" stroke-width="1.8"/>
-  <line x1="134" y1="238" x2="158" y2="238" stroke="#7B5FB5" stroke-width="2.2"/>
-  <line x1="134" y1="246" x2="158" y2="246" stroke="#7B5FB5" stroke-width="2.2"/>
-  <line x1="146" y1="246" x2="146" y2="334" stroke="#7B5FB5" stroke-width="1.8"/>
-  <text x="112" y="246" text-anchor="middle" class="label-purple" style="font-size:10px;">C_in</text>
+  <!-- Input Cap Cin (x=136) with dedicated PGND symbol -->
+  <line x1="136" y1="171" x2="136" y2="238" stroke="#7B5FB5" stroke-width="1.8"/>
+  <line x1="124" y1="238" x2="148" y2="238" stroke="#7B5FB5" stroke-width="2.2"/>
+  <line x1="124" y1="246" x2="148" y2="246" stroke="#7B5FB5" stroke-width="2.2"/>
+  <line x1="136" y1="246" x2="136" y2="312" stroke="#7B5FB5" stroke-width="1.8"/>
+  <line x1="124" y1="312" x2="148" y2="312" stroke="#5A6B84" stroke-width="2.0"/>
+  <line x1="128" y1="317" x2="144" y2="317" stroke="#5A6B84" stroke-width="1.6"/>
+  <line x1="132" y1="322" x2="140" y2="322" stroke="#5A6B84" stroke-width="1.3"/>
+  <text x="136" y="336" text-anchor="middle" class="small-muted" style="font-size:10px;">PGND</text>
+  <text x="102" y="246" text-anchor="middle" class="label-purple" style="font-size:10px;">C_in</text>
 
   <!-- High-Side Switch S1 (HS-MOS) -->
   <rect x="176" y="148" width="96" height="46" rx="8" ry="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.8"/>
@@ -82,13 +86,17 @@
   <text x="573" y="169" text-anchor="middle" class="label-green">V_out</text>
   <text x="573" y="183" text-anchor="middle" class="small-muted" style="font-size:9.5px;">5 V</text>
 
-  <!-- Freewheeling Branch from SW (x=316) down to GND rail (y=334) -->
+  <!-- Freewheeling Branch from SW (x=316) down to PGND symbol -->
   <line x1="316" y1="171" x2="316" y2="218" stroke="#5B9A4D" stroke-width="2.4"/>
   <!-- Synchronous S2 Box -->
   <rect x="266" y="218" width="100" height="50" rx="8" ry="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.8"/>
   <text x="316" y="239" text-anchor="middle" class="label-green">② S2 (LS-MOS)</text>
   <text x="316" y="256" text-anchor="middle" class="small-muted" style="font-size:9.5px;">同步续流 (低损耗)</text>
-  <line x1="316" y1="268" x2="316" y2="334" stroke="#5B9A4D" stroke-width="2.4"/>
+  <line x1="316" y1="268" x2="316" y2="312" stroke="#5B9A4D" stroke-width="2.4"/>
+  <line x1="304" y1="312" x2="328" y2="312" stroke="#5A6B84" stroke-width="2.0"/>
+  <line x1="308" y1="317" x2="324" y2="317" stroke="#5A6B84" stroke-width="1.6"/>
+  <line x1="312" y1="322" x2="320" y2="322" stroke="#5A6B84" stroke-width="1.3"/>
+  <text x="316" y="336" text-anchor="middle" class="small-muted" style="font-size:10px;">PGND</text>
 
   <!-- Asynchronous Schottky Diode Comparison Badge (next to S2, x=376..458) -->
   <rect x="376" y="216" width="84" height="62" rx="8" ry="8" fill="#FFFDF5" stroke="#BF9000" stroke-width="1.2" stroke-dasharray="4,2"/>
@@ -102,7 +110,11 @@
   <line x1="478" y1="171" x2="478" y2="238" stroke="#7B5FB5" stroke-width="2.0"/>
   <line x1="464" y1="238" x2="492" y2="238" stroke="#7B5FB5" stroke-width="2.4"/>
   <line x1="464" y1="246" x2="492" y2="246" stroke="#7B5FB5" stroke-width="2.4"/>
-  <line x1="478" y1="246" x2="478" y2="334" stroke="#7B5FB5" stroke-width="2.0"/>
+  <line x1="478" y1="246" x2="478" y2="312" stroke="#7B5FB5" stroke-width="2.0"/>
+  <line x1="466" y1="312" x2="490" y2="312" stroke="#5A6B84" stroke-width="2.0"/>
+  <line x1="470" y1="317" x2="486" y2="317" stroke="#5A6B84" stroke-width="1.6"/>
+  <line x1="474" y1="322" x2="482" y2="322" stroke="#5A6B84" stroke-width="1.3"/>
+  <text x="478" y="336" text-anchor="middle" class="small-muted" style="font-size:10px;">GND</text>
   <text x="418" y="296" text-anchor="middle" font-size="10" class="label-purple">③ C_out (低ESR)</text>
   <text x="418" y="310" text-anchor="middle" font-size="9" class="small-muted">平滑输出电压纹波</text>
 
@@ -111,18 +123,11 @@
   <rect x="520" y="224" width="42" height="62" rx="6" ry="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
   <text x="541" y="252" text-anchor="middle" class="label-blue" style="font-size:10.5px;">负载</text>
   <text x="541" y="268" text-anchor="middle" class="small-muted" style="font-size:9.5px;">R_L</text>
-  <line x1="540" y1="286" x2="540" y2="334" stroke="#5A6B84" stroke-width="2.0"/>
-
-  <!-- Common Ground Bus y=334 -->
-  <line x1="120" y1="334" x2="564" y2="334" stroke="#5A6B84" stroke-width="2.4"/>
-  <circle cx="146" cy="334" r="3.4" fill="#5A6B84"/>
-  <circle cx="316" cy="334" r="3.4" fill="#5A6B84"/>
-  <circle cx="478" cy="334" r="3.4" fill="#5A6B84"/>
-  <circle cx="540" cy="334" r="3.4" fill="#5A6B84"/>
-  <line x1="316" y1="334" x2="316" y2="346" stroke="#5A6B84" stroke-width="2.0"/>
-  <line x1="302" y1="346" x2="330" y2="346" stroke="#5A6B84" stroke-width="2.0"/>
-  <line x1="307" y1="351" x2="325" y2="351" stroke="#5A6B84" stroke-width="1.5"/>
-  <text x="348" y="352" text-anchor="start" class="small-muted" style="font-size:10px;">PGND</text>
+  <line x1="540" y1="286" x2="540" y2="312" stroke="#5A6B84" stroke-width="2.0"/>
+  <line x1="528" y1="312" x2="552" y2="312" stroke="#5A6B84" stroke-width="2.0"/>
+  <line x1="532" y1="317" x2="548" y2="317" stroke="#5A6B84" stroke-width="1.6"/>
+  <line x1="536" y1="322" x2="544" y2="322" stroke="#5A6B84" stroke-width="1.3"/>
+  <text x="540" y="336" text-anchor="middle" class="small-muted" style="font-size:10px;">GND</text>
 
   <!-- PWM Controller & Feedback Loop Box -->
   <rect x="148" y="374" width="268" height="66" rx="10" ry="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>

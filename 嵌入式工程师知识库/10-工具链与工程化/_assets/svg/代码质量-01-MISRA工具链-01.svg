@@ -1,1 +1,123 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="665px" preserveAspectRatio="none" style="width:554px;height:665px;background:#FFFFFF;" version="1.1" viewBox="0 0 554 665" width="554px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="536" x="5" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="500" x="23" y="42.0459">MISRA &#19977;&#36947;&#23433;&#26816;&#65306;&#32534;&#35793;&#22120;&#39034;&#25163;&#25318;&#12289;&#20998;&#26512;&#22120;&#19987;&#19994;&#25318;&#12289;&#27969;&#31243;&#31649;&#20363;&#22806;</text><!--entity SRC--><g id="elem_SRC"><path d="M264,83.7568 L264,122.9146 A7,7 0 0 0 271,129.9146 L358,129.9146 A7,7 0 0 0 365,122.9146 L365,86.7568 L355,76.7568 L271,76.7568 A7,7 0 0 0 264,83.7568 " fill="#EDF3FA" style="stroke:#7A96BC;stroke-width:1.6;"/><path d="M355,76.7568 L355,79.7568 A7,7 0 0 0 362,86.7568 L365,86.7568 " fill="#EDF3FA" style="stroke:#7A96BC;stroke-width:1.6;"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="65" x="282" y="108.5122">&#25552;&#20132;&#30340;&#20195;&#30721;</text></g><!--entity G1--><g id="elem_G1"><rect fill="#EAF4E4" height="87.4731" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="240" x="194.5" y="218.9168"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="108" x="212.5" y="250.6722">&#9312; &#32534;&#35793;&#22120;&#20869;&#32622;&#26816;&#26597;</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="204" x="212.5" y="267.8299">TASKING --misra-c / GCC &#35686;&#21578;&#38598;</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="112" x="212.5" y="284.9876">(&#38646;&#25104;&#26412;&#65292;&#33021;&#21147;&#26377;&#38480;)</text></g><!--entity G2--><g id="elem_G2"><rect fill="#F0EBFA" height="87.4731" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="197" x="111" y="395.3868"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="108" x="129" y="427.1422">&#9313; &#19987;&#19994;&#38745;&#24577;&#20998;&#26512;&#22120;</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="161" x="129" y="444.2999">PC-lint/Polyspace/QAC &#31561;</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="122" x="129" y="461.4576">(&#20840;&#26465;&#30446;+&#25968;&#25454;&#27969;&#20998;&#26512;)</text></g><!--entity G3--><g id="elem_G3"><rect fill="#FDF0E3" height="87.4731" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="205" x="68" y="571.8668"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="131" x="86" y="603.6222">&#9314; &#20559;&#24046;&#31649;&#29702; Deviation</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="169" x="86" y="620.7799">&#35268;&#21017;&#35905;&#20813;&#35201;&#31435;&#39033;&#12289;&#35780;&#23457;&#12289;&#30041;&#30165;</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="99" x="86" y="637.9376">(&#26377;&#25454;&#21487;&#20381;&#30340;&#20363;&#22806;)</text></g><!--entity CI--><g id="elem_CI"><rect fill="#FCEAEA" height="70.3154" rx="7" ry="7" style="stroke:#D9534F;stroke-width:1.6;" width="145" x="348" y="580.4468"/><text fill="#A12F2B" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="43" x="366" y="612.2022">CI &#38376;&#31105;</text><text fill="#A12F2B" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="109" x="366" y="629.3599">&#26032;&#36829;&#35268; = &#26500;&#24314;&#22833;&#36133;</text></g><!--link SRC to G1--><g id="link_SRC_G1"><path d="M314.5,130.3168 C314.5,154.3168 314.5,184.4268 314.5,212.7068 " fill="none" id="SRC-to-G1" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="314.5,218.7068,318.5,209.7068,314.5,213.7068,310.5,209.7068,314.5,218.7068" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="48" x="323.5" y="179.6141">&#27599;&#27425;&#32534;&#35793;</text></g><!--link G1 to G2--><g id="link_G1_G2"><path d="M288.54,306.7868 C272.33,333.7268 254.6232,363.1456 238.4332,390.0556 " fill="none" id="G1-to-G2" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="235.34,395.1968,243.4072,389.5471,237.9176,390.9125,236.5522,385.4229,235.34,395.1968" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="72" x="280.4" y="356.0841">&#36890;&#36807;&#25165;&#36827;&#20998;&#26512;</text></g><!--link G2 to G3--><g id="link_G2_G3"><path d="M185.08,483.3168 C176.75,498.0368 169.5,510.8668 169.5,510.8668 C169.5,510.8668 169.5,543.8668 169.5,543.8668 C169.5,543.8668 169.5945,550.6874 169.8045,565.4174 " fill="none" id="G2-to-G3" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="169.89,571.4168,173.7613,562.3607,169.8187,566.4173,165.7621,562.4748,169.89,571.4168" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="84" x="178.5" y="532.5641">&#30830;&#38656;&#20363;&#22806;&#36208;&#27969;&#31243;</text></g><!--link G1 to CI--><g id="link_G1_CI"><path d="M353.57,306.8368 C366.9,321.5668 378.5,334.3868 378.5,334.3868 C378.5,334.3868 403.1804,499.0532 414.4204,574.0232 " fill="none" id="G1-to-CI" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="415.31,579.9568,417.9314,570.4632,414.5687,575.0121,410.0198,571.6494,415.31,579.9568" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link G2 to CI--><g id="link_G2_CI"><path d="M261.66,483.2568 C297.78,513.1268 340.6065,548.5328 374.2065,576.3228 " fill="none" id="G2-to-CI" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="378.83,580.1468,374.4441,571.3285,374.9771,576.9601,369.3454,577.4931,378.83,580.1468" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--SRC=[PP9TRn9158RlzrUClTAOXTZU6IGXQqA8qTJY9JUKZdNZif1bCV6EZO1iaG1feE6hTYr54jk59bQHql9VTETZh_eNFB1jOseo5pFdd3dFUT-PUxAQKB9R6Fby_jkbfr9Anf_E9XLHVuEJM7oxwPFX9EYohc3qF1BT225dOhh6Bh5DUfYxchNPhCb7TT8QkjQKccLQ7lp96QHKfFir23gJNMVIzeBqp633ChCjvx9C-atXjGmzLsYrvapxh9rtpW_PWR62uXaKtP1G8B2fP74mA6WueSVLxKNjx_e1kkMHOe5Ts304_NmKKr-5eiyYBy9859DoHekB2UH7OKb2_6H0wZjkfnXJxxkT7xHKeztZgzad_k62x7HertHRjGTBQFWHCBSrZDMxK0jvCjnUY_wZBQQkIw8Ygxf_FQMypwJZ2Un_6P8GEp41HWf3shDOntv86sDQiK6zT_EQjWgqT5PBA_zf_8A8KIK_RN2ArOheANudntKvfSPK_ZLFIYr-Qf12XGyCzgtiMh_0MJxA4zk23Mkqs5u3w20CcAGwSYvx2s-NZb-Jru2SqW1tXon5aBitP0CZfjBccCzxW4DF4DtFa_CfwP_oxqVB1b0N26Xu2suBYvSInU32lCU8ZghqsF8UI838Ch4A2JVNvlEFrApmUSSpGO3uChq6QMRPRZVdpSZFnju_kMaWHMvgfSXV]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="520" viewBox="0 0 1100 520">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+  </defs>
+
+  <!-- 白底画布 -->
+  <rect x="0" y="0" width="1100" height="520" fill="#FFFFFF"/>
+
+  <!-- 标题区 -->
+  <text x="550" y="34" font-size="18" text-anchor="middle" class="title">MISRA 三道安检：编译器顺手拦、分析器专业拦、流程管例外</text>
+  <text x="550" y="54" font-size="12" text-anchor="middle" class="subtitle">零成本编译拦截 + 数据流静态分析 + 可审计偏差流程 → 共同支撑 CI 门禁防线</text>
+
+  <!-- 主视觉容器 -->
+  <rect x="24" y="72" width="1052" height="368" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 左侧输入：提交的代码 -->
+  <rect x="44" y="108" width="176" height="148" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="45" y="109" width="174" height="32" rx="9" fill="#DCE7F5"/>
+  <text x="132" y="130" font-size="12.5" text-anchor="middle" class="label-blue">提交的代码 (MR)</text>
+  <text x="58" y="160" font-size="11" class="body">• 手写源码 (App/CDD)</text>
+  <text x="58" y="178" font-size="10.5" class="muted">  按全量规则集严查</text>
+  <text x="58" y="202" font-size="11" class="body">• BSW 生成代码</text>
+  <text x="58" y="220" font-size="10.5" class="muted">  隔离目录 + 厂商规则集</text>
+  <text x="58" y="242" font-size="10.5" class="muted">两者报告分开归档评审</text>
+
+  <!-- 防线 ①：编译器内置检查 -->
+  <rect x="282" y="108" width="224" height="148" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="283" y="109" width="222" height="32" rx="9" fill="#D9ECD0"/>
+  <text x="394" y="130" font-size="12.5" text-anchor="middle" class="label-green">① 编译器内置检查</text>
+  <text x="296" y="160" font-size="11" class="body">• TASKING --misra-c</text>
+  <text x="296" y="180" font-size="11" class="body">• 编译器诊断告警集</text>
+  <text x="296" y="200" font-size="11" class="body">• 优点：零额外成本，每次必跑</text>
+  <text x="296" y="220" font-size="11" class="body">• 局限：条目不全、缺跨函数流</text>
+  <text x="296" y="242" font-size="10.5" class="muted">定位：低成本日常快速安检</text>
+
+  <!-- 防线 ②：专业静态分析器 -->
+  <rect x="568" y="108" width="234" height="148" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="569" y="109" width="232" height="32" rx="9" fill="#E3D9F6"/>
+  <text x="685" y="130" font-size="12.5" text-anchor="middle" class="label-purple">② 专业静态分析器</text>
+  <text x="582" y="160" font-size="11" class="body">• PC-lint Plus / Helix QAC</text>
+  <text x="582" y="180" font-size="11" class="body">• Polyspace / Coverity 等</text>
+  <text x="582" y="200" font-size="11" class="body">• 强项：全条目 + 数据/控制流</text>
+  <text x="582" y="220" font-size="11" class="body">• 产出 ASIL 审计认证材料</text>
+  <text x="582" y="242" font-size="10.5" class="muted">定位：项目规则集权威裁决</text>
+
+  <!-- 防线 ③：偏差管理 Deviation -->
+  <rect x="864" y="108" width="194" height="148" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="865" y="109" width="192" height="32" rx="9" fill="#FADEC4"/>
+  <text x="961" y="130" font-size="12.5" text-anchor="middle" class="label-orange">③ 偏差管理 Deviation</text>
+  <text x="878" y="160" font-size="11" class="body">• 违反条目与技术理由</text>
+  <text x="878" y="180" font-size="11" class="body">• 明确风险补偿措施</text>
+  <text x="878" y="200" font-size="11" class="body">• 审批人签核与有效期</text>
+  <text x="878" y="220" font-size="11" class="body">• 注释联动偏差台账溯源</text>
+  <text x="878" y="242" font-size="10.5" class="muted">严禁随手注释压告警</text>
+
+  <!-- 下方：CI 门禁 -->
+  <rect x="282" y="324" width="520" height="96" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="283" y="325" width="518" height="30" rx="9" fill="#F8D4D3"/>
+  <text x="542" y="345" font-size="12.5" text-anchor="middle" class="label-red">CI 质量门禁：新增违规即构建失败</text>
+  <text x="300" y="376" font-size="11" class="body">• 存量基线冻结（Baseline），门禁只拦截增量新增违规，存量分批下压消减</text>
+  <text x="300" y="398" font-size="11" class="body">• 级别策略：Mandatory 必改 ｜ Required 改或走偏差 ｜ Advisory 趋势统计</text>
+
+  <!-- 正交无交叉连线 -->
+  <!-- SRC -> ① -->
+  <path d="M 220 182 L 278 182" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text x="249" y="172" font-size="10.5" text-anchor="middle" class="muted">每次编译</text>
+
+  <!-- ① -> ② -->
+  <path d="M 506 182 L 564 182" fill="none" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <text x="535" y="172" font-size="10.5" text-anchor="middle" class="muted">通过后</text>
+
+  <!-- ② -> ③ -->
+  <path d="M 802 182 L 860 182" fill="none" stroke="#7B5FB5" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+  <text x="831" y="172" font-size="10.5" text-anchor="middle" class="muted">确需例外</text>
+
+  <!-- ① -> CI -->
+  <path d="M 394 256 L 394 320" fill="none" stroke="#D9534F" stroke-width="1.8" marker-end="url(#arr-red)"/>
+  <rect x="342" y="278" width="104" height="20" rx="10" fill="#FFFFFF" stroke="#E29A97" stroke-width="1"/>
+  <text x="394" y="292" font-size="10.5" text-anchor="middle" class="body">编译警告/错误拦</text>
+
+  <!-- ② -> CI -->
+  <path d="M 685 256 L 685 320" fill="none" stroke="#D9534F" stroke-width="1.8" marker-end="url(#arr-red)"/>
+  <rect x="633" y="278" width="104" height="20" rx="10" fill="#FFFFFF" stroke="#E29A97" stroke-width="1"/>
+  <text x="685" y="292" font-size="10.5" text-anchor="middle" class="body">新增违规拦截</text>
+
+  <!-- ③ -> CI (右外走廊豁免留痕) -->
+  <path d="M 961 256 L 961 372 L 806 372" fill="none" stroke="#E07B39" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arr-orange)"/>
+  <rect x="854" y="361" width="146" height="22" rx="11" fill="#FFFFFF" stroke="#E5A272" stroke-width="1"/>
+  <text x="927" y="376" font-size="10.5" text-anchor="middle" class="body">批准偏差豁免与留痕</text>
+
+  <!-- 底部工程总结栏 -->
+  <rect x="24" y="454" width="1052" height="50" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="550" y="475" font-size="12" text-anchor="middle" class="label-blue">项目规则集契约（进版本库）：统一 MISRA 版本 + 条目处置级别 + 多工具开关映射 + 生成/手写代码目录边界</text>
+  <text x="550" y="493" font-size="10.5" text-anchor="middle" class="muted">落地三步走：首扫定基线（Baseline）冻结存量 → 按 Mandatory/Required/Advisory 分级治理 → CI 自动化卡控新增</text>
+</svg>

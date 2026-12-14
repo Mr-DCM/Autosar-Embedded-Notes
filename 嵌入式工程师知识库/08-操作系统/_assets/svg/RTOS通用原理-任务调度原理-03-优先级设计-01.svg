@@ -1,1 +1,176 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="805px" preserveAspectRatio="none" style="width:477px;height:805px;background:#FFFFFF;" version="1.1" viewBox="0 0 477 805" width="477px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="306" x="84" y="15"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="270" x="102" y="52.0459">&#20248;&#20808;&#32423;&#20998;&#37197;&#20915;&#31574;&#27969;&#65288;&#24037;&#31243;&#23454;&#25805;&#29256;&#65289;</text><ellipse cx="249" cy="90.7568" fill="#1F3A5F" rx="10" ry="10" style="stroke:#5A6B84;stroke-width:1.0;"/><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="188" x="155" y="120.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="104" x="173" y="152.5122">&#28165;&#28857;&#20840;&#37096;&#27963;&#21160;&#20307;&#65306;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="152" x="173" y="169.6699">&#21608;&#26399;&#20219;&#21153; / &#20107;&#20214;&#20219;&#21153; / ISR</text><polygon fill="#FFF2CC" points="160.5,255.0723,337.5,255.0723,349.5,271.6511,337.5,288.23,160.5,288.23,148.5,271.6511,160.5,255.0723" style="stroke:#BF9000;stroke-width:1.6;"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="161" x="168.5" y="276.8276">&#23384;&#22312;&#25130;&#27490;&#26399; &lt; &#21608;&#26399;&#30340;&#20219;&#21153;&#65311;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="128.5" y="260.5105">&#26159;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="357.5" y="260.5105">&#21542;</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="253" x="11" y="298.23"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="130" x="29" y="329.9854">&#25353;&#25130;&#27490;&#26399;&#36817;&#32773;&#20248;&#20808;&#32423;&#39640;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="217" x="29" y="347.1431">&#65288;DM &#27861;&#21017;&#65292;Deadline Monotonic&#65289;</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="153" x="284" y="298.23"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="117" x="302" y="329.9854">&#25353;&#21608;&#26399;&#30701;&#32773;&#20248;&#20808;&#32423;&#39640;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="85" x="302" y="347.1431">&#65288;RMS &#27861;&#21017;&#65289;</text><polygon fill="#FFF2CC" points="249,378.5454,261,390.5454,249,402.5454,237,390.5454,249,378.5454" style="stroke:#BF9000;stroke-width:1.6;"/><rect fill="#EDF3FA" height="87.4731" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="192" x="153" y="422.5454"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="141" x="171" y="454.3008">ISR &#25972;&#20307;&#20301;&#20110;&#20219;&#21153;&#20043;&#19978;&#65307;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="156" x="171" y="471.4585">&#19968;&#20010;&#20248;&#20808;&#32423;&#19968;&#20010;&#20851;&#38190;&#20219;&#21153;&#65307;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="99" x="171" y="488.6162">&#39044;&#30041; 2~3 &#26723;&#31354;&#20301;</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="173" x="162.5" y="530.0186"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="93" x="180.5" y="561.7739">RTA &#36880;&#20219;&#21153;&#39564;&#31639;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="137" x="180.5" y="578.9316">R = C + B + &#931;&#8968;R/T&#8969;&#183;C</text><polygon fill="#FFF2CC" points="249,211.0723,261,223.0723,249,235.0723,237,223.0723,249,211.0723" style="stroke:#BF9000;stroke-width:1.6;"/><polygon fill="#FFF2CC" points="199.5,620.334,298.5,620.334,310.5,636.9128,298.5,653.4917,199.5,653.4917,187.5,636.9128,199.5,620.334" style="stroke:#BF9000;stroke-width:1.6;"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="83" x="207.5" y="642.0894">&#23384;&#22312; R &gt; D &#65311;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="112" x="318.5" y="625.7722">&#26159;&#65306;&#30733; C / &#35843; T &#37325;&#25490;</text><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="192" x="153" y="699.3296"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="156" x="171" y="731.085">&#20923;&#32467;&#20248;&#20808;&#32423;&#34920;&#65292;&#36827;&#35774;&#35745;&#35780;&#23457;</text><ellipse cx="249" cy="783.4873" fill="none" rx="11" ry="11" style="stroke:#5A6B84;stroke-width:1.0;"/><ellipse cx="249" cy="783.4873" fill="#1F3A5F" rx="6" ry="6" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="249" x2="249" y1="100.7568" y2="120.7568"/><polygon fill="#5A6B84" points="245,110.7568,249,120.7568,253,110.7568,249,114.7568" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="148.5" x2="137.5" y1="271.6511" y2="271.6511"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="137.5" x2="137.5" y1="271.6511" y2="298.23"/><polygon fill="#5A6B84" points="133.5,288.23,137.5,298.23,141.5,288.23,137.5,292.23" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="349.5" x2="360.5" y1="271.6511" y2="271.6511"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="360.5" x2="360.5" y1="271.6511" y2="298.23"/><polygon fill="#5A6B84" points="356.5,288.23,360.5,298.23,364.5,288.23,360.5,292.23" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="137.5" x2="137.5" y1="368.5454" y2="390.5454"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="137.5" x2="237" y1="390.5454" y2="390.5454"/><polygon fill="#5A6B84" points="227,386.5454,237,390.5454,227,394.5454,231,390.5454" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="360.5" x2="360.5" y1="368.5454" y2="390.5454"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="360.5" x2="261" y1="390.5454" y2="390.5454"/><polygon fill="#5A6B84" points="271,386.5454,261,390.5454,271,394.5454,267,390.5454" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="249" x2="249" y1="402.5454" y2="422.5454"/><polygon fill="#5A6B84" points="245,412.5454,249,422.5454,253,412.5454,249,416.5454" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="249" x2="249" y1="510.0186" y2="530.0186"/><polygon fill="#5A6B84" points="245,520.0186,249,530.0186,253,520.0186,249,524.0186" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="249" x2="249" y1="235.0723" y2="255.0723"/><polygon fill="#5A6B84" points="245,245.0723,249,255.0723,253,245.0723,249,249.0723" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="310.5" x2="451" y1="636.9128" y2="636.9128"/><polygon fill="#5A6B84" points="447,433.9926,451,423.9926,455,433.9926,451,429.9926" style="stroke:#5A6B84;stroke-width:1.6;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="451" x2="451" y1="223.0723" y2="636.9128"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="451" x2="261" y1="223.0723" y2="223.0723"/><polygon fill="#5A6B84" points="271,219.0723,261,223.0723,271,227.0723,267,223.0723" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="249" x2="249" y1="600.334" y2="620.334"/><polygon fill="#5A6B84" points="245,610.334,249,620.334,253,610.334,249,614.334" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="249" x2="249" y1="191.0723" y2="211.0723"/><polygon fill="#5A6B84" points="245,201.0723,249,211.0723,253,201.0723,249,205.0723" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="249" x2="249" y1="653.4917" y2="699.3296"/><polygon fill="#5A6B84" points="245,689.3296,249,699.3296,253,689.3296,249,693.3296" style="stroke:#5A6B84;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="86" x="261" y="677.8296">&#21542;&#65306;&#20840;&#37096; R &#8804; D</text><line style="stroke:#5A6B84;stroke-width:1.6;" x1="249" x2="249" y1="752.4873" y2="772.4873"/><polygon fill="#5A6B84" points="245,762.4873,249,772.4873,253,762.4873,249,766.4873" style="stroke:#5A6B84;stroke-width:1.0;"/><!--SRC=[RPBBRjD058RtVeh3hX5A8i4kWKhGR5XausQPJMYcgeLhHuqhTYZGE3XDKhKDWVGYGbek9YWkKWfD4vTAF00F4St5NlaLEDJ4R9366XtF_D-S_v-vfMWhwcQHG2AHZ8QXwsevMTfSL-F66badyIUF4mfMacGeXag0kbrcMcBoYLartsonsaWCN_DlpmFNOXSVXDrWpblURecw5RXrIIeRXGr3Il6nALvSCjFsjsn-FcNRDhrg1-vXNcDxDZ_kqId-wqCIwAH1fz-Zyj6od9OsI8aK30b0MOK5DkooOvjR0puyGI7SWv0W3gkXAd1xCS3MDLZWtRCOoW1Il5cF9DxrdbSn8n_-bsvUm-upMU2Z3hCE0hUP8OMYgcW4ihgc6xgchA2PDAA8MYROm-x7Vzo_n_U6_uFAsUM86WAqehAASmgT0U-SOmpqgaKdEs7pzB91nzk1UvJNwBX2nuE869RC7FcldBbHtEMVL4Nd0EuykmkyVoe-Jv3svvoKd7i0VcKttEeFci9vazTak0zBS1iUulVhTDQqv6Hkrgp_l5YQfmnFrnILp6C66HOX0pUHAkMRGF7InBiMKfBWVTs27FWlMtndFoR55m5pmUNmbb4wgx-7J5fAiTfKJDkH4wzlOyJUzP7d_F2SldTMPKu_ZIz5B_q6]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="560" viewBox="0 0 1100 560">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 11px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1100" height="560" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="550" y="32" text-anchor="middle" font-size="18" class="title">优先级分配决策流与 RTA 闭环验证（工程实操版）</text>
+  <text x="550" y="52" text-anchor="middle" font-size="12" class="subtitle">优先级表达“紧急性（截止期 D）”而非“业务重要性” · RMS / DM 定序后必须经响应时间分析闭环收敛</text>
+
+  <!-- 3. 主视觉区 -->
+  <rect x="24" y="68" width="1052" height="408" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- Step 1: 清点活动体 -->
+  <rect x="42" y="142" width="166" height="114" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="42" y="142" width="166" height="22" rx="8" fill="#DCE7F5"/>
+  <text x="125" y="158" text-anchor="middle" font-size="12.5" class="label-blue">① 清点全部活动体</text>
+  <text x="54" y="182" font-size="11.5" class="body">• 周期任务 (T, C, D)</text>
+  <text x="54" y="202" font-size="11.5" class="body">• 事件任务 (如 CanRx)</text>
+  <text x="54" y="222" font-size="11.5" class="body">• 中断服务 (Cat2/ISR)</text>
+  <text x="54" y="242" font-size="11" class="muted">梳理资源锁阻塞边界 B</text>
+
+  <!-- Step 2: 判定 D < T -->
+  <rect x="242" y="154" width="152" height="90" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="242" y="154" width="152" height="22" rx="8" fill="#F9E4A0"/>
+  <text x="318" y="170" text-anchor="middle" font-size="12.5" class="label-yellow">② 存在 D &lt; T 任务？</text>
+  <text x="318" y="194" text-anchor="middle" font-size="11.5" class="body">截止期是否严于周期</text>
+  <text x="318" y="212" text-anchor="middle" font-size="11.5" class="body">（如事件触发紧限任务）</text>
+  <text x="318" y="232" text-anchor="middle" font-size="11" class="muted">决定采用 DM 或 RMS</text>
+
+  <!-- Step 3a: DM 法则 -->
+  <rect x="444" y="92" width="188" height="86" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="444" y="92" width="188" height="22" rx="8" fill="#D5E9CB"/>
+  <text x="538" y="108" text-anchor="middle" font-size="12.5" class="label-green">DM 法则（截止期单调）</text>
+  <text x="538" y="132" text-anchor="middle" font-size="11.5" class="body">Deadline Monotonic</text>
+  <text x="538" y="150" text-anchor="middle" font-size="11.5" class="body">截止期 D 越近，优先级越高</text>
+  <text x="538" y="168" text-anchor="middle" font-size="11" class="muted">适用于事件/紧截止期混合集</text>
+
+  <!-- Step 3b: RMS 法则 -->
+  <rect x="444" y="210" width="188" height="92" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="444" y="210" width="188" height="22" rx="8" fill="#DCE7F5"/>
+  <text x="538" y="226" text-anchor="middle" font-size="12.5" class="label-blue">RMS 法则（单调速率）</text>
+  <text x="538" y="248" text-anchor="middle" font-size="11.5" class="body">周期 T 越短，优先级越高</text>
+  <text x="538" y="268" text-anchor="middle" font-size="11" class="mono">U = Σ(Ci/Ti) ≤ n(2^(1/n)-1)</text>
+  <text x="538" y="288" text-anchor="middle" font-size="11" class="muted">充分上界极限 ln2 ≈ 69.3%</text>
+
+  <!-- Step 4: 工程阶梯规则 -->
+  <rect x="676" y="136" width="184" height="126" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="676" y="136" width="184" height="22" rx="8" fill="#E0D5F5"/>
+  <text x="768" y="152" text-anchor="middle" font-size="12.5" class="label-purple">③ 工程阶梯与隔离规则</text>
+  <text x="688" y="176" font-size="11.5" class="body">• ISR 整体高于全部任务</text>
+  <text x="698" y="194" font-size="11" class="muted">严守 SYSCALL 屏蔽边界</text>
+  <text x="688" y="214" font-size="11.5" class="body">• 关键任务独占一档优先级</text>
+  <text x="688" y="234" font-size="11.5" class="body">• 分组预留 2~3 档空位</text>
+  <text x="688" y="252" font-size="11" class="muted">防后期插队挤占相邻任务</text>
+
+  <!-- Step 5: RTA 验算 -->
+  <rect x="898" y="142" width="160" height="114" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="898" y="142" width="160" height="22" rx="8" fill="#FAE0C6"/>
+  <text x="978" y="158" text-anchor="middle" font-size="12.5" class="label-orange">④ RTA 逐任务验算</text>
+  <text x="978" y="182" text-anchor="middle" font-size="11" class="mono">R = C + B + Σ⌈R/T⌉·C</text>
+  <text x="978" y="204" text-anchor="middle" font-size="11.5" class="body">从 R(0)=C 迭代至收敛</text>
+  <text x="978" y="224" text-anchor="middle" font-size="11.5" class="body">C: 自身耗时 · B: 持锁阻塞</text>
+  <text x="978" y="244" text-anchor="middle" font-size="11" class="muted">形成时序安全证明交付物</text>
+
+  <!-- 下行左：典型工程优先级阶梯参考卡 -->
+  <rect x="42" y="318" width="234" height="142" rx="10" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.2" stroke-dasharray="5,3"/>
+  <text x="56" y="338" font-size="12" font-weight="700" fill="#2F4B6E">典型 BSW/应用阶梯（高 → 低）</text>
+  <text x="56" y="360" font-size="11.5" class="body">1. ISR（Cat2 / ≤ SYSCALL 线）</text>
+  <text x="56" y="380" font-size="11.5" class="body">2. 安全与控制闭环（1 ms）</text>
+  <text x="56" y="400" font-size="11.5" class="body">3. 总线协议机（CanIf / PduR）</text>
+  <text x="56" y="420" font-size="11.5" class="body">4. 应用周期任务（5 / 10 ms）</text>
+  <text x="56" y="440" font-size="11.5" class="body">5. 诊断 / NM / NvM 日志（100 ms）</text>
+
+  <!-- 下行中：是：调参重排（红框） -->
+  <rect x="348" y="340" width="222" height="90" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="348" y="340" width="222" height="22" rx="8" fill="#F6D0CF"/>
+  <text x="459" y="356" text-anchor="middle" font-size="12.5" class="label-red">调参优化（严禁盲目提优）</text>
+  <text x="362" y="380" font-size="11.5" class="body">• 砍执行时间 C（拆长活/优化算法）</text>
+  <text x="362" y="398" font-size="11.5" class="body">• 控锁阻塞 B（缩短临界区时长）</text>
+  <text x="362" y="416" font-size="11.5" class="body">• 调整周期 T 或拆分任务后重算</text>
+
+  <!-- 下行右中：⑥ 冻结输出（绿框） -->
+  <rect x="630" y="340" width="204" height="90" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6" filter="url(#card-shadow)"/>
+  <rect x="630" y="340" width="204" height="22" rx="8" fill="#D5E9CB"/>
+  <text x="732" y="356" text-anchor="middle" font-size="12.5" class="label-green">⑥ 冻结优先级表进评审</text>
+  <text x="732" y="380" text-anchor="middle" font-size="11.5" class="body">全部任务满足 R_i ≤ D_i</text>
+  <text x="732" y="398" text-anchor="middle" font-size="11.5" class="body">RTA 迭代表归档进设计文档</text>
+  <text x="732" y="416" text-anchor="middle" font-size="11" class="muted">后续改 T/C/优先级必须全表重跑</text>
+
+  <!-- 下行右：⑤ 存在 R > D ？ -->
+  <rect x="898" y="340" width="160" height="90" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="898" y="340" width="160" height="22" rx="8" fill="#F9E4A0"/>
+  <text x="978" y="356" text-anchor="middle" font-size="12.5" class="label-yellow">⑤ 存在 R &gt; D ？</text>
+  <text x="978" y="380" text-anchor="middle" font-size="11.5" class="body">最坏响应是否突破截止期</text>
+  <text x="978" y="398" text-anchor="middle" font-size="11.5" class="body">（即使 U &gt; 69.3% 也可</text>
+  <text x="978" y="416" text-anchor="middle" font-size="11.5" class="body">能全部 R ≤ D）</text>
+
+  <!-- 正交连接线 -->
+  <!-- Step 1 -> Step 2 -->
+  <line x1="208" y1="199" x2="242" y2="199" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+
+  <!-- Step 2 -> Step 3a (是) -->
+  <path d="M 394 182 L 418 182 L 418 135 L 444 135" fill="none" stroke="#5B9A4D" stroke-width="1.6" marker-end="url(#arr-green)"/>
+  <rect x="405" y="108" width="26" height="19" rx="6" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1"/>
+  <text x="418" y="121" text-anchor="middle" font-size="11" fill="#3F6F35">是</text>
+
+  <!-- Step 2 -> Step 3b (否) -->
+  <path d="M 394 216 L 418 216 L 418 256 L 444 256" fill="none" stroke="#7A96BC" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <rect x="405" y="264" width="26" height="19" rx="6" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1"/>
+  <text x="418" y="277" text-anchor="middle" font-size="11" fill="#2F4B6E">否</text>
+
+  <!-- Step 3a -> Step 4 -->
+  <path d="M 632 135 L 654 135 L 654 182 L 676 182" fill="none" stroke="#7B5FB5" stroke-width="1.6" marker-end="url(#arr-purple)"/>
+  <!-- Step 3b -> Step 4 -->
+  <path d="M 632 256 L 654 256 L 654 216 L 676 216" fill="none" stroke="#7B5FB5" stroke-width="1.6" marker-end="url(#arr-purple)"/>
+
+  <!-- Step 4 -> Step 5 -->
+  <line x1="860" y1="199" x2="898" y2="199" stroke="#E07B39" stroke-width="1.6" marker-end="url(#arr-orange)"/>
+
+  <!-- Step 5 -> ⑤ 判定 -->
+  <line x1="978" y1="256" x2="978" y2="340" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+
+  <!-- ⑤ -> ⑥ (否：全部 R <= D) -->
+  <line x1="898" y1="385" x2="834" y2="385" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <rect x="842" y="352" width="48" height="22" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1"/>
+  <text x="866" y="367" text-anchor="middle" font-size="11" fill="#3F6F35">否·达标</text>
+
+  <!-- ⑤ -> 红框 (是：存在 R > D，底部走廊绕过绿框) -->
+  <path d="M 978 430 L 978 456 L 459 456 L 459 430" fill="none" stroke="#D9534F" stroke-width="1.7" marker-end="url(#arr-red)"/>
+  <rect x="652" y="445" width="136" height="20" rx="6" fill="#FCEAEA" stroke="#D9534F" stroke-width="1"/>
+  <text x="720" y="459" text-anchor="middle" font-size="11" fill="#A12F2B">是：存在 R &gt; D，退回重排</text>
+
+  <!-- 红框 -> Step 2 (间隙走廊 x=318 垂直向上直连 Step 2 底边) -->
+  <path d="M 348 385 L 318 385 L 318 244" fill="none" stroke="#D9534F" stroke-width="1.7" marker-end="url(#arr-red)"/>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="490" width="1052" height="50" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="550" y="510" text-anchor="middle" font-size="12.5" class="label-blue">避坑要诀：69.3% 是充分不必要条件（谐波周期集可在 80%~90% 下仍可调度）；超时先砍 C 与控 B，绝不靠“无限拔高优先级”治标</text>
+  <text x="550" y="528" text-anchor="middle" font-size="11" class="muted">FreeRTOS 数值越大优先级越高（0 为 Idle），且高于 configMAX_SYSCALL_INTERRUPT_PRIORITY 的 ISR 严禁调用 FromISR API</text>
+</svg>

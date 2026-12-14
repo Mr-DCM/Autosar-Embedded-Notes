@@ -1,1 +1,111 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="706px" preserveAspectRatio="none" style="width:684px;height:706px;background:#FFFFFF;" version="1.1" viewBox="0 0 684 706" width="684px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="288" x="191" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="252" x="209" y="42.0459">&#20004;&#31181;&#23492;&#23384;&#22120;&#35775;&#38382;&#39118;&#26684;&#30340;&#20998;&#23618;&#20851;&#31995;</text><!--cluster ?? / MCAL ????--><g id="cluster_&#24212;&#29992; / MCAL &#37197;&#32622;&#20195;&#30721;"><path d="M13,76.7568 L208,76.7568 A10.5,10.5 0 0 1 215,83.7568 L222,122.5137 L670,122.5137 A7,7 0 0 1 677,129.5137 L677,196.9168 A7,7 0 0 1 670,203.9168 L13,203.9168 A7,7 0 0 1 6,196.9168 L6,83.7568 A7,7 0 0 1 13,76.7568 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.4;"/><line style="stroke:#AAB8CC;stroke-width:1.4;" x1="6" x2="222" y1="122.5137" y2="122.5137"/><text fill="#4A5A72" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="187" x="18" y="105.8027">&#24212;&#29992; / MCAL &#37197;&#32622;&#20195;&#30721;</text></g><!--cluster ??????? iLLD?--><g id="cluster_&#23383;&#27573;&#35775;&#38382;&#23618;&#65288;&#20165; iLLD&#65289;"><path d="M366,268.9168 L562,268.9168 A10.5,10.5 0 0 1 569,275.9168 L576,314.6737 L668,314.6737 A7,7 0 0 1 675,321.6737 L675,389.0668 A7,7 0 0 1 668,396.0668 L366,396.0668 A7,7 0 0 1 359,389.0668 L359,275.9168 A7,7 0 0 1 366,268.9168 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.4;"/><line style="stroke:#AAB8CC;stroke-width:1.4;" x1="359" x2="576" y1="314.6737" y2="314.6737"/><text fill="#4A5A72" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="188" x="371" y="297.9627">&#23383;&#27573;&#35775;&#38382;&#23618;&#65288;&#20165; iLLD&#65289;</text></g><!--cluster ????????????--><g id="cluster_&#32467;&#26500;&#20307;&#26144;&#23556;&#23618;&#65288;&#20849;&#29992;&#24213;&#23618;&#65289;"><path d="M123,461.0668 L347,461.0668 A10.5,10.5 0 0 1 354,468.0668 L361,506.8237 L453,506.8237 A7,7 0 0 1 460,513.8237 L460,691.3868 A7,7 0 0 1 453,698.3868 L123,698.3868 A7,7 0 0 1 116,691.3868 L116,468.0668 A7,7 0 0 1 123,461.0668 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.4;"/><line style="stroke:#AAB8CC;stroke-width:1.4;" x1="116" x2="361" y1="506.8237" y2="506.8237"/><text fill="#4A5A72" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="216" x="128" y="490.1127">&#32467;&#26500;&#20307;&#26144;&#23556;&#23618;&#65288;&#20849;&#29992;&#24213;&#23618;&#65289;</text></g><!--entity S32K_App--><g id="elem_S32K_App"><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="295" x="21.5" y="134.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="259" x="39.5" y="166.5122">S32K: CAN0-&gt;CR |= CAN_CR_INIT_MASK</text></g><!--entity ILLD_App--><g id="elem_ILLD_App"><rect fill="#EAF4E4" height="53.1577" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="270" x="391" y="134.7568"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="234" x="409" y="166.5122">iLLD: IfxCan_setInitMode(&amp;can, TRUE)</text></g><!--entity FieldLayer--><g id="elem_FieldLayer"><rect fill="#F0EBFA" height="53.1577" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="284" x="375" y="326.9168"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="248" x="393" y="358.6722">IfxCan_setInitMode -&gt; &#20889;&#27169;&#22359;&#25511;&#21046;&#23492;&#23384;&#22120;</text></g><!--entity MapPtr--><g id="elem_MapPtr"><rect fill="#FDF0E3" height="53.1577" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="313" x="131.5" y="519.0668"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="277" x="149.5" y="550.8222">volatile struct RegType *p = (RegType *)BASE</text></g><!--entity RegMember--><g id="elem_RegMember"><rect fill="#FDF0E3" height="53.1577" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="181" x="197.5" y="629.2268"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="145" x="215.5" y="660.9822">p-&gt;CR / p-&gt;SR / p-&gt;IR</text></g><!--link MapPtr to RegMember--><!--link S32K_App to MapPtr--><g id="link_S32K_App_MapPtr"><path d="M174.78,188.2068 C188.71,250.5668 223,404.0668 223,404.0668 C223,404.0668 254.7911,472.8412 273.5611,513.4212 " fill="none" id="S32K_App-to-MapPtr" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="276.08,518.8668,275.9322,509.0191,273.981,514.3288,268.6713,512.3776,276.08,518.8668" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="108" x="232" y="358.6941">&#30452;&#25509;&#35775;&#38382;&#23492;&#23384;&#22120;&#25104;&#21592;</text></g><!--link ILLD_App to FieldLayer--><g id="link_ILLD_App_FieldLayer"><path d="M524.77,188.3768 C523.05,224.6868 520.234,284.1636 518.514,320.4636 " fill="none" id="ILLD_App-to-FieldLayer" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="518.23,326.4568,522.6515,317.6562,518.4666,321.4624,514.6605,317.2776,518.23,326.4568" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="71" x="532.09" y="241.6141">&#35843;&#29992;&#23553;&#35013; API</text></g><!--link FieldLayer to MapPtr--><g id="link_FieldLayer_MapPtr"><path d="M485.64,380.5368 C441.91,416.8468 367.6857,478.4734 323.9657,514.7834 " fill="none" id="FieldLayer-to-MapPtr" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="319.35,518.6168,328.8292,515.9439,323.1964,515.4223,323.718,509.7896,319.35,518.6168" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="108" x="451.93" y="433.7641">&#26368;&#32456;&#33853;&#21040;&#32467;&#26500;&#20307;&#25351;&#38024;</text></g><!--SRC=[PP7VQzDG5CVVyrSS-o3RCAteMzaAiKu8QyP8koUHa3RNBYnDGdgZ3XquRMS4LwQRjFCNbIhhosh7L6HfyP_fJTgd_GlUP3Ms5YxSUxZdVCxtVCyLLIzeje8W7az41nk6LawOTabZyGOg8NOp7rTfn60LQmW6lxxuntlaMuMSDCXHUzZvFQftHgsQr-pvxoh4sIMdpqZrp3zp6SQK2vjo4K6Cd1_wXsr8W93cCZ2gxldzpi1j-SsT63nc02nKmB9UfFXOzkQDbIIakTNhR2ejmfEbu2sbHObVvNEIm6LNOY2N8KYJEDE4nSMyPgDKQfgYPZAtay3VVvIMTQcCCA-hM30KD7Ur8ElN82UkBy-779ucZZb52o6TWhOdT9_KlSwFondfN1SzP-1M8O1Vz5xEI9zj1smAoEwHr_vCFjQzsZ5nVaREXUtlg4XJCl8MigW0qxPC3KqhyDq3xrDbq3_m6atIhLoA8DLJQYSvVnk6iq8U69gCLVegOyikO11HCRTb8bWmOGdcecZ-5fTT3cK8ihc60mc6HH4pRfhXAX90x-puviMmaB84LCgZ_sh7FFRkXgeeIB-d60zrQaMKJITaeWsoz6TSa0J__NUlzdNi-5-hF6UVl6umqQw2YWddaZ3iFWyCwUuCMrNWrdXcudSAxtruwhlESBzFdEu_Qr-z6Brn_W00]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="530" viewBox="0 0 1080 530">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-slate { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #3D4E66; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 11px; fill: #2F4B6E; }
+      .mono-green { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 11px; fill: #3F6F35; }
+      .mono-purple { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 11px; fill: #5B3E96; }
+      .mono-orange { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 11px; fill: #B3541E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1080" height="530" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="540" y="32" text-anchor="middle" font-size="18" class="title">两种寄存器访问风格的分层关系</text>
+  <text x="540" y="52" text-anchor="middle" font-size="12" class="subtitle">S32K SDK 直接宏操作结构体 vs TC377 iLLD 句柄封装：底层共用 volatile struct + 基址强转</text>
+
+  <!-- 3. 主视觉区外框 -->
+  <rect x="24" y="68" width="1032" height="384" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 顶层分区标签：应用 / MCAL 配置代码 -->
+  <rect x="44" y="82" width="210" height="24" rx="12" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.2"/>
+  <text x="149" y="98" text-anchor="middle" font-size="12" class="label-slate">L1 · 应用 / MCAL 配置代码</text>
+
+  <!-- 左栏：S32K SDK 风格卡片 -->
+  <g filter="url(#card-shadow)">
+    <rect x="44" y="116" width="468" height="104" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="44" y="116" width="468" height="28" rx="10" fill="#DCE8F6" stroke="none"/>
+    <text x="62" y="135" font-size="12.5" class="label-blue">S32K SDK 风格：直接暴露寄存器结构体 + 位掩码宏</text>
+    <rect x="60" y="152" width="436" height="28" rx="6" fill="#FFFFFF" stroke="#9DB4D1" stroke-width="1.1"/>
+    <text x="72" y="170" font-size="10.5" class="mono">CAN0-&gt;CR |= CAN_CR_INIT_MASK;  /* (Can0_RegType*)BASE */</text>
+    <text x="62" y="198" font-size="11" class="body">优点：透明易对照手册、零开销 ｜ 注意：防误写位 / MISRA 11.4</text>
+  </g>
+
+  <!-- 右栏：TC377 iLLD 风格卡片 -->
+  <g filter="url(#card-shadow)">
+    <rect x="568" y="116" width="468" height="104" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+    <rect x="568" y="116" width="468" height="28" rx="10" fill="#D7EBD0" stroke="none"/>
+    <text x="586" y="135" font-size="12.5" class="label-green">TC377 iLLD 风格：模块句柄 + 字段访问 API</text>
+    <rect x="584" y="152" width="436" height="28" rx="6" fill="#FFFFFF" stroke="#8EBE82" stroke-width="1.1"/>
+    <text x="598" y="170" font-size="11" class="mono-green">IfxCan_setInitMode(&amp;can, TRUE); /* 句柄持有 base，上层不碰位段 */</text>
+    <text x="586" y="198" font-size="11.5" class="body">优点：隐藏位域细节、易移植易做单元测试  ｜  代价：多一层函数封装与调试深度</text>
+  </g>
+
+  <!-- 中层（仅右列）：字段访问层 -->
+  <g filter="url(#card-shadow)">
+    <rect x="568" y="254" width="468" height="62" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+    <rect x="568" y="254" width="468" height="24" rx="10" fill="#E3DAF7" stroke="none"/>
+    <text x="586" y="270" font-size="12.5" class="label-purple">L2 · 字段访问层（仅 iLLD 存在）</text>
+    <text x="586" y="294" font-size="11" class="mono-purple">can-&gt;regs = base;  can-&gt;regs-&gt;CR = CAN_CR_INIT_MASK;</text>
+    <text x="586" y="309" font-size="11" class="muted">内部写模块控制/位定时寄存器，屏蔽多平台位段差异</text>
+  </g>
+
+  <!-- 底层共用：结构体映射层 -->
+  <g filter="url(#card-shadow)">
+    <rect x="44" y="348" width="992" height="90" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+    <rect x="44" y="348" width="992" height="26" rx="10" fill="#FAE2CA" stroke="none"/>
+    <text x="62" y="366" font-size="12.5" class="label-orange">L3 · 结构体映射层（两套风格共用底层：基址强转 + volatile struct 自然对齐）</text>
+
+    <!-- 左半：基址指针强转与限定符 -->
+    <rect x="60" y="382" width="430" height="46" rx="7" fill="#FFFFFF" stroke="#E5A272" stroke-width="1.2"/>
+    <text x="72" y="400" font-size="10.5" class="mono-orange">volatile Can0_RegType *p = (Can0_RegType *)0x40024000u;</text>
+    <text x="72" y="418" font-size="10.5" class="muted">CMSIS：__IO (volatile) / __I (volatile const) / __O (volatile)</text>
+
+    <!-- 右半：按手册偏移递增排列的寄存器槽位 -->
+    <rect x="506" y="382" width="514" height="46" rx="7" fill="#FFFFFF" stroke="#E5A272" stroke-width="1.2"/>
+    <text x="518" y="399" font-size="11" class="label-orange">严格按手册偏移递增声明（含显式 RESERVED 占位）：</text>
+    <text x="518" y="418" font-size="11" class="mono-orange">+0x00 CR  |  +0x04 SR  |  +0x08 IR  |  +0x0C RESERVED0  |  +0x10 TXBAR</text>
+  </g>
+
+  <!-- 前景正交连线（零交叉） -->
+  <!-- 左列直通底层 -->
+  <line x1="278" y1="220" x2="278" y2="344" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <rect x="292" y="272" width="184" height="22" rx="11" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="384" y="287" text-anchor="middle" font-size="11" class="label-blue">直接访问结构体成员 (p-&gt;CR)</text>
+
+  <!-- 右列 iLLD -> 字段访问层 -> 结构体映射层 -->
+  <line x1="802" y1="220" x2="802" y2="250" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <rect x="816" y="224" width="110" height="22" rx="11" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.1"/>
+  <text x="871" y="239" text-anchor="middle" font-size="11" class="label-green">调用封装 API</text>
+
+  <line x1="802" y1="316" x2="802" y2="344" stroke="#7B5FB5" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+  <rect x="816" y="320" width="136" height="22" rx="11" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.1"/>
+  <text x="884" y="335" text-anchor="middle" font-size="11" class="label-purple">最终落到结构体指针</text>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="464" width="1032" height="48" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="484" text-anchor="middle" font-size="12.5" class="label-blue">工程红线：MMIO 结构体严禁 #pragma pack(1)、memset/memcpy 或 = {0} 整体初始化</text>
+  <text x="540" y="502" text-anchor="middle" font-size="11" class="muted">建议用 _Static_assert(offsetof(Can0_RegType, TXBAR) == 0x10u) 编译期校验偏移，避免填充错位引发总线 Trap</text>
+</svg>

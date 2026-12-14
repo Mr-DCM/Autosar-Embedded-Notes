@@ -1,1 +1,167 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="471px" preserveAspectRatio="none" style="width:865px;height:471px;background:#FFFFFF;" version="1.1" viewBox="0 0 865 471" width="865px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="288" x="287.25" y="15"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="252" x="305.25" y="52.0459">&#38745;&#24577;&#20998;&#26512;&#25253;&#20986;&#36829;&#35268;&#21518;&#30340;&#22788;&#32622;&#20915;&#31574;</text><ellipse cx="434" cy="90.7568" fill="#1F3A5F" rx="10" ry="10" style="stroke:#5A6B84;stroke-width:1.0;"/><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="229" x="319.5" y="120.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="193" x="337.5" y="152.5122">&#38745;&#24577;&#20998;&#26512;&#22120;&#25253;&#20986;&#19968;&#26465; MISRA &#36829;&#35268;</text><polygon fill="#FFF2CC" points="32,193.9146,185,193.9146,197,210.4934,185,227.0723,32,227.0723,20,210.4934,32,193.9146" style="stroke:#BF9000;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="120.5" y="247.7695">&#26159;</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="137" x="40" y="215.6699">&#26159;&#35823;&#25253; / &#24037;&#20855;&#33021;&#21147;&#23616;&#38480;?</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="166" x="25.5" y="278.9102"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="117" x="43.5" y="310.6655">&#25353;&#24037;&#20855;&#26426;&#21046;&#25233;&#21046;&#21578;&#35686;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="130" x="43.5" y="327.8232">&#24182;&#30041;&#19979;&#22797;&#29616;&#26465;&#20214;&#19982;&#29702;&#30001;</text><polygon fill="#FFF2CC" points="229,193.9146,408,193.9146,420,210.4934,408,227.0723,229,227.0723,217,210.4934,229,193.9146" style="stroke:#BF9000;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="330.5" y="247.7695">&#26159;</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="163" x="237" y="215.6699">&#33021;&#36890;&#36807;&#25913;&#20195;&#30721; / &#25913;&#35774;&#35745;&#28040;&#38500;?</text><rect fill="#EAF4E4" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="216" x="210.5" y="278.9102"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="180" x="228.5" y="310.6655">&#25913;&#20889;&#20195;&#30721;&#65288;&#39318;&#36873;&#65292;&#35265; 04 &#26696;&#20363;&#65289;</text><polygon fill="#FFF2CC" points="470.5,193.9146,616.5,193.9146,628.5,210.4934,616.5,227.0723,470.5,227.0723,458.5,210.4934,470.5,193.9146" style="stroke:#BF9000;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="555.5" y="247.7695">&#26159;</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="130" x="478.5" y="215.6699">&#35813;&#26465;&#30446;&#26159; Mandatory?</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="140" x="636.5" y="199.3528">&#21542;&#65292;Required / Advisory</text><rect fill="#FCEAEA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="194" x="446.5" y="278.9102"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="158" x="464.5" y="310.6655">&#19981;&#21487;&#20559;&#24046;&#8212;&#8212;&#24517;&#39035;&#37325;&#26032;&#35774;&#35745;</text><rect fill="#FFF2CC" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="194" x="660.5" y="240.1635"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="65" x="678.5" y="271.9188">&#30331;&#35760;&#20559;&#24046;&#65306;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="158" x="678.5" y="289.0765">&#36880;&#26465; / &#39033;&#30446;&#20559;&#24046; / &#20559;&#24046;&#35768;&#21487;</text><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="153" x="681" y="345.4789"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="117" x="699" y="377.2343">&#35760;&#24405;&#20116;&#35201;&#32032;&#24182;&#33719;&#25209;&#20934;</text><ellipse cx="434" cy="449.6366" fill="none" rx="11" ry="11" style="stroke:#5A6B84;stroke-width:1.0;"/><ellipse cx="434" cy="449.6366" fill="#1F3A5F" rx="6" ry="6" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="434" x2="434" y1="100.7568" y2="120.7568"/><polygon fill="#5A6B84" points="430,110.7568,434,120.7568,438,110.7568,434,114.7568" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="757.5" x2="757.5" y1="310.4789" y2="345.4789"/><polygon fill="#5A6B84" points="753.5,335.4789,757.5,345.4789,761.5,335.4789,757.5,339.4789" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="108.5" x2="108.5" y1="227.0723" y2="278.9102"/><polygon fill="#5A6B84" points="104.5,268.9102,108.5,278.9102,112.5,268.9102,108.5,272.9102" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="108.5" x2="108.5" y1="349.2256" y2="418.6366"/><polygon fill="#5A6B84" points="104.5,408.6366,108.5,418.6366,112.5,408.6366,108.5,412.6366" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="318.5" x2="318.5" y1="227.0723" y2="278.9102"/><polygon fill="#5A6B84" points="314.5,268.9102,318.5,278.9102,322.5,268.9102,318.5,272.9102" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="318.5" x2="318.5" y1="332.0679" y2="418.6366"/><polygon fill="#5A6B84" points="314.5,408.6366,318.5,418.6366,322.5,408.6366,318.5,412.6366" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="543.5" x2="543.5" y1="227.0723" y2="278.9102"/><polygon fill="#5A6B84" points="539.5,268.9102,543.5,278.9102,547.5,268.9102,543.5,272.9102" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="543.5" x2="543.5" y1="332.0679" y2="418.6366"/><polygon fill="#5A6B84" points="539.5,408.6366,543.5,418.6366,547.5,408.6366,543.5,412.6366" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="197" x2="217" y1="210.4934" y2="210.4934"/><polygon fill="#5A6B84" points="207,206.4934,217,210.4934,207,214.4934,211,210.4934" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="420" x2="458.5" y1="210.4934" y2="210.4934"/><polygon fill="#5A6B84" points="448.5,206.4934,458.5,210.4934,448.5,214.4934,452.5,210.4934" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="434" x2="434" y1="173.9146" y2="178.9146"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="434" x2="108.5" y1="178.9146" y2="178.9146"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="108.5" x2="108.5" y1="178.9146" y2="193.9146"/><polygon fill="#5A6B84" points="104.5,183.9146,108.5,193.9146,112.5,183.9146,108.5,187.9146" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="628.5" x2="757.5" y1="210.4934" y2="210.4934"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="757.5" x2="757.5" y1="210.4934" y2="240.1635"/><polygon fill="#5A6B84" points="753.5,230.1635,757.5,240.1635,761.5,230.1635,757.5,234.1635" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="757.5" x2="757.5" y1="398.6366" y2="418.6366"/><polygon fill="#5A6B84" points="753.5,408.6366,757.5,418.6366,761.5,408.6366,757.5,412.6366" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="108.5" x2="757.5" y1="418.6366" y2="418.6366"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="434" x2="434" y1="418.6366" y2="438.6366"/><polygon fill="#5A6B84" points="430,428.6366,434,438.6366,438,428.6366,434,432.6366" style="stroke:#5A6B84;stroke-width:1.0;"/><!--SRC=[PL4_Rzf05D_zAQxAaWo1gc8oGsKXa3faITSij7PKguv9m5JgPgl461A88n4KarB5Af0kiObQWVaNlalbTtUU-0eznr8LjTBJwPtkz-_UUo6hxvMgAA5KAlstj599gQIFgqVAhlP1Ef9sFxvBoUp6QRAcI2ZgErWtm3BnDnitXr2VqtMVtjN0RfDU3GOrilB0_4dkknnNqOfbZUEVKy3vaR32GCTz5-szURile4GYoyc7Q1jV-zJt6GYb4Ko7S3gbNrRGl847FNBirpk8fLAVO3iSGZm-RoGe_7KErWGtBza9bqrwFpfGOJOXLquOdC6WHTfZPXWk9c7G9hP9EWzPJb8gKkp972AzHzTrt9c5Y-_arc3chAVU8_LSFB4YP_2lyrPUA6Jo6Px1m7GIrcPfHQDkf3SsotDwPw2N6OHTAtmysomRpzpy8Kj2RZocXFQAgbZKIkNF_-aNSdaXB_1Xq88B7umBc7g_zGuhM9z6xYAgjt1td2HCjD4ss2Fcl2-TLEMo9B8_2E8dkSB44y52uLKknnDdGRrn8hXPzWxKIBVZLQHHvCvOgkGbdlvJGxs0-MVZMSUqrLKuxz2HGNxTikdIzXGtPb0tMG9Lb0_Poal7Vm00]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="550" viewBox="0 0 1080 550">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+    <marker id="arr-yellow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#BF9000"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1080" height="550" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="540" y="34" text-anchor="middle" font-size="18" class="title">静态分析报出 MISRA 违规后的处置决策</text>
+  <text x="540" y="54" text-anchor="middle" font-size="12" class="subtitle">消警顺序：先排误报 → 首选改设计/改代码 → Mandatory 零容忍 → Required/Advisory 走五要素正式偏差</text>
+
+  <!-- 3. 主视觉外框 -->
+  <rect x="24" y="70" width="1032" height="398" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 左侧入口卡 -->
+  <g filter="url(#card-shadow)">
+    <rect x="42" y="92" width="136" height="66" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+    <text x="110" y="120" text-anchor="middle" font-size="12.5" class="label-blue">静态分析器</text>
+    <text x="110" y="139" text-anchor="middle" font-size="11" class="muted">报出一条 MISRA 违规</text>
+  </g>
+
+  <!-- 左侧补充卡片：三级分类速览 -->
+  <g filter="url(#card-shadow)">
+    <rect x="42" y="186" width="136" height="262" rx="10" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.2"/>
+    <rect x="42" y="186" width="136" height="26" rx="10" fill="#EDF3FA"/>
+    <text x="110" y="204" text-anchor="middle" font-size="11.5" class="label-blue">三级分类权限</text>
+    <text x="54" y="232" font-size="11.5" font-weight="700" fill="#A12F2B">Mandatory 强制</text>
+    <text x="54" y="249" font-size="10.5" class="body">严禁偏差，必须重构</text>
+    <text x="54" y="264" font-size="10.5" class="muted">例：Rule 9.1 / 19.1</text>
+
+    <text x="54" y="294" font-size="11.5" font-weight="700" fill="#8A6100">Required 必须</text>
+    <text x="54" y="311" font-size="10.5" class="body">可走正式偏差流程</text>
+    <text x="54" y="326" font-size="10.5" class="muted">例：Rule 10.3 / 21.3</text>
+
+    <text x="54" y="356" font-size="11.5" font-weight="700" fill="#3F6F35">Advisory 建议</text>
+    <text x="54" y="373" font-size="10.5" class="body">可偏差但不可忽略</text>
+    <text x="54" y="388" font-size="10.5" class="muted">未处理无记录在功能</text>
+    <text x="54" y="403" font-size="10.5" class="muted">安全审计照算 finding</text>
+    <text x="54" y="432" font-size="10.5" font-weight="700" fill="#2F4B6E">C:2012 共 159 条</text>
+  </g>
+
+  <!-- 中间决策节点 -->
+  <g filter="url(#card-shadow)">
+    <rect x="218" y="92" width="242" height="66" rx="10" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="218" y="92" width="242" height="24" rx="10" fill="#EDF3FA"/>
+    <text x="339" y="109" text-anchor="middle" font-size="12" class="label-blue">1. 是否误报 / 工具局限？</text>
+    <text x="339" y="134" text-anchor="middle" font-size="11" class="body">跨翻译单元信息不足或工具解析偏差</text>
+    <text x="339" y="150" text-anchor="middle" font-size="10.5" class="muted">（Undecidable 规则常见误报）</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="218" y="186" width="242" height="66" rx="10" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="218" y="186" width="242" height="24" rx="10" fill="#EDF3FA"/>
+    <text x="339" y="203" text-anchor="middle" font-size="12" class="label-blue">2. 能否改设计或改代码消除？</text>
+    <text x="339" y="228" text-anchor="middle" font-size="11" class="body">如去 union/malloc、改类型安全池等</text>
+    <text x="339" y="244" text-anchor="middle" font-size="10.5" class="muted">（90% 以上常规违规可由此消警）</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="218" y="280" width="242" height="66" rx="10" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="218" y="280" width="242" height="24" rx="10" fill="#EDF3FA"/>
+    <text x="339" y="297" text-anchor="middle" font-size="12" class="label-blue">3. 该条目是否为 Mandatory？</text>
+    <text x="339" y="322" text-anchor="middle" font-size="11" class="body">检查标准分级（Mandatory / Req / Adv）</text>
+    <text x="339" y="338" text-anchor="middle" font-size="10.5" class="muted">（决定是否允许进入偏差登记通道）</text>
+  </g>
+
+  <!-- 右侧 4 个处置结果卡 -->
+  <!-- Row 1: 工具抑制 -->
+  <g filter="url(#card-shadow)">
+    <rect x="522" y="88" width="516" height="74" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+    <rect x="522" y="88" width="516" height="26" rx="10" fill="#E3DAF7"/>
+    <text x="538" y="106" font-size="12.5" class="label-purple">按工具机制抑制告警并留痕</text>
+    <text x="1022" y="106" text-anchor="end" font-size="11" fill="#5B3E96">非代码问题 · 须可复现</text>
+    <text x="538" y="132" font-size="11.5" class="body">使用工具规范注释抑制误报，并写明复现条件、工具版本与技术证明理由</text>
+    <text x="538" y="150" font-size="11" class="muted">严禁盲目抑制真实违规或掩盖 Dir 4.7（如裸 (void) 忽略错误返回值）</text>
+  </g>
+
+  <!-- Row 2: 改写代码 -->
+  <g filter="url(#card-shadow)">
+    <rect x="522" y="182" width="516" height="74" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+    <rect x="522" y="182" width="516" height="26" rx="10" fill="#DAECCF"/>
+    <text x="538" y="200" font-size="12.5" class="label-green">改设计 / 改写代码（工程首选 · 见 04 案例）</text>
+    <text x="1022" y="200" text-anchor="end" font-size="11" fill="#3F6F35">源头消警 · 零偏差台账</text>
+    <text x="538" y="226" font-size="11.5" class="body">1) 先改设计：去 union/void*/malloc；2) 再改代码：显式 cast、补 u 后缀、加花括号</text>
+    <text x="538" y="244" font-size="11" class="muted">改写后须全量重跑，同步盯住关联条目（改 10.3 常带出 10.4）与关闭旧偏差</text>
+  </g>
+
+  <!-- Row 3: 不可偏差 -->
+  <g filter="url(#card-shadow)">
+    <rect x="522" y="276" width="516" height="74" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.5"/>
+    <rect x="522" y="276" width="516" height="26" rx="10" fill="#F8D7D7"/>
+    <text x="538" y="294" font-size="12.5" class="label-red">不可偏差 — 必须重新设计</text>
+    <text x="1022" y="294" text-anchor="end" font-size="11" fill="#A12F2B">CI 门禁一票否决</text>
+    <text x="538" y="320" font-size="11.5" class="body">Mandatory 条目在标准层面不存在偏差通道，任何偏离均直接判定不合规</text>
+    <text x="538" y="338" font-size="11" class="muted">典型：Rule 9.1（自动变量未初始化不读）、Rule 19.1（禁止重叠对象赋值）</text>
+  </g>
+
+  <!-- Row 4: 登记正式偏差 -->
+  <g filter="url(#card-shadow)">
+    <rect x="522" y="370" width="516" height="82" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+    <rect x="522" y="370" width="516" height="26" rx="10" fill="#FCE6A4"/>
+    <text x="538" y="388" font-size="12.5" class="label-yellow">登记正式偏差（Required / Advisory）+ 记录五要素并获批</text>
+    <text x="538" y="414" font-size="11" class="body">• 三层机制：逐条 Deviation / Project Deviation / Deviation Permit（预颁复用）</text>
+    <text x="538" y="434" font-size="11.5" class="body">• 缺一不可五要素：<tspan font-weight="700" fill="#8A6100">条目号 · 触发场景 · 技术理由 · 风险与缓解措施 · 批准人与日期</tspan></text>
+  </g>
+
+  <!-- 连线与分支标签 -->
+  <line x1="178" y1="125" x2="215" y2="125" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+
+  <!-- D1 -> Row1 (是) -->
+  <line x1="460" y1="125" x2="519" y2="125" stroke="#7B5FB5" stroke-width="1.6" marker-end="url(#arr-purple)"/>
+  <text x="490" y="116" text-anchor="middle" font-size="11" font-weight="700" fill="#5B3E96">是</text>
+
+  <!-- D1 -> D2 (否) -->
+  <line x1="339" y1="158" x2="339" y2="183" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <text x="350" y="175" font-size="11" class="muted">否</text>
+
+  <!-- D2 -> Row2 (是) -->
+  <line x1="460" y1="219" x2="519" y2="219" stroke="#5B9A4D" stroke-width="1.6" marker-end="url(#arr-green)"/>
+  <text x="490" y="210" text-anchor="middle" font-size="11" font-weight="700" fill="#3F6F35">是</text>
+
+  <!-- D2 -> D3 (否) -->
+  <line x1="339" y1="252" x2="339" y2="277" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <text x="350" y="269" font-size="11" class="muted">否</text>
+
+  <!-- D3 -> Row3 (是) -->
+  <line x1="460" y1="313" x2="519" y2="313" stroke="#D9534F" stroke-width="1.6" marker-end="url(#arr-red)"/>
+  <text x="490" y="304" text-anchor="middle" font-size="11" font-weight="700" fill="#A12F2B">是</text>
+
+  <!-- D3 -> Row4 (否) -->
+  <path d="M 339 346 L 339 411 L 519 411" fill="none" stroke="#BF9000" stroke-width="1.6" marker-end="url(#arr-yellow)"/>
+  <text x="350" y="378" font-size="11" font-weight="700" fill="#8A6100">否（Required / Advisory）</text>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="482" width="1032" height="50" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="502" text-anchor="middle" font-size="12" class="label-blue">合规铁律：静态分析零告警 ≠ MISRA 合规（指令区 Directives 与 Undecidable 条目靠评审与流程证据）</text>
+  <text x="540" y="520" text-anchor="middle" font-size="11" class="muted">有记录有批准才叫偏差（否则是违规）；交付物须含 Guideline Compliance Summary (GCS) 对账台账</text>
+</svg>

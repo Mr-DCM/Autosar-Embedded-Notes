@@ -140,13 +140,13 @@
 
   <!-- Inter-chip Signal 1: FSP Pin (straight horizontal at y=274) -->
   <line x1="668" y1="274" x2="776" y2="274" stroke="#D9534F" stroke-width="2" marker-end="url(#arrow-red)"/>
-  <rect x="692" y="246" width="64" height="20" rx="4" fill="#FFFFFF" stroke="#D9534F" stroke-width="1"/>
+  <rect x="688" y="246" width="72" height="20" rx="4" fill="#FFFFFF" stroke="#D9534F" stroke-width="1"/>
   <text x="724" y="260" text-anchor="middle" font-family="'Consolas', sans-serif" font-size="11" font-weight="bold" fill="#A12F2B">FSP→ERR</text>
   <text x="724" y="290" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="10.5" fill="#A12F2B">方波/拉低</text>
 
-  <!-- Inter-chip Signal 2: SPI Bidirectional Path (clean L-elbow in corridor x=724) -->
-  <path d="M 670,496 L 724,496 L 724,324 L 776,324" fill="none" stroke="#2F4B6E" stroke-width="1.8" marker-start="url(#arrow-blue)" marker-end="url(#arrow-blue)"/>
-  <rect x="694" y="400" width="60" height="34" rx="4" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1"/>
-  <text x="724" y="414" text-anchor="middle" font-family="'Consolas', sans-serif" font-size="11" font-weight="bold" fill="#2F4B6E">SPI</text>
-  <text x="724" y="429" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="10" fill="#2F4B6E">WWD/FWD</text>
+  <!-- Inter-chip Signal 2: SPI Bidirectional Path (clean L-elbow in corridor x=694, label clear to the right) -->
+  <path d="M 670,496 L 694,496 L 694,324 L 776,324" fill="none" stroke="#2F4B6E" stroke-width="1.8" marker-start="url(#arrow-blue)" marker-end="url(#arrow-blue)"/>
+  <rect x="702" y="398" width="68" height="36" rx="4" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1"/>
+  <text x="736" y="413" text-anchor="middle" font-family="'Consolas', sans-serif" font-size="11" font-weight="bold" fill="#2F4B6E">SPI</text>
+  <text x="736" y="428" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="10" fill="#2F4B6E">WWD/FWD</text>
 </svg>

@@ -1,1 +1,138 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="742px" preserveAspectRatio="none" style="width:909px;height:742px;background:#FFFFFF;" version="1.1" viewBox="0 0 909 742" width="909px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="345" x="280.5" y="15"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="309" x="298.5" y="52.0459">Unity &#23884;&#20837;&#24335; C &#21333;&#20803;&#27979;&#35797;&#20915;&#31574;&#19982;&#25191;&#34892;&#27969;</text><ellipse cx="516.75" cy="90.7568" fill="#1F3A5F" rx="10" ry="10" style="stroke:#5A6B84;stroke-width:1.0;"/><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="273" x="380.25" y="120.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="134" x="398.25" y="152.5122">&#25343;&#21040;&#19968;&#20010;&#35201;&#27979;&#30340; C &#27169;&#22359;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="237" x="398.25" y="169.6699">&#65288;CDD &#36923;&#36753; / BSW &#21253;&#35013;&#23618; / &#31639;&#27861;&#20989;&#25968;&#65289;</text><polygon fill="#FFF2CC" points="450.25,211.0723,583.25,211.0723,595.25,227.6511,583.25,244.23,450.25,244.23,438.25,227.6511,450.25,211.0723" style="stroke:#BF9000;stroke-width:1.6;"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="117" x="458.25" y="232.8276">&#36923;&#36753;&#19982;&#30828;&#20214;&#21487;&#20998;&#31163;&#65311;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="418.25" y="216.5105">&#26159;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="60" x="603.25" y="216.5105">&#24378;&#30828;&#20214;&#32465;&#23450;</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="177" x="194.5" y="254.23"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="141" x="212.5" y="285.9854">&#23487;&#20027;&#26426;&#27979;&#35797;&#65288;Host PC&#65289;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="125" x="212.5" y="303.1431">&#29992; Unity + stub &#26367;&#36523;</text><polygon fill="#FFF2CC" points="210,344.5454,356,344.5454,368,361.1243,356,377.7031,210,377.7031,198,361.1243,210,344.5454" style="stroke:#BF9000;stroke-width:1.6;"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="130" x="218" y="366.3008">&#20381;&#36182;&#37117;&#26159;&#20989;&#25968;&#32423;&#35843;&#29992;&#65311;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="178" y="349.9836">&#26159;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="133" x="376" y="349.9836">&#30452;&#25509;&#25720;&#23492;&#23384;&#22120; / &#23492;&#23384;&#22120;&#23439;</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="253" x="11" y="387.7031"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="78" x="29" y="419.4585">&#38142;&#25509;&#26399;&#25171;&#26729;&#65306;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="217" x="29" y="436.6162">&#27979;&#35797;&#30446;&#24405;&#25552;&#20379;&#21516;&#21517; stub &#35206;&#30422;&#30495;&#23454;&#39537;&#21160;</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="289" x="284" y="387.7031"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="117" x="302" y="419.4585">&#20808;&#20570;&#30828;&#20214;&#25277;&#35937;&#25913;&#36896;&#65306;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="253" x="302" y="436.6162">&#23492;&#23384;&#22120;&#35775;&#38382;&#25910;&#36827; IoHwAb / Port &#23618;&#20877;&#27979;&#19978;&#23618;</text><polygon fill="#FFF2CC" points="283,468.0186,295,480.0186,283,492.0186,271,480.0186,283,468.0186" style="stroke:#BF9000;stroke-width:1.6;"/><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="170" x="198" y="512.0186"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="134" x="216" y="543.7739">&#20889;&#29992;&#20363; &#8594; &#36305; &#8594; &#32418; / &#32511;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="56" x="216" y="560.9316">&#32467;&#26524;&#33853; CI</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="295" x="603" y="254.23"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="65" x="621" y="285.9854">&#30446;&#26631;&#26426;&#27979;&#35797;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="259" x="621" y="303.1431">&#65288;Unity &#36305;&#22312;&#30446;&#26631;&#26495;&#19978;&#65292;&#20018;&#21475; / RTT &#20986;&#32467;&#26524;&#65289;</text><polygon fill="#FFF2CC" points="516.75,592.334,528.75,604.334,516.75,616.334,504.75,604.334,516.75,592.334" style="stroke:#BF9000;stroke-width:1.6;"/><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="180" x="426.75" y="636.334"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="144" x="444.75" y="668.0894">&#36793;&#30028;&#20540; / &#31561;&#20215;&#31867;&#29992;&#20363;&#34917;&#40784;</text><ellipse cx="516.75" cy="720.4917" fill="none" rx="11" ry="11" style="stroke:#5A6B84;stroke-width:1.0;"/><ellipse cx="516.75" cy="720.4917" fill="#1F3A5F" rx="6" ry="6" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="516.75" x2="516.75" y1="100.7568" y2="120.7568"/><polygon fill="#5A6B84" points="512.75,110.7568,516.75,120.7568,520.75,110.7568,516.75,114.7568" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="198" x2="137.5" y1="361.1243" y2="361.1243"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="137.5" x2="137.5" y1="361.1243" y2="387.7031"/><polygon fill="#5A6B84" points="133.5,377.7031,137.5,387.7031,141.5,377.7031,137.5,381.7031" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="368" x2="428.5" y1="361.1243" y2="361.1243"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="428.5" x2="428.5" y1="361.1243" y2="387.7031"/><polygon fill="#5A6B84" points="424.5,377.7031,428.5,387.7031,432.5,377.7031,428.5,381.7031" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="137.5" x2="137.5" y1="458.0186" y2="480.0186"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="137.5" x2="271" y1="480.0186" y2="480.0186"/><polygon fill="#5A6B84" points="261,476.0186,271,480.0186,261,484.0186,265,480.0186" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="428.5" x2="428.5" y1="458.0186" y2="480.0186"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="428.5" x2="295" y1="480.0186" y2="480.0186"/><polygon fill="#5A6B84" points="305,476.0186,295,480.0186,305,484.0186,301,480.0186" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="283" x2="283" y1="324.5454" y2="344.5454"/><polygon fill="#5A6B84" points="279,334.5454,283,344.5454,287,334.5454,283,338.5454" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="283" x2="283" y1="492.0186" y2="512.0186"/><polygon fill="#5A6B84" points="279,502.0186,283,512.0186,287,502.0186,283,506.0186" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="438.25" x2="283" y1="227.6511" y2="227.6511"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="283" x2="283" y1="227.6511" y2="254.23"/><polygon fill="#5A6B84" points="279,244.23,283,254.23,287,244.23,283,248.23" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="595.25" x2="750.5" y1="227.6511" y2="227.6511"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="750.5" x2="750.5" y1="227.6511" y2="254.23"/><polygon fill="#5A6B84" points="746.5,244.23,750.5,254.23,754.5,244.23,750.5,248.23" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="283" x2="283" y1="582.334" y2="604.334"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="283" x2="504.75" y1="604.334" y2="604.334"/><polygon fill="#5A6B84" points="494.75,600.334,504.75,604.334,494.75,608.334,498.75,604.334" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="750.5" x2="750.5" y1="324.5454" y2="604.334"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="750.5" x2="528.75" y1="604.334" y2="604.334"/><polygon fill="#5A6B84" points="538.75,600.334,528.75,604.334,538.75,608.334,534.75,604.334" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="516.75" x2="516.75" y1="191.0723" y2="211.0723"/><polygon fill="#5A6B84" points="512.75,201.0723,516.75,211.0723,520.75,201.0723,516.75,205.0723" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="516.75" x2="516.75" y1="616.334" y2="636.334"/><polygon fill="#5A6B84" points="512.75,626.334,516.75,636.334,520.75,626.334,516.75,630.334" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="516.75" x2="516.75" y1="689.4917" y2="709.4917"/><polygon fill="#5A6B84" points="512.75,699.4917,516.75,709.4917,520.75,699.4917,516.75,703.4917" style="stroke:#5A6B84;stroke-width:1.0;"/><!--SRC=[PPBBRjf058RtFCLqHrG5zh1goIBPHMsgRjYKnb5HY1q5ewexAE5k0fHRmYM4HX3I5WDDIHnimxjKFZFZ5Q_GmKPiAbdoZEQS__ldF_CYo7yCHGuvv7AvDvye2A6m-pHo4jeMFt4dtFPnm1LaEuSO54CSUiS7nIy8fX8aUg0La0z1lWg9E9xcwAWAoGSoh1dA1SxSqQw4fp57MFnm9ZeyEBU0zDXGeeRoW_PZh9mqpbat7dIXNVVpIotjszb1PbIbyn9oezTltoEG4lGs0PElR4_aEdweGah7rV5IotWTmIFajAiPZdH_6UeZ54QGJfA-kjGwMuYvvv4JNuws70XvG5uOYefRCziem-qAOH7j-vYOdoULmVfcBr5OZ0GGRYxexAUNTQuunhnDfpKphZCrsmAPtT5ndBNzZs8mipp75ptSwk1C6NVlbrh3pzjSqfH1h-92qPWteIX1CM_pQ3z9cZNIwe1yRTvF83jOiRbGc4DEqlopKYifC3g7uILS3LWUcpN8XJKL4cc8DUmeS5QdaowkF9lH6mk_gQVomgpBkF985qsq9-n-VXLWSll2cOXOqf3CCwE6acLhom5_63ooyajUiTiQynpwc_o6w5F9-fFPzzLir0MBK2tZwnOjwiYtvtNOpa6RsNQ8MWAvOGs29O1lKfj1M9EtesUYq1gipzjiNDcb9XdARoZSCiYRWmC4gPcDiLw0xSr3vy-aAa5KMpaPPWprYKnKsoljzaozw6LlK3Zz1m00]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="540" viewBox="0 0 1100 540">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 11px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1100" height="540" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="550" y="34" text-anchor="middle" class="title" font-size="18">Unity 嵌入式 C 单元测试决策与执行流</text>
+  <text x="550" y="54" text-anchor="middle" class="subtitle" font-size="12">先判定逻辑与硬件能否解耦：80% 纯逻辑进宿主机毫秒级回归，20% 强硬件绑定留目标板实测</text>
+
+  <!-- 3. 主视觉区外框 -->
+  <rect x="24" y="70" width="1052" height="390" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 上带背景区域：宿主机测试主路径 (80%) -->
+  <rect x="436" y="82" width="626" height="202" rx="10" fill="#FFFFFF" stroke="#8EBE82" stroke-width="1.2" stroke-dasharray="5,3"/>
+  <rect x="448" y="90" width="218" height="22" rx="11" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1"/>
+  <text x="557" y="105" text-anchor="middle" class="label-green" font-size="11">宿主机主场（Host PC · 80% 用例）</text>
+
+  <!-- 下带背景区域：目标机测试路径 (20%) -->
+  <rect x="436" y="298" width="424" height="146" rx="10" fill="#FFFFFF" stroke="#E5A272" stroke-width="1.2" stroke-dasharray="5,3"/>
+  <rect x="448" y="306" width="218" height="22" rx="11" fill="#FDF0E3" stroke="#E07B39" stroke-width="1"/>
+  <text x="557" y="321" text-anchor="middle" class="label-orange" font-size="11">目标板实测（Target · 20% 用例）</text>
+
+  <!-- 节点 1：待测 C 模块 -->
+  <rect x="40" y="196" width="166" height="114" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="40" y="196" width="166" height="30" rx="10" fill="#DCE7F5"/>
+  <text x="123" y="216" text-anchor="middle" class="label-blue" font-size="12.5">① 待测 C 模块</text>
+  <text x="123" y="248" text-anchor="middle" class="body" font-size="11.5">CDD 纯逻辑层</text>
+  <text x="123" y="268" text-anchor="middle" class="body" font-size="11.5">BSW 包装层 / 算法</text>
+  <text x="123" y="292" text-anchor="middle" class="muted" font-size="10.5">入口：先盘点外部依赖</text>
+
+  <!-- 节点 2：解耦判定 -->
+  <rect x="236" y="196" width="168" height="114" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="236" y="196" width="168" height="30" rx="10" fill="#FBE6A2"/>
+  <text x="320" y="216" text-anchor="middle" class="label-yellow" font-size="12.5">② 可解耦判定</text>
+  <text x="320" y="248" text-anchor="middle" class="body" font-size="11.5">逻辑与硬件寄存器</text>
+  <text x="320" y="268" text-anchor="middle" class="body" font-size="11.5">能否剥离独立编译？</text>
+  <text x="320" y="292" text-anchor="middle" class="muted" font-size="10.5">AUTOSAR 项目第一决策</text>
+
+  <!-- 节点 3：宿主机测试 -->
+  <rect x="450" y="138" width="174" height="106" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="450" y="138" width="174" height="30" rx="10" fill="#D5EAC9"/>
+  <text x="537" y="158" text-anchor="middle" class="label-green" font-size="12.5">③ 宿主机测试</text>
+  <text x="537" y="190" text-anchor="middle" class="body" font-size="11.5">Unity + stub 替身</text>
+  <text x="537" y="210" text-anchor="middle" class="body" font-size="11.5">gcc 毫秒级海量回归</text>
+  <text x="537" y="232" text-anchor="middle" class="muted" font-size="10.5">依依赖形态分两路打桩</text>
+
+  <!-- 节点 4a：链接期打桩 -->
+  <rect x="658" y="92" width="194" height="84" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="658" y="92" width="194" height="28" rx="10" fill="#E3DAF7"/>
+  <text x="755" y="111" text-anchor="middle" class="label-purple" font-size="12">④a 函数级调用：链接打桩</text>
+  <text x="755" y="138" text-anchor="middle" class="body" font-size="11">同名 stub_*.o 替换驱动</text>
+  <text x="755" y="158" text-anchor="middle" class="muted" font-size="10.5">源码零改动 / CMock 自动生成</text>
+
+  <!-- 节点 4b：硬件抽象改造 -->
+  <rect x="658" y="190" width="194" height="84" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="658" y="190" width="194" height="28" rx="10" fill="#FAE0C8"/>
+  <text x="755" y="209" text-anchor="middle" class="label-orange" font-size="12">④b 直摸寄存器：抽象隔离</text>
+  <text x="755" y="236" text-anchor="middle" class="body" font-size="11">寄存器访问收进 IoHwAb 层</text>
+  <text x="755" y="256" text-anchor="middle" class="muted" font-size="10.5">拆出 CddXxx_Hw 再测上层</text>
+
+  <!-- 节点 5：写用例跑 CI -->
+  <rect x="886" y="138" width="164" height="106" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="886" y="138" width="164" height="30" rx="10" fill="#DCE7F5"/>
+  <text x="968" y="158" text-anchor="middle" class="label-blue" font-size="12.5">⑤ 执行与 CI 门禁</text>
+  <text x="968" y="190" text-anchor="middle" class="body" font-size="11.5">setUp / tearDown 隔离</text>
+  <text x="968" y="210" text-anchor="middle" class="body" font-size="11.5">跑用例 → 红 / 绿判停</text>
+  <text x="968" y="232" text-anchor="middle" class="muted" font-size="10.5">红灯禁止合入主干</text>
+
+  <!-- 节点 3'：目标机测试 -->
+  <rect x="450" y="340" width="396" height="92" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="450" y="340" width="396" height="28" rx="10" fill="#FAE0C8"/>
+  <text x="648" y="359" text-anchor="middle" class="label-orange" font-size="12.5">③' 目标机测试（Unity 跑在目标板上 · 串口 / RTT 输出结果）</text>
+  <text x="648" y="388" text-anchor="middle" class="body" font-size="11.5">验证外设时序、寄存器位段真实行为、硬件中断现场与编译器优化问题</text>
+  <text x="648" y="410" text-anchor="middle" class="muted" font-size="10.5">烧录 + 串口回传速度秒级，与宿主机 80% 逻辑回归互补而非互相替代</text>
+
+  <!-- 节点 6：边界值与等价类补齐 -->
+  <rect x="886" y="340" width="164" height="92" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="886" y="340" width="164" height="28" rx="10" fill="#D5EAC9"/>
+  <text x="968" y="359" text-anchor="middle" class="label-green" font-size="12.5">⑥ 边界值与闭环</text>
+  <text x="968" y="388" text-anchor="middle" class="body" font-size="11.5">边界值 / 等价类补齐</text>
+  <text x="968" y="408" text-anchor="middle" class="muted" font-size="10.5">如 104°C vs 105°C 临界</text>
+
+  <!-- 正交连接线（放置于最上层，零交叉） -->
+  <!-- 1 -> 2 -->
+  <line x1="206" y1="253" x2="232" y2="253" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <!-- 2 -> 3 (是) -->
+  <path d="M 404 232 L 420 232 L 420 191 L 446 191" fill="none" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <rect x="406" y="168" width="24" height="18" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1"/>
+  <text x="418" y="181" text-anchor="middle" class="label-green" font-size="10.5">是</text>
+  <!-- 2 -> 3' (否) -->
+  <path d="M 404 276 L 420 276 L 420 386 L 446 386" fill="none" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <rect x="406" y="314" width="24" height="18" rx="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1"/>
+  <text x="418" y="327" text-anchor="middle" class="label-orange" font-size="10.5">否</text>
+  <!-- 3 -> 4a / 4b (端口均分) -->
+  <path d="M 624 174 L 640 174 L 640 134 L 654 134" fill="none" stroke="#7B5FB5" stroke-width="1.6" marker-end="url(#arr-purple)"/>
+  <path d="M 624 210 L 640 210 L 640 232 L 654 232" fill="none" stroke="#E07B39" stroke-width="1.6" marker-end="url(#arr-orange)"/>
+  <!-- 4a / 4b -> 5 -->
+  <path d="M 852 134 L 868 134 L 868 174 L 882 174" fill="none" stroke="#7B5FB5" stroke-width="1.6" marker-end="url(#arr-purple)"/>
+  <path d="M 852 232 L 868 232 L 868 210 L 882 210" fill="none" stroke="#E07B39" stroke-width="1.6" marker-end="url(#arr-orange)"/>
+  <!-- 5 -> 6 & 3' -> 6 -->
+  <line x1="968" y1="244" x2="968" y2="336" stroke="#5B9A4D" stroke-width="1.6" marker-end="url(#arr-green)"/>
+  <line x1="846" y1="386" x2="882" y2="386" stroke="#E07B39" stroke-width="1.6" marker-end="url(#arr-orange)"/>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="472" width="1052" height="50" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="550" y="492" text-anchor="middle" class="label-blue" font-size="12">工程铁律：断言必须带类型语义（TEST_ASSERT_EQUAL_INT / UINT32），禁裸用 TEST_ASSERT_TRUE(a==b) 与跨平台 memcmp</text>
+  <text x="550" y="511" text-anchor="middle" class="muted" font-size="11">static 函数优先经公开接口间接覆盖，或抽离为独立可测单元；测试驱动的不只是回归用例，更是“逻辑与硬件分层”的软件架构</text>
+</svg>

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-verify_svg.py (v3.1) — Universal SVG Quality & Visual-Semantic Gate (svg-diagram-pro)
+verify_svg.py (v3.2) — Universal SVG Quality & Visual-Semantic Gate (svg-diagram-pro)
 Checks:
 1. Valid UTF-8 without BOM & valid XML (xml.etree.ElementTree)
 2. Zero PlantUML/Graphviz error markers
@@ -13,6 +13,7 @@ Checks:
 8. [Native SVG] CSS class + inline font-size resolution -> detect text overflowing enclosing <rect>
 9. [Native SVG] Text-vs-text bounding-box collision check (transform & multi-line <tspan> aware)
 10. --check-orphans: Scan directories for unreferenced SVGs, orphan PUMLs, non-template fences, PUML antipatterns
+11. Formula, physics dimension & subscript audit (--strict-math promotes typography warnings to FAIL)
 """
 
 from __future__ import annotations
@@ -176,8 +177,80 @@ def extract_text_lines(
     return lines
 
 
+FLAT_SUBSCRIPT_RE = re.compile(
+    r"(?<![A-Za-z0-9_])(Z0|Lg|Tj|Ta|θja|θjc|fsw|t_on|t_off|Vout|Vin|Iout|ΔIL|Cin|Cout|ψf|Iq|Te)(?![A-Za-z0-9_])"
+)
+MATH_SHIFT_RE = re.compile(r"[ωA-Za-z]\s*(>>|<<)\s*[A-Za-z]")
+TILDE_NUM_UNIT_RE = re.compile(
+    r"(?<![A-Za-z0-9_])~\s*\d+(?:\.\d+)?\s*(?:V|A|W|Ω|m|s|Hz|℃|mV|mA|kHz|MHz|nF|uF|μF|nH|uH|μH)\b"
+)
+
+
+def _flat_text_without_subscripts(el: ET.Element) -> str:
+    """Collect text inside <text> excluding characters already placed inside <tspan baseline-shift='sub'>."""
+    parts = [el.text or ""]
+    for c in el:
+        ctag = c.tag.split("}")[-1]
+        if ctag == "tspan" and c.attrib.get("baseline-shift", "").strip() == "sub":
+            parts.append(c.tail or "")
+        else:
+            parts.append("".join(c.itertext()))
+            parts.append(c.tail or "")
+    return "".join(parts)
+
+
+def audit_math_and_subscripts(root: ET.Element, strict_math: bool = False) -> tuple[list[str], list[str]]:
+    """Check 11: Catch physical/dimensional errors, redundant tilde operators, and flat physical subscripts."""
+    issues: list[str] = []
+    warnings: list[str] = []
+    flat_tokens: list[str] = []
+    shift_hits: list[str] = []
+    tilde_hits: list[str] = []
+
+    for el, tag, _, _, _ in iter_visible_with_offset(root):
+        if tag != "text":
+            continue
+        full_txt = "".join(el.itertext()).strip()
+        if not full_txt:
+            continue
+
+        # 11A. Physical/dimensional law guard: magnetic flux Φ ∝ A·I vs induced EMF dΦ/dt ∝ A·di/dt
+        if re.search(r"磁通量[^，。\n]*di/dt", full_txt) or re.search(r"(?<![dΔ/])Φ\s*[=∝][^，。\n]*di/dt", full_txt):
+            issues.append(
+                f"Physics/dimensional error (Φ ∝ A·I, use dΦ/dt ∝ A·di/dt): '{full_txt[:42]}'"
+            )
+
+        # 11B. Redundant comparator + tilde operator (e.g. '≤ ~40 m')
+        if re.search(r"[≤≥<>≈]\s*~|~\s*[≤≥≈]", full_txt):
+            issues.append(f"Redundant comparator/tilde operator (use single '≤' or '≈'): '{full_txt[:42]}'")
+
+        # 11C. Math typography & subscript checks (skip code/register snippets with hex or function parens)
+        if "0x" not in full_txt and "()" not in full_txt:
+            flat_txt = _flat_text_without_subscripts(el)
+            for m in FLAT_SUBSCRIPT_RE.finditer(flat_txt):
+                tok = m.group(1)
+                if tok not in flat_tokens:
+                    flat_tokens.append(tok)
+            if MATH_SHIFT_RE.search(full_txt):
+                shift_hits.append(full_txt[:36])
+            if TILDE_NUM_UNIT_RE.search(full_txt):
+                tilde_hits.append(full_txt[:36])
+
+    target = issues if strict_math else warnings
+    if flat_tokens:
+        target.append(
+            f"Flat physical subscript(s) {flat_tokens[:8]} — prefer <tspan baseline-shift=\"sub\" font-size=\"8.5\">"
+        )
+    if shift_hits:
+        target.append(f"Use Unicode '≫'/'≪' instead of ASCII '>>'/'<<' in math comparisons: '{shift_hits[0]}'")
+    if tilde_hits:
+        target.append(f"Use '≈' instead of ASCII '~' for approximate values: '{tilde_hits[0]}'")
+
+    return issues, warnings
+
+
 def check_svg(
-    svg_path: Path, quiet: bool = False, skip_size_patterns: list[str] | None = None
+    svg_path: Path, quiet: bool = False, skip_size_patterns: list[str] | None = None, strict_math: bool = False
 ) -> tuple[bool, list[str], list[str]]:
     issues: list[str] = []
     warnings: list[str] = []
@@ -352,6 +425,12 @@ def check_svg(
                     issues.append(f"Native text overlap ({ox:.0f}x{oy:.0f}px): '{t1[:20]}' vs '{t2[:20]}'")
                     break
 
+    # Check 11: Formula, physics dimension & subscript audit (native/custom SVGs)
+    if not boxes and not labels:
+        m_issues, m_warns = audit_math_and_subscripts(root, strict_math=strict_math)
+        issues.extend(m_issues)
+        warnings.extend(m_warns)
+
     dim_str = f"{w:.0f}x{h:.0f}" if (w and h) else "unknown"
     status = "PASS" if not issues else "FAIL"
     if not quiet or issues or warnings:
@@ -441,6 +520,7 @@ def main() -> int:
     raw_args = sys.argv[1:]
     check_orphans = False
     quiet = False
+    strict_math = False
     skip_size_patterns: list[str] = []
     skip_fence_patterns: list[str] = []
     args: list[str] = []
@@ -451,6 +531,8 @@ def main() -> int:
             check_orphans = True
         elif a == "--quiet":
             quiet = True
+        elif a == "--strict-math":
+            strict_math = True
         elif a == "--skip-size" and i + 1 < len(raw_args):
             skip_size_patterns.append(raw_args[i + 1])
             i += 1
@@ -462,7 +544,10 @@ def main() -> int:
         i += 1
 
     if not args:
-        print("Usage: python verify_svg.py [--check-orphans] [--quiet] [--skip-size <substr>] [--skip-fence <substr>] <svg_file_or_dir> [...]")
+        print(
+            "Usage: python verify_svg.py [--check-orphans] [--quiet] [--strict-math] "
+            "[--skip-size <substr>] [--skip-fence <substr>] <svg_file_or_dir> [...]"
+        )
         return 2
 
     targets: list[Path] = []
@@ -481,7 +566,7 @@ def main() -> int:
     all_ok = True
     warn_cnt = 0
     for t in targets:
-        ok, _, warns = check_svg(t, quiet=quiet, skip_size_patterns=skip_size_patterns)
+        ok, _, warns = check_svg(t, quiet=quiet, skip_size_patterns=skip_size_patterns, strict_math=strict_math)
         if not ok:
             all_ok = False
         warn_cnt += len(warns)

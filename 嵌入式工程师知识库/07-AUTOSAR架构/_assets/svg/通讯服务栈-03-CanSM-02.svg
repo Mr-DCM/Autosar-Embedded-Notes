@@ -1,1 +1,136 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="933px" preserveAspectRatio="none" style="width:1164px;height:933px;background:#FFFFFF;" version="1.1" viewBox="0 0 1164 933" width="1164px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="474" x="341" y="10"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="438" x="359" y="47.0459">ComM&#8594;CanSM&#8594;CanIf/CanTrcv &#35831;&#27714;&#38142;&#19982;&#25351;&#31034;&#22238;&#20256;</text><line style="stroke:#5B9A4D;stroke-width:1.2;stroke-dasharray:5.0,5.0;" x1="78" x2="78" y1="123.9146" y2="881.8301"/><line style="stroke:#BF9000;stroke-width:1.2;stroke-dasharray:5.0,5.0;" x1="333" x2="333" y1="123.9146" y2="881.8301"/><line style="stroke:#7A96BC;stroke-width:1.2;stroke-dasharray:5.0,5.0;" x1="589.5" x2="589.5" y1="123.9146" y2="881.8301"/><line style="stroke:#7B5FB5;stroke-width:1.2;stroke-dasharray:5.0,5.0;" x1="852.5" x2="852.5" y1="123.9146" y2="881.8301"/><line style="stroke:#E07B39;stroke-width:1.2;stroke-dasharray:5.0,5.0;" x1="1104" x2="1104" y1="123.9146" y2="881.8301"/><rect fill="#EAF4E4" height="47.1577" rx="6" ry="6" style="stroke:#5B9A4D;stroke-width:1.6;" width="130" x="13" y="75.7568"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="100" x="28" y="104.5122">&#24212;&#29992;/ComM&#29992;&#25143;</text><rect fill="#EAF4E4" height="47.1577" rx="6" ry="6" style="stroke:#5B9A4D;stroke-width:1.6;" width="130" x="13" y="880.8301"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="100" x="28" y="909.5854">&#24212;&#29992;/ComM&#29992;&#25143;</text><rect fill="#FFF2CC" height="47.1577" rx="6" ry="6" style="stroke:#BF9000;stroke-width:1.6;" width="72" x="297" y="75.7568"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="42" x="312" y="104.5122">ComM</text><rect fill="#FFF2CC" height="47.1577" rx="6" ry="6" style="stroke:#BF9000;stroke-width:1.6;" width="72" x="297" y="880.8301"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="42" x="312" y="909.5854">ComM</text><rect fill="#EDF3FA" height="47.1577" rx="6" ry="6" style="stroke:#7A96BC;stroke-width:1.6;" width="75" x="552.5" y="75.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="45" x="567.5" y="104.5122">CanSM</text><rect fill="#EDF3FA" height="47.1577" rx="6" ry="6" style="stroke:#7A96BC;stroke-width:1.6;" width="75" x="552.5" y="880.8301"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="45" x="567.5" y="909.5854">CanSM</text><rect fill="#F0EBFA" height="47.1577" rx="6" ry="6" style="stroke:#7B5FB5;stroke-width:1.6;" width="63" x="821.5" y="75.7568"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="33" x="836.5" y="104.5122">CanIf</text><rect fill="#F0EBFA" height="47.1577" rx="6" ry="6" style="stroke:#7B5FB5;stroke-width:1.6;" width="63" x="821.5" y="880.8301"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="33" x="836.5" y="909.5854">CanIf</text><rect fill="#FDF0E3" height="47.1577" rx="6" ry="6" style="stroke:#E07B39;stroke-width:1.6;" width="80" x="1064" y="75.7568"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="50" x="1079" y="104.5122">CanTrcv</text><rect fill="#FDF0E3" height="47.1577" rx="6" ry="6" style="stroke:#E07B39;stroke-width:1.6;" width="80" x="1064" y="880.8301"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="50" x="1079" y="909.5854">CanTrcv</text><polygon fill="#5A6B84" points="321,167.7524,331,171.7524,321,175.7524,325,171.7524" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="78" x2="327" y1="171.7524" y2="171.7524"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="93" y="158.6118">1</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="188" x="120" y="158.6118">ComM_RequestComMode(FULL)</text><polygon fill="#5A6B84" points="578,213.5903,588,217.5903,578,221.5903,582,217.5903" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="333" x2="584" y1="217.5903" y2="217.5903"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="348" y="204.4497">2</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="190" x="375" y="204.4497">CanSM_RequestComMode(FULL)</text><polygon fill="#5A6B84" points="841,259.4282,851,263.4282,841,267.4282,845,263.4282" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="590" x2="847" y1="263.4282" y2="263.4282"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="605" y="250.2876">3</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="174" x="632" y="250.2876">CanIf_SetTrcvMode(NORMAL)</text><polygon fill="#5A6B84" points="1092,305.2661,1102,309.2661,1092,313.2661,1096,309.2661" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="853" x2="1098" y1="309.2661" y2="309.2661"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="868" y="296.1255">4</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="184" x="895" y="296.1255">CanTrcv_SetOpMode(NORMAL)</text><polygon fill="#5A6B84" points="841,366.9419,851,370.9419,841,374.9419,845,370.9419" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="590" x2="847" y1="370.9419" y2="370.9419"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="605" y="349.8823">5</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="146" x="632" y="341.9634">CanIf_SetControllerMode</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="61" x="632" y="357.8013">(STARTED)</text><polygon fill="#5A6B84" points="841,428.6177,851,432.6177,841,436.6177,845,432.6177" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="590" x2="847" y1="432.6177" y2="432.6177"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="605" y="411.5581">6</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="110" x="632" y="403.6392">CanIf_SetPduMode</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="96" x="632" y="419.4771">(CANIF_ONLINE)</text><polygon fill="#5A6B84" points="601,490.2935,591,494.2935,601,498.2935,597,494.2935" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;stroke-dasharray:2.0,2.0;" x1="595" x2="852" y1="494.2935" y2="494.2935"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="615" y="473.2339">7</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="196" x="642" y="465.3149">CanSM_ControllerModeIndication</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="61" x="642" y="481.1528">(STARTED)</text><polygon fill="#5A6B84" points="344,551.9692,334,555.9692,344,559.9692,340,555.9692" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;stroke-dasharray:2.0,2.0;" x1="338" x2="589" y1="555.9692" y2="555.9692"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="358" y="534.9097">8</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="181" x="385" y="526.9907">ComM_BusSM_ModeIndication</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="35" x="385" y="542.8286">(FULL)</text><rect fill="#FFFFFF" height="3" rx="7" ry="7" style="stroke:#FFFFFF;stroke-width:1.0;" width="1157" x="0" y="593.5481"/><line style="stroke:#5A6B84;stroke-width:0.8;" x1="0" x2="1157" y1="593.5481" y2="593.5481"/><line style="stroke:#5A6B84;stroke-width:0.8;" x1="0" x2="1157" y1="596.5481" y2="596.5481"/><rect fill="#FFFFFF" height="41.1577" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="118" x="519.5" y="573.9692"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="84" x="533.5" y="599.7246">&#19979;&#30005;/&#30561;&#30496;&#26041;&#21521;</text><polygon fill="#5A6B84" points="578,674.8027,588,678.8027,578,682.8027,582,678.8027" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="333" x2="584" y1="678.8027" y2="678.8027"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="348" y="657.7432">9</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="155" x="375" y="649.8242">CanSM_RequestComMode</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="58" x="375" y="665.6621">(NOCOM)</text><polygon fill="#5A6B84" points="841,736.4785,851,740.4785,841,744.4785,845,740.4785" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="590" x2="847" y1="740.4785" y2="740.4785"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="14" x="605" y="719.4189">10</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="145" x="639" y="711.5">SetPduMode(OFFLINE) +</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="173" x="639" y="727.3379">SetControllerMode(STOPPED)</text><polygon fill="#5A6B84" points="841,798.1543,851,802.1543,841,806.1543,845,802.1543" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="590" x2="847" y1="802.1543" y2="802.1543"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="14" x="605" y="781.0947">11</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="112" x="639" y="773.1758">CanIf_SetTrcvMode</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="103" x="639" y="789.0137">(STANDBY/SLEEP)</text><polygon fill="#5A6B84" points="1092,859.8301,1102,863.8301,1092,867.8301,1096,863.8301" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="853" x2="1098" y1="863.8301" y2="863.8301"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="14" x="868" y="842.7705">12</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="122" x="902" y="834.8516">CanTrcv_SetOpMode</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="103" x="902" y="850.6895">(STANDBY/SLEEP)</text><!--SRC=[ZP7FI-D05CVl-Ij6JnLfSrrAMwYnXK2RXBOU5eGoRSRku6GcEvbPyUf11MNPrUB57oXuy2OU5brPzezPscRtlzYPn1_OL152tWpVptll-zxCOTedqaUWK32VFi4OYSnG1YGlFg40vTTx1QnkHhIEQGWv3807kS1z748gFEZxc0x01qDWGH2mMD3yitrWGTf-YFQQgVuTtly2_bxVJcws_Xt-7jrzdUpln9Vtu-EpqQzp0qh1g0nwY1lXSsqmFxuVniChKnTLSR9xEmzW1AgU1qgb0KU8LYel4ZIef4r42DkOrhGb9VQ8H5d9NbDIA7b8PeY9-LA9SKW7MZQqWtmbRLTCGhU5FaiK2NrcFihLLngD1IC1D9ZqBgRn5JH1KbQPAQQnsqP2Tqz0nsqrgocgY1HDh1KVJnftmsdubReMeu8pGX3N2Qiqr-vKMvtQybivdYyVOAlgsFMkwpHif_PaAJFgonuszN4V2ipeZ6vJ-roIaShFPANBAfV1w6ul7lumuzEB-EHySlHp_EqxA9VVjN5Lnd4jjpbZqESHSswzdim65bTfPblAlUjvR-_gyTtIMPtbfOzckr6hUUzxm4pMVm00]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="620" viewBox="0 0 1080 620">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 10.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1080" height="620" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="540" y="34" text-anchor="middle" font-size="18" class="title">ComM → CanSM → CanIf / CanTrcv 请求链与指示回传</text>
+  <text x="540" y="54" text-anchor="middle" font-size="12" class="subtitle">分层职责：ComM 表达意图 → CanSM 编排顺序 → CanIf / CanTrcv 执行硬件切换并异步回传 Indication</text>
+
+  <!-- 3. 主视觉区 -->
+  <rect x="24" y="68" width="1032" height="482" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 4. 生命线 -->
+  <line x1="100" y1="122" x2="100" y2="540" stroke="#CBD5E1" stroke-width="1.6" stroke-dasharray="5,4"/>
+  <line x1="300" y1="122" x2="300" y2="540" stroke="#CBD5E1" stroke-width="1.6" stroke-dasharray="5,4"/>
+  <line x1="510" y1="122" x2="510" y2="540" stroke="#CBD5E1" stroke-width="1.6" stroke-dasharray="5,4"/>
+  <line x1="762" y1="122" x2="762" y2="540" stroke="#CBD5E1" stroke-width="1.6" stroke-dasharray="5,4"/>
+  <line x1="986" y1="122" x2="986" y2="540" stroke="#CBD5E1" stroke-width="1.6" stroke-dasharray="5,4"/>
+
+  <!-- 5. 参与者卡片 -->
+  <g filter="url(#card-shadow)">
+    <rect x="38" y="80" width="124" height="42" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+    <text x="100" y="106" text-anchor="middle" font-size="12.5" class="label-green">应用 / ComM 用户</text>
+
+    <rect x="244" y="80" width="112" height="42" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+    <text x="300" y="106" text-anchor="middle" font-size="12.5" class="label-yellow">ComM</text>
+
+    <rect x="454" y="80" width="112" height="42" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+    <text x="510" y="106" text-anchor="middle" font-size="12.5" class="label-blue">CanSM</text>
+
+    <rect x="706" y="80" width="112" height="42" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+    <text x="762" y="106" text-anchor="middle" font-size="12.5" class="label-purple">CanIf</text>
+
+    <rect x="926" y="80" width="120" height="42" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+    <text x="986" y="106" text-anchor="middle" font-size="12.5" class="label-orange">CanTrcv</text>
+  </g>
+
+  <!-- 6. 阶段一：唤醒 / 请求 FULL -->
+  <!-- 1: APP -> ComM -->
+  <line x1="100" y1="158" x2="294" y2="158" stroke="#5B9A4D" stroke-width="1.6" marker-end="url(#arr-green)"/>
+  <rect x="112" y="137" width="176" height="18" rx="6" fill="#FFFFFF" stroke="#8EBE82" stroke-width="0.9"/>
+  <text x="200" y="150" text-anchor="middle" font-size="10.5" class="body">① ComM_RequestComMode(FULL)</text>
+
+  <!-- 2: ComM -> CanSM -->
+  <line x1="300" y1="188" x2="504" y2="188" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <rect x="314" y="167" width="182" height="18" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="405" y="180" text-anchor="middle" font-size="10.5" class="body">② CanSM_RequestComMode(FULL)</text>
+
+  <!-- 3: CanSM -> CanIf SetTrcvMode -->
+  <line x1="510" y1="218" x2="756" y2="218" stroke="#7A96BC" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <rect x="544" y="197" width="184" height="18" rx="6" fill="#FFFFFF" stroke="#9DB4D1" stroke-width="0.9"/>
+  <text x="636" y="210" text-anchor="middle" font-size="10.5" class="body">③ CanIf_SetTrcvMode(NORMAL)</text>
+
+  <!-- 4: CanIf -> CanTrcv SetOpMode -->
+  <line x1="762" y1="248" x2="980" y2="248" stroke="#7B5FB5" stroke-width="1.6" marker-end="url(#arr-purple)"/>
+  <rect x="786" y="227" width="176" height="18" rx="6" fill="#FFFFFF" stroke="#A994D1" stroke-width="0.9"/>
+  <text x="874" y="240" text-anchor="middle" font-size="10.5" class="body">④ CanTrcv_SetOpMode(NORMAL)</text>
+
+  <!-- 5: CanSM -> CanIf SetControllerMode -->
+  <line x1="510" y1="278" x2="756" y2="278" stroke="#7A96BC" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <rect x="520" y="257" width="232" height="18" rx="6" fill="#FFFFFF" stroke="#9DB4D1" stroke-width="0.9"/>
+  <text x="636" y="270" text-anchor="middle" font-size="10.5" class="body">⑤ CanIf_SetControllerMode(STARTED)</text>
+
+  <!-- 6: CanSM -> CanIf SetPduMode -->
+  <line x1="510" y1="308" x2="756" y2="308" stroke="#7A96BC" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <rect x="530" y="287" width="212" height="18" rx="6" fill="#FFFFFF" stroke="#9DB4D1" stroke-width="0.9"/>
+  <text x="636" y="300" text-anchor="middle" font-size="10.5" class="body">⑥ CanIf_SetPduMode(CANIF_ONLINE)</text>
+
+  <!-- 7: CanIf --> CanSM Indication -->
+  <line x1="762" y1="340" x2="516" y2="340" stroke="#7B5FB5" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#arr-purple)"/>
+  <rect x="518" y="319" width="236" height="18" rx="6" fill="#F0EBFA" stroke="#A994D1" stroke-width="0.9"/>
+  <text x="636" y="332" text-anchor="middle" font-size="10.5" class="body">⑦ ControllerModeIndication(STARTED)</text>
+
+  <!-- 8: CanSM --> ComM ModeIndication -->
+  <line x1="510" y1="370" x2="306" y2="370" stroke="#5B9A4D" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#arr-green)"/>
+  <rect x="310" y="349" width="190" height="18" rx="6" fill="#EAF4E4" stroke="#8EBE82" stroke-width="0.9"/>
+  <text x="405" y="362" text-anchor="middle" font-size="10.5" class="body">⑧ ComM_BusSM_ModeInd(FULL)</text>
+
+  <!-- 7. 分隔带：下电/睡眠方向 -->
+  <line x1="250" y1="398" x2="1036" y2="398" stroke="#AAB8CC" stroke-width="1.3" stroke-dasharray="6,3"/>
+  <rect x="480" y="387" width="260" height="22" rx="11" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.1"/>
+  <text x="610" y="402" text-anchor="middle" font-size="11" class="label-blue">下电 / 睡眠方向（NOCOM 序列）</text>
+
+  <!-- 9: ComM -> CanSM NOCOM -->
+  <line x1="300" y1="436" x2="504" y2="436" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <rect x="312" y="415" width="186" height="18" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="405" y="428" text-anchor="middle" font-size="10.5" class="body">⑨ CanSM_RequestComMode(NOCOM)</text>
+
+  <!-- 10: CanSM -> CanIf OFFLINE + STOPPED -->
+  <line x1="510" y1="468" x2="756" y2="468" stroke="#7A96BC" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <rect x="518" y="447" width="236" height="18" rx="6" fill="#FFFFFF" stroke="#9DB4D1" stroke-width="0.9"/>
+  <text x="636" y="460" text-anchor="middle" font-size="10.5" class="body">⑩ SetPdu(OFFLINE) + SetCtrl(STOPPED)</text>
+
+  <!-- 11: CanSM -> CanIf SetTrcvMode STANDBY/SLEEP -->
+  <line x1="510" y1="500" x2="756" y2="500" stroke="#7A96BC" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <rect x="518" y="479" width="236" height="18" rx="6" fill="#FFFFFF" stroke="#9DB4D1" stroke-width="0.9"/>
+  <text x="636" y="492" text-anchor="middle" font-size="10.5" class="body">⑪ CanIf_SetTrcvMode(STANDBY/SLEEP)</text>
+
+  <!-- 12: CanIf -> CanTrcv SetOpMode STANDBY/SLEEP -->
+  <line x1="762" y1="530" x2="980" y2="530" stroke="#7B5FB5" stroke-width="1.6" marker-end="url(#arr-purple)"/>
+  <rect x="767" y="509" width="214" height="18" rx="6" fill="#FFFFFF" stroke="#A994D1" stroke-width="0.9"/>
+  <text x="874" y="522" text-anchor="middle" font-size="10.5" class="body">⑫ CanTrcv_SetOpMode(STANDBY/SLEEP)</text>
+
+  <!-- 8. 底部总结栏 -->
+  <rect x="24" y="560" width="1032" height="46" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="580" text-anchor="middle" font-size="12" class="label-blue">建链与下电严格反序：上电先切 Trcv NORMAL → 启 Ctrl STARTED → 开 PDU ONLINE；下电反之，须等 Trcv 进 Standby/Sleep</text>
+  <text x="540" y="597" text-anchor="middle" font-size="11" class="muted">排障高频坑：CanSM 通道、CanIf 控制器与 CanTrcv 索引三方映射错位，会导致控制器 STARTED 但总线无电平或指示永远不来</text>
+</svg>

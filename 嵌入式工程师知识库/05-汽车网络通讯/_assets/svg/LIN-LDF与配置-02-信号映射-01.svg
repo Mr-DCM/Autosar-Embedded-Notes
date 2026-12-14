@@ -1,1 +1,123 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="636px" preserveAspectRatio="none" style="width:640px;height:636px;background:#FFFFFF;" version="1.1" viewBox="0 0 640 636" width="640px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="296" x="164.75" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="260" x="182.75" y="42.0459">&#20449;&#21495;&#20174; LDF &#21040;&#24635;&#32447;&#20301;&#30340;&#37197;&#32622;&#38142;&#36335;</text><!--entity LDF--><g id="elem_LDF"><rect fill="#EAF4E4" height="70.3154" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="154" x="83" y="77.7568"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="24" x="101" y="109.5122">LDF</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="118" x="101" y="126.6699">signals + frames &#33410;</text></g><!--entity SYS--><g id="elem_SYS"><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="137" x="91.5" y="253.0668"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="101" x="109.5" y="284.8222">&#31995;&#32479;&#25551;&#36848; ARXML</text></g><!--entity COM--><g id="elem_COM"><rect fill="#F0EBFA" height="53.1577" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="133" x="7.5" y="423.3868"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="97" x="25.5" y="455.1422">Com (ECU &#37197;&#32622;)</text></g><!--entity LIF--><g id="elem_LIF"><rect fill="#FDF0E3" height="53.1577" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="63" x="269.5" y="423.3868"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="27" x="287.5" y="455.1422">LinIf</text></g><!--entity DRV--><g id="elem_DRV"><rect fill="#FFF2CC" height="53.1577" rx="7" ry="7" style="stroke:#BF9000;stroke-width:1.6;" width="76" x="36" y="577.6968"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="40" x="54" y="609.4522">LinDrv</text></g><g id="elem_GMN11"><path d="M407.5,418.2268 L407.5,481.7 A7,7 0 0 0 414.5,488.7 L625.5,488.7 A7,7 0 0 0 632.5,481.7 L632.5,421.2268 L622.5,411.2268 L414.5,411.2268 A7,7 0 0 0 407.5,418.2268 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><path d="M622.5,411.2268 L622.5,417.7268 A3.5,3.5 0 0 0 626,421.2268 L632.5,421.2268 L622.5,411.2268 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="188" x="421.5" y="437.9822">Com &#21482;&#35748;&#8220;Signal &#22312; PDU &#37324;&#30340;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="145" x="421.5" y="455.1399">&#36215;&#22987;&#20301; / &#38271;&#24230; / &#31471;&#24207;&#8221;&#65292;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="93" x="421.5" y="472.2976">&#19981;&#30452;&#25509;&#35299;&#26512; LDF</text></g><!--link LDF to SYS--><g id="link_LDF_SYS"><path d="M160,148.4468 C160,179.5768 160,218.6668 160,246.7868 " fill="none" id="LDF-to-SYS" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="160,252.7868,164,243.7868,160,247.7868,156,243.7868,160,252.7868" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="192" x="169" y="197.7641">&#24037;&#20855;&#23548;&#20986;&#20026; ISignalGroup / ISignal</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="152" x="189" y="213.602">(&#32593;&#32476;&#35821;&#20041;&#65292;&#21547;&#31471;&#24207;&#19982;&#20301;&#20559;&#31227;)</text></g><!--link SYS to COM--><g id="link_SYS_COM"><path d="M91.11,304.6168 C50.1,318.8768 6,334.2268 6,334.2268 C6,334.2268 6,383.2268 6,383.2268 C6,383.2268 23.8064,400.4363 42.8064,418.8063 " fill="none" id="SYS-to-COM" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="47.12,422.9768,43.43,413.8453,43.5254,419.5014,37.8693,419.5968,47.12,422.9768" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="184" x="15" y="355.9241">ECU &#25552;&#21462;: ISignal &#8594; Com Signal</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="165" x="24.5" y="371.762">SignalToPduMapping &#23450;&#24231;&#20301;</text></g><!--link SYS to LIF--><g id="link_SYS_LIF"><path d="M189.91,306.4968 C205.76,320.1968 222,334.2268 222,334.2268 C222,334.2268 256.368,384.1345 279.668,417.9845 " fill="none" id="SYS-to-LIF" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="283.07,422.9268,281.2619,413.2454,280.235,418.8082,274.6722,417.7813,283.07,422.9268" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="114" x="263.42" y="355.9241">frame &#8594; LinIfFrame</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="102" x="269.42" y="371.762">(PID / &#38271;&#24230; / &#26657;&#39564;)</text></g><!--link COM to DRV--><g id="link_COM_DRV"><path d="M74,476.7968 C74,504.8068 74,543.2568 74,571.3168 " fill="none" id="COM-to-DRV" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="74,577.3168,78,568.3168,74,572.3168,70,568.3168,74,577.3168" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="173" x="83" y="538.3941">&#21457;&#36865;&#38142;: PduR &#8594; LinIf &#8594; LinDrv</text></g><!--link COM to GMN11--><g id="link_COM_GMN11"><path d="M131.86,422.9568 C189.51,396.0568 269.5,358.7268 269.5,358.7268 C269.5,358.7268 332.5,358.7268 332.5,358.7268 C332.5,358.7268 388.58,386.0168 439.39,410.7368 " fill="none" id="COM-GMN11" style="stroke:#5A6B84;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/></g><!--SRC=[PPBTRz9G6CRl-rUyxch40FVDGcB06HA81DHemWtR3gond3QbrNZ7Z7D-06KQlPZuiUZ4R16Mg2csG_uNqjEFA_y5tzEEELtIfETDd_FqzppdN9Bekcni44YbqcUFhYXoAwqQJJcfRv8cITvTIqau2RgaomJSsJupBTVfGI6t2kp9iTTsV7lcJhl-tgDmk-jFH-7BNu4r5WIDhEirsi1DIwYjqfRKe3Mv1PUXhjMQf0N1iuTBK6j5JYih3OqGcicSt-P_StpdlMUQmUmOhfHl5mkHldAdWlersI3_ohDA4vQlPcz2p968nDdhHHIhXgRA_yaB4itNOu0y1r0q_71HazFkHQ9S-HQA7X1PLkwZIE3KoMGceX61MGTissBZ4xPZknCRyfKexJLDCLH8ByOgNVQdkxup2CPVtPzFVvzqMF_8FnepstGdFIoHRPd-q4a8t9IRSteHU2RFx3FpjRXmWldZ5y03BupZzmsbj64KQwegqGQmqHwpX-XwPiU3Yd7zaK5KmIeVaQoKpo5f-6h6xC-uy3xiXuUTXC0H-5wU7tEQks5x2uzO1FnJ-Q_BOeLr2LJH2MXIOrC7fNwQWRCoyp0OVPgt1wSPsE0Bb79uNZiTl3rL6lomsF0v0f_dYEkPjzzYMrNgJhh-c-zUxo0OVlJUzVdT-GC0]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="470" viewBox="0 0 1080 470">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 11px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1080" height="470" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="540" y="34" text-anchor="middle" font-size="18" class="title">信号从 LDF 到总线位的配置链路（ARXML → Com → LinDrv）</text>
+  <text x="540" y="54" text-anchor="middle" font-size="12" class="subtitle">LDF 定座位，ISignal 讲网络语义，Com Signal 讲本 ECU 打包语义；小端序（LITTLE）贯穿全链</text>
+
+  <!-- 3. 主视觉区 -->
+  <rect x="24" y="70" width="1032" height="324" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 顶部旁路走廊：ARXML -> LinIf（frame -> LinIfFrame） -->
+  <path d="M 326 144 V 116 H 745 V 138" fill="none" stroke="#7A96BC" stroke-width="1.7" marker-end="url(#arr-blue)"/>
+  <rect x="400" y="84" width="268" height="24" rx="12" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="534" y="100" text-anchor="middle" font-size="11" class="label-blue">frame → LinIfFrame（PID / 长度 / 校验）</text>
+
+  <!-- 5 个主链路卡片（L -> R） -->
+  <!-- 1. LDF -->
+  <g filter="url(#card-shadow)">
+    <rect x="42" y="144" width="166" height="128" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+    <rect x="43" y="145" width="164" height="28" rx="9" fill="#DCEFD2"/>
+    <text x="125" y="164" text-anchor="middle" font-size="12" class="label-green">1. LDF 源文件</text>
+    <text x="54" y="190" font-size="11" class="mono">signals + frames</text>
+    <text x="54" y="210" font-size="11" class="body">• 位宽 / 初值 / 发布订阅</text>
+    <text x="54" y="228" font-size="11" class="body">• 连续小端 bit offset</text>
+    <text x="54" y="246" font-size="11" class="body">• signal_encoding_types</text>
+    <text x="54" y="264" font-size="10.5" class="muted">唯一真源（Single Source）</text>
+  </g>
+  <path d="M 208 208 L 236 208" fill="none" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+
+  <!-- 2. 系统描述 ARXML -->
+  <g filter="url(#card-shadow)">
+    <rect x="242" y="144" width="168" height="128" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="243" y="145" width="166" height="28" rx="9" fill="#DDE9F6"/>
+    <text x="326" y="164" text-anchor="middle" font-size="12" class="label-blue">2. 系统描述 ARXML</text>
+    <text x="254" y="190" font-size="11" class="mono">ISignal / ISignalGroup</text>
+    <text x="254" y="210" font-size="11" class="body">• 跨 ECU 网络语义信号</text>
+    <text x="254" y="228" font-size="11" class="body">• 含端序 LITTLE 与位偏移</text>
+    <text x="254" y="246" font-size="11" class="body">• 绑定帧 PDU 映射关系</text>
+    <text x="254" y="264" font-size="10.5" class="muted">工具从 LDF 自动导出</text>
+  </g>
+  <path d="M 410 208 L 438 208" fill="none" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+
+  <!-- 3. Com (ECU 配置) -->
+  <g filter="url(#card-shadow)">
+    <rect x="444" y="144" width="184" height="128" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+    <rect x="445" y="145" width="182" height="28" rx="9" fill="#E3DAF6"/>
+    <text x="536" y="164" text-anchor="middle" font-size="12" class="label-purple">3. Com（ECU 配置）</text>
+    <text x="456" y="190" font-size="11" class="mono">SignalToPduMapping</text>
+    <text x="456" y="210" font-size="11" class="body">• 提取 ISignal→Com Signal</text>
+    <text x="456" y="228" font-size="11" class="body">• ComBitPosition 定座位</text>
+    <text x="456" y="246" font-size="11" class="label-purple">• Endianness = LITTLE</text>
+    <text x="456" y="264" font-size="10.5" class="muted">只搬运 raw 原始值，不解析 LDF</text>
+  </g>
+  <path d="M 628 208 L 656 208" fill="none" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+
+  <!-- 4. PduR -> LinIf -->
+  <g filter="url(#card-shadow)">
+    <rect x="662" y="144" width="166" height="128" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+    <rect x="663" y="145" width="164" height="28" rx="9" fill="#FAE2C8"/>
+    <text x="745" y="164" text-anchor="middle" font-size="12" class="label-orange">4. PduR → LinIf</text>
+    <text x="674" y="190" font-size="11" class="mono">LinIfFrame / PDU</text>
+    <text x="674" y="210" font-size="11" class="body">• PduR 路由 PDU 进出</text>
+    <text x="674" y="228" font-size="11" class="body">• 挂接调度表槽位与 PID</text>
+    <text x="674" y="246" font-size="11" class="body">• 配 CLASSIC / ENHANCED</text>
+    <text x="674" y="264" font-size="10.5" class="muted">主节点按调度表触发发送</text>
+  </g>
+  <path d="M 828 208 L 856 208" fill="none" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+
+  <!-- 5. LinDrv -> 总线位 -->
+  <g filter="url(#card-shadow)">
+    <rect x="862" y="144" width="176" height="128" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+    <rect x="863" y="145" width="174" height="28" rx="9" fill="#FCE8B2"/>
+    <text x="950" y="164" text-anchor="middle" font-size="12" class="label-yellow">5. LinDrv → 总线位</text>
+    <text x="874" y="190" font-size="11" class="mono">D0..D7 (LSB first)</text>
+    <text x="874" y="210" font-size="11" class="body">• 驱动外设/UART 收发字节</text>
+    <text x="874" y="228" font-size="11" class="body">• 跨字节信号低字节在前</text>
+    <text x="874" y="246" font-size="11" class="body">• 例：MotorPos D0.0~D1.7</text>
+    <text x="874" y="264" font-size="10.5" class="muted">CANoe Graphic 核对物理值</text>
+  </g>
+
+  <!-- 底部两张细节说明卡 -->
+  <rect x="42" y="294" width="484" height="84" rx="10" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.2"/>
+  <text x="58" y="316" font-size="12" class="label-blue">物理值换算与整数化原则</text>
+  <text x="58" y="336" font-size="11.5" class="mono">物理值 = 原始值(raw) × scale + offset</text>
+  <text x="58" y="355" font-size="11" class="body">Com 层只传 raw 整数（ComSignalDataType 按位宽定）；换算在 SWC/RTE</text>
+  <text x="58" y="370" font-size="11" class="muted">按整数放大（如 ×10 存 0.1 mm）完成，避免浮点舍入误差</text>
+
+  <rect x="546" y="294" width="492" height="84" rx="10" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.2"/>
+  <text x="562" y="316" font-size="12" class="label-purple">LDF 变更后三方必查清单（防错位/串台）</text>
+  <text x="562" y="336" font-size="11.5" class="body">1. LDF 订阅者列表 ↔ 本 ECU Com 信号收发方向（漏写则无接收映射）</text>
+  <text x="562" y="354" font-size="11.5" class="body">2. SignalToPduMapping 起始位与位宽 overlap 检查（防两信号挤同一位区）</text>
+  <text x="562" y="370" font-size="11" class="muted">3. 禁止手改 Com 初值/位序，任一不符回 LDF 重新导出生成</text>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="406" width="1032" height="46" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="425" text-anchor="middle" font-size="12" class="label-blue">高频错因：ComSignalEndianness 误配为 BIG_ENDIAN（Motorola），导致 16 位信号高低字节颠倒</text>
+  <text x="540" y="443" text-anchor="middle" font-size="11" class="muted">排障直观法：在 CANoe Graphic 中将物理值曲线与原始字节 D0..D7 并排显示，错位与端序反转一眼可辨</text>
+</svg>

@@ -1,1 +1,123 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="628px" preserveAspectRatio="none" style="width:838px;height:628px;background:#FFFFFF;" version="1.1" viewBox="0 0 838 628" width="838px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="406" x="208.75" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="370" x="226.75" y="42.0459">Dcm &#20250;&#35805; / &#23433;&#20840;&#29366;&#24577;&#19982; S3Server &#23450;&#26102;&#22120;&#24635;&#35272;</text><path d="M318.5,425.1368 L487.5,425.1368 A7,7 0 0 1 494.5,432.1368 L494.5,498.6505 L311.5,498.6505 L311.5,432.1368 A7,7 0 0 1 318.5,425.1368 " fill="#EDF3FA" style="stroke:#EDF3FA;stroke-width:1.0;"/><path d="M311.5,498.6505 L494.5,498.6505 L494.5,613.1642 A7,7 0 0 1 487.5,620.1642 L318.5,620.1642 A7,7 0 0 1 311.5,613.1642 L311.5,498.6505 " fill="#EDF3FA" style="stroke:#EDF3FA;stroke-width:1.0;"/><rect fill="none" height="195.0273" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="183" x="311.5" y="425.1368"/><line style="stroke:#7A96BC;stroke-width:1.6;" x1="311.5" x2="494.5" y1="498.6505" y2="498.6505"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="121" x="342.5" y="457.1827">&#40664;&#35748;&#20250;&#35805; 0x01</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="124" x="341" y="480.9396">&#38145; 0&#65288;&#26410;&#35299;&#38145;&#65289;</text><g id="DSS.L0"><rect fill="#EDF3FA" height="99.5137" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="162" x="323.5" y="510.6505"/><line style="stroke:#7A96BC;stroke-width:1.6;" x1="323.5" x2="485.5" y1="584.1642" y2="584.1642"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="59" x="375" y="542.6964">locked</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="126" x="341.5" y="566.4532">&#23433;&#20840;&#35775;&#38382;&#26410;&#35299;&#38145;</text></g><g id="EXT"><rect fill="#EAF4E4" height="75.7568" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="157" x="192.5" y="86.1868"/><line style="stroke:#5B9A4D;stroke-width:1.6;" x1="192.5" x2="349.5" y1="135.9437" y2="135.9437"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="121" x="210.5" y="118.2327">&#25193;&#23637;&#20250;&#35805; 0x03</text></g><g id="PRG"><rect fill="#FDF0E3" height="75.7568" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="157" x="192.5" y="260.3868"/><line style="stroke:#E07B39;stroke-width:1.6;" x1="192.5" x2="349.5" y1="310.1437" y2="310.1437"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="121" x="210.5" y="292.4327">&#32534;&#31243;&#20250;&#35805; 0x02</text></g><ellipse cx="635" cy="298.2568" fill="#1F3A5F" rx="10" ry="10" style="stroke:#1F3A5F;stroke-width:1.0;"/><g id="elem_GMN12"><path d="M424.5,83.7568 L424.5,164.3877 A7,7 0 0 0 431.5,171.3877 L588.5,171.3877 A7,7 0 0 0 595.5,164.3877 L595.5,86.7568 L585.5,76.7568 L431.5,76.7568 A7,7 0 0 0 424.5,83.7568 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><path d="M585.5,76.7568 L585.5,83.2568 A3.5,3.5 0 0 0 589,86.7568 L595.5,86.7568 L585.5,76.7568 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="107" x="438.5" y="103.5122">&#36827;&#20837;&#21363;&#20174;&#38145; 0 &#36215;&#27493;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="134" x="438.5" y="120.6699">27 01/02 &#36890;&#36807; &#8594; &#38145; 1</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="134" x="438.5" y="137.8276">27 03/04 &#36890;&#36807; &#8594; &#38145; 2</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="124" x="438.5" y="154.9854">&#20999;&#25442;&#20250;&#35805; &#8594; &#36300;&#22238;&#38145; 0</text></g><g id="elem_GMN15"><path d="M569.5,490.9168 L569.5,554.39 A7,7 0 0 0 576.5,561.39 L823.5,561.39 A7,7 0 0 0 830.5,554.39 L830.5,493.9168 L820.5,483.9168 L576.5,483.9168 A7,7 0 0 0 569.5,490.9168 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><path d="M820.5,483.9168 L820.5,490.4168 A3.5,3.5 0 0 0 824,493.9168 L830.5,493.9168 L820.5,483.9168 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="154" x="583.5" y="510.6722">&#40664;&#35748;&#20250;&#35805;&#19981;&#21463; S3 &#36229;&#26102;&#24433;&#21709;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="172" x="583.5" y="527.8299">&#24120;&#39547;&#35786;&#26029;&#65288;19/22 &#35835;&#31867;&#24120;&#24320;&#65289;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="224" x="583.5" y="544.9876">&#22810;&#25968; Bootloader &#31105; 10 02 &#30452;&#20999; 10 03</text></g><!--link *start* to DSS--><g id="link_*start*_DSS"><path d="M629.06,306.6168 C610.69,329.3768 556,397.1368 556,397.1368 C556,397.1368 531.8938,416.7598 499.3038,443.2798 " fill="none" id="*start*-to-DSS" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="494.65,447.0668,504.1555,444.4888,498.5282,443.911,499.1061,438.2837,494.65,447.0668" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="24" x="590.55" y="385.8341">&#19978;&#30005;</text></g><!--link DSS to EXT--><g id="link_DSS_EXT"><path d="M445.79,424.7768 C452.89,408.6968 458,397.1368 458,397.1368 C458,397.1368 458,364.1368 458,364.1368 C458,364.1368 399,199.3868 399,199.3868 C399,199.3868 372.4395,183.9583 340.5595,165.4583 " fill="none" id="DSS-to-EXT" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="335.37,162.4468,341.1466,170.4237,339.6946,164.9564,345.1619,163.5044,335.37,162.4468" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="32" x="456.65" y="303.4541">10 03</text></g><!--link EXT to DSS--><g id="link_EXT_DSS"><path d="M197.89,162.3968 C119.45,202.4568 6,260.3868 6,260.3868 C6,260.3868 6,336.1368 6,336.1368 C6,336.1368 188.7441,421.5369 305.9841,476.3169 " fill="none" id="EXT-to-DSS" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="311.42,478.8568,304.9594,471.4231,306.8901,476.7403,301.5729,478.6709,311.42,478.8568" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="131" x="15" y="303.4541">10 01 &#25110; S3Server &#36229;&#26102;</text></g><!--link EXT to PRG--><g id="link_EXT_PRG"><path d="M271,162.4268 C271,191.3168 271,225.1068 271,253.9668 " fill="none" id="EXT-to-PRG" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="271,259.9668,275,250.9668,271,254.9668,267,250.9668,271,259.9668" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="92" x="280" y="221.0841">10 02&#65288;&#21047;&#20889;&#21069;&#65289;</text></g><!--link PRG to DSS--><g id="link_PRG_DSS"><path d="M280.14,336.5468 C286.92,364.2068 295,397.1368 295,397.1368 C295,397.1368 301.0998,404.1633 315.0398,420.2433 " fill="none" id="PRG-to-DSS" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="318.97,424.7768,316.097,415.3563,315.6948,420.9989,310.0523,420.5966,318.97,424.7768" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="131" x="304" y="385.8341">10 01 &#25110; S3Server &#36229;&#26102;</text></g><!--link EXT to GMN12--><g id="link_EXT_GMN12"><path d="M349.77,124.0668 C350.36,124.0668 350.67,124.0668 350.67,124.0668 C350.67,124.0668 405.3,124.0668 424.08,124.0668 " fill="none" id="EXT-GMN12" style="stroke:#5A6B84;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/></g><!--link DSS to GMN15--><g id="link_DSS_GMN15"><path d="M494.88,522.6568 C499.34,522.6568 502,522.6568 502,522.6568 C502,522.6568 540.19,522.6568 569.13,522.6568 " fill="none" id="DSS-GMN15" style="stroke:#5A6B84;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/></g><!--SRC=[XL5DRn9H5DtFhxXsQGBpWOcnQMPXQjouCEB2nBgWy4f9Xnap3CR4cC22Ta2d9jf22-f2MqjD2X8jJ39Z-2-6D_DOzIzutp20wSPa5dFlEVVSSy-xKT2pMZb789aK5vzb65f9V5ukQWbhcnH9OcSpMS1Ai0gMHc0zMuI9tsRzJo02xTLfhHisXa6bEd7t8PrA4_C5CH5e1wqXFUu65O-TsKB9obW4LgRU4UkTnEFIIqdUqAS7LP2kV3lu-9sTVSNgog-lGAO4w-aqhArjQcMYgl1A08WrD2ExGt8R-cmtwusdhTvYE9fy80clvnk3-ZaT72utfYB6lIUFKJjl4gAhwfmQ-ism-sP9LIBgmqVtaMgO6JsFHWJXwSrda4YeaRrLcBYDyE1Iu0LlSjrLa2MGKWB_vpqkCEifU2QrHtJtcDOTF5FWq5ABKsG8xEOoHZQiOOmBgV_nT0FlC0lvRGkCBMu6KsFZ3gsTKkVdnDkFiWPsEGekJX5IRgEGA2amhRJPU0_-xBu7Jf5ZB2LAjwvZ2cBKtWkSBt5G762ZjxJpEL8NY9u3xkEQ6RIEa_- -_yHrwBiMtX2xfxy7z8F3vLrtUkwnVYDeNc1YyXrHKO3rlN3W8KJz2eyEQIVjuF07t3KCIpCoEKmX_5QTvGnXvnUQZ1zYxkWl]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="516" viewBox="0 0 1080 516">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1080" height="516" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="540" y="34" text-anchor="middle" font-size="18" class="title">Dcm 会话 / 安全状态与 S3Server 定时器总览</text>
+  <text x="540" y="54" text-anchor="middle" font-size="12" class="subtitle">会话（SID 10）与安全（SID 27）正交两级门禁：切会话必复位安全锁至 0 · 非默认会话受 S3Server=5000ms 监督</text>
+
+  <!-- 3. 主视觉区 -->
+  <rect x="24" y="70" width="1032" height="372" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 上电起始点 -->
+  <circle cx="58" cy="202" r="10" fill="#2F4B6E"/>
+  <text x="58" y="228" text-anchor="middle" font-size="11" class="label-blue">上电</text>
+  <line x1="68" y1="202" x2="112" y2="202" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+
+  <!-- 三个会话状态主卡（水平零交叉主轴） -->
+  <g filter="url(#card-shadow)">
+    <!-- 默认会话 0x01 -->
+    <rect x="116" y="132" width="260" height="142" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+    <rect x="116" y="132" width="260" height="28" rx="12" fill="#DCE8F6" stroke="none"/>
+    <text x="246" y="151" text-anchor="middle" font-size="12.5" class="label-blue">默认会话 0x01 (Default)</text>
+
+    <rect x="132" y="168" width="228" height="26" rx="6" fill="#FFFFFF" stroke="#9DB4D1" stroke-width="1.1"/>
+    <text x="246" y="185" text-anchor="middle" font-size="11" class="label-blue">初始安全态：锁 0（locked 未解锁）</text>
+
+    <text x="246" y="213" text-anchor="middle" font-size="11" class="body">• 不受 S3Server 超时限制（常驻态）</text>
+    <text x="246" y="232" text-anchor="middle" font-size="11" class="body">• 19/22 读类常开，2E/31/刷写禁用</text>
+    <text x="246" y="251" text-anchor="middle" font-size="10.5" class="muted">• 多数 BL 禁 10 02 直切，须经 10 03</text>
+
+    <!-- 扩展会话 0x03 -->
+    <rect x="456" y="132" width="272" height="142" rx="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+    <rect x="456" y="132" width="272" height="28" rx="12" fill="#D7EACF" stroke="none"/>
+    <text x="592" y="151" text-anchor="middle" font-size="12.5" class="label-green">扩展会话 0x03 (Extended)</text>
+
+    <rect x="470" y="168" width="244" height="36" rx="6" fill="#FFFFFF" stroke="#8EBE82" stroke-width="1.1"/>
+    <text x="592" y="183" text-anchor="middle" font-size="11" class="label-green">进入即锁 0 · 逐级独立解锁</text>
+    <text x="592" y="198" text-anchor="middle" font-size="10.5" class="body">27 01/02→锁 1  |  27 03/04→锁 2</text>
+
+    <text x="592" y="224" text-anchor="middle" font-size="11" class="body">• 开放 2E 写标定 / 31 控制例程</text>
+    <text x="592" y="243" text-anchor="middle" font-size="11" class="body">• 物理/功能请求（含 3E 80）刷新 S3</text>
+    <text x="592" y="261" text-anchor="middle" font-size="10.5" class="muted">• 切换任何会话 → 立即跌回锁 0</text>
+
+    <!-- 编程会话 0x02 -->
+    <rect x="808" y="132" width="234" height="142" rx="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+    <rect x="808" y="132" width="234" height="28" rx="12" fill="#F9DFC7" stroke="none"/>
+    <text x="925" y="151" text-anchor="middle" font-size="12.5" class="label-orange">编程会话 0x02 (Programming)</text>
+
+    <rect x="822" y="168" width="206" height="26" rx="6" fill="#FFFFFF" stroke="#E5A272" stroke-width="1.1"/>
+    <text x="925" y="185" text-anchor="middle" font-size="11" class="label-orange">切入即归 锁 0（须重解 27）</text>
+
+    <text x="925" y="213" text-anchor="middle" font-size="11" class="body">• 仅开放 34/36/37 刷写与擦除</text>
+    <text x="925" y="232" text-anchor="middle" font-size="11" class="body">• 切入前查整车条件（否则 0x22）</text>
+    <text x="925" y="251" text-anchor="middle" font-size="10.5" class="muted">• 受 S3Server=5000ms 超时监督</text>
+  </g>
+
+  <!-- 主轴正向切换箭头 -->
+  <line x1="376" y1="202" x2="452" y2="202" stroke="#5B9A4D" stroke-width="2.0" marker-end="url(#arr-green)"/>
+  <text x="416" y="192" text-anchor="middle" font-size="11.5" class="label-green">10 03</text>
+  <text x="416" y="218" text-anchor="middle" font-size="10.5" class="muted">50 03</text>
+
+  <line x1="728" y1="202" x2="804" y2="202" stroke="#E07B39" stroke-width="2.0" marker-end="url(#arr-orange)"/>
+  <text x="768" y="192" text-anchor="middle" font-size="11.5" class="label-orange">10 02</text>
+  <text x="768" y="218" text-anchor="middle" font-size="10.5" class="muted">刷写前</text>
+
+  <!-- 顶部外围走廊：扩展 -> 默认（无交叉） -->
+  <polyline points="592,132 592,106 246,106 246,128" fill="none" stroke="#D9534F" stroke-width="1.7" stroke-dasharray="6,3" marker-end="url(#arr-red)"/>
+  <rect x="299" y="77" width="240" height="22" rx="11" fill="#FFFFFF" stroke="#D9534F" stroke-width="1.1"/>
+  <text x="419" y="92" text-anchor="middle" font-size="11" class="label-red">10 01 切回 或 S3Server (5000ms) 超时</text>
+
+  <!-- 底部外围走廊：编程 -> 默认（无交叉） -->
+  <polyline points="925,274 925,304 246,304 246,278" fill="none" stroke="#D9534F" stroke-width="1.7" stroke-dasharray="6,3" marker-end="url(#arr-red)"/>
+  <rect x="446" y="311" width="280" height="22" rx="11" fill="#FFFFFF" stroke="#D9534F" stroke-width="1.1"/>
+  <text x="586" y="326" text-anchor="middle" font-size="11" class="label-red">10 01 或 S3 超时 → 回默认会话 + 锁归 0</text>
+
+  <!-- 底部两张工程规则卡 -->
+  <g filter="url(#card-shadow)">
+    <rect x="38" y="346" width="490" height="82" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.3"/>
+    <text x="283" y="366" text-anchor="middle" font-size="12" class="label-purple">SID 27 安全等级与错误延时惩罚（DcmDspSecurityRow）</text>
+    <text x="283" y="387" text-anchor="middle" font-size="11" class="body">• 锁 1 与锁 2 独立判定，解开锁 2 不代表自动拥有锁 1 权限</text>
+    <text x="283" y="405" text-anchor="middle" font-size="11" class="body">• Key 连续错误达 Attempts（如 3 次）→ 触发 DelayTime（10s），期间回 NRC 0x37</text>
+
+    <rect x="552" y="346" width="490" height="82" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.3"/>
+    <text x="797" y="366" text-anchor="middle" font-size="12" class="label-yellow">S3Server 保活与会话切换副作用清单</text>
+    <text x="797" y="387" text-anchor="middle" font-size="11" class="body">• 长操作期间发 0x78（P2*）时 S3 暂停，TxConfirmation 后重启 5000ms 计时</text>
+    <text x="797" y="405" text-anchor="middle" font-size="11" class="body">• 产线常见坑：27 解锁后又发 10 03 确认会话 → 安全锁被瞬间清零，后续 2E 回 0x33</text>
+  </g>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="454" width="1032" height="48" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="474" text-anchor="middle" font-size="12" class="label-blue">配置排障速查：漏配 0x02 行 → 10 02 回 0x12；已配但当前会话禁切 → 回 0x7E；切编程条件不足 → 回 0x22</text>
+  <text x="540" y="492" text-anchor="middle" font-size="11" class="muted">P2ServerMax / P2*ServerMax 按会话行（DcmDspSessionRow）分别配置，且必须满足 P2ServerMax &lt; P2*ServerMax</text>
+</svg>

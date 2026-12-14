@@ -12,28 +12,28 @@
 
   <!-- Container 1: Wire Frame Layouts -->
   <rect x="28" y="54" width="1004" height="206" rx="12" fill="#F7F9FC" stroke="#7A96BC" stroke-width="1.5"/>
-  <rect x="42" y="64" width="330" height="26" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
-  <text x="207" y="82" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" font-weight="bold" fill="#1F3A5F">1. Secured I-PDU 线缆布局（Classic CAN vs CAN-FD）</text>
+  <rect x="42" y="64" width="390" height="26" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="237" y="82" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" font-weight="bold" fill="#1F3A5F">1. Secured I-PDU 线缆布局（Classic CAN vs CAN-FD）</text>
 
   <!-- Classic CAN Row (8 Bytes) -->
   <text x="44" y="122" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" font-weight="bold" fill="#2F4B6E">Classic CAN (8 B)</text>
   <text x="44" y="139" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#4A5A72">Profile 1 (紧绷)</text>
 
-  <rect x="176" y="102" width="248" height="44" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
-  <text x="300" y="122" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" font-weight="bold" fill="#2F4B6E">Authentic I-PDU Payload</text>
-  <text x="300" y="138" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#3D4E66">Byte 0..3 (4 B = 32 bit)</text>
+  <rect x="176" y="102" width="224" height="44" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <text x="288" y="122" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" font-weight="bold" fill="#2F4B6E">Authentic I-PDU Payload</text>
+  <text x="288" y="138" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#3D4E66">Byte 0..3 (4 B = 32 bit)</text>
 
-  <rect x="428" y="102" width="110" height="44" rx="6" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
-  <text x="483" y="122" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" font-weight="bold" fill="#8A6100">Trunc-FV</text>
-  <text x="483" y="138" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#6E4E00">Byte 4 (8 bit)</text>
+  <rect x="404" y="102" width="110" height="44" rx="6" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+  <text x="459" y="122" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" font-weight="bold" fill="#8A6100">Trunc-FV</text>
+  <text x="459" y="138" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#6E4E00">Byte 4 (8 bit)</text>
 
-  <rect x="542" y="102" width="194" height="44" rx="6" fill="#FCEAEA" stroke="#C85A5A" stroke-width="1.5"/>
-  <text x="639" y="122" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" font-weight="bold" fill="#9E3333">Trunc-CMAC (MSB)</text>
-  <text x="639" y="138" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#9E3333">Byte 5..7 (3 B = 24 bit)</text>
+  <rect x="518" y="102" width="194" height="44" rx="6" fill="#FCEAEA" stroke="#C85A5A" stroke-width="1.5"/>
+  <text x="615" y="122" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" font-weight="bold" fill="#9E3333">Trunc-CMAC (MSB)</text>
+  <text x="615" y="138" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#9E3333">Byte 5..7 (3 B = 24 bit)</text>
 
-  <rect x="750" y="102" width="264" height="44" rx="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.2" stroke-dasharray="4,3"/>
-  <text x="882" y="121" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" font-weight="bold" fill="#B3541E">净荷仅剩 50% (4 B)</text>
-  <text x="882" y="138" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#8A4218">Profile 3 JASPAR: 4B Data + 4b FV + 28b MAC</text>
+  <rect x="720" y="102" width="294" height="44" rx="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="867" y="121" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" font-weight="bold" fill="#B3541E">净荷仅剩 50% (4 B)</text>
+  <text x="867" y="138" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="10.5" fill="#8A4218">Profile 3 JASPAR: 4B Data + 4b FV + 28b MAC</text>
 
   <!-- CAN-FD Row (16B / 24B / 64B) -->
   <text x="44" y="180" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" font-weight="bold" fill="#3F6F35">CAN-FD (16~64 B)</text>
@@ -101,22 +101,22 @@
   <text x="894" y="431" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" font-weight="bold" fill="#8A6100">随业务帧发送的 Tx Trunc-FV (8 bit)</text>
 
   <!-- Bottom Synchronization Flow -->
-  <rect x="44" y="450" width="290" height="70" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
-  <text x="189" y="473" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" font-weight="bold" fill="#1F3A5F">Master FvM（中央网关 / BCM）</text>
-  <text x="189" y="493" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#3D4E66">上电 Trip++ 写 NvM；周期 Reset++ 广播 Sync 帧</text>
-  <text x="189" y="510" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#3D4E66">断电重启后单调不回绕，防跨周期重放</text>
+  <rect x="44" y="450" width="292" height="70" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <text x="190" y="473" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" font-weight="bold" fill="#1F3A5F">Master FvM（中央网关 / BCM）</text>
+  <text x="190" y="493" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="10.5" fill="#3D4E66">上电 Trip++ 写 NvM；周期 Reset++ 广播 Sync 帧</text>
+  <text x="190" y="510" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="10.5" fill="#3D4E66">断电重启后单调不回绕，防跨周期重放</text>
 
-  <line x1="334" y1="485" x2="394" y2="485" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="336" y1="485" x2="364" y2="485" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arrow)"/>
 
-  <rect x="396" y="450" width="286" height="70" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
-  <text x="539" y="473" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" font-weight="bold" fill="#3F6F35">Slave ECU 接收重构（Fvm_GetRxFreshness）</text>
-  <text x="539" y="493" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#3F6F35">先用 ResetFlag 对齐 ResetCounter (Prev/Curr/Next)</text>
-  <text x="539" y="510" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#3F6F35">再拼接 Tx Msg 低位构造候选完整 64-bit FV</text>
+  <rect x="366" y="450" width="330" height="70" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+  <text x="531" y="473" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" font-weight="bold" fill="#3F6F35">Slave ECU 接收重构（Fvm_GetRxFreshness）</text>
+  <text x="531" y="493" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="10.5" fill="#3F6F35">先用 ResetFlag 对齐 ResetCounter (Prev/Curr/Next)</text>
+  <text x="531" y="510" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="10.5" fill="#3F6F35">再拼接 Tx Msg 低位构造候选完整 64-bit FV</text>
 
-  <line x1="682" y1="485" x2="742" y2="485" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="696" y1="485" x2="724" y2="485" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arrow)"/>
 
-  <rect x="744" y="450" width="270" height="70" rx="8" fill="#FCEAEA" stroke="#C85A5A" stroke-width="1.5"/>
-  <text x="879" y="473" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" font-weight="bold" fill="#9E3333">防重放红线（严格单调前向窗口）</text>
-  <text x="879" y="493" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#9E3333">仅允许 FV_cand &gt; FV_last 且在 MaxAttempt 内</text>
-  <text x="879" y="510" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#9E3333">严禁向后回退校验，校验通过才推进本地 FV</text>
+  <rect x="726" y="450" width="288" height="70" rx="8" fill="#FCEAEA" stroke="#C85A5A" stroke-width="1.5"/>
+  <text x="870" y="473" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12.5" font-weight="bold" fill="#9E3333">防重放红线（严格单调前向窗口）</text>
+  <text x="870" y="493" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="10.5" fill="#9E3333">仅允许 FV_cand &gt; FV_last 且在 MaxAttempt 内</text>
+  <text x="870" y="510" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="10.5" fill="#9E3333">严禁向后回退校验，校验通过才推进本地 FV</text>
 </svg>

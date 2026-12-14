@@ -1,1 +1,120 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="886px" preserveAspectRatio="none" style="width:1078px;height:886px;background:#FFFFFF;" version="1.1" viewBox="0 0 1078 886" width="1078px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="319" x="378" y="10"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="283" x="396" y="47.0459">0x14 &#28165;&#38500;&#35786;&#26029;&#20449;&#24687;&#19982;&#22238;&#35835;&#39564;&#35777;&#27969;&#31243;</text><rect fill="#F7F9FC" height="225.9868" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="772.5" x="86" y="411.7393"/><path d="M86,556.7305 L858.5,556.7305 L858.5,630.7261 A7,7 0 0 1 851.5,637.7261 L93,637.7261 A7,7 0 0 1 86,630.7261 L86,556.7305 " fill="#F7F9FC" style="stroke:none;stroke-width:1.0;"/><line style="stroke:#7A96BC;stroke-width:1.2;stroke-dasharray:5.0,5.0;" x1="130" x2="130" y1="141.0723" y2="816.7173"/><line style="stroke:#5B9A4D;stroke-width:1.2;stroke-dasharray:5.0,5.0;" x1="486" x2="486" y1="141.0723" y2="816.7173"/><line style="stroke:#7B5FB5;stroke-width:1.2;stroke-dasharray:5.0,5.0;" x1="803.5" x2="803.5" y1="141.0723" y2="816.7173"/><rect fill="#EDF3FA" height="47.1577" rx="6" ry="6" style="stroke:#7A96BC;stroke-width:1.6;" width="69" x="96" y="92.9146"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="39" x="111" y="121.6699">&#35786;&#26029;&#20202;</text><rect fill="#EDF3FA" height="47.1577" rx="6" ry="6" style="stroke:#7A96BC;stroke-width:1.6;" width="69" x="96" y="815.7173"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="39" x="111" y="844.4727">&#35786;&#26029;&#20202;</text><rect fill="#EAF4E4" height="47.1577" rx="6" ry="6" style="stroke:#5B9A4D;stroke-width:1.6;" width="59" x="457" y="92.9146"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="29" x="472" y="121.6699">Dcm</text><rect fill="#EAF4E4" height="47.1577" rx="6" ry="6" style="stroke:#5B9A4D;stroke-width:1.6;" width="59" x="457" y="815.7173"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="29" x="472" y="844.4727">Dcm</text><rect fill="#F0EBFA" height="64.3154" rx="6" ry="6" style="stroke:#7B5FB5;stroke-width:1.6;" width="90" x="758.5" y="75.7568"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="29" x="789" y="104.5122">Dem</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="60" x="773.5" y="121.6699">(&#25925;&#38556;&#36134;&#26412;)</text><rect fill="#F0EBFA" height="64.3154" rx="6" ry="6" style="stroke:#7B5FB5;stroke-width:1.6;" width="90" x="758.5" y="815.7173"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="29" x="789" y="844.4727">Dem</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="60" x="773.5" y="861.6304">(&#25925;&#38556;&#36134;&#26412;)</text><polygon fill="#5A6B84" points="474.5,184.9102,484.5,188.9102,474.5,192.9102,478.5,188.9102" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="130.5" x2="480.5" y1="188.9102" y2="188.9102"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="145.5" y="175.7695">1</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="216" x="172.5" y="175.7695">10 03 &#8594; 27 ...&#65288;&#28165;&#30721;&#24120;&#35201;&#27714;&#20250;&#35805;/&#35299;&#38145;&#65289;</text><polygon fill="#5A6B84" points="141.5,230.748,131.5,234.748,141.5,238.748,137.5,234.748" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;stroke-dasharray:2.0,2.0;" x1="135.5" x2="485.5" y1="234.748" y2="234.748"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="155.5" y="221.6074">2</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="77" x="182.5" y="221.6074">50 03 / 67 02</text><polygon fill="#5A6B84" points="474.5,276.5859,484.5,280.5859,474.5,284.5859,478.5,280.5859" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="130.5" x2="480.5" y1="280.5859" y2="280.5859"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="145.5" y="267.4453">3</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="110" x="172.5" y="267.4453">14 FF FF FF&#65288;&#20840;&#28165;&#65289;</text><polygon fill="#5A6B84" points="791.5,322.4238,801.5,326.4238,791.5,330.4238,795.5,326.4238" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="486.5" x2="797.5" y1="326.4238" y2="326.4238"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="501.5" y="313.2832">4</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="250" x="528.5" y="313.2832">Dem_SelectDTC + Dem_ClearDTC(0xFFFFFF)</text><path d="M808,346.4238 L808,392.4238 A7,7 0 0 0 815,399.4238 L1064,399.4238 A7,7 0 0 0 1071,392.4238 L1071,349.4238 L1061,339.4238 L815,339.4238 A7,7 0 0 0 808,346.4238 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><path d="M1061,339.4238 L1061,345.9238 A3.5,3.5 0 0 0 1064.5,349.4238 L1071,349.4238 L1061,339.4238 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="188" x="822" y="366.1792">&#37325;&#32622;&#29366;&#24577;&#20301;&#12289;&#21024;&#24555;&#29031;/&#25193;&#23637;&#25968;&#25454;&#12289;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="226" x="822" y="383.3369">&#28165;&#21457;&#29983;/&#32769;&#21270;&#35745;&#25968;&#65307;&#32622;"&#33258;&#19978;&#27425;&#28165;&#38500;"&#22522;&#20934;</text><path d="M93,411.7393 L164,411.7393 L164,436.897 L154,446.897 L86,446.897 L86,418.7393 A7,7 0 0 1 93,411.7393 " fill="#EDF3FA" style="stroke:#7A96BC;stroke-width:1.6;"/><rect fill="none" height="225.9868" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="772.5" x="86" y="411.7393"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="17" x="109" y="434.4946">alt</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="62" x="187" y="435.4946">[&#28165;&#38500;&#25104;&#21151;]</text><polygon fill="#5A6B84" points="497.5,498.8926,487.5,502.8926,497.5,506.8926,493.5,502.8926" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;stroke-dasharray:2.0,2.0;" x1="491.5" x2="802.5" y1="502.8926" y2="502.8926"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="511.5" y="489.752">5</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="30" x="538.5" y="489.752">E_OK</text><polygon fill="#5A6B84" points="141.5,544.7305,131.5,548.7305,141.5,552.7305,137.5,548.7305" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;stroke-dasharray:2.0,2.0;" x1="135.5" x2="485.5" y1="548.7305" y2="548.7305"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="155.5" y="535.5898">6</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="137" x="182.5" y="535.5898">54&#65288;&#27491;&#21709;&#24212;&#65292;&#20165; 1 &#23383;&#33410;&#65289;</text><line style="stroke:#7A96BC;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="86" x2="858.5" y1="557.7305" y2="557.7305"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="141" x="99" y="579.4858">[&#36710;&#20917;&#19981;&#28385;&#36275; / &#32452;&#19981;&#23384;&#22312;]</text><polygon fill="#5A6B84" points="141.5,625.7261,131.5,629.7261,141.5,633.7261,137.5,629.7261" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;stroke-dasharray:2.0,2.0;" x1="135.5" x2="485.5" y1="629.7261" y2="629.7261"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="155.5" y="616.5854">7</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="111" x="182.5" y="616.5854">7F 14 22 / 7F 14 31</text><polygon fill="#5A6B84" points="474.5,678.564,484.5,682.564,474.5,686.564,478.5,682.564" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="130.5" x2="480.5" y1="682.564" y2="682.564"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="145.5" y="669.4233">8</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="120" x="172.5" y="669.4233">19 02 FF&#65288;&#22238;&#35835;&#39564;&#35777;&#65289;</text><polygon fill="#5A6B84" points="141.5,724.4019,131.5,728.4019,141.5,732.4019,137.5,728.4019" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;stroke-dasharray:2.0,2.0;" x1="135.5" x2="485.5" y1="728.4019" y2="728.4019"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="155.5" y="715.2612">9</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="289" x="182.5" y="715.2612">59 02 FF&#65288;&#24050;&#26080;&#31435;&#26696;&#35760;&#24405;&#65292;&#20165;&#36820;&#22238; AvailabilityMask&#65289;</text><path d="M5,748.4019 L5,794.4019 A7,7 0 0 0 12,801.4019 L249,801.4019 A7,7 0 0 0 256,794.4019 L256,751.4019 L246,741.4019 L12,741.4019 A7,7 0 0 0 5,748.4019 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><path d="M246,741.4019 L246,747.9019 A3.5,3.5 0 0 0 249.5,751.4019 L256,751.4019 L246,741.4019 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="214" x="19" y="768.1572">&#27880;&#24847; bit4/6 &#21487;&#33021;&#32622;"&#26410;&#27979;&#35797;"(0x50)&#65292;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="78" x="19" y="785.3149">&#24182;&#38750;&#25925;&#38556;&#22797;&#21457;</text><!--SRC=[RP9VJzfG6CRl-odUSQLPe82ecJ4aYyBDOfPCBvUOWcVQM0efnRWxwqGHPUuFwARuXsYKeL2Tqp61-5ssdjF35L_1qqA82pRdec_Fy_xEUvwdpqGvB2Lc4BXSV7UfqQWKvsE9YEHKvr04EUT3Bf5Ld2gg4WBteiS7f9fiVZ-XUffibutx0j5qe_eHxnrGlTOiRL9T8pUQMTpWX8GQbHEH45AucA2eObYC2R8AZavdhUG08GvJWScfm1iO7Gr92UJt_oyT3qTiqVZO15FCAWZ9FH8KUIltaLookPkdlqv9_gA_tHAmMc899IPPMAvpZjDlmqR0umRt0FnT_GBUOMQ1grLFiOkPHngkLkcfHgwMZVekrVTvUdRSp6gj-ZfdDJePe8CQWK6RmSFGCBYzlIVu81XiBmR7oIBZTp5-Uy0HOEDFJo89XTNngJ5uRjTZ4X8KLlQv5uFsqy_9KHM18ixEgH1zPxLo0CsrZDcecEbRigGPZSo_9GsdZl3zkPayuydw3toL8xbBagcm3QPcX-EjpsRsaATCkBbDAmMstQhlCOQ3hfMCQffS5DhPEl3X7LvRvP0y0zR9d22fdTX9wXDE7pAUDRwpUzV0zEjNriSUXtoMh-LZ_3M3xxAj-gPHIu87S7c7ffSjCv0KHq0RftZrngXcIAr0Rw-PesPjXPMu_0tdYqznXuEMlLulaxPV1ppMjBqPl639T09uz8S-dUOZxU-VPEV8FDyWXHIjNE96hZqwlSyo3BnS44H928cIgBwV4EBp5ivEABg0b0xGilowI5Qs82IgFdu8y9PEFpGijqc-H6usg9vpi8G7tVsCpTJupsrp_w3z8-EJ30khw_y3]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="600" viewBox="0 0 1080 600">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1080" height="600" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="540" y="34" text-anchor="middle" font-size="18" class="title">0x14 清除诊断信息与回读验证流程</text>
+  <text x="540" y="54" text-anchor="middle" font-size="12" class="subtitle">先切扩展会话/解锁 → 按 groupOfDTC 粒度重置 Dem 账本 → 完成完整操作循环后 0x19 回读闭环</text>
+
+  <!-- 3. 主视觉区 -->
+  <rect x="24" y="70" width="1032" height="444" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 生命线（无箭头虚线） -->
+  <line x1="158" y1="126" x2="158" y2="504" stroke="#AAB8CC" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <line x1="538" y1="126" x2="538" y2="504" stroke="#AAB8CC" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <line x1="816" y1="126" x2="816" y2="504" stroke="#AAB8CC" stroke-width="1.5" stroke-dasharray="5,4"/>
+
+  <!-- 参与者卡片 -->
+  <rect x="68" y="82" width="180" height="44" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="158" y="109" text-anchor="middle" font-size="12.5" class="label-blue">诊断仪（Tester）</text>
+
+  <rect x="448" y="82" width="180" height="44" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="538" y="109" text-anchor="middle" font-size="12.5" class="label-green">Dcm（诊断通信管理）</text>
+
+  <rect x="726" y="82" width="180" height="44" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="816" y="109" text-anchor="middle" font-size="12.5" class="label-purple">Dem（故障账本）</text>
+
+  <!-- 消息步骤 -->
+  <!-- 1 -->
+  <line x1="158" y1="156" x2="534" y2="156" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <text x="348" y="149" text-anchor="middle" font-size="11.5" class="body">① 10 03 → 27 01/02（清码常要求扩展会话/安全解锁）</text>
+
+  <!-- 2 -->
+  <line x1="538" y1="188" x2="162" y2="188" stroke="#5B9A4D" stroke-width="1.7" stroke-dasharray="5,3" marker-end="url(#arr-green)"/>
+  <text x="348" y="181" text-anchor="middle" font-size="11.5" class="body">② 50 03 / 67 02（前置会话与解锁确认）</text>
+
+  <!-- 3 -->
+  <line x1="158" y1="222" x2="534" y2="222" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <text x="348" y="215" text-anchor="middle" font-size="11.5" class="body">③ 14 FF FF FF（定长 4B 无子功能：全清 / 组清 / 单清）</text>
+
+  <!-- 4 -->
+  <line x1="538" y1="256" x2="812" y2="256" stroke="#7B5FB5" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+  <text x="677" y="249" text-anchor="middle" font-size="11.5" class="body">④ Dem_SelectDTC + Dem_ClearDTC(0xFFFFFF)</text>
+
+  <!-- 右侧 Dem 内部动作说明卡（不与任何横向箭头交叉） -->
+  <rect x="838" y="216" width="204" height="84" rx="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.3" filter="url(#card-shadow)"/>
+  <text x="940" y="236" text-anchor="middle" font-size="12" class="label-yellow">Dem 账本清除范围</text>
+  <text x="850" y="255" font-size="11" class="body">• 状态位复位为 0x50</text>
+  <text x="850" y="273" font-size="11" class="body">• 删除快照与扩展数据</text>
+  <text x="850" y="291" font-size="11" class="body">• 清发生/老化计数与基准</text>
+
+  <!-- alt 分支框（fill="none" 确保不被误判为实心叶子卡片） -->
+  <rect x="52" y="290" width="780" height="148" rx="10" fill="none" stroke="#AAB8CC" stroke-width="1.4" stroke-dasharray="6,4"/>
+  <rect x="52" y="290" width="110" height="22" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.1"/>
+  <text x="107" y="305" text-anchor="middle" font-size="11" font-weight="700" fill="#3F6F35">alt 清除成功</text>
+
+  <!-- 5 -->
+  <line x1="816" y1="334" x2="542" y2="334" stroke="#5B9A4D" stroke-width="1.7" stroke-dasharray="5,3" marker-end="url(#arr-green)"/>
+  <text x="677" y="327" text-anchor="middle" font-size="11.5" class="body">⑤ E_OK（NvM / 账本擦除完成）</text>
+
+  <!-- 6 -->
+  <line x1="538" y1="364" x2="162" y2="364" stroke="#5B9A4D" stroke-width="1.7" stroke-dasharray="5,3" marker-end="url(#arr-green)"/>
+  <text x="348" y="357" text-anchor="middle" font-size="11.5" class="body">⑥ 54（正响应：仅 1 字节，无任何参数）</text>
+
+  <!-- else 分隔 -->
+  <line x1="52" y1="378" x2="832" y2="378" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <rect x="52" y="382" width="186" height="22" rx="6" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.1"/>
+  <text x="145" y="397" text-anchor="middle" font-size="11" font-weight="700" fill="#A12F2B">else 车况不满足 / 组不存在</text>
+
+  <!-- 7 -->
+  <line x1="538" y1="426" x2="162" y2="426" stroke="#D9534F" stroke-width="1.7" stroke-dasharray="5,3" marker-end="url(#arr-red)"/>
+  <text x="348" y="419" text-anchor="middle" font-size="11.5" fill="#A12F2B">⑦ 7F 14 22 / 7F 14 31（车速非 0 或组无效；无 0x7E）</text>
+
+  <!-- 8 回读验证 -->
+  <line x1="158" y1="468" x2="534" y2="468" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <text x="348" y="461" text-anchor="middle" font-size="11.5" class="body">⑧ 19 02 FF（跑完一个完整点火循环后回读验证）</text>
+
+  <!-- 9 -->
+  <line x1="538" y1="500" x2="162" y2="500" stroke="#5B9A4D" stroke-width="1.7" stroke-dasharray="5,3" marker-end="url(#arr-green)"/>
+  <text x="348" y="493" text-anchor="middle" font-size="11.5" class="body">⑨ 59 02 FF（已无故障；刚清完读 0x50 属未测试位）</text>
+
+  <!-- 右下回读提示卡 -->
+  <rect x="838" y="444" width="204" height="58" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="940" y="464" text-anchor="middle" font-size="11.5" class="label-blue">0x50 状态位解读</text>
+  <text x="940" y="481" text-anchor="middle" font-size="10.5" class="body">bit4=1（清后未测）</text>
+  <text x="940" y="495" text-anchor="middle" font-size="10.5" class="muted">bit6=1（本循环未测），非复发</text>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="528" width="1032" height="54" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="549" text-anchor="middle" font-size="12" class="label-blue">售后"读-清-读"标准闭环：19 02 08（读历史）→ 修理 → 14 FF FF FF（清）→ 完整点火循环 → 19 02 09（复检）</text>
+  <text x="540" y="569" text-anchor="middle" font-size="11" class="muted">清的是"记录"不是"故障"：若清码后数秒重回 confirmed，说明硬件故障源仍在；0x14 无子功能，不会返回 NRC 0x7E</text>
+</svg>

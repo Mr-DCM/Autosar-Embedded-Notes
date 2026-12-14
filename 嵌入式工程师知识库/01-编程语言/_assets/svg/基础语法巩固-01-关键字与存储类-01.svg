@@ -1,1 +1,114 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="565px" preserveAspectRatio="none" style="width:709px;height:565px;background:#FFFFFF;" version="1.1" viewBox="0 0 709 565" width="709px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="245" x="225" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="209" x="243" y="42.0459">&#23384;&#20648;&#26399; &#215; &#38142;&#25509;&#24615; &#20108;&#32500;&#30697;&#38453;</text><!--cluster ???? (extern)--><g id="cluster_&#22806;&#37096;&#38142;&#25509; (extern)"><path d="M40,76.7568 L197,76.7568 A10.5,10.5 0 0 1 204,83.7568 L211,122.5137 L306,122.5137 A7,7 0 0 1 313,129.5137 L313,214.0768 A7,7 0 0 1 306,221.0768 L40,221.0768 A7,7 0 0 1 33,214.0768 L33,83.7568 A7,7 0 0 1 40,76.7568 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.4;"/><line style="stroke:#AAB8CC;stroke-width:1.4;" x1="33" x2="211" y1="122.5137" y2="122.5137"/><text fill="#4A5A72" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="149" x="45" y="105.8027">&#22806;&#37096;&#38142;&#25509; (extern)</text></g><!--cluster ???? (static ?????)--><g id="cluster_&#20869;&#37096;&#38142;&#25509; (static &#25991;&#20214;&#20316;&#29992;&#22495;)"><path d="M13,245.0768 L254,245.0768 A10.5,10.5 0 0 1 261,252.0768 L268,290.8337 L333,290.8337 A7,7 0 0 1 340,297.8337 L340,382.3868 A7,7 0 0 1 333,389.3868 L13,389.3868 A7,7 0 0 1 6,382.3868 L6,252.0768 A7,7 0 0 1 13,245.0768 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.4;"/><line style="stroke:#AAB8CC;stroke-width:1.4;" x1="6" x2="268" y1="290.8337" y2="290.8337"/><text fill="#4A5A72" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="233" x="18" y="274.1227">&#20869;&#37096;&#38142;&#25509; (static &#25991;&#20214;&#20316;&#29992;&#22495;)</text></g><!--cluster ??? (?????)--><g id="cluster_&#26080;&#38142;&#25509; (&#20989;&#25968;&#20869;&#23616;&#37096;)"><path d="M36,413.3868 L207,413.3868 A10.5,10.5 0 0 1 214,420.3868 L221,459.1437 L695,459.1437 A7,7 0 0 1 702,466.1437 L702,550.7068 A7,7 0 0 1 695,557.7068 L36,557.7068 A7,7 0 0 1 29,550.7068 L29,420.3868 A7,7 0 0 1 36,413.3868 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.4;"/><line style="stroke:#AAB8CC;stroke-width:1.4;" x1="29" x2="221" y1="459.1437" y2="459.1437"/><text fill="#4A5A72" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="163" x="41" y="442.4327">&#26080;&#38142;&#25509; (&#20989;&#25968;&#20869;&#23616;&#37096;)</text></g><!--entity ExtVar--><g id="elem_ExtVar"><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="249" x="48.5" y="134.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="106" x="66.5" y="166.5122">&#20840;&#23616;&#38750; static &#21464;&#37327;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="213" x="66.5" y="183.6699">&#65288;&#38745;&#24577;&#23384;&#20648;&#26399;&#65306;&#24037;&#31243;&#20869;&#20219;&#24847; .c &#21487;&#35265;&#65289;</text></g><!--entity StaticFile--><g id="elem_StaticFile"><rect fill="#EAF4E4" height="70.3154" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="301" x="22.5" y="303.0768"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="134" x="40.5" y="334.8322">static &#25991;&#20214;&#32423;&#21464;&#37327;/&#20989;&#25968;</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="265" x="40.5" y="351.9899">&#65288;&#38745;&#24577;&#23384;&#20648;&#26399;&#65306;&#20165;&#26412; .c &#21487;&#35265;&#65292;&#27169;&#22359;&#26680;&#24515;&#23553;&#35013;&#65289;</text></g><!--entity AutoVar--><g id="elem_AutoVar"><rect fill="#FDF0E3" height="70.3154" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="257" x="44.5" y="471.3868"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="78" x="62.5" y="503.1422">&#26222;&#36890;&#23616;&#37096;&#21464;&#37327;</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="221" x="62.5" y="520.2999">&#65288;&#33258;&#21160;&#23384;&#20648;&#26399;&#65306;&#36827;&#22359;&#20998;&#37197;&#12289;&#20986;&#22359;&#37322;&#25918;&#65289;</text></g><!--entity StaticLocal--><g id="elem_StaticLocal"><rect fill="#F0EBFA" height="70.3154" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="309" x="376.5" y="471.3868"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="89" x="394.5" y="503.1422">static &#23616;&#37096;&#21464;&#37327;</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="273" x="394.5" y="520.2999">&#65288;&#38745;&#24577;&#23384;&#20648;&#26399;&#65306;&#20165;&#20989;&#25968;&#20869;&#21487;&#35265;&#12289;&#36328;&#35843;&#29992;&#20445;&#30041;&#20540;&#65289;</text></g><!--link ExtVar to StaticFile--><!--link StaticFile to AutoVar--><!--SRC=[TP51RzCm68Rl-HKVFS6XxH-eAd604pSaBeD3cbfTj3IEKaUQX91IIfen1ZsmhUtMqg5jQeOsA18mr7JhWPz2xCId_WMSfHqP7P8lbb_xVRx7TrHTqQmoWbmkVxq8nbejRrXLBKjMKHLbrqevLUmaeX8D0Jthq9SUwmtWLnlu-qlsxfZPGmZ6Mw7_BHoSyCvtYM0328OI9WHNeQoQI24grYN9a9KrkO8WGuzsUSDBhiDTj4wGgT_Bm7C980xBUaMBKuv7lzgy_m5gH2Qg0hJLuMxhgJwRRF1-bzdrQvhPP8-U7uVU6zfq0jzdhrgGY_DVec5zDdcT0Ra63zR94zc4Gg6aMQXOb5waWPfE2cXUntRTmFyHNFJ2ROyE1ik0DtBXU9ZmvQbxmNP6_y4CV8VrJjDqMypxIFjjTl2JJXjqL8yEdGNouwk2XweeAnGg9aBwFzoiVR20Jbh58B6pXhTCoxgVkRsNdAPCHkudkkcb4QFflk2X6qtklFqjwDsns79tasrVBi3kMmGdCh4fdezrtcPcgUnM7t_9huo8okZSYqODeJsOziETBhKdDuqymegiYNB3CWrj_fVpxyskhAhbCjAVPOifVLBAP3end-CF]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="560" viewBox="0 0 1080 560">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 11px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1080" height="560" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="540" y="34" text-anchor="middle" class="title" font-size="18">C 语言存储期 × 链接性 二维矩阵</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle" font-size="12">区分对象“活多久（存储期）”与“谁能看见（链接性）” · 彻底看懂 static 一词两义与 AUTOSAR 模块私有封装</text>
+
+  <!-- 3. 主视觉区容器 -->
+  <rect x="24" y="70" width="1032" height="404" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 列头（链接性） -->
+  <rect x="38" y="84" width="164" height="44" rx="8" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.2"/>
+  <text x="120" y="111" text-anchor="middle" class="label-blue" font-size="12">存储期 \ 链接性</text>
+
+  <rect x="214" y="84" width="268" height="44" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+  <text x="348" y="103" text-anchor="middle" class="label-blue" font-size="12">外部链接（extern）</text>
+  <text x="348" y="121" text-anchor="middle" class="muted" font-size="10.5">工程内所有 .c 翻译单元可见</text>
+
+  <rect x="494" y="84" width="268" height="44" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+  <text x="628" y="103" text-anchor="middle" class="label-green" font-size="12">内部链接（static 文件作用域）</text>
+  <text x="628" y="121" text-anchor="middle" class="muted" font-size="10.5">仅当前 .c 文件可见（模块私有）</text>
+
+  <rect x="774" y="84" width="268" height="44" rx="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+  <text x="908" y="103" text-anchor="middle" class="label-purple" font-size="12">无链接（函数/块内局部）</text>
+  <text x="908" y="121" text-anchor="middle" class="muted" font-size="10.5">仅函数/代码块内部作用域可见</text>
+
+  <!-- 第 1 行：静态存储期 -->
+  <rect x="38" y="140" width="164" height="136" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+  <text x="120" y="186" text-anchor="middle" class="label-blue" font-size="12.5">静态存储期</text>
+  <text x="120" y="208" text-anchor="middle" class="body" font-size="11.5">程序全生命周期</text>
+  <text x="120" y="228" text-anchor="middle" class="mono" font-size="10.5">.data / .bss / .rodata</text>
+
+  <g filter="url(#card-shadow)">
+    <rect x="214" y="140" width="268" height="136" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="214" y="140" width="268" height="28" rx="8" fill="#DCE7F5"/>
+    <text x="348" y="159" text-anchor="middle" class="label-blue" font-size="12">全局非 static 变量 / 函数</text>
+    <text x="348" y="188" text-anchor="middle" class="mono" font-size="11">uint8 g_Flag = 0;  /  extern</text>
+    <text x="348" y="212" text-anchor="middle" class="body" font-size="11.5">工程内任意 .c 可引用，仅能定义一次</text>
+    <text x="348" y="232" text-anchor="middle" class="body" font-size="11.5">用于对外契约 API（如 NvM_Init）</text>
+    <text x="348" y="256" text-anchor="middle" class="muted" font-size="10.5">坑：头文件 extern 类型错写链接期不报错</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="494" y="140" width="268" height="136" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+    <rect x="494" y="140" width="268" height="28" rx="8" fill="#D5EBD0"/>
+    <text x="628" y="159" text-anchor="middle" class="label-green" font-size="12">static 文件级变量 / 函数</text>
+    <text x="628" y="188" text-anchor="middle" class="mono" font-size="11">static boolean s_Init = FALSE;</text>
+    <text x="628" y="212" text-anchor="middle" class="body" font-size="11.5">改链接性为内部：仅本 .c 可见</text>
+    <text x="628" y="232" text-anchor="middle" class="body" font-size="11.5">杜绝多模块重名，缩减符号表</text>
+    <text x="628" y="256" text-anchor="middle" class="muted" font-size="10.5">AUTOSAR BSW 模块私有状态封装核心</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="774" y="140" width="268" height="136" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+    <rect x="774" y="140" width="268" height="28" rx="8" fill="#E2D9F5"/>
+    <text x="908" y="159" text-anchor="middle" class="label-purple" font-size="12">static 局部变量</text>
+    <text x="908" y="188" text-anchor="middle" class="mono" font-size="11">static uint8 s_RetryCnt = 0U;</text>
+    <text x="908" y="212" text-anchor="middle" class="body" font-size="11.5">改存储期为静态：跨调用保留值</text>
+    <text x="908" y="232" text-anchor="middle" class="body" font-size="11.5">作用域仍局限在函数内部</text>
+    <text x="908" y="256" text-anchor="middle" class="label-red" font-size="10.5">警示：多任务并发访问非线程安全</text>
+  </g>
+
+  <!-- 第 2 行：自动存储期 -->
+  <rect x="38" y="288" width="164" height="108" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+  <text x="120" y="324" text-anchor="middle" class="label-orange" font-size="12.5">自动存储期</text>
+  <text x="120" y="346" text-anchor="middle" class="body" font-size="11.5">进块分配·出块释放</text>
+  <text x="120" y="366" text-anchor="middle" class="mono" font-size="10.5">栈帧 (Stack)</text>
+
+  <rect x="214" y="288" width="548" height="108" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <text x="488" y="336" text-anchor="middle" class="muted" font-size="12">无此组合（C 语法中，自动存储期变量只能定义在块/函数内，不具备外部或内部链接性）</text>
+  <text x="488" y="360" text-anchor="middle" class="muted" font-size="11">提示：函数内若误写 extern int x; 实际引用的是外部静态存储期对象，而非栈变量</text>
+
+  <g filter="url(#card-shadow)">
+    <rect x="774" y="288" width="268" height="108" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+    <rect x="774" y="288" width="268" height="28" rx="8" fill="#FAE0C6"/>
+    <text x="908" y="307" text-anchor="middle" class="label-orange" font-size="12">普通局部变量（auto / register）</text>
+    <text x="908" y="334" text-anchor="middle" class="mono" font-size="11">uint8 idx = 0U;  /* 默认 auto */</text>
+    <text x="908" y="356" text-anchor="middle" class="body" font-size="11.5">栈上分配、出块销毁，天然任务隔离</text>
+    <text x="908" y="378" text-anchor="middle" class="muted" font-size="10.5">register 取地址属未定义行为，现代禁用</text>
+  </g>
+
+  <!-- 第 3 行：动态存储期 -->
+  <rect x="38" y="408" width="164" height="52" rx="8" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.4"/>
+  <text x="120" y="431" text-anchor="middle" class="label-red" font-size="12">动态存储期</text>
+  <text x="120" y="449" text-anchor="middle" class="mono" font-size="10.5">Heap (malloc/free)</text>
+
+  <rect x="214" y="408" width="828" height="52" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.4"/>
+  <text x="628" y="430" text-anchor="middle" class="label-red" font-size="12">无链接（内存块通过指针传递共享，生存期从 malloc 到 free）</text>
+  <text x="628" y="449" text-anchor="middle" class="body" font-size="11.5">车规 / AUTOSAR 量产 ECU 通常禁止运行时动态堆分配，以防碎片、泄漏与不可预测延迟</text>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="488" width="1032" height="54" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="510" text-anchor="middle" class="label-blue" font-size="12">正交限定符：const（逻辑只读，文件级可落 ROM；局部 const 仍在栈上）· volatile（禁缓存/删读，用于 MMIO/ISR 标志）</text>
+  <text x="540" y="530" text-anchor="middle" class="muted" font-size="11">记忆口诀：static 放在文件级改“谁能看见”（内部链接），放在函数内改“活多久”（静态存储期）；volatile 不保证原子性与总线屏障</text>
+</svg>

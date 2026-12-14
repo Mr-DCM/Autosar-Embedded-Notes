@@ -1,1 +1,138 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="696px" preserveAspectRatio="none" style="width:431px;height:696px;background:#FFFFFF;" version="1.1" viewBox="0 0 431 696" width="431px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="373" x="22.375" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="337" x="40.375" y="42.0459">CMake &#20004;&#27573;&#24335;&#65306;&#37197;&#32622;&#26399;&#29983;&#25104;&#65292;&#26500;&#24314;&#26399;&#25191;&#34892;</text><!--entity CM--><g id="elem_CM"><path d="M6,83.7568 L6,140.0723 A7,7 0 0 0 13,147.0723 L125,147.0723 A7,7 0 0 0 132,140.0723 L132,86.7568 L122,76.7568 L13,76.7568 A7,7 0 0 0 6,83.7568 " fill="#EDF3FA" style="stroke:#7A96BC;stroke-width:1.6;"/><path d="M122,76.7568 L122,79.7568 A7,7 0 0 0 129,86.7568 L132,86.7568 " fill="#EDF3FA" style="stroke:#7A96BC;stroke-width:1.6;"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="90" x="24" y="108.5122">CMakeLists.txt</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="60" x="24" y="125.6699">(&#24037;&#31243;&#25551;&#36848;)</text></g><!--entity TC--><g id="elem_TC"><path d="M207,83.7568 L207,140.0723 A7,7 0 0 0 214,147.0723 L336,147.0723 A7,7 0 0 0 343,140.0723 L343,86.7568 L333,76.7568 L214,76.7568 A7,7 0 0 0 207,83.7568 " fill="#F0EBFA" style="stroke:#7B5FB5;stroke-width:1.6;"/><path d="M333,76.7568 L333,79.7568 A7,7 0 0 0 340,86.7568 L343,86.7568 " fill="#F0EBFA" style="stroke:#7B5FB5;stroke-width:1.6;"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="100" x="225" y="108.5122">toolchain.cmake</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="86" x="225" y="125.6699">(&#20132;&#21449;&#32534;&#35793;&#23450;&#20041;)</text></g><!--entity GEN--><g id="elem_GEN"><rect fill="#FDF0E3" height="87.4731" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="150" x="97" y="236.0768"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="86" x="115" y="267.8322">CMake &#37197;&#32622;&#26399;</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="114" x="115" y="284.9899">&#35835;&#25551;&#36848;+&#25506;&#27979;&#24037;&#20855;&#38142;</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="78" x="115" y="302.1476">&#29983;&#25104;&#26500;&#24314;&#31995;&#32479;</text></g><!--entity MK--><g id="elem_MK"><path d="M90,387.5468 L90,443.8623 A7,7 0 0 0 97,450.8623 L247,450.8623 A7,7 0 0 0 254,443.8623 L254,390.5468 L244,380.5468 L97,380.5468 A7,7 0 0 0 90,387.5468 " fill="#EAF4E4" style="stroke:#5B9A4D;stroke-width:1.6;"/><path d="M244,380.5468 L244,383.5468 A7,7 0 0 0 251,390.5468 L254,390.5468 " fill="#EAF4E4" style="stroke:#5B9A4D;stroke-width:1.6;"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="128" x="108" y="412.3022">Makefile / build.ninja</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="61" x="108" y="429.4599">/ IDE &#24037;&#31243;</text></g><!--entity BUILD--><g id="elem_BUILD"><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="114" x="115" y="507.8668"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="76" x="133" y="539.6222">make / ninja</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="78" x="133" y="556.7799">&#23454;&#38469;&#32534;&#35793;&#38142;&#25509;</text></g><!--entity OUT--><g id="elem_OUT"><path d="M110,642.1768 L110,681.3346 A7,7 0 0 0 117,688.3346 L227,688.3346 A7,7 0 0 0 234,681.3346 L234,645.1768 L224,635.1768 L117,635.1768 A7,7 0 0 0 110,642.1768 " fill="#FFF2CC" style="stroke:#BF9000;stroke-width:1.6;"/><path d="M224,635.1768 L224,638.1768 A7,7 0 0 0 231,645.1768 L234,645.1768 " fill="#FFF2CC" style="stroke:#BF9000;stroke-width:1.6;"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="88" x="128" y="666.9322">elf/hex + map</text></g><!--link CM to GEN--><g id="link_CM_GEN"><path d="M90.34,147.2868 C106.25,172.9168 124.9255,202.9892 142.0155,230.5192 " fill="none" id="CM-to-GEN" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="145.18,235.6168,143.8317,225.8607,142.5429,231.3688,137.0348,230.08,145.18,235.6168" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link TC to GEN--><g id="link_TC_GEN"><path d="M253.66,147.2868 C237.75,172.9168 219.0745,202.9892 201.9845,230.5192 " fill="none" id="TC-to-GEN" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="198.82,235.6168,206.9652,230.08,201.4571,231.3688,200.1683,225.8607,198.82,235.6168" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="171" x="244.75" y="196.7741">-DCMAKE_TOOLCHAIN_FILE=</text></g><!--link GEN to MK--><g id="link_GEN_MK"><path d="M172,323.9168 C172,342.1068 172,357.0068 172,374.1668 " fill="none" id="GEN-to-MK" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="172,380.1668,176,371.1668,172,375.1668,168,371.1668,172,380.1668" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link MK to BUILD--><g id="link_MK_BUILD"><path d="M172,451.2768 C172,468.8168 172,484.0468 172,501.5568 " fill="none" id="MK-to-BUILD" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="172,507.5568,176,498.5568,172,502.5568,168,498.5568,172,507.5568" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link BUILD to OUT--><g id="link_BUILD_OUT"><path d="M172,578.4168 C172,596.4368 172,612.1568 172,628.7568 " fill="none" id="BUILD-to-OUT" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="172,634.7568,176,625.7568,172,629.7568,168,625.7568,172,634.7568" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--SRC=[NP11Im915CVl-oacJqNixZrCCDrArBpeJP3LHjqQPqLtoUu9IUOMHL24KXHrqY2aKgiluyxgoQ_Gcrqn2kRmPkRz_l__UqiQpH5p5oD9aXV7q7LIbSjcYOX64PUmk9-LDBW9XcOGZ49nTH-ZyVi3w_RjaJKRtKphfyvdbzrsdCiEEpwRZPgiVMGF1_326a-JkwQGrm3qkMHCgnfLoQWPQRfilpqwpoVCiYRVBoi-f5P17FdzMMBYG60EyJIvegfHALS27AZnuC6s6ixeQj8xjxituu-6noP3m9RDIfbmke9pXaeB2r-qI9ccazxGCrrbhNlMFu4STlrjUl6Lfju8NdxdTUWCEwxsbh83ude557-ZSLctab7MrCYkH3MwfwQfZ29X1Nd3kNGy2d2XWZ7z6umF1F0SixljwNNTcmkoiDQZ2s-a8h7m_wrWafUBk8PMKKajkss9L1AQ3Z4X-W6q2R19KGpmu08iPbwYDII6G_5WLCaa4ubOQ3iOsSbiHcBAki1_ULSyAa1SNhd6WcVFx-3m0m00]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="490" viewBox="0 0 1120 490">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 10.5px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1120" height="490" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="560" y="34" text-anchor="middle" font-size="18" class="title">CMake 两段式：配置期生成，构建期执行</text>
+  <text x="560" y="54" text-anchor="middle" font-size="12" class="subtitle">CMakeLists.txt 以 target 组织工程，toolchain.cmake 锁定交叉编译环境——先生成底层构建脚本，再并行编译出包</text>
+
+  <!-- 3. 分阶段外框容器 -->
+  <!-- 输入区背景 -->
+  <rect x="24" y="74" width="244" height="328" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="44" y="84" width="204" height="24" rx="12" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.1"/>
+  <text x="146" y="100" text-anchor="middle" font-size="11.5" class="muted">工程声明与交叉定义</text>
+
+  <!-- 阶段一：配置期 -->
+  <rect x="288" y="74" width="414" height="328" rx="14" fill="#FDF8F2" stroke="#E5A272" stroke-width="1.4"/>
+  <rect x="308" y="84" width="374" height="24" rx="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.1"/>
+  <text x="495" y="100" text-anchor="middle" font-size="12" class="label-orange">阶段一：配置期（Configure · 生成构建系统）</text>
+
+  <!-- 阶段二：构建期 -->
+  <rect x="722" y="74" width="374" height="328" rx="14" fill="#F7F9FC" stroke="#9DB4D1" stroke-width="1.4"/>
+  <rect x="742" y="84" width="334" height="24" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.1"/>
+  <text x="909" y="100" text-anchor="middle" font-size="12" class="label-blue">阶段二：构建期（Build · 增量编译链接）</text>
+
+  <!-- 输入卡片 1: CMakeLists.txt -->
+  <g filter="url(#card-shadow)">
+    <rect x="38" y="124" width="216" height="118" rx="10" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="38" y="124" width="216" height="28" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  </g>
+  <text x="146" y="143" text-anchor="middle" font-size="12.5" class="label-blue">CMakeLists.txt（工程描述）</text>
+  <text x="50" y="172" font-size="11.5" class="body">Target 为一等公民（选项挂目标）</text>
+  <text x="50" y="194" font-size="10" class="mono">add_executable(app.elf ...)</text>
+  <text x="50" y="213" font-size="10" class="mono">target_include_directories()</text>
+  <text x="50" y="232" font-size="10" class="mono">target_link_options(-T app.ld)</text>
+
+  <!-- 输入卡片 2: toolchain.cmake -->
+  <g filter="url(#card-shadow)">
+    <rect x="38" y="258" width="216" height="126" rx="10" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.5"/>
+    <rect x="38" y="258" width="216" height="28" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.2"/>
+  </g>
+  <text x="146" y="277" text-anchor="middle" font-size="12.5" class="label-purple">toolchain.cmake（交叉编译）</text>
+  <text x="50" y="305" font-size="10" class="mono">-DCMAKE_TOOLCHAIN_FILE=...</text>
+  <text x="50" y="327" font-size="10" class="mono">CMAKE_SYSTEM_NAME=Generic</text>
+  <text x="50" y="347" font-size="10" class="mono">CMAKE_C_COMPILER=...gcc</text>
+  <text x="50" y="369" font-size="10" class="mono" style="fill:#5B3E96; font-weight:700;">TRY_COMPILE=STATIC_LIBRARY</text>
+
+  <!-- 阶段一卡片 1: CMake 配置引擎 -->
+  <g filter="url(#card-shadow)">
+    <rect x="304" y="146" width="186" height="202" rx="10" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.6"/>
+    <rect x="304" y="146" width="186" height="30" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.2"/>
+  </g>
+  <text x="397" y="166" text-anchor="middle" font-size="12.5" class="label-orange">CMake 配置引擎</text>
+  <text x="318" y="198" font-size="10.5" class="mono">cmake -B build ..</text>
+  <text x="318" y="224" font-size="11.5" class="body">1. 解析工程与目标依赖</text>
+  <text x="318" y="246" font-size="11.5" class="body">2. 跳过本机编译器探测</text>
+  <text x="318" y="268" font-size="11.5" class="body">3. 生成依赖图与属性</text>
+  <rect x="318" y="286" width="158" height="48" rx="8" fill="#F7F9FC" stroke="#E5A272" stroke-width="1.1"/>
+  <text x="397" y="306" text-anchor="middle" font-size="11" class="label-orange">写入 CMakeCache.txt</text>
+  <text x="397" y="324" text-anchor="middle" font-size="10.5" class="muted">换工具链须新建 build 目录</text>
+
+  <!-- 阶段一卡片 2: 生成的构建系统 -->
+  <g filter="url(#card-shadow)">
+    <rect x="524" y="166" width="162" height="162" rx="10" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.6"/>
+    <rect x="524" y="166" width="162" height="30" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  </g>
+  <text x="605" y="186" text-anchor="middle" font-size="12.5" class="label-green">目标构建系统</text>
+  <text x="605" y="218" text-anchor="middle" font-size="11.5" class="label-green">Makefile / build.ninja</text>
+  <text x="605" y="240" text-anchor="middle" font-size="11.5" class="body">或 IDE 工程文件</text>
+  <text x="605" y="268" text-anchor="middle" font-size="11" class="muted">含自动头文件 depfile</text>
+  <text x="605" y="288" text-anchor="middle" font-size="11" class="muted">与 POST_BUILD 转换钩子</text>
+  <text x="605" y="312" text-anchor="middle" font-size="10.5" class="mono">-G Ninja / Unix Makefiles</text>
+
+  <!-- 阶段二卡片 1: make / ninja 编译链接 -->
+  <g filter="url(#card-shadow)">
+    <rect x="742" y="166" width="164" height="162" rx="10" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.6"/>
+    <rect x="742" y="166" width="164" height="30" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  </g>
+  <text x="824" y="186" text-anchor="middle" font-size="12.5" class="label-blue">make / ninja 执行</text>
+  <text x="824" y="218" text-anchor="middle" font-size="10.5" class="mono">cmake --build . -j8</text>
+  <text x="824" y="244" text-anchor="middle" font-size="11.5" class="body">多核并行增量编译</text>
+  <text x="824" y="266" text-anchor="middle" font-size="11.5" class="body">链接生成 app.elf</text>
+  <text x="824" y="294" text-anchor="middle" font-size="11" class="muted">触发 POST_BUILD</text>
+  <text x="824" y="314" text-anchor="middle" font-size="10.5" class="mono">objcopy → hex / srec</text>
+
+  <!-- 阶段二卡片 2: 产出物 -->
+  <g filter="url(#card-shadow)">
+    <rect x="940" y="166" width="140" height="162" rx="10" fill="#FFFFFF" stroke="#BF9000" stroke-width="1.6"/>
+    <rect x="940" y="166" width="140" height="30" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
+  </g>
+  <text x="1010" y="186" text-anchor="middle" font-size="12.5" class="label-yellow">最终产物</text>
+  <text x="1010" y="220" text-anchor="middle" font-size="12" class="label-yellow">app.elf</text>
+  <text x="1010" y="244" text-anchor="middle" font-size="11.5" class="body">app.hex / .srec</text>
+  <text x="1010" y="268" text-anchor="middle" font-size="11.5" class="body">app.map 链接账本</text>
+  <text x="1010" y="298" text-anchor="middle" font-size="10.5" class="muted">全部落在 build/</text>
+  <text x="1010" y="316" text-anchor="middle" font-size="10.5" class="muted">源外构建好清理</text>
+
+  <!-- 连线（严格正交、零交叉） -->
+  <line x1="254" y1="184" x2="300" y2="184" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <line x1="254" y1="316" x2="300" y2="316" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <line x1="490" y1="247" x2="520" y2="247" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <line x1="686" y1="247" x2="738" y2="247" stroke="#5B9A4D" stroke-width="2.0" marker-end="url(#arr-green)"/>
+  <line x1="906" y1="247" x2="936" y2="247" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="418" width="1072" height="54" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="560" y="440" text-anchor="middle" font-size="12" class="label-blue">裸机避坑：工具链文件必设 CMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY，否则配置期试链接主机可执行程序报错</text>
+  <text x="560" y="460" text-anchor="middle" font-size="11" class="muted">工程选型：AUTOSAR Vendor 工程多为 Makefile；自研新工程、工具侧与 CDD 的 PC 端单元测试优先 CMake（一份描述多平台生成）</text>
+</svg>

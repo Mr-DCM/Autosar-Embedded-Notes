@@ -1,1 +1,134 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="969px" preserveAspectRatio="none" style="width:699px;height:969px;background:#FFFFFF;" version="1.1" viewBox="0 0 699 969" width="699px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="288" x="206.5" y="10"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="252" x="224.5" y="47.0459">&#21452;&#20998;&#21306;&#21319;&#32423;&#22833;&#36133;&#33258;&#24674;&#22797;&#23436;&#25972;&#38142;&#36335;</text><rect fill="#F7F9FC" height="621.8071" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="682" x="10" y="278.4282"/><path d="M10,748.9243 L692,748.9243 L692,893.2354 A7,7 0 0 1 685,900.2354 L17,900.2354 A7,7 0 0 1 10,893.2354 L10,748.9243 " fill="#F7F9FC" style="stroke:none;stroke-width:1.0;"/><line style="stroke:#7A96BC;stroke-width:1.2;stroke-dasharray:5.0,5.0;" x1="54" x2="54" y1="123.9146" y2="917.2354"/><line style="stroke:#7B5FB5;stroke-width:1.2;stroke-dasharray:5.0,5.0;" x1="237" x2="237" y1="123.9146" y2="917.2354"/><line style="stroke:#5B9A4D;stroke-width:1.2;stroke-dasharray:5.0,5.0;" x1="480.5" x2="480.5" y1="123.9146" y2="917.2354"/><line style="stroke:#E07B39;stroke-width:1.2;stroke-dasharray:5.0,5.0;" x1="603.5" x2="603.5" y1="123.9146" y2="917.2354"/><rect fill="#EDF3FA" height="47.1577" rx="6" ry="6" style="stroke:#7A96BC;stroke-width:1.6;" width="69" x="20" y="75.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="39" x="35" y="104.5122">&#35786;&#26029;&#20202;</text><rect fill="#EDF3FA" height="47.1577" rx="6" ry="6" style="stroke:#7A96BC;stroke-width:1.6;" width="69" x="20" y="916.2354"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="39" x="35" y="944.9907">&#35786;&#26029;&#20202;</text><rect fill="#F0EBFA" height="47.1577" rx="6" ry="6" style="stroke:#7B5FB5;stroke-width:1.6;" width="97" x="189" y="75.7568"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="67" x="204" y="104.5122">Bootloader</text><rect fill="#F0EBFA" height="47.1577" rx="6" ry="6" style="stroke:#7B5FB5;stroke-width:1.6;" width="97" x="189" y="916.2354"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="67" x="204" y="944.9907">Bootloader</text><rect fill="#EAF4E4" height="47.1577" rx="6" ry="6" style="stroke:#5B9A4D;stroke-width:1.6;" width="120" x="420.5" y="75.7568"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="90" x="435.5" y="104.5122">Bank A(&#36816;&#34892;&#20013;)</text><rect fill="#EAF4E4" height="47.1577" rx="6" ry="6" style="stroke:#5B9A4D;stroke-width:1.6;" width="120" x="420.5" y="916.2354"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="90" x="435.5" y="944.9907">Bank A(&#36816;&#34892;&#20013;)</text><rect fill="#FDF0E3" height="47.1577" rx="6" ry="6" style="stroke:#E07B39;stroke-width:1.6;" width="106" x="550.5" y="75.7568"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="76" x="565.5" y="104.5122">Bank B(&#22791;&#29992;)</text><rect fill="#FDF0E3" height="47.1577" rx="6" ry="6" style="stroke:#E07B39;stroke-width:1.6;" width="106" x="550.5" y="916.2354"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="76" x="565.5" y="944.9907">Bank B(&#22791;&#29992;)</text><polygon fill="#5A6B84" points="225.5,167.7524,235.5,171.7524,225.5,175.7524,229.5,171.7524" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="54.5" x2="231.5" y1="171.7524" y2="171.7524"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="69.5" y="158.6118">1</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="116" x="96.5" y="158.6118">34/36/37 &#19979;&#36733;&#26032;&#22266;&#20214;</text><polygon fill="#5A6B84" points="591.5,213.5903,601.5,217.5903,591.5,221.5903,595.5,217.5903" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="237.5" x2="597.5" y1="217.5903" y2="217.5903"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="252.5" y="204.4497">2</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="189" x="279.5" y="204.4497">&#20889;&#20837; Bank B&#65288;A &#19981;&#21160;&#65292;&#36710;&#36824;&#33021;&#36305;&#65289;</text><polygon fill="#5A6B84" points="225.5,259.4282,235.5,263.4282,225.5,267.4282,229.5,263.4282" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="54.5" x2="231.5" y1="263.4282" y2="263.4282"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="69.5" y="250.2876">3</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="70" x="96.5" y="250.2876">31 &#26657;&#39564; CRC</text><path d="M17,278.4282 L88,278.4282 L88,303.5859 L78,313.5859 L10,313.5859 L10,285.4282 A7,7 0 0 1 17,278.4282 " fill="#EDF3FA" style="stroke:#7A96BC;stroke-width:1.6;"/><rect fill="none" height="621.8071" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="682" x="10" y="278.4282"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="17" x="33" y="301.1836">alt</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="67" x="111" y="302.1836">[CRC &#36890;&#36807;]</text><polygon fill="#5A6B84" points="591.5,365.5815,601.5,369.5815,591.5,373.5815,595.5,369.5815" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="237.5" x2="597.5" y1="369.5815" y2="369.5815"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="252.5" y="356.4409">4</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="64" x="279.5" y="356.4409">&#26631;&#35760; B &#26377;&#25928;</text><line style="stroke:#5A6B84;stroke-width:1.6;" x1="237.5" x2="279.5" y1="415.4194" y2="415.4194"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="279.5" x2="279.5" y1="415.4194" y2="428.4194"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="238.5" x2="279.5" y1="428.4194" y2="428.4194"/><polygon fill="#5A6B84" points="248.5,424.4194,238.5,428.4194,248.5,432.4194,244.5,428.4194" style="stroke:#5A6B84;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="252.5" y="402.2788">5</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="162" x="279.5" y="402.2788">&#20889;&#28608;&#27963;&#26631;&#24535; / UCB_SWAP = B</text><polygon fill="#5A6B84" points="225.5,470.2573,235.5,474.2573,225.5,478.2573,229.5,474.2573" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="54.5" x2="231.5" y1="474.2573" y2="474.2573"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="69.5" y="461.1167">6</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="60" x="96.5" y="461.1167">11 01 &#22797;&#20301;</text><polygon fill="#5A6B84" points="591.5,516.0952,601.5,520.0952,591.5,524.0952,595.5,520.0952" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="237.5" x2="597.5" y1="520.0952" y2="520.0952"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="252.5" y="506.9546">7</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="60" x="279.5" y="506.9546">&#36339;&#36716;&#26032;&#22266;&#20214;</text><polygon fill="#5A6B84" points="248.5,561.9331,238.5,565.9331,248.5,569.9331,244.5,565.9331" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="242.5" x2="602.5" y1="565.9331" y2="565.9331"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="262.5" y="552.7925">8</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="179" x="289.5" y="552.7925">&#21890;&#29399;&#22833;&#36133;/&#33258;&#26816;&#19981;&#36807;&#65288;&#36830;&#32493; N &#27425;&#65289;</text><line style="stroke:#5A6B84;stroke-width:1.6;" x1="237.5" x2="279.5" y1="611.771" y2="611.771"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="279.5" x2="279.5" y1="611.771" y2="624.771"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="238.5" x2="279.5" y1="624.771" y2="624.771"/><polygon fill="#5A6B84" points="248.5,620.771,238.5,624.771,248.5,628.771,244.5,624.771" style="stroke:#5A6B84;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="252.5" y="598.6304">9</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="96" x="279.5" y="598.6304">&#21551;&#21160;&#22833;&#36133;&#35745;&#25968;&#36229;&#38480;</text><polygon fill="#5A6B84" points="468.5,666.6089,478.5,670.6089,468.5,674.6089,472.5,670.6089" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="237.5" x2="474.5" y1="670.6089" y2="670.6089"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="14" x="252.5" y="657.4683">10</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="169" x="286.5" y="657.4683">&#28165; B &#26377;&#25928;&#26631;&#24535;&#65292;&#22238;&#28378;&#33267; Bank A</text><path d="M374,690.6089 L374,736.6089 A7,7 0 0 0 381,743.6089 L579,743.6089 A7,7 0 0 0 586,736.6089 L586,693.6089 L576,683.6089 L381,683.6089 A7,7 0 0 0 374,690.6089 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><path d="M576,683.6089 L576,690.1089 A3.5,3.5 0 0 0 579.5,693.6089 L586,693.6089 L576,683.6089 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="91" x="388" y="710.3643">&#26087;&#22266;&#20214;&#32487;&#32493;&#36305;&#65292;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="175" x="388" y="727.522">&#35760;&#24405;&#22238;&#28378;&#21407;&#22240; DID &#20379;&#35786;&#26029;&#35835;&#21462;</text><line style="stroke:#7A96BC;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="10" x2="692" y1="749.9243" y2="749.9243"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="146" x="23" y="771.6797">[CRC &#22833;&#36133; / &#19979;&#36733;&#20013;&#26029;&#30005;]</text><polygon fill="#5A6B84" points="468.5,817.9199,478.5,821.9199,468.5,825.9199,472.5,821.9199" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="237.5" x2="474.5" y1="821.9199" y2="821.9199"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="14" x="252.5" y="808.7793">11</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="132" x="286.5" y="808.7793">&#28608;&#27963;&#26631;&#24535;&#26410;&#21160;&#65292;&#32487;&#32493;&#36305; A</text><path d="M525,841.9199 L525,887.9199 A7,7 0 0 0 532,894.9199 L675,894.9199 A7,7 0 0 0 682,887.9199 L682,844.9199 L672,834.9199 L532,834.9199 A7,7 0 0 0 525,841.9199 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><path d="M672,834.9199 L672,841.4199 A3.5,3.5 0 0 0 675.5,844.9199 L682,844.9199 L672,834.9199 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="120" x="539" y="861.6753">&#27531;&#32570; B &#19981;&#20250;&#34987;&#21551;&#21160;&#65292;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="104" x="539" y="878.833">&#19979;&#27425;&#21319;&#32423;&#37325;&#21047;&#21363;&#21487;</text><!--SRC=[RPDHJzDG5CVV-ocEFE43cmj64uCaAxoO46CKuwFfs0qkb7OfdSzJ0ntG2KQsoKQG8GYPi650jgmh-pAzjtTFV0LFUtLZQDAalRc_Uyx__p-tTrBQd9f94eX4elt7r7LrAPhEBAfZvXkoICOM4f4KhYGpPQe4w8PDSolKRjEyvRUFwC5FVd78hHfxjqyFyhHkiy95x_CLRpOa9MFgMcOnGGmfhHXcQYwLLZGJHdXZZHLFFQSs0ieIpCB4H4BDaCd9OKhMTLFLbIGnGaoUGIwTCTBglwIYBK1yb7StUTNsMgTtmmDnvESDGhJ_ul8eFR3yhMF1oiZgXgBD1xMbMHYR3FezWl7xqV47qV67uBNMkUkouXcjj3tdKiBTW464hcpJvKCGHQyxkJYoURfsVDsnkVkTTx_m3ovlVhhkhDwi6mEsL-tLR9XwFYKfgXcyePSjywub0GogipsBry_ma-siia9ki3SZMhDkbbquID5k2QBmSaf-_U9L_1ay1XdPGSDO3Ex500VakVcX1hnvpjsJWJ7S6zGlllVNIsB2qM34txBe3IMYJTxTzPrJU0hif1fu6nQssS04_boDUfKLplZbSczxiq_50skjvRulOG0ZevLTvfIvTIu2ZUC9JJS9w6-94Qu0MEb8QFMT8vGGPck7EvWKTGkY1FtubLRsOFh9D7XN5N7ZUCEX6qL4YPOCoqf4NI9Xz48h9YW6ZPS8UN_hrx3Y6s6pdPeOSb_5BR6o45jVzpjjz8d1UPqot_yXilah6TjXWE9NwbbvcclI_3dTQ0o9r9A_0G00]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="620" viewBox="0 0 1080 620">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 11px; fill: #5B3E96; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1080" height="620" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="540" y="34" text-anchor="middle" font-size="18" class="title">双分区（A/B Bank）升级失败自恢复完整链路</text>
+  <text x="540" y="54" text-anchor="middle" font-size="12" class="subtitle">一跑一备永不刷成砖：跑 A 刷 B → 31 验 CRC → 写激活 / UCB_SWAP → 看门狗或自检连续失败自动回滚 Bank A</text>
+
+  <!-- 3. 主视觉区 -->
+  <rect x="24" y="70" width="1032" height="472" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 4 条生命线（虚线不参与交叉计分） -->
+  <line x1="150" y1="126" x2="150" y2="532" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="5,4"/>
+  <line x1="420" y1="126" x2="420" y2="532" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="5,4"/>
+  <line x1="690" y1="126" x2="690" y2="532" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="5,4"/>
+  <line x1="950" y1="126" x2="950" y2="532" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="5,4"/>
+
+  <!-- 参与者卡片 -->
+  <g filter="url(#card-shadow)">
+    <rect x="74" y="82" width="152" height="44" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+    <text x="150" y="101" text-anchor="middle" font-size="12.5" class="label-blue">诊断仪</text>
+    <text x="150" y="118" text-anchor="middle" font-size="10.5" class="muted">(OTA / 产线工装)</text>
+
+    <rect x="344" y="82" width="152" height="44" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+    <text x="420" y="101" text-anchor="middle" font-size="12.5" class="label-purple">Bootloader</text>
+    <text x="420" y="118" text-anchor="middle" font-size="10.5" class="muted">(引导与切换决策)</text>
+
+    <rect x="614" y="82" width="152" height="44" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+    <text x="690" y="101" text-anchor="middle" font-size="12.5" class="label-green">Bank A（运行中）</text>
+    <text x="690" y="118" text-anchor="middle" font-size="10.5" class="muted">(当前活动旧镜像)</text>
+
+    <rect x="874" y="82" width="152" height="44" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+    <text x="950" y="101" text-anchor="middle" font-size="12.5" class="label-orange">Bank B（备用）</text>
+    <text x="950" y="118" text-anchor="middle" font-size="10.5" class="muted">(新固件接收区)</text>
+  </g>
+
+  <!-- 公共下载阶段（步骤 1-3） -->
+  <line x1="150" y1="150" x2="416" y2="150" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <text x="285" y="142" text-anchor="middle" font-size="11.5" class="body">1. 34 / 36 / 37 下载新固件</text>
+
+  <line x1="420" y1="178" x2="946" y2="178" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <text x="555" y="170" text-anchor="middle" font-size="11.5" class="body">2. 写入 Bank B（A 区保持完整）</text>
+
+  <line x1="150" y1="206" x2="416" y2="206" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <text x="285" y="198" text-anchor="middle" font-size="11.5" class="body">3. 31 例程校验新镜像 CRC</text>
+
+  <!-- 分支 A 外框（fill="none" 避免误检） -->
+  <rect x="38" y="222" width="1004" height="222" rx="10" fill="none" stroke="#5B9A4D" stroke-width="1.3" stroke-dasharray="6,4"/>
+  <rect x="48" y="228" width="246" height="22" rx="11" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.1"/>
+  <text x="171" y="243" text-anchor="middle" font-size="11" class="label-green">分支 A：CRC 通过 → 激活与看门狗回滚</text>
+
+  <line x1="420" y1="264" x2="946" y2="264" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <text x="555" y="256" text-anchor="middle" font-size="11.5" class="body">4. 标记 Bank B 有效</text>
+
+  <!-- 第 5 步：BL 自动作（右侧小回环） -->
+  <polyline points="420,282 454,282 454,302 424,302" fill="none" stroke="#7B5FB5" stroke-width="1.6" marker-end="url(#arr-purple)"/>
+  <text x="462" y="296" text-anchor="start" font-size="11.5" class="mono">5. 写激活标志 / UCB_SWAP = B</text>
+
+  <line x1="150" y1="326" x2="416" y2="326" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <text x="285" y="318" text-anchor="middle" font-size="11.5" class="body">6. 11 01 复位重启</text>
+
+  <line x1="420" y1="354" x2="946" y2="354" stroke="#7B5FB5" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+  <text x="555" y="346" text-anchor="middle" font-size="11.5" class="body">7. 跳转启动新固件（Bank B）</text>
+
+  <line x1="950" y1="382" x2="424" y2="382" stroke="#D9534F" stroke-width="1.8" stroke-dasharray="6,3" marker-end="url(#arr-red)"/>
+  <text x="555" y="374" text-anchor="middle" font-size="11.5" class="label-red">8. 喂狗超时 / 自检不过（连续 N 次）</text>
+
+  <!-- 第 9 步：失败计数超限自动作 + 回滚 A -->
+  <polyline points="420,400 454,400 454,418 424,418" fill="none" stroke="#D9534F" stroke-width="1.6" marker-end="url(#arr-red)"/>
+  <text x="462" y="413" text-anchor="start" font-size="11" class="label-red">9. 启动失败计数超限（如 3~5 次）</text>
+
+  <line x1="420" y1="434" x2="686" y2="434" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <text x="555" y="427" text-anchor="middle" font-size="11.5" class="label-green">10. 清 B 有效标志，回滚至 Bank A</text>
+
+  <!-- 左侧分支 A 注释卡（处于 x=48..396，无生命线/箭头穿插） -->
+  <g filter="url(#card-shadow)">
+    <rect x="48" y="366" width="336" height="68" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+    <text x="216" y="387" text-anchor="middle" font-size="11.5" class="label-green">回滚自恢复效果</text>
+    <text x="216" y="406" text-anchor="middle" font-size="11" class="body">老版本 Bank A 接管继续运行，车辆不趴窝</text>
+    <text x="216" y="423" text-anchor="middle" font-size="11" class="muted">同步记录回滚原因 DID 与回滚计数（防乒乓循环）</text>
+  </g>
+
+  <!-- 分支 B 外框（fill="none"） -->
+  <rect x="38" y="454" width="1004" height="78" rx="10" fill="none" stroke="#D9534F" stroke-width="1.3" stroke-dasharray="6,4"/>
+  <rect x="48" y="460" width="228" height="22" rx="11" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.1"/>
+  <text x="162" y="475" text-anchor="middle" font-size="11" class="label-red">分支 B：CRC 失败 / 下载中断电</text>
+
+  <line x1="420" y1="508" x2="686" y2="508" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <text x="555" y="499" text-anchor="middle" font-size="11.5" class="body">11. 激活标志未动，继续运行 Bank A</text>
+
+  <g filter="url(#card-shadow)">
+    <rect x="720" y="468" width="308" height="52" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.2"/>
+    <text x="874" y="490" text-anchor="middle" font-size="11.5" class="label-orange">残缺 Bank B 原地隔离</text>
+    <text x="874" y="509" text-anchor="middle" font-size="11" class="body">不会被 Bootloader 引导启动，下次升级重刷即可</text>
+  </g>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="554" width="1032" height="50" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="574" text-anchor="middle" font-size="12" class="label-blue">硬件与原子性铁律：S32K1xx（FTFC 无硬件 Swap）须软件分区 + 改 VTOR（标志存 FlexNVM）；S32K3xx 用 C40+HSE Swap</text>
+  <text x="540" y="593" text-anchor="middle" font-size="11" class="muted">TC377 的 BMHD0..3 位于 DFlash UCB，A/B 地址交换靠写 UCB_SWAP_ORIG/COPY 槽位由 SSW 加载 SCU_SWAPCTRL（严禁误写 UCB 锁片）</text>
+</svg>

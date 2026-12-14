@@ -1,1 +1,124 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="584px" preserveAspectRatio="none" style="width:403px;height:584px;background:#FFFFFF;" version="1.1" viewBox="0 0 403 584" width="403px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="289" x="50.35" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="253" x="68.35" y="42.0459">&#39537;&#21160;&#38142;&#36335;&#65306;&#20174; MCU &#19968;&#36335;&#21040;&#36127;&#36733;</text><!--entity MCU--><g id="elem_MCU"><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="117" x="153.5" y="77.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="32" x="171.5" y="109.5122">MCU</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="81" x="171.5" y="126.6699">PWM / GPIO</text></g><!--entity GATE--><g id="elem_GATE"><rect fill="#F0EBFA" height="70.3154" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="154" x="37" y="205.0668"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="118" x="55" y="236.8222">&#26629;&#26497;&#39537;&#21160; / &#30005;&#26426;&#39044;&#39537;</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="104" x="55" y="253.9799">(&#30005;&#24179;&#25918;&#22823; + &#20445;&#25252;)</text></g><!--entity PWR--><g id="elem_PWR"><rect fill="#FDF0E3" height="70.3154" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="177" x="17.5" y="380.3868"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="39" x="35.5" y="412.1422">&#21151;&#29575;&#32423;</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="141" x="35.5" y="429.2999">MOS / IGBT / &#26234;&#33021;&#39640;&#36793;</text></g><!--entity LOAD--><g id="elem_LOAD"><rect fill="#EAF4E4" height="70.3154" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="156" x="7" y="507.6968"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="26" x="25" y="539.4522">&#36127;&#36733;</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="120" x="25" y="556.6099">&#30005;&#26426; / &#28783; / &#38400; / &#21152;&#28909;</text></g><!--entity DIAG--><g id="elem_DIAG"><rect fill="#FFF2CC" height="70.3154" rx="7" ry="7" style="stroke:#BF9000;stroke-width:1.6;" width="137" x="238.5" y="507.6968"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="52" x="256.5" y="539.4522">&#35786;&#26029;&#21453;&#39304;</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="101" x="256.5" y="556.6099">&#30005;&#27969;&#37319;&#26679; &#8594; ADC</text></g><!--link MCU to GATE--><g id="link_MCU_GATE"><path d="M184.96,148.4868 C171.25,166.0168 158.346,182.5203 144.646,200.0403 " fill="none" id="MCU-to-GATE" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="140.95,204.7668,149.6449,200.141,144.03,200.8281,143.3429,195.2131,140.95,204.7668" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link GATE to PWR--><g id="link_GATE_PWR"><path d="M112.4,275.8868 C111.01,306.1168 109.2658,343.7432 107.8758,373.9532 " fill="none" id="GATE-to-PWR" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="107.6,379.9468,112.0094,371.1402,107.8298,374.9521,104.0179,370.7725,107.6,379.9468" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link PWR to LOAD--><g id="link_PWR_LOAD"><path d="M100.21,451.1168 C97.27,468.6468 94.6997,483.959 91.7697,501.479 " fill="none" id="PWR-to-LOAD" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="90.78,507.3968,96.2097,499.1799,91.6047,502.4653,88.3193,497.8603,90.78,507.3968" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link PWR to DIAG--><g id="link_PWR_DIAG"><path d="M161.46,451.1168 C189.58,468.6468 218.5391,486.7016 246.6291,504.2216 " fill="none" id="PWR-to-DIAG" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="251.72,507.3968,246.2004,499.24,247.4775,504.7508,241.9667,506.0279,251.72,507.3968" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link DIAG to MCU--><g id="link_DIAG_MCU"><path d="M299.35,507.3968 C281.53,427.1068 238.7004,234.1942 220.9104,154.0642 " fill="none" id="DIAG-to-MCU" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="219.61,148.2068,217.6557,157.8599,220.6937,153.088,225.4656,156.126,219.61,148.2068" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="53" x="304.2" y="325.0841">ADC &#37319;&#26679;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="114" x="273.7" y="340.922">(&#24320;&#36335;/&#30701;&#36335;/&#36807;&#27969;&#21028;&#26029;)</text></g><!--SRC=[NP5FIm916CRl-oacJqcitaE4JKE4H2d3orxI1fFMLTQLwAPOhInaK18MbHAIHOX5YMd- -IxXx9zJNw5tPa5266RscPddzpxlx4f6Jad5VOmy7kzYgBcSLF3cYrc9Lmzm5lE7IKy65ATcL0aZ- -MTwC_srTGQz7x7j_Fl6ee4Tj7ygmGRfFfcVJQjoOJZ59nIz-GqE5nmBignH0HvKIWMZhhGNe5vVBwaLCH-__-xHklKU2WxHU2-MUyRToFxyGHsH7aL91b-6FKfQNVG6fhFxWszxMR0a13V16A-gEIb9IRHcsPDCqSTKOv4Tu0Q3ct4OJ5kHbPbOhyshEcGCMA9RK3a5F0j8PokHDd9GuELUp3RZHBCH6-PbIuZR4M5823I2iRo4g6d6zTTSd5kFrKTJhziQvhH6g2Viqia10CC40mB8G0SOqdA7G61em_5ytxM7yUQf0gISZGj_QOr5uBwEGQXYfhNAHivfU09oPZ-AA_PxDB5cccGWrJRaCtz1m00]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="476" viewBox="0 0 1080 476">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-yellow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#BF9000"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1080" height="476" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="540" y="32" text-anchor="middle" font-size="18" class="title">驱动链路闭环：从 MCU 的 PWM 到负载与诊断反馈</text>
+  <text x="540" y="52" text-anchor="middle" font-size="12" class="subtitle">正向控制由栅驱放大并加死区保护，反向诊断经电流镜/采样电阻进入 ADC 与 Dem 故障上报</text>
+
+  <!-- 3. 主视觉区 -->
+  <rect x="24" y="68" width="1032" height="324" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 路径徽标 -->
+  <rect x="40" y="80" width="212" height="22" rx="11" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.1"/>
+  <text x="146" y="95" text-anchor="middle" font-size="11" class="label-blue">正向功率驱动链（L → R）</text>
+
+  <!-- 节点 1：MCU -->
+  <rect x="40" y="114" width="190" height="114" rx="10" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="40" y="114" width="190" height="28" rx="10" fill="#EDF3FA"/>
+  <rect x="40" y="132" width="190" height="10" fill="#EDF3FA"/>
+  <text x="135" y="133" text-anchor="middle" font-size="12.5" class="label-blue">MCU（PWM / ADC）</text>
+  <text x="135" y="160" text-anchor="middle" font-size="11.5" class="body">TC377：GTM + EVADC</text>
+  <text x="135" y="180" text-anchor="middle" font-size="11.5" class="body">S32K：FTM/eMIOS + ADC</text>
+  <text x="135" y="200" text-anchor="middle" font-size="10.5" class="muted">MCAL Pwm/Adc + CDD 封装</text>
+  <text x="135" y="216" text-anchor="middle" font-size="10.5" class="muted">输出 3.3V/5V 控制信号</text>
+
+  <!-- 节点 2：栅极驱动 / 电机预驱 -->
+  <rect x="304" y="114" width="212" height="114" rx="10" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="304" y="114" width="212" height="28" rx="10" fill="#F0EBFA"/>
+  <rect x="304" y="132" width="212" height="10" fill="#F0EBFA"/>
+  <text x="410" y="133" text-anchor="middle" font-size="12.5" class="label-purple">栅极驱动 / 电机预驱</text>
+  <text x="410" y="160" text-anchor="middle" font-size="11.5" class="body">1ED 栅驱 / DRV8 预驱</text>
+  <text x="410" y="180" text-anchor="middle" font-size="11.5" class="body">电平放大 + 瞬态驱动能力</text>
+  <text x="410" y="200" text-anchor="middle" font-size="10.5" class="muted">死区互锁 · 米勒钳位 · 退饱和保护</text>
+  <text x="410" y="216" text-anchor="middle" font-size="10.5" class="muted">安全相关的硬件时序边界</text>
+
+  <!-- 节点 3：功率级 -->
+  <rect x="590" y="114" width="206" height="114" rx="10" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="590" y="114" width="206" height="28" rx="10" fill="#FDF0E3"/>
+  <rect x="590" y="132" width="206" height="10" fill="#FDF0E3"/>
+  <text x="693" y="133" text-anchor="middle" font-size="12.5" class="label-orange">功率级开关</text>
+  <text x="693" y="160" text-anchor="middle" font-size="11.5" class="body">MOS / IGBT / 智能高边</text>
+  <text x="693" y="180" text-anchor="middle" font-size="11.5" class="body">PROFET(BTS) · VIPOWER(VND)</text>
+  <text x="693" y="200" text-anchor="middle" font-size="10.5" class="muted">栅极电阻权衡开关损耗与 EMC</text>
+  <text x="693" y="216" text-anchor="middle" font-size="10.5" class="muted">感性负载必配续流二极管/钳位</text>
+
+  <!-- 节点 4：负载 -->
+  <rect x="866" y="114" width="174" height="114" rx="10" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="866" y="114" width="174" height="28" rx="10" fill="#EAF4E4"/>
+  <rect x="866" y="132" width="174" height="10" fill="#EAF4E4"/>
+  <text x="953" y="133" text-anchor="middle" font-size="12.5" class="label-green">物理负载</text>
+  <text x="953" y="160" text-anchor="middle" font-size="11.5" class="body">电机 / 车灯 / 电磁阀</text>
+  <text x="953" y="180" text-anchor="middle" font-size="11.5" class="body">PTC 加热器 / 执行器</text>
+  <text x="953" y="200" text-anchor="middle" font-size="10.5" class="muted">决定 PWM 频率下限</text>
+  <text x="953" y="216" text-anchor="middle" font-size="10.5" class="muted">（防可听啸叫与过热）</text>
+
+  <!-- 正向箭头 -->
+  <path d="M 232 171 L 302 171" fill="none" stroke="#7A96BC" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <text x="267" y="160" text-anchor="middle" font-size="10.5" class="muted">PWM /</text>
+  <text x="267" y="186" text-anchor="middle" font-size="10.5" class="muted">GPIO</text>
+
+  <path d="M 518 171 L 588 171" fill="none" stroke="#7B5FB5" stroke-width="2" marker-end="url(#arr-purple)"/>
+  <text x="553" y="160" text-anchor="middle" font-size="10.5" class="muted">栅极</text>
+  <text x="553" y="186" text-anchor="middle" font-size="10.5" class="muted">强驱动</text>
+
+  <path d="M 798 171 L 864 171" fill="none" stroke="#E07B39" stroke-width="2" marker-end="url(#arr-orange)"/>
+  <text x="831" y="160" text-anchor="middle" font-size="10.5" class="muted">大电流</text>
+  <text x="831" y="186" text-anchor="middle" font-size="10.5" class="muted">功率输出</text>
+
+  <!-- 反向诊断反馈模块 -->
+  <rect x="490" y="280" width="320" height="92" rx="10" fill="#FFFFFF" stroke="#BF9000" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="490" y="280" width="320" height="26" rx="10" fill="#FFF2CC"/>
+  <rect x="490" y="296" width="320" height="10" fill="#FFF2CC"/>
+  <text x="650" y="298" text-anchor="middle" font-size="12" class="label-yellow">诊断与采样反馈链（R → L 闭环）</text>
+  <text x="650" y="325" text-anchor="middle" font-size="11.5" class="body">电流镜按比例输出 / 采样电阻压降 → 运放调理/分压</text>
+  <text x="650" y="344" text-anchor="middle" font-size="11" class="muted">输入 MCU ADC 通道 + FAULT 硬件故障中断引脚</text>
+  <text x="650" y="362" text-anchor="middle" font-size="10.5" class="muted">注：预驱芯片故障（过温/欠压/过流）亦可直接拉 FAULT</text>
+
+  <!-- 反馈回环正交箭头 -->
+  <path d="M 693 230 L 693 278" fill="none" stroke="#BF9000" stroke-width="1.8" marker-end="url(#arr-yellow)"/>
+  <text x="705" y="258" font-size="10.5" class="muted">电流镜 / 诊断脚</text>
+
+  <!-- 预驱 FAULT 虚线连至诊断反馈（走中间空隙 y=248 不压任何线/字） -->
+  <path d="M 410 230 L 410 310 L 488 310" fill="none" stroke="#7B5FB5" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-purple)"/>
+  <text x="418" y="264" font-size="10.5" class="muted">FAULT</text>
+
+  <!-- 诊断反馈 -> MCU ADC -->
+  <path d="M 488 338 L 135 338 L 135 230" fill="none" stroke="#BF9000" stroke-width="2" marker-end="url(#arr-yellow)"/>
+  <rect x="160" y="313" width="320" height="20" rx="6" fill="#F7F9FC"/>
+  <text x="320" y="327" text-anchor="middle" font-size="11" class="label-yellow">ADC 采样 + 中断 → 开路/短路/过流判据 → Dem 上报</text>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="406" width="1032" height="52" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="428" text-anchor="middle" font-size="12.5" class="label-blue">软件与硬件接口边界：PWM 频率与死区由负载 + 驱动联合决定；诊断阈值精度依赖“电流镜比例 × 分压电阻 × VREF”换算链</text>
+  <text x="540" y="446" text-anchor="middle" font-size="11" class="muted">工程建议：用 CDD 封装具体驱动芯片的时序与换算逻辑，保证 MCAL 之上的应用层在 TC377 与 S32K 间无痛移植</text>
+</svg>

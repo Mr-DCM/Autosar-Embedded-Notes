@@ -1,1 +1,122 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="682px" preserveAspectRatio="none" style="width:471px;height:682px;background:#FFFFFF;" version="1.1" viewBox="0 0 471 682" width="471px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="285" x="91.5" y="15"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="249" x="109.5" y="52.0459">&#26597; SWS &#19977;&#27493;&#27861;&#65306;&#20174;&#29616;&#35937;&#21040;&#21407;&#25991;</text><ellipse cx="237.75" cy="90.7568" fill="#1F3A5F" rx="10" ry="10" style="stroke:#5A6B84;stroke-width:1.0;"/><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="232" x="121.75" y="120.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="104" x="139.75" y="152.5122">&#20174;&#38382;&#39064;&#25552;&#28860;&#20851;&#38190;&#35789;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="196" x="139.75" y="169.6699">&#65288;API &#21517; / &#21442;&#25968;&#21517; / &#34892;&#20026;&#20851;&#38190;&#35789;&#65289;</text><polygon fill="#FFF2CC" points="173.25,211.0723,302.25,211.0723,314.25,227.6511,302.25,244.23,173.25,244.23,161.25,227.6511,173.25,211.0723" style="stroke:#BF9000;stroke-width:1.6;"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="113" x="181.25" y="232.8276">&#30693;&#36947; API &#25110;&#21442;&#25968;&#21517;?</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="141.25" y="216.5105">&#26159;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="72" x="322.25" y="216.5105">&#21542;&#65292;&#21482;&#26377;&#29616;&#35937;</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="219" x="11" y="254.23"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="183" x="29" y="285.9854">&#31532;&#19968;&#27493;&#65306;SWS &#38468;&#24405;&#25110; PDF &#32034;&#24341;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="143" x="29" y="303.1431">&#30452;&#25509;&#36339; API / &#37197;&#32622;&#39033;&#26465;&#30446;</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="210" x="250" y="254.23"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="174" x="268" y="285.9854">&#31532;&#19968;&#27493;&#65306;&#21151;&#33021;&#27010;&#36848; + &#30446;&#24405;&#25195;&#25551;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="130" x="268" y="303.1431">&#23450;&#20301;&#12300;&#20851;&#38190;&#26426;&#21046;&#12301;&#31456;&#33410;</text><polygon fill="#FFF2CC" points="237.75,334.5454,249.75,346.5454,237.75,358.5454,225.75,346.5454,237.75,334.5454" style="stroke:#BF9000;stroke-width:1.6;"/><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="268" x="103.75" y="378.5454"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="117" x="121.75" y="410.3008">&#31532;&#20108;&#27493;&#65306;&#35835;&#26465;&#30446;&#27491;&#25991;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="232" x="121.75" y="427.4585">&#27880;&#24847; [SWS_xxx_00xxx] &#32534;&#21495;&#19982;&#36820;&#22238;&#20540;&#34920;</text><rect fill="#EDF3FA" height="87.4731" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="187" x="144.25" y="468.8608"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="104" x="162.25" y="500.6162">&#31532;&#19977;&#27493;&#65306;&#39034;&#34276;&#25720;&#29916;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="151" x="162.25" y="517.7739">&#24341;&#29992;&#37197;&#32622;&#39033; &#8594; &#32763;&#37197;&#32622;&#35268;&#33539;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="106" x="162.25" y="534.9316">&#24341;&#29992;&#38656;&#27714; &#8594; &#32763; RS</text><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="237" x="119.25" y="576.334"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="201" x="137.25" y="608.0894">&#25226;&#32534;&#21495; + &#31456;&#33410;&#35760;&#36827;&#24037;&#21333; / &#35780;&#23457;&#24847;&#35265;</text><ellipse cx="237.75" cy="660.4917" fill="none" rx="11" ry="11" style="stroke:#5A6B84;stroke-width:1.0;"/><ellipse cx="237.75" cy="660.4917" fill="#1F3A5F" rx="6" ry="6" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="237.75" x2="237.75" y1="100.7568" y2="120.7568"/><polygon fill="#5A6B84" points="233.75,110.7568,237.75,120.7568,241.75,110.7568,237.75,114.7568" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="161.25" x2="120.5" y1="227.6511" y2="227.6511"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="120.5" x2="120.5" y1="227.6511" y2="254.23"/><polygon fill="#5A6B84" points="116.5,244.23,120.5,254.23,124.5,244.23,120.5,248.23" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="314.25" x2="355" y1="227.6511" y2="227.6511"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="355" x2="355" y1="227.6511" y2="254.23"/><polygon fill="#5A6B84" points="351,244.23,355,254.23,359,244.23,355,248.23" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="120.5" x2="120.5" y1="324.5454" y2="346.5454"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="120.5" x2="225.75" y1="346.5454" y2="346.5454"/><polygon fill="#5A6B84" points="215.75,342.5454,225.75,346.5454,215.75,350.5454,219.75,346.5454" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="355" x2="355" y1="324.5454" y2="346.5454"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="355" x2="249.75" y1="346.5454" y2="346.5454"/><polygon fill="#5A6B84" points="259.75,342.5454,249.75,346.5454,259.75,350.5454,255.75,346.5454" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="237.75" x2="237.75" y1="191.0723" y2="211.0723"/><polygon fill="#5A6B84" points="233.75,201.0723,237.75,211.0723,241.75,201.0723,237.75,205.0723" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="237.75" x2="237.75" y1="358.5454" y2="378.5454"/><polygon fill="#5A6B84" points="233.75,368.5454,237.75,378.5454,241.75,368.5454,237.75,372.5454" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="237.75" x2="237.75" y1="448.8608" y2="468.8608"/><polygon fill="#5A6B84" points="233.75,458.8608,237.75,468.8608,241.75,458.8608,237.75,462.8608" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="237.75" x2="237.75" y1="556.334" y2="576.334"/><polygon fill="#5A6B84" points="233.75,566.334,237.75,576.334,241.75,566.334,237.75,570.334" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="237.75" x2="237.75" y1="629.4917" y2="649.4917"/><polygon fill="#5A6B84" points="233.75,639.4917,237.75,649.4917,241.75,639.4917,237.75,643.4917" style="stroke:#5A6B84;stroke-width:1.0;"/><!--SRC=[PL9VRz9G57_lfpY-iPZ1diU3CJ4cUrlamGSnYxek4hkoI9Vmo3gcG6YBZcvpCB7JRiHjfGkBL2ZXkxZUSs-V-0hUqjWNavkR- -Vy_frx7nJaDzBkfWZfT2OPIh4ebJ8xkzlIil9Mt1QNtxrE5_XEK0gA90BsRCWzpq7WrV76ng4vzq-3YKvrbzrQfEOIlOT77uMIykgz8gpoc_3O2SzFq6XHrIS7mx3ji86Mb-T-xV7w6f2M1XaWXegc6w-PrGoySL8vz-jPeR05ATgpmxr3Y41OEqeGZvQ0svGXXIU39G5WbLvV1rw5U-F68gFXbogPcXm2wq-U0hqx9xwPbsdd3dMRZOOBmWo41ngTEg7r6yyisd6oWYYLH4YHriNSRnBZ9tRhSSJ_D4YZn_QdUA6ocGiFWOCZkVeL6aPU9ivfCDNkAyqu3tR7fFRhlgBHgs-ieN8LUREm9IpunisOZmqciGUy-SuxcPTnsCUg0Izuc8rokRoniiBdbq1zteHHuEbirYQThwJYCwkVZRaMRyEvGclCZd_W9uyUThaPtwJjVf8K_dpu37GsYG_OPPKrzvEYRWLlrNyLy2p7YR7HY3MZb0l_p77Ph4D6Dj7CwEK6LU9Ot2kxtClo7r3S-Gi0]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="486" viewBox="0 0 1080 486">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 10.5px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1080" height="486" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="540" y="34" text-anchor="middle" class="title" font-size="18">查 SWS 三步法：从现象到原文</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle" font-size="12">带着问题提炼关键词 → 按是否已知 API/参数双路定位 → 精读 [SWS_xxx_00xxx] 条目 → 查配置项/RS 闭环记录</text>
+
+  <!-- 3. 主视觉区外框 -->
+  <rect x="24" y="70" width="1032" height="280" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- Col 1: 起点提炼关键词 -->
+  <g filter="url(#card-shadow)">
+    <rect x="42" y="122" width="196" height="176" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="43" y="123" width="194" height="34" rx="9" fill="#DCE7F5"/>
+    <text x="140" y="144" text-anchor="middle" class="label-blue" font-size="12.5">起点：提炼关键词</text>
+    <text x="140" y="176" text-anchor="middle" class="body" font-size="11.5">从报错/现象抽关键词：</text>
+    <text x="140" y="196" text-anchor="middle" class="muted" font-size="10.5">API 名 / 参数名 / 行为词</text>
+    <rect x="56" y="214" width="168" height="66" rx="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
+    <text x="140" y="236" text-anchor="middle" class="label-blue" font-size="11">分流判断</text>
+    <text x="140" y="256" text-anchor="middle" class="body" font-size="11">是否已知明确 API</text>
+    <text x="140" y="272" text-anchor="middle" class="body" font-size="11">或配置参数名？</text>
+  </g>
+
+  <!-- Col 2 Top: 已知 API / 参数 (Green) -->
+  <g filter="url(#card-shadow)">
+    <rect x="304" y="92" width="246" height="106" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+    <rect x="305" y="93" width="244" height="32" rx="9" fill="#D8ECD0"/>
+    <text x="427" y="114" text-anchor="middle" class="label-green" font-size="12">第一步 A（是）：索引直达</text>
+    <text x="427" y="144" text-anchor="middle" class="body" font-size="11.5">按 SWS 附录或 PDF 全文检索</text>
+    <text x="427" y="164" text-anchor="middle" class="body" font-size="11.5">直接跳至对应 API / 配置项条目</text>
+    <text x="427" y="184" text-anchor="middle" class="muted" font-size="10.5">适合工具报错（value out of range）</text>
+  </g>
+
+  <!-- Col 2 Bot: 只有现象 (Orange) -->
+  <g filter="url(#card-shadow)">
+    <rect x="304" y="220" width="246" height="106" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+    <rect x="305" y="221" width="244" height="32" rx="9" fill="#F9E1CA"/>
+    <text x="427" y="242" text-anchor="middle" class="label-orange" font-size="12">第一步 B（否）：目录扫描</text>
+    <text x="427" y="272" text-anchor="middle" class="body" font-size="11.5">先读「功能概述」状态机图与术语</text>
+    <text x="427" y="292" text-anchor="middle" class="body" font-size="11.5">再扫目录定位「关键机制」章节</text>
+    <text x="427" y="312" text-anchor="middle" class="muted" font-size="10.5">适合排查行为异常（如超时停发）</text>
+  </g>
+
+  <!-- Col 3: 第二步 精读条目正文 (Purple) -->
+  <g filter="url(#card-shadow)">
+    <rect x="606" y="114" width="204" height="190" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+    <rect x="607" y="115" width="202" height="34" rx="9" fill="#E3DAF7"/>
+    <text x="708" y="136" text-anchor="middle" class="label-purple" font-size="12.5">第二步：读条目正文</text>
+    <text x="708" y="168" text-anchor="middle" class="mono" font-size="10.5">锁定 [SWS_xxx_00xxx]</text>
+    <text x="708" y="194" text-anchor="middle" class="body" font-size="11.5">• 精读触发条件与状态转移</text>
+    <text x="708" y="216" text-anchor="middle" class="body" font-size="11.5">• 核对 Precondition / ISR 限制</text>
+    <text x="708" y="238" text-anchor="middle" class="body" font-size="11.5">• 查返回值与错误码表</text>
+    <text x="708" y="276" text-anchor="middle" class="muted" font-size="10.5">注意前缀区分（Can vs CanNm）</text>
+  </g>
+
+  <!-- Col 4: 第三步 顺藤摸瓜闭环 (Green) -->
+  <g filter="url(#card-shadow)">
+    <rect x="854" y="114" width="184" height="190" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+    <rect x="855" y="115" width="182" height="34" rx="9" fill="#D8ECD0"/>
+    <text x="946" y="136" text-anchor="middle" class="label-green" font-size="12.5">第三步：闭环溯源</text>
+    <text x="946" y="168" text-anchor="middle" class="body" font-size="11.5">• 引配置项 → 翻配置规范</text>
+    <text x="946" y="188" text-anchor="middle" class="muted" font-size="10.5">（核对类型/单位/BSWMD 范围）</text>
+    <text x="946" y="214" text-anchor="middle" class="body" font-size="11.5">• 引需求 → 翻 RS 溯源动机</text>
+    <rect x="868" y="234" width="156" height="54" rx="8" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.2"/>
+    <text x="946" y="254" text-anchor="middle" class="label-green" font-size="11">固化排查证据</text>
+    <text x="946" y="274" text-anchor="middle" class="muted" font-size="10">条目编号 + 章节写进工单</text>
+  </g>
+
+  <!-- 正交连接线 (零交叉) -->
+  <path d="M 238 170 L 270 170 L 270 145 L 302 145" fill="none" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <text x="285" y="136" text-anchor="middle" class="label-green" font-size="11">是</text>
+
+  <path d="M 238 248 L 270 248 L 270 273 L 302 273" fill="none" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <text x="285" y="264" text-anchor="middle" class="label-orange" font-size="11">否</text>
+
+  <line x1="550" y1="145" x2="604" y2="145" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <line x1="550" y1="273" x2="604" y2="273" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <line x1="810" y1="209" x2="852" y2="209" stroke="#7B5FB5" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+
+  <!-- 4. 底部实战走查栏 (CanNm 超时示例) -->
+  <rect x="24" y="366" width="1032" height="104" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="42" y="388" class="label-blue" font-size="12">实战例证：为什么 CanNm 超时后停发报文？（锁定项目版本如 R4.2.2，打开 AUTOSAR_SWS_CANNetworkManagement.pdf）</text>
+
+  <rect x="42" y="400" width="290" height="56" rx="8" fill="#FFFFFF" stroke="#9DB4D1" stroke-width="1.1"/>
+  <text x="187" y="421" text-anchor="middle" class="label-orange" font-size="11">① 功能概述定位状态转移</text>
+  <text x="187" y="441" text-anchor="middle" class="body" font-size="10.5">确认属于 Ready Sleep State 下超时</text>
+
+  <rect x="358" y="400" width="368" height="56" rx="8" fill="#FFFFFF" stroke="#A994D1" stroke-width="1.1"/>
+  <text x="542" y="421" text-anchor="middle" class="label-purple" font-size="11">② 关键机制搜 Timeout 命中 [SWS_CanNm_00109]</text>
+  <text x="542" y="441" text-anchor="middle" class="body" font-size="10.5">RSS 超时迁入 Prepare Bus-Sleep 并调 Nm_PrepareBusSleepMode()</text>
+
+  <rect x="752" y="400" width="286" height="56" rx="8" fill="#FFFFFF" stroke="#8EBE82" stroke-width="1.1"/>
+  <text x="895" y="421" text-anchor="middle" class="label-green" font-size="11">③ 查配置规范核对工程值</text>
+  <text x="895" y="441" text-anchor="middle" class="body" font-size="10.5">查 CanNmTimeoutTime 范围，确认 2s 合法闭环</text>
+</svg>

@@ -1,1 +1,165 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="534px" preserveAspectRatio="none" style="width:1194px;height:534px;background:#FFFFFF;" version="1.1" viewBox="0 0 1194 534" width="1194px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="249" x="471" y="15"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="213" x="489" y="52.0459">&#36825;&#22359;&#20869;&#23384;&#35201;&#19981;&#35201;&#21152; volatile</text><ellipse cx="466.625" cy="90.7568" fill="#1F3A5F" rx="10" ry="10" style="stroke:#5A6B84;stroke-width:1.0;"/><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="166" x="383.625" y="120.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="130" x="401.625" y="152.5122">&#35782;&#21035;&#21464;&#37327;&#30340;&#25152;&#26377;&#35835;&#20889;&#32773;</text><polygon fill="#FFF2CC" points="403.625,193.9146,529.625,193.9146,541.625,210.4934,529.625,227.0723,403.625,227.0723,391.625,210.4934,403.625,193.9146" style="stroke:#BF9000;stroke-width:1.6;"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="110" x="411.625" y="215.6699">&#26159;&#22806;&#35774;&#23492;&#23384;&#22120;&#26144;&#23556;?</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="371.625" y="199.3528">&#26159;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="84" x="549.625" y="199.3528">&#26222;&#36890; RAM &#21464;&#37327;</text><polygon fill="#FFF2CC" points="143,237.0723,243,237.0723,255,253.6511,243,270.23,143,270.23,131,253.6511,143,237.0723" style="stroke:#BF9000;stroke-width:1.6;"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="84" x="151" y="258.8276">&#36719;&#20214;&#38656;&#35201;&#20889;&#23427;?</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="113" x="10" y="242.5105">&#26159;&#65292;&#25511;&#21046;/&#25968;&#25454;&#23492;&#23384;&#22120;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="108" x="263" y="242.5105">&#21542;&#65292;&#21482;&#35835;&#29366;&#24577;&#23492;&#23384;&#22120;</text><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="156" x="32.5" y="280.23"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="120" x="50.5" y="311.9854">&#36890;&#36807; volatile T* &#35775;&#38382;</text><rect fill="#F0EBFA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="134" x="208.5" y="280.23"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="98" x="226.5" y="311.9854">const volatile T*</text><polygon fill="#FFF2CC" points="193,355.3877,205,367.3877,193,379.3877,181,367.3877,193,355.3877" style="stroke:#BF9000;stroke-width:1.6;"/><polygon fill="#FFF2CC" points="602.75,237.0723,877.75,237.0723,889.75,253.6511,877.75,270.23,602.75,270.23,590.75,253.6511,602.75,237.0723" style="stroke:#BF9000;stroke-width:1.6;"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="259" x="610.75" y="258.8276">ISR / DMA / &#21478;&#19968;&#26680; &#20250;&#22312;&#32534;&#35793;&#22120;&#35270;&#37326;&#22806;&#25913;&#23427;?</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="570.75" y="242.5105">&#26159;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="897.75" y="242.5105">&#21542;</text><rect fill="#FFF2CC" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="267" x="409" y="280.23"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="112" x="427" y="311.9854">&#21464;&#37327;&#22768;&#26126;&#20026; volatile</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="231" x="427" y="329.1431">&#65288;&#22810;&#26680;/DMA &#21478;&#38656;&#23631;&#38556;&#19982; Cache &#32500;&#25252;&#65289;</text><polygon fill="#FFF2CC" points="828,280.23,1048,280.23,1060,296.8088,1048,313.3877,828,313.3877,816,296.8088,828,280.23" style="stroke:#BF9000;stroke-width:1.6;"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="204" x="836" y="301.9854">&#22312; setjmp &#19982; longjmp &#20043;&#38388;&#34987;&#20462;&#25913;?</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="796" y="285.6682">&#26159;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="1068" y="285.6682">&#21542;</text><rect fill="#FFF2CC" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="200" x="706" y="323.3877"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="164" x="724" y="355.1431">&#23616;&#37096;&#33258;&#21160;&#21464;&#37327;&#22768;&#26126;&#20026; volatile</text><rect fill="#EAF4E4" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="226" x="957" y="323.3877"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="190" x="975" y="355.1431">&#19981;&#21152; volatile&#65292;&#36991;&#20813;&#26080;&#35859;&#38459;&#27490;&#20248;&#21270;</text><polygon fill="#FFF2CC" points="938,389.3877,950,401.3877,938,413.3877,926,401.3877,938,389.3877" style="stroke:#BF9000;stroke-width:1.6;"/><polygon fill="#FFF2CC" points="740.25,423.3877,752.25,435.3877,740.25,447.3877,728.25,435.3877,740.25,423.3877" style="stroke:#BF9000;stroke-width:1.6;"/><polygon fill="#FFF2CC" points="466.625,457.3877,478.625,469.3877,466.625,481.3877,454.625,469.3877,466.625,457.3877" style="stroke:#BF9000;stroke-width:1.6;"/><ellipse cx="466.625" cy="512.3877" fill="none" rx="11" ry="11" style="stroke:#5A6B84;stroke-width:1.0;"/><ellipse cx="466.625" cy="512.3877" fill="#1F3A5F" rx="6" ry="6" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="466.625" x2="466.625" y1="100.7568" y2="120.7568"/><polygon fill="#5A6B84" points="462.625,110.7568,466.625,120.7568,470.625,110.7568,466.625,114.7568" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="131" x2="110.5" y1="253.6511" y2="253.6511"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="110.5" x2="110.5" y1="253.6511" y2="280.23"/><polygon fill="#5A6B84" points="106.5,270.23,110.5,280.23,114.5,270.23,110.5,274.23" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="255" x2="275.5" y1="253.6511" y2="253.6511"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="275.5" x2="275.5" y1="253.6511" y2="280.23"/><polygon fill="#5A6B84" points="271.5,270.23,275.5,280.23,279.5,270.23,275.5,274.23" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="110.5" x2="110.5" y1="333.3877" y2="367.3877"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="110.5" x2="181" y1="367.3877" y2="367.3877"/><polygon fill="#5A6B84" points="171,363.3877,181,367.3877,171,371.3877,175,367.3877" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="275.5" x2="275.5" y1="333.3877" y2="367.3877"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="275.5" x2="205" y1="367.3877" y2="367.3877"/><polygon fill="#5A6B84" points="215,363.3877,205,367.3877,215,371.3877,211,367.3877" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="816" x2="806" y1="296.8088" y2="296.8088"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="806" x2="806" y1="296.8088" y2="323.3877"/><polygon fill="#5A6B84" points="802,313.3877,806,323.3877,810,313.3877,806,317.3877" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="1060" x2="1070" y1="296.8088" y2="296.8088"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="1070" x2="1070" y1="296.8088" y2="323.3877"/><polygon fill="#5A6B84" points="1066,313.3877,1070,323.3877,1074,313.3877,1070,317.3877" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="806" x2="806" y1="376.5454" y2="401.3877"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="806" x2="926" y1="401.3877" y2="401.3877"/><polygon fill="#5A6B84" points="916,397.3877,926,401.3877,916,405.3877,920,401.3877" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="1070" x2="1070" y1="376.5454" y2="401.3877"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="1070" x2="950" y1="401.3877" y2="401.3877"/><polygon fill="#5A6B84" points="960,397.3877,950,401.3877,960,405.3877,956,401.3877" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="590.75" x2="542.5" y1="253.6511" y2="253.6511"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="542.5" x2="542.5" y1="253.6511" y2="280.23"/><polygon fill="#5A6B84" points="538.5,270.23,542.5,280.23,546.5,270.23,542.5,274.23" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="889.75" x2="938" y1="253.6511" y2="253.6511"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="938" x2="938" y1="253.6511" y2="280.23"/><polygon fill="#5A6B84" points="934,270.23,938,280.23,942,270.23,938,274.23" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="542.5" x2="542.5" y1="350.5454" y2="435.3877"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="542.5" x2="728.25" y1="435.3877" y2="435.3877"/><polygon fill="#5A6B84" points="718.25,431.3877,728.25,435.3877,718.25,439.3877,722.25,435.3877" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="938" x2="938" y1="413.3877" y2="435.3877"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="938" x2="752.25" y1="435.3877" y2="435.3877"/><polygon fill="#5A6B84" points="762.25,431.3877,752.25,435.3877,762.25,439.3877,758.25,435.3877" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="391.625" x2="193" y1="210.4934" y2="210.4934"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="193" x2="193" y1="210.4934" y2="237.0723"/><polygon fill="#5A6B84" points="189,227.0723,193,237.0723,197,227.0723,193,231.0723" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="541.625" x2="740.25" y1="210.4934" y2="210.4934"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="740.25" x2="740.25" y1="210.4934" y2="237.0723"/><polygon fill="#5A6B84" points="736.25,227.0723,740.25,237.0723,744.25,227.0723,740.25,231.0723" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="193" x2="193" y1="379.3877" y2="469.3877"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="193" x2="454.625" y1="469.3877" y2="469.3877"/><polygon fill="#5A6B84" points="444.625,465.3877,454.625,469.3877,444.625,473.3877,448.625,469.3877" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="740.25" x2="740.25" y1="447.3877" y2="469.3877"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="740.25" x2="478.625" y1="469.3877" y2="469.3877"/><polygon fill="#5A6B84" points="488.625,465.3877,478.625,469.3877,488.625,473.3877,484.625,469.3877" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="466.625" x2="466.625" y1="173.9146" y2="193.9146"/><polygon fill="#5A6B84" points="462.625,183.9146,466.625,193.9146,470.625,183.9146,466.625,187.9146" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="466.625" x2="466.625" y1="481.3877" y2="501.3877"/><polygon fill="#5A6B84" points="462.625,491.3877,466.625,501.3877,470.625,491.3877,466.625,495.3877" style="stroke:#5A6B84;stroke-width:1.0;"/><!--SRC=[TPBFRjf04CRlVegfUaag1LTjJd28AC5I3xcaFVP2YTEuDJQgdPwDmly6QDK63A8IIX51YM8JAK9ESSlBU9RrYLVesZI8KbLQZNQbcT_tpSm-a9IqV7mWGYJ2Bu-kghB6PuypyfP-96R4hNUl8n9xSRgaooBGQHk_jR1Om6kJ3dAUKsCHgptueCefNP95ZjFqr7kTYrAxYEKhR9X-gJ7hv4d58DqAjITOR5EZ4EEaGzWWfetz9hL-ePrdG6mFYTd3KNvd4vYu4YPiSW11BlrfUvEntpK2mM8RhPFLhBbxIkeNM1xpv6n4QjOI69G3F4pk2a-5UDGtEdHQMfg5bu-0MbE_PSLOcYXh8cpWfm63OUEIUPrLnyJ8hRE4nybdZ9LM5KrVHOKCvK0wv1OaqhQO7kp7zs0nXljMdh_O1nvsz-8iOcFWEGRfEU2v7UmEPswJsf-P6Bqe-gKw6m_vUhVMxBqFGNYII4GNRFm-8cRTStui7RrIvcuP-nt6vWCjfiIcXpSDlzFrd3eaKkaZ4MQJMrBjpztANnDOA0HUcINGHFrj9Wj1aQmgRyBxtKU_TKlFhxofnGp-wsx5tutXdmnfwHAhm_zvZOKrQ_B1skB2Td8xohxPwXzZ-_5pKopKIAj7HrzySqAkpptNnDFc7r2uXUKsmgZfQlOt]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="570" viewBox="0 0 1080 570">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 11px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1080" height="570" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="540" y="34" text-anchor="middle" class="title" font-size="18">这块内存要不要加 volatile？</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle" font-size="12">依据读写者上下文决策 · volatile 强制每次访问直达内存总线，禁寄存器缓存、循环外提与读写合并</text>
+
+  <!-- 3. 主视觉区容器 -->
+  <rect x="24" y="70" width="1032" height="414" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 入口节点 -->
+  <g filter="url(#card-shadow)">
+    <rect x="330" y="84" width="360" height="40" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+    <text x="510" y="109" text-anchor="middle" class="label-blue" font-size="12.5">识别目标变量 / 地址的所有读写者</text>
+  </g>
+
+  <!-- 决策 1 -->
+  <g filter="url(#card-shadow)">
+    <rect x="310" y="146" width="400" height="44" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+    <text x="510" y="172" text-anchor="middle" class="label-yellow" font-size="12.5">是外设寄存器映射（MMIO）吗？</text>
+  </g>
+
+  <!-- 左侧外设路径分组框 -->
+  <rect x="38" y="212" width="372" height="258" rx="12" fill="#FFFFFF" stroke="#9DB4D1" stroke-width="1.2"/>
+  <rect x="50" y="218" width="180" height="22" rx="11" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1"/>
+  <text x="140" y="233" text-anchor="middle" class="label-blue" font-size="11">外设寄存器路径（MMIO）</text>
+
+  <g filter="url(#card-shadow)">
+    <rect x="54" y="248" width="340" height="44" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+    <text x="224" y="274" text-anchor="middle" class="label-yellow" font-size="12">软件需要写它吗？</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="54" y="330" width="162" height="126" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="54" y="330" width="162" height="26" rx="8" fill="#DCE7F5"/>
+    <text x="135" y="347" text-anchor="middle" class="label-blue" font-size="11.5">控制 / 数据寄存器</text>
+    <text x="135" y="378" text-anchor="middle" class="mono" font-size="11">volatile T *</text>
+    <text x="135" y="402" text-anchor="middle" class="body" font-size="11">每次读写直达总线</text>
+    <text x="135" y="422" text-anchor="middle" class="body" font-size="11">防合并或删掉写动作</text>
+    <text x="135" y="444" text-anchor="middle" class="muted" font-size="10.5">修饰指向对象非指针</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="232" y="330" width="162" height="126" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+    <rect x="232" y="330" width="162" height="26" rx="8" fill="#E2D9F5"/>
+    <text x="313" y="347" text-anchor="middle" class="label-purple" font-size="11.5">只读状态寄存器</text>
+    <text x="313" y="378" text-anchor="middle" class="mono" font-size="10.5">const volatile T *</text>
+    <text x="313" y="402" text-anchor="middle" class="body" font-size="11">const 禁软件误写</text>
+    <text x="313" y="422" text-anchor="middle" class="body" font-size="11">volatile 防循环外提</text>
+    <text x="313" y="444" text-anchor="middle" class="muted" font-size="10.5">防轮询死循环</text>
+  </g>
+
+  <!-- 右侧普通 RAM 路径分组框 -->
+  <rect x="426" y="212" width="616" height="258" rx="12" fill="#FFFFFF" stroke="#D8B74B" stroke-width="1.2"/>
+  <rect x="442" y="218" width="232" height="22" rx="11" fill="#FFF2CC" stroke="#BF9000" stroke-width="1"/>
+  <text x="558" y="233" text-anchor="middle" class="label-yellow" font-size="11">普通 RAM 变量（软件共享与控制流）</text>
+
+  <g filter="url(#card-shadow)">
+    <rect x="442" y="248" width="584" height="44" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+    <text x="734" y="274" text-anchor="middle" class="label-yellow" font-size="12">ISR / DMA / 另一核 会在编译器视野外改它吗？</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="442" y="330" width="212" height="126" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+    <rect x="442" y="330" width="212" height="26" rx="8" fill="#FCE69E"/>
+    <text x="548" y="347" text-anchor="middle" class="label-yellow" font-size="11.5">异步共享对象</text>
+    <text x="548" y="376" text-anchor="middle" class="label-yellow" font-size="11.5">变量声明为 volatile</text>
+    <text x="548" y="398" text-anchor="middle" class="body" font-size="11">如 ISR 置位/主循环轮询标志</text>
+    <text x="548" y="420" text-anchor="middle" class="body" font-size="11">多核 / DMA 另需内存屏障</text>
+    <text x="548" y="440" text-anchor="middle" class="body" font-size="11">（DMB / DSYNC）与 Cache 维护</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="670" y="330" width="356" height="44" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+    <text x="848" y="356" text-anchor="middle" class="label-yellow" font-size="11.5">在 setjmp 与 longjmp 之间被修改？</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="670" y="398" width="170" height="58" rx="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+    <text x="755" y="421" text-anchor="middle" class="label-yellow" font-size="11">局部自动变量加</text>
+    <text x="755" y="439" text-anchor="middle" class="mono" font-size="11">volatile</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="856" y="398" width="170" height="58" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+    <text x="941" y="421" text-anchor="middle" class="label-green" font-size="11.5">不加 volatile</text>
+    <text x="941" y="439" text-anchor="middle" class="muted" font-size="10.5">避免无谓阻止优化</text>
+  </g>
+
+  <!-- 正交连接线与胶囊标签 -->
+  <path d="M 510 124 L 510 146" fill="none" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+
+  <!-- D1 -> 左/右 -->
+  <path d="M 310 168 L 280 168 L 280 248" fill="none" stroke="#7A96BC" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <rect x="256" y="178" width="48" height="20" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1"/>
+  <text x="280" y="192" text-anchor="middle" class="label-blue" font-size="11">是</text>
+
+  <path d="M 710 168 L 734 168 L 734 248" fill="none" stroke="#E07B39" stroke-width="1.6" marker-end="url(#arr-orange)"/>
+  <rect x="710" y="178" width="48" height="20" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1"/>
+  <text x="734" y="192" text-anchor="middle" class="label-yellow" font-size="11">否</text>
+
+  <!-- D1L -> 控制/只读 -->
+  <path d="M 224 292 L 224 306 L 135 306 L 135 330" fill="none" stroke="#7A96BC" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <rect x="111" y="298" width="48" height="18" rx="9" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1"/>
+  <text x="135" y="311" text-anchor="middle" class="label-blue" font-size="10.5">是</text>
+
+  <path d="M 224 292 L 224 306 L 313 306 L 313 330" fill="none" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <rect x="289" y="298" width="48" height="18" rx="9" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1"/>
+  <text x="313" y="311" text-anchor="middle" class="label-purple" font-size="10.5">否</text>
+
+  <!-- D1R -> 异步共享 / setjmp -->
+  <path d="M 734 292 L 734 306 L 548 306 L 548 330" fill="none" stroke="#E07B39" stroke-width="1.6" marker-end="url(#arr-orange)"/>
+  <rect x="524" y="298" width="48" height="18" rx="9" fill="#FFF2CC" stroke="#BF9000" stroke-width="1"/>
+  <text x="548" y="311" text-anchor="middle" class="label-yellow" font-size="10.5">是</text>
+
+  <path d="M 734 292 L 734 306 L 848 306 L 848 330" fill="none" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <rect x="824" y="298" width="48" height="18" rx="9" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1"/>
+  <text x="848" y="311" text-anchor="middle" class="muted" font-size="10.5">否</text>
+
+  <!-- D2R -> setjmp 是/否 -->
+  <path d="M 848 374 L 848 384 L 755 384 L 755 398" fill="none" stroke="#E07B39" stroke-width="1.6" marker-end="url(#arr-orange)"/>
+  <rect x="735" y="376" width="40" height="16" rx="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1"/>
+  <text x="755" y="388" text-anchor="middle" class="label-yellow" font-size="10">是</text>
+
+  <path d="M 848 374 L 848 384 L 941 384 L 941 398" fill="none" stroke="#5B9A4D" stroke-width="1.6" marker-end="url(#arr-green)"/>
+  <rect x="921" y="376" width="40" height="16" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1"/>
+  <text x="941" y="388" text-anchor="middle" class="label-green" font-size="10">否</text>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="498" width="1032" height="56" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.2"/>
+  <text x="540" y="520" text-anchor="middle" class="label-red" font-size="12">三个“不保证”：volatile 不保证原子性（cnt++ 仍须关中断或原子指令）、不是互斥锁、不是内存屏障（MMIO 写序需 __DMB / __dsync）</text>
+  <text x="540" y="540" text-anchor="middle" class="muted" font-size="11">指针区分：volatile uint32 *p（指向的对象 volatile，MMIO 正解） ≠ uint32 * volatile p（指针变量本身被 DMA 异步更新）</text>
+</svg>

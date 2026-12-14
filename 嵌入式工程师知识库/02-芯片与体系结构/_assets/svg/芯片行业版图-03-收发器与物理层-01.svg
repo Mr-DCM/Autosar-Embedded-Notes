@@ -1,1 +1,125 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="352px" preserveAspectRatio="none" style="width:690px;height:352px;background:#FFFFFF;" version="1.1" viewBox="0 0 690 352" width="690px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="533" x="71.25" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="497" x="89.25" y="42.0459">&#25910;&#21457;&#22120;&#65306;MCU &#30340; CAN &#25511;&#21046;&#22120;&#19982;&#29289;&#29702;&#24635;&#32447;&#20043;&#38388;&#30340;&#19968;&#39063;&#29420;&#31435;&#33455;&#29255;</text><!--entity CTRL--><g id="elem_CTRL"><rect fill="#EDF3FA" height="87.4731" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="180" x="38" y="259.2368"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="49" x="56" y="290.9922">MCU &#20869;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="72" x="56" y="308.1499">CAN &#25511;&#21046;&#22120;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="144" x="56" y="325.3076">(&#21327;&#35758;&#23618;: &#20210;&#35009;/ACK/CRC)</text></g><!--entity TRC--><g id="elem_TRC"><rect fill="#F0EBFA" height="70.3154" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="174" x="208" y="80.3368"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="39" x="226" y="112.0922">&#25910;&#21457;&#22120;</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="138" x="226" y="129.2499">(&#29289;&#29702;&#23618;: &#30005;&#24179;&#21464;&#25442;/&#39537;&#21160;)</text></g><!--entity BUS--><g id="elem_BUS"><rect fill="#EAF4E4" height="70.3154" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="167" x="378.5" y="267.8168"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="26" x="396.5" y="299.5722">&#24635;&#32447;</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="131" x="396.5" y="316.7299">CAN_H / CAN_L &#24046;&#20998;</text></g><g id="elem_GMN9"><path d="M457.5,83.7568 L457.5,147.23 A7,7 0 0 0 464.5,154.23 L675.5,154.23 A7,7 0 0 0 682.5,147.23 L682.5,86.7568 L672.5,76.7568 L464.5,76.7568 A7,7 0 0 0 457.5,83.7568 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><path d="M672.5,76.7568 L672.5,83.2568 A3.5,3.5 0 0 0 676,86.7568 L682.5,86.7568 L672.5,76.7568 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="147" x="471.5" y="103.5122">&#29420;&#31435;&#20379;&#30005; (Vsup &#25509; KL30)</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="188" x="471.5" y="120.6699">&#25903;&#25345; Sleep / Standby / Normal</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="118" x="471.5" y="137.8276">&#26412;&#22320;&#21796;&#37266; / &#24635;&#32447;&#21796;&#37266;</text></g><!--link CTRL to TRC--><g id="link_CTRL_TRC"><path d="M147.13,258.7468 C162.32,224.4468 181,182.2368 181,182.2368 C181,182.2368 202.3322,169.934 229.8022,154.094 " fill="none" id="CTRL-to-TRC" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="235,151.0968,225.2052,152.1274,230.6685,153.5945,229.2015,159.0578,235,151.0968" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="62" x="211.5" y="203.9341">TXD / RXD</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="105" x="190" y="219.772">(&#25968;&#23383;&#30005;&#24179; 3.3V/5V)</text></g><!--link TRC to CTRL--><g id="link_TRC_CTRL"><path d="M207.51,136.3968 C122.45,155.7468 6,182.2368 6,182.2368 C6,182.2368 6,231.2368 6,231.2368 C6,231.2368 22.9296,241.0468 48.3296,255.7768 " fill="none" id="TRC-to-CTRL" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="53.52,258.7868,47.7411,250.8116,49.1947,256.2785,43.7278,257.7321,53.52,258.7868" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="119" x="15" y="211.9341">RXD + &#20013;&#26029;/&#21796;&#37266;&#24341;&#33050;</text></g><!--link TRC to BUS--><g id="link_TRC_BUS"><path d="M321.7,150.9268 C347.92,184.7168 384,231.2368 384,231.2368 C384,231.2368 399.6648,245.4469 419.4648,263.3969 " fill="none" id="TRC-to-BUS" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="423.91,267.4268,419.9288,258.4185,420.2056,264.0686,414.5556,264.3455,423.91,267.4268" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="48" x="393" y="211.9341">&#24046;&#20998;&#39537;&#21160;</text></g><!--link BUS to TRC--><g id="link_BUS_TRC"><path d="M462.98,267.4268 C463.48,249.4768 464,231.2368 464,231.2368 C464,231.2368 464,182.2368 464,182.2368 C464,182.2368 429.3019,168.7318 388.0619,152.6918 " fill="none" id="BUS-to-TRC" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="382.47,150.5168,389.4079,157.5072,387.1299,152.3293,392.3078,150.0513,382.47,150.5168" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="48" x="473" y="211.9341">&#24046;&#20998;&#25509;&#25910;</text></g><!--link TRC to GMN9--><g id="link_TRC_GMN9"><path d="M382.49,115.4968 C385.14,115.4968 386.67,115.4968 386.67,115.4968 C386.67,115.4968 429.99,115.4968 457.07,115.4968 " fill="none" id="TRC-GMN9" style="stroke:#5A6B84;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/></g><!--SRC=[NP7BJi9G48RtVOhHbSH0JOWROaYqBan45u341Oa1FIAnj4rf5-xKA5vGK8EYwCfBr2XuLxn4NwRd55Q-WjCUWvUaYvxfFz_vPjgMLiPbSuA0poUs7aDLvQoecHdPQqoH3F5E9trfF0b6sf09iD8ZBMxIlRFFjygGD09sPG6atc5WXLEw_8XrgrwmLyxjZHoRVRLVFgpdVBDyZochFjiyBDlvI_iYtrYzibUM144duqP2II6stM7Ht69S-GEBAnrqlTYerUZDV02irzl6qPpOAmsAKbZoj4CY2r8q78AUdgHiac3mDx0bYWmkv3BiqWDzlgF5NRP-A3RFR-Zg6GT5mn9oD5FNvFyaTn3NR6m0H6VSiH3GfnfTphcjVICHR4tfX2ZOARXANc_GHGOWEjgFJU7HVXHXszUqMkOEuFVvOs9tp2CuEIVlDWQSA7I2LQ-odQf8IyVDt1PzssuiL5f1vyB0jm6VGN1AFtVoJwnmWbiG5DKWeATJKmQeazy1_X-iztrqWOvOrjHmwISm6F9tUU8AArsnjJc8o8Hew1x1JKmaP_1jMDKp2Ha31vVqu9gxOPblY1-_0000]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="470" viewBox="0 0 1080 470">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-yellow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#BF9000"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1080" height="470" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="540" y="32" text-anchor="middle" font-size="18" class="title">收发器：MCU 的 CAN 控制器与物理总线之间的独立芯片</text>
+  <text x="540" y="52" text-anchor="middle" font-size="12" class="subtitle">协议在 MCU 内、物理在收发器内——网络管理睡眠唤醒、部分网络（PN）过滤与 Bus-Off 排障以此为分界线</text>
+
+  <!-- 3. 主视觉区 -->
+  <rect x="24" y="68" width="1032" height="316" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 边界指示顶部胶囊 -->
+  <rect x="92" y="80" width="164" height="22" rx="11" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.1"/>
+  <text x="174" y="95" text-anchor="middle" font-size="11" class="label-blue">数字协议域（MCU 内）</text>
+  <rect x="488" y="80" width="184" height="22" rx="11" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.1"/>
+  <text x="580" y="95" text-anchor="middle" font-size="11" class="label-purple">物理层边界（独立芯片）</text>
+  <rect x="876" y="80" width="144" height="22" rx="11" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.1"/>
+  <text x="948" y="95" text-anchor="middle" font-size="11" class="label-green">整车差分线束</text>
+
+  <!-- 左卡：MCU 内部 -->
+  <rect x="40" y="112" width="268" height="256" rx="12" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.6" filter="url(#card-shadow)"/>
+  <rect x="40" y="112" width="268" height="30" rx="12" fill="#EDF3FA"/>
+  <rect x="40" y="132" width="268" height="10" fill="#EDF3FA"/>
+  <text x="174" y="132" text-anchor="middle" font-size="12.5" class="label-blue">MCU 内部（协议层 + BSW）</text>
+
+  <rect x="56" y="152" width="236" height="58" rx="8" fill="#F7F9FC" stroke="#9DB4D1" stroke-width="1.1"/>
+  <text x="174" y="170" text-anchor="middle" font-size="11.5" class="label-blue">CanSM → CanIf → CanTrcv</text>
+  <text x="174" y="188" text-anchor="middle" font-size="10.5" class="muted">CanIf_SetTrcvMode() 切换睡眠/正常</text>
+  <text x="174" y="203" text-anchor="middle" font-size="10.5" class="muted">SPI 写模式寄存器与唤醒帧过滤条件</text>
+
+  <rect x="56" y="220" width="236" height="68" rx="8" fill="#F7F9FC" stroke="#9DB4D1" stroke-width="1.1"/>
+  <text x="174" y="238" text-anchor="middle" font-size="11.5" class="label-blue">CanDrv + CAN 控制器</text>
+  <text x="174" y="256" text-anchor="middle" font-size="11" class="body">协议层：仲裁 · 位填充 · CRC · ACK</text>
+  <text x="174" y="274" text-anchor="middle" font-size="10.5" class="muted">TEC/REC 错误计数与 Bus-Off 状态机</text>
+
+  <rect x="56" y="298" width="236" height="56" rx="8" fill="#FFF2CC" stroke="#D8B74B" stroke-width="1.1"/>
+  <text x="174" y="317" text-anchor="middle" font-size="11.5" class="label-yellow">EcuM 唤醒源 / ESR 中断</text>
+  <text x="174" y="335" text-anchor="middle" font-size="10.5" class="muted">接收 WAKE 中断退出低功耗并上报</text>
+
+  <!-- 中卡：收发器 -->
+  <rect x="444" y="112" width="272" height="256" rx="12" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.6" filter="url(#card-shadow)"/>
+  <rect x="444" y="112" width="272" height="30" rx="12" fill="#F0EBFA"/>
+  <rect x="444" y="132" width="272" height="10" fill="#F0EBFA"/>
+  <text x="580" y="132" text-anchor="middle" font-size="12.5" class="label-purple">CAN / FD 收发器（TJA / TCAN / TLE）</text>
+
+  <rect x="460" y="152" width="240" height="62" rx="8" fill="#F7F9FC" stroke="#A994D1" stroke-width="1.1"/>
+  <text x="580" y="170" text-anchor="middle" font-size="11.5" class="label-purple">物理层电平变换与驱动</text>
+  <text x="580" y="188" text-anchor="middle" font-size="11" class="body">数字 TXD/RXD (3.3V/5V IO) ↔ 差分总线</text>
+  <text x="580" y="205" text-anchor="middle" font-size="10.5" class="muted">总线短路保护 · 显性超时 · EMC 抗扰</text>
+
+  <rect x="460" y="224" width="240" height="62" rx="8" fill="#F7F9FC" stroke="#A994D1" stroke-width="1.1"/>
+  <text x="580" y="242" text-anchor="middle" font-size="11.5" class="label-purple">独立供电与功耗模式机</text>
+  <text x="580" y="260" text-anchor="middle" font-size="11" class="body">Vsup 常接 KL30（微安级待机电流）</text>
+  <text x="580" y="277" text-anchor="middle" font-size="10.5" class="muted">Normal / Standby / Sleep 模式切换</text>
+
+  <rect x="460" y="296" width="240" height="58" rx="8" fill="#F0EBFA" stroke="#A994D1" stroke-width="1.1"/>
+  <text x="580" y="314" text-anchor="middle" font-size="11.5" class="label-purple">部分网络（PN）唤醒过滤</text>
+  <text x="580" y="332" text-anchor="middle" font-size="10.5" class="muted">TJA1145 / TCAN1145：Sleep 下仅匹配</text>
+  <text x="580" y="346" text-anchor="middle" font-size="10.5" class="muted">特定唤醒帧（WUP + 帧 ID）才拉唤醒</text>
+
+  <!-- 右卡：物理总线 -->
+  <rect x="852" y="138" width="188" height="198" rx="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6" filter="url(#card-shadow)"/>
+  <text x="946" y="166" text-anchor="middle" font-size="12.5" class="label-green">物理差分总线</text>
+  <rect x="868" y="182" width="156" height="44" rx="8" fill="#FFFFFF" stroke="#8EBE82" stroke-width="1.1"/>
+  <text x="946" y="201" text-anchor="middle" font-size="11.5" class="label-green">CAN_H / CAN_L</text>
+  <text x="946" y="218" text-anchor="middle" font-size="10.5" class="muted">双绞线差分信号传输</text>
+  <rect x="868" y="236" width="156" height="44" rx="8" fill="#FFFFFF" stroke="#8EBE82" stroke-width="1.1"/>
+  <text x="946" y="255" text-anchor="middle" font-size="11.5" class="body">显性 ~2V / 隐性 ~0V</text>
+  <text x="946" y="272" text-anchor="middle" font-size="10.5" class="muted">两端 120Ω 终端匹配</text>
+  <text x="946" y="302" text-anchor="middle" font-size="10.5" class="muted">多节点共挂（整车长尾）</text>
+  <text x="946" y="320" text-anchor="middle" font-size="10.5" class="muted">注：ETH PHY 走 RGMII/MDIO</text>
+
+  <!-- MCU <-> 收发器 4 条清晰正交平行通道 -->
+  <path d="M 310 178 L 442 178" fill="none" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <text x="376" y="169" text-anchor="middle" font-size="10.5" class="muted">SPI / STB 模式控制</text>
+
+  <path d="M 310 232 L 442 232" fill="none" stroke="#7B5FB5" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+  <text x="376" y="223" text-anchor="middle" font-size="10.5" class="muted">TXD（3.3V/5V）</text>
+
+  <path d="M 442 276 L 310 276" fill="none" stroke="#7B5FB5" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+  <text x="376" y="267" text-anchor="middle" font-size="10.5" class="muted">RXD（数字接收）</text>
+
+  <path d="M 442 326 L 310 326" fill="none" stroke="#BF9000" stroke-width="1.8" marker-end="url(#arr-yellow)"/>
+  <text x="376" y="317" text-anchor="middle" font-size="10.5" class="muted">WAKE / INH 唤醒</text>
+
+  <!-- 收发器 <-> 总线 2 条清晰正交平行通道 -->
+  <path d="M 718 204 L 850 204" fill="none" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <text x="784" y="194" text-anchor="middle" font-size="10.5" class="muted">差分发送驱动</text>
+
+  <path d="M 850 264 L 718 264" fill="none" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <text x="784" y="254" text-anchor="middle" font-size="10.5" class="muted">差分接收 / 唤醒帧</text>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="398" width="1032" height="54" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="420" text-anchor="middle" font-size="12.5" class="label-blue">排障三板斧（先物理后协议，顺序勿反）：① 量 CAN_H/CAN_L 差分电平 → ② 读收发器模式与 PN 过滤寄存器 → ③ 抓总线帧查协议/位时序</text>
+  <text x="540" y="439" text-anchor="middle" font-size="11" class="muted">注：部分车身 ECU（如 S32K + UJA1169）将 CAN/LIN 收发器集成在 SBC 内，SPI 需经 SBC 驱动转发（见 04-SBC与PMIC）</text>
+</svg>

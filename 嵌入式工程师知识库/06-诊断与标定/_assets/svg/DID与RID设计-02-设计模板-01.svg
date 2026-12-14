@@ -1,1 +1,144 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="480px" preserveAspectRatio="none" style="width:803px;height:480px;background:#FFFFFF;" version="1.1" viewBox="0 0 803 480" width="803px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="374" x="207.975" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="338" x="225.975" y="42.0459">&#20197; DID/RID &#35774;&#35745;&#34920;&#20026;&#20013;&#24515;&#30340;&#19977;&#34920;&#21516;&#28304;&#27969;&#36716;</text><!--entity DESIGN--><g id="elem_DESIGN"><path d="M337.5,86.7568 C337.5,76.7568 482,76.7568 482,76.7568 C482,76.7568 626.5,76.7568 626.5,86.7568 L626.5,146.0723 C626.5,156.0723 482,156.0723 482,156.0723 C482,156.0723 337.5,156.0723 337.5,146.0723 L337.5,86.7568 " fill="#FFF2CC" style="stroke:#BF9000;stroke-width:1.6;"/><path d="M337.5,86.7568 C337.5,96.7568 482,96.7568 482,96.7568 C482,96.7568 626.5,96.7568 626.5,86.7568 " fill="none" style="stroke:#BF9000;stroke-width:1.6;"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="95" x="355.5" y="122.5122">DID/RID &#35774;&#35745;&#34920;</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="253" x="355.5" y="139.6699">(&#21807;&#19968;&#20107;&#23454;&#28304;&#65306;&#32534;&#21495;/&#24067;&#23616;/&#26435;&#38480;/&#25442;&#31639;/&#24322;&#24120;&#20540;)</text></g><!--entity DCM--><g id="elem_DCM"><rect fill="#EAF4E4" height="70.3154" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="214" x="7" y="245.0768"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="59" x="25" y="276.8322">Dcm &#37197;&#32622;</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="178" x="25" y="293.9899">(DcmDspDid/&#20250;&#35805;/&#23433;&#20840;/&#22238;&#35843;)</text></g><!--entity CDD--><g id="elem_CDD"><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="143" x="273.5" y="404.3868"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="107" x="291.5" y="436.1422">CDD/ODX &#25968;&#25454;&#24211;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="86" x="291.5" y="453.2999">(&#35786;&#26029;&#20202;&#20391;&#35299;&#35835;)</text></g><!--entity APP--><g id="elem_APP"><rect fill="#FDF0E3" height="70.3154" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="154" x="517" y="245.0768"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="52" x="535" y="276.8322">&#24212;&#29992;&#20195;&#30721;</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="118" x="535" y="293.9899">(&#25968;&#25454;&#25552;&#20379;/&#25171;&#21253;&#20989;&#25968;)</text></g><!--entity TEST--><g id="elem_TEST"><rect fill="#F0EBFA" height="70.3154" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="174" x="584" y="404.3868"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="52" x="602" y="436.1422">&#27979;&#35797;&#29992;&#20363;</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="138" x="602" y="453.2999">(&#39564;&#25910;&#65306;&#24050;&#30693;&#20540;&#21452;&#21521;&#26680;&#23545;)</text></g><!--link DESIGN to DCM--><g id="link_DESIGN_DCM"><path d="M342.52,156.4868 C290.58,171.0268 244,184.0768 244,184.0768 C244,184.0768 203.312,213.8636 166.142,241.0636 " fill="none" id="DESIGN-to-DCM" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="161.3,244.6068,170.9252,242.52,165.335,241.6541,166.2009,236.0639,161.3,244.6068" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="53" x="253" y="205.7741">&#29983;&#25104;/&#26680;&#23545;</text></g><!--link DESIGN to CDD--><g id="link_DESIGN_CDD"><path d="M459.4,156.4168 C437.63,193.9568 408,245.0768 408,245.0768 C408,245.0768 376.2376,342.6016 358.1176,398.2516 " fill="none" id="DESIGN-to-CDD" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="356.26,403.9568,362.8499,396.6375,357.808,399.2025,355.243,394.1606,356.26,403.9568" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="53" x="417" y="285.4341">&#29983;&#25104;/&#26680;&#23545;</text></g><!--link DESIGN to APP--><g id="link_DESIGN_APP"><path d="M508.83,156.1768 C527.46,183.1068 548.6646,213.7438 566.6446,239.7138 " fill="none" id="DESIGN-to-APP" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="570.06,244.6468,568.2257,234.9703,567.2139,240.5359,561.6482,239.5241,570.06,244.6468" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="84" x="557.03" y="205.7741">&#24067;&#23616;&#19982;&#25442;&#31639;&#20381;&#25454;</text></g><!--link DCM to CDD--><g id="link_DCM_CDD"><path d="M158.9452,319.7619 C190.6852,346.9719 225,376.3868 225,376.3868 C225,376.3868 245.3826,386.9467 273.0026,401.2567 " fill="none" id="DCM-CDD" style="stroke:#5A6B84;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><polygon fill="#5A6B84" points="154.39,315.8568,158.6195,324.7513,158.186,319.1111,163.8263,318.6777,154.39,315.8568" style="stroke:#5A6B84;stroke-width:1.0;"/><polygon fill="#5A6B84" points="278.33,404.0168,272.179,396.325,273.8905,401.7167,268.4987,403.4282,278.33,404.0168" style="stroke:#5A6B84;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="72" x="234" y="365.0841">&#29256;&#26412;&#23545;&#40784;&#39564;&#25910;</text></g><!--link APP to TEST--><g id="link_APP_TEST"><path d="M610.9,315.7568 C623.74,341.9868 638.672,372.5078 651.502,398.7178 " fill="none" id="APP-to-TEST" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="654.14,404.1068,653.7757,394.2647,651.9417,399.616,646.5904,397.782,654.14,404.1068" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="48" x="648.4" y="365.0841">&#25171;&#21253;&#23454;&#29616;</text></g><!--link DESIGN to TEST--><g id="link_DESIGN_TEST"><path d="M591,156.4868 C631.6,171.0268 668,184.0768 668,184.0768 C668,184.0768 709,245.0768 709,245.0768 C709,245.0768 723,343.3868 723,343.3868 C723,343.3868 723,376.3868 723,376.3868 C723,376.3868 715.6096,385.2246 703.5896,399.5946 " fill="none" id="DESIGN-to-TEST" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="699.74,404.1968,708.5826,399.8599,702.948,400.3616,702.4463,394.7271,699.74,404.1968" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="60" x="727.95" y="285.4341">&#26399;&#26395;&#20540;&#26469;&#28304;</text></g><!--SRC=[VP9DRzD048Rl_XLBJt28znvLaL1TLJa05Us10nSdiOfL9uuIHuXRIeXeID8ODIqYdorLrAXgxO1KQfmF_ipEsZdn5nZ7eMf1GjhBxEpxpCmx-q3D9BL2IY6YI6-FeUjQdcOBQIrYl5BIIcGt8QeO2OPgQ0fXum6HuX9z7fU8RyrywzG_7JB7PSuL_2nvhNVCgU0Dc3NkclnwpvzU2eQU9OPE4hfXw6cIKdDAqb3rZ22aP4DEo7c5hFo3V9bv24sREKNcLi7g8UpNfELDZg5nGy4fmTSYvTtI_BD9UVsBPtsYC7aBZWF5oQCL8kU9jBuLttXALbVVA9gclux5XA2gdDdHWch9D9cNwzxKmZ8OIFcifAOecxHykql1ga1vIA7TyqUb9Mtj2Q9sSegIkKzQaoJwJ7f1-D68rorm3n7esn_uyHKRNx3PkNz-vjlZ489l4PBG2ifz1hXDhpbaupFlP0_b8OetJ3PhKruvX5ePta_nDgGytjn4Yfv3yLySVbtrxQC0DQiYPtvHuytlw1hSVFFw0tG66ZKmF_8J1-mV8MnxVMiRQTb2Bgi5D65fMoGIMymS9Lwpp_VHv8NeRZgOvZ_feCqe2JV5d8DmIMpMnT64XPkYUCkexFFE9UhdKpDiMWZK0MNHNvGiNR1wti7eRf4_wKwVTzeu8EyEyAFy1W00]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="500" viewBox="0 0 1080 500">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-yellow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#BF9000"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1080" height="500" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="540" y="34" text-anchor="middle" font-size="18" class="title">以 DID/RID 设计表为中心的三表同源流转</text>
+  <text x="540" y="54" text-anchor="middle" font-size="12" class="subtitle">设计表为唯一事实源（SSOT），向下游同步派生 Dcm 配置、CDD/ODX、应用代码与验收用例</text>
+
+  <!-- 3. 主视觉容器 -->
+  <rect x="24" y="70" width="1032" height="348" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 左侧：唯一事实源 DID/RID 设计表 -->
+  <rect x="46" y="108" width="276" height="290" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6" filter="url(#card-shadow)"/>
+  <rect x="47" y="109" width="274" height="34" rx="9" fill="#F9E5A3"/>
+  <text x="184" y="131" text-anchor="middle" font-size="12.5" class="label-yellow">DID / RID 设计表（唯一事实源）</text>
+
+  <rect x="60" y="154" width="248" height="48" rx="7" fill="#FFFFFF" stroke="#D8B74B" stroke-width="1.1"/>
+  <text x="184" y="174" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8A6100">编号 / 名称 / 读写属性</text>
+  <text x="184" y="192" text-anchor="middle" font-size="11" class="muted">全 ECU 唯一号 · R / W / R+W · 数据源</text>
+
+  <rect x="60" y="212" width="248" height="48" rx="7" fill="#FFFFFF" stroke="#D8B74B" stroke-width="1.1"/>
+  <text x="184" y="232" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8A6100">会话矩阵 &amp; 安全等级</text>
+  <text x="184" y="250" text-anchor="middle" font-size="11" class="muted">显式声明允许会话与锁等级（禁留空）</text>
+
+  <rect x="60" y="270" width="248" height="54" rx="7" fill="#FFFFFF" stroke="#D8B74B" stroke-width="1.1"/>
+  <text x="184" y="290" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8A6100">字节布局 + 换算 + 异常值</text>
+  <text x="184" y="307" text-anchor="middle" font-size="11" class="muted">1/2/4B 大端 · raw×factor+offset</text>
+  <text x="184" y="320" text-anchor="middle" font-size="10.5" class="muted">有效范围 / 无效饱和值（如 0xFFFF）</text>
+
+  <rect x="60" y="334" width="248" height="52" rx="7" fill="#FFFFFF" stroke="#D8B74B" stroke-width="1.1"/>
+  <text x="184" y="354" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8A6100">RID 扩展四列</text>
+  <text x="184" y="372" text-anchor="middle" font-size="11" class="muted">选项码 · 前置条件 · 0x78 耗时 · 结果格式</text>
+
+  <!-- 中列：三类下游实现产物（y=108, 212, 316, 各高 80, 间距 24） -->
+  <!-- Mid 1: Dcm 配置 -->
+  <rect x="418" y="108" width="268" height="78" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="419" y="109" width="266" height="28" rx="9" fill="#D8EBD0"/>
+  <text x="552" y="128" text-anchor="middle" font-size="12.5" class="label-green">Dcm 配置（BSW）</text>
+  <text x="552" y="152" text-anchor="middle" font-size="11" class="body">DcmDspDid / DidInfo · DcmDspData</text>
+  <text x="552" y="171" text-anchor="middle" font-size="11" class="muted">SessionLevelRef · SecurityLevelRef</text>
+
+  <!-- Mid 2: CDD / ODX -->
+  <rect x="418" y="214" width="268" height="78" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="419" y="215" width="266" height="28" rx="9" fill="#DCE7F5"/>
+  <text x="552" y="234" text-anchor="middle" font-size="12.5" class="label-blue">CDD / ODX 数据库（诊断仪侧）</text>
+  <text x="552" y="258" text-anchor="middle" font-size="11.5" class="body">诊断仪报文解码、单位与物理量换算表</text>
+  <text x="552" y="277" text-anchor="middle" font-size="11" class="muted">异常值映射与允许连读长度上限</text>
+
+  <!-- Mid 3: 应用代码 -->
+  <rect x="418" y="320" width="268" height="78" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="419" y="321" width="266" height="28" rx="9" fill="#F8DFC4"/>
+  <text x="552" y="340" text-anchor="middle" font-size="12.5" class="label-orange">应用代码（SWC / RTE 打包）</text>
+  <text x="552" y="364" text-anchor="middle" font-size="11.5" class="body">读回调禁止副作用（仅 const 输出）</text>
+  <text x="552" y="383" text-anchor="middle" font-size="11" class="muted">写回调内完成前置条件校验并填 ErrorCode</text>
+
+  <!-- 右列：测试用例与验收 -->
+  <rect x="774" y="150" width="260" height="210" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="775" y="151" width="258" height="32" rx="9" fill="#E3D9F6"/>
+  <text x="904" y="172" text-anchor="middle" font-size="12.5" class="label-purple">测试用例与验收闭环</text>
+
+  <text x="790" y="206" font-size="11.5" font-weight="700" fill="#5B3E96">1. 正向双向核对</text>
+  <text x="790" y="224" font-size="11" class="body">已知物理值 ↔ 报文 Hex dump 比对</text>
+
+  <text x="790" y="250" font-size="11.5" font-weight="700" fill="#5B3E96">2. 写路径与连读闭环</text>
+  <text x="790" y="268" font-size="11" class="body">写 → 掉电重启 → 读回一致；连读不超缓冲</text>
+
+  <text x="790" y="294" font-size="11.5" font-weight="700" fill="#5B3E96">3. 负向与异常覆盖</text>
+  <text x="790" y="312" font-size="11" class="body">RID 每条前置条件配 0x22 / 0x33 用例</text>
+  <text x="790" y="330" font-size="11" class="muted">未初始化/超界异常值与 0x78 挂起验证</text>
+
+  <!-- 前景正交连线（零交叉） -->
+  <!-- DESIGN -> Dcm -->
+  <path d="M 322 147 L 414 147" fill="none" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <text x="368" y="139" text-anchor="middle" font-size="10.5" class="muted">生成/核对</text>
+
+  <!-- DESIGN -> CDD -->
+  <path d="M 322 253 L 414 253" fill="none" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <text x="368" y="245" text-anchor="middle" font-size="10.5" class="muted">生成/核对</text>
+
+  <!-- DESIGN -> APP -->
+  <path d="M 322 359 L 414 359" fill="none" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <text x="368" y="351" text-anchor="middle" font-size="10.5" class="muted">布局与换算</text>
+
+  <!-- Dcm <-> CDD 版本对齐 -->
+  <path d="M 508 189 L 508 211" fill="none" stroke="#5A6B84" stroke-width="1.5" stroke-dasharray="4,2" marker-start="url(#arr-slate)" marker-end="url(#arr-slate)"/>
+  <text x="518" y="204" font-size="10.5" class="muted">版本对齐验收</text>
+
+  <!-- Dcm -> TEST -->
+  <path d="M 686 147 L 730 147 L 730 198 L 770 198" fill="none" stroke="#5B9A4D" stroke-width="1.6" marker-end="url(#arr-green)"/>
+  <text x="730" y="139" text-anchor="middle" font-size="10.5" class="muted">权限对照</text>
+
+  <!-- CDD -> TEST -->
+  <path d="M 686 253 L 770 253" fill="none" stroke="#7A96BC" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <text x="728" y="245" text-anchor="middle" font-size="10.5" class="muted">解码依据</text>
+
+  <!-- APP -> TEST -->
+  <path d="M 686 359 L 730 359 L 730 310 L 770 310" fill="none" stroke="#E07B39" stroke-width="1.6" marker-end="url(#arr-orange)"/>
+  <text x="730" y="376" text-anchor="middle" font-size="10.5" class="muted">打包实现</text>
+
+  <!-- DESIGN -> TEST 走顶部外廊（零交叉） -->
+  <path d="M 184 108 L 184 88 L 904 88 L 904 146" fill="none" stroke="#BF9000" stroke-width="1.6" marker-end="url(#arr-yellow)"/>
+  <rect x="466" y="76" width="180" height="22" rx="11" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.1"/>
+  <text x="556" y="91" text-anchor="middle" font-size="11" fill="#8A6100" font-weight="700">期望值来源（同版本号）</text>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="432" width="1032" height="50" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="452" text-anchor="middle" font-size="12" class="label-blue">三表同源纪律：严禁在 Dcm / CDD / 代码三处手工各维护一份 · 设计表变更是唯一入口，版本号绑定发布</text>
+  <text x="540" y="471" text-anchor="middle" font-size="11" class="muted">填表三条红线：会话与安全永不留空默认 · 异常值必须定义（未初始化读 0 属设计事故）· 变更仅限尾部追加</text>
+</svg>

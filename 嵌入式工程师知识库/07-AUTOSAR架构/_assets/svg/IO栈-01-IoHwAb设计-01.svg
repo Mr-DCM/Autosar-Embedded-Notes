@@ -1,1 +1,139 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="188px" preserveAspectRatio="none" style="width:1045px;height:188px;background:#FFFFFF;" version="1.1" viewBox="0 0 1045 188" width="1045px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="270" x="380.5" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="234" x="398.5" y="42.0459">&#19968;&#20363;&#36208;&#26597;&#65306;&#24212;&#29992;&#35835;&#20919;&#21364;&#28082;&#28201;&#24230;</text><!--entity SWC--><g id="elem_SWC"><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="120" x="7" y="94.9168"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="60" x="25" y="126.6722">&#24212;&#29992; SWC</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="84" x="25" y="143.8299">TempMonitor</text></g><!--entity RTE--><g id="elem_RTE"><rect fill="#EAF4E4" height="59.7568" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="70" x="274" y="100.1968"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="34" x="292" y="137.2427">RTE</text></g><!--entity IOH--><g id="elem_IOH"><rect fill="#FDF0E3" height="104.6309" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="140" x="454" y="77.7568"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="49" x="472" y="109.5122">IoHwAb</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="99" x="472" y="126.6699">TempSensor_Ch</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="91" x="472" y="143.8276">&#65288;&#29289;&#29702;&#20540;&#25442;&#31639;&#65306;</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="104" x="472" y="160.9854">&#30721;&#20540;&#8594;&#30005;&#21387;&#8594;&#8451;&#65289;</text></g><!--entity ADC--><g id="elem_ADC"><rect fill="#F0EBFA" height="70.3154" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="100" x="744" y="94.9168"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="24" x="762" y="126.6722">Adc</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="64" x="762" y="143.8299">&#65288;MCAL&#65289;</text></g><!--entity HW--><g id="elem_HW"><rect fill="#FFF2CC" height="70.3154" rx="7" ry="7" style="stroke:#BF9000;stroke-width:1.6;" width="99" x="940" y="94.9168"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="54" x="958" y="126.6722">EVADC /</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="63" x="958" y="143.8299">GPIO &#20998;&#21387;</text></g><!--link SWC to RTE--><g id="link_SWC_RTE"><path d="M127.33,130.0668 C173.41,130.0668 229.7,130.0668 267.8,130.0668 " fill="none" id="SWC-to-RTE" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="273.8,130.0668,264.8,126.0668,268.8,130.0668,264.8,134.0668,273.8,130.0668" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="59" x="171" y="102.7641">Rte_Read_</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="99" x="151" y="118.602">rpCoolantTemp()</text></g><!--link RTE to IOH--><g id="link_RTE_IOH"><path d="M344.22,130.0668 C373.62,130.0668 410.93,130.0668 447.56,130.0668 " fill="none" id="RTE-to-IOH" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="453.56,130.0668,444.56,126.0668,448.56,130.0668,444.56,134.0668,453.56,130.0668" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="62" x="368" y="102.7641">&#35843; IoHwAb</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="48" x="375" y="118.602">&#36890;&#36947;&#25509;&#21475;</text></g><!--link IOH to ADC--><g id="link_IOH_ADC"><path d="M594.37,130.0668 C641.2,130.0668 695.9,130.0668 737.8,130.0668 " fill="none" id="IOH-to-ADC" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="743.8,130.0668,734.8,126.0668,738.8,130.0668,734.8,134.0668,743.8,130.0668" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="102" x="618" y="102.7641">Adc_ReadGroup()</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="72" x="633" y="118.602">&#65288;&#35835;&#32531;&#20914;&#32452;&#65289;</text></g><!--link ADC to HW--><g id="link_ADC_HW"><path d="M844.33,130.0668 C873.55,130.0668 904.45,130.0668 933.6,130.0668 " fill="none" id="ADC-to-HW" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="939.6,130.0668,930.6,126.0668,934.6,130.0668,930.6,134.0668,939.6,130.0668" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="24" x="880" y="102.7641">&#36890;&#36947;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="48" x="868" y="118.602">&#30828;&#20214;&#37319;&#26679;</text></g><!--SRC=[NL7BIWCn5DtFLqHNkcWhkYjIA5LiGL6gw6QWJ3kn7PecGoQ3kAieeo9LqOBWnXUAWgY8B-pWnqWpqwxw2zvCKLG89Bdtd7FFIGOiMYAkYL4ydlXPWZ7Y96otHcAYWciuLYt6BRXf12yB91ZYLhaYa6bnN18MevfJjQXjSAE6A3EnWsqqDlgho0rQZOeZch04mQZzLcz_x7IU7uAJovv_BD-ROVEwSz-ItgjiF0KlZy7RZNo_qfI-GSl06EnZqFnIHgSBk6RFC6e9nWUHuQWY6Xyl4XUdKhyv-ON9g0yxzCiSO_eNa6FPbNInBpYFgSDu8LFHQS_V2hTlmdrFrlsWSHxU7O59dOQdQr3uz0x2vhFStO73vyPwpz-EPkHcip23GTJoFnTfinH9pcJIqz_ez8HoRBlS9l_Gaukgbz3fr5nk5iaj3oP5bEmIC5On8Mm562foB9QAeYLHNk127XjcGQVSpi3l6LIeJ4F3cW8eeFANH9s7TVGTkbi_xguT1hkNSkz2Ksq5KyEJ22n7UbESkI0IsOVl2Vr3wJs6hGs8eIcaOe2l9EfhmHETtRPRBztDpU3qzGi0]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="476" viewBox="0 0 1100 476">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 10.5px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1100" height="476" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="550" y="34" text-anchor="middle" class="title" font-size="18">一例走查：应用读冷却液温度（IoHwAb 桥接与三段变形）</text>
+  <text x="550" y="54" text-anchor="middle" class="subtitle" font-size="12">调用请求逐层向下（SWC → 硬件），返回数据逐层翻译（电压 → 码值 0～4095 → 物理值 -40～150℃），应用层全程零硬件依赖</text>
+
+  <!-- 3. 主视觉区外框 -->
+  <rect x="24" y="70" width="1052" height="328" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 顶部调用链方向徽标 -->
+  <rect x="40" y="84" width="236" height="24" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.1"/>
+  <text x="158" y="100" text-anchor="middle" class="label-blue" font-size="11.5">① 调用链方向（L → R 逐层向下请求）</text>
+
+  <!-- 5 个主干分层节点 (x=40, 248, 456, 664, 872; w=176; gap=32) -->
+  <!-- Card 1: 应用 SWC -->
+  <g filter="url(#card-shadow)">
+    <rect x="40" y="124" width="176" height="148" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="41" y="125" width="174" height="34" rx="9" fill="#DCE7F5"/>
+    <text x="128" y="146" text-anchor="middle" class="label-blue" font-size="12.5">应用 SWC</text>
+    <text x="128" y="176" text-anchor="middle" class="mono" font-size="11">TempMonitor</text>
+    <text x="128" y="200" text-anchor="middle" class="body" font-size="11.5">发起语义读请求：</text>
+    <text x="128" y="218" text-anchor="middle" class="mono" font-size="10.5">Rte_Read_rpCoolantTemp</text>
+    <text x="128" y="246" text-anchor="middle" class="muted" font-size="10.5">只认 ℃，不碰码值/引脚</text>
+  </g>
+
+  <!-- Card 2: RTE -->
+  <g filter="url(#card-shadow)">
+    <rect x="248" y="124" width="176" height="148" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+    <rect x="249" y="125" width="174" height="34" rx="9" fill="#D8ECD0"/>
+    <text x="336" y="146" text-anchor="middle" class="label-green" font-size="12.5">RTE 运行时环境</text>
+    <text x="336" y="176" text-anchor="middle" class="body" font-size="11.5">端口隔离与路由转发</text>
+    <text x="336" y="200" text-anchor="middle" class="body" font-size="11.5">S/R 或 C/S 端口映射</text>
+    <text x="336" y="218" text-anchor="middle" class="mono" font-size="10.5">→ IoHwAb 通道接口</text>
+    <text x="336" y="246" text-anchor="middle" class="muted" font-size="10.5">解耦 SWC 与具体外设</text>
+  </g>
+
+  <!-- Card 3: IoHwAb -->
+  <g filter="url(#card-shadow)">
+    <rect x="456" y="124" width="176" height="148" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+    <rect x="457" y="125" width="174" height="34" rx="9" fill="#F9E1CA"/>
+    <text x="544" y="146" text-anchor="middle" class="label-orange" font-size="12.5">IoHwAb（ECU 抽象）</text>
+    <text x="544" y="176" text-anchor="middle" class="mono" font-size="11">TempSensor_Ch</text>
+    <text x="544" y="200" text-anchor="middle" class="body" font-size="11.5">• 通道映射（绑定 AdcCh3）</text>
+    <text x="544" y="218" text-anchor="middle" class="body" font-size="11.5">• 物理换算（码值→V→℃）</text>
+    <text x="544" y="236" text-anchor="middle" class="body" font-size="11.5">• 故障窗判定 + 滤波共享</text>
+    <text x="544" y="256" text-anchor="middle" class="muted" font-size="10.5">按物理通道而非模块组织</text>
+  </g>
+
+  <!-- Card 4: Adc (MCAL) -->
+  <g filter="url(#card-shadow)">
+    <rect x="664" y="124" width="176" height="148" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+    <rect x="665" y="125" width="174" height="34" rx="9" fill="#E3DAF7"/>
+    <text x="752" y="146" text-anchor="middle" class="label-purple" font-size="12.5">Adc（MCAL 驱动）</text>
+    <text x="752" y="176" text-anchor="middle" class="mono" font-size="11">Adc_ReadGroup()</text>
+    <text x="752" y="200" text-anchor="middle" class="body" font-size="11.5">读取采样缓冲组结果</text>
+    <text x="752" y="218" text-anchor="middle" class="body" font-size="11.5">管理转换周期与触发</text>
+    <text x="752" y="246" text-anchor="middle" class="muted" font-size="10.5">直接贴合芯片 ADC 寄存器</text>
+  </g>
+
+  <!-- Card 5: 硬件传感器 -->
+  <g filter="url(#card-shadow)">
+    <rect x="872" y="124" width="188" height="148" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+    <rect x="873" y="125" width="186" height="34" rx="9" fill="#FBE6A2"/>
+    <text x="966" y="146" text-anchor="middle" class="label-yellow" font-size="12.5">EVADC / 硬件分压</text>
+    <text x="966" y="176" text-anchor="middle" class="body" font-size="11.5">NTC / 线性温度传感器</text>
+    <text x="966" y="200" text-anchor="middle" class="body" font-size="11.5">分压网络输入至 ADC 引脚</text>
+    <text x="966" y="218" text-anchor="middle" class="mono" font-size="10.5">有效范围：0.5V ～ 4.5V</text>
+    <text x="966" y="246" text-anchor="middle" class="muted" font-size="10.5">硬件层仅产生模拟电压信号</text>
+  </g>
+
+  <!-- 正向调用箭头 (L -> R) -->
+  <line x1="216" y1="196" x2="246" y2="196" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <line x1="424" y1="196" x2="454" y2="196" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <line x1="632" y1="196" x2="662" y2="196" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <line x1="840" y1="196" x2="870" y2="196" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- ② 下方：数据三段变形返回路径 (R -> L) -->
+  <rect x="118" y="294" width="276" height="24" rx="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.1"/>
+  <text x="256" y="310" text-anchor="middle" class="label-green" font-size="11.5">② 数据三段变形回传（R → L 物理语义逐级升华）</text>
+
+  <!-- 3 个数据变形胶囊块（放在下方走廊 y=332..382） -->
+  <g filter="url(#card-shadow)">
+    <rect x="748" y="330" width="218" height="50" rx="8" fill="#FFFFFF" stroke="#D8B74B" stroke-width="1.3"/>
+    <text x="857" y="350" text-anchor="middle" class="label-yellow" font-size="11.5">阶段 1：硬件模拟电压</text>
+    <text x="857" y="368" text-anchor="middle" class="mono" font-size="10.5">0.5V ～ 4.5V（分压输出）</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="444" y="330" width="234" height="50" rx="8" fill="#FFFFFF" stroke="#A994D1" stroke-width="1.3"/>
+    <text x="561" y="350" text-anchor="middle" class="label-purple" font-size="11.5">阶段 2：MCAL 数字码值</text>
+    <text x="561" y="368" text-anchor="middle" class="mono" font-size="10.5">12-bit ADC: 0 ～ 4095</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="118" y="330" width="256" height="50" rx="8" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.3"/>
+    <text x="246" y="350" text-anchor="middle" class="label-green" font-size="11.5">阶段 3：IoHwAb 物理温度值</text>
+    <text x="246" y="368" text-anchor="middle" class="mono" font-size="10.5">-40℃ ～ 150℃（或无效值+DTC）</text>
+  </g>
+
+  <!-- 回传连线（从卡底部引下，向左返回 SWC，零交叉） -->
+  <path d="M 992 272 L 992 355 L 968 355" fill="none" stroke="#E07B39" stroke-width="1.6" marker-end="url(#arr-orange)"/>
+  <line x1="748" y1="355" x2="680" y2="355" stroke="#E07B39" stroke-width="1.6" marker-end="url(#arr-orange)"/>
+  <line x1="444" y1="355" x2="376" y2="355" stroke="#5B9A4D" stroke-width="1.6" marker-end="url(#arr-green)"/>
+  <path d="M 118 355 L 88 355 L 88 274" fill="none" stroke="#5B9A4D" stroke-width="1.6" marker-end="url(#arr-green)"/>
+
+  <!-- 5. 底部工程总结栏 -->
+  <rect x="24" y="412" width="1052" height="50" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="550" y="432" text-anchor="middle" class="label-blue" font-size="12">线性换算：V = adc/4095 × 5.0；T = -40 + (V - 0.5)/4.0 × 190 ｜ 故障窗：V &lt; 0.5V 或 &gt; 4.5V 判开路/短路并置 DTC</text>
+  <text x="550" y="451" text-anchor="middle" class="muted" font-size="11">选型边界：换算复杂/多传感器查表留在 IoHwAb（多应用共享一次滤波）；专用非标协议或微秒级时序才绕过分层使用 CDD</text>
+</svg>

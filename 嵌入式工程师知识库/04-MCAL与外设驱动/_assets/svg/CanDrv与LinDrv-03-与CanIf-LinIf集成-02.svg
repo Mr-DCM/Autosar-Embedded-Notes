@@ -1,1 +1,130 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="731px" preserveAspectRatio="none" style="width:852px;height:731px;background:#FFFFFF;" version="1.1" viewBox="0 0 852 731" width="852px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="610" x="114" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="574" x="132" y="42.0459">CanIf / CanDrv &#25511;&#21046;&#22120;&#27169;&#24335;&#29366;&#24577;&#26426;&#65288;AUTOSAR SWS_Can &#35268;&#33539;&#36335;&#24452;&#65289;</text><ellipse cx="316" cy="86.7568" fill="#1F3A5F" rx="10" ry="10" style="stroke:#1F3A5F;stroke-width:1.0;"/><g id="UNINIT"><rect fill="#FCEAEA" height="75.7568" rx="7" ry="7" style="stroke:#D9534F;stroke-width:1.6;" width="103" x="264.5" y="185.7568"/><line style="stroke:#D9534F;stroke-width:1.6;" x1="264.5" x2="367.5" y1="235.5137" y2="235.5137"/><text fill="#A12F2B" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="67" x="282.5" y="217.8027">UNINIT</text></g><g id="STOPPED"><rect fill="#FDF0E3" height="75.7568" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="121" x="255.5" y="366.5168"/><line style="stroke:#E07B39;stroke-width:1.6;" x1="255.5" x2="376.5" y1="416.2737" y2="416.2737"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="85" x="273.5" y="398.5627">STOPPED</text></g><g id="STARTED"><rect fill="#EAF4E4" height="75.7568" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="120" x="607" y="366.5168"/><line style="stroke:#5B9A4D;stroke-width:1.6;" x1="607" x2="727" y1="416.2737" y2="416.2737"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="84" x="625" y="398.5627">STARTED</text></g><g id="SLEEP"><rect fill="#F0EBFA" height="75.7568" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="89" x="71.5" y="547.2768"/><line style="stroke:#7B5FB5;stroke-width:1.6;" x1="71.5" x2="160.5" y1="597.0337" y2="597.0337"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="53" x="89.5" y="579.3227">SLEEP</text></g><g id="elem_GMN14"><path d="M332,561.9968 L332,608.3123 A7,7 0 0 0 339,615.3123 L529,615.3123 A7,7 0 0 0 536,608.3123 L536,564.9968 L526,554.9968 L339,554.9968 A7,7 0 0 0 332,561.9968 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><path d="M526,554.9968 L526,561.4968 A3.5,3.5 0 0 0 529.5,564.9968 L536,564.9968 L526,554.9968 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="130" x="346" y="581.7522">&#24635;&#32447;&#26080;&#39537;&#21160;&#65292;&#19981;&#25910;&#19981;&#21457;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="167" x="346" y="598.9099">&#20241;&#30496;&#21069;&#24517;&#39035;&#20808;&#32463;&#36807; STOPPED</text></g><g id="elem_GMN17"><path d="M611,570.5668 L611,599.7246 A7,7 0 0 0 618,606.7246 L838,606.7246 A7,7 0 0 0 845,599.7246 L845,573.5668 L835,563.5668 L724.9,563.5668 L679.64,442.4368 L716.9,563.5668 L618,563.5668 A7,7 0 0 0 611,570.5668 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><path d="M835,563.5668 L835,570.0668 A3.5,3.5 0 0 0 838.5,573.5668 L845,573.5668 L835,563.5668 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="197" x="625" y="590.3222">&#27491;&#24120;&#25910;&#21457;&#65292;&#21807;&#19968;&#20801;&#35768; Write &#30340;&#29366;&#24577;</text></g><g id="elem_GMN20"><path d="M19.5,687.0268 L19.5,716.1846 A7,7 0 0 0 26.5,723.1846 L205.5,723.1846 A7,7 0 0 0 212.5,716.1846 L212.5,690.0268 L202.5,680.0268 L120,680.0268 L116,623.3068 L112,680.0268 L26.5,680.0268 A7,7 0 0 0 19.5,687.0268 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><path d="M202.5,680.0268 L202.5,686.5268 A3.5,3.5 0 0 0 206,690.0268 L212.5,690.0268 L202.5,680.0268 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="156" x="33.5" y="706.7822">&#25910;&#21457;&#22120;&#24453;&#26426;&#65292;&#21487;&#34987;&#24635;&#32447;&#21796;&#37266;</text></g><!--link *start* to UNINIT--><g id="link_*start*_UNINIT"><path d="M316,97.0268 C316,114.9468 316,149.2068 316,179.3468 " fill="none" id="*start*-to-UNINIT" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="316,185.3468,320,176.3468,316,180.3468,312,176.3468,316,185.3468" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="48" x="325" y="146.4541">&#19978;&#30005;&#22797;&#20301;</text></g><!--link UNINIT to STOPPED--><g id="link_UNINIT_STOPPED"><path d="M316,261.6768 C316,292.2568 316,329.4468 316,360.0968 " fill="none" id="UNINIT-to-STOPPED" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="316,366.0968,320,357.0968,316,361.0968,312,357.0968,316,366.0968" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="45" x="364.5" y="311.2141">Can_Init</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="124" x="325" y="327.052">&#65288;&#37197;&#22909;&#25511;&#21046;&#22120;&#19982; Hoh&#65289;</text></g><!--link STOPPED to STARTED--><g id="link_STOPPED_STARTED"><path d="M376.79,436.7368 C396.67,447.3068 413.75,456.3968 413.75,456.3968 C413.75,456.3968 569.75,456.3968 569.75,456.3968 C569.75,456.3968 581.4482,450.1347 601.2282,439.5647 " fill="none" id="STOPPED-to-STARTED" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="606.52,436.7368,596.697,437.4507,602.1101,439.0934,600.4675,444.5065,606.52,436.7368" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="138" x="422.75" y="429.0941">Can_SetControllerMode</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="61" x="461.25" y="444.932">(STARTED)</text></g><!--reverse link STOPPED to STARTED--><g id="link_STOPPED_STARTED"><path d="M382.74,404.3968 C447.19,404.3968 542.43,404.3968 606.71,404.3968 " fill="none" id="STOPPED-backto-STARTED" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="376.74,404.3968,385.74,408.3968,381.74,404.3968,385.74,400.3968,376.74,404.3968" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="138" x="422.75" y="374.0941">Can_SetControllerMode</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="62" x="460.75" y="389.932">(STOPPED)</text></g><!--link STOPPED to SLEEP--><g id="link_STOPPED_SLEEP"><path d="M255.12,418.1368 C164.84,437.0268 6,470.2768 6,470.2768 C6,470.2768 6,519.2768 6,519.2768 C6,519.2768 35.6323,536.7481 66.0923,554.7181 " fill="none" id="STOPPED-to-SLEEP" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="71.26,557.7668,65.5409,549.7486,66.9536,555.2262,61.4759,556.6389,71.26,557.7668" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="138" x="15" y="491.9741">Can_SetControllerMode</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="42" x="63" y="507.812">(SLEEP)</text></g><!--link SLEEP to STOPPED--><g id="link_SLEEP_STOPPED"><path d="M155.95,546.8668 C191.53,513.6468 238,470.2768 238,470.2768 C238,470.2768 249.1267,461.0132 266.4667,446.5932 " fill="none" id="SLEEP-to-STOPPED" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="271.08,442.7568,261.6025,445.4359,267.2356,445.9538,266.7177,451.5869,271.08,442.7568" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="118" x="247" y="499.9741">&#21796;&#37266;&#25110;&#20999;&#22238; STOPPED</text></g><!--link STOPPED to GMN14--><g id="link_STOPPED_GMN14"><path d="M359.77,442.7568 C376.66,457.1768 392,470.2768 392,470.2768 C392,470.2768 410.63,520.7868 423.07,554.5268 " fill="none" id="STOPPED-GMN14" style="stroke:#5A6B84;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/></g><!--SRC=[VL9VQzfG57_FfxXxMmVHzr84QOKAMokDfGzp53kl6XRlbTlhdYqpQogcqY4RtSfejuuwnYPxc0irhLyc9ubFVeNT9CPsE0OXuPxVdtD-9_U1IfvhZH96YKHo_d1AjVralL7JP5x5DIo_s4keuYHnbMiOhHP9jeoImNUDlKJkyHKOGpZjk_qBiBjUU-Ws3zopwwbjfBVpcqfw2oaxogvW8_-gvNTU-Ry7SDkQsaUIzFJHCoJBARIzaTt8vj4oSgosr_i5bwPpOqhxlCXnZAsiC5nAfMP59R-PosNMH9Mo8gdWUq1wAny25OOnkQi_pcHoebfliBeMqAMPRz0-TbiECkrcYSeBH8m_qKtuSZFFvrZ7Q9rMWy5ZWSpKIfM73b7Ro471V9KIpgYcOVQ4bd21F9mnbgIOAckup1UQ_riQCfRksWQoCD1_H04k927jxv3GkvoyVkCQRy4uX0yVOqII21MRsgESqngYvNiAjpdohiVkk_F9rv_Gxa_jZcEPRcyetj0zAH37Fl7Epk78XB4-kHY1RdYZhZy-d5ilECVhShz_1iiILi97s49lu5XDq0_y7nRQOQfGUUzRqPrQC9bj81AB7mItUdZlEj0T-9- -HKD7OVy0]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="470" viewBox="0 0 1080 470">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 11px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1080" height="470" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="540" y="34" text-anchor="middle" font-size="18" class="title">CanIf / CanDrv 控制器模式状态机（AUTOSAR SWS_Can 规范路径）</text>
+  <text x="540" y="54" text-anchor="middle" font-size="12" class="subtitle">只有 STARTED 才真正参与总线收发；休眠前必须经 STOPPED 过渡，状态生效以 CanIf_ControllerModeIndication 为准</text>
+
+  <!-- 3. 主视觉容器 -->
+  <rect x="24" y="70" width="1032" height="328" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 上电起始节点 [*] -->
+  <circle cx="48" cy="148" r="8" fill="#1F3A5F"/>
+  <text x="78" y="136" text-anchor="middle" font-size="10.5" class="muted">上电复位</text>
+  <line x1="56" y1="148" x2="100" y2="148" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+
+  <!-- 状态 1: UNINIT -->
+  <g filter="url(#card-shadow)">
+    <rect x="106" y="96" width="180" height="104" rx="10" fill="#FFFFFF" stroke="#D9534F" stroke-width="1.6"/>
+    <rect x="106" y="96" width="180" height="28" rx="10" fill="#FCEAEA"/>
+    <rect x="106" y="114" width="180" height="10" fill="#FCEAEA"/>
+    <text x="196" y="115" text-anchor="middle" font-size="12.5" class="label-red">UNINIT（未初始化）</text>
+    <text x="196" y="142" text-anchor="middle" font-size="11.5" class="body">复位初始态，驱动未就绪</text>
+    <text x="196" y="162" text-anchor="middle" font-size="11.5" class="body">控制器与 Hoh 尚未配置</text>
+    <text x="196" y="182" text-anchor="middle" font-size="10.5" class="muted">禁止收发与切模 API</text>
+  </g>
+
+  <!-- UNINIT -> STOPPED -->
+  <text x="344" y="132" text-anchor="middle" font-size="10.5" class="mono">Can_Init(&amp;Cfg)</text>
+  <line x1="286" y1="148" x2="396" y2="148" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <text x="344" y="168" text-anchor="middle" font-size="10.5" class="muted">配好控制器与 Hoh</text>
+
+  <!-- 状态 2: STOPPED -->
+  <g filter="url(#card-shadow)">
+    <rect x="402" y="96" width="212" height="104" rx="10" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.6"/>
+    <rect x="402" y="96" width="212" height="28" rx="10" fill="#FDF0E3"/>
+    <rect x="402" y="114" width="212" height="10" fill="#FDF0E3"/>
+    <text x="508" y="115" text-anchor="middle" font-size="12.5" class="label-orange">STOPPED（停止态）</text>
+    <text x="508" y="142" text-anchor="middle" font-size="11.5" class="body">总线无驱动，不收也不发</text>
+    <text x="508" y="162" text-anchor="middle" font-size="11.5" class="body">收发器仍保持供电监听</text>
+    <text x="508" y="182" text-anchor="middle" font-size="11" class="muted">休眠前必须经此状态过渡</text>
+  </g>
+
+  <!-- STOPPED <-> STARTED 双向水平线 (gap 614..832 = 218px!) -->
+  <text x="723" y="118" text-anchor="middle" font-size="10.5" class="label-green">SetControllerMode(STARTED)</text>
+  <line x1="614" y1="128" x2="826" y2="128" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+
+  <line x1="832" y1="170" x2="620" y2="170" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <text x="723" y="188" text-anchor="middle" font-size="10.5" class="label-orange">SetControllerMode(STOPPED)</text>
+
+  <!-- 状态 3: STARTED -->
+  <g filter="url(#card-shadow)">
+    <rect x="832" y="96" width="212" height="104" rx="10" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.6"/>
+    <rect x="832" y="96" width="212" height="28" rx="10" fill="#EAF4E4"/>
+    <rect x="832" y="114" width="212" height="10" fill="#EAF4E4"/>
+    <text x="938" y="115" text-anchor="middle" font-size="12.5" class="label-green">STARTED（运行态）</text>
+    <text x="938" y="142" text-anchor="middle" font-size="11.5" class="body">唯一允许 Can_Write 的状态</text>
+    <text x="938" y="162" text-anchor="middle" font-size="11.5" class="body">正常参与总线仲裁与收发</text>
+    <text x="938" y="182" text-anchor="middle" font-size="10.5" class="muted">BusOff → CanIf_ControllerBusOff</text>
+  </g>
+
+  <!-- STOPPED <-> SLEEP 双向垂直线 (y=200..274) -->
+  <line x1="464" y1="200" x2="464" y2="268" stroke="#7B5FB5" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+  <text x="454" y="240" text-anchor="end" font-size="10.5" class="label-purple">SetControllerMode(SLEEP)</text>
+
+  <line x1="556" y1="274" x2="556" y2="206" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <text x="566" y="240" text-anchor="start" font-size="10.5" class="label-orange">唤醒或 SetControllerMode(STOPPED)</text>
+
+  <!-- 状态 4: SLEEP -->
+  <g filter="url(#card-shadow)">
+    <rect x="402" y="274" width="212" height="106" rx="10" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.6"/>
+    <rect x="402" y="274" width="212" height="28" rx="10" fill="#F0EBFA"/>
+    <rect x="402" y="292" width="212" height="10" fill="#F0EBFA"/>
+    <text x="508" y="293" text-anchor="middle" font-size="12.5" class="label-purple">SLEEP（休眠态）</text>
+    <text x="508" y="320" text-anchor="middle" font-size="11.5" class="body">收发器切入低功耗待机模式</text>
+    <text x="508" y="340" text-anchor="middle" font-size="11.5" class="body">不收不发，降低静态电流</text>
+    <text x="508" y="360" text-anchor="middle" font-size="10.5" class="muted">可被总线唤醒中断拉回 STOPPED</text>
+  </g>
+
+  <!-- 左下补充参考卡：初始化铁律顺序 -->
+  <rect x="44" y="274" width="280" height="106" rx="8" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="58" y="295" font-size="12" class="label-blue">启动初始化铁律（不可倒置）</text>
+  <text x="58" y="315" font-size="11" class="body">1. Mcu / Port（时钟、引脚与收发器使能）</text>
+  <text x="58" y="333" font-size="11" class="body">2. Can_Init() → 控制器进 STOPPED</text>
+  <text x="58" y="351" font-size="11" class="body">3. CanIf_Init()（建 PduId ↔ Hth 映射）</text>
+  <text x="58" y="369" font-size="11" class="body">4. SetControllerMode(STARTED) + 等回调</text>
+
+  <!-- 右下补充参考卡：唤醒校验链 -->
+  <rect x="756" y="274" width="284" height="106" rx="8" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.2"/>
+  <text x="770" y="295" font-size="12" class="label-purple">总线唤醒校验标准链</text>
+  <text x="770" y="315" font-size="11" class="body">总线唤醒中断 → EcuM_CheckWakeup</text>
+  <text x="770" y="333" font-size="11" class="body">→ CanIf_CheckWakeup → Can_CheckWakeup</text>
+  <text x="770" y="351" font-size="11" class="body">→ EcuM_SetWakeupEvent（确认唤醒源）</text>
+  <text x="770" y="369" font-size="11" class="muted">唤醒确认后再由 CanSM 切回 STARTED</text>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="410" width="1032" height="46" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="430" text-anchor="middle" font-size="12" class="label-blue">工程铁律：切模式非同步生效，以 CanIf_ControllerModeIndication 回调为准；SLEEP 禁止直接跳回 STARTED</text>
+  <text x="540" y="447" text-anchor="middle" font-size="11" class="muted">LIN 同构启动顺序：Lin_Init() → LinIf_Init()（注册调度表）→ LinIf_ScheduleRequest() 起表</text>
+</svg>

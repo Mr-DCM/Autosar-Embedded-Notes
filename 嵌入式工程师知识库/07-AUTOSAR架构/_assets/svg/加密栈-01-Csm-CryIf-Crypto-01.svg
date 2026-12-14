@@ -1,1 +1,158 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="465px" preserveAspectRatio="none" style="width:1092px;height:465px;background:#FFFFFF;" version="1.1" viewBox="0 0 1092 465" width="1092px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="359" x="359.5" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="323" x="377.5" y="42.0459">&#21152;&#23494;&#26632;&#19977;&#23618;&#20998;&#24037;&#65306;Csm - CryIf - Crypto</text><!--cluster ???--><g id="cluster_&#35843;&#29992;&#26041;"><rect fill="#EDF3FA" height="308" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="128" x="7" y="77.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="54" x="18" y="106.8027">&#35843;&#29992;&#26041;</text></g><!--cluster ???????--><g id="cluster_&#26381;&#21153;&#23618;&#65288;&#38376;&#38754;&#65289;"><rect fill="#EDF3FA" height="178" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="158" x="293" y="142.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="126" x="304" y="171.8027">&#26381;&#21153;&#23618;&#65288;&#38376;&#38754;&#65289;</text></g><!--cluster ???????--><g id="cluster_&#25277;&#35937;&#23618;&#65288;&#36335;&#30001;&#65289;"><rect fill="#EDF3FA" height="162" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="177" x="599" y="150.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="126" x="610" y="179.8027">&#25277;&#35937;&#23618;&#65288;&#36335;&#30001;&#65289;</text></g><!--cluster ???????--><g id="cluster_&#39537;&#21160;&#23618;&#65288;&#24178;&#27963;&#65289;"><rect fill="#EDF3FA" height="242" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="194" x="892" y="110.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="126" x="903" y="139.8027">&#39537;&#21160;&#23618;&#65288;&#24178;&#27963;&#65289;</text></g><!--entity SEC--><g id="elem_SEC"><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="78" x="32" y="136.1768"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="42" x="50" y="167.9322">SecOC</text></g><!--entity DCM--><g id="elem_DCM"><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="95" x="23.5" y="217.5968"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="59" x="41.5" y="249.3522">Dcm / 27</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="52" x="41.5" y="266.5099">&#23433;&#20840;&#35775;&#38382;</text></g><!--entity SWC--><g id="elem_SWC"><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="96" x="23" y="316.1768"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="60" x="41" y="347.9322">&#24212;&#29992; SWC</text></g><!--entity CSM--><g id="elem_CSM"><rect fill="#EAF4E4" height="104.6309" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="126" x="309" y="200.4368"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="27" x="327" y="232.1922">Csm</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="87" x="327" y="249.3499">&#32479;&#19968;&#26381;&#21153; API /</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="90" x="327" y="266.5076">Channel &#38431;&#21015; /</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="51" x="327" y="283.6654">Job &#31649;&#29702;</text></g><!--entity CIF--><g id="elem_CIF"><rect fill="#FDF0E3" height="87.4731" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="145" x="615" y="209.0168"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="30" x="633" y="240.7722">CryIf</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="109" x="633" y="257.9299">&#25353; ChannelId &#36716;&#21457;</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="65" x="633" y="275.0876">&#21040;&#19981;&#21516;&#39537;&#21160;</text></g><!--entity CRY1--><g id="elem_CRY1"><rect fill="#F0EBFA" height="70.3154" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="162" x="908" y="168.5968"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="96" x="926" y="200.3522">Crypto Driver A</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="126" x="926" y="217.5099">&#65288;SHE / HSM &#30828;&#20214;&#65289;</text></g><!--entity CRY2--><g id="elem_CRY2"><rect fill="#F0EBFA" height="70.3154" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="155" x="911.5" y="266.5968"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="95" x="929.5" y="298.3522">Crypto Driver B</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="119" x="929.5" y="315.5099">&#65288;SWCL &#36719;&#20214;&#23454;&#29616;&#65289;</text></g><!--link SEC to CSM--><g id="link_SEC_CSM"><path d="M110.08,169.4468 C169.36,179.8568 277,198.7568 277,198.7568 C277,198.7568 285.997,203.9287 303.357,213.8987 " fill="none" id="SEC-to-CSM" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="308.56,216.8868,302.7476,208.936,304.2242,214.3967,298.7634,215.8733,308.56,216.8868" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="108" x="160" y="150.2341">Csm_MacGenerate</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="42" x="193" y="166.072">/ Verify</text></g><!--link DCM to CSM--><g id="link_DCM_CSM"><path d="M118.72,252.7568 C169.8,252.7568 245.91,252.7568 302.5,252.7568 " fill="none" id="DCM-to-CSM" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="308.5,252.7568,299.5,248.7568,303.5,252.7568,299.5,256.7568,308.5,252.7568" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="102" x="163" y="225.4541">Csm_RandomGen</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="42" x="193" y="241.292">/ Verify</text></g><!--link SWC to CSM--><g id="link_SWC_CSM"><path d="M119.29,334.9168 C179.83,324.8768 277,308.7568 277,308.7568 C277,308.7568 286.0451,303.3672 303.4051,293.0272 " fill="none" id="SWC-to-CSM" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="308.56,289.9568,298.7808,291.1258,304.2643,292.5155,302.8746,297.999,308.56,289.9568" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="73" x="177.5" y="281.4541">Csm_Encrypt</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="38" x="195" y="297.292">/ Hash</text></g><!--link CSM to CIF--><g id="link_CSM_CIF"><path d="M435.31,252.7568 C487.01,252.7568 554.55,252.7568 608.71,252.7568 " fill="none" id="CSM-to-CIF" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="614.71,252.7568,605.71,248.7568,609.71,252.7568,605.71,256.7568,614.71,252.7568" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="98" x="476" y="225.4541">CryIf_ProcessJob</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="59" x="495.5" y="241.292">(chId, job)</text></g><!--link CIF to CRY1--><g id="link_CIF_CRY1"><path d="M760.24,241.0168 C804.63,233.7568 855.7787,225.3854 901.6887,217.8754 " fill="none" id="CIF-to-CRY1" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="907.61,216.9068,898.0823,214.4122,902.6756,217.714,899.3738,222.3073,907.61,216.9068" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="44" x="812" y="195.1241">Crypto_</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="66" x="801" y="210.962">ProcessJob</text></g><!--link CIF to CRY2--><g id="link_CIF_CRY2"><path d="M760.38,279.8468 C778.05,286.4968 792,291.7568 792,291.7568 C792,291.7568 850.1978,294.7202 905.1078,297.5302 " fill="none" id="CIF-to-CRY2" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="911.1,297.8368,902.3162,293.3821,906.1065,297.5813,901.9073,301.3716,911.1,297.8368" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="44" x="812" y="264.4541">Crypto_</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="66" x="801" y="280.292">ProcessJob</text></g><rect fill="none" height="43.1577" id="_legend" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="755" x="161.5" y="402.7568"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="729" x="174.5" y="429.5122">&#20026;&#20160;&#20040;&#25286;&#65306;&#19978;&#23618;&#19981;&#20851;&#24515;&#31639;&#27861;&#22312; HSM &#36824;&#26159;&#36719;&#20214;&#37324;&#36305;&#65307;&#25442;&#23454;&#29616;&#65288;&#36719;&#8594;&#30828;&#65289;&#21482;&#25913; CryIf &#36335;&#30001;&#65292;&#19978;&#23618;&#38646;&#25913;&#21160; &#8212;&#8212; &#32463;&#20856;&#38376;&#38754; + &#31574;&#30053;&#20998;&#23618;</text><!--SRC=[TLDjIzjG5FwUNt7MJnjRBIk33H71HJSx9eg5oI0WQNfjiwOt9Ka7CWHHxDgkJXtLodJp1OHkkDREeQsj-5yaDsa_zI_itgJELYTS2BdtESzppdFEkITZIKc64VJr-VuTGrKLtPT8nXMl4KLnv8s5-cJwnobenW131KsEH0q8ongI35d5d1wJSKBKn3XWDOnqb03_iwvBJSGnv_89PyY6We1aTqavPUscpMg6L1P8EaLE3zgDhxmU1o_mscnWnlqc39LBY59CZ23mD8yMxNpHsgXvu0C7mCH57A5qdY2IndaFY3e4HtWO60WfIJGus8iPbkBW0_zJ0PDIXYmLcwMBLg7a10tpOtS4aRCybOJWL8TzgejzxZepQtkPPFTe9Ur6kbKejhxjjnkPMrdIwWHirtVCwhmR04CJ0V09c8-A62C5Mfix95rWDw_K4DYbFNirvUZoGPPWH4C8tn3EdZSh7U7cQTdEL_uhp0mLi9NBG4Sg48Rc-I5PMQDkf8_CwZ9PpRL-L4YswEe5Nb0zbVOjSgDI5-GAajflwq_z3a7QEHZMvFT8Wo41KtHmT8JwFqehiVSEpVg94yUq9jy-fcA9f9PGRldVI_JS9PhYNzFiovI3bBxRdu-wcFpTJ7CScmQlTz3nhn-e_zDZelGIOQI91XAm3zuWJPwPvTW0zE8cHHnMunJQXMBTxqMDO8abo32ZeXxbs8k3eFxrktCyFQ6f4j9rsb41tvUYWV0ZUAU67d0Cus1P_VsTOPyMy3M-6-A_0wAW2C9X2Ac6eSQfTsRrpApFcxMqzIb55ygiPcclM7-NZid5ebqgMCVhPBlezA5viMbjbbqdMnzppTErTcFBMjw_SZLDdovJNsYxgCDavQULhtLsyshKSYv_Q-k4lj6vWClvF3rWrrV8KjNT17W8zgyDU_s0RNbbWQFfkad_1G00]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="476" viewBox="0 0 1080 476">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 10.5px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1080" height="476" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="540" y="34" text-anchor="middle" font-size="18" class="title">加密栈三层分工：Csm — CryIf — Crypto</text>
+  <text x="540" y="54" text-anchor="middle" font-size="12" class="subtitle">经典门面（Facade）+ 路由策略分层：应用只认 Csm_* 与 KeyId，替换硬件/软件算法实现仅改 CryIf 通道映射</text>
+
+  <!-- 3. 主视觉区容器 -->
+  <rect x="24" y="68" width="1032" height="320" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 列标题胶囊 -->
+  <rect x="44" y="82" width="166" height="24" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="127" y="98" text-anchor="middle" font-size="12" class="label-blue">调用方（上层客户）</text>
+
+  <rect x="336" y="82" width="210" height="24" rx="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="441" y="98" text-anchor="middle" font-size="12" class="label-green">服务层（统一门面）</text>
+
+  <rect x="646" y="82" width="152" height="24" rx="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.2"/>
+  <text x="722" y="98" text-anchor="middle" font-size="12" class="label-orange">抽象层（路由）</text>
+
+  <rect x="866" y="82" width="170" height="24" rx="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.2"/>
+  <text x="951" y="98" text-anchor="middle" font-size="12" class="label-purple">驱动层（算法执行）</text>
+
+  <!-- Col 1: 调用方 -->
+  <g filter="url(#card-shadow)">
+    <rect x="44" y="122" width="166" height="72" rx="10" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="44" y="122" width="166" height="22" rx="8" fill="#EDF3FA"/>
+    <text x="127" y="137" text-anchor="middle" font-size="12" class="label-blue">SecOC</text>
+    <text x="127" y="160" text-anchor="middle" font-size="11" class="body">高频实时 MAC 认证</text>
+    <text x="127" y="178" text-anchor="middle" font-size="10.5" class="muted">须独占高优先级通道</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="44" y="210" width="166" height="72" rx="10" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="44" y="210" width="166" height="22" rx="8" fill="#EDF3FA"/>
+    <text x="127" y="225" text-anchor="middle" font-size="12" class="label-blue">Dcm / 27 安全访问</text>
+    <text x="127" y="248" text-anchor="middle" font-size="11" class="body">随机数 / 诊断签名验签</text>
+    <text x="127" y="266" text-anchor="middle" font-size="10.5" class="muted">低频非对称大计算</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="44" y="298" width="166" height="72" rx="10" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="44" y="298" width="166" height="22" rx="8" fill="#EDF3FA"/>
+    <text x="127" y="313" text-anchor="middle" font-size="12" class="label-blue">应用 SWC</text>
+    <text x="127" y="336" text-anchor="middle" font-size="11" class="body">固件哈希 / 数据加解密</text>
+    <text x="127" y="354" text-anchor="middle" font-size="10.5" class="muted">仅持 KeyId 句柄引用</text>
+  </g>
+
+  <!-- Col 2: Csm -->
+  <g filter="url(#card-shadow)">
+    <rect x="336" y="122" width="210" height="248" rx="10" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.6"/>
+    <rect x="336" y="122" width="210" height="28" rx="8" fill="#EAF4E4"/>
+    <text x="441" y="140" text-anchor="middle" font-size="13" class="label-green">Csm（统一服务门面）</text>
+
+    <rect x="350" y="162" width="182" height="54" rx="8" fill="#EAF4E4" stroke="#8EBE82" stroke-width="1.2"/>
+    <text x="441" y="182" text-anchor="middle" font-size="11.5" class="label-green">统一服务 API</text>
+    <text x="441" y="201" text-anchor="middle" font-size="10.5" class="body">收请求并构造 Crypto_JobType</text>
+
+    <rect x="350" y="228" width="182" height="58" rx="8" fill="#F7F9FC" stroke="#8EBE82" stroke-width="1.2"/>
+    <text x="441" y="248" text-anchor="middle" font-size="11.5" class="label-green">Channel 通道与队列</text>
+    <text x="441" y="266" text-anchor="middle" font-size="10.5" class="body">按客户分通道排队（异步 E_OK）</text>
+    <text x="441" y="280" text-anchor="middle" font-size="10.5" class="muted">队列满返回 CRYPTO_E_BUSY</text>
+
+    <rect x="350" y="298" width="182" height="58" rx="8" fill="#F7F9FC" stroke="#8EBE82" stroke-width="1.2"/>
+    <text x="441" y="318" text-anchor="middle" font-size="11.5" class="label-green">Csm_MainFunction</text>
+    <text x="441" y="336" text-anchor="middle" font-size="10.5" class="body">周期出队激活 Job → 完成后</text>
+    <text x="441" y="350" text-anchor="middle" font-size="10.5" class="muted">触发 CsmCallback 通知应用</text>
+  </g>
+
+  <!-- Col 3: CryIf -->
+  <g filter="url(#card-shadow)">
+    <rect x="646" y="180" width="152" height="132" rx="10" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.6"/>
+    <rect x="646" y="180" width="152" height="28" rx="8" fill="#FDF0E3"/>
+    <text x="722" y="198" text-anchor="middle" font-size="13" class="label-orange">CryIf（路由层）</text>
+    <text x="722" y="226" text-anchor="middle" font-size="11" class="body">按 ChannelMapping</text>
+    <text x="722" y="244" text-anchor="middle" font-size="11" class="body">依据 ChannelId 转发</text>
+    <text x="722" y="262" text-anchor="middle" font-size="11" class="body">到对应驱动实例</text>
+    <text x="722" y="292" text-anchor="middle" font-size="10.5" class="label-orange">隔离底层实现细节</text>
+  </g>
+
+  <!-- Col 4: Crypto Drivers -->
+  <g filter="url(#card-shadow)">
+    <rect x="866" y="128" width="170" height="106" rx="10" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.5"/>
+    <rect x="866" y="128" width="170" height="26" rx="8" fill="#F0EBFA"/>
+    <text x="951" y="145" text-anchor="middle" font-size="12" class="label-purple">Crypto Driver A</text>
+    <text x="951" y="170" text-anchor="middle" font-size="11.5" class="label-purple">SHE / HSM 硬件</text>
+    <text x="951" y="190" text-anchor="middle" font-size="10.5" class="body">速度快 · 硬件 KeyStore</text>
+    <text x="951" y="208" text-anchor="middle" font-size="10.5" class="muted">密钥不出信任锚（防泄密）</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="866" y="258" width="170" height="106" rx="10" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.5"/>
+    <rect x="866" y="258" width="170" height="26" rx="8" fill="#F0EBFA"/>
+    <text x="951" y="275" text-anchor="middle" font-size="12" class="label-purple">Crypto Driver B</text>
+    <text x="951" y="300" text-anchor="middle" font-size="11.5" class="label-purple">SWCL 软件实现</text>
+    <text x="951" y="320" text-anchor="middle" font-size="10.5" class="body">算法全 · 好调试</text>
+    <text x="951" y="338" text-anchor="middle" font-size="10.5" class="muted">占 CPU · 靠 MPU/OS 隔离</text>
+  </g>
+
+  <!-- 正交连接线 (Zero Crossings, Clear Labels) -->
+  <path d="M 210 158 L 336 158" fill="none" stroke="#7A96BC" stroke-width="1.7" marker-end="url(#arr-blue)"/>
+  <text x="273" y="150" text-anchor="middle" font-size="10.5" class="mono">Csm_MacGenerate</text>
+  <text x="273" y="172" text-anchor="middle" font-size="10" class="muted">/ MacVerify</text>
+
+  <path d="M 210 246 L 336 246" fill="none" stroke="#7A96BC" stroke-width="1.7" marker-end="url(#arr-blue)"/>
+  <text x="273" y="238" text-anchor="middle" font-size="10.5" class="mono">Csm_RandomGen</text>
+  <text x="273" y="260" text-anchor="middle" font-size="10" class="muted">/ SignatureVerify</text>
+
+  <path d="M 210 334 L 336 334" fill="none" stroke="#7A96BC" stroke-width="1.7" marker-end="url(#arr-blue)"/>
+  <text x="273" y="326" text-anchor="middle" font-size="10.5" class="mono">Csm_Encrypt</text>
+  <text x="273" y="348" text-anchor="middle" font-size="10" class="muted">/ Csm_Hash</text>
+
+  <!-- Csm -> CryIf -->
+  <path d="M 546 246 L 646 246" fill="none" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <text x="596" y="236" text-anchor="middle" font-size="10.5" class="mono">CryIf_ProcessJob</text>
+  <text x="596" y="262" text-anchor="middle" font-size="10" class="muted">(chId, job)</text>
+
+  <!-- CryIf -> Crypto A & B (Port Spread >= 18px) -->
+  <path d="M 798 228 L 832 228 L 832 181 L 866 181" fill="none" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <text x="832" y="162" text-anchor="middle" font-size="10.5" class="mono">Crypto_</text>
+  <text x="832" y="174" text-anchor="middle" font-size="10.5" class="mono">ProcessJob</text>
+
+  <path d="M 798 264 L 832 264 L 832 311 L 866 311" fill="none" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <text x="832" y="326" text-anchor="middle" font-size="10.5" class="mono">Crypto_</text>
+  <text x="832" y="338" text-anchor="middle" font-size="10.5" class="mono">ProcessJob</text>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="402" width="1032" height="58" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="424" text-anchor="middle" font-size="12" class="label-blue">架构收益与配置纪律：换加密实现（软件 ↔ HSM）只改 CryIf 路由映射，Csm 与上层应用零改动</text>
+  <text x="540" y="445" text-anchor="middle" font-size="11" class="muted">典型配置：Job = 通道 + KeyId + 算法 + 模式 · SecOC 高频 MAC 必须独立通道防被慢签名阻塞 · HSM 多核常绑定核 0 访问</text>
+</svg>

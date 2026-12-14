@@ -1,1 +1,163 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="863px" preserveAspectRatio="none" style="width:643px;height:863px;background:#FFFFFF;" version="1.1" viewBox="0 0 643 863" width="643px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="339" x="150.5" y="15"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="303" x="168.5" y="52.0459">TRACE32 &#19968;&#27425;&#20856;&#22411;&#35843;&#35797;&#20250;&#35805;&#30340;&#25805;&#20316;&#27969;</text><ellipse cx="341.25" cy="90.7568" fill="#1F3A5F" rx="10" ry="10" style="stroke:#5A6B84;stroke-width:1.0;"/><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="247" x="217.75" y="120.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="91" x="235.75" y="152.5122">&#36830;&#25506;&#38024;&#19982;&#30446;&#26631;&#26495;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="211" x="235.75" y="169.6699">&#65288;JTAG / DAP &#32447; + &#29420;&#31435;&#20379;&#30005;&#26816;&#26597;&#65289;</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="228" x="227.25" y="211.0723"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="133" x="245.25" y="242.8276">&#21152;&#36733; .cmm &#21021;&#22987;&#21270;&#33050;&#26412;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="192" x="245.25" y="259.9854">&#65288;&#26102;&#38047; / DDR / &#22806;&#35774; bring-up&#65289;</text><rect fill="#EDF3FA" height="87.4731" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="245" x="218.75" y="301.3877"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="51" x="236.75" y="333.1431">&#21152;&#36733; ELF</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="209" x="236.75" y="350.3008">&#65288;Data.LOAD.Elf xxx.elf /NoCODE</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="117" x="236.75" y="367.4585">&#20165;&#20851;&#32852;&#31526;&#21495;&#19982;&#28304;&#30721;&#65289;</text><polygon fill="#FFF2CC" points="300.75,408.8608,381.75,408.8608,393.75,425.4397,381.75,442.0186,300.75,442.0186,288.75,425.4397,300.75,408.8608" style="stroke:#BF9000;stroke-width:1.6;"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="65" x="308.75" y="430.6162">&#33021;&#20572;&#26680;&#21527;&#65311;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="268.75" y="414.2991">&#33021;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="24" x="401.75" y="414.2991">&#19981;&#33021;</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="192" x="85" y="452.0186"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="92" x="103" y="483.7739">&#35774;&#26029;&#28857; / &#35266;&#23519;&#28857;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="156" x="103" y="500.9316">&#65288;Break.Set /ReadWrite&#65289;</text><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="183" x="89.5" y="542.334"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="147" x="107.5" y="574.0894">Go &#36816;&#34892; &#8594; &#26029;&#28857;&#21629;&#20013;&#20572;&#26680;</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="340" x="11" y="615.4917"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="185" x="29" y="647.2471">&#30475;&#21464;&#37327; / &#20869;&#23384; / &#23492;&#23384;&#22120; / &#35843;&#29992;&#26632;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="304" x="29" y="664.4048">&#65288;Var.View / Data.dump / PER.view / Var.Frame&#65289;</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="201" x="80.5" y="705.8071"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="165" x="98.5" y="737.5625">&#21333;&#27493; / &#26465;&#20214;&#25191;&#34892; &#8594; &#25910;&#25947;&#26681;&#22240;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="129" x="98.5" y="754.7202">&#65288;Step / Step.Over&#65289;</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="261" x="371" y="452.0186"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="155" x="389" y="483.7739">&#25353;"&#36830;&#19981;&#19978;&#25490;&#26597;&#34920;"&#36880;&#39033;&#26816;&#26597;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="225" x="389" y="500.9316">&#65288;&#39537;&#21160; / &#32447;&#24207; / &#20379;&#30005; / &#22797;&#20301;&#33050; / &#38477;&#36895;&#65289;</text><polygon fill="#FFF2CC" points="341.25,786.1226,353.25,798.1226,341.25,810.1226,329.25,798.1226,341.25,786.1226" style="stroke:#BF9000;stroke-width:1.6;"/><ellipse cx="341.25" cy="841.1226" fill="none" rx="11" ry="11" style="stroke:#5A6B84;stroke-width:1.0;"/><ellipse cx="341.25" cy="841.1226" fill="#1F3A5F" rx="6" ry="6" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="341.25" x2="341.25" y1="100.7568" y2="120.7568"/><polygon fill="#5A6B84" points="337.25,110.7568,341.25,120.7568,345.25,110.7568,341.25,114.7568" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="341.25" x2="341.25" y1="191.0723" y2="211.0723"/><polygon fill="#5A6B84" points="337.25,201.0723,341.25,211.0723,345.25,201.0723,341.25,205.0723" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="341.25" x2="341.25" y1="281.3877" y2="301.3877"/><polygon fill="#5A6B84" points="337.25,291.3877,341.25,301.3877,345.25,291.3877,341.25,295.3877" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="181" x2="181" y1="522.334" y2="542.334"/><polygon fill="#5A6B84" points="177,532.334,181,542.334,185,532.334,181,536.334" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="181" x2="181" y1="595.4917" y2="615.4917"/><polygon fill="#5A6B84" points="177,605.4917,181,615.4917,185,605.4917,181,609.4917" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="181" x2="181" y1="685.8071" y2="705.8071"/><polygon fill="#5A6B84" points="177,695.8071,181,705.8071,185,695.8071,181,699.8071" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="288.75" x2="181" y1="425.4397" y2="425.4397"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="181" x2="181" y1="425.4397" y2="452.0186"/><polygon fill="#5A6B84" points="177,442.0186,181,452.0186,185,442.0186,181,446.0186" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="393.75" x2="501.5" y1="425.4397" y2="425.4397"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="501.5" x2="501.5" y1="425.4397" y2="452.0186"/><polygon fill="#5A6B84" points="497.5,442.0186,501.5,452.0186,505.5,442.0186,501.5,446.0186" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="181" x2="181" y1="776.1226" y2="798.1226"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="181" x2="329.25" y1="798.1226" y2="798.1226"/><polygon fill="#5A6B84" points="319.25,794.1226,329.25,798.1226,319.25,802.1226,323.25,798.1226" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="501.5" x2="501.5" y1="522.334" y2="798.1226"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="501.5" x2="353.25" y1="798.1226" y2="798.1226"/><polygon fill="#5A6B84" points="363.25,794.1226,353.25,798.1226,363.25,802.1226,359.25,798.1226" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="341.25" x2="341.25" y1="388.8608" y2="408.8608"/><polygon fill="#5A6B84" points="337.25,398.8608,341.25,408.8608,345.25,398.8608,341.25,402.8608" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="341.25" x2="341.25" y1="810.1226" y2="830.1226"/><polygon fill="#5A6B84" points="337.25,820.1226,341.25,830.1226,345.25,820.1226,341.25,824.1226" style="stroke:#5A6B84;stroke-width:1.0;"/><!--SRC=[LL9RJnf167tdLqnzqZGiIVj6dwYWIMEAGMDVV5bbQ3SkbooBvH445EHQ2gXSP6bheIc8JIDT4EI_D3kpiq_yXSxkHf8cavsptyoSyrtECovmo4Uy432CRRd4O90Fsq8HFsyLFq0_j1uTC1pziuYSo4Emwt6ikrw-08eSm_qEIideEalk4cHOLQPrCcofzIJ-d5TcJNmVjuH5LX0jTZA_neKlMZcjo0MrSOkbCzoQxmSMq_IRNSSci06dOnkeapbu3jHiN_sPLHuRQkKUVutXzirYcdbbiQDpYSncW3dq-m5Ajr0tYt8ragpZPjyWmXSZhTpMgPmU-aNVQkJs4Hm8NE2zDHBwZyErjM4ySR8Yosov7Kx6nVj0D1fb8DrjRuFhRgThFw0yf53gDubNrFvtLFn3KyUJaYh53IxE1rP9OeRYJIp9g7IncBRN06rNm0YlMG2mKtrS6wWdOveEwPwWOPjYG_Yr0DaZPWUAmEQ1hFUTm8dGOAMlDeE0p4kaamD_Jyl0942VPeeyCBMCIsepYugNsbbHh_GqXGQNEXWcAK1NFLtlBg5MUbXA6tfxhC3iSV2ZtXszPc_47w9us-LXZismVcD3OFtBD52-YWStz0ItEih326UwovGg8rnjO6cC6fB1lYD2dKtV6FSn50mAo8SXM5Na_5CtS2wpGcr08ufyZWjbEbZIwQreiPBM6Pk3DjYq7x_GkLu2jGEQw0MQNZ1cIcsLfpEdMBlAQx6sAHNmSZxgj63e7m00]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="520" viewBox="0 0 1100 520">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 10.5px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1100" height="520" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="550" y="34" text-anchor="middle" class="title" font-size="18">TRACE32 一次典型调试会话的操作流</text>
+  <text x="550" y="54" text-anchor="middle" class="subtitle" font-size="12">标准上线流程：探针供电 → .cmm 初始化 → 加载 ELF 符号 → 停核判定（连不上先物理层排查 / 停核后看现场四件套迭代）</text>
+
+  <!-- 3. 主视觉区外框 -->
+  <rect x="24" y="70" width="1052" height="372" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 第一行：上线准备与停核判定 -->
+  <rect x="40" y="92" width="160" height="122" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="40" y="92" width="160" height="28" rx="10" fill="#FAE0C8"/>
+  <text x="120" y="111" text-anchor="middle" class="label-orange" font-size="12">① 连探针与供电</text>
+  <text x="120" y="140" text-anchor="middle" class="body" font-size="11">PowerDebug / µTrace</text>
+  <text x="120" y="160" text-anchor="middle" class="body" font-size="11">接 JTAG / DAP 调试口</text>
+  <text x="120" y="180" text-anchor="middle" class="body" font-size="11">确认目标板独立供电</text>
+  <text x="120" y="202" text-anchor="middle" class="muted" font-size="10">探针地与目标板共地</text>
+
+  <rect x="224" y="92" width="162" height="122" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="224" y="92" width="162" height="28" rx="10" fill="#E3DAF7"/>
+  <text x="305" y="111" text-anchor="middle" class="label-purple" font-size="12">② 跑 .cmm 初始化</text>
+  <text x="305" y="140" text-anchor="middle" class="mono" font-size="10.5">init_tc3xx.cmm</text>
+  <text x="305" y="160" text-anchor="middle" class="body" font-size="11">时钟 / DDR / 外设配置</text>
+  <text x="305" y="180" text-anchor="middle" class="body" font-size="11">完成片上调试口激活</text>
+  <text x="305" y="202" text-anchor="middle" class="muted" font-size="10">路径用 OS.PPD() 相对化</text>
+
+  <rect x="410" y="92" width="182" height="122" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="410" y="92" width="182" height="28" rx="10" fill="#DCE7F5"/>
+  <text x="501" y="111" text-anchor="middle" class="label-blue" font-size="12">③ 加载 ELF 符号表</text>
+  <text x="501" y="140" text-anchor="middle" class="mono" font-size="10.5">Data.LOAD.Elf /NoCODE</text>
+  <text x="501" y="160" text-anchor="middle" class="body" font-size="11">仅关联符号与源码行</text>
+  <text x="501" y="180" text-anchor="middle" class="body" font-size="11">Attach 场景不写 Flash</text>
+  <text x="501" y="202" text-anchor="middle" class="muted" font-size="10">hex/elf + map + cmm 同版</text>
+
+  <rect x="616" y="92" width="146" height="122" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="616" y="92" width="146" height="28" rx="10" fill="#FBE6A2"/>
+  <text x="689" y="111" text-anchor="middle" class="label-yellow" font-size="12">④ 停核判定</text>
+  <text x="689" y="140" text-anchor="middle" class="mono" font-size="10.5">Sys.Mode Up/Attach</text>
+  <text x="689" y="162" text-anchor="middle" class="body" font-size="11.5">能否成功识别并停核？</text>
+  <text x="689" y="186" text-anchor="middle" class="label-green" font-size="10.5">能 → 右行设断点</text>
+  <text x="689" y="204" text-anchor="middle" class="label-red" font-size="10.5">不能 → 下查排障表</text>
+
+  <rect x="796" y="92" width="264" height="122" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6" filter="url(#card-shadow)"/>
+  <rect x="796" y="92" width="264" height="28" rx="10" fill="#D5EAC9"/>
+  <text x="928" y="111" text-anchor="middle" class="label-green" font-size="12">⑤ 设断点 / 观察点并 Go 运行</text>
+  <text x="928" y="138" text-anchor="middle" class="mono" font-size="10.5">Break.Set addr /Write /ReadWrite</text>
+  <text x="928" y="159" text-anchor="middle" class="body" font-size="11">Flash 仅限硬件断点（OCDS / FPB 有限）</text>
+  <text x="928" y="179" text-anchor="middle" class="body" font-size="11">Go 跑起 → 命中停核（或 Break 强停）</text>
+  <text x="928" y="200" text-anchor="middle" class="muted" font-size="10" style="font-size:10px;">多核：CORE.select &lt;n&gt;（勿改 SYStem.CPU）</text>
+
+  <!-- 第二行左：连不上排查表（5 步逐层收） -->
+  <rect x="40" y="264" width="584" height="160" rx="12" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="40" y="264" width="584" height="30" rx="12" fill="#F8D4D4"/>
+  <text x="332" y="284" text-anchor="middle" class="label-red" font-size="12.5">连不上排查表（由物理层逐层往芯片层排查）</text>
+
+  <rect x="54" y="308" width="104" height="100" rx="8" fill="#FFFFFF" stroke="#E29A97" stroke-width="1.1"/>
+  <text x="106" y="330" text-anchor="middle" class="label-red" font-size="11">1. 驱动/USB</text>
+  <text x="106" y="352" text-anchor="middle" class="body" font-size="10">设备管理器看</text>
+  <text x="106" y="370" text-anchor="middle" class="body" font-size="10">PowerDebug</text>
+  <text x="106" y="390" text-anchor="middle" class="muted" font-size="9.5">重装驱动/换口</text>
+
+  <rect x="167" y="308" width="104" height="100" rx="8" fill="#FFFFFF" stroke="#E29A97" stroke-width="1.1"/>
+  <text x="219" y="330" text-anchor="middle" class="label-red" font-size="11">2. 线序接插</text>
+  <text x="219" y="352" text-anchor="middle" class="body" font-size="10">对照原理图核</text>
+  <text x="219" y="370" text-anchor="middle" class="body" font-size="10">TCK/TMS/TDI/O</text>
+  <text x="219" y="390" text-anchor="middle" class="muted" font-size="9.5">排查虚接断线</text>
+
+  <rect x="280" y="308" width="104" height="100" rx="8" fill="#FFFFFF" stroke="#E29A97" stroke-width="1.1"/>
+  <text x="332" y="330" text-anchor="middle" class="label-red" font-size="11">3. 外部供电</text>
+  <text x="332" y="352" text-anchor="middle" class="body" font-size="10">探针不对外供电</text>
+  <text x="332" y="370" text-anchor="middle" class="body" font-size="10">核实板载电压档</text>
+  <text x="332" y="390" text-anchor="middle" class="muted" font-size="9.5">与探针设置一致</text>
+
+  <rect x="393" y="308" width="104" height="100" rx="8" fill="#FFFFFF" stroke="#E29A97" stroke-width="1.1"/>
+  <text x="445" y="330" text-anchor="middle" class="label-red" font-size="11">4. 复位策略</text>
+  <text x="445" y="352" text-anchor="middle" class="body" font-size="10">查 nSRST 拉死</text>
+  <text x="445" y="370" text-anchor="middle" class="body" font-size="10">换 Mode Attach</text>
+  <text x="445" y="390" text-anchor="middle" class="muted" font-size="9.5">或调复位选项</text>
+
+  <rect x="506" y="308" width="104" height="100" rx="8" fill="#FFFFFF" stroke="#E29A97" stroke-width="1.1"/>
+  <text x="558" y="330" text-anchor="middle" class="label-red" font-size="11">5. 降速重试</text>
+  <text x="558" y="352" text-anchor="middle" class="body" font-size="10">JTAGCLOCK 降到</text>
+  <text x="558" y="370" text-anchor="middle" class="mono" font-size="10">1.MHZ</text>
+  <text x="558" y="390" text-anchor="middle" class="muted" font-size="9.5">未起振先低速连</text>
+
+  <!-- 第二行右：停核后四件套与单步收敛 -->
+  <rect x="652" y="264" width="206" height="160" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="652" y="264" width="206" height="28" rx="10" fill="#DCE7F5"/>
+  <text x="755" y="283" text-anchor="middle" class="label-blue" font-size="12">⑥ 停核后现场四件套</text>
+  <text x="666" y="312" class="body" font-size="11">• <tspan class="mono" font-size="10.5">Var.View</tspan>：看变量(%x/%d)</text>
+  <text x="666" y="336" class="body" font-size="11">• <tspan class="mono" font-size="10.5">Data.dump</tspan>：扫内存踩踏</text>
+  <text x="666" y="360" class="body" font-size="11">• <tspan class="mono" font-size="10.5">PER.view</tspan>：核对芯片 SFR</text>
+  <text x="666" y="384" class="body" font-size="11">• <tspan class="mono" font-size="10.5">Var.Frame</tspan>：回溯调用栈</text>
+  <text x="755" y="410" text-anchor="middle" class="muted" font-size="10">停核即零时差现场（配合 Trap 定位）</text>
+
+  <rect x="886" y="264" width="174" height="160" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="886" y="264" width="174" height="28" rx="10" fill="#D5EAC9"/>
+  <text x="973" y="283" text-anchor="middle" class="label-green" font-size="12">⑦ 单步与根因收敛</text>
+  <text x="973" y="312" text-anchor="middle" class="mono" font-size="10.5">Step / Step.Over</text>
+  <text x="973" y="334" text-anchor="middle" class="body" font-size="11">条件执行与分支验证</text>
+  <text x="973" y="356" text-anchor="middle" class="mono" font-size="10.5">Var.Set / Data.SAVE</text>
+  <text x="973" y="378" text-anchor="middle" class="body" font-size="11">强改变量注入测试/导数</text>
+  <text x="973" y="408" text-anchor="middle" class="label-green" font-size="10">确认根因闭环（或再设断）</text>
+
+  <!-- 正交连接线 -->
+  <line x1="200" y1="153" x2="220" y2="153" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <line x1="386" y1="153" x2="406" y2="153" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <line x1="592" y1="153" x2="612" y2="153" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <!-- ④ -> ⑤ (能) -->
+  <line x1="762" y1="153" x2="792" y2="153" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <rect x="767" y="128" width="22" height="18" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1"/>
+  <text x="778" y="141" text-anchor="middle" class="label-green" font-size="10" style="font-size:10px;">能</text>
+  <!-- ④ -> 排障表 (不能) -->
+  <path d="M 689 214 L 689 238 L 332 238 L 332 260" fill="none" stroke="#D9534F" stroke-width="1.8" marker-end="url(#arr-red)"/>
+  <rect x="492" y="228" width="38" height="18" rx="6" fill="#FCEAEA" stroke="#D9534F" stroke-width="1"/>
+  <text x="511" y="241" text-anchor="middle" class="label-red" font-size="10" style="font-size:10px;">不能</text>
+  <!-- ⑤ -> ⑥ -->
+  <path d="M 832 214 L 832 240 L 755 240 L 755 260" fill="none" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <!-- ⑥ -> ⑦ -->
+  <line x1="858" y1="344" x2="882" y2="344" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <!-- ⑦ -> ⑤ 迭代回环 -->
+  <line x1="973" y1="264" x2="973" y2="218" stroke="#5B9A4D" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr-green)"/>
+  <rect x="928" y="232" width="90" height="18" rx="6" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1"/>
+  <text x="973" y="245" text-anchor="middle" class="label-green" font-size="10" style="font-size:10px;">继续设断迭代</text>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="456" width="1052" height="48" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="550" y="476" text-anchor="middle" class="label-blue" font-size="12">核心准则：hex/elf + map + cmm 必须同版本配套；停核会中断总线报文/喂狗时序，通讯类问题改用观察点 (/Write) 或 Trace 抓现场</text>
+  <text x="550" y="494" text-anchor="middle" class="muted" font-size="11">日常分工：开发期用 IDE 调试器快速迭代，量产疑难 Trap / 偶发内存踩踏 / 自动化产线刷测上 TRACE32</text>
+</svg>

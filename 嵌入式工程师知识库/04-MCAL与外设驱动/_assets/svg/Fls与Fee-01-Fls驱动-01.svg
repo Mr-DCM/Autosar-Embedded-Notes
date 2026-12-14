@@ -1,1 +1,120 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="803px" preserveAspectRatio="none" style="width:648px;height:803px;background:#FFFFFF;" version="1.1" viewBox="0 0 648 803" width="648px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="600" x="17" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="564" x="35" y="42.0459">Fls &#27169;&#22359;&#29366;&#24577;&#19982;&#20316;&#19994;&#32467;&#26524;&#65288;AUTOSAR SWS_Fls &#20840;&#24322;&#27493;&#20316;&#19994;&#29983;&#21629;&#21608;&#26399;&#65289;</text><g id="UNINIT"><rect fill="#FCEAEA" height="99.5137" rx="7" ry="7" style="stroke:#D9534F;stroke-width:1.6;" width="175" x="236" y="153.7568"/><line style="stroke:#D9534F;stroke-width:1.6;" x1="236" x2="411" y1="227.2705" y2="227.2705"/><text fill="#A12F2B" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="139" x="254" y="185.8027">MEMIF_UNINIT</text><text fill="#A12F2B" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="122" x="262.5" y="209.5596">(&#19978;&#30005;&#26410;&#21021;&#22987;&#21270;)</text></g><g id="IDLE"><rect fill="#EAF4E4" height="99.5137" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="194" x="226.5" y="358.2768"/><line style="stroke:#5B9A4D;stroke-width:1.6;" x1="226.5" x2="420.5" y1="431.7905" y2="431.7905"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="112" x="267.5" y="390.3227">MEMIF_IDLE</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="158" x="244.5" y="414.0796">(&#31354;&#38386;&#65292;&#21487;&#21463;&#29702;&#24037;&#21333;)</text></g><g id="BUSY"><rect fill="#FDF0E3" height="99.5137" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="239" x="204" y="578.7868"/><line style="stroke:#E07B39;stroke-width:1.6;" x1="204" x2="443" y1="652.3005" y2="652.3005"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="121" x="263" y="610.8327">MEMIF_BUSY</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="203" x="222" y="634.5896">(&#30828;&#20214;&#25191;&#34892;&#25830;/&#20889;/&#35835;/&#26657;&#39564;)</text></g><ellipse cx="323.5" cy="86.7568" fill="#1F3A5F" rx="10" ry="10" style="stroke:#1F3A5F;stroke-width:1.0;"/><g id="elem_GMN11"><path d="M6,742.2968 L6,788.6123 A7,7 0 0 0 13,795.6123 L634,795.6123 A7,7 0 0 0 641,788.6123 L641,745.2968 L631,735.2968 L327.5,735.2968 L323.5,678.6368 L319.5,735.2968 L13,735.2968 A7,7 0 0 0 6,742.2968 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><path d="M631,735.2968 L631,741.7968 A3.5,3.5 0 0 0 634.5,745.2968 L641,745.2968 L631,735.2968 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="544" x="20" y="762.0522">&#25512;&#36827;&#26041;&#24335;&#20108;&#36873;&#19968;&#65306;&#20013;&#26029;&#39537;&#21160;&#65288;&#30828;&#20214;&#20013;&#26029;&#35843;&#36890;&#30693;&#65289;&#25110; &#36718;&#35810;&#39537;&#21160;&#65288;Fls_MainFunction &#21608;&#26399;&#25512;&#36827;&#65289;&#12290;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="598" x="20" y="779.2099">&#27880;&#65306;Read / Compare / BlankCheck &#22312; AUTOSAR &#26631;&#20934;&#20013;&#21516;&#26679;&#26159;&#24322;&#27493;&#20316;&#19994;&#65288;&#36820;&#22238; E_OK &#20165;&#20195;&#34920;&#21463;&#29702;&#65289;&#12290;</text></g><!--link *start* to UNINIT--><g id="link_*start*_UNINIT"><path d="M323.5,97.1468 C323.5,109.5168 323.5,126.1768 323.5,147.3168 " fill="none" id="*start*-to-UNINIT" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="323.5,153.3168,327.5,144.3168,323.5,148.3168,319.5,144.3168,323.5,153.3168" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link UNINIT to IDLE--><g id="link_UNINIT_IDLE"><path d="M323.5,253.5368 C323.5,285.2668 323.5,320.4068 323.5,352.1068 " fill="none" id="UNINIT-to-IDLE" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="323.5,358.1068,327.5,349.1068,323.5,353.1068,319.5,349.1068,323.5,358.1068" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="46" x="376" y="302.9741">Fls_Init()</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="133" x="332.5" y="318.812">(&#36733;&#20837;&#25159;&#21306;&#34920;/&#37197;&#32622;&#23492;&#23384;&#22120;)</text></g><!--link IDLE to BUSY--><g id="link_IDLE_BUSY"><path d="M226.43,455.8868 C193.33,471.8768 164.5,485.7868 164.5,485.7868 C164.5,485.7868 164.5,550.7868 164.5,550.7868 C164.5,550.7868 185.3365,560.8487 216.4965,575.8887 " fill="none" id="IDLE-to-BUSY" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="221.9,578.4968,215.5335,570.9823,217.3971,576.3234,212.056,578.187,221.9,578.4968" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="139" x="201" y="515.4841">Fls_Erase / Write / Read</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="194" x="173.5" y="531.322">Compare / BlankCheck&#65288;&#22343;&#24322;&#27493;&#65289;</text></g><!--reverse link IDLE to BUSY--><g id="link_IDLE_BUSY"><path d="M370.2559,462.5968 C383.3859,477.6368 390.5,485.7868 390.5,485.7868 C390.5,485.7868 390.5,550.7868 390.5,550.7868 C390.5,550.7868 379.44,563.4568 366.31,578.4968 " fill="none" id="IDLE-backto-BUSY" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="366.31,458.0768,369.2156,467.4873,369.5983,461.8434,375.2422,462.2261,366.31,458.0768" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="220" x="399.5" y="507.4841">&#23436;&#25104; &#8594; JobEndNotification &#8594; JOB_OK</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="203" x="408" y="523.322">&#22833;&#36133;/&#19981;&#19968;&#33268; &#8594; JobErrorNotification</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="177" x="421" y="539.1599">Fls_Cancel() &#8594; JOB_CANCELED</text></g><!--SRC=[RL9RJnD157xVNp7oH4tAlXj20cL9gb0I2Y76ccPf1zYmdI7RRNojQ6-ut0GBb7AfMbc8fQ88bRRXl-ZExFQfVy6PRgsNc6oocPFlSivtpZq5HTH458A10R7twHYhSN4v4LEz-YACGU_It832NeAkw2e4OseSKBD43dVjrMkQV6xLrgrcqQeLxFesFIgs6zdXcUd9uF0K2Cu6mnnDKYPfhD1AkOlREIPRJR9bqk9nkv4JXBWkwn3qJKWJ_h7mJC0Vy4-7KBzLMxLtljBYESaUajDNnCXx-e0S1ou030vgC3eqz3VPFpekCQfzTjlQ_Tnk66IZIZPsxSqqkIcJjJUk00Sn-e868VfNO6Gc-9WBb3vQzMkQEtLA1jt-89BqlkXKwo8zARNE3LU6GvaCrcIq09cEyEJ-K-3r3dKR5Bfzyah7yG5FBkn7YjxlOHPEiqbIPPhB4EFMAPbYAxLcDoz8zIMfx95zqoDqIDueVeQOGiVCLP0qEGw126OrHUV_AIX7GyY7OykonjyZgeoMV8imiiHMGGupRlGyw8w8Dx7ykoDoOT3i9lYUVWqUuZa9HGDOL-QLYAmh6BdboP7mvACG8kyldQkoQDNMh5hIoLprE9g6jJzP8SIRzCae0jL-Jq_3DnpmIUFIg20WpDgUmxgEOm3FToOJ0A3hfdDtGFFVI6F3kZLQoHppQJSALgr2yvNMsILPDTayxcBSelFfHIjPi8_vR3IR1qxpmgc-xK5v6nEoWiOIAD8PnxquruXHVYHNkEyNXYtm35bq_miHaA89VbqqFScGJ9hPaqs3djpGlUgVXyrCdRiTSd0499OPiEefg_wExTOzmQubH5708_W9]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="552" viewBox="0 0 1080 552">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+    <marker id="arr-yellow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#BF9000"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1080" height="552" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="540" y="34" text-anchor="middle" font-size="18" class="title">Fls 模块状态机与全异步作业生命周期（AUTOSAR SWS_Fls）</text>
+  <text x="540" y="54" text-anchor="middle" font-size="12" class="subtitle">“递工单”式异步模型：Erase / Write / Read / Compare / BlankCheck 返回 E_OK 仅代表工单受理</text>
+
+  <!-- 3. 主视觉区外框 -->
+  <rect x="24" y="70" width="1032" height="404" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 4. 起始黑点 -> UNINIT -->
+  <circle cx="58" cy="215" r="10" fill="#1F3A5F"/>
+  <line x1="68" y1="215" x2="98" y2="215" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- 5. 核心三状态卡片 (y=158..272) -->
+  <!-- State 1: MEMIF_UNINIT -->
+  <rect x="102" y="158" width="190" height="114" rx="12" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.6" filter="url(#card-shadow)"/>
+  <rect x="102" y="158" width="190" height="32" rx="10" fill="#F7D6D6" stroke="#D9534F" stroke-width="1.2"/>
+  <text x="197" y="179" text-anchor="middle" font-size="12.5" class="label-red">MEMIF_UNINIT</text>
+  <text x="197" y="210" text-anchor="middle" font-size="11.5" class="body">上电复位初始态</text>
+  <text x="197" y="230" text-anchor="middle" font-size="11" class="muted">扇区表与 Flash 控制器</text>
+  <text x="197" y="248" text-anchor="middle" font-size="11" class="muted">尚未初始化，拒收作业</text>
+
+  <!-- State 2: MEMIF_IDLE -->
+  <rect x="424" y="158" width="212" height="114" rx="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6" filter="url(#card-shadow)"/>
+  <rect x="424" y="158" width="212" height="32" rx="10" fill="#D5E9CB" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="530" y="179" text-anchor="middle" font-size="12.5" class="label-green">MEMIF_IDLE</text>
+  <text x="530" y="210" text-anchor="middle" font-size="11.5" class="body">空闲态，可受理工单</text>
+  <text x="530" y="230" text-anchor="middle" font-size="11" class="muted">JobResult 保持上一单结果：</text>
+  <text x="530" y="248" text-anchor="middle" font-size="11" class="label-green">OK / FAILED / CANCELED</text>
+
+  <!-- State 3: MEMIF_BUSY -->
+  <rect x="788" y="158" width="246" height="114" rx="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6" filter="url(#card-shadow)"/>
+  <rect x="788" y="158" width="246" height="32" rx="10" fill="#FBE0C6" stroke="#E07B39" stroke-width="1.2"/>
+  <text x="911" y="179" text-anchor="middle" font-size="12.5" class="label-orange">MEMIF_BUSY</text>
+  <text x="911" y="210" text-anchor="middle" font-size="11.5" class="body">硬件执行擦 / 写 / 读 / 校验</text>
+  <text x="911" y="230" text-anchor="middle" font-size="11" class="muted">JobResult = MEMIF_JOB_PENDING</text>
+  <text x="911" y="248" text-anchor="middle" font-size="11" class="label-red">不支持排队：新请求返回 E_NOT_OK</text>
+
+  <!-- 6. 正向水平迁移箭头 -->
+  <!-- UNINIT -> IDLE -->
+  <line x1="292" y1="215" x2="420" y2="215" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <rect x="302" y="176" width="112" height="32" rx="8" fill="#FFFFFF" stroke="#8EBE82" stroke-width="1.1"/>
+  <text x="358" y="191" text-anchor="middle" font-size="11" class="label-green">Fls_Init()</text>
+  <text x="358" y="204" text-anchor="middle" font-size="10" class="muted">载入扇区表/配置</text>
+
+  <!-- IDLE -> BUSY -->
+  <line x1="636" y1="215" x2="784" y2="215" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <rect x="644" y="166" width="136" height="42" rx="8" fill="#FFFFFF" stroke="#E5A272" stroke-width="1.1"/>
+  <text x="712" y="181" text-anchor="middle" font-size="10.5" class="label-orange">5 大异步作业 API</text>
+  <text x="712" y="195" text-anchor="middle" font-size="10" class="body">Erase / Write / Read</text>
+  <text x="712" y="206" text-anchor="middle" font-size="10" class="body">Compare / BlankCheck</text>
+  <text x="712" y="232" text-anchor="middle" font-size="10.5" class="muted">返回 E_OK（工单受理）</text>
+
+  <!-- 7. 零交叉外廊回环箭头 (BUSY -> IDLE) -->
+  <!-- 顶部外廊：成功完成 -->
+  <path d="M 911 158 L 911 114 L 530 114 L 530 154" fill="none" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <rect x="546" y="82" width="350" height="24" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="721" y="98" text-anchor="middle" font-size="11" class="label-green">完成 → Fls_JobEndNotification() → MEMIF_JOB_OK</text>
+
+  <!-- 底部内廊：失败/校验不一致 -->
+  <path d="M 862 272 L 862 298 L 570 298 L 570 276" fill="none" stroke="#D9534F" stroke-width="1.8" marker-end="url(#arr-red)"/>
+  <rect x="556" y="304" width="320" height="24" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.2"/>
+  <text x="716" y="320" text-anchor="middle" font-size="11" class="label-red">失败/不一致 → JobErrorNotification → FAILED</text>
+
+  <!-- 底部外廊：同步取消 -->
+  <path d="M 960 272 L 960 344 L 490 344 L 490 276" fill="none" stroke="#BF9000" stroke-width="1.8" marker-end="url(#arr-yellow)"/>
+  <rect x="572" y="350" width="300" height="24" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
+  <text x="722" y="366" text-anchor="middle" font-size="11" class="label-yellow">Fls_Cancel()（同步取消）→ JOB_CANCELED</text>
+
+  <!-- 8. 底部补充说明卡片 (y=394..462) -->
+  <rect x="44" y="394" width="484" height="68" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.3"/>
+  <text x="60" y="416" font-size="12" class="label-blue">同步状态与控制 API（立即返回，不等待硬件完成）</text>
+  <text x="60" y="436" font-size="11" class="body">• Fls_GetStatus()：查驱动当前状态（UNINIT / IDLE / BUSY）</text>
+  <text x="60" y="453" font-size="11" class="body">• Fls_GetJobResult()：查上张工单结果 · Fls_SetMode()：切普通/快速模式</text>
+
+  <rect x="548" y="394" width="486" height="68" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.3"/>
+  <text x="564" y="416" font-size="12" class="label-purple">BUSY 推进机制二选一（决定状态何时回到 IDLE）</text>
+  <text x="564" y="436" font-size="11" class="body">• 中断驱动：DMU / FTFC 硬件完成中断触发 Fls_JobEnd / ErrorNotification</text>
+  <text x="564" y="453" font-size="11" class="body">• 轮询驱动：周期任务调用 Fls_MainFunction() 推进硬件命令（漏挂则卡 PENDING）</text>
+
+  <!-- 9. 底部工程总结栏 -->
+  <rect x="24" y="484" width="1032" height="52" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="505" text-anchor="middle" font-size="12" class="label-blue">工程铁律：TC377 PFlash/DFlash 物理擦除态为全 0x00（ECC 无效不可指针直读）；S32K NOR 擦除态为全 0xFF（写只能 1→0）</text>
+  <text x="540" y="524" text-anchor="middle" font-size="11" class="muted">擦写 P-Flash 时驱动代码须放 RAM 执行（或用双 Bank 交换）；上层提交下一工单前须先确认 Fls_GetStatus() == MEMIF_IDLE</text>
+</svg>

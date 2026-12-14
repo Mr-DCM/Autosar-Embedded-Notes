@@ -1,1 +1,151 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="1039px" preserveAspectRatio="none" style="width:859px;height:1039px;background:#FFFFFF;" version="1.1" viewBox="0 0 859 1039" width="859px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="488" x="189.25" y="10"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="452" x="207.25" y="47.0459">Icu &#20449;&#21495;&#27979;&#37327;&#27169;&#24335;&#65306;&#21344;&#31354;&#27604;&#27979;&#37327;&#65288;&#20197; PWM &#20256;&#24863;&#22120;&#20026;&#20363;&#65289;</text><rect fill="#F7F9FC" height="144.9912" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="652.5" x="24" y="525.2573"/><line style="stroke:#7A96BC;stroke-width:1.2;stroke-dasharray:5.0,5.0;" x1="68" x2="68" y1="141.0723" y2="969.7534"/><line style="stroke:#E07B39;stroke-width:1.2;stroke-dasharray:5.0,5.0;" x1="422.5" x2="422.5" y1="141.0723" y2="969.7534"/><line style="stroke:#5B9A4D;stroke-width:1.2;stroke-dasharray:5.0,5.0;" x1="568.5" x2="568.5" y1="141.0723" y2="969.7534"/><rect fill="#EDF3FA" height="47.1577" rx="6" ry="6" style="stroke:#7A96BC;stroke-width:1.6;" width="69" x="34" y="92.9146"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="39" x="49" y="121.6699">&#24212;&#29992;&#23618;</text><rect fill="#EDF3FA" height="47.1577" rx="6" ry="6" style="stroke:#7A96BC;stroke-width:1.6;" width="69" x="34" y="968.7534"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="39" x="49" y="997.5088">&#24212;&#29992;&#23618;</text><rect fill="#FDF0E3" height="64.3154" rx="6" ry="6" style="stroke:#E07B39;stroke-width:1.6;" width="76" x="384.5" y="75.7568"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="19" x="413" y="104.5122">Icu</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="46" x="399.5" y="121.6699">(MCAL)</text><rect fill="#FDF0E3" height="64.3154" rx="6" ry="6" style="stroke:#E07B39;stroke-width:1.6;" width="76" x="384.5" y="968.7534"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="19" x="413" y="997.5088">Icu</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="46" x="399.5" y="1014.6665">(MCAL)</text><rect fill="#EAF4E4" height="64.3154" rx="6" ry="6" style="stroke:#5B9A4D;stroke-width:1.6;" width="196" x="470.5" y="75.7568"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="52" x="542.5" y="104.5122">&#25429;&#33719;&#30828;&#20214;</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="166" x="485.5" y="121.6699">(GTM-TIM / eMIOS / FTM)</text><rect fill="#EAF4E4" height="64.3154" rx="6" ry="6" style="stroke:#5B9A4D;stroke-width:1.6;" width="196" x="470.5" y="968.7534"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="52" x="542.5" y="997.5088">&#25429;&#33719;&#30828;&#20214;</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="166" x="485.5" y="1014.6665">(GTM-TIM / eMIOS / FTM)</text><polygon fill="#5A6B84" points="410.5,184.9102,420.5,188.9102,410.5,192.9102,414.5,188.9102" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="68.5" x2="416.5" y1="188.9102" y2="188.9102"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="83.5" y="175.7695">1</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="72" x="110.5" y="175.7695">Icu_Init(&#37197;&#32622;)</text><polygon fill="#5A6B84" points="410.5,230.748,420.5,234.748,410.5,238.748,414.5,234.748" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="68.5" x2="416.5" y1="234.748" y2="234.748"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="83.5" y="221.6074">2</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="287" x="110.5" y="221.6074">Icu_SetActivationCondition(Ch, ICU_RISING_EDGE)</text><polygon fill="#5A6B84" points="410.5,276.5859,420.5,280.5859,410.5,284.5859,414.5,280.5859" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="68.5" x2="416.5" y1="280.5859" y2="280.5859"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="83.5" y="267.4453">3</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="187" x="110.5" y="267.4453">Icu_StartSignalMeasurement(Ch)</text><path d="M5,300.5859 L5,329.5859 A7,7 0 0 0 12,336.5859 L625,336.5859 A7,7 0 0 0 632,329.5859 L632,303.5859 L622,293.5859 L12,293.5859 A7,7 0 0 0 5,300.5859 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><path d="M622,293.5859 L622,300.0859 A3.5,3.5 0 0 0 625.5,303.5859 L632,303.5859 L622,293.5859 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="208" x="210.25" y="320.3413">&#20174;&#36825;&#37324;&#24320;&#22987;&#30828;&#20214;&#33258;&#20027;&#38145;&#23384;&#36793;&#27839;&#26102;&#38388;&#25139;</text><line style="stroke:#5A6B84;stroke-width:1.6;" x1="568.5" x2="610.5" y1="379.5815" y2="379.5815"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="610.5" x2="610.5" y1="379.5815" y2="392.5815"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="569.5" x2="610.5" y1="392.5815" y2="392.5815"/><polygon fill="#5A6B84" points="579.5,388.5815,569.5,392.5815,579.5,396.5815,575.5,392.5815" style="stroke:#5A6B84;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="583.5" y="366.4409">4</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="128" x="610.5" y="366.4409">&#19978;&#21319;&#27839; &#8594; &#38145;&#23384;&#21608;&#26399;&#36215;&#28857;</text><line style="stroke:#5A6B84;stroke-width:1.6;" x1="568.5" x2="610.5" y1="438.4194" y2="438.4194"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="610.5" x2="610.5" y1="438.4194" y2="451.4194"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="569.5" x2="610.5" y1="451.4194" y2="451.4194"/><polygon fill="#5A6B84" points="579.5,447.4194,569.5,451.4194,579.5,455.4194,575.5,451.4194" style="stroke:#5A6B84;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="583.5" y="425.2788">5</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="226" x="610.5" y="425.2788">&#19979;&#38477;&#27839; &#8594; &#38145;&#23384;&#39640;&#30005;&#24179;&#32467;&#26463;&#65288;ActiveTime&#65289;</text><line style="stroke:#5A6B84;stroke-width:1.6;" x1="568.5" x2="610.5" y1="497.2573" y2="497.2573"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="610.5" x2="610.5" y1="497.2573" y2="510.2573"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="569.5" x2="610.5" y1="510.2573" y2="510.2573"/><polygon fill="#5A6B84" points="579.5,506.2573,569.5,510.2573,579.5,514.2573,575.5,510.2573" style="stroke:#5A6B84;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="583.5" y="484.1167">6</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="242" x="610.5" y="484.1167">&#19979;&#19968;&#19978;&#21319;&#27839; &#8594; &#38145;&#23384;&#23436;&#25972;&#21608;&#26399;&#65288;PeriodTime&#65289;</text><path d="M31,525.2573 L102,525.2573 L102,550.415 L92,560.415 L24,560.415 L24,532.2573 A7,7 0 0 1 31,525.2573 " fill="#EDF3FA" style="stroke:#7A96BC;stroke-width:1.6;"/><rect fill="none" height="144.9912" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="652.5" x="24" y="525.2573"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="17" x="47" y="548.0127">alt</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="101" x="125" y="549.0127">[&#37197;&#32622;&#20102;&#21608;&#26399;&#36890;&#30693;]</text><polygon fill="#5A6B84" points="433.5,612.4106,423.5,616.4106,433.5,620.4106,429.5,616.4106" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="427.5" x2="567.5" y1="616.4106" y2="616.4106"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="447.5" y="603.27">7</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="72" x="474.5" y="603.27">&#25429;&#33719;&#23436;&#25104;&#20013;&#26029;</text><polygon fill="#5A6B84" points="79.5,658.2485,69.5,662.2485,79.5,666.2485,75.5,662.2485" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="73.5" x2="421.5" y1="662.2485" y2="662.2485"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="93.5" y="649.1079">8</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="112" x="120.5" y="649.1079">IcuNotification_Ch()</text><polygon fill="#5A6B84" points="410.5,711.0864,420.5,715.0864,410.5,719.0864,414.5,715.0864" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="68.5" x2="416.5" y1="715.0864" y2="715.0864"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="83.5" y="701.9458">9</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="201" x="110.5" y="701.9458">Icu_GetDutyCycleValues(Ch, &amp;duty)</text><path d="M272,735.0864 L272,781.0864 A7,7 0 0 0 279,788.0864 L565,788.0864 A7,7 0 0 0 572,781.0864 L572,738.0864 L562,728.0864 L279,728.0864 A7,7 0 0 0 272,735.0864 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><path d="M562,728.0864 L562,734.5864 A3.5,3.5 0 0 0 565.5,738.0864 L572,738.0864 L562,728.0864 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="263" x="286" y="754.8418">&#28608;&#27963;&#27839; = &#19978;&#21319;&#27839;&#26102;&#65292;ActiveTime/PeriodTime</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="232" x="286" y="771.9995">&#35821;&#20041;&#20005;&#26684;&#36981;&#24490; AUTOSAR SWS_Icu &#23450;&#20041;</text><polygon fill="#5A6B84" points="79.5,827.2397,69.5,831.2397,79.5,835.2397,75.5,831.2397" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;stroke-dasharray:2.0,2.0;" x1="73.5" x2="421.5" y1="831.2397" y2="831.2397"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="14" x="93.5" y="818.0991">10</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="213" x="127.5" y="818.0991">&#36820;&#22238; ActiveTime / PeriodTime&#65288;tick&#65289;</text><line style="stroke:#5A6B84;stroke-width:1.6;" x1="68.5" x2="110.5" y1="892.9155" y2="892.9155"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="110.5" x2="110.5" y1="892.9155" y2="905.9155"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="69.5" x2="110.5" y1="905.9155" y2="905.9155"/><polygon fill="#5A6B84" points="79.5,901.9155,69.5,905.9155,79.5,909.9155,75.5,905.9155" style="stroke:#5A6B84;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="14" x="83.5" y="871.856">11</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="198" x="117.5" y="863.937">&#21344;&#31354;&#27604; = ActiveTime &#247; PeriodTime</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="149" x="117.5" y="879.7749">&#29289;&#29702;&#37327; = &#25353;&#20256;&#24863;&#22120;&#21327;&#35758;&#25442;&#31639;</text><polygon fill="#5A6B84" points="410.5,947.7534,420.5,951.7534,410.5,955.7534,414.5,951.7534" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="68.5" x2="416.5" y1="951.7534" y2="951.7534"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="14" x="83.5" y="938.6128">12</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="271" x="117.5" y="938.6128">Icu_StopSignalMeasurement(Ch)&#65288;&#20572;&#29992;&#26102;&#20851;&#38381;&#65289;</text><!--SRC=[RLFVJzfG57xlNt7dmmA9oBjn9WGT8nbA1EUB2Qbmfusb9N1huXkQAJ10t8P3dHkwn0pTm6oA_EhaOV_9qdlRFl4lx9OwVWII9ctl_RxldFETSvvmGf2NGX1CJTbx3n95FcQFI67UXZPW6DesrwOu-iSW3l4Gk8CIKDeNE5SZrRIUo97I1PPp7VaKPy_LgoQvoPld7Jcfj2w1TyK35FcSl2dYav9IRoeFwOwSObW9YO8KNeDHXecmKSG5kGWh8321ctarNy8_ToS06mCEhnVCpApn4foT7SRHD5O5YyVfU6dj8jtEPOeKewomFe8bsIFjeAPU_51QzvJaydjiVhS7s07qk1TzzFtSxp5LNgnGaVKeX0BLO8pejjckzBHHTy0jSCYYxsNLtnNhwAqF8aSGSLiiuaJ1AGeXplYmE3Sc3L1WoUrpBxW2ytEk-N5aH3FsSUi2otiW6vEYr7a1KRAL4KG4WRW5euOTaqQEqq1f7MZj4psHmN8SVqkRjMc9QwNUqlCxk7oiFJJ8hpOftEk5EvAyPIYBnZEvzRSucw2tuE_-Us32yRiIEIjgrPgwsnZ6flMJx31M_twivgkuSQksFf3FHTheRjdGpuMXqTjXkbAFZmrOoP2ZEpCiLV32A2U6_YkmF0AcpKfptyJeyLErUCa0OAgRnfcDDQIIXqgzJ3wMAS2ueWZ3uQwr2oBYNdF1RbS2pWsBbO52QBG1BeZc9BJjt0xoy1LB9oxMxTpJ43qSxC5Zv7QStBMCafxr_QHkT-HCtmnxlwfLGRifAusKKhyavxA-KyKFry2nx5_qEPQ0RyKNCDOALqufXEaMqAj0Q-Vnfo-WhqhdTT2j99tpJSEqnufCLcyPQNu3r3yrC9YJchfI3_Vfib8KoQHwUugpEQrI8TclQgKmRbJ5oDX9fSdWdJEwljG8l7Uh5yeqhty0]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="580" viewBox="0 0 1080 580">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1080" height="580" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="540" y="34" text-anchor="middle" font-size="18" class="title">Icu 信号测量模式：占空比硬件捕获时序（PWM 传感器解码）</text>
+  <text x="540" y="54" text-anchor="middle" font-size="12" class="subtitle">硬件自主同拍锁存边沿时间戳（不丢沿、无中断延迟抖动），软件按需读 ActiveTime / PeriodTime</text>
+
+  <!-- 3. 左区：三列紧凑时序图 (x=24..696, y=72..502) -->
+  <rect x="24" y="72" width="672" height="430" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 参与者表头 (y=84..126) -->
+  <rect x="46" y="84" width="154" height="42" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="123" y="109" text-anchor="middle" font-size="12" class="label-blue">应用层</text>
+
+  <rect x="284" y="84" width="154" height="42" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="361" y="109" text-anchor="middle" font-size="12" class="label-orange">Icu (MCAL)</text>
+
+  <rect x="522" y="84" width="156" height="42" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="600" y="103" text-anchor="middle" font-size="11.5" class="label-green">捕获硬件</text>
+  <text x="600" y="118" text-anchor="middle" font-size="10" class="muted">GTM-TIM / eMIOS / FTM</text>
+
+  <!-- 虚线生命线 (dashed, 无 marker) -->
+  <line x1="123" y1="126" x2="123" y2="492" stroke="#9DB4D1" stroke-width="1.4" stroke-dasharray="4,4"/>
+  <line x1="361" y1="126" x2="361" y2="492" stroke="#E5A272" stroke-width="1.4" stroke-dasharray="4,4"/>
+  <line x1="600" y1="126" x2="600" y2="492" stroke="#8EBE82" stroke-width="1.4" stroke-dasharray="4,4"/>
+
+  <!-- Step 1: Icu_Init -->
+  <line x1="123" y1="152" x2="357" y2="152" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <text x="242" y="144" text-anchor="middle" font-size="11" class="label-blue">① Icu_Init(&amp;Icu_Config)</text>
+
+  <!-- Step 2: SetActivationCondition -->
+  <line x1="123" y1="184" x2="357" y2="184" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <text x="242" y="176" text-anchor="middle" font-size="10.5" class="label-blue">② Icu_SetActivationCondition(Ch, RISING)</text>
+
+  <!-- Step 3: StartSignalMeasurement -->
+  <line x1="123" y1="216" x2="357" y2="216" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <text x="242" y="208" text-anchor="middle" font-size="10.5" class="label-blue">③ Icu_StartSignalMeasurement(Ch)</text>
+
+  <line x1="361" y1="234" x2="596" y2="234" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <text x="480" y="226" text-anchor="middle" font-size="10.5" class="label-orange">使能硬件捕获通道</text>
+
+  <!-- Step 4: HW latch box -->
+  <rect x="466" y="250" width="218" height="62" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4" filter="url(#card-shadow)"/>
+  <text x="575" y="268" text-anchor="middle" font-size="11" class="label-green">④ 硬件自主锁存边沿（不占 CPU）</text>
+  <text x="575" y="286" text-anchor="middle" font-size="10.5" class="body">t1 上升沿(起) → t2 下降沿(ActiveTime)</text>
+  <text x="575" y="302" text-anchor="middle" font-size="10.5" class="body">→ t3 下一上升沿(PeriodTime)</text>
+
+  <!-- Step 5: Optional Notification -->
+  <rect x="44" y="320" width="636" height="58" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1" stroke-dasharray="4,3"/>
+  <text x="54" y="335" font-size="10" class="muted">opt [配置了周期通知（低频适用）]</text>
+  <line x1="600" y1="346" x2="365" y2="346" stroke="#5B9A4D" stroke-width="1.7" marker-end="url(#arr-green)"/>
+  <text x="482" y="339" text-anchor="middle" font-size="10.5" class="label-green">⑤ 捕获完成中断</text>
+  <line x1="361" y1="368" x2="127" y2="368" stroke="#E07B39" stroke-width="1.7" marker-end="url(#arr-orange)"/>
+  <text x="242" y="361" text-anchor="middle" font-size="10.5" class="label-orange">IcuNotification_Ch()</text>
+
+  <!-- Step 6 & 7: GetDutyCycleValues -->
+  <line x1="123" y1="408" x2="357" y2="408" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <text x="242" y="400" text-anchor="middle" font-size="10.5" class="label-blue">⑥ Icu_GetDutyCycleValues(Ch, &amp;duty)</text>
+
+  <line x1="361" y1="436" x2="127" y2="436" stroke="#5A6B84" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#arr-slate)"/>
+  <text x="242" y="428" text-anchor="middle" font-size="10.5" class="muted">⑦ 返回 ActiveTime / PeriodTime (tick)</text>
+
+  <!-- App calc pill -->
+  <rect x="40" y="446" width="218" height="24" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.1"/>
+  <text x="149" y="462" text-anchor="middle" font-size="10.5" class="label-blue">占空比 = ActiveTime ÷ PeriodTime</text>
+
+  <!-- Step 8: StopSignalMeasurement -->
+  <line x1="123" y1="488" x2="357" y2="488" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <text x="242" y="481" text-anchor="middle" font-size="10.5" class="body">⑧ Icu_StopSignalMeasurement(Ch)（停用）</text>
+
+  <!-- 4. 右区：硬件锁存波形语义 + 四模式 + 踩坑 (x=712..1056, y=72..502) -->
+  <!-- Card 1: 捕获波形与 ActiveTime / PeriodTime 语义 -->
+  <rect x="712" y="72" width="344" height="190" rx="12" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="712" y="72" width="344" height="28" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="884" y="91" text-anchor="middle" font-size="12" class="label-green">占空比波形语义（激活沿 = RISING）</text>
+
+  <!-- 波形网格虚线 -->
+  <line x1="766" y1="112" x2="766" y2="246" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <line x1="872" y1="112" x2="872" y2="246" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <line x1="992" y1="112" x2="992" y2="246" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="3,3"/>
+
+  <!-- 方波 PWM -->
+  <polyline points="732,174 766,174 766,126 872,126 872,174 992,174 992,126 1034,126" fill="none" stroke="#3F6F35" stroke-width="2.4"/>
+  <!-- 边沿锁存红点 -->
+  <circle cx="766" cy="150" r="4" fill="#D9534F"/>
+  <circle cx="872" cy="150" r="4" fill="#E07B39"/>
+  <circle cx="992" cy="150" r="4" fill="#D9534F"/>
+  <text x="766" y="118" text-anchor="middle" font-size="10" class="label-red">t1 上升沿</text>
+  <text x="872" y="118" text-anchor="middle" font-size="10" class="label-orange">t2 下降沿</text>
+  <text x="992" y="118" text-anchor="middle" font-size="10" class="label-red">t3 上升沿</text>
+
+  <!-- 尺寸跨度线 -->
+  <line x1="768" y1="202" x2="870" y2="202" stroke="#E07B39" stroke-width="1.6" marker-start="url(#arr-orange)" marker-end="url(#arr-orange)"/>
+  <text x="819" y="196" text-anchor="middle" font-size="10.5" class="label-orange">ActiveTime</text>
+
+  <line x1="768" y1="234" x2="990" y2="234" stroke="#7A96BC" stroke-width="1.6" marker-start="url(#arr-blue)" marker-end="url(#arr-blue)"/>
+  <text x="879" y="228" text-anchor="middle" font-size="10.5" class="label-blue">PeriodTime（完整周期 tick）</text>
+  <text x="884" y="253" text-anchor="middle" font-size="10.5" class="muted">先校验 period &gt; 0 &amp;&amp; active &lt;= period 防除零与溢出</text>
+
+  <!-- Card 2: 四种模式 (SWS_Icu_00294) -->
+  <rect x="712" y="274" width="344" height="114" rx="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4" filter="url(#card-shadow)"/>
+  <rect x="712" y="274" width="344" height="26" rx="10" fill="#E3DAF7" stroke="#7B5FB5" stroke-width="1.2"/>
+  <text x="884" y="291" text-anchor="middle" font-size="12" class="label-purple">SWS_Icu 四种测量模式按需选用</text>
+  <text x="728" y="317" font-size="10.5" class="body">• EDGE_DETECT：边沿触发通知（按键/唤醒）</text>
+  <text x="728" y="335" font-size="10.5" class="body">• EDGE_COUNTER：边沿脉冲计数（霍尔/流量）</text>
+  <text x="728" y="353" font-size="10.5" class="label-purple">• SIGNAL_MEASUREMENT：硬件量占空比/周期</text>
+  <text x="728" y="371" font-size="10.5" class="body">• TIMESTAMP：连续跳变时刻写入环形缓冲</text>
+
+  <!-- Card 3: 踩坑指南 -->
+  <rect x="712" y="400" width="344" height="102" rx="12" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.4" filter="url(#card-shadow)"/>
+  <rect x="712" y="400" width="344" height="26" rx="10" fill="#F7D6D6" stroke="#D9534F" stroke-width="1.2"/>
+  <text x="884" y="417" text-anchor="middle" font-size="12" class="label-red">高频排障与平台资源差异</text>
+  <text x="728" y="443" font-size="10.5" class="body">• 读值恒 0：检查 Port 复用 / 激活沿 / Start API</text>
+  <text x="728" y="462" font-size="10.5" class="body">• 高频 kHz 信号禁开通知风暴，改测量+低频轮询</text>
+  <text x="728" y="481" font-size="10.5" class="body">• TC377 TIM 独立于 TOM/ATOM；S32K 通道互斥</text>
+
+  <!-- 5. 底部工程总结栏 -->
+  <rect x="24" y="514" width="1032" height="50" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="534" text-anchor="middle" font-size="12" class="label-blue">核心优势：输入跳变由硬件定时器同拍锁存，比“外部中断+软件读时钟”少延迟抖动、不丢沿、低 CPU 占用</text>
+  <text x="540" y="553" text-anchor="middle" font-size="11" class="muted">避坑提示：EdgeDetect 用 EnableEdgeDetection、EdgeCount 用 EnableEdgeCount、SignalMeasurement 用 StartSignalMeasurement</text>
+</svg>

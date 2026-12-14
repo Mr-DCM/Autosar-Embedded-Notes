@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="620" viewBox="0 0 1100 620">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 11px; fill: #1F3A5F; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1100" height="620" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="550" y="34" text-anchor="middle" font-size="18" class="title">ARM 32-bit vs Thumb 16-bit vs Thumb-2 混合编码与 Cortex-M 执行规则</text>
+  <text x="550" y="54" text-anchor="middle" font-size="12" class="subtitle">16/32 位半字对齐混排兼顾代码密度与能力 · EPSR.T 恒为 1 · BX 跳转目标 bit[0] 必须为 1</text>
+
+  <!-- 3. 上半区：三种指令编码对比 -->
+  <rect x="24" y="70" width="1052" height="238" rx="12" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4" filter="url(#card-shadow)"/>
+  <rect x="25" y="71" width="1050" height="28" rx="8" fill="#EDF3FA"/>
+  <text x="550" y="90" text-anchor="middle" font-size="12" class="label-blue">1. 指令编码演进对比：ARM 32-bit · Thumb-1 16-bit · Thumb-2 16/32-bit 混合编码</text>
+
+  <!-- Row 1: ARM 32-bit -->
+  <rect x="42" y="108" width="1016" height="54" rx="8" fill="#FFFFFF" stroke="#E5A272" stroke-width="1.3"/>
+  <rect x="52" y="116" width="174" height="38" rx="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.2"/>
+  <text x="139" y="139" text-anchor="middle" font-size="11.5" class="label-orange">ARM (32-bit 定长)</text>
+
+  <rect x="238" y="116" width="440" height="38" rx="5" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.2"/>
+  <text x="458" y="139" text-anchor="middle" font-size="11" class="mono">4 字节定长: [ cond(4) | opcode | Rn | Rd | Shifter ]</text>
+
+  <text x="694" y="139" font-size="11" class="body">功能完备但 Flash 占用大 · Cortex-M 不支持 ARM 态</text>
+
+  <!-- Row 2: Thumb-1 16-bit -->
+  <rect x="42" y="170" width="1016" height="54" rx="8" fill="#FFFFFF" stroke="#D8B74B" stroke-width="1.3"/>
+  <rect x="52" y="178" width="174" height="38" rx="6" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
+  <text x="139" y="201" text-anchor="middle" font-size="11.5" class="label-yellow">Thumb-1 (16-bit 短)</text>
+
+  <rect x="238" y="178" width="214" height="38" rx="5" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
+  <text x="345" y="201" text-anchor="middle" font-size="11" class="mono">2 字节: [ op | r0..r7 ]</text>
+  <rect x="464" y="178" width="214" height="38" rx="5" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
+  <text x="571" y="201" text-anchor="middle" font-size="11" class="mono">2 字节: [ 窄立即数 ]</text>
+
+  <text x="694" y="201" font-size="11" class="body">省 Flash，但无条件执行 / 宽偏移访存 / 位域 / DSP</text>
+
+  <!-- Row 3: Thumb-2 16/32-bit 混合编码 (取自正文 sum10 objdump) -->
+  <rect x="42" y="232" width="1016" height="64" rx="8" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.4"/>
+  <rect x="52" y="240" width="174" height="48" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="139" y="261" text-anchor="middle" font-size="11.5" class="label-green">Thumb-2 (ARMv7-M)</text>
+  <text x="139" y="279" text-anchor="middle" font-size="10.5" class="body">半字(2B)对齐混排</text>
+
+  <rect x="238" y="240" width="144" height="48" rx="5" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="310" y="259" text-anchor="middle" font-size="10.5" class="label-blue">0x00: 1f03 (2B .n)</text>
+  <text x="310" y="278" text-anchor="middle" font-size="10.5" class="mono">subs r3, r0, #4</text>
+
+  <rect x="390" y="240" width="244" height="48" rx="5" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="512" y="259" text-anchor="middle" font-size="10.5" class="label-green">0x02: f100 0124 (4B .w)</text>
+  <text x="512" y="278" text-anchor="middle" font-size="10.5" class="mono">add.w r1, r0, #36</text>
+
+  <rect x="642" y="240" width="144" height="48" rx="5" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="714" y="259" text-anchor="middle" font-size="10.5" class="label-blue">0x06: 2000 (2B .n)</text>
+  <text x="714" y="278" text-anchor="middle" font-size="10.5" class="mono">movs r0, #0</text>
+
+  <rect x="794" y="240" width="252" height="48" rx="5" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="920" y="259" text-anchor="middle" font-size="10.5" class="label-green">0x08: f853 2f04 (4B .w)</text>
+  <text x="920" y="278" text-anchor="middle" font-size="10.5" class="mono">ldr.w r2, [r3, #4]!</text>
+
+  <!-- 4. 左下：EPSR.T = 1 与 BX 奇数地址规则 -->
+  <rect x="24" y="322" width="516" height="224" rx="12" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.4" filter="url(#card-shadow)"/>
+  <rect x="25" y="323" width="514" height="28" rx="8" fill="#F0EBFA"/>
+  <text x="282" y="342" text-anchor="middle" font-size="12" class="label-purple">2. Cortex-M 唯一执行态：EPSR.T = 1 与 BX 奇数地址规则</text>
+
+  <!-- xPSR 寄存器视图 -->
+  <rect x="40" y="362" width="152" height="52" rx="5" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="116" y="383" text-anchor="middle" font-size="11" class="label-blue">APSR [31:27, 19:16]</text>
+  <text x="116" y="402" text-anchor="middle" font-size="10.5" class="mono">N Z C V Q GE[3:0]</text>
+
+  <rect x="192" y="362" width="192" height="52" rx="5" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+  <text x="288" y="383" text-anchor="middle" font-size="11" class="label-purple">EPSR bit[24]: T = 1 (恒为 1)</text>
+  <text x="288" y="402" text-anchor="middle" font-size="10.5" class="body">ICI / IT 块继续位（mrs 读恒 0）</text>
+
+  <rect x="384" y="362" width="140" height="52" rx="5" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.2"/>
+  <text x="454" y="383" text-anchor="middle" font-size="11" class="label-orange">IPSR [8:0]</text>
+  <text x="454" y="402" text-anchor="middle" font-size="10.5" class="mono">ISR_NUMBER</text>
+
+  <!-- BX 分支合法与非法对比 -->
+  <rect x="40" y="426" width="236" height="106" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.3"/>
+  <text x="158" y="447" text-anchor="middle" font-size="11.5" class="label-green">合法：BX Rm 且 bit[0] == 1</text>
+  <text x="158" y="468" text-anchor="middle" font-size="10.5" class="mono">目标 = 0x08001001 (奇数)</text>
+  <text x="158" y="489" text-anchor="middle" font-size="10.5" class="body">硬件自动清 bit[0] 取半字地址</text>
+  <text x="158" y="510" text-anchor="middle" font-size="10.5" class="label-green">EPSR.T 保持 1 · 正常执行</text>
+
+  <rect x="288" y="426" width="236" height="106" rx="8" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.3"/>
+  <text x="406" y="447" text-anchor="middle" font-size="11.5" class="label-red">非法：BX Rm 且 bit[0] == 0</text>
+  <text x="406" y="468" text-anchor="middle" font-size="10.5" class="mono">目标 = 0x08001000 (偶数)</text>
+  <text x="406" y="489" text-anchor="middle" font-size="10.5" class="body">企图切 ARM 态将清零 EPSR.T</text>
+  <text x="406" y="510" text-anchor="middle" font-size="10.5" class="label-red">触发 INVSTATE UsageFault!</text>
+
+  <!-- 5. 右下：Thumb-2 高频工程指令模式 -->
+  <rect x="560" y="322" width="516" height="224" rx="12" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.4" filter="url(#card-shadow)"/>
+  <rect x="561" y="323" width="514" height="28" rx="8" fill="#EDF3FA"/>
+  <text x="818" y="342" text-anchor="middle" font-size="12" class="label-blue">3. Thumb-2 高频工程指令与反汇编抓手</text>
+
+  <rect x="574" y="362" width="488" height="52" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="588" y="382" font-size="11" class="label-green">32 位常数装载：movw + movt  vs  ldr r0, =imm</text>
+  <text x="588" y="402" font-size="10.5" class="body">先 movw(清高 16 位) 再 movt(填高 16 位) | ldr= 转 [pc,#N] + literal pool(+-4KB)</text>
+
+  <rect x="574" y="421" width="488" height="52" rx="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
+  <text x="588" y="441" font-size="11" class="label-yellow">IT 块免跳转条件执行：cmp + ite eq + moveq + movne</text>
+  <text x="588" y="461" font-size="10.5" class="body">it 后最多跟 3 条(共 4 层)，T/E 与后缀严格一致；勿插 movs 破坏标志位</text>
+
+  <rect x="574" y="480" width="488" height="52" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.2"/>
+  <text x="588" y="500" font-size="11" class="label-orange">临界区与同步屏障：cpsid i / msr basepri + dsb / isb</text>
+  <text x="588" y="520" font-size="10.5" class="body">BASEPRI 仅屏蔽阈值及以下低优中断(M0+ 无)；改 VTOR/开 MPU 后必加 DSB + ISB</text>
+
+  <!-- 6. 底部工程总结栏 -->
+  <rect x="24" y="558" width="1052" height="48" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="550" y="578" text-anchor="middle" font-size="11.5" class="label-blue">反汇编口诀：先看地址与字节长(2B=.n / 4B=.w 仅宽度提示) -&gt; 认入口 push / 出口 bx lr -&gt; 对照 cmp+bne / cbz / literal pool</text>
+  <text x="550" y="596" text-anchor="middle" font-size="10.5" class="muted">Bootloader 跳 App 或强转常量地址为函数指针时，目标地址 bit[0] 必须置 1（addr | 0x1u），否则立即触发 INVSTATE UsageFault</text>
+</svg>

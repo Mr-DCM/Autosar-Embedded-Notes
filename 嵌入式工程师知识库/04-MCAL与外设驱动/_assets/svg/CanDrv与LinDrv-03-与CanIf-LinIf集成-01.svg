@@ -1,1 +1,151 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="1088px" preserveAspectRatio="none" style="width:1009px;height:1088px;background:#FFFFFF;" version="1.1" viewBox="0 0 1009 1088" width="1009px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="483" x="266.5" y="10"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="447" x="284.5" y="47.0459">&#19968;&#27425; CAN &#21457;&#36865;&#30340;&#23436;&#25972;&#38142;&#36335;&#65306;&#21463;&#29702;&#12289;&#19978;&#32447;&#12289;&#30830;&#35748;&#19977;&#32423;&#28779;&#31661;</text><rect fill="#F7F9FC" height="273.5005" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="476.5" x="436.5" y="386.0996"/><path d="M436.5,562.7666 L913,562.7666 L913,652.6001 A7,7 0 0 1 906,659.6001 L443.5,659.6001 A7,7 0 0 1 436.5,652.6001 L436.5,562.7666 " fill="#F7F9FC" style="stroke:none;stroke-width:1.0;"/><line style="stroke:#7A96BC;stroke-width:1.2;stroke-dasharray:5.0,5.0;" x1="50" x2="50" y1="141.0723" y2="1019.4609"/><line style="stroke:#7A96BC;stroke-width:1.2;stroke-dasharray:5.0,5.0;" x1="251" x2="251" y1="141.0723" y2="1019.4609"/><line style="stroke:#7B5FB5;stroke-width:1.2;stroke-dasharray:5.0,5.0;" x1="477.5" x2="477.5" y1="141.0723" y2="1019.4609"/><line style="stroke:#E07B39;stroke-width:1.2;stroke-dasharray:5.0,5.0;" x1="683" x2="683" y1="141.0723" y2="1019.4609"/><line style="stroke:#5B9A4D;stroke-width:1.2;stroke-dasharray:5.0,5.0;" x1="852" x2="852" y1="141.0723" y2="1019.4609"/><rect fill="#EDF3FA" height="64.3154" rx="6" ry="6" style="stroke:#7A96BC;stroke-width:1.6;" width="90" x="5" y="75.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="29" x="35.5" y="104.5122">Com</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="60" x="20" y="121.6699">(&#20449;&#21495;&#25171;&#21253;)</text><rect fill="#EDF3FA" height="64.3154" rx="6" ry="6" style="stroke:#7A96BC;stroke-width:1.6;" width="90" x="5" y="1018.4609"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="29" x="35.5" y="1047.2163">Com</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="60" x="20" y="1064.374">(&#20449;&#21495;&#25171;&#21253;)</text><rect fill="#EDF3FA" height="64.3154" rx="6" ry="6" style="stroke:#7A96BC;stroke-width:1.6;" width="64" x="219" y="75.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="32" x="235" y="104.5122">PduR</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="34" x="234" y="121.6699">(&#36335;&#30001;)</text><rect fill="#EDF3FA" height="64.3154" rx="6" ry="6" style="stroke:#7A96BC;stroke-width:1.6;" width="64" x="219" y="1018.4609"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="32" x="235" y="1047.2163">PduR</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="34" x="234" y="1064.374">(&#36335;&#30001;)</text><rect fill="#F0EBFA" height="47.1577" rx="6" ry="6" style="stroke:#7B5FB5;stroke-width:1.6;" width="63" x="446.5" y="92.9146"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="33" x="461.5" y="121.6699">CanIf</text><rect fill="#F0EBFA" height="47.1577" rx="6" ry="6" style="stroke:#7B5FB5;stroke-width:1.6;" width="63" x="446.5" y="1018.4609"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="33" x="461.5" y="1047.2163">CanIf</text><rect fill="#FDF0E3" height="47.1577" rx="6" ry="6" style="stroke:#E07B39;stroke-width:1.6;" width="76" x="645" y="92.9146"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="46" x="660" y="121.6699">CanDrv</text><rect fill="#FDF0E3" height="47.1577" rx="6" ry="6" style="stroke:#E07B39;stroke-width:1.6;" width="76" x="645" y="1018.4609"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="46" x="660" y="1047.2163">CanDrv</text><rect fill="#EAF4E4" height="47.1577" rx="6" ry="6" style="stroke:#5B9A4D;stroke-width:1.6;" width="102" x="801" y="92.9146"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="72" x="816" y="121.6699">CAN &#25511;&#21046;&#22120;</text><rect fill="#EAF4E4" height="47.1577" rx="6" ry="6" style="stroke:#5B9A4D;stroke-width:1.6;" width="102" x="801" y="1018.4609"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="72" x="816" y="1047.2163">CAN &#25511;&#21046;&#22120;</text><polygon fill="#5A6B84" points="239,184.9102,249,188.9102,239,192.9102,243,188.9102" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="50" x2="245" y1="188.9102" y2="188.9102"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="65" y="175.7695">1</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="134" x="92" y="175.7695">&#35302;&#21457;&#21457;&#36865;&#65288;I-PDU &#23601;&#32490;&#65289;</text><polygon fill="#5A6B84" points="466,246.5859,476,250.5859,466,254.5859,470,250.5859" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="251" x2="472" y1="250.5859" y2="250.5859"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="266" y="229.5264">2</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="85" x="293" y="221.6074">CanIf_Transmit</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="94" x="293" y="237.4453">(PduId, PduInfo)</text><line style="stroke:#5A6B84;stroke-width:1.6;" x1="478" x2="520" y1="312.2617" y2="312.2617"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="520" x2="520" y1="312.2617" y2="325.2617"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="479" x2="520" y1="325.2617" y2="325.2617"/><polygon fill="#5A6B84" points="489,321.2617,479,325.2617,489,329.2617,485,325.2617" style="stroke:#5A6B84;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="493" y="291.2021">3</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="48" x="520" y="283.2832">&#26597;&#26144;&#23556;&#65306;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="114" x="520" y="299.1211">PduId&#8594;Hth&#8594;&#25511;&#21046;&#22120;</text><polygon fill="#5A6B84" points="671,367.0996,681,371.0996,671,375.0996,675,371.0996" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="478" x2="677" y1="371.0996" y2="371.0996"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="493" y="357.959">4</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="138" x="520" y="357.959">Can_Write(Hth, PduInfo)</text><path d="M443.5,386.0996 L514.5,386.0996 L514.5,411.2573 L504.5,421.2573 L436.5,421.2573 L436.5,393.0996 A7,7 0 0 1 443.5,386.0996 " fill="#EDF3FA" style="stroke:#7A96BC;stroke-width:1.6;"/><rect fill="none" height="273.5005" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="476.5" x="436.5" y="386.0996"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="17" x="459.5" y="408.855">alt</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="101" x="537.5" y="409.855">[&#30828;&#20214;&#23545;&#35937;&#26377;&#31354;&#20301;]</text><polygon fill="#5A6B84" points="840,489.0908,850,493.0908,840,497.0908,844,493.0908" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="683" x2="846" y1="493.0908" y2="493.0908"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="698" y="472.0313">5</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="48" x="725" y="464.1123">&#20889;&#20837;&#37038;&#31665;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="102" x="725" y="479.9502">&#65288;ID+DLC+&#25968;&#25454;&#65289;</text><polygon fill="#5A6B84" points="489,550.7666,479,554.7666,489,558.7666,485,554.7666" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;stroke-dasharray:2.0,2.0;" x1="483" x2="682" y1="554.7666" y2="554.7666"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="503" y="533.707">6</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="92" x="530" y="525.7881">E_OK / CAN_OK</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="72" x="530" y="541.626">&#65288;&#20165;&#24050;&#21463;&#29702;&#65289;</text><line style="stroke:#7A96BC;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="436.5" x2="913" y1="563.7666" y2="563.7666"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="36" x="449.5" y="585.522">[&#28385;&#21592;]</text><polygon fill="#5A6B84" points="489,647.6001,479,651.6001,489,655.6001,485,651.6001" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;stroke-dasharray:2.0,2.0;" x1="483" x2="682" y1="651.6001" y2="651.6001"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="503" y="630.5405">7</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="62" x="530" y="622.6216">CAN_BUSY</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="108" x="530" y="638.4595">&#65288;&#32972;&#21387;&#65292;&#19978;&#23618;&#37325;&#35797;&#65289;</text><line style="stroke:#5A6B84;stroke-width:1.6;" x1="852" x2="894" y1="704.438" y2="704.438"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="894" x2="894" y1="704.438" y2="717.438"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="853" x2="894" y1="717.438" y2="717.438"/><polygon fill="#5A6B84" points="863,713.438,853,717.438,863,721.438,859,717.438" style="stroke:#5A6B84;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="867" y="691.2974">8</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="108" x="894" y="691.2974">&#20210;&#35009;&#32988;&#20986;&#21518;&#36880;&#20301;&#19978;&#32447;</text><polygon fill="#5A6B84" points="694,775.1138,684,779.1138,694,783.1138,690,779.1138" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="688" x2="851" y1="779.1138" y2="779.1138"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="708" y="758.0542">9</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="67" x="735" y="750.1353">TX &#23436;&#25104;&#20013;&#26029;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="72" x="735" y="765.9731">&#65288;&#37038;&#31665;&#31354;&#20986;&#65289;</text><polygon fill="#5A6B84" points="489,836.7896,479,840.7896,489,844.7896,485,840.7896" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="483" x2="682" y1="840.7896" y2="840.7896"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="14" x="503" y="819.73">10</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="123" x="537" y="811.811">CanIf_TxConfirmation</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="42" x="537" y="827.6489">(PduId)</text><polygon fill="#5A6B84" points="262,882.6274,252,886.6274,262,890.6274,258,886.6274" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="256" x2="477" y1="886.6274" y2="886.6274"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="14" x="276" y="873.4868">11</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="153" x="310" y="873.4868">PduR_CanIfTxConfirmation</text><polygon fill="#5A6B84" points="61,944.3032,51,948.3032,61,952.3032,57,948.3032" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="55" x2="250" y1="948.3032" y2="948.3032"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="14" x="75" y="927.2437">12</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="120" x="109" y="919.3247">Com_TxConfirmation</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="84" x="109" y="935.1626">&#65288;&#20449;&#21495;&#32423;&#36890;&#30693;&#65289;</text><path d="M5,968.3032 L5,997.3032 A7,7 0 0 0 12,1004.3032 L891,1004.3032 A7,7 0 0 0 898,997.3032 L898,971.3032 L888,961.3032 L12,961.3032 A7,7 0 0 0 5,968.3032 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><path d="M888,961.3032 L888,967.8032 A3.5,3.5 0 0 0 891.5,971.3032 L898,971.3032 L888,961.3032 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="444" x="225" y="988.0586">&#25509;&#25910;&#23545;&#31216;&#65306;HW RX &#20013;&#26029; &#8594; CanDrv &#8594; CanIf_RxIndication &#8594; PduR &#8594; Com</text><!--SRC=[TLDTJnf157tVNp7rIQFeko4cBRIHz4D3DTh4XAoowgQxisJPDJw2txI8MBLLOs99I-c7hc0QfK3hVsbtPfOd_aBlp2AjiKq83BFdt7lElMVlg7X6i-CAwkyVw7mimz2I0mbRrmBMlA8hWUVJ_IhyaopLqXJaLbFqf812TvyWihNTJANPuGfnidJlQtFdXtTvrceSagqtBB_sAvLsgozOxGeEhE1updktcc6r4aj_OSwf9DkMWMrzMZ4bAI6RbZgZ9cHieQwGeK_XRlUgGBOkQMQ7P5Txkf2SHA6HnoWOdDPiPMZe9cCqRaU10itPRiK7ZuR7e_z1XsGScVKhHXu09c6R2UrVgB2vuCF0QZ1ec3AUkms3PpHN8XiNvE2ZG0zF07ZEL1GCM8cB3WpvSWQHL_e0C_F7rcfiH09mZqYvmkgVMusC9520vhe6aT0P6uEsILsrm1_OZCJx4F_1iqQFn64TD3qkqlstfBm2yv_20lfpxTMmDG_V7O4T2gWM3M8JfceftG3xgwwiMOWLJjpw1JdxvbKAz2Z3FjNSxviI4ame02O74Lax8Al5vfB3dCeKvdx2lU57eLwwLwQR3ZVKndT4te-DF4G3_18EWkBMLydbkHyOpb2qf89elK2szs-nEUtU-DDdWkWjPqdkPQkHXOoHob9pVTCxsnCLS5m2UTSYtVgvzoxjBH-HzHh9vvgfF1ZnSzc6-SCOcqGynHjvjtfANv-A7hury0vSNhfj_iPw5aC6dbLDNRPK0rylgRERzjvvG6E2S1F_P-CG4oXfwBSAyXc9Lm7Ud6Rga1qNkH9iM0eo5XIJC_jyfpHNfBjyPQnKXX30NNGI-MuGX03vYRu-WlReOWJ7rHdHI5npcVvpG_yD]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="620" viewBox="0 0 1100 620">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 11px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1100" height="620" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="550" y="34" text-anchor="middle" font-size="18" class="title">一次 CAN 发送的完整链路：受理、上线、确认三级火箭</text>
+  <text x="550" y="54" text-anchor="middle" font-size="12" class="subtitle">三个异步阶段解耦：Can_Write() 返回 E_OK 仅代表写入硬件邮箱，真正发上总线以 TxConfirmation 中断回调为准</text>
+
+  <!-- 3. 主视觉区 -->
+  <rect x="24" y="70" width="1052" height="474" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 左侧三阶段背景指示条 (fill=none or subtle border, kept narrow on left x=36..136) -->
+  <rect x="36" y="138" width="96" height="196" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="84" y="226" text-anchor="middle" font-size="12" class="label-blue">① 受理阶段</text>
+  <text x="84" y="246" text-anchor="middle" font-size="11" class="muted">同步下行调用</text>
+
+  <rect x="36" y="342" width="96" height="58" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="84" y="366" text-anchor="middle" font-size="12" class="label-green">② 上线阶段</text>
+  <text x="84" y="384" text-anchor="middle" font-size="11" class="muted">硬件仲裁发送</text>
+
+  <rect x="36" y="408" width="96" height="122" rx="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.2"/>
+  <text x="84" y="462" text-anchor="middle" font-size="12" class="label-purple">③ 确认阶段</text>
+  <text x="84" y="482" text-anchor="middle" font-size="11" class="muted">TX 中断上行</text>
+
+  <!-- 5 个参与者的垂直虚线生命线 (虚线无箭头) -->
+  <!-- 列中心: Com=215, PduR=405, CanIf=595, CanDrv=785, HW=975 -->
+  <line x1="215" y1="126" x2="215" y2="532" stroke="#9DB4D1" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <line x1="405" y1="126" x2="405" y2="532" stroke="#9DB4D1" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <line x1="595" y1="126" x2="595" y2="532" stroke="#A994D1" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <line x1="785" y1="126" x2="785" y2="532" stroke="#E5A272" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <line x1="975" y1="126" x2="975" y2="532" stroke="#8EBE82" stroke-width="1.5" stroke-dasharray="5,4"/>
+
+  <!-- 参与者顶部卡片 -->
+  <g filter="url(#card-shadow)">
+    <rect x="150" y="84" width="130" height="42" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+    <text x="215" y="103" text-anchor="middle" font-size="12.5" class="label-blue">Com</text>
+    <text x="215" y="119" text-anchor="middle" font-size="10.5" class="muted">信号打包</text>
+  </g>
+  <g filter="url(#card-shadow)">
+    <rect x="340" y="84" width="130" height="42" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+    <text x="405" y="103" text-anchor="middle" font-size="12.5" class="label-blue">PduR</text>
+    <text x="405" y="119" text-anchor="middle" font-size="10.5" class="muted">路由转发</text>
+  </g>
+  <g filter="url(#card-shadow)">
+    <rect x="530" y="84" width="130" height="42" rx="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+    <text x="595" y="103" text-anchor="middle" font-size="12.5" class="label-purple">CanIf</text>
+    <text x="595" y="119" text-anchor="middle" font-size="10.5" class="muted">接口抽象层</text>
+  </g>
+  <g filter="url(#card-shadow)">
+    <rect x="720" y="84" width="130" height="42" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+    <text x="785" y="103" text-anchor="middle" font-size="12.5" class="label-orange">CanDrv</text>
+    <text x="785" y="119" text-anchor="middle" font-size="10.5" class="muted">MCAL 驱动</text>
+  </g>
+  <g filter="url(#card-shadow)">
+    <rect x="910" y="84" width="130" height="42" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+    <text x="975" y="103" text-anchor="middle" font-size="12.5" class="label-green">CAN 控制器</text>
+    <text x="975" y="119" text-anchor="middle" font-size="10.5" class="muted">MCAN / FlexCAN</text>
+  </g>
+
+  <!-- 阶段 1 交互步骤 -->
+  <!-- Step 1: Com -> PduR -->
+  <text x="310" y="152" text-anchor="middle" font-size="11" class="body">1. 触发发送 (I-PDU 就绪)</text>
+  <line x1="215" y1="158" x2="400" y2="158" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+
+  <!-- Step 2: PduR -> CanIf -->
+  <text x="500" y="178" text-anchor="middle" font-size="11" class="mono">2. CanIf_Transmit(PduId, PduInfo)</text>
+  <line x1="405" y1="184" x2="590" y2="184" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+
+  <!-- Step 3: CanIf self lookup -->
+  <rect x="505" y="194" width="180" height="24" rx="6" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.2"/>
+  <text x="595" y="210" text-anchor="middle" font-size="10.5" class="label-purple">3. 查映射: PduId→Hth→Ctrl</text>
+
+  <!-- Step 4: CanIf -> CanDrv -->
+  <text x="690" y="232" text-anchor="middle" font-size="11" class="mono">4. Can_Write(Hth, PduInfo)</text>
+  <line x1="595" y1="238" x2="780" y2="238" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+
+  <!-- alt 硬件邮箱状态外框 (fill=none 避免遮挡与 card-hit 误判) -->
+  <rect x="560" y="246" width="496" height="86" rx="8" fill="none" stroke="#BF9000" stroke-width="1.3" stroke-dasharray="5,3"/>
+  <rect x="566" y="248" width="98" height="16" rx="4" fill="#FFF2CC"/>
+  <text x="615" y="260" text-anchor="middle" font-size="10" class="label-yellow">alt 硬件邮箱状态</text>
+
+  <!-- Step 5a: CanDrv -> HW -->
+  <text x="880" y="266" text-anchor="middle" font-size="10.5" class="body">5a. 空位: 写邮箱(ID+DLC+Data)</text>
+  <line x1="785" y1="272" x2="970" y2="272" stroke="#5B9A4D" stroke-width="1.7" marker-end="url(#arr-green)"/>
+
+  <!-- Step 5b: CanDrv --> CanIf (E_OK) -->
+  <text x="690" y="290" text-anchor="middle" font-size="11" class="label-green">5b. E_OK / CAN_OK (仅已受理)</text>
+  <line x1="785" y1="296" x2="600" y2="296" stroke="#5B9A4D" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#arr-green)"/>
+
+  <!-- Step 6: CanDrv --> CanIf (CAN_BUSY) -->
+  <text x="690" y="317" text-anchor="middle" font-size="11" class="label-red">6. 满员：CAN_BUSY (背压，上层队列重试)</text>
+  <line x1="785" y1="323" x2="600" y2="323" stroke="#D9534F" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#arr-red)"/>
+
+  <!-- 阶段 2: HW 仲裁上线 -->
+  <rect x="875" y="352" width="186" height="36" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+  <text x="968" y="368" text-anchor="middle" font-size="11.5" class="label-green">7. 总线仲裁胜出</text>
+  <text x="968" y="383" text-anchor="middle" font-size="10.5" class="muted">帧逐位发送至 CAN 总线</text>
+
+  <!-- 阶段 3: 确认回调链 -->
+  <!-- Step 8: HW -> CanDrv -->
+  <text x="880" y="418" text-anchor="middle" font-size="11" class="body">8. TX 完成中断 (邮箱空出)</text>
+  <line x1="975" y1="424" x2="790" y2="424" stroke="#7A96BC" stroke-width="1.7" marker-end="url(#arr-blue)"/>
+
+  <!-- Step 9: CanDrv -> CanIf -->
+  <text x="690" y="450" text-anchor="middle" font-size="11" class="mono">9. CanIf_TxConfirmation(PduId)</text>
+  <line x1="785" y1="456" x2="600" y2="456" stroke="#7A96BC" stroke-width="1.7" marker-end="url(#arr-blue)"/>
+
+  <!-- Step 10: CanIf -> PduR -->
+  <text x="500" y="482" text-anchor="middle" font-size="11" class="mono">10. PduR_CanIfTxConfirmation</text>
+  <line x1="595" y1="488" x2="410" y2="488" stroke="#7A96BC" stroke-width="1.7" marker-end="url(#arr-blue)"/>
+
+  <!-- Step 11: PduR -> Com -->
+  <text x="310" y="514" text-anchor="middle" font-size="10.5" class="mono">11. Com_TxConfirmation (信号通知)</text>
+  <line x1="405" y1="520" x2="220" y2="520" stroke="#7A96BC" stroke-width="1.7" marker-end="url(#arr-blue)"/>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="558" width="1052" height="48" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="550" y="578" text-anchor="middle" font-size="12.5" class="label-blue">接收对称路径：HW RX 中断 → CanDrv → CanIf_RxIndication → PduR → Com_RxIndication</text>
+  <text x="550" y="597" text-anchor="middle" font-size="11" class="muted">注意：TxConfirmation 运行在中断或主函数轮询上下文，回调内仅置完成标志，严禁直接执行阻塞重发逻辑</text>
+</svg>

@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="620" viewBox="0 0 1100 620">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 11px; fill: #1F3A5F; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1100" height="620" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="550" y="34" text-anchor="middle" font-size="18" class="title">栈（Stack）与堆（Heap）内存模型、碎片风险及 ECU 替代方案</text>
+  <text x="550" y="54" text-anchor="middle" font-size="12" class="subtitle">向下生长编译期定长栈帧（MSP/PSP 双栈隔离） vs 动态堆外部碎片 · 静态分配与定长内存池</text>
+
+  <!-- 3. 左栏：栈帧与向下生长模型 -->
+  <rect x="24" y="70" width="342" height="472" rx="12" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.4" filter="url(#card-shadow)"/>
+  <rect x="25" y="71" width="340" height="28" rx="8" fill="#EDF3FA"/>
+  <text x="195" y="90" text-anchor="middle" font-size="12" class="label-blue">1. 栈（Stack）：编译器管理 · 向下生长</text>
+
+  <text x="195" y="114" text-anchor="middle" font-size="10.5" class="muted">高地址 (High Addr)  |  SP 压栈向低地址递减</text>
+
+  <rect x="40" y="122" width="310" height="38" rx="6" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.2"/>
+  <text x="195" y="145" text-anchor="middle" font-size="11" class="body">Caller 栈帧（超额实参 / 调用方上下文）</text>
+
+  <rect x="40" y="168" width="310" height="148" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+  <text x="195" y="188" text-anchor="middle" font-size="11.5" class="label-blue">当前 Callee 栈帧（编译期定长）</text>
+
+  <rect x="54" y="198" width="282" height="24" rx="5" fill="#FFFFFF" stroke="#9DB4D1" stroke-width="1"/>
+  <text x="195" y="214" text-anchor="middle" font-size="11" class="body">返回地址 LR/A11（由 callee prologue 保存）</text>
+
+  <rect x="54" y="226" width="282" height="24" rx="5" fill="#FFFFFF" stroke="#9DB4D1" stroke-width="1"/>
+  <text x="195" y="242" text-anchor="middle" font-size="11" class="body">寄存器保存区（如 Cortex-M r4~r11）</text>
+
+  <rect x="54" y="254" width="282" height="24" rx="5" fill="#FFFFFF" stroke="#9DB4D1" stroke-width="1"/>
+  <text x="195" y="270" text-anchor="middle" font-size="11" class="body">局部变量区（auto 变量 / 局部数组）</text>
+
+  <rect x="54" y="282" width="282" height="24" rx="5" fill="#FFFFFF" stroke="#9DB4D1" stroke-width="1"/>
+  <text x="195" y="298" text-anchor="middle" font-size="11" class="body">编译器临时区与对齐填充（epilogue 整帧回收）</text>
+
+  <rect x="40" y="324" width="310" height="40" rx="6" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.3" stroke-dasharray="5,3"/>
+  <text x="195" y="341" text-anchor="middle" font-size="11.5" class="label-yellow">栈界限 Guard + 0xA5 水位监控区</text>
+  <text x="195" y="357" text-anchor="middle" font-size="10.5" class="body">Stack_HighWaterMark() 从低端扫描未改写字节</text>
+
+  <rect x="40" y="372" width="310" height="44" rx="6" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.3"/>
+  <text x="195" y="390" text-anchor="middle" font-size="11.5" class="label-red">溢出处踩踏 .bss / 邻核数据</text>
+  <text x="195" y="408" text-anchor="middle" font-size="10.5" class="body">导致变量莫名被改、偶发 HardFault / Trap</text>
+
+  <rect x="40" y="424" width="310" height="34" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="195" y="445" text-anchor="middle" font-size="11" class="label-green">低地址 (Low Addr)  |  Heap 堆向高地址生长</text>
+
+  <rect x="40" y="466" width="310" height="62" rx="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.3"/>
+  <text x="195" y="486" text-anchor="middle" font-size="11.5" class="label-purple">Cortex-M 双栈：ISR 强制 MSP · 任务用 PSP</text>
+  <text x="195" y="505" text-anchor="middle" font-size="10.5" class="body">TriCore 借硬件 CSA 存部分寄存器，局部变量仍走栈</text>
+  <text x="195" y="520" text-anchor="middle" font-size="10.5" class="body">栈估算 = 最深调用链 + 最坏 ISR 嵌套 + 10%~20% 裕量</text>
+
+  <!-- 4. 中栏：堆碎片化机理与特性对比 -->
+  <rect x="382" y="70" width="342" height="472" rx="12" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.4" filter="url(#card-shadow)"/>
+  <rect x="383" y="71" width="340" height="28" rx="8" fill="#FDF0E3"/>
+  <text x="553" y="90" text-anchor="middle" font-size="12" class="label-orange">2. 堆（Heap）碎片化机理与工程对比</text>
+
+  <rect x="398" y="108" width="310" height="156" rx="8" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.2"/>
+  <text x="553" y="126" text-anchor="middle" font-size="11.5" class="label-orange">外部碎片演示（10~15 年车规长周期累积）</text>
+
+  <!-- 碎片条 1 -->
+  <rect x="408" y="136" width="56" height="26" rx="3" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="436" y="153" text-anchor="middle" font-size="10.5" class="mono">A:32B</text>
+  <rect x="464" y="136" width="80" height="26" rx="3" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.2"/>
+  <text x="504" y="153" text-anchor="middle" font-size="10.5" class="mono">B:64B</text>
+  <rect x="544" y="136" width="44" height="26" rx="3" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="566" y="153" text-anchor="middle" font-size="10.5" class="mono">C:16</text>
+  <rect x="588" y="136" width="110" height="26" rx="3" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.2"/>
+  <text x="643" y="153" text-anchor="middle" font-size="10.5" class="mono">D:128B</text>
+
+  <!-- 碎片条 2：free(B), free(D) -->
+  <rect x="408" y="174" width="56" height="26" rx="3" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="436" y="191" text-anchor="middle" font-size="10.5" class="mono">A:32B</text>
+  <rect x="464" y="174" width="80" height="26" rx="3" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.2" stroke-dasharray="4,2"/>
+  <text x="504" y="191" text-anchor="middle" font-size="10.5" class="muted">孔 64B</text>
+  <rect x="544" y="174" width="44" height="26" rx="3" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="566" y="191" text-anchor="middle" font-size="10.5" class="mono">C:16</text>
+  <rect x="588" y="174" width="110" height="26" rx="3" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.2" stroke-dasharray="4,2"/>
+  <text x="643" y="191" text-anchor="middle" font-size="10.5" class="muted">孔 128B</text>
+
+  <!-- 失败提示 -->
+  <rect x="408" y="210" width="290" height="44" rx="6" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.2"/>
+  <text x="553" y="228" text-anchor="middle" font-size="10.5" class="label-red">申请 malloc(160B)：总空闲 192B &gt;= 160B</text>
+  <text x="553" y="245" text-anchor="middle" font-size="10" class="body">无连续 160B 空闲块 -&gt; 返回 NULL 失败</text>
+
+  <!-- 5 行对比卡 -->
+  <rect x="398" y="274" width="310" height="46" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="410" y="293" font-size="11" class="label-blue">分配耗时：</text>
+  <text x="476" y="293" font-size="11" class="body">Stack 移动 SP (O(1) 确定)</text>
+  <text x="476" y="311" font-size="10.5" class="muted">Heap 需遍历空闲链表+合并，最坏不可控</text>
+
+  <rect x="398" y="326" width="310" height="46" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="410" y="345" font-size="11" class="label-green">碎片风险：</text>
+  <text x="476" y="345" font-size="11" class="body">Stack 随函数 LIFO 回收（零碎片）</text>
+  <text x="476" y="363" font-size="10.5" class="muted">Heap 长期运行只增不减，无法靠重启清除</text>
+
+  <rect x="398" y="378" width="310" height="46" rx="6" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.2"/>
+  <text x="410" y="397" font-size="11" class="label-blue">生命周期：</text>
+  <text x="476" y="397" font-size="11" class="body">Stack 自动随作用域释放</text>
+  <text x="476" y="415" font-size="10.5" class="muted">Heap 需手动 free，易泄漏/重复释放/野指针</text>
+
+  <rect x="398" y="430" width="310" height="46" rx="6" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
+  <text x="410" y="449" font-size="11" class="label-yellow">大小上限：</text>
+  <text x="476" y="449" font-size="11" class="body">Stack 编译期列于 map 文件</text>
+  <text x="476" y="467" font-size="10.5" class="muted">禁用 VLA / alloca，严格防大局部数组</text>
+
+  <rect x="398" y="482" width="310" height="46" rx="6" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.2"/>
+  <text x="410" y="501" font-size="11" class="label-red">安全规范：</text>
+  <text x="476" y="501" font-size="11" class="body">MISRA R17.2 限制递归</text>
+  <text x="476" y="519" font-size="10.5" class="muted">ISO 26262 ASIL-D 要求静态内存分配</text>
+
+  <!-- 5. 右栏：车规 ECU 对策与替代方案 -->
+  <rect x="740" y="70" width="336" height="472" rx="12" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.4" filter="url(#card-shadow)"/>
+  <rect x="741" y="71" width="334" height="28" rx="8" fill="#EAF4E4"/>
+  <text x="908" y="90" text-anchor="middle" font-size="12" class="label-green">3. 车规 ECU 栈防线与堆替代方案</text>
+
+  <rect x="754" y="108" width="308" height="120" rx="8" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.3"/>
+  <text x="768" y="129" font-size="11.5" class="label-red">栈溢出三大元凶 &amp; 双保险防线</text>
+  <text x="768" y="151" font-size="11" class="body">1. 大局部数组（如 CAN 函数内 uint8 buf[4096]）</text>
+  <text x="768" y="171" font-size="11" class="body">2. 深递归调用（深度不可预测，ECU 禁用）</text>
+  <text x="768" y="191" font-size="11" class="body">3. ISR 嵌套（TC377 255 级 / M4 16 级抢占）</text>
+  <text x="768" y="214" font-size="10.5" class="label-red">防线：静态调用深(aiT) + 运行时 0xA5 水位</text>
+
+  <rect x="754" y="240" width="308" height="126" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.3"/>
+  <text x="768" y="261" font-size="11.5" class="label-blue">替代方案 A：编译期静态分配 (.bss)</text>
+  <text x="768" y="284" font-size="11" class="mono">static uint8 CanRxBuffer[64u];</text>
+  <text x="768" y="306" font-size="11" class="body">NvM RAM Block / Com I-PDU / Dem 事件队列</text>
+  <text x="768" y="327" font-size="11" class="body">缓冲满时直接丢包或上报 Dem，绝不动态扩容</text>
+  <text x="768" y="349" font-size="11" class="label-blue">零碎片 · 耗时完全可预测 · ASIL-D 标配</text>
+
+  <rect x="754" y="378" width="308" height="150" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.3"/>
+  <text x="768" y="399" font-size="11.5" class="label-green">替代方案 B：定长内存池（Fixed-Size Pool）</text>
+
+  <!-- 4 个等大槽位 -->
+  <rect x="766" y="412" width="66" height="32" rx="4" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="799" y="432" text-anchor="middle" font-size="10.5" class="mono">[0] 用中</text>
+  <rect x="838" y="412" width="66" height="32" rx="4" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.2" stroke-dasharray="4,2"/>
+  <text x="871" y="432" text-anchor="middle" font-size="10.5" class="label-green">[1] 空闲</text>
+  <rect x="910" y="412" width="66" height="32" rx="4" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="943" y="432" text-anchor="middle" font-size="10.5" class="mono">[2] 用中</text>
+  <rect x="982" y="412" width="66" height="32" rx="4" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.2" stroke-dasharray="4,2"/>
+  <text x="1015" y="432" text-anchor="middle" font-size="10.5" class="label-green">[3] 空闲</text>
+
+  <text x="768" y="467" font-size="11" class="mono">MsgPool_Alloc() / Free() -&gt; O(1) 等大复用</text>
+  <text x="768" y="489" font-size="11" class="body">所有块大小一致，free 后归还即可完整分配</text>
+  <text x="768" y="511" font-size="11" class="body">典型应用：CanTp 多会话缓冲 · 永无外部碎片</text>
+
+  <!-- 6. 底部工程总结栏 -->
+  <rect x="24" y="558" width="1052" height="48" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="550" y="578" text-anchor="middle" font-size="12" class="label-blue">工程红线：AUTOSAR 工程整体禁用 malloc/free（含 Init 阶段）；任务栈用"静态调用链 + 0xA5 最坏工况水位"双保险</text>
+  <text x="550" y="596" text-anchor="middle" font-size="10.5" class="muted">Cortex-M 任务用 PSP、ISR 强制 MSP，可有效隔离栈溢出；栈区水位检测必须覆盖刷写、诊断、NM 抖动并发工况</text>
+</svg>

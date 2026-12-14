@@ -1,1 +1,124 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="651px" preserveAspectRatio="none" style="width:603px;height:651px;background:#FFFFFF;" version="1.1" viewBox="0 0 603 651" width="603px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="252" x="168.25" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="216" x="186.25" y="42.0459">&#30005;&#28304;&#26641;&#65306;&#20174; KL30 &#21040;&#27599;&#26465;&#36712;</text><!--entity K--><g id="elem_K"><rect fill="#FCEAEA" height="70.3154" rx="7" ry="7" style="stroke:#D9534F;stroke-width:1.6;" width="117" x="113" y="77.7568"/><text fill="#A12F2B" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="61" x="131" y="109.5122">KL30 &#36710;&#30005;</text><text fill="#A12F2B" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="81" x="131" y="126.6699">(9~16V &#27874;&#21160;)</text></g><!--entity PROT--><g id="elem_PROT"><rect fill="#FFF2CC" height="70.3154" rx="7" ry="7" style="stroke:#BF9000;stroke-width:1.6;" width="120" x="111.5" y="204.0768"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="84" x="129.5" y="235.8322">&#21453;&#25509;/&#28010;&#28044;&#20445;&#25252;</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="77" x="129.5" y="252.9899">(&#20108;&#26497;&#31649;/TVS)</text></g><!--entity DCDC--><g id="elem_DCDC"><rect fill="#FDF0E3" height="70.3154" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="104" x="216.5" y="330.3868"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="68" x="234.5" y="362.1422">DCDC &#38477;&#21387;</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="55" x="234.5" y="379.2999">(5V &#20027;&#36712;)</text></g><!--entity LDO33--><g id="elem_LDO33"><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="135" x="94" y="456.7068"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="60" x="112" y="488.4622">LDO 3.3V</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="99" x="112" y="505.6199">(&#25968;&#23383; IO / MCU)</text></g><!--entity LDO5A--><g id="elem_LDO5A"><rect fill="#EAF4E4" height="70.3154" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="142" x="303.5" y="456.7068"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="92" x="321.5" y="488.4622">LDO 5V &#27169;&#25311;&#36712;</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="106" x="321.5" y="505.6199">(ADC &#22522;&#20934; / &#20256;&#24863;)</text></g><!--entity SBC--><g id="elem_SBC"><rect fill="#F0EBFA" height="70.3154" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="135" x="7" y="330.3868"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="25" x="25" y="362.1422">SBC</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="99" x="25" y="379.2999">(&#21487;&#26367;&#20195;&#20998;&#31435;&#26041;&#26696;)</text></g><g id="elem_GMN13"><path d="M395.5,350.9668 L395.5,380.1246 A7,7 0 0 0 402.5,387.1246 L588.5,387.1246 A7,7 0 0 0 595.5,380.1246 L595.5,353.9668 L585.5,343.9668 L402.5,343.9668 A7,7 0 0 0 395.5,350.9668 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><path d="M585.5,343.9668 L585.5,350.4668 A3.5,3.5 0 0 0 589,353.9668 L595.5,353.9668 L585.5,343.9668 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="163" x="409.5" y="370.7222">&#38598;&#25104;&#24418;&#24577;&#35265; 04-SBC&#19982;PMIC</text></g><g id="elem_GMN16"><path d="M274,590.0168 L274,636.3323 A7,7 0 0 0 281,643.3323 L468,643.3323 A7,7 0 0 0 475,636.3323 L475,593.0168 L465,583.0168 L378.5,583.0168 L374.5,527.3768 L370.5,583.0168 L281,583.0168 A7,7 0 0 0 274,590.0168 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><path d="M465,583.0168 L465,589.5168 A3.5,3.5 0 0 0 468.5,593.0168 L475,593.0168 L465,583.0168 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="91" x="288" y="609.7722">&#27169;&#25311;&#36712;&#21333;&#29420;&#31435;&#36712;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="164" x="288" y="626.9299">&#26159; ADC &#31934;&#24230;&#19982; EMC &#30340;&#21069;&#25552;</text></g><!--link K to PROT--><g id="link_K_PROT"><path d="M171.5,148.5468 C171.5,165.7868 171.5,180.5768 171.5,197.7868 " fill="none" id="K-to-PROT" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="171.5,203.7868,175.5,194.7868,171.5,198.7868,167.5,194.7868,171.5,203.7868" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link PROT to DCDC--><g id="link_PROT_DCDC"><path d="M198.52,274.8568 C211.97,292.1068 224.5001,308.1556 237.9301,325.3756 " fill="none" id="PROT-to-DCDC" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="241.62,330.1068,239.2393,320.5501,238.5451,326.1641,232.931,325.4699,241.62,330.1068" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link PROT to SBC--><g id="link_PROT_SBC"><path d="M144.48,274.8568 C131.03,292.1068 118.4999,308.1556 105.0699,325.3756 " fill="none" id="PROT-to-SBC" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="101.38,330.1068,110.069,325.4699,104.4549,326.1641,103.7607,320.5501,101.38,330.1068" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link DCDC to LDO33--><g id="link_DCDC_LDO33"><path d="M238.69,401.1768 C223.85,418.4168 209.8737,434.659 195.0637,451.869 " fill="none" id="DCDC-to-LDO33" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="191.15,456.4168,200.0524,452.2041,194.4114,452.6269,193.9886,446.9859,191.15,456.4168" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link DCDC to LDO5A--><g id="link_DCDC_LDO5A"><path d="M298.03,401.1768 C312.73,418.4168 326.5562,434.6419 341.2362,451.8519 " fill="none" id="DCDC-to-LDO5A" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="345.13,456.4168,342.3325,446.9736,341.8852,452.6128,336.246,452.1654,345.13,456.4168" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link SBC to GMN13--><g id="link_SBC_GMN13"><path d="M142.41,335.4468 C179.11,319.1868 217,302.3868 217,302.3868 C217,302.3868 320,302.3868 320,302.3868 C320,302.3868 383.92,325.3968 434.61,343.6368 " fill="none" id="SBC-GMN13" style="stroke:#5A6B84;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/></g><!--SRC=[RP1DInjX4CVl-occdknXiyes1IK4qeq7YI5IRKwz67qQGpUxONr2wQKq86aqvgLGtx4njhN1jqYBeecfNsQVsNZgL-ZiBcW3mbp-pFp-C_zvaZ7czVm2Wq10kIzkclgIaijdTPaliYoJtwO26L8Ipt2TWVFb0ZjrtF_yzsR7xbOXDgMEW2YTOxk6Uyr-hoL95fldSqQQXeUyRhztIDHhOtZim-Zp9E3l0x7QUZe4SqiGWr38OWlXyF-Gg5Mm-aF1YoEyNBDlzt3rEy5sPms_5fopfZARdF7fwPU9MJ9uptJTV3Ve4TMY6jnjLqIrJ6mm2VPLbuxpEQyP2faM3RD1RYgQ03MW9Wd2zNDnkWcJ2L0WhhtoKUghAh4fFVy8INkmrSHoWrQHGuJMY4P7V2gIXNspZykDUvTWX5pI5cF6eCtC2ur8KMlZxgtT_IPAHUUuZ1lNs2pvB0qGcSjRETszG8g1B8UzLqZUFrpb1dnGH4XUP5Tu0GPaC28P9cTWPTAB7CmttePnkDijOgakUWVuiT3_MO2HPp8rxAlgT7nIyucKoRcPTH4_qFX3Ub5PTyedTBht2TngW_iCvzSVqJaa3vY8azfP5YiLhDN_0G00]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="460" viewBox="0 0 1080 460">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+    <marker id="arr-yellow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#BF9000"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1080" height="460" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="540" y="32" text-anchor="middle" font-size="18" class="title">ECU 电源树：从 KL30 车电到每一条稳压轨</text>
+  <text x="540" y="52" text-anchor="middle" font-size="12" class="subtitle">高效 DCDC 降压主轨与低纹波 LDO 分工协作；独立模拟轨与 Power Good 上电时序直接决定采样精度与初始化稳定性</text>
+
+  <!-- 3. 主视觉区 -->
+  <rect x="24" y="68" width="1032" height="306" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 第1列：KL30 车电 -->
+  <rect x="40" y="160" width="136" height="96" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="108" y="192" text-anchor="middle" font-size="12.5" class="label-red">KL30 车电</text>
+  <text x="108" y="213" text-anchor="middle" font-size="11.5" class="body">9～16V 宽幅波动</text>
+  <text x="108" y="232" text-anchor="middle" font-size="10.5" class="muted">含冷启动 / 抛负载脉冲</text>
+
+  <!-- 第2列：反接 / 浪涌保护 -->
+  <rect x="220" y="160" width="160" height="96" rx="10" fill="#FFFFFF" stroke="#BF9000" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="220" y="160" width="160" height="28" rx="10" fill="#FFF2CC"/>
+  <rect x="220" y="178" width="160" height="10" fill="#FFF2CC"/>
+  <text x="300" y="179" text-anchor="middle" font-size="12.5" class="label-yellow">反接 / 浪涌保护</text>
+  <text x="300" y="208" text-anchor="middle" font-size="11.5" class="body">防反二极管 / 理想管</text>
+  <text x="300" y="228" text-anchor="middle" font-size="11" class="muted">TVS 钳位 + LC 滤波</text>
+
+  <!-- 第3列上：DCDC 降压 -->
+  <rect x="448" y="92" width="186" height="106" rx="10" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="448" y="92" width="186" height="28" rx="10" fill="#FDF0E3"/>
+  <rect x="448" y="110" width="186" height="10" fill="#FDF0E3"/>
+  <text x="541" y="111" text-anchor="middle" font-size="12.5" class="label-orange">DCDC 开关降压</text>
+  <text x="541" y="139" text-anchor="middle" font-size="11.5" class="body">高效输出 5V 主轨</text>
+  <text x="541" y="159" text-anchor="middle" font-size="11" class="muted">大电流主干 · 效率高发热低</text>
+  <text x="541" y="178" text-anchor="middle" font-size="10.5" class="muted">含开关纹波，需去耦与 EMC</text>
+
+  <!-- 第4列上：LDO 3.3V 数字轨 -->
+  <rect x="720" y="82" width="318" height="72" rx="10" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="720" y="82" width="318" height="26" rx="10" fill="#EDF3FA"/>
+  <rect x="720" y="98" width="318" height="10" fill="#EDF3FA"/>
+  <text x="734" y="100" font-size="12" class="label-blue">LDO 3.3V 数字轨（供 MCU / 数字 IO）</text>
+  <text x="734" y="127" font-size="11" class="body">低压差线性稳压 · 供核电/IO/数字外设</text>
+  <text x="734" y="144" font-size="10.5" class="muted">软件关注：压差裕量、热耗散与使能引脚（EcuM 下电）</text>
+
+  <!-- 第4列中：LDO 5V 独立模拟轨 -->
+  <rect x="720" y="168" width="318" height="74" rx="10" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="720" y="168" width="318" height="26" rx="10" fill="#EAF4E4"/>
+  <rect x="720" y="184" width="318" height="10" fill="#EAF4E4"/>
+  <text x="734" y="186" font-size="12" class="label-green">LDO 5V 独立模拟轨（供 ADC 基准 / 传感器）</text>
+  <text x="734" y="213" font-size="11" class="body">与数字轨隔离 · 高 PSRR 抑制上游开关纹波</text>
+  <text x="734" y="230" font-size="10.5" class="muted">关键红线：模拟轨单独立轨是 ADC 精度与 EMC 的前提</text>
+
+  <!-- 第3列下：SBC 集成替代方案 -->
+  <rect x="448" y="268" width="234" height="90" rx="10" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.5" stroke-dasharray="5 3" filter="url(#card-shadow)"/>
+  <rect x="448" y="268" width="234" height="26" rx="10" fill="#F0EBFA"/>
+  <rect x="448" y="284" width="234" height="10" fill="#F0EBFA"/>
+  <text x="565" y="286" text-anchor="middle" font-size="12" class="label-purple">替代方案：SBC / PMIC 集成电源</text>
+  <text x="565" y="313" text-anchor="middle" font-size="11" class="body">单芯片整合多路 DCDC/LDO</text>
+  <text x="565" y="331" text-anchor="middle" font-size="11" class="body">+ 复位 + 看门狗 + 唤醒</text>
+  <text x="565" y="348" text-anchor="middle" font-size="10.5" class="muted">详参 04-SBC与PMIC</text>
+
+  <!-- 第4列下：Power Good 时序边界 -->
+  <rect x="720" y="268" width="318" height="90" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4" filter="url(#card-shadow)"/>
+  <text x="734" y="292" font-size="12" class="label-blue">上电时序与 Power Good (PG) 软硬件边界</text>
+  <text x="734" y="313" font-size="11" class="body">1. 多轨上电有先后顺序（如 3.3V → 1.25V → 5V）</text>
+  <text x="734" y="331" font-size="11" class="body">2. 轨未稳时读取 ADC / 外设易得错值或触发 Brown-out</text>
+  <text x="734" y="349" font-size="10.5" class="muted">3. 启动序列必须等待 PG 信号或 SBC 复位释放</text>
+
+  <!-- 正交连线（零交叉） -->
+  <!-- KL30 -> 保护 -->
+  <path d="M 178 208 L 218 208" fill="none" stroke="#D9534F" stroke-width="1.8" marker-end="url(#arr-red)"/>
+
+  <!-- 保护 分流到 DCDC 与 SBC -->
+  <path d="M 382 208 L 414 208 L 414 145 L 446 145" fill="none" stroke="#BF9000" stroke-width="1.8" marker-end="url(#arr-yellow)"/>
+  <path d="M 414 208 L 414 313 L 446 313" fill="none" stroke="#7B5FB5" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-purple)"/>
+  <circle cx="414" cy="208" r="3.5" fill="#BF9000"/>
+
+  <!-- DCDC 分流到 LDO33 与 LDO5A -->
+  <path d="M 636 145 L 676 145 L 676 118 L 718 118" fill="none" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <path d="M 676 145 L 676 205 L 718 205" fill="none" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <circle cx="676" cy="145" r="3.5" fill="#E07B39"/>
+
+  <!-- SBC -> PG 时序 -->
+  <path d="M 684 313 L 718 313" fill="none" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="388" width="1032" height="54" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="410" text-anchor="middle" font-size="12.5" class="label-blue">电源树评审清单：① 逐轨核对电流预算与睡前使能脚（EcuM） ② 禁止数字轨直接喂给 ADC 基准或传感器 ③ 等 PG 稳态再初始化外设</text>
+  <text x="540" y="429" text-anchor="middle" font-size="11" class="muted">若采样值出现周期性低位跳动，优先排查是否误将 DCDC 数字轨耦合进模拟供电或参考电压 VREF</text>
+</svg>

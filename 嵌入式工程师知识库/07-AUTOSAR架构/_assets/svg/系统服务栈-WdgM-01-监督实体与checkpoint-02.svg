@@ -1,1 +1,111 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="798px" preserveAspectRatio="none" style="width:730px;height:798px;background:#FFFFFF;" version="1.1" viewBox="0 0 730 798" width="730px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="429" x="143.25" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="393" x="161.25" y="42.0459">Logical &#30417;&#30563;&#65306;&#21512;&#27861; checkpoint &#36716;&#31227;&#22270;&#65288;&#31034;&#20363;&#65289;</text><ellipse cx="177" cy="86.7568" fill="#1F3A5F" rx="10" ry="10" style="stroke:#1F3A5F;stroke-width:1.0;"/><g id="CP_BOOT"><rect fill="#EDF3FA" height="75.7568" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="121" x="116.5" y="153.7568"/><line style="stroke:#7A96BC;stroke-width:1.6;" x1="116.5" x2="237.5" y1="203.5137" y2="203.5137"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="85" x="134.5" y="185.8027">CP_BOOT</text></g><g id="CP_INIT"><rect fill="#EDF3FA" height="75.7568" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="106" x="124" y="286.5068"/><line style="stroke:#7A96BC;stroke-width:1.6;" x1="124" x2="230" y1="336.2637" y2="336.2637"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="70" x="142" y="318.5527">CP_INIT</text></g><g id="CP_RUN_NORMAL"><rect fill="#EAF4E4" height="75.7568" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="204" x="75" y="419.2668"/><line style="stroke:#5B9A4D;stroke-width:1.6;" x1="75" x2="279" y1="469.0237" y2="469.0237"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="168" x="93" y="451.3127">CP_RUN_NORMAL</text></g><g id="CP_RUN_DIAG"><rect fill="#FFF2CC" height="75.7568" rx="7" ry="7" style="stroke:#BF9000;stroke-width:1.6;" width="166" x="7" y="584.0268"/><line style="stroke:#BF9000;stroke-width:1.6;" x1="7" x2="173" y1="633.7837" y2="633.7837"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="130" x="25" y="616.0727">CP_RUN_DIAG</text></g><g id="CP_SHUTDOWN"><rect fill="#F0EBFA" height="75.7568" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="182" x="97" y="716.7768"/><line style="stroke:#7B5FB5;stroke-width:1.6;" x1="97" x2="279" y1="766.5337" y2="766.5337"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="146" x="115" y="748.8227">CP_SHUTDOWN</text></g><g id="elem_GMN15"><path d="M353.5,433.9868 L353.5,480.3023 A7,7 0 0 0 360.5,487.3023 L715.5,487.3023 A7,7 0 0 0 722.5,480.3023 L722.5,436.9868 L712.5,426.9868 L360.5,426.9868 A7,7 0 0 0 353.5,433.9868 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><path d="M712.5,426.9868 L712.5,433.4868 A3.5,3.5 0 0 0 716,436.9868 L722.5,436.9868 L712.5,426.9868 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="319" x="367.5" y="453.7422">&#38750;&#27861;&#65306;CP_BOOT &#8594; CP_RUN_NORMAL&#65288;&#36339;&#36807; INIT&#65289;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="332" x="367.5" y="470.8999">&#38750;&#27861;&#65306;CP_SHUTDOWN &#8594; CP_RUN_NORMAL&#65288;&#22238;&#36339;&#65289;</text></g><!--link *start* to CP_BOOT--><g id="link_*start*_CP_BOOT"><path d="M177,97.2468 C177,109.9768 177,127.3268 177,147.4868 " fill="none" id="*start*-to-CP_BOOT" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="177,153.4868,181,144.4868,177,148.4868,173,144.4868,177,153.4868" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link CP_BOOT to CP_INIT--><g id="link_CP_BOOT_CP_INIT"><path d="M177,229.7468 C177,247.4168 177,262.4968 177,280.1768 " fill="none" id="CP_BOOT-to-CP_INIT" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="177,286.1768,181,277.1768,177,281.1768,173,277.1768,177,286.1768" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link CP_INIT to CP_RUN_NORMAL--><g id="link_CP_INIT_CP_RUN_NORMAL"><path d="M177,362.5068 C177,380.1768 177,395.2568 177,412.9368 " fill="none" id="CP_INIT-to-CP_RUN_NORMAL" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="177,418.9368,181,409.9368,177,413.9368,173,409.9368,177,418.9368" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link CP_RUN_NORMAL to CP_RUN_DIAG--><g id="link_CP_RUN_NORMAL_CP_RUN_DIAG"><path d="M85.43,495.5068 C50.09,509.9268 18,523.0268 18,523.0268 C18,523.0268 18,556.0268 18,556.0268 C18,556.0268 28.073,565.1 44.073,579.52 " fill="none" id="CP_RUN_NORMAL-to-CP_RUN_DIAG" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="48.53,583.5368,44.5224,574.5402,44.8158,580.1894,39.1666,580.4829,48.53,583.5368" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="48" x="27" y="544.7241">&#35786;&#26029;&#35831;&#27714;</text></g><!--link CP_RUN_DIAG to CP_RUN_NORMAL--><g id="link_CP_RUN_DIAG_CP_RUN_NORMAL"><path d="M109.87,583.7368 C123.99,557.3068 140.0606,527.2378 154.2106,500.7778 " fill="none" id="CP_RUN_DIAG-to-CP_RUN_NORMAL" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="157.04,495.4868,149.2685,501.537,154.6821,499.896,156.3231,505.3096,157.04,495.4868" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="48" x="150.29" y="544.7241">&#35786;&#26029;&#36864;&#20986;</text></g><!--link CP_RUN_NORMAL to CP_SHUTDOWN--><g id="link_CP_RUN_NORMAL_CP_SHUTDOWN"><path d="M204.64,495.5068 C215.31,509.9268 225,523.0268 225,523.0268 C225,523.0268 225,556.0268 225,556.0268 C225,556.0268 211,659.7768 211,659.7768 C211,659.7768 204.9969,684.279 198.5869,710.459 " fill="none" id="CP_RUN_NORMAL-to-CP_SHUTDOWN" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="197.16,716.2868,203.1856,708.4963,198.3491,711.4303,195.4151,706.5938,197.16,716.2868" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link CP_RUN_DIAG to CP_SHUTDOWN--><g id="link_CP_RUN_DIAG_CP_SHUTDOWN"><path d="M117.82,660.0168 C131.06,677.6868 143.2617,693.9655 156.5117,711.6455 " fill="none" id="CP_RUN_DIAG-to-CP_SHUTDOWN" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="160.11,716.4468,157.9135,706.846,157.1114,712.4457,151.5117,711.6437,160.11,716.4468" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link CP_RUN_NORMAL to GMN15--><g id="link_CP_RUN_NORMAL_GMN15"><path d="M279.32,457.1468 C290.16,457.1468 297.33,457.1468 297.33,457.1468 C297.33,457.1468 324.66,457.1468 353.27,457.1468 " fill="none" id="CP_RUN_NORMAL-GMN15" style="stroke:#5A6B84;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/></g><!--SRC=[KypCIyufJKbLqDFJXwEI_FoSOls2qjmStPACrDnKtUmalKmWZwiaioGdLS4dFpqpEJ57uVdiYS_dBdw_PzRJ2HtFDazLICv8JSukoC_CAr5uiNVDy-MxdyxUztvFn_Cbkvxiwtw_fvChMYjMGLVNJi4v8Dx9tp-4gxWaiIGLnbEmiKdAAKsriqC8U_fvOXCE2lMBz_CFydNq0Kgc5wMcvg7BkdWwkWFbAbDpSlBBaIM3FK93NFp3_O2I1QL51JaWSxbW3e0w3MGh5ynsg1Z2IYvK1o39WosrKdYnlklPjBKlrcz_jh692raAmoYuufSD3K_RTs4t6UPYR4R1vVBoWTuhoapFA578JqDphuB2oxdpWD43Z2UOHn-rJK9L18ob5zitlzZVhW3oD2YgK7N1WmsRpgUpvm4rWpIbvgKeW9m20000]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="460" viewBox="0 0 1080 460">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-yellow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#BF9000"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1080" height="460" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="540" y="34" text-anchor="middle" font-size="18" class="title">Logical 逻辑监督：合法 checkpoint 转移图（示例）</text>
+  <text x="540" y="54" text-anchor="middle" font-size="12" class="subtitle">WdgM 校验 CP 到达顺序是否落在预定义有向图内：越界、跳步或非法回跳均触发违规</text>
+
+  <!-- 3. 主视觉区 -->
+  <rect x="24" y="68" width="1032" height="314" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 4. 起始圆点 -->
+  <circle cx="56" cy="146" r="8" fill="#1F3A5F"/>
+
+  <!-- 5. 状态节点卡 -->
+  <g filter="url(#card-shadow)">
+    <rect x="102" y="114" width="136" height="64" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+    <text x="170" y="142" text-anchor="middle" font-size="12.5" class="label-blue">CP_BOOT</text>
+    <text x="170" y="162" text-anchor="middle" font-size="11" class="muted">启动引导打卡点</text>
+
+    <rect x="302" y="114" width="136" height="64" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+    <text x="370" y="142" text-anchor="middle" font-size="12.5" class="label-blue">CP_INIT</text>
+    <text x="370" y="162" text-anchor="middle" font-size="11" class="muted">初始化完成打卡点</text>
+
+    <rect x="502" y="114" width="164" height="64" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+    <text x="584" y="142" text-anchor="middle" font-size="12.5" class="label-green">CP_RUN_NORMAL</text>
+    <text x="584" y="162" text-anchor="middle" font-size="11" class="muted">常规运行模式</text>
+
+    <rect x="502" y="276" width="164" height="64" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+    <text x="584" y="304" text-anchor="middle" font-size="12.5" class="label-yellow">CP_RUN_DIAG</text>
+    <text x="584" y="324" text-anchor="middle" font-size="11" class="muted">诊断会话分支</text>
+
+    <rect x="852" y="196" width="168" height="64" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+    <text x="936" y="224" text-anchor="middle" font-size="12.5" class="label-purple">CP_SHUTDOWN</text>
+    <text x="936" y="244" text-anchor="middle" font-size="11" class="muted">合法下电收尾点</text>
+
+    <!-- 非法路径红牌提示卡（左下平衡构图） -->
+    <rect x="52" y="248" width="386" height="92" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.4" stroke-dasharray="5,3"/>
+    <text x="245" y="274" text-anchor="middle" font-size="12" class="label-red">非法转移示例（直接判 Logical 违规 → EXPIRED）</text>
+    <text x="245" y="297" text-anchor="middle" font-size="11" class="body">✕ CP_BOOT → CP_RUN_NORMAL（跳过 CP_INIT 初始化）</text>
+    <text x="245" y="319" text-anchor="middle" font-size="11" class="body">✕ CP_SHUTDOWN → CP_RUN_NORMAL（下电后非法回跳）</text>
+  </g>
+
+  <!-- 6. 平面零交叉转移边 -->
+  <!-- [*] -> CP_BOOT -->
+  <line x1="64" y1="146" x2="96" y2="146" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+
+  <!-- CP_BOOT -> CP_INIT -->
+  <line x1="238" y1="146" x2="296" y2="146" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <rect x="248" y="122" width="44" height="18" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="270" y="135" text-anchor="middle" font-size="10.5" class="muted">顺序</text>
+
+  <!-- CP_INIT -> CP_RUN_NORMAL -->
+  <line x1="438" y1="146" x2="496" y2="146" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <rect x="448" y="122" width="44" height="18" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="470" y="135" text-anchor="middle" font-size="10.5" class="muted">就绪</text>
+
+  <!-- CP_RUN_NORMAL -> CP_RUN_DIAG -->
+  <line x1="546" y1="178" x2="546" y2="270" stroke="#BF9000" stroke-width="1.7" marker-end="url(#arr-yellow)"/>
+  <rect x="478" y="216" width="62" height="20" rx="6" fill="#FFF2CC" stroke="#BF9000" stroke-width="0.9"/>
+  <text x="509" y="230" text-anchor="middle" font-size="10.5" class="label-yellow">诊断请求</text>
+
+  <!-- CP_RUN_DIAG -> CP_RUN_NORMAL -->
+  <line x1="622" y1="276" x2="622" y2="184" stroke="#5B9A4D" stroke-width="1.7" marker-end="url(#arr-green)"/>
+  <rect x="628" y="216" width="62" height="20" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="0.9"/>
+  <text x="659" y="230" text-anchor="middle" font-size="10.5" class="label-green">诊断退出</text>
+
+  <!-- CP_RUN_NORMAL -> CP_SHUTDOWN -->
+  <path d="M 666 146 H 936 V 190" fill="none" stroke="#7B5FB5" stroke-width="1.7" marker-end="url(#arr-purple)"/>
+  <rect x="738" y="135" width="96" height="22" rx="6" fill="#FFFFFF" stroke="#A994D1" stroke-width="0.9"/>
+  <text x="786" y="150" text-anchor="middle" font-size="10.5" class="body">正常下电路径</text>
+
+  <!-- CP_RUN_DIAG -> CP_SHUTDOWN -->
+  <path d="M 666 308 H 936 V 266" fill="none" stroke="#7B5FB5" stroke-width="1.7" marker-end="url(#arr-purple)"/>
+  <rect x="738" y="297" width="96" height="22" rx="6" fill="#FFFFFF" stroke="#A994D1" stroke-width="0.9"/>
+  <text x="786" y="312" text-anchor="middle" font-size="10.5" class="body">诊断态下电路径</text>
+
+  <!-- 7. 底部工程总结栏 -->
+  <rect x="24" y="396" width="1032" height="46" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="416" text-anchor="middle" font-size="12" class="label-blue">工程提示：代码新增业务分支（如紧急下电路径）时，必须同步补入 WdgMLogicalSupervision 合法转移表</text>
+  <text x="540" y="433" text-anchor="middle" font-size="11" class="muted">区别于 Alive 黄牌缓冲：Logical / Deadline 一旦违规通常直接推升 SE 进入不可逆 EXPIRED 状态</text>
+</svg>

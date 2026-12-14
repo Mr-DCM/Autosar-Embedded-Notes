@@ -1,1 +1,144 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="1039px" preserveAspectRatio="none" style="width:759px;height:1039px;background:#FFFFFF;" version="1.1" viewBox="0 0 759 1039" width="759px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="562" x="100.25" y="10"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="526" x="118.25" y="47.0459">OSEK &#20116;&#31181;&#26631;&#20934; Hook &#19982; AUTOSAR ProtectionHook &#35302;&#21457;&#20301;&#32622;</text><rect fill="#F7F9FC" height="216.8291" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="457" x="296.5" y="396.104"/><rect fill="#F7F9FC" height="112.1533" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="360.5" x="296.5" y="626.9331"/><rect fill="#F7F9FC" height="112.1533" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="423.5" x="296.5" y="753.0864"/><line style="stroke:#E07B39;stroke-width:1.2;stroke-dasharray:5.0,5.0;" x1="33" x2="33" y1="123.9146" y2="986.9155"/><line style="stroke:#5B9A4D;stroke-width:1.2;stroke-dasharray:5.0,5.0;" x1="152.5" x2="152.5" y1="123.9146" y2="986.9155"/><line style="stroke:#7A96BC;stroke-width:1.2;stroke-dasharray:5.0,5.0;" x1="330.5" x2="330.5" y1="123.9146" y2="986.9155"/><line style="stroke:#7B5FB5;stroke-width:1.2;stroke-dasharray:5.0,5.0;" x1="714.5" x2="714.5" y1="123.9146" y2="986.9155"/><rect fill="#FDF0E3" height="47.1577" rx="6" ry="6" style="stroke:#E07B39;stroke-width:1.6;" width="56" x="5" y="75.7568"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="26" x="20" y="104.5122">ECU</text><rect fill="#FDF0E3" height="47.1577" rx="6" ry="6" style="stroke:#E07B39;stroke-width:1.6;" width="56" x="5" y="985.9155"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="26" x="20" y="1014.6709">ECU</text><rect fill="#EAF4E4" height="47.1577" rx="6" ry="6" style="stroke:#5B9A4D;stroke-width:1.6;" width="65" x="120.5" y="75.7568"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="35" x="135.5" y="104.5122">EcuM</text><rect fill="#EAF4E4" height="47.1577" rx="6" ry="6" style="stroke:#5B9A4D;stroke-width:1.6;" width="65" x="120.5" y="985.9155"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="35" x="135.5" y="1014.6709">EcuM</text><rect fill="#EDF3FA" height="47.1577" rx="6" ry="6" style="stroke:#7A96BC;stroke-width:1.6;" width="49" x="306.5" y="75.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="19" x="321.5" y="104.5122">OS</text><rect fill="#EDF3FA" height="47.1577" rx="6" ry="6" style="stroke:#7A96BC;stroke-width:1.6;" width="49" x="306.5" y="985.9155"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="19" x="321.5" y="1014.6709">OS</text><rect fill="#F0EBFA" height="47.1577" rx="6" ry="6" style="stroke:#7B5FB5;stroke-width:1.6;" width="57" x="686.5" y="75.7568"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="27" x="701.5" y="104.5122">Task</text><rect fill="#F0EBFA" height="47.1577" rx="6" ry="6" style="stroke:#7B5FB5;stroke-width:1.6;" width="57" x="686.5" y="985.9155"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="27" x="701.5" y="1014.6709">Task</text><polygon fill="#5A6B84" points="141,167.7524,151,171.7524,141,175.7524,145,171.7524" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="33" x2="147" y1="171.7524" y2="171.7524"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="48" y="158.6118">1</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="53" x="75" y="158.6118">&#19978;&#30005;/&#22797;&#20301;</text><polygon fill="#5A6B84" points="319,213.5903,329,217.5903,319,221.5903,323,217.5903" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="153" x2="325" y1="217.5903" y2="217.5903"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="168" y="204.4497">2</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="111" x="195" y="204.4497">StartOS(AppMode)</text><line style="stroke:#5A6B84;stroke-width:1.6;" x1="331" x2="373" y1="263.4282" y2="263.4282"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="373" x2="373" y1="263.4282" y2="276.4282"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="332" x2="373" y1="276.4282" y2="276.4282"/><polygon fill="#5A6B84" points="342,272.4282,332,276.4282,342,280.4282,338,276.4282" style="stroke:#5A6B84;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="346" y="250.2876">3</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="72" x="373" y="250.2876">&#21021;&#22987;&#21270;&#35843;&#24230;&#22120;</text><line style="stroke:#5A6B84;stroke-width:1.6;" x1="331" x2="373" y1="322.2661" y2="322.2661"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="373" x2="373" y1="322.2661" y2="335.2661"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="332" x2="373" y1="335.2661" y2="335.2661"/><polygon fill="#5A6B84" points="342,331.2661,332,335.2661,342,339.2661,338,335.2661" style="stroke:#5A6B84;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="346" y="309.1255">4</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="292" x="373" y="309.1255">&#9733;StartupHook&#65288;&#35843;&#24230;&#21069;&#19968;&#27425;&#24615;&#65292;&#31105;&#35843; ActivateTask&#65289;</text><polygon fill="#5A6B84" points="703,377.104,713,381.104,703,385.104,707,381.104" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="331" x2="709" y1="381.104" y2="381.104"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="346" y="367.9634">5</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="272" x="373" y="367.9634">&#28608;&#27963; OsTaskAutostart &#38745;&#24577;&#33258;&#21551;&#21160;&#20219;&#21153;&#65292;&#35843;&#24230;&#24320;&#22987;</text><path d="M303.5,396.104 L388.5,396.104 L388.5,421.2617 L378.5,431.2617 L296.5,431.2617 L296.5,403.104 A7,7 0 0 1 303.5,396.104 " fill="#EDF3FA" style="stroke:#7A96BC;stroke-width:1.6;"/><rect fill="none" height="216.8291" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="457" x="296.5" y="396.104"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="31" x="319.5" y="418.8594">loop</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="148" x="411.5" y="419.8594">[RUN &#26399;&#38388;&#27599;&#27425;&#20219;&#21153;&#20999;&#25442;]</text><line style="stroke:#5A6B84;stroke-width:1.6;" x1="331" x2="373" y1="487.2573" y2="487.2573"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="373" x2="373" y1="487.2573" y2="500.2573"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="332" x2="373" y1="500.2573" y2="500.2573"/><polygon fill="#5A6B84" points="342,496.2573,332,500.2573,342,504.2573,338,500.2573" style="stroke:#5A6B84;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="346" y="474.1167">6</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="148" x="373" y="474.1167">&#9733;PreTaskHook&#65288;&#20999;&#20837;&#21069;&#65289;</text><polygon fill="#5A6B84" points="703,542.0952,713,546.0952,703,550.0952,707,546.0952" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="331" x2="709" y1="546.0952" y2="546.0952"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="346" y="532.9546">7</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="48" x="373" y="532.9546">&#20219;&#21153;&#36816;&#34892;</text><line style="stroke:#5A6B84;stroke-width:1.6;" x1="331" x2="373" y1="591.9331" y2="591.9331"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="373" x2="373" y1="591.9331" y2="604.9331"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="332" x2="373" y1="604.9331" y2="604.9331"/><polygon fill="#5A6B84" points="342,600.9331,332,604.9331,342,608.9331,338,604.9331" style="stroke:#5A6B84;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="346" y="578.7925">8</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="154" x="373" y="578.7925">&#9733;PostTaskHook&#65288;&#20999;&#20986;&#21518;&#65289;</text><path d="M303.5,626.9331 L374.5,626.9331 L374.5,652.0908 L364.5,662.0908 L296.5,662.0908 L296.5,633.9331 A7,7 0 0 1 303.5,626.9331 " fill="#EDF3FA" style="stroke:#7A96BC;stroke-width:1.6;"/><rect fill="none" height="112.1533" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="360.5" x="296.5" y="626.9331"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="17" x="319.5" y="649.6885">alt</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="142" x="397.5" y="650.6885">[&#20219;&#19968; OS API &#36820;&#22238;&#38169;&#35823;]</text><line style="stroke:#5A6B84;stroke-width:1.6;" x1="331" x2="373" y1="718.0864" y2="718.0864"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="373" x2="373" y1="718.0864" y2="731.0864"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="332" x2="373" y1="731.0864" y2="731.0864"/><polygon fill="#5A6B84" points="342,727.0864,332,731.0864,342,735.0864,338,731.0864" style="stroke:#5A6B84;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="7" x="346" y="704.9458">9</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="264" x="373" y="704.9458">&#9733;ErrorHook&#65288;&#21516;&#35843;&#29992;&#19978;&#19979;&#25991;&#65292;&#35268;&#33539;&#31105;&#36882;&#24402;&#37325;&#20837;&#65289;</text><path d="M303.5,753.0864 L374.5,753.0864 L374.5,778.2441 L364.5,788.2441 L296.5,788.2441 L296.5,760.0864 A7,7 0 0 1 303.5,753.0864 " fill="#EDF3FA" style="stroke:#7A96BC;stroke-width:1.6;"/><rect fill="none" height="112.1533" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="423.5" x="296.5" y="753.0864"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="17" x="319.5" y="775.8418">alt</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="249" x="397.5" y="776.8418">[SC2~SC4 &#26102;&#38388;/&#20869;&#23384;&#20445;&#25252;&#36829;&#20363;&#25110;&#30828;&#20214;&#24322;&#24120;]</text><line style="stroke:#5A6B84;stroke-width:1.6;" x1="331" x2="373" y1="844.2397" y2="844.2397"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="373" x2="373" y1="844.2397" y2="857.2397"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="332" x2="373" y1="857.2397" y2="857.2397"/><polygon fill="#5A6B84" points="342,853.2397,332,857.2397,342,861.2397,338,857.2397" style="stroke:#5A6B84;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="14" x="346" y="831.0991">10</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="320" x="380" y="831.0991">&#9733;ProtectionHook(FatalError)&#65288;&#36820;&#22238;&#38548;&#31163;/&#37325;&#21551;/&#20572;&#26426;&#35009;&#20915;&#65289;</text><polygon fill="#5A6B84" points="319,906.0776,329,910.0776,319,914.0776,323,910.0776" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="153" x2="325" y1="910.0776" y2="910.0776"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="14" x="168" y="896.937">11</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="74" x="202" y="896.937">ShutdownOS</text><line style="stroke:#5A6B84;stroke-width:1.6;" x1="331" x2="373" y1="955.9155" y2="955.9155"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="373" x2="373" y1="955.9155" y2="968.9155"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="332" x2="373" y1="968.9155" y2="968.9155"/><polygon fill="#5A6B84" points="342,964.9155,332,968.9155,342,972.9155,338,968.9155" style="stroke:#5A6B84;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="14" x="346" y="942.7749">12</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="207" x="380" y="942.7749">&#9733;ShutdownHook&#65288;&#35843;&#24230;&#24050;&#20572;&#65292;&#21892;&#21518;&#65289;</text><!--SRC=[RP9TRn9158RlzrUCT-r5IsAy8asJJOEfCHNIBV5w2vkMiEnibbczCs0_bbAsnORGeg2Y5OYfOhHM0bJ-YzcPNQxu2vxXmm0rsPkPzynxdlFkkHVJ8gePLT3oik_VHp1MapxTJAXBP5T9A4lnxUKOd0GI8wg2WbBWCNBQ1RTki_SMjGxHEiPnvBHEa1ZU2ahY9WePc2WH4iFQKFBgDNhwohcrtTklWcmIh9c9RSKGTDaWiKXCbpM20cjX92VH-bEqie8DMTjHLbTd2oBc1cWxXg9eSr9G0c5RDUUVRCd9E2YwQUWgrmHmNreTEVa1EEiMVlhefGraml0IHF3o8uc0Ir1Q47Lz0qULHG5k9nhDL6ZzcEQAthSzsgxHKcDQ_NDnC7niwdpoGJSphZgodLQANLLPgZxevjnQ6kwH214zaud2EGVTex7FaDgFM2_5hZiecEHd4K9BSb_KhvHOAkrPdsc-IRCDfzEXsIfOZljqKm0dg1ZhQ3Fy1B7ok_xvDMkUGkjHASrOpFuW83GB7JA656DeAA87dm2QKqrAnrmZ6w-NzwgvkpP0EUTZjMd-XFieMbIGLS8D80l-H0mzGbwlGD-yxHTANhDvnovW6DYOUENvZ6wX0V_DQHspeiMdhkzxkJs8ivywexTdVSi6xkbcqjhz5zBQ0yJERo087pqye5ykd5w5PI-zNiNvVSmoHRTwvNHkQFSbRRN-4ypqAYyyb8ci3h4M-SyTmRykkBMEZpVFDtqqNMRbjlSnJGz_J4XcbslN957yN0jAyuip5cOtvzTtS8HHQN5_5EHV]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="660" viewBox="0 0 1100 660">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-yellow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#BF9000"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1100" height="660" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="550" y="34" text-anchor="middle" font-size="18" class="title">OSEK 五种标准 Hook 与 AUTOSAR ProtectionHook 触发位置</text>
+  <text x="550" y="54" text-anchor="middle" font-size="12" class="subtitle">Hook 运行在受限 OS 上下文：仅作观测、取证与极短收尾，严禁越权调用调度破坏类 API</text>
+
+  <!-- 3. 主视觉区 -->
+  <rect x="24" y="68" width="1052" height="524" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 4. 生命线（虚线不计入边交叉） -->
+  <line x1="112" y1="122" x2="112" y2="578" stroke="#CBD5E1" stroke-width="1.6" stroke-dasharray="5,4"/>
+  <line x1="304" y1="122" x2="304" y2="578" stroke="#CBD5E1" stroke-width="1.6" stroke-dasharray="5,4"/>
+  <line x1="504" y1="122" x2="504" y2="578" stroke="#CBD5E1" stroke-width="1.6" stroke-dasharray="5,4"/>
+  <line x1="970" y1="122" x2="970" y2="578" stroke="#CBD5E1" stroke-width="1.6" stroke-dasharray="5,4"/>
+
+  <!-- 5. 参与者卡片 -->
+  <g filter="url(#card-shadow)">
+    <rect x="44" y="80" width="136" height="42" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+    <text x="112" y="106" text-anchor="middle" font-size="12.5" class="label-orange">ECU / 硬件</text>
+
+    <rect x="236" y="80" width="136" height="42" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+    <text x="304" y="106" text-anchor="middle" font-size="12.5" class="label-green">EcuM</text>
+
+    <rect x="424" y="80" width="160" height="42" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+    <text x="504" y="106" text-anchor="middle" font-size="12.5" class="label-blue">AUTOSAR OS</text>
+
+    <rect x="890" y="80" width="160" height="42" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+    <text x="970" y="106" text-anchor="middle" font-size="12.5" class="label-purple">Task（任务）</text>
+  </g>
+
+  <!-- 6. 分组框（fill="none" 防误判为实心叶卡） -->
+  <!-- loop RUN 期间 -->
+  <rect x="410" y="294" width="632" height="114" rx="10" fill="none" stroke="#7A96BC" stroke-width="1.3" stroke-dasharray="6,4"/>
+  <rect x="420" y="298" width="186" height="20" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1"/>
+  <text x="513" y="312" text-anchor="middle" font-size="11" class="label-blue">loop · RUN 期间每次任务切换</text>
+
+  <!-- alt ErrorHook -->
+  <rect x="410" y="416" width="632" height="50" rx="10" fill="none" stroke="#D9534F" stroke-width="1.2" stroke-dasharray="6,4"/>
+  <rect x="420" y="420" width="188" height="20" rx="6" fill="#FCEAEA" stroke="#D9534F" stroke-width="1"/>
+  <text x="514" y="434" text-anchor="middle" font-size="11" class="label-red">alt · 任一 OS API 返回非 E_OK</text>
+
+  <!-- alt ProtectionHook -->
+  <rect x="410" y="474" width="632" height="50" rx="10" fill="none" stroke="#D9534F" stroke-width="1.2" stroke-dasharray="6,4"/>
+  <rect x="420" y="478" width="234" height="20" rx="6" fill="#FCEAEA" stroke="#D9534F" stroke-width="1"/>
+  <text x="537" y="492" text-anchor="middle" font-size="11" class="label-red">alt · SC2～SC4 保护违例或硬件异常</text>
+
+  <!-- 7. 时序交互箭头与标签胶囊 -->
+  <!-- 1: ECU -> EcuM -->
+  <line x1="112" y1="156" x2="298" y2="156" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <rect x="150" y="135" width="116" height="18" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="208" y="148" text-anchor="middle" font-size="11" class="body">① 上电 / 复位</text>
+
+  <!-- 2: EcuM -> OS -->
+  <line x1="304" y1="184" x2="498" y2="184" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <rect x="330" y="163" width="148" height="18" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="404" y="176" text-anchor="middle" font-size="11" class="body">② StartOS(AppMode)</text>
+
+  <!-- 3: OS -> OS 初始化调度器 -->
+  <path d="M 504 198 H 540 V 218 H 510" fill="none" stroke="#7A96BC" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <rect x="550" y="198" width="146" height="20" rx="6" fill="#FFFFFF" stroke="#9DB4D1" stroke-width="1"/>
+  <text x="623" y="212" text-anchor="middle" font-size="11" class="body">③ 初始化内核与调度器</text>
+
+  <!-- 4: OS -> OS ★StartupHook -->
+  <path d="M 504 228 H 540 V 248 H 510" fill="none" stroke="#BF9000" stroke-width="1.7" marker-end="url(#arr-yellow)"/>
+  <rect x="550" y="228" width="332" height="20" rx="6" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.1"/>
+  <text x="716" y="242" text-anchor="middle" font-size="11" class="label-yellow">④ ★ StartupHook（调度前一次性，禁调 ActivateTask）</text>
+
+  <!-- 5: OS -> Task -->
+  <line x1="504" y1="278" x2="964" y2="278" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <rect x="576" y="257" width="322" height="18" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="737" y="270" text-anchor="middle" font-size="11" class="body">⑤ 激活 OsTaskAutostart 静态自启动任务，调度开始</text>
+
+  <!-- 6: OS -> OS ★PreTaskHook -->
+  <path d="M 504 326 H 540 V 344 H 510" fill="none" stroke="#BF9000" stroke-width="1.6" marker-end="url(#arr-yellow)"/>
+  <rect x="550" y="324" width="218" height="20" rx="6" fill="#FFF2CC" stroke="#BF9000" stroke-width="1"/>
+  <text x="659" y="338" text-anchor="middle" font-size="11" class="label-yellow">⑥ ★ PreTaskHook（切入任务前）</text>
+
+  <!-- 7: OS -> Task 任务运行 -->
+  <line x1="504" y1="368" x2="964" y2="368" stroke="#7A96BC" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <rect x="652" y="348" width="170" height="18" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="737" y="361" text-anchor="middle" font-size="11" class="body">⑦ 任务运行（Task 执行期）</text>
+
+  <!-- 8: OS -> OS ★PostTaskHook -->
+  <path d="M 504 380 H 540 V 398 H 510" fill="none" stroke="#BF9000" stroke-width="1.6" marker-end="url(#arr-yellow)"/>
+  <rect x="550" y="378" width="218" height="20" rx="6" fill="#FFF2CC" stroke="#BF9000" stroke-width="1"/>
+  <text x="659" y="392" text-anchor="middle" font-size="11" class="label-yellow">⑧ ★ PostTaskHook（切出任务后）</text>
+
+  <!-- 9: OS -> OS ★ErrorHook -->
+  <path d="M 504 442 H 540 V 460 H 510" fill="none" stroke="#D9534F" stroke-width="1.6" marker-end="url(#arr-red)"/>
+  <rect x="550" y="441" width="346" height="20" rx="6" fill="#FCEAEA" stroke="#D9534F" stroke-width="1"/>
+  <text x="723" y="455" text-anchor="middle" font-size="11" class="label-red">⑨ ★ ErrorHook(Error)（同上下文取证，规范禁递归重入）</text>
+
+  <!-- 10: OS -> OS ★ProtectionHook -->
+  <path d="M 504 500 H 540 V 518 H 510" fill="none" stroke="#D9534F" stroke-width="1.6" marker-end="url(#arr-red)"/>
+  <rect x="550" y="499" width="388" height="20" rx="6" fill="#FCEAEA" stroke="#D9534F" stroke-width="1"/>
+  <text x="744" y="513" text-anchor="middle" font-size="11" class="label-red">⑩ ★ ProtectionHook(FatalError)（返回隔离 / 重启 / 停机裁决）</text>
+
+  <!-- 11: EcuM -> OS ShutdownOS -->
+  <line x1="304" y1="546" x2="498" y2="546" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <rect x="336" y="527" width="136" height="18" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="404" y="540" text-anchor="middle" font-size="11" class="body">⑪ ShutdownOS(Error)</text>
+
+  <!-- 12: OS -> OS ★ShutdownHook -->
+  <path d="M 504 556 H 540 V 574 H 510" fill="none" stroke="#BF9000" stroke-width="1.7" marker-end="url(#arr-yellow)"/>
+  <rect x="550" y="555" width="320" height="20" rx="6" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.1"/>
+  <text x="710" y="569" text-anchor="middle" font-size="11" class="label-yellow">⑫ ★ ShutdownHook（调度已停，善后转 EcuM_Shutdown）</text>
+
+  <!-- 8. 底部工程总结栏 -->
+  <rect x="24" y="602" width="1052" height="44" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="550" y="621" text-anchor="middle" font-size="12" class="label-blue">工程红线：StartupHook 禁调 ActivateTask（报 E_OS_CALLEVEL，自运行须配 OsTaskAutostart）；Pre/PostTaskHook 量产必裁</text>
+  <text x="550" y="638" text-anchor="middle" font-size="11" class="muted">SC3/SC4 多分区支持 OS-Application 级 Startup/Shutdown/ErrorHook；ProtectionHook 始终为内核级全局安全钩子</text>
+</svg>

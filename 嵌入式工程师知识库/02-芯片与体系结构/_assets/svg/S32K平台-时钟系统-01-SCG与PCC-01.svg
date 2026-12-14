@@ -1,1 +1,203 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="733px" preserveAspectRatio="none" style="width:1087px;height:733px;background:#FFFFFF;" version="1.1" viewBox="0 0 1087 733" width="1087px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="567" x="253" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="531" x="271" y="42.0459">S32K1 &#26102;&#38047;&#38142;&#36335;&#39592;&#26550;&#65288;SCG &#36896;&#38047; &#8594; PCC &#21457;&#38047;&#65292;&#25968;&#20540;&#26597; RM/DS&#65289;</text><!--cluster ????SCG ??--><g id="cluster_&#26102;&#38047;&#28304;&#65288;SCG &#20869;&#65289;"><path d="M24,76.7568 L182,76.7568 A10.5,10.5 0 0 1 189,83.7568 L196,122.5137 L692,122.5137 A7,7 0 0 1 699,129.5137 L699,214.0768 A7,7 0 0 1 692,221.0768 L24,221.0768 A7,7 0 0 1 17,214.0768 L17,83.7568 A7,7 0 0 1 24,76.7568 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.4;"/><line style="stroke:#AAB8CC;stroke-width:1.4;" x1="17" x2="196" y1="122.5137" y2="122.5137"/><text fill="#4A5A72" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="150" x="29" y="105.8027">&#26102;&#38047;&#28304;&#65288;SCG &#20869;&#65289;</text></g><!--cluster SCG ????--><g id="cluster_SCG &#20998;&#39057;&#36755;&#20986;"><path d="M13,262.6568 L135,262.6568 A10.5,10.5 0 0 1 142,269.6568 L149,308.4137 L705,308.4137 A7,7 0 0 1 712,315.4137 L712,382.8168 A7,7 0 0 1 705,389.8168 L13,389.8168 A7,7 0 0 1 6,382.8168 L6,269.6568 A7,7 0 0 1 13,262.6568 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.4;"/><line style="stroke:#AAB8CC;stroke-width:1.4;" x1="6" x2="149" y1="308.4137" y2="308.4137"/><text fill="#4A5A72" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="114" x="18" y="291.7027">SCG &#20998;&#39057;&#36755;&#20986;</text></g><!--cluster ?????? (RUN/VLPR/HSRUN)--><g id="cluster_&#31995;&#32479;&#26102;&#38047;&#37197;&#32622; (RUN/VLPR/HSRUN)"><path d="M752,254.0768 L1063,254.0768 A10.5,10.5 0 0 1 1070,261.0768 L1077,299.8337 L1073,299.8337 A7,7 0 0 1 1080,306.8337 L1080,391.3968 A7,7 0 0 1 1073,398.3968 L752,398.3968 A7,7 0 0 1 745,391.3968 L745,261.0768 A7,7 0 0 1 752,254.0768 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.4;"/><line style="stroke:#AAB8CC;stroke-width:1.4;" x1="745" x2="1077" y1="299.8337" y2="299.8337"/><text fill="#4A5A72" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="303" x="757" y="283.1227">&#31995;&#32479;&#26102;&#38047;&#37197;&#32622; (RUN/VLPR/HSRUN)</text></g><!--cluster PCC ????--><g id="cluster_PCC &#22806;&#35774;&#38376;&#25511;"><path d="M193,463.3968 L314,463.3968 A10.5,10.5 0 0 1 321,470.3968 L328,509.1537 L702,509.1537 A7,7 0 0 1 709,516.1537 L709,583.5468 A7,7 0 0 1 702,590.5468 L193,590.5468 A7,7 0 0 1 186,583.5468 L186,470.3968 A7,7 0 0 1 193,463.3968 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.4;"/><line style="stroke:#AAB8CC;stroke-width:1.4;" x1="186" x2="328" y1="509.1537" y2="509.1537"/><text fill="#4A5A72" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="113" x="198" y="492.4427">PCC &#22806;&#35774;&#38376;&#25511;</text></g><!--entity SOSC--><g id="elem_SOSC"><rect fill="#FFF2CC" height="70.3154" rx="7" ry="7" style="stroke:#BF9000;stroke-width:1.6;" width="114" x="33" y="134.7568"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="36" x="51" y="166.5122">SOSC</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="78" x="51" y="183.6699">&#31995;&#32479;&#22806;&#37096;&#26230;&#25391;</text></g><!--entity FIRC--><g id="elem_FIRC"><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="105" x="221.5" y="134.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="28" x="239.5" y="166.5122">FIRC</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="69" x="239.5" y="183.6699">&#24555;&#36895;&#20869;&#37096;RC</text></g><!--entity SIRC--><g id="elem_SIRC"><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="105" x="401.5" y="134.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="29" x="419.5" y="166.5122">SIRC</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="69" x="419.5" y="183.6699">&#24930;&#36895;&#20869;&#37096;RC</text></g><!--entity SPLL--><g id="elem_SPLL"><rect fill="#F0EBFA" height="70.3154" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="101" x="581.5" y="134.7568"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="30" x="599.5" y="166.5122">SPLL</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="65" x="599.5" y="183.6699">&#31995;&#32479;&#38145;&#30456;&#29615;</text></g><!--entity SOSCD--><g id="elem_SOSCD"><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="117" x="22.5" y="320.6568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="81" x="40.5" y="352.4122">SOSCDIV1/2</text></g><!--entity FIRCD--><g id="elem_FIRCD"><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="109" x="214.5" y="320.6568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="73" x="232.5" y="352.4122">FIRCDIV1/2</text></g><!--entity SIRCD--><g id="elem_SIRCD"><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="110" x="399" y="320.6568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="74" x="417" y="352.4122">SIRCDIV1/2</text></g><!--entity SPLLD--><g id="elem_SPLLD"><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="111" x="584.5" y="320.6568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="75" x="602.5" y="352.4122">SPLLDIV1/2</text></g><!--entity SYSTREE--><g id="elem_SYSTREE"><rect fill="#F0EBFA" height="70.3154" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="219" x="770.5" y="312.0768"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="183" x="788.5" y="343.8322">CORE / BUS / SLOW / FLASH</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="65" x="788.5" y="360.9899">&#31995;&#32479;&#26102;&#38047;&#26641;</text></g><!--entity PCC_UART--><g id="elem_PCC_UART"><rect fill="#FDF0E3" height="53.1577" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="124" x="202" y="521.3968"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="88" x="220" y="553.1522">PCC_LPUARTx</text></g><!--entity PCC_SPI--><g id="elem_PCC_SPI"><rect fill="#FDF0E3" height="53.1577" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="110" x="401" y="521.3968"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="74" x="419" y="553.1522">PCC_LPSPIx</text></g><!--entity PCC_LPIT--><g id="elem_PCC_LPIT"><rect fill="#FDF0E3" height="53.1577" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="107" x="586.5" y="521.3968"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="71" x="604.5" y="553.1522">PCC_LPIT ...</text></g><!--entity LPUART--><g id="elem_LPUART"><rect fill="#EAF4E4" height="59.7568" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="110" x="209" y="667.5468"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="74" x="227" y="704.5927">LPUART</text></g><!--entity LPIT--><g id="elem_LPIT"><rect fill="#EAF4E4" height="59.7568" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="75" x="602.5" y="667.5468"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="39" x="620.5" y="704.5927">LPIT</text></g><!--link SOSC to SOSCD--><g id="link_SOSC_SOSCD"><path d="M88.22,205.5568 C86.49,239.2868 84.2072,283.7947 82.6472,314.2247 " fill="none" id="SOSC-to-SOSCD" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="82.34,320.2168,86.7955,311.4334,82.596,315.2234,78.806,311.0238,82.34,320.2168" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link FIRC to FIRCD--><g id="link_FIRC_FIRCD"><path d="M273.01,205.5568 C272.05,239.2868 270.7815,283.7893 269.9115,314.2193 " fill="none" id="FIRC-to-FIRCD" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="269.74,320.2168,273.9956,311.3348,269.8829,315.2189,265.9988,311.1062,269.74,320.2168" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link SIRC to SIRCD--><g id="link_SIRC_SIRCD"><path d="M454,205.5568 C454,239.2868 454,283.7868 454,314.2168 " fill="none" id="SIRC-to-SIRCD" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="454,320.2168,458,311.2168,454,315.2168,450,311.2168,454,320.2168" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link SPLL to SPLLD--><g id="link_SPLL_SPLLD"><path d="M633.58,205.5568 C635.12,239.2868 637.1462,283.7931 638.5362,314.2231 " fill="none" id="SPLL-to-SPLLD" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="638.81,320.2168,642.3952,311.0437,638.5818,315.222,634.4035,311.4087,638.81,320.2168" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link SPLL to SYSTREE--><g id="link_SPLL_SYSTREE"><path d="M681,205.5568 C724.47,236.2868 782.7607,277.4932 826.2007,308.2032 " fill="none" id="SPLL-to-SYSTREE" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="831.1,311.6668,826.0601,303.2052,827.0172,308.7805,821.4419,309.7377,831.1,311.6668" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link SOSCD to PCC_UART--><g id="link_SOSCD_PCC_UART"><path d="M104.92,374.2168 C140,412.3068 200.9253,478.4834 236.0053,516.5734 " fill="none" id="SOSCD-to-PCC_UART" style="stroke:#5A6B84;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><polygon fill="#5A6B84" points="240.07,520.9868,236.9153,511.6569,236.6828,517.309,231.0307,517.0765,240.07,520.9868" style="stroke:#5A6B84;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="50" x="176.01" y="436.0941">PCS &#36873;&#25321;</text></g><!--link FIRCD to PCC_UART--><g id="link_FIRCD_PCC_UART"><path d="M268.35,374.2168 C267.39,412.3068 265.7612,476.8987 264.8012,514.9887 " fill="none" id="FIRCD-to-PCC_UART" style="stroke:#5A6B84;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><polygon fill="#5A6B84" points="264.65,520.9868,268.8755,512.0905,264.776,515.9884,260.878,511.8889,264.65,520.9868" style="stroke:#5A6B84;stroke-width:1.0;"/></g><!--link SPLLD to PCC_LPIT--><g id="link_SPLLD_PCC_LPIT"><path d="M640,374.2168 C640,412.3068 640,476.8968 640,514.9868 " fill="none" id="SPLLD-to-PCC_LPIT" style="stroke:#5A6B84;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><polygon fill="#5A6B84" points="640,520.9868,644,511.9868,640,515.9868,636,511.9868,640,520.9868" style="stroke:#5A6B84;stroke-width:1.0;"/></g><!--link PCC_UART to LPUART--><g id="link_PCC_UART_LPUART"><path d="M264,574.9968 C264,600.7868 264,634.2368 264,661.1268 " fill="none" id="PCC_UART-to-LPUART" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="264,667.1268,268,658.1268,264,662.1268,260,658.1268,264,667.1268" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="164" x="273" y="628.2441">&#38376;&#25511;&#20351;&#33021;(CGC) + &#28304;&#36873;&#25321;(PCS)</text></g><!--link PCC_LPIT to LPIT--><g id="link_PCC_LPIT_LPIT"><path d="M640,574.9968 C640,600.7868 640,634.2368 640,661.1268 " fill="none" id="PCC_LPIT-to-LPIT" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="640,667.1268,644,658.1268,640,662.1268,636,658.1268,640,667.1268" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--SRC=[XLDTQnD157sVNt7DKu9abzQtKW9raxQBgmaxIOiWI1gN6BfDGfgW8a9AIMonhQRL5X5CAHMZGYi8KTea_I_YRh9F-GlUcSd7jh4HbjqvUy-vSy-TEpTIwOHPU6I09Cc39v_9cAjojh1Y-lEFZHN3lxmafH2HV2fl6a1lJTwP0FkWxknMdRrMv-UfyxLcVwnt6njKcGEdU8W1-5tUXOYYWFMwWh3RsBBVVRUA3Rlw2VIxSf1s6vk4PEE9vNZI08_8Pf-zwIMnoYKaUE0v0SWPYNmydSITFJHCbGVfze_pzddLEjvtrcls-xgzTUg1-2gm84nFFpDCC_Ca4BYid5LrL5eNtvnY5PEZKbUuYWLGjMGMZAiQoZLswUYgXexHH3IjNw7pTgtzuLTxfrSUHb2KBUIo9fEzSDddbZVApb6bqzgpNfxzqtXGNPYG9mTMWzTKm0ovg1oECUZEEewArRkf30wfRY_2UsyyIjljvWbuzTWzUK6BwF8ynQLln9uIraCWm-qOnJVLmelucTLcw7o_bRtvEAo8tU_Jg1uANTTDFdR7-vsJbdDGitS-Zso7X8TQ93QZHv_oV0mpX0apEUICk1S26b67V0J_eQjHl5NIGC1_k1HOiKiYok5aiKHgCcSOQMHUegbzakgc43xyVdz0Z0RXKyqWFtv2-v0Ao4QHGtQCBYZwIiHuIL9Ws9afN5Aysvlsgoz4p9GxJiH0z7-nwiX0orBtJ4s1E98_pOlEUjEhp2a-k0buxqLcBsxY8uDk2Q4Q_Gi0]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="560" viewBox="0 0 1100 560">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 11px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1100" height="560" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="550" y="34" text-anchor="middle" class="title" font-size="18">S32K1 时钟链路架构：SCG 造钟 → PCC 发钟（先源后门控）</text>
+  <text x="550" y="54" text-anchor="middle" class="subtitle" font-size="12">SCG 负责振荡器/PLL/分频输出与模式切换；PCC 管每外设时钟源选择 (PCS) 与门控 (CGC)，具体数值查 RM/DS</text>
+
+  <!-- 3. 第 1 列：SCG 时钟源 -->
+  <rect x="24" y="74" width="234" height="394" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="24" y="74" width="234" height="32" rx="14" fill="#E8EEF6"/>
+  <rect x="24" y="92" width="234" height="14" fill="#E8EEF6"/>
+  <text x="141" y="95" text-anchor="middle" class="label-blue" font-size="12.5">1. SCG 时钟源（造钟）</text>
+
+  <g filter="url(#card-shadow)">
+    <rect x="40" y="118" width="202" height="52" rx="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+    <text x="141" y="139" text-anchor="middle" class="label-yellow" font-size="12">SOSC（外部晶振）</text>
+    <text x="141" y="157" text-anchor="middle" class="body" font-size="11">常见 8 MHz 量级（以原理图为准）</text>
+  </g>
+  <g filter="url(#card-shadow)">
+    <rect x="40" y="182" width="202" height="52" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+    <text x="141" y="203" text-anchor="middle" class="label-blue" font-size="12">FIRC（快速内部 RC）</text>
+    <text x="141" y="221" text-anchor="middle" class="body" font-size="11">48 MHz 量级 · 常用波特率整除源</text>
+  </g>
+  <g filter="url(#card-shadow)">
+    <rect x="40" y="246" width="202" height="52" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+    <text x="141" y="267" text-anchor="middle" class="label-blue" font-size="12">SIRC（慢速内部 RC）</text>
+    <text x="141" y="285" text-anchor="middle" class="body" font-size="11">低功耗模式 / 看门狗类低频基准</text>
+  </g>
+  <g filter="url(#card-shadow)">
+    <rect x="40" y="310" width="202" height="52" rx="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+    <text x="141" y="331" text-anchor="middle" class="label-purple" font-size="12">SPLL（系统锁相环）</text>
+    <text x="141" y="349" text-anchor="middle" class="body" font-size="11">系统主频源 · 须等锁定标志再切</text>
+  </g>
+  <g filter="url(#card-shadow)">
+    <rect x="40" y="378" width="202" height="74" rx="8" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.3"/>
+    <text x="141" y="399" text-anchor="middle" class="label-red" font-size="12">SCG 内置时钟安全监控</text>
+    <text x="141" y="418" text-anchor="middle" class="mono" font-size="11">SOSCCM(失振) / SPLLCM(失锁)</text>
+    <text x="141" y="437" text-anchor="middle" class="body" font-size="11">触发复位或中断（K3 另有 CMU_FC）</text>
+  </g>
+
+  <!-- 4. 第 2 列：SCG 分频与系统时钟树 -->
+  <rect x="294" y="74" width="248" height="394" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="294" y="74" width="248" height="32" rx="14" fill="#E8EEF6"/>
+  <rect x="294" y="92" width="248" height="14" fill="#E8EEF6"/>
+  <text x="418" y="95" text-anchor="middle" class="label-blue" font-size="12.5">2. SCG 分频输出 &amp; 系统时钟树</text>
+
+  <g filter="url(#card-shadow)">
+    <rect x="312" y="118" width="212" height="52" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+    <text x="418" y="139" text-anchor="middle" class="label-blue" font-size="12">SOSCDIV1 / DIV2</text>
+    <text x="418" y="157" text-anchor="middle" class="muted" font-size="11">外部基准候选分频输出</text>
+  </g>
+  <g filter="url(#card-shadow)">
+    <rect x="312" y="182" width="212" height="52" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+    <text x="418" y="203" text-anchor="middle" class="label-blue" font-size="12">FIRCDIV1 / DIV2</text>
+    <text x="418" y="221" text-anchor="middle" class="muted" font-size="11">48 MHz 整数分频候选输出</text>
+  </g>
+  <g filter="url(#card-shadow)">
+    <rect x="312" y="246" width="212" height="52" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+    <text x="418" y="267" text-anchor="middle" class="label-blue" font-size="12">SIRCDIV1 / DIV2</text>
+    <text x="418" y="285" text-anchor="middle" class="muted" font-size="11">低功耗外设候选分频输出</text>
+  </g>
+  <g filter="url(#card-shadow)">
+    <rect x="312" y="310" width="212" height="52" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+    <text x="418" y="331" text-anchor="middle" class="label-blue" font-size="12">SPLLDIV1 / DIV2</text>
+    <text x="418" y="349" text-anchor="middle" class="muted" font-size="11">高频定时器 / 高速外设候选</text>
+  </g>
+  <g filter="url(#card-shadow)">
+    <rect x="312" y="378" width="212" height="74" rx="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+    <text x="418" y="399" text-anchor="middle" class="label-purple" font-size="12">系统时钟树 (RUN/VLPR/HSRUN)</text>
+    <text x="418" y="418" text-anchor="middle" class="mono" font-size="11">CORE / BUS / SLOW / FLASH</text>
+    <text x="418" y="437" text-anchor="middle" class="body" font-size="11">切模式整组换档 · HSRUN 控 DIVSLOW</text>
+  </g>
+
+  <!-- 5. 汇流总线（SCG DIV 候选池） -->
+  <rect x="578" y="120" width="20" height="240" rx="6" fill="#DCE7F5" stroke="#7A96BC" stroke-width="1.4"/>
+  <text x="588" y="205" text-anchor="middle" class="label-blue" font-size="11" writing-mode="tb">SCG DIV1/2 候选池</text>
+
+  <!-- 6. 第 3 列：PCC 外设时钟控制 -->
+  <rect x="634" y="74" width="234" height="394" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="634" y="74" width="234" height="32" rx="14" fill="#E8EEF6"/>
+  <rect x="634" y="92" width="234" height="14" fill="#E8EEF6"/>
+  <text x="751" y="95" text-anchor="middle" class="label-blue" font-size="12.5">3. PCC 外设时钟控制（发钟）</text>
+
+  <g filter="url(#card-shadow)">
+    <rect x="650" y="122" width="202" height="76" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+    <text x="751" y="144" text-anchor="middle" class="label-orange" font-size="12">PCC_LPUARTx</text>
+    <text x="751" y="164" text-anchor="middle" class="body" font-size="11.5">PCS 选源（常选 FIRC DIV）</text>
+    <text x="751" y="182" text-anchor="middle" class="body" font-size="11.5">+ CGC 门控使能位</text>
+  </g>
+  <g filter="url(#card-shadow)">
+    <rect x="650" y="216" width="202" height="76" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+    <text x="751" y="238" text-anchor="middle" class="label-orange" font-size="12">PCC_LPSPIx</text>
+    <text x="751" y="258" text-anchor="middle" class="body" font-size="11.5">PCS 选源（从候选池挑一）</text>
+    <text x="751" y="276" text-anchor="middle" class="body" font-size="11.5">+ CGC 门控使能位</text>
+  </g>
+  <g filter="url(#card-shadow)">
+    <rect x="650" y="310" width="202" height="76" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+    <text x="751" y="332" text-anchor="middle" class="label-orange" font-size="12">PCC_LPIT</text>
+    <text x="751" y="352" text-anchor="middle" class="body" font-size="11.5">PCS 选源（SPLL / FIRC 等）</text>
+    <text x="751" y="370" text-anchor="middle" class="body" font-size="11.5">+ CGC 门控使能位</text>
+  </g>
+  <rect x="650" y="400" width="202" height="52" rx="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
+  <text x="751" y="420" text-anchor="middle" class="label-yellow" font-size="11.5">注：外设跑多快 = 两级相乘</text>
+  <text x="751" y="438" text-anchor="middle" class="muted" font-size="11">SCG DIV 定频率 · PCC PCS 选源</text>
+
+  <!-- 7. 第 4 列：外设模块 -->
+  <rect x="904" y="74" width="172" height="394" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="904" y="74" width="172" height="32" rx="14" fill="#E8EEF6"/>
+  <rect x="904" y="92" width="172" height="14" fill="#E8EEF6"/>
+  <text x="990" y="95" text-anchor="middle" class="label-blue" font-size="12.5">4. 目标外设（使能）</text>
+
+  <g filter="url(#card-shadow)">
+    <rect x="920" y="122" width="140" height="76" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+    <text x="990" y="146" text-anchor="middle" class="label-green" font-size="12">LPUART</text>
+    <text x="990" y="166" text-anchor="middle" class="body" font-size="11.5">波特率基准就绪</text>
+    <text x="990" y="184" text-anchor="middle" class="muted" font-size="11">可读写外设寄存器</text>
+  </g>
+  <g filter="url(#card-shadow)">
+    <rect x="920" y="216" width="140" height="76" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+    <text x="990" y="240" text-anchor="middle" class="label-green" font-size="12">LPSPI</text>
+    <text x="990" y="260" text-anchor="middle" class="body" font-size="11.5">通信时钟就绪</text>
+    <text x="990" y="278" text-anchor="middle" class="muted" font-size="11">可读写外设寄存器</text>
+  </g>
+  <g filter="url(#card-shadow)">
+    <rect x="920" y="310" width="140" height="76" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+    <text x="990" y="334" text-anchor="middle" class="label-green" font-size="12">LPIT</text>
+    <text x="990" y="354" text-anchor="middle" class="body" font-size="11.5">定时计数时钟就绪</text>
+    <text x="990" y="372" text-anchor="middle" class="muted" font-size="11">可读写外设寄存器</text>
+  </g>
+  <rect x="920" y="400" width="140" height="52" rx="8" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.2"/>
+  <text x="990" y="420" text-anchor="middle" class="label-blue" font-size="11.5">AUTOSAR 收口</text>
+  <text x="990" y="438" text-anchor="middle" class="muted" font-size="11">由 MCAL Mcu 统一配</text>
+
+  <!-- 8. 连线（零交叉正交） -->
+  <!-- Col1 -> Col2 -->
+  <line x1="242" y1="144" x2="306" y2="144" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <line x1="242" y1="208" x2="306" y2="208" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <line x1="242" y1="272" x2="306" y2="272" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <line x1="242" y1="336" x2="306" y2="336" stroke="#7B5FB5" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+  <path d="M 141 362 L 141 372 L 278 372 L 278 415 L 306 415" fill="none" stroke="#7B5FB5" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+
+  <!-- Col2 -> 候选池 -->
+  <line x1="524" y1="144" x2="572" y2="144" stroke="#7A96BC" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <line x1="524" y1="208" x2="572" y2="208" stroke="#7A96BC" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <line x1="524" y1="272" x2="572" y2="272" stroke="#7A96BC" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <line x1="524" y1="336" x2="572" y2="336" stroke="#7A96BC" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+
+  <!-- 候选池 -> PCC -->
+  <line x1="598" y1="160" x2="644" y2="160" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <text x="621" y="151" text-anchor="middle" class="muted" font-size="10.5">PCS</text>
+  <line x1="598" y1="254" x2="644" y2="254" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <text x="621" y="245" text-anchor="middle" class="muted" font-size="10.5">PCS</text>
+  <line x1="598" y1="348" x2="644" y2="348" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <text x="621" y="339" text-anchor="middle" class="muted" font-size="10.5">PCS</text>
+
+  <!-- PCC -> 外设 -->
+  <line x1="852" y1="160" x2="914" y2="160" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <text x="883" y="151" text-anchor="middle" class="muted" font-size="10.5">CGC</text>
+  <line x1="852" y1="254" x2="914" y2="254" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <text x="883" y="245" text-anchor="middle" class="muted" font-size="10.5">CGC</text>
+  <line x1="852" y1="348" x2="914" y2="348" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <text x="883" y="339" text-anchor="middle" class="muted" font-size="10.5">CGC</text>
+
+  <!-- 9. 底部工程总结栏 -->
+  <rect x="24" y="484" width="1052" height="58" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="550" y="505" text-anchor="middle" class="label-blue" font-size="12.5">配置顺序铁律：1) 源稳定并等 SPLL 锁定 → 2) 配 DIV1/2 分频 → 3) 切系统时钟 → 4) PCC 选 PCS 并开 CGC → 5) 配外设寄存器</text>
+  <text x="550" y="526" text-anchor="middle" class="muted" font-size="11">防坑：未开 CGC 时写外设寄存器静默丢失/读 0；HSRUN 提频须同步调大 DIVSLOW 限制 FLASH_CLK（RUN ≤ 26.67 / HSRUN ≤ 28 MHz）</text>
+</svg>

@@ -1,1 +1,141 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="713px" preserveAspectRatio="none" style="width:843px;height:713px;background:#FFFFFF;" version="1.1" viewBox="0 0 843 713" width="843px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="456" x="186.5" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="420" x="204.5" y="42.0459">&#34394;&#20989;&#25968;&#23545;&#35937;&#20869;&#23384;&#24067;&#23616;&#19982;&#35843;&#29992;&#38142;&#65288;Cortex-M&#65292;32 &#20301;&#65289;</text><!--cluster RamPkg--><g id="cluster_RamPkg"><path d="M13,215.9168 L206,215.9168 A10.5,10.5 0 0 1 213,222.9168 L220,261.6737 L518,261.6737 A7,7 0 0 1 525,268.6737 L525,352.0768 A7,7 0 0 1 518,359.0768 L13,359.0768 A7,7 0 0 1 6,352.0768 L6,222.9168 A7,7 0 0 1 13,215.9168 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.4;"/><line style="stroke:#AAB8CC;stroke-width:1.4;" x1="6" x2="220" y1="261.6737" y2="261.6737"/><text fill="#4A5A72" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="185" x="18" y="244.9627">RAM : SpiDriver &#23545;&#35937;</text></g><!--cluster VtblPkg--><g id="cluster_VtblPkg"><path d="M41,449.9668 L284,449.9668 A10.5,10.5 0 0 1 291,456.9668 L298,495.7237 L829,495.7237 A7,7 0 0 1 836,502.7237 L836,570.1268 A7,7 0 0 1 829,577.1268 L41,577.1268 A7,7 0 0 1 34,570.1268 L34,456.9668 A7,7 0 0 1 41,449.9668 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.4;"/><line style="stroke:#AAB8CC;stroke-width:1.4;" x1="34" x2="298" y1="495.7237" y2="495.7237"/><text fill="#4A5A72" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="235" x="46" y="479.0127">Flash : vtable for SpiDriver</text></g><!--entity Vptr--><g id="elem_Vptr"><rect fill="#EAF4E4" height="53.1577" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="212" x="30" y="281.9168"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="176" x="48" y="313.6722">vptr -&gt; &#25351;&#21521; SpiDriver vtable</text></g><!--entity Reg--><g id="elem_Reg"><rect fill="#EAF4E4" height="53.1577" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="125" x="316.5" y="281.9168"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="89" x="334.5" y="313.6722">reg_ : &#22806;&#35774;&#22522;&#22336;</text></g><!--entity Slot0--><g id="elem_Slot0"><rect fill="#F0EBFA" height="53.1577" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="171" x="50.5" y="507.9668"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="135" x="68.5" y="539.7222">&#27133;0 : &amp;SpiDriver::Read</text></g><!--entity Slot1--><g id="elem_Slot1"><rect fill="#F0EBFA" height="53.1577" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="174" x="297" y="507.9668"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="138" x="315" y="539.7222">&#27133;1 : &amp;SpiDriver::Write</text></g><!--entity Slot2--><g id="elem_Slot2"><rect fill="#F0EBFA" height="53.1577" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="275" x="545.5" y="507.9668"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="239" x="563.5" y="539.7222">&#27133;2/3 : &amp;SpiDriver::~SpiDriver (D1/D0)</text></g><!--entity Caller--><g id="elem_Caller"><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="75" x="98.5" y="77.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="39" x="116.5" y="109.5122">&#35843;&#29992;&#26041;</text></g><!--entity ReadFn--><g id="elem_ReadFn"><rect fill="#FDF0E3" height="53.1577" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="214" x="29" y="654.1268"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="178" x="47" y="685.8822">SpiDriver::Read &#20989;&#25968;&#20307; (Flash)</text></g><g id="elem_GMN14"><path d="M592.5,251.0268 L592.5,365.9731 A7,7 0 0 0 599.5,372.9731 L788.5,372.9731 A7,7 0 0 0 795.5,365.9731 L795.5,254.0268 L785.5,244.0268 L599.5,244.0268 A7,7 0 0 0 592.5,251.0268 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><path d="M785.5,244.0268 L785.5,250.5268 A3.5,3.5 0 0 0 789,254.0268 L795.5,254.0268 L785.5,244.0268 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="121" x="606.5" y="270.7822">&#31561;&#20215;&#20110; C &#25163;&#24037;&#22810;&#24577;&#65306;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="104" x="606.5" y="287.9399">struct SpiDriver {</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="135" x="614.5" y="305.0976">const DriverOps *ops;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="131" x="614.5" y="322.2554">volatile uint32_t *reg;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="7" x="606.5" y="339.4131">};</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="166" x="606.5" y="356.5708">&#35843;&#29992;&#65306;obj-&gt;ops-&gt;read(obj)</text></g><!--link Caller to Vptr--><g id="link_Caller_Vptr"><path d="M136,131.3568 C136,170.1768 136,236.8268 136,275.5868 " fill="none" id="Caller-to-Vptr" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="136,281.5868,140,272.5868,136,276.5868,132,272.5868,136,281.5868" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="73" x="145" y="180.6141">1. ldr &#21462; vptr</text></g><!--link Vptr to Slot0--><g id="link_Vptr_Slot0"><path d="M136,335.1968 C136,378.3068 136,458.6668 136,501.8068 " fill="none" id="Vptr-to-Slot0" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="136,507.8068,140,498.8068,136,502.8068,132,498.8068,136,507.8068" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="74" x="145" y="422.6641">2. &#25353;&#27133;&#20301;&#26597;&#34920;</text></g><!--link Slot0 to ReadFn--><g id="link_Slot0_ReadFn"><path d="M136,561.3268 C136,587.3968 136,621.4968 136,647.6768 " fill="none" id="Slot0-to-ReadFn" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="136,653.6768,140,644.6768,136,648.6768,132,644.6768,136,653.6768" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="83" x="145" y="614.8241">3. blx &#38388;&#25509;&#36339;&#36716;</text></g><!--link RamPkg to GMN14--><g id="link_RamPkg_GMN14"><path d="M525.2161,308.4968 C525.2937,308.4968 525.3718,308.4968 525.4502,308.4968 C526.7051,308.4968 528.0661,308.4968 529.5094,308.4968 C535.2825,308.4968 542.3725,308.4968 549.26,308.4968 C563.035,308.4968 576,308.4968 576,308.4968 C576,308.4968 582.97,308.4968 592.12,308.4968 " fill="none" id="RamPkg-GMN14" style="stroke:#5A6B84;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/></g><!--SRC=[VLBTQXD15BwVfpZsGfB2vlSkXe0azAueAUXbsKsccpMJdMLs4WeIYHIjeJKgrQW1AOK6Us6rHI5jJVeqsUtsAg_WsTsGn232CkpCETyFvpjt3BF4wcKAiLXyzadEcHstwZMco0gjKQMgnGoy4Mb8Hi7xt7DsH-w7C-V7fNT-vBnyuPn-SYvsdFFM-ABZdUtSl3-vFRYU35_bkP1qMrcV3FVJAHYFNa-6RK8ajq1oqBYKl0PbGz2IDBX9YF-ZcZfAh8GiRlTo1LGRyYfZL40sgx4wpUM8fPQggevjnVlha84DooW8eu4TeQC0KrHh3wiwF2K02xmDImfGSk3kxpfltoqW6rBL60sGZ_oUR5ONb9eezXTUK7qJ5PtZhlVzsZcyShwqGZMgBq2QSuThJBKhY0ZvOOkBkMYe9ZNs3wFkrr42ONTdpPbCaQhb0BB1k4oWd5KN5gFB5X6PN48-5eQaCsZoVz1KFBq4VZOVKgIGZ1SIqHbJQf6fkPZVacq85sOyEe18C97eT6fgUSr44YuGvvEGQTGAPXJaa85a35WPettJ1Jyz4ZpxzN0C6KZ5CCusUiS5Sm_xtj492Kj-qrGY0-aOQ6mRRZ_-SZjzR_3J6tqZnEIIWZ3qYWI-DLqP7CdDQNlyUp2-wa0UtFQUC-WxnpstzNmox67Lbg9UaWkxuqS7KEAcBI5yUc3PiCej-rvGQN2cIWF7KZTCcKvjIbZ5FV9hJVy8TnsvkVP4oI5AoGbq7S5hb52p3BxBFm00]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="560" viewBox="0 0 1100 560">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 11px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1100" height="560" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="550" y="34" text-anchor="middle" font-size="18" class="title">虚函数对象内存布局与调用链（Cortex-M，32 位）</text>
+  <text x="550" y="54" text-anchor="middle" font-size="12" class="subtitle">虚调用 = 取对象 vptr → 查 Flash vtable 槽位 → blx 间接跳转；机器码层面等价于 C 结构体函数指针表</text>
+
+  <!-- 3. 主视觉外框 -->
+  <rect x="24" y="70" width="1052" height="414" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 列 1: 调用方 -->
+  <g filter="url(#card-shadow)">
+    <rect x="42" y="92" width="152" height="236" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="42" y="92" width="152" height="28" rx="10" fill="#DCE8F5"/>
+    <text x="118" y="111" text-anchor="middle" font-size="12.5" class="label-blue">调用方 (Caller)</text>
+    <rect x="54" y="136" width="128" height="62" rx="8" fill="#FFFFFF" stroke="#9DB4D1" stroke-width="1.2"/>
+    <text x="118" y="156" text-anchor="middle" font-size="11" class="mono">Poll(IDriver&amp; d)</text>
+    <text x="118" y="175" text-anchor="middle" font-size="11" font-weight="700" fill="#2F4B6E">d.Read()</text>
+    <text x="118" y="190" text-anchor="middle" font-size="10.5" class="muted">虚函数间接调用</text>
+    <rect x="54" y="212" width="128" height="98" rx="8" fill="#FFFFFF" stroke="#9DB4D1" stroke-width="1.2"/>
+    <text x="118" y="232" text-anchor="middle" font-size="11" font-weight="700" fill="#2F4B6E">隐式传参</text>
+    <text x="118" y="252" text-anchor="middle" font-size="10.5" class="mono">r0 = this</text>
+    <text x="118" y="270" text-anchor="middle" font-size="10.5" class="muted">指向 SpiDriver 对象</text>
+    <text x="118" y="294" text-anchor="middle" font-size="10.5" class="muted">编译期未知派生类</text>
+  </g>
+
+  <!-- 列 2: RAM SpiDriver 对象 -->
+  <g filter="url(#card-shadow)">
+    <rect x="292" y="92" width="210" height="236" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+    <rect x="292" y="92" width="210" height="28" rx="10" fill="#DAECCF"/>
+    <text x="397" y="111" text-anchor="middle" font-size="12.5" class="label-green">RAM · SpiDriver 对象</text>
+    <rect x="306" y="136" width="182" height="54" rx="8" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.4"/>
+    <text x="316" y="156" font-size="11" class="mono" fill="#3F6F35">+0x00  vptr (4 B)</text>
+    <text x="316" y="176" font-size="10.5" class="body">指向 SpiDriver vtable</text>
+    <rect x="306" y="200" width="182" height="44" rx="8" fill="#FFFFFF" stroke="#8EBE82" stroke-width="1.2"/>
+    <text x="316" y="219" font-size="11" class="mono" fill="#3F6F35">+0x04  reg_ (4 B)</text>
+    <text x="316" y="236" font-size="10.5" class="muted">volatile uint32_t* 外设基址</text>
+    <rect x="306" y="254" width="182" height="44" rx="8" fill="#FFFFFF" stroke="#8EBE82" stroke-width="1.2"/>
+    <text x="316" y="273" font-size="11" class="mono" fill="#3F6F35">+0x08  count_ (4 B)</text>
+    <text x="316" y="290" font-size="10.5" class="muted">uint32_t（按声明序构造）</text>
+    <text x="397" y="317" text-anchor="middle" font-size="10.5" fill="#3F6F35">RAM 增量 = 4B/对象（与虚函数数无关）</text>
+  </g>
+
+  <!-- 列 3: Flash vtable -->
+  <g filter="url(#card-shadow)">
+    <rect x="600" y="92" width="218" height="236" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+    <rect x="600" y="92" width="218" height="28" rx="10" fill="#E3DAF7"/>
+    <text x="709" y="111" text-anchor="middle" font-size="12.5" class="label-purple">Flash · vtable (静态常表)</text>
+    <rect x="614" y="136" width="190" height="46" rx="8" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.4"/>
+    <text x="624" y="155" font-size="11" class="mono" fill="#5B3E96">槽 0 [+0x00]</text>
+    <text x="624" y="172" font-size="11" font-weight="700" fill="#5B3E96">&amp;SpiDriver::Read</text>
+    <rect x="614" y="190" width="190" height="42" rx="8" fill="#FFFFFF" stroke="#A994D1" stroke-width="1.2"/>
+    <text x="624" y="208" font-size="11" class="mono" fill="#5B3E96">槽 1 [+0x04]</text>
+    <text x="624" y="224" font-size="10.5" class="body">&amp;SpiDriver::Write</text>
+    <rect x="614" y="240" width="190" height="46" rx="8" fill="#FFFFFF" stroke="#A994D1" stroke-width="1.2"/>
+    <text x="624" y="258" font-size="11" class="mono" fill="#5B3E96">槽 2/3 [+0x08..0C]</text>
+    <text x="624" y="275" font-size="10" class="body">&amp;SpiDriver::~SpiDriver (D1/D0)</text>
+    <text x="709" y="317" text-anchor="middle" font-size="10.5" fill="#5B3E96">全类共享 1 张表，override 覆写槽位</text>
+  </g>
+
+  <!-- 列 4: Flash 函数体 -->
+  <g filter="url(#card-shadow)">
+    <rect x="916" y="92" width="144" height="236" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+    <rect x="916" y="92" width="144" height="28" rx="10" fill="#F9DFC7"/>
+    <text x="988" y="111" text-anchor="middle" font-size="12.5" class="label-orange">Flash · .text</text>
+    <rect x="928" y="136" width="120" height="62" rx="8" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.4"/>
+    <text x="988" y="156" text-anchor="middle" font-size="11" font-weight="700" fill="#B3541E">SpiDriver::Read</text>
+    <text x="988" y="174" text-anchor="middle" font-size="10.5" class="mono">return reg_[0];</text>
+    <text x="988" y="190" text-anchor="middle" font-size="10" class="muted">实际执行体</text>
+    <rect x="928" y="210" width="120" height="42" rx="8" fill="#FFFFFF" stroke="#E5A272" stroke-width="1.2"/>
+    <text x="988" y="229" text-anchor="middle" font-size="11" class="body">SpiDriver::Write</text>
+    <text x="988" y="244" text-anchor="middle" font-size="10" class="mono">reg_[0] = v;</text>
+    <rect x="928" y="262" width="120" height="44" rx="8" fill="#FFFFFF" stroke="#E5A272" stroke-width="1.2"/>
+    <text x="988" y="281" text-anchor="middle" font-size="11" class="body">~SpiDriver()</text>
+    <text x="988" y="297" text-anchor="middle" font-size="10" class="muted">虚析构入口</text>
+  </g>
+
+  <!-- 3 步调用链箭头 -->
+  <line x1="194" y1="163" x2="289" y2="163" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text x="242" y="153" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2F4B6E">1. ldr 取 vptr</text>
+
+  <line x1="502" y1="163" x2="597" y2="163" stroke="#7B5FB5" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+  <text x="550" y="153" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5B3E96">2. 按槽位查表</text>
+
+  <line x1="818" y1="163" x2="913" y2="163" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <text x="866" y="153" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B3541E">3. blx 间接跳转</text>
+
+  <!-- 下半区双对比卡 -->
+  <g filter="url(#card-shadow)">
+    <rect x="42" y="346" width="504" height="122" rx="10" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.4"/>
+    <rect x="42" y="346" width="504" height="26" rx="10" fill="#EDF3FA"/>
+    <text x="58" y="364" font-size="12" class="label-blue">等价的 C 手工多态（结构体 + 函数指针表 · 同构机器码）</text>
+    <text x="58" y="390" font-size="11" class="mono">struct Driver    { const DriverOps* ops; };       /* ≈ vptr */</text>
+    <text x="58" y="408" font-size="11" class="mono">struct SpiDriver { Driver base; volatile uint32_t* reg; ... };</text>
+    <text x="58" y="426" font-size="11" class="mono">static const DriverOps kSpiOps = { Spi_Read, Spi_Write }; /* Flash */</text>
+    <text x="58" y="446" font-size="11" class="body">上层调用：<tspan class="mono">d-&gt;ops-&gt;read(d)</tspan> — 与 C++ <tspan class="mono">d.Read()</tspan> 生成同构间接跳转指令</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="562" y="346" width="498" height="122" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+    <rect x="562" y="346" width="498" height="26" rx="10" fill="#FCE6A4"/>
+    <text x="578" y="364" font-size="12" class="label-yellow">构造 / 析构顺序铁律与工程防坑</text>
+    <text x="578" y="390" font-size="11.5" class="body">• 构造：基类 → 成员（按<tspan font-weight="700">类内声明序</tspan>，非初始化列表序）→ 构造函数体</text>
+    <text x="578" y="410" font-size="11.5" class="body">• 析构：严格逆序；接口基类必写 <tspan class="mono">virtual ~IDriver() = default;</tspan></text>
+    <text x="578" y="430" font-size="11.5" class="body">• 基类构造期 <tspan font-weight="700" fill="#A12F2B">vptr 指基类表</tspan>，调虚函数不下落到派生类</text>
+    <text x="578" y="450" font-size="11.5" class="body">• C 写法中 <tspan class="mono">base</tspan> 须放首位，否则无法零偏移互转；C++ 只赋值，硬件放 <tspan class="mono">Init()</tspan></text>
+  </g>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="496" width="1052" height="48" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="550" y="516" text-anchor="middle" font-size="12" class="label-blue">MCU 选型结论：虚函数限接口层使用（100 个对象仅增 400B RAM + 1 张 Flash vtable）</text>
+  <text x="550" y="534" text-anchor="middle" font-size="11" class="muted">给叶子实现类加 final 助编译器在单态点去虚化内联；ISR 与高频控制循环等热路径禁止虚调用</text>
+</svg>

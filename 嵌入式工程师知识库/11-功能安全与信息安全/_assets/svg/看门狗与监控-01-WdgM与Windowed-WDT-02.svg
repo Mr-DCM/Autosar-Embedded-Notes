@@ -1,1 +1,136 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="529px" preserveAspectRatio="none" style="width:691px;height:529px;background:#FFFFFF;" version="1.1" viewBox="0 0 691 529" width="691px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="396" x="140.5" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="360" x="158.5" y="42.0459">&#30417;&#25511;&#28431;&#26007;&#65306;&#20174;"&#27963;&#30528;"&#21040;"&#27963;&#23545;&#20102;"&#20877;&#21040;"&#31572;&#23545;&#20102;"</text><!--entity L3--><g id="elem_L3"><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="346" x="7" y="97.4968"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="117" x="25" y="129.2522">&#31243;&#24207;&#26159;&#21542;&#36208;&#23545;&#20102;&#36335;&#65311;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="310" x="25" y="146.4099">WdgM&#65306;Alive(&#27425;&#25968;) / Deadline(&#26102;&#38271;) / Logical(&#39034;&#24207;)</text></g><!--entity L2--><g id="elem_L2"><rect fill="#FDF0E3" height="70.3154" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="240" x="60" y="293.5468"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="104" x="78" y="325.3022">&#31243;&#24207;&#33410;&#22863;&#27491;&#24120;&#21527;&#65311;</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="204" x="78" y="342.4599">&#31383;&#21475; WDT&#65306;&#21890;&#26089;=&#36305;&#39134;, &#21890;&#26202;=&#21345;&#27515;</text></g><!--entity L1--><g id="elem_L1"><rect fill="#F0EBFA" height="70.3154" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="212" x="74" y="452.8568"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="136" x="92" y="484.6122">&#21890;&#29399;&#30340;&#26159;'&#23545;&#30340;&#31243;&#24207;'&#21527;&#65311;</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="176" x="92" y="501.7699">&#38382;&#31572;&#24335;&#65306;&#38543;&#26426;&#20986;&#39064;, &#31572;&#38169;&#21363;&#22797;&#20301;</text></g><g id="elem_GMN7"><path d="M428,83.7568 L428,128.6468 L353.43,132.6468 L428,136.6468 L428,181.5454 A7,7 0 0 0 435,188.5454 L677,188.5454 A7,7 0 0 0 684,181.5454 L684,86.7568 L674,76.7568 L435,76.7568 A7,7 0 0 0 428,83.7568 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><path d="M674,76.7568 L674,83.2568 A3.5,3.5 0 0 0 677.5,86.7568 L684,86.7568 L674,76.7568 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="219" x="442" y="103.5122">&#19977;&#31181;&#30417;&#30563;&#20849;&#29992; checkpoint &#25171;&#21345;&#25968;&#25454;&#65306;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="99" x="442" y="120.6699">&#27425;&#25968; &#8594; &#21608;&#26399;&#20219;&#21153;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="99" x="442" y="137.8276">&#26102;&#38271; &#8594; &#38454;&#27573;&#27969;&#31243;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="112" x="442" y="154.9854">&#39034;&#24207; &#8594; &#29366;&#24577;&#26426;&#20998;&#25903;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="174" x="442" y="172.1431">&#65288;&#37197;&#32622;&#32454;&#33410;&#35265; 07 &#21306; WdgM&#65289;</text></g><!--link L3 to L2--><g id="link_L3_L2"><path d="M180,167.8968 C180,203.1468 180,251.7768 180,287.1468 " fill="none" id="L3-to-L2" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="180,293.1468,184,284.1468,180,288.1468,176,284.1468,180,293.1468" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="116" x="189" y="238.2441">WdgM &#21028;&#23450;&#20840;&#20307;&#20581;&#24247;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="84" x="205" y="254.082">&#25165;&#20801;&#35768;&#35302;&#21457;&#21890;&#29399;</text></g><!--link L2 to L1--><g id="link_L2_L1"><path d="M180,364.2268 C180,390.4568 180,420.3668 180,446.5768 " fill="none" id="L2-to-L1" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="180,452.5768,184,443.5768,180,447.5768,176,443.5768,180,452.5768" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="120" x="189" y="413.5541">&#22312;&#31383;&#21475;&#20869;&#25191;&#34892;&#21890;&#29399;&#21160;&#20316;</text></g><!--SRC=[PL9DJnDH5DtFhxXs0oIq5LsO620nOOax4pPiIZkM2SEyfanrIucjRM4OAeM1MYIrGAkn7qOfTLhYVp6zxysi-0lUrr4McamoxzsFS-uvzptGZBYUIQWGYKJlFvCnVIkQocpgONDTtLJ36siHZMwAgPcw2k9zcUyt-SZcnyxTg3eUxeVuzw4usmvXeIUFsFqnTlCXp5io8DgLFm75P2am6QmnqsIRaD3IQjpKcA78Vyn84dP8j7RHjVb95m-klEjUqEdTTEz6vwl6IYBvd1YVwTehTPf_gVEZtWn4OKcD9NJDe93Jzuz-oj0oIshnc3xjrrs2cmb1R0kM7yFy_9gUKHSN_sVqIZjuQVDs0mS3F70cTEApWtO3LfPU42aUxt3dqu9tK_OR7sP1Na-h2sZLUNiOm3yYU9Ocr7y8g5JiEgBwXbHDaI0w1PnJVubyfoDT6jd4urTjNdFnhUj_F9a52lkLKxI-uOKrlhK2eZaYIcNIALqIaQfmWhqsmejoWgSWFG8iN62dYhdM-FOGivVetgmQl6XXBkjr1bxp2kroC9L2FVVjSzIEjLOW6_CvNcnwzRsW44k4LLCCPggGrfBh9h2NvAW2C1uKHTEYHo7E6fZxAYejYA-hyOqKqmmJUF5GUdJKurQ7r55zi3VubNy7M6xnslbuECHINMOcwvja_9C-xrppwomvHPbWZPECAFNvTbPQLCZpIfUITwE2dxF4RKSCyxH6hvc5Xqy0zrm8tajHKOq4oCb_0m00]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="500" viewBox="0 0 1100 500">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1100" height="500" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="550" y="34" text-anchor="middle" class="title" font-size="18">看门狗监控漏斗：从“活着”到“活对了”再到“答对了”</text>
+  <text x="550" y="54" text-anchor="middle" class="subtitle" font-size="12">三层纵深收紧防线：WdgM 查程序流健康（决策） → 窗口 WDT 卡触发节奏 → 问答式 Q&amp;A 验明唯一合法执行流（执行）</text>
+
+  <!-- 3. 主视觉容器 -->
+  <rect x="24" y="70" width="1052" height="358" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 第 1 关：WdgM 三维程序流（宽入口 h=288, y=86..374） -->
+  <g filter="url(#card-shadow)">
+    <rect x="42" y="86" width="292" height="288" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="42" y="86" width="292" height="28" rx="12" fill="#DCE7F5"/>
+    <rect x="42" y="104" width="292" height="10" fill="#DCE7F5"/>
+    <text x="188" y="105" text-anchor="middle" class="label-blue" font-size="12">第 1 关 · WdgM 三监督（活对了？）</text>
+
+    <!-- Alive -->
+    <rect x="54" y="122" width="268" height="70" rx="8" fill="#FFFFFF" stroke="#9DB4D1" stroke-width="1.2"/>
+    <text x="68" y="140" class="label-blue" font-size="11.5">Alive 活监督（周期任务）</text>
+    <text x="68" y="158" class="body" font-size="11">查 checkpoint 到达次数 ∈ [min, max]</text>
+    <text x="68" y="176" class="muted" font-size="10.5">抓：停转(太少) / 死循环风暴(太多)</text>
+
+    <!-- Deadline -->
+    <rect x="54" y="200" width="268" height="70" rx="8" fill="#FFFFFF" stroke="#9DB4D1" stroke-width="1.2"/>
+    <text x="68" y="218" class="label-blue" font-size="11.5">Deadline 期限监督（阶段流程）</text>
+    <text x="68" y="236" class="body" font-size="11">查两 checkpoint 间耗时 ∈ [min, max]</text>
+    <text x="68" y="254" class="muted" font-size="10.5">抓：阻塞超时(太慢) / 跳过步骤(太快)</text>
+
+    <!-- Logical -->
+    <rect x="54" y="278" width="268" height="70" rx="8" fill="#FFFFFF" stroke="#9DB4D1" stroke-width="1.2"/>
+    <text x="68" y="296" class="label-blue" font-size="11.5">Logical 逻辑监督（状态机分支）</text>
+    <text x="68" y="314" class="body" font-size="11">查到达顺序符合预定义合法转移图</text>
+    <text x="68" y="332" class="muted" font-size="10.5">抓：控制流跑偏（无防抖直达 EXPIRED）</text>
+
+    <text x="188" y="364" text-anchor="middle" class="label-blue" font-size="10.5">全体激活 SE 健康才准许 WdgIf 续命</text>
+  </g>
+
+  <!-- 第 2 关：窗口 WDT（收紧中段 h=212, y=124..336） -->
+  <g filter="url(#card-shadow)">
+    <rect x="406" y="124" width="214" height="212" rx="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+    <rect x="406" y="124" width="214" height="28" rx="12" fill="#F9E0C7"/>
+    <rect x="406" y="142" width="214" height="10" fill="#F9E0C7"/>
+    <text x="513" y="143" text-anchor="middle" class="label-orange" font-size="12">第 2 关 · 窗口 WDT（节奏？）</text>
+
+    <rect x="418" y="164" width="190" height="44" rx="8" fill="#FFFFFF" stroke="#E5A272" stroke-width="1.2"/>
+    <text x="513" y="183" text-anchor="middle" class="label-orange" font-size="11.5">合法窗口 [T_open, T_close]</text>
+    <text x="513" y="200" text-anchor="middle" class="muted" font-size="10.5">以正常节奏执行，拒绝固定周期外</text>
+
+    <text x="422" y="232" class="label-red" font-size="11">• 喂早 (&lt; CW)：判跑飞 → 复位</text>
+    <text x="422" y="254" class="label-red" font-size="11">• 喂晚 (&gt; OW)：判卡死 → 复位</text>
+    <text x="422" y="280" class="body" font-size="11">• 仅由 WdgM 主循环单点触发</text>
+    <text x="422" y="302" class="muted" font-size="10.5">典型：TLF35584 / S32K3 SWT</text>
+    <text x="422" y="322" class="muted" font-size="10.5">独立于主系统时钟运行</text>
+  </g>
+
+  <!-- 第 3 关：问答式 Q&A（最窄精密验真 h=144, y=158..302） -->
+  <g filter="url(#card-shadow)">
+    <rect x="694" y="158" width="210" height="144" rx="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+    <rect x="694" y="158" width="210" height="28" rx="12" fill="#E3DAF7"/>
+    <rect x="694" y="176" width="210" height="10" fill="#E3DAF7"/>
+    <text x="799" y="177" text-anchor="middle" class="label-purple" font-size="12">第 3 关 · 问答 Q&amp;A（答对了？）</text>
+    <text x="708" y="206" class="body" font-size="11.5">• SBC 出随机 Challenge 题目</text>
+    <text x="708" y="227" class="body" font-size="11.5">• 按 Flash 算法算 Response</text>
+    <text x="708" y="248" class="body" font-size="11.5">• 消灭固定魔数“碰巧喂活”</text>
+    <text x="708" y="269" class="body" font-size="11.5">• 根除多处乱喂的散落调用</text>
+    <text x="708" y="290" class="muted" font-size="10.5">S32K3 对应 Keyed Service Seq</text>
+  </g>
+
+  <!-- 右侧结果双出口卡 -->
+  <g filter="url(#card-shadow)">
+    <rect x="932" y="140" width="128" height="80" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+    <text x="996" y="164" text-anchor="middle" class="label-green" font-size="12">全关通过</text>
+    <text x="996" y="186" text-anchor="middle" class="body" font-size="11">刷新硬件看门狗</text>
+    <text x="996" y="205" text-anchor="middle" class="body" font-size="11">系统继续安全运行</text>
+
+    <rect x="932" y="260" width="128" height="92" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.5"/>
+    <text x="996" y="283" text-anchor="middle" class="label-red" font-size="12">任一关拦截</text>
+    <text x="996" y="303" text-anchor="middle" class="body" font-size="11">停喂 / 立即复位</text>
+    <text x="996" y="321" text-anchor="middle" class="label-red" font-size="10.5">SBC 拉低 SS1/SS2</text>
+    <text x="996" y="339" text-anchor="middle" class="muted" font-size="10.5">物理切断安全负载</text>
+  </g>
+
+  <!-- 漏斗主通路正交箭头 -->
+  <line x1="334" y1="230" x2="401" y2="230" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <rect x="336" y="220" width="64" height="20" rx="10" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1"/>
+  <text x="368" y="234" text-anchor="middle" class="label-blue" font-size="10">准许喂狗</text>
+
+  <line x1="620" y1="230" x2="689" y2="230" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <rect x="623" y="220" width="64" height="20" rx="10" fill="#FFFFFF" stroke="#E07B39" stroke-width="1"/>
+  <text x="655" y="234" text-anchor="middle" class="label-orange" font-size="10">窗内触发</text>
+
+  <!-- 第 3 关 -> 全关通过 -->
+  <path d="M 904 222 L 917 222 L 917 180 L 927 180" fill="none" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <!-- 第 3 关 -> 任一关拦截 -->
+  <path d="M 904 246 L 917 246 L 917 306 L 927 306" fill="none" stroke="#D9534F" stroke-width="1.8" marker-end="url(#arr-red)"/>
+
+  <!-- 底部统一拦截汇流母线（y=398，零交叉无穿卡） -->
+  <path d="M 188 374 L 188 398 L 996 398 L 996 357" fill="none" stroke="#D9534F" stroke-width="1.6" marker-end="url(#arr-red)"/>
+  <line x1="513" y1="336" x2="513" y2="398" stroke="#D9534F" stroke-width="1.6"/>
+  <line x1="799" y1="302" x2="799" y2="398" stroke="#D9534F" stroke-width="1.6"/>
+  <rect x="424" y="388" width="252" height="20" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.1"/>
+  <text x="550" y="402" text-anchor="middle" class="label-red" font-size="10.5">任一层违规 → 进入安全关断 / 硬件复位</text>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="438" width="1052" height="48" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="550" y="458" text-anchor="middle" class="label-blue" font-size="12">FTTI 预算公式：T_detect_max + WdgMExpiredSupervisionCycleTol × T_WdgM + T_SBC_WDT_Expire + T_Actuator_Safe &lt; FTTI</text>
+  <text x="550" y="476" text-anchor="middle" class="muted" font-size="11">量产红线：禁 ISR 多点喂狗 · 量产固定 WdgDisableAllowed=FALSE · 须同时实现 MCU 周期读 SBC 状态反向互检</text>
+</svg>

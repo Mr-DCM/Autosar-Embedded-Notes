@@ -1,1 +1,108 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="614px" preserveAspectRatio="none" style="width:1152px;height:614px;background:#FFFFFF;" version="1.1" viewBox="0 0 1152 614" width="1152px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="433" x="352.5" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="397" x="370.5" y="42.0459">&#26500;&#24314;&#31995;&#32479;&#20840;&#26223;&#65306;&#36755;&#20837;&#21040;&#38236;&#20687;&#65288;&#23545;&#29031; MCU &#24037;&#20855;&#38142;&#65289;</text><!--cluster ?????????--><g id="cluster_&#36755;&#20837;&#65288;&#20320;&#20889;&#30340;&#37096;&#20998;&#65289;"><path d="M701,76.7568 L871,76.7568 A10.5,10.5 0 0 1 878,83.7568 L885,122.5137 L1138,122.5137 A7,7 0 0 1 1145,129.5137 L1145,214.0768 A7,7 0 0 1 1138,221.0768 L701,221.0768 A7,7 0 0 1 694,214.0768 L694,83.7568 A7,7 0 0 1 701,76.7568 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.4;"/><line style="stroke:#AAB8CC;stroke-width:1.4;" x1="694" x2="885" y1="122.5137" y2="122.5137"/><text fill="#4A5A72" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="162" x="706" y="105.8027">&#36755;&#20837;&#65288;&#20320;&#20889;&#30340;&#37096;&#20998;&#65289;</text></g><!--cluster Buildroot ? Yocto--><g id="cluster_Buildroot &#25110; Yocto"><path d="M263,76.7568 L436,76.7568 A10.5,10.5 0 0 1 443,83.7568 L450,122.5137 L644,122.5137 A7,7 0 0 1 651,129.5137 L651,470.2868 A7,7 0 0 1 644,477.2868 L263,477.2868 A7,7 0 0 1 256,470.2868 L256,83.7568 A7,7 0 0 1 263,76.7568 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.4;"/><line style="stroke:#AAB8CC;stroke-width:1.4;" x1="256" x2="450" y1="122.5137" y2="122.5137"/><text fill="#4A5A72" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="165" x="268" y="105.8027">Buildroot &#25110; Yocto</text></g><!--entity CFG--><g id="elem_CFG"><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="140" x="710" y="134.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="59" x="728" y="166.5122">defconfig</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="104" x="728" y="183.6699">&#26495;&#32423;&#36873;&#25321;&#19982;&#21253;&#24320;&#20851;</text></g><!--entity OVL--><g id="elem_OVL"><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="205" x="924.5" y="134.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="94" x="942.5" y="166.5122">board overlay /</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="169" x="942.5" y="183.6699">&#35774;&#22791;&#26641;&#12289;&#20869;&#26680;&#34917;&#19969;&#12289;&#37197;&#32622;&#25991;&#20214;</text></g><!--entity TC--><g id="elem_TC"><rect fill="#FFF2CC" height="70.3154" rx="7" ry="7" style="stroke:#BF9000;stroke-width:1.6;" width="140" x="272" y="134.7568"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="65" x="290" y="166.5122">&#20132;&#21449;&#24037;&#20855;&#38142;</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="104" x="290" y="183.6699">&#65288;&#21487;&#33258;&#20135;&#25110;&#22806;&#37096;&#65289;</text></g><!--entity SRC--><g id="elem_SRC"><rect fill="#FFF2CC" height="70.3154" rx="7" ry="7" style="stroke:#BF9000;stroke-width:1.6;" width="148" x="487" y="134.7568"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="39" x="505" y="166.5122">&#28304;&#30721;&#21253;</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="112" x="505" y="183.6699">&#65288;&#19979;&#36733; / &#26412;&#22320; git&#65289;</text></g><!--entity BUILD--><g id="elem_BUILD"><rect fill="#F0EBFA" height="70.3154" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="194" x="441" y="261.0768"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="65" x="459" y="292.8322">&#25353;&#20381;&#36182;&#25299;&#25169;</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="158" x="459" y="309.9899">&#36880;&#21253;&#32534;&#35793; + &#23433;&#35013;&#21040; staging</text></g><!--entity IMG--><g id="elem_IMG"><rect fill="#FDF0E3" height="70.3154" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="142" x="480" y="390.9668"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="67" x="498" y="422.7222">&#25171;&#21253; rootfs</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="106" x="498" y="439.8799">+ &#29983;&#25104;&#38236;&#20687; / SDK</text></g><!--entity OUT--><g id="elem_OUT"><rect fill="#EAF4E4" height="87.4731" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="172" x="465" y="520.8668"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="39" x="483" y="552.6222">&#20135;&#29289;&#65306;</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="136" x="483" y="569.7799">boot.img + rootfs.img</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="83" x="483" y="586.9376">+ &#21487;&#20998;&#21457; SDK</text></g><g id="elem_GMN17"><path d="M6,394.3868 L6,457.86 A7,7 0 0 0 13,464.86 L233,464.86 A7,7 0 0 0 240,457.86 L240,405.3868 L440.7,327.2168 L240,397.3868 L240,397.3868 L230,387.3868 L13,387.3868 A7,7 0 0 0 6,394.3868 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><path d="M230,387.3868 L230,393.8868 A3.5,3.5 0 0 0 233.5,397.3868 L240,397.3868 L230,387.3868 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="193" x="20" y="414.1422">MCU &#23545;&#29031;&#65306;&#37197;&#32622;&#24037;&#20855;&#29983;&#25104;&#37197;&#32622; +</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="173" x="20" y="431.2999">IDE &#20840;&#37327;&#32534;&#35793; + &#20135;&#32447;&#38236;&#20687;&#25171;&#21253;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="197" x="20" y="448.4576">&#8212;&#8212;&#36825;&#37324;&#20840;&#37096;&#33258;&#21160;&#21270;&#19988;&#20840;&#28304;&#30721;&#21487;&#28335;</text></g><!--link CFG to BUILD--><g id="link_CFG_BUILD"><path d="M712.59,205.5468 C679.02,222.7868 643.8973,240.8357 610.3873,258.0457 " fill="none" id="CFG-to-BUILD" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="605.05,260.7868,614.8833,260.2334,609.4977,258.5026,611.2285,253.117,605.05,260.7868" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link OVL to IMG--><g id="link_OVL_IMG"><path d="M962.31,205.4668 C871.31,254.0668 711.7624,339.2702 620.8424,387.8302 " fill="none" id="OVL-to-IMG" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="615.55,390.6568,625.3731,389.9451,619.9604,388.3013,621.6042,382.8885,615.55,390.6568" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link TC to BUILD--><g id="link_TC_BUILD"><path d="M396.6,205.5468 C423.78,222.7868 451.4824,240.3645 478.6324,257.5745 " fill="none" id="TC-to-BUILD" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="483.7,260.7868,478.2401,252.5899,479.477,258.1099,473.957,259.3468,483.7,260.7868" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link SRC to BUILD--><g id="link_SRC_BUILD"><path d="M554.59,205.5468 C551.4,222.7868 548.6535,237.6773 545.4635,254.8873 " fill="none" id="SRC-to-BUILD" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="544.37,260.7868,549.9433,252.6666,545.2813,255.8706,542.0773,251.2086,544.37,260.7868" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link BUILD to IMG--><g id="link_BUILD_IMG"><path d="M541.52,331.8468 C543.37,350.0368 545.0232,366.3176 546.8732,384.5176 " fill="none" id="BUILD-to-IMG" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="547.48,390.4868,550.5493,381.1285,546.9744,385.5125,542.5904,381.9375,547.48,390.4868" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link IMG to OUT--><g id="link_IMG_OUT"><path d="M551,461.5668 C551,479.4868 551,495.5768 551,514.6168 " fill="none" id="IMG-to-OUT" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="551,520.6168,555,511.6168,551,515.6168,547,511.6168,551,520.6168" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--SRC=[VPFVIzjG5CVVyrUSzLNQ_WFYWxeDcI9C7GpwahPf5anpIvfko1XKDBQPtTfILr1qTanf7SCAijcbF_nVjjoRvCb_OUScskA4mNt8ISxzdFFzdfD7YfPI2sa9Oh7u-1Y4gFbuhf1LeyOhAIj5rvCn1IF1K0nL0lPvc_PjzxBlze-fsM7xtPl1WJTgKFEKbY_yJuTqgtepADFkBzTimzBS6j2hKsfU-OtHpS0ISc9gNPGbY8HNCDCPjkZEldkmxMzrQ7a7aoBmLW3GfPGXQZAMZAIbJ8fe6KLEQEpeshNRVj5YksTExoEjc7HGfEPb1CGyp3rv2jFJIRKWpSpS9oI9gAU1l9PqLTo0U4BppaVqfCHQzJ_5JRfZibRF-tBgz3OnzCqFxl2SDKjE_sU0NNwnEC6-cqYOBIXgMYV405PkmakICiY3rXtxX5QjiGK9ZNjJxNgbRuxTnclqf8cw0z5OQNKE2sr8gahU_Ak0sJMtjObw0uJJs_M6GuW3E_nE3oz0Lemxnihp_q0gbZCwyduqsMw3MVM4vXThY7G7JQzRXocWvvRtrSGvGjuGPKMJ0-BisiBYF39p1JsdFh2MMGr40FSXaqzeK-3k7RDoBTm4x71b_bb0MLZYmo4wNWjzlETIsxNES94IMX8vCIKhOpSXaWSSYwxXUj1gVKnSNbj5egnBaeP0FlneT2RiLk0pun5M5T3LoGTkpoGAfTqbyXRvCu85ZHWI98bXa2oGp6qwX0iTx3Ps6svAEDnRrS4RcCBCXVd7W3-8NwgExUKoxUlGcT0spFjTtCFZNU_xfGhFt-hWSj3t7LffEhqz_ek5awzscTqL92qDlBM_]--></g></svg>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="540" viewBox="0 0 1100 540">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1100" height="540" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="550" y="34" text-anchor="middle" font-size="18" class="title">构建系统全景：输入到镜像（对照 MCU 工具链）</text>
+  <text x="550" y="54" text-anchor="middle" font-size="12" class="subtitle">Buildroot（单一 make 工程）与 Yocto（layer + recipe）全源码可复现流水线</text>
+
+  <!-- 3. 左侧：用户输入配置区 -->
+  <rect x="24" y="74" width="212" height="350" rx="14" fill="#F7F9FC" stroke="#7A96BC" stroke-width="1.4"/>
+  <rect x="38" y="84" width="184" height="24" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="130" y="100" text-anchor="middle" font-size="12" class="label-blue">输入（你定制的部分）</text>
+
+  <rect x="40" y="126" width="180" height="72" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="130" y="150" text-anchor="middle" font-size="12.5" class="label-blue">defconfig / Kconfig</text>
+  <text x="130" y="171" text-anchor="middle" font-size="11.5" class="body">板级选择与包开关</text>
+  <text x="130" y="188" text-anchor="middle" font-size="11" class="muted">声明最终镜像装什么</text>
+
+  <rect x="40" y="322" width="180" height="84" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="130" y="346" text-anchor="middle" font-size="12.5" class="label-blue">board overlay / layer</text>
+  <text x="130" y="367" text-anchor="middle" font-size="11.5" class="body">设备树 · 内核补丁</text>
+  <text x="130" y="386" text-anchor="middle" font-size="11.5" class="body">/etc 配置文件与覆盖层</text>
+
+  <!-- 4. 中间：Buildroot 或 Yocto 构建框架 -->
+  <rect x="260" y="74" width="612" height="350" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="276" y="84" width="240" height="24" rx="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.2"/>
+  <text x="396" y="100" text-anchor="middle" font-size="12" class="label-purple">Buildroot 或 Yocto（全源码构建）</text>
+
+  <!-- 中左列：工具链 + 源码包（上方留白 y=126..192 给 defconfig 连线直穿） -->
+  <rect x="276" y="198" width="160" height="56" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="356" y="220" text-anchor="middle" font-size="12.5" class="label-yellow">交叉工具链</text>
+  <text x="356" y="240" text-anchor="middle" font-size="11" class="body">可自产或引入外部链</text>
+
+  <rect x="276" y="264" width="160" height="56" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="356" y="286" text-anchor="middle" font-size="12.5" class="label-yellow">源码包 (DL_DIR)</text>
+  <text x="356" y="306" text-anchor="middle" font-size="11" class="body">上游下载 / 本地 Git</text>
+
+  <!-- 中中列：逐包编译 + staging -->
+  <rect x="482" y="126" width="174" height="194" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="569" y="156" text-anchor="middle" font-size="12.5" class="label-purple">按依赖拓扑逐包编译</text>
+  <text x="569" y="178" text-anchor="middle" font-size="12.5" class="label-purple">+ 安装到 staging</text>
+  <text x="569" y="210" text-anchor="middle" font-size="11.5" class="body">fetch → configure</text>
+  <text x="569" y="232" text-anchor="middle" font-size="11.5" class="body">compile → install</text>
+  <text x="569" y="264" text-anchor="middle" font-size="11" class="muted">全链统一 sysroot 编译</text>
+  <text x="569" y="284" text-anchor="middle" font-size="11" class="muted">支持 sstate 缓存加速</text>
+
+  <!-- 中右列：打包 rootfs + 镜像/SDK -->
+  <rect x="698" y="176" width="158" height="230" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="777" y="212" text-anchor="middle" font-size="12.5" class="label-orange">打包 rootfs</text>
+  <text x="777" y="232" text-anchor="middle" font-size="12.5" class="label-orange">+ 生成镜像 / SDK</text>
+  <text x="777" y="268" text-anchor="middle" font-size="11.5" class="body">剥离调试符号裁剪体积</text>
+  <text x="777" y="292" text-anchor="middle" font-size="11.5" class="body">合入 overlay / bbappend</text>
+  <text x="777" y="324" text-anchor="middle" font-size="11.5" class="body">打包分区镜像与</text>
+  <text x="777" y="344" text-anchor="middle" font-size="11.5" class="body">带 sysroot 的交叉 SDK</text>
+
+  <!-- 5. 右侧：交付产物 -->
+  <rect x="898" y="182" width="178" height="218" rx="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6" filter="url(#card-shadow)"/>
+  <text x="987" y="212" text-anchor="middle" font-size="12.5" class="label-green">可复现产物</text>
+
+  <rect x="912" y="230" width="150" height="42" rx="8" fill="#FFFFFF" stroke="#8EBE82" stroke-width="1.2"/>
+  <text x="987" y="255" text-anchor="middle" font-size="11.5" class="label-green">boot.img + dtb</text>
+
+  <rect x="912" y="284" width="150" height="42" rx="8" fill="#FFFFFF" stroke="#8EBE82" stroke-width="1.2"/>
+  <text x="987" y="309" text-anchor="middle" font-size="11.5" class="label-green">rootfs.img (根文件系统)</text>
+
+  <rect x="912" y="338" width="150" height="42" rx="8" fill="#FFFFFF" stroke="#8EBE82" stroke-width="1.2"/>
+  <text x="987" y="363" text-anchor="middle" font-size="11.5" class="label-green">可分发 SDK (sysroot)</text>
+
+  <!-- 6. 零交叉水平连线 -->
+  <line x1="220" y1="162" x2="478" y2="162" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <line x1="436" y1="226" x2="478" y2="226" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <line x1="436" y1="292" x2="478" y2="292" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <line x1="656" y1="234" x2="694" y2="234" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <line x1="220" y1="364" x2="694" y2="364" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <line x1="856" y1="291" x2="894" y2="291" stroke="#E07B39" stroke-width="2" marker-end="url(#arr-orange)"/>
+
+  <!-- 7. 底部工程总结栏 -->
+  <rect x="24" y="442" width="1052" height="74" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="550" y="468" text-anchor="middle" font-size="12.5" class="label-blue">MCU 工具链对照：配置工具生成代码 + IDE 全量编译 + 产线镜像打包 —— 此处全自动化且全源码可溯</text>
+  <text x="550" y="494" text-anchor="middle" font-size="11" class="muted">选型分工：Buildroot 单一 make 工程（一天上手，适合原型/中小系统）；Yocto 凭 layer + bbappend 分层覆盖支撑量产与车载 AGL。</text>
+</svg>

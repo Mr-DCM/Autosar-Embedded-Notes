@@ -1,1 +1,135 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="692px" preserveAspectRatio="none" style="width:962px;height:692px;background:#FFFFFF;" version="1.1" viewBox="0 0 962 692" width="962px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="360" x="294" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="324" x="312" y="42.0459">&#20998;&#23618;&#20070;&#26550;&#65306;&#27599;&#26412;&#20070;&#38271;&#22312;&#25104;&#38271;&#36335;&#32447;&#30340;&#21738;&#19968;&#33410;</text><!--cluster L1 ????????? + ??????--><g id="cluster_L1 &#20070;&#26550;&#65288;&#25171;&#22320;&#22522;&#65306;&#35821;&#35328; + &#35745;&#31639;&#26426;&#30452;&#35273;&#65289;"><path d="M79,76.7568 L407,76.7568 A10.5,10.5 0 0 1 414,83.7568 L421,122.5137 L948,122.5137 A7,7 0 0 1 955,129.5137 L955,214.0668 A7,7 0 0 1 948,221.0668 L79,221.0668 A7,7 0 0 1 72,214.0668 L72,83.7568 A7,7 0 0 1 79,76.7568 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.4;"/><line style="stroke:#AAB8CC;stroke-width:1.4;" x1="72" x2="421" y1="122.5137" y2="122.5137"/><text fill="#4A5A72" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="320" x="84" y="105.8027">L1 &#20070;&#26550;&#65288;&#25171;&#22320;&#22522;&#65306;&#35821;&#35328; + &#35745;&#31639;&#26426;&#30452;&#35273;&#65289;</text></g><!--cluster L2 ????????? + ???--><g id="cluster_L2 &#20070;&#26550;&#65288;&#24314;&#26694;&#26550;&#65306;&#31995;&#32479; + &#39046;&#22495;&#65289;"><path d="M58,245.0668 L332,245.0668 A10.5,10.5 0 0 1 339,252.0668 L346,290.8237 L724,290.8237 A7,7 0 0 1 731,297.8237 L731,508.6968 A7,7 0 0 1 724,515.6968 L58,515.6968 A7,7 0 0 1 51,508.6968 L51,252.0668 A7,7 0 0 1 58,245.0668 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.4;"/><line style="stroke:#AAB8CC;stroke-width:1.4;" x1="51" x2="346" y1="290.8237" y2="290.8237"/><text fill="#4A5A72" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="266" x="63" y="274.1127">L2 &#20070;&#26550;&#65288;&#24314;&#26694;&#26550;&#65306;&#31995;&#32479; + &#39046;&#22495;&#65289;</text></g><!--cluster L3 ??????????? + ?????--><g id="cluster_L3 &#20070;&#26550;&#65288;&#24320;&#35270;&#37326;&#65306;&#39046;&#22495;&#32437;&#28145; + &#24037;&#31243;&#32032;&#20859;&#65289;"><path d="M13,539.6968 L359,539.6968 A10.5,10.5 0 0 1 366,546.6968 L373,585.4537 L477,585.4537 A7,7 0 0 1 484,592.4537 L484,677.0168 A7,7 0 0 1 477,684.0168 L13,684.0168 A7,7 0 0 1 6,677.0168 L6,546.6968 A7,7 0 0 1 13,539.6968 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.4;"/><line style="stroke:#AAB8CC;stroke-width:1.4;" x1="6" x2="373" y1="585.4537" y2="585.4537"/><text fill="#4A5A72" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="338" x="18" y="568.7427">L3 &#20070;&#26550;&#65288;&#24320;&#35270;&#37326;&#65306;&#39046;&#22495;&#32437;&#28145; + &#24037;&#31243;&#32032;&#20859;&#65289;</text></g><!--entity B11--><g id="elem_B11"><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="119" x="88.5" y="134.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="48" x="106.5" y="166.5122">C&#21644;&#25351;&#38024;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="83" x="106.5" y="183.6699">Pointers on C</text></g><!--entity B12--><g id="elem_B12"><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="153" x="282.5" y="134.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="74" x="300.5" y="166.5122">C&#38519;&#38449;&#19982;&#32570;&#38519;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="117" x="300.5" y="183.6699">C Traps and Pitfalls</text></g><!--entity B13--><g id="elem_B13"><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="176" x="510" y="134.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="61" x="528" y="166.5122">C&#19987;&#23478;&#32534;&#31243;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="140" x="528" y="183.6699">Expert C Programming</text></g><!--entity B14--><g id="elem_B14"><rect fill="#EAF4E4" height="70.3154" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="179" x="760.5" y="134.7568"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="26" x="778.5" y="166.5122">&#32534;&#30721;</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="143" x="778.5" y="183.6699">Code: &#20174;&#20108;&#36827;&#21046;&#21040;&#35745;&#31639;&#26426;</text></g><!--entity B21--><g id="elem_B21"><rect fill="#FDF0E3" height="70.3154" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="153" x="67.5" y="303.0668"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="117" x="85.5" y="334.8222">&#28145;&#20837;&#29702;&#35299;&#35745;&#31639;&#26426;&#31995;&#32479;</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="42" x="85.5" y="351.9799">CSAPP</text></g><!--entity B22--><g id="elem_B22"><rect fill="#FDF0E3" height="70.3154" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="127" x="295.5" y="303.0668"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="91" x="313.5" y="334.8222">&#31243;&#24207;&#21592;&#33258;&#25105;&#20462;&#20859;</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="91" x="313.5" y="351.9799">&#38142;&#25509;&#12289;&#35013;&#36733;&#19982;&#24211;</text></g><!--entity B23--><g id="elem_B23"><rect fill="#FDF0E3" height="70.3154" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="217" x="497.5" y="303.0668"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="181" x="515.5" y="334.8222">&#23884;&#20837;&#24335;&#23454;&#26102;&#25805;&#20316;&#31995;&#32479; &#956;C/OS-III</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="104" x="515.5" y="351.9799">&#20869;&#26680;&#26426;&#21046;&#21442;&#32771;&#23454;&#29616;</text></g><!--entity B24--><g id="elem_B24"><rect fill="#EAF4E4" height="70.3154" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="140" x="74" y="429.3868"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="104" x="92" y="461.1422">&#21338;&#19990;&#27773;&#36710;&#24037;&#31243;&#25163;&#20876;</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="91" x="92" y="478.2999">&#27773;&#36710;&#20840;&#39046;&#22495;&#36895;&#26597;</text></g><!--entity B25--><g id="elem_B25"><rect fill="#EAF4E4" height="70.3154" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="254" x="289" y="429.3868"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="218" x="307" y="461.1422">AUTOSAR&#35268;&#33539;&#19982;&#36710;&#29992;&#25511;&#21046;&#22120;&#36719;&#20214;&#24320;&#21457;</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="78" x="307" y="478.2999">&#22269;&#20869;&#20837;&#38376;&#24120;&#22791;</text></g><!--entity B31--><g id="elem_B31"><rect fill="#F0EBFA" height="70.3154" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="243" x="22.5" y="597.6968"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="207" x="40.5" y="629.4522">Automotive Software Engineering</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="104" x="40.5" y="646.6099">&#25972;&#36710;&#36719;&#20214;&#24037;&#31243;&#35270;&#37326;</text></g><!--entity B32--><g id="elem_B32"><rect fill="#F0EBFA" height="70.3154" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="127" x="340.5" y="597.6968"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="52" x="358.5" y="629.4522">&#20195;&#30721;&#22823;&#20840;</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="91" x="358.5" y="646.6099">&#24037;&#31243;&#23454;&#36341;&#26041;&#27861;&#35770;</text></g><!--link B11 to B12--><!--link B12 to B13--><!--link B13 to B14--><!--link B21 to B22--><!--link B22 to B23--><!--link B21 to B24--><!--link B24 to B25--><!--link B31 to B32--><!--link B12 to B22--><!--link B24 to B31--><!--SRC=[TLHRRn9157xdLunzDRJfRdqnnWI93qrCIgG-YG_RCjADC4kMHKsC2Qr2mL9enTw9L7k1D4hRs08k8F_0F-7ExEoJVy6piBrW8Tc7tJavtpdVPVQMJ6R3yI16ewDZbu-cAE7OM3GU2RkrEHp1xXSpep9ykJHP2sD4qobwkc3yF6IVQtzRs-mupuhVuDDQwz1YXQLNu8NNZqszOsw_fuKZev7W7nPSBas98ar1CugcAH4Kb5KygyaASRcYqkmBAOJHoADnT06RPfa2BPxGaWuZ-F5tNacWsuXNlvZL3LRKpPqpNixyRML6q1iNGZQKH4Amt8YNViooxABrCHqWFaKc6bPZI278EuAa67emFexktPi9n_7z-__rMLjrQ_FKQEJCbWxl0U95qweKZI69195FrfvBuN3C0H66WHYD0gtMpDQwMLaAa8UlerZLa1VvL2MaIf68J48EWZW4mMxTdOVXIX3VHKOpP-XPtjcXwHfDdrpITq0c02IaOaowA3OtzzCvEHZ4v9agX-Oqjxrgjo8Cg8ZTYZYWCk5wUzqLuSeLsjJPbrJFUFD7qsoMm1NhQugMIeFCOFLJcZmmLrAyl7VbNRSFAFezFb-FYM2xegZGTLEGoXBLytHraoyUiVIgqQdIP3D0hC8lbZluavZdUqdUReDjL2yuOC9GC7gUXNreAq-hdzb6ZHMMZNRHuV6xvHsRyhid9oS3XAQIRBS1kzgwvnTuuXqqcBaJPu0uVC3ojj5OPwTjtZwazGDOdcMMQ2eR8CvPij9JoqgKMEd0mUltyHgSvydqbD_pc9VVy-mxu0W8vgSAovNjlROgl7riD6kqbQ3vLLXwfmrx0pzheq8R3Rg_wC3VwO-9C20cGZScme2O2EB_FK7b5R4B4zt2n82ME_tv4Q_bfvNWvPIrc8Fyz8GmzND82QIe9vTvjWl-3igI9mw_3KMJNsBaLvvhhoGLeuSa91ECLRXNeF3Q6UZZQD85wutggI3Q4Ol6rMZuXcb6Sm_k7DqlWpiWOxSL_ERrSxR-a_rOurNdmeb2FuODUeEzADZi-wxSXMA2gqylvrWS_mS0]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="590" viewBox="0 0 1100 590">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1100" height="590" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="550" y="34" text-anchor="middle" font-size="18" class="title">分层书架：每本书长在成长路线的哪一节</text>
+  <text x="550" y="54" text-anchor="middle" font-size="12" class="subtitle">书籍属文献第三梯队（体系层）· L1 打语言与计算机地基 → L2 建系统与汽车领域框架 → L3 开工程纵深视野</text>
+
+  <!-- 3. L1 书架 (y=72..196) -->
+  <rect x="24" y="72" width="1052" height="124" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="42" y="80" width="328" height="24" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="206" y="96" text-anchor="middle" font-size="12" class="label-blue">L1 书架：打地基（语言 + 计算机直觉）</text>
+  <text x="386" y="96" font-size="11" class="muted">适合入职第 1 年，补齐 C 指针、内存模型与开关到 CPU 的底层直觉</text>
+
+  <!-- L1 4本书 (x=42, 294, 546, 798; w=236; gap=16) -->
+  <rect x="42" y="112" width="236" height="72" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="43" y="113" width="234" height="26" rx="9" fill="#DCE7F5"/>
+  <text x="160" y="131" text-anchor="middle" font-size="12.5" class="label-blue">《C和指针》</text>
+  <text x="160" y="155" text-anchor="middle" font-size="11.5" class="body">Pointers on C · 指针/数组/内存</text>
+  <text x="160" y="173" text-anchor="middle" font-size="11" class="muted">指针专题过一遍 + 课后题挑做</text>
+
+  <rect x="294" y="112" width="236" height="72" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="295" y="113" width="234" height="26" rx="9" fill="#DCE7F5"/>
+  <text x="412" y="131" text-anchor="middle" font-size="12.5" class="label-blue">《C陷阱与缺陷》</text>
+  <text x="412" y="155" text-anchor="middle" font-size="11.5" class="body">C Traps and Pitfalls</text>
+  <text x="412" y="173" text-anchor="middle" font-size="11" class="muted">写 C 半年回看 · 声明/优先级/链接陷阱</text>
+
+  <rect x="546" y="112" width="236" height="72" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="547" y="113" width="234" height="26" rx="9" fill="#DCE7F5"/>
+  <text x="664" y="131" text-anchor="middle" font-size="12.5" class="label-blue">《C专家编程》</text>
+  <text x="664" y="155" text-anchor="middle" font-size="11.5" class="body">Expert C Programming</text>
+  <text x="664" y="173" text-anchor="middle" font-size="11" class="muted">声明由内向外解析 / 数组差异 / 可移植性</text>
+
+  <rect x="798" y="112" width="260" height="72" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="799" y="113" width="258" height="26" rx="9" fill="#D5E9CB"/>
+  <text x="928" y="131" text-anchor="middle" font-size="12.5" class="label-green">《编码》Code</text>
+  <text x="928" y="155" text-anchor="middle" font-size="11.5" class="body">从电报继电器到 CPU 的计算机自建史</text>
+  <text x="928" y="173" text-anchor="middle" font-size="11" class="muted">建立“寄存器即一排可控开关”直觉</text>
+
+  <!-- 进阶箭头 L1 -> L2 -->
+  <line x1="550" y1="196" x2="550" y2="215" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- 4. L2 书架 (y=218..364) -->
+  <rect x="24" y="218" width="1052" height="146" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="42" y="226" width="332" height="24" rx="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.2"/>
+  <text x="208" y="242" text-anchor="middle" font-size="12" class="label-orange">L2 书架：建框架（系统内核 + 汽车领域）</text>
+  <text x="390" y="242" font-size="11" class="muted">做 MCAL / 启动代码 / RTOS / AUTOSAR 阶段按问题跳章对照阅读</text>
+
+  <!-- L2 5本书 (x=42, 248, 454, 660, 866; w=190; gap=16; y=258..352, h=94) -->
+  <rect x="42" y="258" width="190" height="94" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="43" y="259" width="188" height="34" rx="9" fill="#FAE2CC"/>
+  <text x="137" y="274" text-anchor="middle" font-size="12" class="label-orange">《深入理解计算机系统》</text>
+  <text x="137" y="289" text-anchor="middle" font-size="11" class="label-orange">CSAPP</text>
+  <text x="137" y="313" text-anchor="middle" font-size="11" class="body">程序机器级完整生命周期</text>
+  <text x="137" y="331" text-anchor="middle" font-size="11" class="body">按问题选读链接/异常/并发</text>
+  <text x="137" y="346" text-anchor="middle" font-size="10.5" class="muted">切忌从头到尾硬啃</text>
+
+  <rect x="248" y="258" width="190" height="94" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="249" y="259" width="188" height="34" rx="9" fill="#FAE2CC"/>
+  <text x="343" y="274" text-anchor="middle" font-size="12" class="label-orange">《程序员自我修养》</text>
+  <text x="343" y="289" text-anchor="middle" font-size="11" class="label-orange">链接、装载与库</text>
+  <text x="343" y="313" text-anchor="middle" font-size="11" class="body">编译/ELF/符号与重定位</text>
+  <text x="343" y="331" text-anchor="middle" font-size="11" class="body">读启动文件与链接脚本同期读</text>
+  <text x="343" y="346" text-anchor="middle" font-size="10.5" class="muted">与分散加载笔记互相印证</text>
+
+  <rect x="454" y="258" width="190" height="94" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="455" y="259" width="188" height="34" rx="9" fill="#FAE2CC"/>
+  <text x="549" y="274" text-anchor="middle" font-size="12" class="label-orange">《嵌入式实时操作系统</text>
+  <text x="549" y="289" text-anchor="middle" font-size="11" class="label-orange">μC/OS-III》</text>
+  <text x="549" y="313" text-anchor="middle" font-size="11" class="body">RTOS 内核完整源码级教材</text>
+  <text x="549" y="331" text-anchor="middle" font-size="11" class="body">对照优先级抢占与信号量</text>
+  <text x="549" y="346" text-anchor="middle" font-size="10.5" class="muted">当“带注释源码”读</text>
+
+  <rect x="660" y="258" width="190" height="94" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="661" y="259" width="188" height="34" rx="9" fill="#D5E9CB"/>
+  <text x="755" y="274" text-anchor="middle" font-size="12" class="label-green">《博世汽车工程手册》</text>
+  <text x="755" y="289" text-anchor="middle" font-size="11" class="label-green">Bosch Automotive</text>
+  <text x="755" y="313" text-anchor="middle" font-size="11" class="body">动力/底盘/电气/网络/安全</text>
+  <text x="755" y="331" text-anchor="middle" font-size="11" class="body">案头整车词表，按需随时查</text>
+  <text x="755" y="346" text-anchor="middle" font-size="10.5" class="muted">没有“读完”一说</text>
+
+  <rect x="866" y="258" width="192" height="94" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="867" y="259" width="190" height="34" rx="9" fill="#D5E9CB"/>
+  <text x="962" y="274" text-anchor="middle" font-size="12" class="label-green">《AUTOSAR 规范与</text>
+  <text x="962" y="289" text-anchor="middle" font-size="11" class="label-green">车用控制器软件开发》</text>
+  <text x="962" y="313" text-anchor="middle" font-size="11" class="body">国内 AUTOSAR 分层入门书</text>
+  <text x="962" y="331" text-anchor="middle" font-size="11" class="body">快读建坐标，不作行为裁决</text>
+  <text x="962" y="346" text-anchor="middle" font-size="10.5" class="muted">细节一律以 SWS 原文为准</text>
+
+  <!-- 进阶箭头 L2 -> L3 -->
+  <line x1="550" y1="364" x2="550" y2="383" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- 5. L3 书架 (y=386..508) -->
+  <rect x="24" y="386" width="1052" height="122" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="42" y="394" width="332" height="24" rx="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.2"/>
+  <text x="208" y="410" text-anchor="middle" font-size="12" class="label-purple">L3 书架：开视野（领域纵深 + 工程素养）</text>
+  <text x="390" y="410" font-size="11" class="muted">做过完整项目或遇质量复盘时选读，严禁地基未打直接跳级</text>
+
+  <!-- L3 2本书 -->
+  <rect x="42" y="426" width="496" height="70" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="43" y="427" width="494" height="26" rx="9" fill="#E3DAF7"/>
+  <text x="290" y="445" text-anchor="middle" font-size="12.5" class="label-purple">《Automotive Software Engineering》（SAE）</text>
+  <text x="290" y="469" text-anchor="middle" font-size="11.5" class="body">整车视角的软件工程流程（Schäuffele &amp; Zurawka）· 选读流程章节</text>
+  <text x="290" y="487" text-anchor="middle" font-size="11" class="muted">建立“嵌入式软件只是整车 V 模型开发一环”的全局工程视野</text>
+
+  <rect x="562" y="426" width="496" height="70" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="563" y="427" width="494" height="26" rx="9" fill="#E3DAF7"/>
+  <text x="810" y="445" text-anchor="middle" font-size="12.5" class="label-purple">《代码大全》（Code Complete）</text>
+  <text x="810" y="469" text-anchor="middle" font-size="11.5" class="body">构建软件的通用工程方法 · 设计复杂度控制 / 防御式编程 / 系统调试</text>
+  <text x="810" y="487" text-anchor="middle" font-size="11" class="muted">按目录跳读作质量复盘字典 · 切忌拿 AI 摘要替代亲自搭建框架</text>
+
+  <!-- 6. 底部工程总结栏 -->
+  <rect x="24" y="522" width="1052" height="54" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="550" y="543" text-anchor="middle" font-size="12.5" class="label-blue">读书五条方法论：1. 书建框架不供检索 · 2. 目录读两遍（字典式进攻）· 3. 一书一产出（至少 3 条原则落库）</text>
+  <text x="550" y="563" text-anchor="middle" font-size="11" class="muted">4. 书与芯片手册成对使用（通用机制配 RM/UM 事实）· 5. 核对译文术语与版次（高性价比主线：L1 三本 C 经典 + 《程序员自我修养》）</text>
+</svg>

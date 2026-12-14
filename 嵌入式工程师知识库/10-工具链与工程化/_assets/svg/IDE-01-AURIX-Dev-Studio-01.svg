@@ -1,1 +1,125 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="678px" preserveAspectRatio="none" style="width:347px;height:678px;background:#FFFFFF;" version="1.1" viewBox="0 0 347 678" width="347px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="314" x="15" y="15"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="278" x="33" y="52.0459">ADS &#19968;&#26465;&#40857;&#65306;&#20174;&#31354;&#24037;&#31243;&#21040;&#26495;&#19978;&#36816;&#34892;</text><ellipse cx="173.5" cy="90.7568" fill="#1F3A5F" rx="10" ry="10" style="stroke:#5A6B84;stroke-width:1.0;"/><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="292" x="27.5" y="120.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="256" x="45.5" y="152.5122">File &gt; New &gt; AURIX Development Project</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="141" x="45.5" y="169.6699">&#36873;&#22120;&#20214;(TC377TP)&#19982;&#26495;&#21345;</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="267" x="40" y="211.0723"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="178" x="58" y="242.8276">&#21521;&#23548;&#21246;&#36873; iLLD &#39537;&#21160;&#19982;&#22806;&#35774;&#31034;&#20363;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="231" x="58" y="259.9854">(GPIO/CAN/ADC &#27169;&#26495;&#20195;&#30721;&#25335;&#36125;&#36827;&#24037;&#31243;)</text><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="241" x="53" y="301.3877"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="205" x="71" y="333.1431">&#20889;&#24212;&#29992; / ConfigWizard &#25913;&#22806;&#35774;&#37197;&#32622;</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="224" x="61.5" y="374.5454"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="70" x="79.5" y="406.3008">Ctrl+B &#32534;&#35793;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="188" x="79.5" y="423.4585">TASKING &#20135;&#20986; .elf/.hex + .map</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="274" x="36.5" y="464.8608"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="83" x="54.5" y="496.6162">Run &gt; Debug</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="238" x="54.5" y="513.7739">&#32463; DAP miniWiggler &#25830;&#20889; Flash&#12289;&#19979;&#26029;&#28857;</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="140" x="103.5" y="555.1763"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="52" x="121.5" y="586.9316">&#26495;&#19978;&#39564;&#35777;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="104" x="121.5" y="604.0894">&#19981;&#23545;&#23601;&#22238;&#21040;&#31532;&#19977;&#27493;</text><ellipse cx="173.5" cy="656.4917" fill="none" rx="11" ry="11" style="stroke:#5A6B84;stroke-width:1.0;"/><ellipse cx="173.5" cy="656.4917" fill="#1F3A5F" rx="6" ry="6" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="173.5" x2="173.5" y1="100.7568" y2="120.7568"/><polygon fill="#5A6B84" points="169.5,110.7568,173.5,120.7568,177.5,110.7568,173.5,114.7568" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="173.5" x2="173.5" y1="191.0723" y2="211.0723"/><polygon fill="#5A6B84" points="169.5,201.0723,173.5,211.0723,177.5,201.0723,173.5,205.0723" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="173.5" x2="173.5" y1="281.3877" y2="301.3877"/><polygon fill="#5A6B84" points="169.5,291.3877,173.5,301.3877,177.5,291.3877,173.5,295.3877" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="173.5" x2="173.5" y1="354.5454" y2="374.5454"/><polygon fill="#5A6B84" points="169.5,364.5454,173.5,374.5454,177.5,364.5454,173.5,368.5454" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="173.5" x2="173.5" y1="444.8608" y2="464.8608"/><polygon fill="#5A6B84" points="169.5,454.8608,173.5,464.8608,177.5,454.8608,173.5,458.8608" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="173.5" x2="173.5" y1="535.1763" y2="555.1763"/><polygon fill="#5A6B84" points="169.5,545.1763,173.5,555.1763,177.5,545.1763,173.5,549.1763" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="173.5" x2="173.5" y1="625.4917" y2="645.4917"/><polygon fill="#5A6B84" points="169.5,635.4917,173.5,645.4917,177.5,635.4917,173.5,639.4917" style="stroke:#5A6B84;stroke-width:1.0;"/><!--SRC=[FL3HIXj157tFLzo-AUBkGny4XS9s5oLKqg0fzc5Veex9jBEpOJDfIv-IGbjrZLKQ0gcaD5JRjQXHA7MpIPEFwSpExbD_eIE1mkN2XNFEFUVSmtIBrBOHQ9h-VvZhagfUgJbadfMHW-QVRsfONHc66K5WMEl0mthSxQNZpj_H9puybEUHk3sJWIzsh-FkX8VxoUGewHraggpeiSpYCbQy1v13BzKsdgnbduA5NY3YLXn46UGzzndQOZPDwtkY4_3Xhvc2UNzXeP2VvU6X4XJDtb9cKHmTY_v8-6C50xowQa5wVYFs0uKHf-taQYnF8pxsRJgpaiy-raqZfnkM2N7Gk_Cq_2g_D6B_DldPJIOdKxkpTwhlEY9goLO0EfWktS6b3Voww6r3t1fCPTEtJVdxIa5Dvf6vXo17xQH_RDE2iVuecri17dqNxoFG4DdHjJ9w1NEWESMA8gpLg0fieSrQoQPo-04i8myEfdW3bqe4UH1__AR-mp8fLij_wWqU-d7xKhuPAEwqn_J7GT9ls9I7JT4VYEiRSV9PbImlBdYu5r-UBQcAtSe_]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="506" viewBox="0 0 1100 506">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+  </defs>
+
+  <!-- 白底画布 -->
+  <rect x="0" y="0" width="1100" height="506" fill="#FFFFFF"/>
+
+  <!-- 标题区 -->
+  <text x="550" y="34" font-size="18" text-anchor="middle" class="title">ADS 一条龙：从空工程到板上运行</text>
+  <text x="550" y="54" font-size="12" text-anchor="middle" class="subtitle">AURIX Dev Studio (Eclipse CDT) + iLLD 驱动 + TASKING TriCore 评估版 + DAP miniWiggler 开发迭代闭环</text>
+
+  <!-- 主视觉容器 -->
+  <rect x="24" y="72" width="1052" height="358" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- Row 1：步骤 ① ② ③ (y=96..218) -->
+  <!-- ① 新建工程与选型 -->
+  <rect x="46" y="96" width="270" height="122" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="47" y="97" width="268" height="30" rx="9" fill="#DCE7F5"/>
+  <text x="181" y="117" font-size="12.5" text-anchor="middle" class="label-blue">① 新建工程与器件选型</text>
+  <text x="62" y="146" font-size="11" class="body">• File &gt; New &gt; AURIX Dev Project</text>
+  <text x="62" y="166" font-size="11" class="body">• 选器件（如 TC377TP 三核）与板卡</text>
+  <text x="62" y="186" font-size="11" class="body">• 选单核或多核工程模板</text>
+  <text x="62" y="206" font-size="10.5" class="muted">自制板选通用模板后再行配时钟</text>
+
+  <!-- ② 勾选 iLLD 驱动与模板 -->
+  <rect x="372" y="96" width="270" height="122" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="373" y="97" width="268" height="30" rx="9" fill="#D9ECD0"/>
+  <text x="507" y="117" font-size="12.5" text-anchor="middle" class="label-green">② 勾选 iLLD 驱动与示例</text>
+  <text x="388" y="146" font-size="11" class="body">• 拷入 Libraries/ (iLLD/Infra/Service)</text>
+  <text x="388" y="166" font-size="11" class="body">• 附带 _Templates 示例与启动代码</text>
+  <text x="388" y="186" font-size="11" class="body">• 含基础 *.lsl 链接脚本模板</text>
+  <text x="388" y="206" font-size="10.5" class="muted">Libraries/ 原则上只读，勿直接手改</text>
+
+  <!-- ③ 写应用 / ConfigWizard 配外设 -->
+  <rect x="698" y="96" width="270" height="122" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="699" y="97" width="268" height="30" rx="9" fill="#E3D9F6"/>
+  <text x="833" y="117" font-size="12.5" text-anchor="middle" class="label-purple">③ 写应用 / ConfigWizard 配置</text>
+  <text x="714" y="146" font-size="11" class="body">• ConfigWizard 图形配时钟/GPIO/中断</text>
+  <text x="714" y="166" font-size="11" class="body">• 编写业务源码，归属各核地址空间</text>
+  <text x="714" y="186" font-size="11" class="body">• MemMap / #pragma section 对齐 *.lsl</text>
+  <text x="714" y="206" font-size="10.5" class="muted">图形配置生成物勿手摸，改完再保存</text>
+
+  <!-- Row 2：步骤 ④ ⑤ ⑥ (y=282..404) -->
+  <!-- ④ Ctrl+B 编译链接 -->
+  <rect x="46" y="282" width="270" height="122" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="47" y="283" width="268" height="30" rx="9" fill="#FADEC4"/>
+  <text x="181" y="303" font-size="12.5" text-anchor="middle" class="label-orange">④ Ctrl+B 编译链接 (TASKING)</text>
+  <text x="62" y="332" font-size="11" class="body">• Settings 配优化 (-O0~-O3) 与 *.lsl</text>
+  <text x="62" y="352" font-size="11" class="body">• 产出 .elf / .hex 与段水位 .map</text>
+  <text x="62" y="372" font-size="11" class="body">• Console 视图核对等效命令行参数</text>
+  <text x="62" y="392" font-size="10.5" class="muted">评估版限原型；量产交付须商业授权</text>
+
+  <!-- ⑤ Run > Debug 烧录调试 -->
+  <rect x="372" y="282" width="270" height="122" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="373" y="283" width="268" height="30" rx="9" fill="#FBE6A2"/>
+  <text x="507" y="303" font-size="12.5" text-anchor="middle" class="label-yellow">⑤ Run &gt; Debug 烧录与调试</text>
+  <text x="388" y="332" font-size="11" class="body">• Connection 选 DAP miniWiggler</text>
+  <text x="388" y="352" font-size="11" class="body">• 核对器件 Flash 算法，擦写并停 main</text>
+  <text x="388" y="372" font-size="11" class="body">• 设源码断点、观察变量（建议用 -O0）</text>
+  <text x="388" y="392" font-size="10.5" class="muted">先核对配置时间戳，避免烧到旧产物</text>
+
+  <!-- ⑥ 板上运行与验证 -->
+  <rect x="698" y="282" width="270" height="122" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="699" y="283" width="268" height="30" rx="9" fill="#D9ECD0"/>
+  <text x="833" y="303" font-size="12.5" text-anchor="middle" class="label-green">⑥ 板上运行与验证</text>
+  <text x="714" y="332" font-size="11" class="body">• 观察外设行为、核间分工与波形</text>
+  <text x="714" y="352" font-size="11" class="body">• 溢出看 .map 查 PSPR/DSPR 水位</text>
+  <text x="714" y="372" font-size="11" class="body">• 疑难 Trap 现场用同 .elf 转 TRACE32</text>
+  <text x="714" y="392" font-size="10.5" class="muted">通过即归档；异常则回第 ③ 步迭代</text>
+
+  <!-- 连线与回环（零交叉正交） -->
+  <!-- ① -> ② -->
+  <path d="M 316 157 L 368 157" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <!-- ② -> ③ -->
+  <path d="M 642 157 L 694 157" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <!-- ③ -> ④ (经中间通道 y=250 折回左端) -->
+  <path d="M 833 218 L 833 250 L 181 250 L 181 278" fill="none" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <rect x="424" y="239" width="166" height="20" rx="10" fill="#FFFFFF" stroke="#E5A272" stroke-width="1"/>
+  <text x="507" y="253" font-size="10.5" text-anchor="middle" class="body">代码与配置就绪 → 编译</text>
+  <!-- ④ -> ⑤ -->
+  <path d="M 316 343 L 368 343" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <!-- ⑤ -> ⑥ -->
+  <path d="M 642 343 L 694 343" fill="none" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+
+  <!-- ⑥ -> ③ 右外侧反馈环 -->
+  <path d="M 968 343 L 988 343 L 988 157 L 972 157" fill="none" stroke="#D9534F" stroke-width="1.7" stroke-dasharray="5,3" marker-end="url(#arr-red)"/>
+  <rect x="994" y="234" width="76" height="34" rx="8" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.1"/>
+  <text x="1032" y="248" font-size="10.5" text-anchor="middle" class="label-red">验证异常</text>
+  <text x="1032" y="262" font-size="10" text-anchor="middle" class="body">回第 ③ 步</text>
+
+  <!-- 底部工程总结栏 -->
+  <rect x="24" y="442" width="1052" height="50" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="550" y="463" font-size="12" text-anchor="middle" class="label-blue">ADS 与 TRACE32 协同：同一 DAP 物理口 + 同一份 .elf 符号，ADS 管开发期快速迭代，TRACE32 管多核同步与 Trap 崩溃分析</text>
+  <text x="550" y="481" font-size="10.5" text-anchor="middle" class="muted">环境一致性：工程内一律使用相对路径（禁用绝对路径），README 钉死 ADS / TASKING 版本号，cmm 脚本随仓入库</text>
+</svg>

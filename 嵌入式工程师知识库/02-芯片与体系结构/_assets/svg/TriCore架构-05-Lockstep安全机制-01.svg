@@ -1,1 +1,142 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="382px" preserveAspectRatio="none" style="width:1172px;height:382px;background:#FFFFFF;" version="1.1" viewBox="0 0 1172 382" width="1172px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="384" x="387.25" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="348" x="405.25" y="42.0459">&#24310;&#36831;&#38145;&#27493;&#65306;&#38169;&#25293;&#36816;&#34892; + &#25345;&#32493;&#27604;&#23545;&#65288;&#27010;&#24565;&#22270;&#65289;</text><!--entity M--><g id="elem_M"><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="114" x="7" y="137.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="26" x="25" y="169.5122">&#20027;&#26680;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="78" x="25" y="186.6699">&#65288;&#25552;&#21069;&#25191;&#34892;&#65289;</text></g><!--entity D--><g id="elem_D"><rect fill="#FFF2CC" height="70.3154" rx="7" ry="7" style="stroke:#BF9000;stroke-width:1.6;" width="174" x="585" y="137.7568"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="52" x="603" y="169.5122">&#24310;&#36831;&#21333;&#20803;</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="138" x="603" y="186.6699">(&#38169;&#24320;&#25968;&#25293;&#65292;&#25239;&#20849;&#27169;&#22833;&#25928;)</text></g><!--entity R--><g id="elem_R"><rect fill="#F0EBFA" height="70.3154" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="179" x="195.5" y="137.7568"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="94" x="213.5" y="169.5122">&#20887;&#20313;&#26657;&#39564;&#26680; *_cs</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="143" x="213.5" y="186.6699">&#65288;&#24310;&#36831;&#25968;&#25293;&#25191;&#34892;&#21516;&#19968;&#27969;&#65289;</text></g><!--entity CMP--><g id="elem_CMP"><rect fill="#FDF0E3" height="53.1577" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="75" x="247.5" y="309.2268"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="39" x="265.5" y="340.9822">&#27604;&#23545;&#22120;</text></g><!--entity SMU--><g id="elem_SMU"><rect fill="#FCEAEA" height="70.3154" rx="7" ry="7" style="stroke:#D9534F;stroke-width:1.6;" width="114" x="737" y="300.6568"/><text fill="#A12F2B" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="31" x="755" y="332.4122">SMU</text><text fill="#A12F2B" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="78" x="755" y="349.5699">&#23433;&#20840;&#31649;&#29702;&#21333;&#20803;</text></g><!--entity SAFE--><g id="elem_SAFE"><rect fill="#FCEAEA" height="70.3154" rx="7" ry="7" style="stroke:#D9534F;stroke-width:1.6;" width="175" x="991.5" y="300.6568"/><text fill="#A12F2B" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="52" x="1009.5" y="332.4122">&#23433;&#20840;&#29366;&#24577;</text><text fill="#A12F2B" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="139" x="1009.5" y="349.5699">(&#20851;&#28608;&#21169;&#36755;&#20986; / &#21463;&#25511;&#22797;&#20301;)</text></g><g id="elem_GMN14"><path d="M398,304.0768 L398,367.55 A7,7 0 0 0 405,374.55 L655,374.55 A7,7 0 0 0 662,367.55 L662,307.0768 L652,297.0768 L405,297.0768 A7,7 0 0 0 398,304.0768 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><path d="M652,297.0768 L652,303.5768 A3.5,3.5 0 0 0 655.5,307.0768 L662,307.0768 L652,297.0768 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="143" x="412" y="323.8322">&#20004;&#26680;&#22788;&#20110;&#19981;&#21516;&#25351;&#20196;&#38454;&#27573;&#65306;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="227" x="412" y="340.9899">&#21516;&#19968;&#30636;&#38388;&#30340;&#20849;&#27169;&#25200;&#21160;&#65288;&#30005;&#28304;&#27611;&#21050;/&#31890;&#23376;&#65289;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="143" x="412" y="358.1476">&#19981;&#20250;&#21516;&#26102;&#25171;&#20013;&#20004;&#26680;&#21516;&#19968;&#25293;</text></g><!--link M to D--><g id="link_M_D"><path d="M121.39,151.4468 C140.96,144.1368 158,137.7568 158,137.7568 C158,137.7568 292.5,90.0368 292.5,90.0368 C292.5,90.0368 411.5,90.0368 411.5,90.0368 C411.5,90.0368 503.1324,119.1876 578.8124,143.2676 " fill="none" id="M-to-D" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="584.53,145.0868,577.1665,138.5463,579.7654,143.5708,574.7409,146.1697,584.53,145.0868" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="101" x="301.5" y="98.4541">&#29366;&#24577;/&#36755;&#20986;&#32463;&#24310;&#36831;&#32447;</text></g><!--link D to R--><g id="link_D_R"><path d="M584.73,172.9168 C522.1,172.9168 443.95,172.9168 380.76,172.9168 " fill="none" id="D-to-R" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="374.76,172.9168,383.76,176.9168,379.76,172.9168,383.76,168.9168,374.76,172.9168" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="118" x="420.75" y="158.6141">&#20887;&#20313;&#26680;"&#36861;&#30528;"&#20027;&#26680;&#25191;&#34892;</text></g><!--link M to CMP--><g id="link_M_CMP"><path d="M111.41,208.4368 C152.76,238.5368 206.9792,278.0056 244.4392,305.2756 " fill="none" id="M-to-CMP" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="249.29,308.8068,244.368,300.2761,245.2477,305.8641,239.6596,306.7438,249.29,308.8068" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="48" x="203.29" y="257.7741">&#20027;&#26680;&#36755;&#20986;</text></g><!--link R to CMP--><g id="link_R_CMP"><path d="M285,208.4368 C285,238.5368 285,275.5368 285,302.8068 " fill="none" id="R-to-CMP" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="285,308.8068,289,299.8068,285,303.8068,281,299.8068,285,308.8068" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="60" x="294" y="257.7741">&#20887;&#20313;&#26680;&#36755;&#20986;</text></g><!--link CMP to SMU--><g id="link_CMP_SMU"><path d="M322.94,316.2168 C341.54,306.6068 360,297.0768 360,297.0768 C360,297.0768 622,249.9468 622,249.9468 C622,249.9468 688,249.9468 688,249.9468 C688,249.9468 716.4075,272.9605 745.6075,296.6105 " fill="none" id="CMP-to-SMU" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="750.27,300.3868,745.7937,291.614,746.3846,297.2399,740.7586,297.8307,750.27,300.3868" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="48" x="631" y="257.7741">&#22833;&#37197;&#25253;&#35686;</text></g><!--link SMU to SAFE--><g id="link_SMU_SAFE"><path d="M851.33,335.8068 C891.4,335.8068 939.66,335.8068 985.15,335.8068 " fill="none" id="SMU-to-SAFE" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="991.15,335.8068,982.15,331.8068,986.15,335.8068,982.15,339.8068,991.15,335.8068" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="48" x="897.25" y="321.5041">&#25925;&#38556;&#22788;&#32622;</text></g><!--link D to GMN14--><g id="link_D_GMN14"><path d="M634.42,208.2668 C618.69,222.6468 604,236.0768 604,236.0768 C604,236.0768 579.43,268.8468 558.61,296.6368 " fill="none" id="D-GMN14" style="stroke:#5A6B84;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/></g><!--SRC=[NPBDRjf058NtVeefg_u8sAC8gIhj3gaYwWwf2k2sgCP6O5Hr1ssSO68dLWAYaFu4oKbGLI2q1RbWufVnZEqLhz0x344HaZUUS-vtpvqx3_9YLgZaU1I9H3UVB4b2ELgi58Im_8ulyE7tcKWU_ZWvBmiymlEfx_m8cZKok5pQtQ3P8KUwxnX-JqDF4D5gtdn0Haqy-hUqw-Jg4tOc-FnsQQiSL-Apyfxu5Y0XrvgJ2oijKi-9WLMTgDT005i8xPLH4ktiP8GA7u_VBsAjiTx2okUq-11QOxjAMZSGO6bhfD76ofZqUzWSarRzqGgK0D17NX2a3rkeWxQxw92BNl1JWo3eyUjiUPM6zM1GbWaRccjLoQHs5ou5p6AbL1Isuh6fSQU_SZrBlWIVL09noxURV9KMyL35IjyRzZpZW4sqgW8DgafyRYikSpUcf5g3oR7oXpXLt1ZxjsVuS8QY29-qoV4rDdLteRF9Tv- -UBv1SKaKZiDbn11ZH5cXDpzXytepXqjGImeiTtTZXNnduNshhfV5ReEIm4UdYo4cC1QNkYTi46kDde98fmFH70UAJXgN_k2AeqTKeMbZYBIKeFiLc_lUOiY9aioZZ2JBKW59Rr22Gz3G12ZexkpOjNHO3T4EtRaPV9cIuGIU8tZOlhplluBsNw-xpzu4KMzmem_xzPeJCZF8w1pNPr7lzoaU6FHjKhJksbrAR4-9UkPQWtKpjluZdUF57AAP_WC0]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="560" viewBox="0 0 1100 560">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1100" height="560" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="550" y="34" text-anchor="middle" class="title" font-size="18">TriCore 延迟锁步（Delayed Lockstep）与 SMU 安全处置链</text>
+  <text x="550" y="54" text-anchor="middle" class="subtitle" font-size="12">同一指令流错拍执行 + 版图物理隔离，专补 ECC / 看门狗覆盖不到的核内逻辑随机故障（ASIL-D 核心硬件护栏）</text>
+
+  <!-- 3. 主视觉区：延迟锁步硬件链路 -->
+  <rect x="24" y="72" width="1052" height="310" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 输入块 -->
+  <rect x="42" y="172" width="154" height="110" rx="10" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="42" y="172" width="154" height="26" rx="10" fill="#E8EEF6"/>
+  <rect x="42" y="188" width="154" height="10" fill="#E8EEF6"/>
+  <text x="119" y="190" text-anchor="middle" class="label-blue" font-size="12">同一输入 / 指令流</text>
+  <text x="119" y="216" text-anchor="middle" class="body" font-size="11">一份程序 · 一套地址空间</text>
+  <text x="119" y="236" text-anchor="middle" class="body" font-size="11">应用软件完全无感</text>
+  <text x="119" y="256" text-anchor="middle" class="muted" font-size="10.5">（零代码修改 · 零算力开销）</text>
+
+  <!-- 上通路：主核 -->
+  <rect x="242" y="92" width="268" height="96" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="242" y="92" width="268" height="26" rx="10" fill="#DCE8F6"/>
+  <rect x="242" y="108" width="268" height="10" fill="#DCE8F6"/>
+  <text x="376" y="110" text-anchor="middle" class="label-blue" font-size="12.5">主核 CPUx（提前执行）</text>
+  <text x="376" y="136" text-anchor="middle" class="body" font-size="11">提前运行指令流（第 N 拍执行）</text>
+  <text x="376" y="155" text-anchor="middle" class="body" font-size="11">持续输出架构状态与总线访问信号</text>
+  <text x="376" y="174" text-anchor="middle" class="muted" font-size="10.5">TC377：CPU0 与 CPU1 为独立可调度主核</text>
+
+  <!-- 下通路：延迟单元 -->
+  <rect x="242" y="252" width="186" height="106" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="242" y="252" width="186" height="26" rx="10" fill="#F9E5A3"/>
+  <rect x="242" y="268" width="186" height="10" fill="#F9E5A3"/>
+  <text x="335" y="270" text-anchor="middle" class="label-yellow" font-size="12">延迟单元（错开数拍）</text>
+  <text x="335" y="296" text-anchor="middle" class="body" font-size="11">输入 / 状态刻意延迟固定拍数</text>
+  <text x="335" y="315" text-anchor="middle" class="body" font-size="11">使两核处于不同指令阶段</text>
+  <text x="335" y="335" text-anchor="middle" class="muted" font-size="10.5">抵御电源毛刺等共模瞬时扰动</text>
+
+  <!-- 下通路：冗余校验核 -->
+  <rect x="464" y="252" width="218" height="106" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="464" y="252" width="218" height="26" rx="10" fill="#E3DAF7"/>
+  <rect x="464" y="268" width="218" height="10" fill="#E3DAF7"/>
+  <text x="573" y="270" text-anchor="middle" class="label-purple" font-size="12">冗余校验核 CPUx_cs</text>
+  <text x="573" y="296" text-anchor="middle" class="body" font-size="11">延迟数拍“追着”主核跑同一流</text>
+  <text x="573" y="315" text-anchor="middle" class="body" font-size="11">芯片版图物理隔离 · 资源独立</text>
+  <text x="573" y="335" text-anchor="middle" class="muted" font-size="10.5">隐藏核：严禁软件往 *_cs 塞任务</text>
+
+  <!-- 比对器 -->
+  <rect x="720" y="170" width="154" height="114" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="720" y="170" width="154" height="26" rx="10" fill="#FBE0C6"/>
+  <rect x="720" y="186" width="154" height="10" fill="#FBE0C6"/>
+  <text x="797" y="188" text-anchor="middle" class="label-orange" font-size="12.5">硬件比对器</text>
+  <text x="797" y="214" text-anchor="middle" class="body" font-size="11">对齐延迟拍数后</text>
+  <text x="797" y="233" text-anchor="middle" class="body" font-size="11">持续比对架构状态</text>
+  <text x="797" y="252" text-anchor="middle" class="body" font-size="11">与对外总线输出</text>
+  <text x="797" y="271" text-anchor="middle" class="muted" font-size="10.5">失配在数周期内检出</text>
+
+  <!-- SMU -->
+  <rect x="910" y="92" width="150" height="96" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="910" y="92" width="150" height="26" rx="10" fill="#F6D1D0"/>
+  <rect x="910" y="108" width="150" height="10" fill="#F6D1D0"/>
+  <text x="985" y="110" text-anchor="middle" class="label-red" font-size="12.5">SMU 安全枢纽</text>
+  <text x="985" y="136" text-anchor="middle" class="body" font-size="11">安全管理单元仲裁</text>
+  <text x="985" y="155" text-anchor="middle" class="body" font-size="11">兼管时钟 / ECC / WDT</text>
+  <text x="985" y="174" text-anchor="middle" class="muted" font-size="10.5">TC3xx 配 SafeTpack</text>
+
+  <!-- 安全状态 -->
+  <rect x="910" y="242" width="150" height="116" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="910" y="242" width="150" height="26" rx="10" fill="#F6D1D0"/>
+  <rect x="910" y="258" width="150" height="10" fill="#F6D1D0"/>
+  <text x="985" y="260" text-anchor="middle" class="label-red" font-size="12.5">安全状态 Fail-Safe</text>
+  <text x="985" y="285" text-anchor="middle" class="body" font-size="11">• 留存故障核记录</text>
+  <text x="985" y="304" text-anchor="middle" class="body" font-size="11">• 触发 NMI / 受控复位</text>
+  <text x="985" y="323" text-anchor="middle" class="body" font-size="11">• 关激励输出 (FSP)</text>
+  <text x="985" y="342" text-anchor="middle" class="muted" font-size="10.5">禁止只复位不记故障</text>
+
+  <!-- 正交连线（零交叉） -->
+  <!-- 输入分流 -->
+  <path d="M 196 212 L 218 212 L 218 140 L 242 140" fill="none" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <path d="M 196 242 L 218 242 L 218 305 L 242 305" fill="none" stroke="#7B5FB5" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+
+  <!-- 延迟单元 -> 校验核 -->
+  <path d="M 428 305 L 464 305" fill="none" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+
+  <!-- 主核 -> 比对器 (虚线对齐状态输出) -->
+  <path d="M 510 140 L 700 140 L 700 202 L 720 202" fill="none" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <text x="615" y="132" text-anchor="middle" class="label-blue" font-size="11">主核输出（提前流）</text>
+
+  <!-- 校验核 -> 比对器 -->
+  <path d="M 682 305 L 700 305 L 700 252 L 720 252" fill="none" stroke="#7B5FB5" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+
+  <!-- 比对器 -> SMU -> 安全状态 -->
+  <path d="M 874 227 L 892 227 L 892 140 L 910 140" fill="none" stroke="#D9534F" stroke-width="1.8" marker-end="url(#arr-red)"/>
+  <text x="892" y="128" text-anchor="middle" class="label-red" font-size="10.5">失配报警</text>
+  <path d="M 985 188 L 985 242" fill="none" stroke="#D9534F" stroke-width="1.8" marker-end="url(#arr-red)"/>
+
+  <!-- 4. 中间原理与芯片拓扑对比带 -->
+  <rect x="24" y="396" width="516" height="82" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
+  <text x="282" y="418" text-anchor="middle" class="label-yellow" font-size="12.5">时间错拍 + 物理隔离：为何能防共模失效？</text>
+  <text x="282" y="440" text-anchor="middle" class="body" font-size="11">若两核完全同步，瞬时毛刺会打中相同阶段导致“一致地错”而失效；</text>
+  <text x="282" y="460" text-anchor="middle" class="body" font-size="11">错拍后同一扰动落在两核不同指令阶段，配合版图隔离大幅降低共模同错概率。</text>
+
+  <rect x="560" y="396" width="516" height="82" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="818" y="418" text-anchor="middle" class="label-blue" font-size="12.5">TC377 核拓扑：3 逻辑核 / 2 锁步对（共 5 物理核）</text>
+  <text x="818" y="440" text-anchor="middle" class="body" font-size="11">• CPU0 + 隐藏校验核 CPU0_cs（锁步对）  • CPU1 + 隐藏校验核 CPU1_cs（锁步对）</text>
+  <text x="818" y="460" text-anchor="middle" class="body" font-size="11">• CPU2 无锁步独立核（适合非安全性能负载；非 CPU0+CPU1 合并为一核）</text>
+
+  <!-- 5. 底部工程总结栏 -->
+  <rect x="24" y="492" width="1052" height="52" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="550" y="513" text-anchor="middle" class="label-green" font-size="12">安全机制互补分工：Lockstep 查核内逻辑 ｜ ECC 查存储与总线位翻转 ｜ WDT 查程序流 ｜ MPU/Trap 查越权访问</text>
+  <text x="550" y="532" text-anchor="middle" class="muted" font-size="11">调试提示：暂停 / 单步会破坏双核同步前提，调试行为变化先想锁步降级语义；取证以主视角核为准</text>
+</svg>

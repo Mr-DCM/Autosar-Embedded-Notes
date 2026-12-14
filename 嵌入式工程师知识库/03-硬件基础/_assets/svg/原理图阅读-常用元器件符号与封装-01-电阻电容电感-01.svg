@@ -85,7 +85,7 @@
   <!-- US: Straight + Curved -->
   <line x1="544" y1="298" x2="606" y2="298" stroke="#2F4B6E" stroke-width="2.2"/>
   <line x1="606" y1="280" x2="606" y2="316" stroke="#D9534F" stroke-width="2.8"/>
-  <path d="M 624 280 Q 614 298 624 316" fill="none" stroke="#5A6B84" stroke-width="2.8"/>
+  <path d="M 624 280 Q 619 289 619 298 Q 619 307 624 316" fill="none" stroke="#5A6B84" stroke-width="2.8"/>
   <line x1="619" y1="298" x2="684" y2="298" stroke="#2F4B6E" stroke-width="2.2"/>
   <text x="594" y="286" text-anchor="middle" class="label-red" font-size="13">+</text>
   <text x="614" y="325" text-anchor="middle" class="small-muted" font-size="9.5">直极板(+) · 弯极板(−)</text>

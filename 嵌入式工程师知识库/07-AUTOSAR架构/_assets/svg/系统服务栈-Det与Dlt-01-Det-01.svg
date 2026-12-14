@@ -1,1 +1,116 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="654px" preserveAspectRatio="none" style="width:722px;height:654px;background:#FFFFFF;" version="1.1" viewBox="0 0 722 654" width="722px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="301" x="203.5" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="265" x="221.5" y="42.0459">Det&#65306;&#24320;&#21457;&#38169;&#35823;&#19978;&#25253;&#30340;&#27719;&#32858;&#19982;&#20986;&#21475;</text><!--entity API--><g id="elem_API"><rect fill="#EDF3FA" height="80.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="168" x="145" y="77.7568"/><rect fill="#EDF3FA" height="10" style="stroke:#7A96BC;stroke-width:1.6;" width="15" x="293" y="82.7568"/><rect fill="#EDF3FA" height="2" style="stroke:#7A96BC;stroke-width:1.6;" width="4" x="291" y="84.7568"/><rect fill="#EDF3FA" height="2" style="stroke:#7A96BC;stroke-width:1.6;" width="4" x="291" y="88.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="84" x="168" y="119.5122">BSW &#27169;&#22359; API</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="112" x="168" y="136.6699">(CanIf/NvM/Os&#8230;)</text></g><!--entity CHK--><g id="elem_CHK"><rect fill="#FFF2CC" height="63.1577" rx="7" ry="7" style="stroke:#BF9000;stroke-width:1.6;" width="191" x="133.5" y="215.0668"/><rect fill="#FFF2CC" height="10" style="stroke:#BF9000;stroke-width:1.6;" width="15" x="304.5" y="220.0668"/><rect fill="#FFF2CC" height="2" style="stroke:#BF9000;stroke-width:1.6;" width="4" x="302.5" y="222.0668"/><rect fill="#FFF2CC" height="2" style="stroke:#BF9000;stroke-width:1.6;" width="4" x="302.5" y="226.0668"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="135" x="156.5" y="256.8222">API &#20837;&#21475;&#21442;&#25968;/&#29366;&#24577;&#26816;&#26597;</text></g><!--entity DET--><g id="elem_DET"><rect fill="#FCEAEA" height="80.3154" rx="7" ry="7" style="stroke:#D9534F;stroke-width:1.6;" width="192" x="7" y="367.2268"/><rect fill="#FCEAEA" height="10" style="stroke:#D9534F;stroke-width:1.6;" width="15" x="179" y="372.2268"/><rect fill="#FCEAEA" height="2" style="stroke:#D9534F;stroke-width:1.6;" width="4" x="177" y="374.2268"/><rect fill="#FCEAEA" height="2" style="stroke:#D9534F;stroke-width:1.6;" width="4" x="177" y="378.2268"/><text fill="#A12F2B" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="99" x="30" y="408.9822">Det_ReportError</text><text fill="#A12F2B" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="136" x="30" y="426.1399">(Module, Inst, Api, Err)</text></g><!--entity DEF--><g id="elem_DEF"><rect fill="#EAF4E4" height="63.1577" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="160" x="274" y="375.8068"/><rect fill="#EAF4E4" height="10" style="stroke:#5B9A4D;stroke-width:1.6;" width="15" x="414" y="380.8068"/><rect fill="#EAF4E4" height="2" style="stroke:#5B9A4D;stroke-width:1.6;" width="4" x="412" y="382.8068"/><rect fill="#EAF4E4" height="2" style="stroke:#5B9A4D;stroke-width:1.6;" width="4" x="412" y="386.8068"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="104" x="297" y="417.5622">&#40664;&#35748;&#27491;&#24120;&#25191;&#34892;&#36335;&#24452;</text></g><!--entity OUT--><g id="elem_OUT"><rect fill="#F0EBFA" height="80.3154" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="181" x="12.5" y="568.5368"/><rect fill="#F0EBFA" height="10" style="stroke:#7B5FB5;stroke-width:1.6;" width="15" x="173.5" y="573.5368"/><rect fill="#F0EBFA" height="2" style="stroke:#7B5FB5;stroke-width:1.6;" width="4" x="171.5" y="575.5368"/><rect fill="#F0EBFA" height="2" style="stroke:#7B5FB5;stroke-width:1.6;" width="4" x="171.5" y="579.5368"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="65" x="35.5" y="610.2922">&#38598;&#25104;&#23618;&#20986;&#21475;</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="125" x="35.5" y="627.4499">(DetErrorHook / Dlt)</text></g><g id="elem_GMN11"><path d="M509,384.2268 L509,430.5423 A7,7 0 0 0 516,437.5423 L708,437.5423 A7,7 0 0 0 715,430.5423 L715,387.2268 L705,377.2268 L516,377.2268 A7,7 0 0 0 509,384.2268 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><path d="M705,377.2268 L705,383.7268 A3.5,3.5 0 0 0 708.5,387.2268 L715,387.2268 L705,377.2268 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="130" x="523" y="403.9822">Det &#26412;&#36523;&#26080;&#19994;&#21153;&#31574;&#30053;&#65306;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="169" x="523" y="421.1399">&#22914;&#20309;&#25318;&#25130;&#25110;&#35760;&#24405;&#30001;&#38598;&#25104;&#23618;&#20915;&#23450;</text></g><!--link API to CHK--><g id="link_API_CHK"><path d="M229,158.3168 C229,176.4868 229,191.7268 229,208.7168 " fill="none" id="API-to-CHK" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="229,214.7168,233,205.7168,229,209.7168,225,205.7168,229,214.7168" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link CHK to DEF--><g id="link_CHK_DEF"><path d="M253.4,278.6268 C275.42,306.5968 303.9482,342.8228 325.9482,370.7628 " fill="none" id="CHK-to-DEF" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="329.66,375.4768,327.2349,365.9312,326.5668,371.5485,320.9495,370.8803,329.66,375.4768" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="116" x="307.98" y="327.9241">&#26816;&#26597;&#36890;&#36807; &#8594; &#27491;&#24120;&#25191;&#34892;</text></g><!--link CHK to DET--><g id="link_CHK_DET"><path d="M186.66,278.6568 C167.47,292.7068 149,306.2268 149,306.2268 C149,306.2268 136.545,333.3548 123.685,361.3448 " fill="none" id="CHK-to-DET" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="121.18,366.7968,128.5722,360.2887,123.2675,362.2534,121.3027,356.9487,121.18,366.7968" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="92" x="158" y="327.9241">&#26816;&#26597;&#22833;&#36133; &#8594; &#19978;&#25253;</text></g><!--link DET to OUT--><g id="link_DET_OUT"><path d="M103,447.7668 C103,482.5868 103,527.1568 103,562.0668 " fill="none" id="DET-to-OUT" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="103,568.0668,107,559.0668,103,563.0668,99,559.0668,103,568.0668" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="72" x="158.5" y="497.2341">&#9312;&#35843;&#35797;&#22120;&#26029;&#28857;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="98" x="145.5" y="513.072">&#9313;&#20018;&#21475;/trace &#25171;&#21360;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="165" x="112" y="528.9099">&#9314;&#35745;&#25968;&#22120; / Det_ForwardToDlt</text></g><!--link DET to GMN11--><g id="link_DET_GMN11"><path d="M185.23,366.7868 C229.25,345.0668 274.5,322.7268 274.5,322.7268 C274.5,322.7268 433.5,322.7268 433.5,322.7268 C433.5,322.7268 496.43,352.5668 547.56,376.8168 " fill="none" id="DET-GMN11" style="stroke:#5A6B84;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/></g><!--SRC=[JPBVJXD15CRlzocETvgqtNj2cY25q1Z4Q8qNO4YX0pGiEyrqAl5kgTYMAjOgBR9gP2sjHEq_DReYwBiqExFJAr_1cIv1ahcOcVCxyttVoLn9cyj6BeKW4j4l5iNOoEgPt8OHfcje0uNNbo9fUT9ecXe8OeZ-FRNPgSKgrU7UWUXsFRVCoqtVtkRzejYoFVSPAvwmIaERltxd7l1ZXxtTXubRyGNpwcJIZA_eDn_CwdFPWTMwTX-IMLM2yV4b8uUYKMrUdTZZfkndbJolzNI__9rRMxnXyNVD4JyvSqFo3v5Xu4tL8HqjtaOPJEWK8PX8cLcSoXae174pIqCmaKc7G9O2jTXKGdOJb5Ajmr-lHEU8jnlCTVdE1-4y5J-wxFVsEJajoLM2a3bYNnTuwJdhvuDqKaOAZnHdC5u77M863IJcxYg9J8va31L99Gg7eygtfhohlNfx389GGyiMVuemABo0oqukiOaBbXtrnRVcY0t6hgcgefJe60ogXwBtI7HhxE2Orzj-_kU2EQWwdlj5MjOfIIuZu3ilsMvFtRyN7KUEMBBAlXpZD2QRIP9AO9b5Cp55GDAhQnJmYdAXWOA0l_aiJZxn_KFFjLdPyTjrlzQKVqAMMIlldTNuanOlVUIbkkZqs5dDt-l_drtXA-lO6Z9Je9x_1m00]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="460" viewBox="0 0 1080 460">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 11px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1080" height="460" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="540" y="34" text-anchor="middle" class="title" font-size="18">Det：开发错误上报的汇聚与出口</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle" font-size="12">BSW 模块 API 入口校验失败后统一汇聚至 Det_ReportError，开发期抓现场、量产期一开关裁为零开销</text>
+
+  <!-- 3. 主背景容器 -->
+  <rect x="24" y="72" width="1032" height="310" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 站 1: BSW 模块 API -->
+  <g filter="url(#card-shadow)">
+    <rect x="44" y="154" width="176" height="122" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="45" y="155" width="174" height="28" rx="9" fill="#DCE7F5"/>
+    <text x="132" y="173" text-anchor="middle" class="label-blue" font-size="12">BSW 模块 API</text>
+    <text x="132" y="199" text-anchor="middle" class="mono" font-size="11">CanIf / NvM / Os …</text>
+    <text x="132" y="221" text-anchor="middle" class="body" font-size="11">调用服务接口前执行</text>
+    <text x="132" y="239" text-anchor="middle" class="mono" font-size="10.5">&lt;Module&gt;DevErrorDetect</text>
+    <text x="132" y="259" text-anchor="middle" class="muted" font-size="10">量产可按模块独立裁剪</text>
+  </g>
+
+  <!-- 站 2: API 入口参数/状态检查 -->
+  <g filter="url(#card-shadow)">
+    <rect x="266" y="154" width="182" height="122" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+    <rect x="267" y="155" width="180" height="28" rx="9" fill="#FBE6A2"/>
+    <text x="357" y="173" text-anchor="middle" class="label-yellow" font-size="12">API 入口参数/状态检查</text>
+    <text x="357" y="201" text-anchor="middle" class="body" font-size="11">• 空指针 / 越界参数检查</text>
+    <text x="357" y="222" text-anchor="middle" class="body" font-size="11">• 模块是否已初始化检查</text>
+    <text x="357" y="243" text-anchor="middle" class="body" font-size="11">• 状态机前置合法性检查</text>
+    <text x="357" y="263" text-anchor="middle" class="muted" font-size="10">如 CANIF_E_PARAM_POINTER</text>
+  </g>
+  <line x1="220" y1="215" x2="260" y2="215" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- 上支路: 正常执行路径 -->
+  <g filter="url(#card-shadow)">
+    <rect x="536" y="96" width="234" height="72" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+    <rect x="537" y="97" width="232" height="26" rx="9" fill="#DCECD4"/>
+    <text x="653" y="114" text-anchor="middle" class="label-green" font-size="12">默认正常执行路径</text>
+    <text x="653" y="138" text-anchor="middle" class="body" font-size="11">继续执行模块核心业务逻辑</text>
+    <text x="653" y="156" text-anchor="middle" class="muted" font-size="10.5">返回 E_OK 或正常状态码</text>
+  </g>
+  <path d="M 448 186 L 484 186 L 484 132 L 530 132" fill="none" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <text x="488" y="122" text-anchor="middle" class="label-green" font-size="10.5">通过</text>
+
+  <!-- 下支路: Det_ReportError -->
+  <g filter="url(#card-shadow)">
+    <rect x="520" y="206" width="250" height="148" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.5"/>
+    <rect x="521" y="207" width="248" height="28" rx="9" fill="#F8D7D7"/>
+    <text x="645" y="225" text-anchor="middle" class="label-red" font-size="12">Det_ReportError（统一汇聚点）</text>
+    <rect x="534" y="246" width="222" height="58" rx="6" fill="#FFFFFF" stroke="#E29A97" stroke-width="1.1"/>
+    <text x="645" y="264" text-anchor="middle" class="mono" font-size="10.5">(ModuleId, InstanceId,</text>
+    <text x="645" y="281" text-anchor="middle" class="mono" font-size="10.5"> ApiId, ErrorId)</text>
+    <text x="645" y="297" text-anchor="middle" class="muted" font-size="10">哪个模块 · 哪个实例 · 哪个 API · 什么错</text>
+    <text x="645" y="324" text-anchor="middle" class="body" font-size="10.5">Det 本身无业务策略：不存 DTC、不诊断</text>
+    <text x="645" y="341" text-anchor="middle" class="muted" font-size="10">拦截或记录完全由集成层出口决定</text>
+  </g>
+  <path d="M 448 244 L 484 244 L 484 280 L 514 280" fill="none" stroke="#D9534F" stroke-width="1.8" marker-end="url(#arr-red)"/>
+  <text x="482" y="296" text-anchor="middle" class="label-red" font-size="10.5">失败</text>
+
+  <!-- 站 4: 集成层出口 -->
+  <g filter="url(#card-shadow)">
+    <rect x="828" y="182" width="210" height="176" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+    <rect x="829" y="183" width="208" height="28" rx="9" fill="#E4DCF5"/>
+    <text x="933" y="201" text-anchor="middle" class="label-purple" font-size="12">集成层出口（Hook / Dlt）</text>
+
+    <rect x="840" y="220" width="186" height="36" rx="6" fill="#FFFFFF" stroke="#A994D1" stroke-width="1.1"/>
+    <text x="933" y="236" text-anchor="middle" class="body" font-size="10.5">① 调试器断点</text>
+    <text x="933" y="250" text-anchor="middle" class="mono" font-size="10">Det_ErrorHook 抓调用栈</text>
+
+    <rect x="840" y="264" width="186" height="36" rx="6" fill="#FFFFFF" stroke="#A994D1" stroke-width="1.1"/>
+    <text x="933" y="280" text-anchor="middle" class="body" font-size="10.5">② 串口 / Trace 打印</text>
+    <text x="933" y="294" text-anchor="middle" class="mono" font-size="10">[DET] M/I/API/E 映射表</text>
+
+    <rect x="840" y="308" width="186" height="38" rx="6" fill="#FFFFFF" stroke="#A994D1" stroke-width="1.1"/>
+    <text x="933" y="324" text-anchor="middle" class="body" font-size="10.5">③ 计数或转发 Dlt</text>
+    <text x="933" y="339" text-anchor="middle" class="mono" font-size="10">Dlt_DetForwardErrorTrace</text>
+  </g>
+  <line x1="770" y1="280" x2="822" y2="280" stroke="#7B5FB5" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+  <text x="796" y="270" text-anchor="middle" class="label-purple" font-size="10.5">导出</text>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="396" width="1032" height="48" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="416" text-anchor="middle" class="label-blue" font-size="11.5">核心区别：Det 抓“开发期代码写错了”（可裁剪、不存 NvM）；Dem 记“运行期车坏了”（DTC 存储与 UDS 19 读取）</text>
+  <text x="540" y="434" text-anchor="middle" class="muted" font-size="10.5">量产配置梯度：Debug 版全开+断点/打印 → 台架版开+计数 → 量产版 DetEnable=FALSE 宏展开为空（零开销）</text>
+</svg>

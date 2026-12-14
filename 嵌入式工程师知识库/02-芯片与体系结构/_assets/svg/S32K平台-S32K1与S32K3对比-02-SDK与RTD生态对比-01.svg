@@ -1,1 +1,164 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="689px" preserveAspectRatio="none" style="width:912px;height:689px;background:#FFFFFF;" version="1.1" viewBox="0 0 912 689" width="912px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="492" x="203" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="456" x="221" y="42.0459">SDK &#26102;&#20195; vs RTD &#26102;&#20195;&#65306;&#39537;&#21160;&#21253;&#19982;&#37197;&#32622;&#24037;&#20855;&#20998;&#24037;&#65288;&#39592;&#26550;&#65289;</text><!--cluster S32K1xx?SDK ???--><g id="cluster_S32K1xx&#65288;SDK &#26102;&#20195;&#65289;"><path d="M13,85.3268 L213,85.3268 A10.5,10.5 0 0 1 220,92.3268 L227,131.0837 L404,131.0837 A7,7 0 0 1 411,138.0837 L411,524.1168 A7,7 0 0 1 404,531.1168 L13,531.1168 A7,7 0 0 1 6,524.1168 L6,92.3268 A7,7 0 0 1 13,85.3268 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.4;"/><line style="stroke:#AAB8CC;stroke-width:1.4;" x1="6" x2="227" y1="131.0837" y2="131.0837"/><text fill="#4A5A72" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="192" x="18" y="114.3727">S32K1xx&#65288;SDK &#26102;&#20195;&#65289;</text></g><!--cluster S32K3xx?RTD ???--><g id="cluster_S32K3xx&#65288;RTD &#26102;&#20195;&#65289;"><path d="M457,76.7568 L658,76.7568 A10.5,10.5 0 0 1 665,83.7568 L672,122.5137 L898,122.5137 A7,7 0 0 1 905,129.5137 L905,674.8568 A7,7 0 0 1 898,681.8568 L457,681.8568 A7,7 0 0 1 450,674.8568 L450,83.7568 A7,7 0 0 1 457,76.7568 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.4;"/><line style="stroke:#AAB8CC;stroke-width:1.4;" x1="450" x2="672" y1="122.5137" y2="122.5137"/><text fill="#4A5A72" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="193" x="462" y="105.8027">S32K3xx&#65288;RTD &#26102;&#20195;&#65289;</text></g><!--entity DS1--><g id="elem_DS1"><rect fill="#FFF2CC" height="53.1577" rx="7" ry="7" style="stroke:#BF9000;stroke-width:1.6;" width="206" x="22" y="143.3268"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="170" x="40" y="175.0822">S32 Design Studio for ARM</text></g><!--entity CT1--><g id="elem_CT1"><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="141" x="43.5" y="294.0668"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="105" x="61.5" y="325.8222">S32 Config Tools</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="98" x="61.5" y="342.9799">(&#24341;&#33050;/&#26102;&#38047;/&#22806;&#35774;)</text></g><!--entity SDK1--><g id="elem_SDK1"><rect fill="#FDF0E3" height="53.1577" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="176" x="26" y="461.9668"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="140" x="44" y="493.7222">S32K1xx SDK &#22522;&#30784;&#39537;&#21160;</text></g><!--entity MCAL1--><g id="elem_MCAL1"><rect fill="#F0EBFA" height="70.3154" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="132" x="259" y="294.0668"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="96" x="277" y="325.8222">S32K1xx MCAL</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="60" x="277" y="342.9799">(&#29420;&#31435;&#21457;&#34892;)</text></g><!--entity EB1--><g id="elem_EB1"><rect fill="#FFF2CC" height="53.1577" rx="7" ry="7" style="stroke:#BF9000;stroke-width:1.6;" width="92" x="303" y="143.3268"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="56" x="321" y="175.0822">EB tresos</text></g><!--entity DS2--><g id="elem_DS2"><rect fill="#FFF2CC" height="53.1577" rx="7" ry="7" style="stroke:#BF9000;stroke-width:1.6;" width="257" x="632.5" y="302.6468"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="221" x="650.5" y="334.4022">S32 Design Studio for S32 Platform</text></g><!--entity CT2--><g id="elem_CT2"><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="141" x="687.5" y="453.3868"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="105" x="705.5" y="485.1422">S32 Config Tools</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="98" x="705.5" y="502.2999">(&#24341;&#33050;/&#26102;&#38047;/&#22806;&#35774;)</text></g><!--entity BASE2--><g id="elem_BASE2"><rect fill="#FDF0E3" height="53.1577" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="145" x="587.5" y="612.6968"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="109" x="605.5" y="644.4522">RTD &#22522;&#30784;&#39537;&#21160; *_Ip</text></g><!--entity MCAL2--><g id="elem_MCAL2"><rect fill="#F0EBFA" height="53.1577" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="133" x="475.5" y="461.9668"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="97" x="493.5" y="493.7222">RTD &#20869;&#21547; MCAL</text></g><!--entity EB2--><g id="elem_EB2"><rect fill="#FFF2CC" height="53.1577" rx="7" ry="7" style="stroke:#BF9000;stroke-width:1.6;" width="92" x="466" y="302.6468"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="56" x="484" y="334.4022">EB tresos</text></g><!--entity HSEFW--><g id="elem_HSEFW"><rect fill="#EAF4E4" height="70.3154" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="117" x="702.5" y="134.7568"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="81" x="720.5" y="166.5122">HSE &#22266;&#20214;&#38236;&#20687;</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="60" x="720.5" y="183.6699">(&#21333;&#29420;&#31649;&#29702;)</text></g><!--link DS1 to CT1--><g id="link_DS1_CT1"><path d="M122.91,196.9068 C121.54,213.9468 120,233.0668 120,233.0668 C120,233.0668 118.2785,260.4088 116.5585,287.6188 " fill="none" id="DS1-to-CT1" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="116.18,293.6068,120.7398,284.8771,116.4954,288.6168,112.7557,284.3724,116.18,293.6068" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="84" x="129" y="254.7641">&#29983;&#25104;&#21021;&#22987;&#21270;&#20195;&#30721;</text></g><!--link CT1 to SDK1--><g id="link_CT1_SDK1"><path d="M114,364.7468 C114,394.0568 114,429.4468 114,455.8868 " fill="none" id="CT1-to-SDK1" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="114,461.8868,118,452.8868,114,456.8868,110,452.8868,114,461.8868" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link EB1 to MCAL1--><g id="link_EB1_MCAL1"><path d="M345.04,196.8868 C341,223.3268 335.6365,258.5457 331.1765,287.7257 " fill="none" id="EB1-to-MCAL1" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="330.27,293.6568,335.5839,285.3645,331.0254,288.7142,327.6757,284.1558,330.27,293.6568" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="62" x="348.15" y="254.7641">MCAL &#37197;&#32622;</text></g><!--link DS2 to CT2--><g id="link_DS2_CT2"><path d="M760.5,356.2068 C760,382.6468 759.3351,417.7879 758.7751,446.9779 " fill="none" id="DS2-to-CT2" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="758.66,452.9768,762.8319,444.0552,758.7559,447.9778,754.8334,443.9018,758.66,452.9768" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="96" x="768.77" y="414.0841">&#29983;&#25104;&#22522;&#30784;&#39537;&#21160;&#37197;&#32622;</text></g><!--link CT2 to BASE2--><g id="link_CT2_BASE2"><path d="M745.27,524.1668 C735.26,551.3768 723,584.6968 723,584.6968 C723,584.6968 711.0707,594.8399 694.9607,608.5399 " fill="none" id="CT2-to-BASE2" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="690.39,612.4268,699.8374,609.6435,694.1989,609.1877,694.6548,603.5492,690.39,612.4268" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link EB2 to MCAL2--><g id="link_EB2_MCAL2"><path d="M516.95,356.2068 C522.51,385.3468 530.3566,426.4629 535.9166,455.6329 " fill="none" id="EB2-to-MCAL2" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="537.04,461.5268,539.2841,451.9371,536.1038,456.6153,531.4256,453.4349,537.04,461.5268" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="62" x="538.69" y="414.0841">MCAL &#37197;&#32622;</text></g><!--link MCAL2 to BASE2--><g id="link_MCAL2_BASE2"><path d="M554.3,515.5468 C567.62,543.7168 587,584.6968 587,584.6968 C587,584.6968 601.2835,595.176 619.9435,608.876 " fill="none" id="MCAL2-to-BASE2" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="624.78,612.4268,619.8926,603.8762,620.7496,609.4678,615.1581,610.3248,624.78,612.4268" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="100" x="596" y="573.3941">&#21516;&#21253;&#37197;&#22871; &#20849;&#20139;&#24213;&#23618;</text></g><!--link HSEFW to DS2--><g id="link_HSEFW_DS2"><path d="M761,205.4368 C761,234.7368 761,270.1268 761,296.5668 " fill="none" id="HSEFW-to-DS2" style="stroke:#5A6B84;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><polygon fill="#5A6B84" points="761,302.5668,765,293.5668,761,297.5668,757,293.5668,761,302.5668" style="stroke:#5A6B84;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="60" x="770" y="254.7641">&#38543;&#24037;&#31243;&#21152;&#36733;</text></g><!--SRC=[hPDTQzfG6CVlyocUURKDL9hUIH5y6njTOJJ2RWOZjQSkD2QInArZ5FQck6gd6xC5zs9bAtDp2DxOONMVniUOAx_2pZa9Lko4NWm2oNFE_tdvdr_EDKLBgRbj0e50SFPOkgwQmMmke_gjHoH3_BjR0OL6WgLOAW4flWxZuzxe_2iyDc4p6VUYwQ3k_EZYGGlB-T7ljqx-q1vsyEmKysTOBD2FwQ3e_6oDl_IcWpU2a9LJktAQW4zQ5TTNzlRexaLbgl31Cm7082bBrjAgguCuCPMq1fALsrPqsD4DY6nk-40s8IwjmDhQKwAg-fDm-79cJDTsb3GacRS7sdKSr2Qlwq7QpNdV2EAteqddpmrUA9PaXRRK7Fb76JOeFm1izEtcSzSlJwEBB4ytg7XfvaOiSfSsjqk_x7O9A-ycpRBRb6smz6pEoAgNqXDHi0nYwYRN9g8BJfbrlp_C9m-1_Q4nBbQn-1c_bx1yH0_JFdb1LMoNgTYWD6HLMEXs3l4tkCo4_GKwgvpEFEchqc6hzrJPejyP3vFulp29Ip2nEUVnmCs7Tx8y9ngH4k9II3olaCTgcn_6Z8juPIxBhTsM4e0V-wFpdbFxXAygpDfXZVq7dQPTBRYMgEZMVLeYRH2YUMH5ZwnuGNREciSBk809kKDELvpH5HVeWhSwqzDzh9RfhQK2F3q6p7T7_JRsQzXzITNkM850c8yJ0gTUePVPRfNmu6Go70hxVm40]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="556" viewBox="0 0 1080 556">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 11px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1080" height="556" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="540" y="34" text-anchor="middle" class="title" font-size="18">S32K1 SDK 时代 vs S32K3 RTD 时代：驱动包与配置工具分工</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle" font-size="12">K1 时代“裸机 SDK 与 MCAL 平行二选一”；K3 时代合并为 RTD 同包配套共享底层，并新增独立 HSE 安全固件</text>
+
+  <!-- 3. 左侧容器：S32K1xx（SDK 时代） -->
+  <rect x="24" y="72" width="504" height="394" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="24" y="72" width="504" height="34" rx="14" fill="#E8EEF6"/>
+  <rect x="24" y="92" width="504" height="14" fill="#E8EEF6"/>
+  <text x="276" y="94" text-anchor="middle" class="label-blue" font-size="12.5">S32K1xx（SDK 时代：平行双线、互不共享底层）</text>
+
+  <!-- 左上：IDE + S32 Config Tools -->
+  <g filter="url(#card-shadow)">
+    <rect x="44" y="122" width="214" height="98" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="44" y="122" width="214" height="28" rx="10" fill="#DCE7F5"/>
+    <rect x="44" y="138" width="214" height="12" fill="#DCE7F5"/>
+    <text x="151" y="141" text-anchor="middle" class="label-blue" font-size="12.5">S32DS for ARM + S32CT</text>
+    <text x="151" y="169" text-anchor="middle" class="body" font-size="11.5">S32 Config Tools 图形配置</text>
+    <text x="151" y="187" text-anchor="middle" class="body" font-size="11.5">引脚复用 / 时钟树 / 外设初始化</text>
+    <text x="151" y="206" text-anchor="middle" class="muted" font-size="11">生成 clock_config.c / pin_mux.c</text>
+  </g>
+
+  <!-- 右上：EB tresos -->
+  <g filter="url(#card-shadow)">
+    <rect x="294" y="122" width="214" height="98" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+    <rect x="294" y="122" width="214" height="28" rx="10" fill="#FBE6A2"/>
+    <rect x="294" y="138" width="214" height="12" fill="#FBE6A2"/>
+    <text x="401" y="141" text-anchor="middle" class="label-yellow" font-size="12.5">EB tresos（AUTOSAR）</text>
+    <text x="401" y="169" text-anchor="middle" class="body" font-size="11.5">BSW / MCAL 参数配置</text>
+    <text x="401" y="187" text-anchor="middle" class="body" font-size="11.5">作业模式 / 通道映射 / 通知回调</text>
+    <text x="401" y="206" text-anchor="middle" class="muted" font-size="11">含 Mcu / Port 引脚时钟事实项</text>
+  </g>
+
+  <!-- 左下：S32K1xx SDK 基础驱动 -->
+  <g filter="url(#card-shadow)">
+    <rect x="44" y="276" width="214" height="104" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+    <rect x="44" y="276" width="214" height="28" rx="10" fill="#FAE0C8"/>
+    <rect x="44" y="292" width="214" height="12" fill="#FAE0C8"/>
+    <text x="151" y="295" text-anchor="middle" class="label-orange" font-size="12.5">S32K1xx SDK 基础驱动</text>
+    <text x="151" y="324" text-anchor="middle" class="body" font-size="11.5">直接面向寄存器语义封装</text>
+    <text x="151" y="342" text-anchor="middle" class="body" font-size="11.5">定位：裸机 / RTOS 快速开发</text>
+    <text x="151" y="362" text-anchor="middle" class="muted" font-size="11">无 AUTOSAR 接口与 Det 规范</text>
+  </g>
+
+  <!-- 右下：S32K1xx MCAL -->
+  <g filter="url(#card-shadow)">
+    <rect x="294" y="276" width="214" height="104" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+    <rect x="294" y="276" width="214" height="28" rx="10" fill="#E2D8F5"/>
+    <rect x="294" y="292" width="214" height="12" fill="#E2D8F5"/>
+    <text x="401" y="295" text-anchor="middle" class="label-purple" font-size="12.5">S32K1xx MCAL（独立发行）</text>
+    <text x="401" y="324" text-anchor="middle" class="body" font-size="11.5">另行采购/下载的 AUTOSAR 包</text>
+    <text x="401" y="342" text-anchor="middle" class="body" font-size="11.5">独立寄存器封装，与 SDK 平行</text>
+    <text x="401" y="362" text-anchor="middle" class="muted" font-size="11">量产 AUTOSAR 项目选用</text>
+  </g>
+
+  <!-- 左侧底部红线提醒卡 -->
+  <rect x="44" y="398" width="464" height="50" rx="8" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.2"/>
+  <text x="276" y="418" text-anchor="middle" class="label-red" font-size="12.5">平行约束：同一外设二选一，不共享代码</text>
+  <text x="276" y="436" text-anchor="middle" class="body" font-size="11.5">禁止 SDK 与 MCAL 混编同一时钟/引脚驱动（后写覆盖先写导致频率错乱）</text>
+
+  <!-- 左侧连线 -->
+  <line x1="151" y1="220" x2="151" y2="270" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <text x="160" y="250" text-anchor="start" class="muted" font-size="11">生成初始化代码</text>
+  <line x1="401" y1="220" x2="401" y2="270" stroke="#7B5FB5" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+  <text x="410" y="250" text-anchor="start" class="muted" font-size="11">MCAL 配置</text>
+
+  <!-- 4. 右侧容器：S32K3xx（RTD 时代） -->
+  <rect x="552" y="72" width="504" height="394" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="552" y="72" width="504" height="34" rx="14" fill="#E8EEF6"/>
+  <rect x="552" y="92" width="504" height="14" fill="#E8EEF6"/>
+  <text x="804" y="94" text-anchor="middle" class="label-blue" font-size="12.5">S32K3xx（RTD 时代：同包融合 + 独立 HSE 安全固件）</text>
+
+  <!-- 右上左：S32DS for S32 Platform + S32CT -->
+  <g filter="url(#card-shadow)">
+    <rect x="572" y="122" width="214" height="98" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="572" y="122" width="214" height="28" rx="10" fill="#DCE7F5"/>
+    <rect x="572" y="138" width="214" height="12" fill="#DCE7F5"/>
+    <text x="679" y="141" text-anchor="middle" class="label-blue" font-size="12.5">S32DS for S32 Platform</text>
+    <text x="679" y="169" text-anchor="middle" class="body" font-size="11.5">集成 S32 Config Tools</text>
+    <text x="679" y="187" text-anchor="middle" class="body" font-size="11.5">负责芯片资源与 *_Ip 基础配置</text>
+    <text x="679" y="206" text-anchor="middle" class="muted" font-size="11">配置格式与 K1 S32DS 不兼容</text>
+  </g>
+
+  <!-- 右上右：EB tresos -->
+  <g filter="url(#card-shadow)">
+    <rect x="822" y="122" width="214" height="98" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+    <rect x="822" y="122" width="214" height="28" rx="10" fill="#FBE6A2"/>
+    <rect x="822" y="138" width="214" height="12" fill="#FBE6A2"/>
+    <text x="929" y="141" text-anchor="middle" class="label-yellow" font-size="12.5">EB tresos（AUTOSAR）</text>
+    <text x="929" y="169" text-anchor="middle" class="body" font-size="11.5">BSW / MCAL 行为参数配置</text>
+    <text x="929" y="187" text-anchor="middle" class="body" font-size="11.5">与 S32CT 产物按同版 RTD 合并</text>
+    <text x="929" y="206" text-anchor="middle" class="muted" font-size="11">勿两边同时配同一外设防冲突</text>
+  </g>
+
+  <!-- RTD 统一发行包外框 -->
+  <rect x="568" y="266" width="472" height="120" rx="12" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.4" stroke-dasharray="6 4"/>
+  <rect x="712" y="255" width="184" height="22" rx="11" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.1"/>
+  <text x="804" y="270" text-anchor="middle" class="label-blue" font-size="11.5">RTD 统一驱动包（整包锁版）</text>
+
+  <!-- RTD 基础驱动 *_Ip -->
+  <g filter="url(#card-shadow)">
+    <rect x="582" y="294" width="194" height="80" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
+    <text x="679" y="316" text-anchor="middle" class="label-orange" font-size="12">RTD 基础驱动 (*_Ip)</text>
+    <text x="679" y="336" text-anchor="middle" class="mono" font-size="11">Siul2_Port_Ip / Clock_Ip</text>
+    <text x="679" y="355" text-anchor="middle" class="body" font-size="11">寄存器级封装（对标 K1 SDK/iLLD）</text>
+  </g>
+
+  <!-- RTD 内含 MCAL -->
+  <g filter="url(#card-shadow)">
+    <rect x="836" y="294" width="190" height="80" rx="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+    <text x="931" y="316" text-anchor="middle" class="label-purple" font-size="12">RTD 内含 MCAL</text>
+    <text x="931" y="336" text-anchor="middle" class="mono" font-size="11">Mcu / Port / Spi / Fls...</text>
+    <text x="931" y="355" text-anchor="middle" class="body" font-size="11">含 AUTOSAR Det 与标准返回值</text>
+  </g>
+
+  <!-- 右侧底部：HSE 固件镜像 -->
+  <rect x="572" y="398" width="464" height="50" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="804" y="418" text-anchor="middle" class="label-green" font-size="12.5">K3 特有：HSE 固件镜像（独立版本、随工程烧录加载）</text>
+  <text x="804" y="436" text-anchor="middle" class="body" font-size="11.5">工程须联合锁定三者版本：RTD 驱动包 + HSE FW 镜像 + 工具链版本</text>
+
+  <!-- 右侧连线 -->
+  <line x1="679" y1="220" x2="679" y2="288" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <text x="688" y="248" text-anchor="start" class="muted" font-size="11">生成基础配置</text>
+  <line x1="929" y1="220" x2="929" y2="288" stroke="#7B5FB5" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+  <text x="938" y="248" text-anchor="start" class="muted" font-size="11">MCAL 配置</text>
+  <line x1="836" y1="334" x2="782" y2="334" stroke="#7B5FB5" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+  <text x="806" y="324" text-anchor="middle" class="muted" font-size="10.5">共享底层</text>
+
+  <!-- 5. 底部工程总结栏 -->
+  <rect x="24" y="482" width="1032" height="54" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="503" text-anchor="middle" class="label-blue" font-size="12.5">迁移与集成要点：K1 → K3 生态从“平行选型”转向“同包绑定”，不可混搭不同版本 RTD 的 *_Ip 与 MCAL</text>
+  <text x="540" y="523" text-anchor="middle" class="muted" font-size="11">对照 TC377：iLLD 与 MCAL 虽平行发布，但官方提供版本配套矩阵；*_Ip 无 AUTOSAR 语义，BSW 层务必走 MCAL 封装</text>
+</svg>

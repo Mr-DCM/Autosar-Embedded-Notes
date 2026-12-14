@@ -1,1 +1,143 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="666px" preserveAspectRatio="none" style="width:714px;height:666px;background:#FFFFFF;" version="1.1" viewBox="0 0 714 666" width="714px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="365" x="173.375" y="15"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="329" x="191.375" y="52.0459">MCU &#22797;&#20301;&#21518; BOOT &#37319;&#26679;&#19982;&#21551;&#21160;&#20998;&#25903;&#27969;&#31243;</text><ellipse cx="319.25" cy="90.7568" fill="#1F3A5F" rx="10" ry="10" style="stroke:#5A6B84;stroke-width:1.0;"/><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="207" x="215.75" y="120.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="171" x="233.75" y="152.5122">&#22797;&#20301;&#37322;&#25918;&#65288;POR / &#22806;&#37096;&#22797;&#20301;&#65289;</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="305" x="166.75" y="193.9146"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="188" x="184.75" y="225.6699">&#38145;&#23384;&#31383;&#21475;&#20869;&#37319;&#26679; BOOT &#24341;&#33050;&#30005;&#24179;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="269" x="184.75" y="242.8276">&#65288;&#20960;&#21313; &#956;s~ms &#32423;&#65292;&#20043;&#21518;&#24341;&#33050;&#21487;&#22797;&#29992;&#20026; GPIO&#65289;</text><polygon fill="#FFF2CC" points="270.75,284.23,367.75,284.23,379.75,300.8088,367.75,317.3877,270.75,317.3877,258.75,300.8088,270.75,284.23" style="stroke:#BF9000;stroke-width:1.6;"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="81" x="278.75" y="305.9854">BOOT0 = 0 ?</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="238.75" y="289.6682">&#26159;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="387.75" y="289.6682">&#21542;</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="243" x="11" y="327.3877"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="104" x="29" y="359.1431">&#20174;&#29992;&#25143; Flash &#21551;&#21160;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="207" x="29" y="376.3008">&#65288;&#21521;&#37327;&#34920;&#22522;&#22336; &#8594; main&#65292;&#37327;&#20135;&#24120;&#24577;&#65289;</text><polygon fill="#FFF2CC" points="411.5,327.3877,600.5,327.3877,612.5,343.9666,600.5,360.5454,411.5,360.5454,399.5,343.9666,411.5,327.3877" style="stroke:#BF9000;stroke-width:1.6;"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="173" x="419.5" y="349.1431">BOOT0 = 1 &#19988; BOOT1 = 0 ?</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="379.5" y="332.8259">&#26159;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="66" x="620.5" y="332.8259">BOOT1 = 1</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="211" x="284" y="370.5454"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="133" x="302" y="402.3008">&#31995;&#32479; ROM Bootloader</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="175" x="302" y="419.4585">&#65288;&#20018;&#21475;/CAN/USB &#19979;&#36733;&#27169;&#24335;&#65289;</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="140" x="552.5" y="370.5454"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="86" x="570.5" y="402.3008">RAM &#35843;&#35797;&#27169;&#24335;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="104" x="570.5" y="419.4585">&#65288;&#37096;&#20998;&#22411;&#21495;&#25903;&#25345;&#65289;</text><polygon fill="#FFF2CC" points="506,450.8608,518,462.8608,506,474.8608,494,462.8608,506,450.8608" style="stroke:#BF9000;stroke-width:1.6;"/><polygon fill="#FFF2CC" points="319.25,484.8608,331.25,496.8608,319.25,508.8608,307.25,496.8608,319.25,484.8608" style="stroke:#BF9000;stroke-width:1.6;"/><path d="M402.75,518.8608 L402.75,562.1763 L382.75,566.1763 L402.75,570.1763 L402.75,613.4917 A0,0 0 0 0 402.75,613.4917 L702.75,613.4917 A0,0 0 0 0 702.75,613.4917 L702.75,528.8608 L692.75,518.8608 L402.75,518.8608 A0,0 0 0 0 402.75,518.8608 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><path d="M692.75,518.8608 L692.75,528.8608 L702.75,528.8608 L692.75,518.8608 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="259" x="416.75" y="545.6162">S32K1xx&#65288;FTFC_FOPT&#65289;&#26080;&#29420;&#31435; BOOT &#33050;&#65292;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="262" x="416.75" y="562.7739">&#22797;&#20301;&#26102;&#30452;&#25509;&#20174; Flash &#37197;&#32622;&#21306;&#65288;0x40D&#65289;&#21152;&#36733;&#65307;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="257" x="416.75" y="579.9316">TC3xx &#30001; UCB_BMHD0..3 &#30340; BMI &#19982;&#30828;&#20214;&#33050;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="263" x="416.75" y="597.0894">HWCFG[3..5]&#65288;PINDIS=0 &#26102;&#37319;&#26679;&#65289;&#20849;&#21516;&#20915;&#23450;</text><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="127" x="255.75" y="539.5974"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="91" x="273.75" y="571.3528">&#25191;&#34892;&#31532;&#19968;&#26465;&#25351;&#20196;</text><ellipse cx="319.25" cy="644.4917" fill="none" rx="11" ry="11" style="stroke:#5A6B84;stroke-width:1.0;"/><ellipse cx="319.25" cy="644.4917" fill="#1F3A5F" rx="6" ry="6" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="319.25" x2="319.25" y1="100.7568" y2="120.7568"/><polygon fill="#5A6B84" points="315.25,110.7568,319.25,120.7568,323.25,110.7568,319.25,114.7568" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="319.25" x2="319.25" y1="173.9146" y2="193.9146"/><polygon fill="#5A6B84" points="315.25,183.9146,319.25,193.9146,323.25,183.9146,319.25,187.9146" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="399.5" x2="389.5" y1="343.9666" y2="343.9666"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="389.5" x2="389.5" y1="343.9666" y2="370.5454"/><polygon fill="#5A6B84" points="385.5,360.5454,389.5,370.5454,393.5,360.5454,389.5,364.5454" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="612.5" x2="622.5" y1="343.9666" y2="343.9666"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="622.5" x2="622.5" y1="343.9666" y2="370.5454"/><polygon fill="#5A6B84" points="618.5,360.5454,622.5,370.5454,626.5,360.5454,622.5,364.5454" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="389.5" x2="389.5" y1="440.8608" y2="462.8608"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="389.5" x2="494" y1="462.8608" y2="462.8608"/><polygon fill="#5A6B84" points="484,458.8608,494,462.8608,484,466.8608,488,462.8608" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="622.5" x2="622.5" y1="440.8608" y2="462.8608"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="622.5" x2="518" y1="462.8608" y2="462.8608"/><polygon fill="#5A6B84" points="528,458.8608,518,462.8608,528,466.8608,524,462.8608" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="258.75" x2="132.5" y1="300.8088" y2="300.8088"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="132.5" x2="132.5" y1="300.8088" y2="327.3877"/><polygon fill="#5A6B84" points="128.5,317.3877,132.5,327.3877,136.5,317.3877,132.5,321.3877" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="379.75" x2="506" y1="300.8088" y2="300.8088"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="506" x2="506" y1="300.8088" y2="327.3877"/><polygon fill="#5A6B84" points="502,317.3877,506,327.3877,510,317.3877,506,321.3877" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="132.5" x2="132.5" y1="397.7031" y2="496.8608"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="132.5" x2="307.25" y1="496.8608" y2="496.8608"/><polygon fill="#5A6B84" points="297.25,492.8608,307.25,496.8608,297.25,500.8608,301.25,496.8608" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="506" x2="506" y1="474.8608" y2="496.8608"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="506" x2="331.25" y1="496.8608" y2="496.8608"/><polygon fill="#5A6B84" points="341.25,492.8608,331.25,496.8608,341.25,500.8608,337.25,496.8608" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="319.25" x2="319.25" y1="264.23" y2="284.23"/><polygon fill="#5A6B84" points="315.25,274.23,319.25,284.23,323.25,274.23,319.25,278.23" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="319.25" x2="319.25" y1="508.8608" y2="539.5974"/><polygon fill="#5A6B84" points="315.25,529.5974,319.25,539.5974,323.25,529.5974,319.25,533.5974" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="319.25" x2="319.25" y1="592.7551" y2="633.4917"/><polygon fill="#5A6B84" points="315.25,623.4917,319.25,633.4917,323.25,623.4917,319.25,627.4917" style="stroke:#5A6B84;stroke-width:1.0;"/><!--SRC=[RPBFJXfH5CRtynIdErquG6at6DC81YKDOXJIHTiOMiSwwS0O6HDMZKG5bE5Fcx4QZHLIMqbBfTQg8mnzX3v4C_TUMF4Adk5gqqMJoIGpzvpVTxxlt7joygMokY21ABh-FfggAYdNycf26T6Mf8Gqylg5AEENeCcQ8a4u40DoNBGxHL8fWJyIYK8lbwFLAziiaKgJRDT9FakD9ht8i7f1I6dn5KtmyOvURfiQl_fMVYOo2ox4lE-jr_bHtzeQ5Nmz8qE-xR4lkwJyaMGtEPYB46kdkx7FZ0joVVuiYGoIgv9Y1dvRgJU95B3MIT_IxUi2JiLBIRc9Q6RKRRC5apEXo412NeGXX-U6CN33es50ZqaOedlDOG70PxTBs47pLn1Kugabu8wuNkLjBrVkrkhag4KEr-1FzXqauZ8UwVZVRfqGqwHhcO6AfAGa62ALpmxqNqaFsAOnCEJvxm0u0Zjli_OHp4R2u5TLJL7Z2zBAO0BR_86vk0BZqwxOd1z9XMwdG-irOfK7gW1SzmxlkINEZeUX-tszszpXnGEOatm-IpuKIFdAMPUUkMCa5-H5WRzzTEkaMzDPes6RQ_ImHlMStJuU5PAg9i6A_6f9muOvx_t7ddGQcS5eC30VZCn44KLtgwpGO5yBV7su40mAg_cwwUubE_X9IvymyDkeUvj5rZabUWj1xlG3zmH2o7OLBVQj0soC1hpfD33Z3681_xm_F3NX5aKliFqDy8T3c4Q9rHfs-nALi7hgII0u-TGhYW-VE_SjD3qHcXjp0-hoI-N0Dyz8HIVPStAwx_W5nnLUM7Nv1W00]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="520" viewBox="0 0 1080 520">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1080" height="520" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="540" y="34" text-anchor="middle" class="title" font-size="18">MCU 复位后 BOOT 采样与启动分支流程</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle" font-size="12">复位释放瞬间锁存 BOOT 配置决定首条指令取指位置 · 引脚型采样后可复用 GPIO · 非引脚型读 Flash / UCB 配置区</text>
+
+  <!-- Main Container -->
+  <rect x="24" y="70" width="1032" height="378" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- Stage 1: Reset Release -->
+  <g filter="url(#card-shadow)">
+    <rect x="40" y="144" width="156" height="96" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="40" y="144" width="156" height="28" rx="10" ry="10" fill="#DCE7F5"/>
+    <text x="118" y="163" text-anchor="middle" class="label-blue" font-size="12">1 · 复位释放</text>
+    <text x="118" y="191" text-anchor="middle" class="body" font-size="11">POR 上电复位或</text>
+    <text x="118" y="208" text-anchor="middle" class="body" font-size="11">外部 nRST 撤除</text>
+    <text x="118" y="226" text-anchor="middle" class="muted" font-size="10.5">上下拉须已提前稳定</text>
+  </g>
+
+  <!-- Stage 2: Latch Window Sampling -->
+  <g filter="url(#card-shadow)">
+    <rect x="224" y="136" width="196" height="112" rx="10" ry="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+    <rect x="224" y="136" width="196" height="28" rx="10" ry="10" fill="#F9E5A3"/>
+    <text x="322" y="155" text-anchor="middle" class="label-yellow" font-size="12">2 · 锁存窗口采样</text>
+    <text x="322" y="182" text-anchor="middle" class="body" font-size="11">极短锁存窗（几十 μs～ms）</text>
+    <text x="322" y="200" text-anchor="middle" class="body" font-size="11">采样 BOOT0 / BOOT1 电平</text>
+    <text x="322" y="218" text-anchor="middle" class="muted" font-size="10.5">采样锁存后引脚可复用为</text>
+    <text x="322" y="234" text-anchor="middle" class="muted" font-size="10.5">普通 GPIO / 外设功能脚</text>
+  </g>
+
+  <!-- Stage 3A: User Flash -->
+  <g filter="url(#card-shadow)">
+    <rect x="568" y="88" width="272" height="64" rx="10" ry="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+    <rect x="568" y="88" width="272" height="24" rx="10" ry="10" fill="#D5EAD0"/>
+    <text x="704" y="105" text-anchor="middle" class="label-green" font-size="12">3A · 用户 Flash 启动（量产常态）</text>
+    <text x="704" y="128" text-anchor="middle" class="body" font-size="11">向量表基址映射 → Reset_Handler → main</text>
+    <text x="704" y="144" text-anchor="middle" class="muted" font-size="10.5">含内置 Bootloader 时先跑 BL 再跳应用</text>
+  </g>
+
+  <!-- Stage 3B: System ROM Bootloader -->
+  <g filter="url(#card-shadow)">
+    <rect x="568" y="160" width="272" height="64" rx="10" ry="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+    <rect x="568" y="160" width="272" height="24" rx="10" ry="10" fill="#F9DFC5"/>
+    <text x="704" y="177" text-anchor="middle" class="label-orange" font-size="12">3B · 系统 ROM Bootloader</text>
+    <text x="704" y="200" text-anchor="middle" class="body" font-size="11">出厂固化下载协议（UART / CAN / USB）</text>
+    <text x="704" y="216" text-anchor="middle" class="muted" font-size="10.5">产线空片烧录或现场救板恢复入口</text>
+  </g>
+
+  <!-- Stage 3C: RAM Debug Mode -->
+  <g filter="url(#card-shadow)">
+    <rect x="568" y="232" width="272" height="64" rx="10" ry="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+    <rect x="568" y="232" width="272" height="24" rx="10" ry="10" fill="#E1D7F6"/>
+    <text x="704" y="249" text-anchor="middle" class="label-purple" font-size="12">3C · RAM 调试模式（部分型号支持）</text>
+    <text x="704" y="272" text-anchor="middle" class="body" font-size="11">直接从片内 SRAM 取指运行测试代码</text>
+    <text x="704" y="288" text-anchor="middle" class="muted" font-size="10.5">免擦写 Flash 快速验证或调试恢复</text>
+  </g>
+
+  <!-- Stage 4: Execute First Instruction -->
+  <g filter="url(#card-shadow)">
+    <rect x="894" y="144" width="144" height="96" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="894" y="144" width="144" height="28" rx="10" ry="10" fill="#DCE7F5"/>
+    <text x="966" y="163" text-anchor="middle" class="label-blue" font-size="12">4 · 取指执行</text>
+    <text x="966" y="191" text-anchor="middle" class="body" font-size="11">加载初始 SP 与 PC</text>
+    <text x="966" y="209" text-anchor="middle" class="body" font-size="11">执行第一条指令</text>
+    <text x="966" y="227" text-anchor="middle" class="muted" font-size="10.5">进入对应启动目标</text>
+  </g>
+
+  <!-- Foreground Connectors (zero crossings) -->
+  <line x1="196" y1="192" x2="220" y2="192" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- Split bus at x=444 -->
+  <line x1="420" y1="192" x2="444" y2="192" stroke="#5A6B84" stroke-width="1.8"/>
+  <polyline points="444,192 444,120 564,120" fill="none" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <text x="506" y="112" text-anchor="middle" class="label-green" font-size="11">BOOT0 = 0</text>
+
+  <line x1="444" y1="192" x2="564" y2="192" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <text x="506" y="184" text-anchor="middle" class="label-orange" font-size="10.5">BOOT0=1, BOOT1=0</text>
+
+  <polyline points="444,192 444,264 564,264" fill="none" stroke="#7B5FB5" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+  <text x="506" y="256" text-anchor="middle" class="label-purple" font-size="10.5">BOOT0=1, BOOT1=1</text>
+
+  <!-- Merge bus at x=866 -->
+  <polyline points="840,120 866,120 866,192" fill="none" stroke="#5B9A4D" stroke-width="1.6"/>
+  <line x1="840" y1="192" x2="866" y2="192" stroke="#E07B39" stroke-width="1.6"/>
+  <polyline points="840,264 866,264 866,192" fill="none" stroke="#7B5FB5" stroke-width="1.6"/>
+  <line x1="866" y1="192" x2="890" y2="192" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- Platform Contrast Band -->
+  <g filter="url(#card-shadow)">
+    <rect x="40" y="316" width="490" height="116" rx="10" ry="10" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.3"/>
+    <rect x="40" y="316" width="490" height="28" rx="10" ry="10" fill="#F0EBFA"/>
+    <text x="56" y="335" class="label-purple" font-size="12">非纯引脚型 ①：NXP S32K1xx（Flash 配置区决定，原理图无 BOOT 脚）</text>
+    <text x="56" y="364" class="body" font-size="11">• 复位自动加载 Flash 0x400..0x40F 中 0x40D 的 FOPT 字节至 FTFC_FOPT</text>
+    <text x="56" y="384" class="body" font-size="11">• 含 LPBOOT / NMI_DIS 等关键位，由软件工程链接并随镜像烧录固化</text>
+    <text x="56" y="404" class="muted" font-size="10.5">• 排障要点：原理图上看不到 BOOT 脚；写错 FOPT 需调试器擦除重刷配置区</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="546" y="316" width="492" height="116" rx="10" ry="10" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.3"/>
+    <rect x="546" y="316" width="492" height="28" rx="10" ry="10" fill="#FDF0E3"/>
+    <text x="562" y="335" class="label-orange" font-size="12">非纯引脚型 ②：Infineon AURIX TC3xx（UCB_BMHD + HWCFG 协同）</text>
+    <text x="562" y="364" class="body" font-size="11">• DFlash 含 4 组 UCB_BMHD0..3（ORIG/COPY 成对备份 + STAD + CRC 校验）</text>
+    <text x="562" y="384" class="body" font-size="11">• 用户可配 16 位 BMI：当 BMI.PINDIS=0 时采样硬件脚 HWCFG[3..5]</text>
+    <text x="562" y="404" class="muted" font-size="10.5">• 审图要点：原理图找 P14.3 / P10.5 / P10.6 上下拉，并核对镜像 UCB_BMHDx</text>
+  </g>
+
+  <!-- Bottom Engineering Takeaway Bar -->
+  <rect x="24" y="458" width="1032" height="46" rx="10" ry="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="540" y="477" text-anchor="middle" class="label-green" font-size="12">量产红线：BOOT 引脚严禁悬空（锁存悬空 = 随机启动）；量产固定从 Flash 启动（电阻焊死 + 预留 0Ω/测试点救板）</text>
+  <text x="540" y="495" text-anchor="middle" class="muted" font-size="10.5">软件 Bootloader 方案下“进刷写”靠 UDS 10/27 会话与条件跳转控制，产线/售后无需开壳拨动硬件 BOOT</text>
+</svg>

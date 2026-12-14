@@ -1,1 +1,113 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="516px" preserveAspectRatio="none" style="width:991px;height:516px;background:#FFFFFF;" version="1.1" viewBox="0 0 991 516" width="991px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="455" x="260.75" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="419" x="278.75" y="42.0459">DID &#36335;&#30001;&#19977;&#36890;&#36947;&#65288;DSP &#23618; DcmDspDid &#8594; &#25968;&#25454;&#28304;&#65289;</text><!--entity REQ--><g id="elem_REQ"><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="154" x="362" y="77.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="67" x="380" y="109.5122">22/2E &#35831;&#27714;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="118" x="380" y="126.6699">(DSD SID &#38376;&#31105;&#36890;&#36807;)</text></g><!--entity TAB--><g id="elem_TAB"><path d="M323,247.0668 C323,237.0668 439,237.0668 439,237.0668 C439,237.0668 555,237.0668 555,247.0668 L555,323.54 C555,333.54 439,333.54 439,333.54 C439,333.54 323,333.54 323,323.54 L323,247.0668 " fill="#FFF2CC" style="stroke:#BF9000;stroke-width:1.6;"/><path d="M323,247.0668 C323,257.0668 439,257.0668 439,257.0668 C439,257.0668 555,257.0668 555,247.0668 " fill="none" style="stroke:#BF9000;stroke-width:1.6;"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="164" x="341" y="282.8222">DSP &#26597; DcmDspDid &#36335;&#30001;&#34920;</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="122" x="341" y="299.9799">F190/F189/F187/&#8230;</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="196" x="341" y="317.1376">DidId + InfoRef + &#20250;&#35805;/&#23433;&#20840; Ref</text></g><!--entity APP--><g id="elem_APP"><rect fill="#EAF4E4" height="87.4731" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="148" x="7" y="422.5468"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="103" x="25" y="454.3022">&#36890;&#36947;&#9312; &#24212;&#29992; SWC</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="69" x="25" y="471.4599">&#32463; RTE &#31471;&#21475;</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="112" x="25" y="488.6176">(&#23454;&#26102;&#29366;&#24577;&#12289;&#35745;&#31639;&#20540;)</text></g><!--entity DEM--><g id="elem_DEM"><rect fill="#F0EBFA" height="87.4731" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="157" x="244.5" y="422.5468"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="72" x="262.5" y="454.3022">&#36890;&#36947;&#9313; Dem</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="121" x="262.5" y="471.4599">(&#20107;&#20214;&#29366;&#24577;&#12289;&#29615;&#22659;&#25968;&#25454;</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="88" x="262.5" y="488.6176">DTC &#30456;&#20851; DID)</text></g><!--entity NVM--><g id="elem_NVM"><rect fill="#FDF0E3" height="87.4731" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="140" x="485" y="422.5468"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="104" x="503" y="454.3022">&#36890;&#36947;&#9314; NvM &#30452;&#35835;</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="69" x="503" y="471.4599">(&#37197;&#32622;&#22359;&#32465;&#23450;</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="88" x="503" y="488.6176">&#26631;&#23450;&#20540;/&#35745;&#25968;&#22120;)</text></g><g id="elem_GMN11"><path d="M700.5,434.5468 L700.5,498.02 A7,7 0 0 0 707.5,505.02 L976.5,505.02 A7,7 0 0 0 983.5,498.02 L983.5,437.5468 L973.5,427.5468 L707.5,427.5468 A7,7 0 0 0 700.5,434.5468 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><path d="M973.5,427.5468 L973.5,434.0468 A3.5,3.5 0 0 0 977,437.5468 L983.5,437.5468 L973.5,427.5468 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="246" x="714.5" y="454.3022">&#26465;&#30446;&#26597;&#19981;&#21040;&#25110; DID &#20250;&#35805;&#19981;&#31526; &#8594; NRC 0x31</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="221" x="714.5" y="471.4599">&#23433;&#20840;&#19981;&#36807; &#8594; 0x33&#65307;&#26465;&#20214;&#19981;&#31526; &#8594; 0x22</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="205" x="714.5" y="488.6176">&#65288;22/2E &#26080;&#23376;&#21151;&#33021;&#65292;&#27704;&#19981;&#22238; 0x7E&#65289;</text></g><!--link REQ to TAB--><g id="link_REQ_TAB"><path d="M439,148.3968 C439,173.7768 439,202.5968 439,230.6368 " fill="none" id="REQ-to-TAB" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="439,236.6368,443,227.6368,439,231.6368,435,227.6368,439,236.6368" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="76" x="448" y="197.7641">&#25353; DidId &#26597;&#25214;</text></g><!--link TAB to APP--><g id="link_TAB_APP"><path d="M322.62,314.6468 C235.03,335.9668 130,361.5468 130,361.5468 C130,361.5468 117.3839,388.2622 103.9139,416.7622 " fill="none" id="TAB-to-APP" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="101.35,422.1868,108.8122,415.7591,103.4865,417.6663,101.5794,412.3406,101.35,422.1868" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="144" x="139" y="383.2441">ReadData &#22238;&#35843; / RTE S/R</text></g><!--link TAB to DEM--><g id="link_TAB_DEM"><path d="M357.3,333.9568 C331.7,348.8868 310,361.5468 310,361.5468 C310,361.5468 310,394.5468 310,394.5468 C310,394.5468 311.2782,401.4652 313.9782,416.1952 " fill="none" id="TAB-to-DEM" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="315.06,422.0968,317.3718,412.5231,314.1585,417.1788,309.5029,413.9655,315.06,422.0968" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="134" x="319" y="383.2441">Dem_GetEventStatus &#31561;</text></g><!--link TAB to NVM--><g id="link_TAB_NVM"><path d="M469.78,333.7968 C487.57,361.2368 506.5061,390.4623 523.7961,417.1323 " fill="none" id="TAB-to-NVM" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="527.06,422.1668,525.5206,412.439,524.3401,417.9714,518.8078,416.7909,527.06,422.1668" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="152" x="516.39" y="383.2441">DcmDspData &#32465;&#23450; NvM &#22359;</text></g><!--link TAB to GMN11--><g id="link_TAB_GMN11"><path d="M555.39,320.5168 C623.02,340.3868 695,361.5468 695,361.5468 C695,361.5468 746.14,397.6368 788.1,427.2368 " fill="none" id="TAB-GMN11" style="stroke:#5A6B84;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/></g><!--SRC=[RLDDJnD16BxlhtZbf35beHoGXf0WMmm72BP4BqtCbXsmSRlRj5F4Mqk3K0G1HHjf-2X6qaJPbcYWeKN_2tPcjgV-1T_P3SY1PBCx-tuyp_D-pBs4DMjc3GAzlUhDGstRpAYfRD8Cq9SaIGAluhq9_5DeWfe4j0aDtFEQs3bjDugTt6ud_x7RMjMYqy1Ebq2RJMgPb9OmuEhj1-2Vwdp3uHTRtLPHeNOAg0rncr8x2KOYJMPfmhOKHHvqQnwnUu91DHW6jtREJvTYrdqjga4K-JgbgZZE8vdxP-L13-WPY8IVml1mtCoIaH75qAaUrpEOBsNmWs-tPFXItKerPett3_Mfu_sFXkHhKBtA7SSi39amu25CM7DsXCpXgTtQTMjxAdEARBaAQFFuPaOV8zyROfhsQsIy9TblmTNs8R2B7R5JXUZpiPWbcfiGcGc3-5vZcr-n5ERiyzAPM3lZkVpVNDvrAi8fiLpBBsTqUXhXvzE4M7UZLq0ZIOHfNxnhD__3YFSrTbJmsup5p8o1A3VOyayv9HzP2qyYSYgRJfdaRkWZc5gOnBnVRgs939tb3N7fiBsIQ6upPpTcySCL_A9K5KKZ5VjIzQ6ddabeEuru4bgHCma4HhnUXO2l5y7lBWw45tyhqYpTijOGDbOtD9mRiFA-Mo-0whKhgaPkugJoa2pxnHD2mml4eb6gqsm6n4dn9aXg25sFMyBvghsIi0R5iYcvNZbxJafJ0FXUHPGTbDLkRB3LEb_zx6srFtcqYH_7tlfEHSQWRt6W7rFyTK0VRg3dG_j0jrL6A9p7hPo-nM0Gu_5A-BlCIuViP8kj7RY5osvhdTSRahIyZu63ONajY6M0LFaF]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="466" viewBox="0 0 1080 466">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 11px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1080" height="466" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="540" y="34" text-anchor="middle" font-size="18" class="title">DID 路由三通道（DSP 层 DcmDspDid → 数据源）</text>
+  <text x="540" y="54" text-anchor="middle" font-size="12" class="subtitle">选型口径：活数据走应用 SWC · 故障账本走 Dem · 持久配置走 NvM 直读（跨 ECU 路由在网关 DiagRouter）</text>
+
+  <!-- 3. 主视觉区 -->
+  <rect x="24" y="70" width="1032" height="320" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 左侧：请求入口 -->
+  <g filter="url(#card-shadow)">
+    <rect x="36" y="168" width="174" height="114" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="36" y="168" width="174" height="26" rx="10" fill="#DCE8F6" stroke="none"/>
+    <text x="123" y="186" text-anchor="middle" font-size="12.5" class="label-blue">22 / 2E 请求入口</text>
+    <text x="123" y="214" text-anchor="middle" font-size="11.5" class="body">DSD SID 门禁已通过</text>
+    <text x="123" y="236" text-anchor="middle" font-size="11.5" class="body">按 DidId 进入 DSP 路由</text>
+    <text x="123" y="260" text-anchor="middle" font-size="11" class="muted">22/2E 配置读写分离</text>
+  </g>
+
+  <!-- 中央：DSP 路由表 + 四道门禁 -->
+  <g filter="url(#card-shadow)">
+    <rect x="288" y="114" width="286" height="222" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+    <rect x="288" y="114" width="286" height="28" rx="10" fill="#FBE6A2" stroke="none"/>
+    <text x="431" y="133" text-anchor="middle" font-size="12.5" class="label-yellow">DSP 查 DcmDspDid 路由表</text>
+    <text x="431" y="162" text-anchor="middle" font-size="11.5" class="mono">0xF190(VIN) / 0xF189 / 0xF187 / …</text>
+    <text x="431" y="183" text-anchor="middle" font-size="11.5" class="body">DidId → DcmDspDidInfo → DcmDspData</text>
+    <text x="431" y="203" text-anchor="middle" font-size="11" class="body">绑定读写方向（Read / Write）与数据源</text>
+
+    <!-- 四道门禁子卡 -->
+    <rect x="300" y="214" width="262" height="112" rx="8" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.2"/>
+    <text x="431" y="233" text-anchor="middle" font-size="11.5" class="label-red">DSP 四道门禁与 NRC 语义</text>
+    <text x="431" y="253" text-anchor="middle" font-size="11" class="body">① DidId 缺失 / ② 会话不符 → 0x31</text>
+    <text x="431" y="272" text-anchor="middle" font-size="11" class="body">③ 安全不足 → 0x33 · ④ 条件 → 0x22</text>
+    <text x="431" y="294" text-anchor="middle" font-size="10.5" class="muted">（22/2E 无子功能，永不回 0x7E）</text>
+    <text x="431" y="313" text-anchor="middle" font-size="10.5" class="muted">四门全过才调 Read/WriteData 回调</text>
+  </g>
+
+  <!-- 右侧：三通道并行卡片 -->
+  <g filter="url(#card-shadow)">
+    <!-- 通道 1：应用 SWC -->
+    <rect x="746" y="88" width="296" height="86" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+    <rect x="746" y="88" width="296" height="24" rx="10" fill="#D7EACF" stroke="none"/>
+    <text x="894" y="105" text-anchor="middle" font-size="12.5" class="label-green">通道① 应用 SWC（经 RTE 端口）</text>
+    <text x="894" y="129" text-anchor="middle" font-size="11.5" class="body">实时状态、计算值（车速、电压、温度）</text>
+    <text x="894" y="152" text-anchor="middle" font-size="11" class="muted">热数据快通道：读 RAM 镜像，写后择机落 NvM</text>
+
+    <!-- 通道 2：Dem -->
+    <rect x="746" y="188" width="296" height="86" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+    <rect x="746" y="188" width="296" height="24" rx="10" fill="#E1D6F5" stroke="none"/>
+    <text x="894" y="205" text-anchor="middle" font-size="12.5" class="label-purple">通道② Dem 模块（故障账本）</text>
+    <text x="894" y="229" text-anchor="middle" font-size="11.5" class="body">事件状态、发生次数、DTC 环境数据</text>
+    <text x="894" y="252" text-anchor="middle" font-size="11" class="muted">产线定制故障检查 DID（与 19 04 快照同源）</text>
+
+    <!-- 通道 3：NvM -->
+    <rect x="746" y="288" width="296" height="86" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+    <rect x="746" y="288" width="296" height="24" rx="10" fill="#F9DFC7" stroke="none"/>
+    <text x="894" y="305" text-anchor="middle" font-size="12.5" class="label-orange">通道③ NvM 直读（配置块绑定）</text>
+    <text x="894" y="329" text-anchor="middle" font-size="11.5" class="body">标定参数、累计计数（冷数据块）</text>
+    <text x="894" y="352" text-anchor="middle" font-size="11" class="muted">注意：高频周期 22 直读 NvM 会推高负载</text>
+  </g>
+
+  <!-- 正交连接线（端口均分、共轴直连、零交叉） -->
+  <line x1="210" y1="225" x2="284" y2="225" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <text x="249" y="214" text-anchor="middle" font-size="11" class="label-blue">按 DidId</text>
+
+  <!-- 路由表右侧三端口直连（y=131, 231, 316；间距 100px / 85px） -->
+  <line x1="574" y1="131" x2="742" y2="131" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <text x="660" y="121" text-anchor="middle" font-size="11" class="label-green">ReadData / RTE S/R</text>
+
+  <line x1="574" y1="231" x2="742" y2="231" stroke="#7B5FB5" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+  <text x="660" y="221" text-anchor="middle" font-size="11" class="label-purple">Dem_GetEventStatus 等</text>
+
+  <line x1="574" y1="316" x2="742" y2="316" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <text x="660" y="306" text-anchor="middle" font-size="11" class="label-orange">DcmDspData 绑 NvM 块</text>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="402" width="1032" height="48" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="422" text-anchor="middle" font-size="12" class="label-blue">配置评审三问：每个 DID 读谁（SWC / Dem / NvM）、写谁（22/2E 独立容器）、写了存哪（RAM 镜像 vs 异步写 NvM）</text>
+  <text x="540" y="440" text-anchor="middle" font-size="11" class="muted">22 多 DID 连读时：仅部分不支持会忽略并返回受支持项，全部不支持回 0x31，总长超 DSL TxBuffer 回 NRC 0x14</text>
+</svg>

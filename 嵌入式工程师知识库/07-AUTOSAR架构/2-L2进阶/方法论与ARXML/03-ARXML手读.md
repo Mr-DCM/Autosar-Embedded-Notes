@@ -9,6 +9,8 @@
 
 ### 缩进层级找法：先 MODULE-CONFIGS，再容器树
 
+![ECUC ARXML 地层骨架与三招手读定位 SOP](../../_assets/svg/方法论与ARXML-03-ARXML手读-01.svg)
+
 一份 ECUC arxml 的骨架永远是这个顺序，先在脑子里装好"地层图"：
 
 ```

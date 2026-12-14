@@ -1,1 +1,118 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="625px" preserveAspectRatio="none" style="width:546px;height:625px;background:#FFFFFF;" version="1.1" viewBox="0 0 546 625" width="546px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="260" x="135.75" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="224" x="153.75" y="42.0459">RTX &#22312; ARM &#29983;&#24577;&#37324;&#30340;&#20301;&#32622;</text><!--entity App--><g id="elem_App"><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="141" x="60.5" y="77.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="105" x="78.5" y="109.5122">&#20320;&#30340;&#24212;&#29992; / &#20013;&#38388;&#20214;</text></g><!--entity Api--><g id="elem_Api"><rect fill="#F0EBFA" height="70.3154" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="239" x="11.5" y="186.9168"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="115" x="29.5" y="218.6722">CMSIS-RTOS2 API</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="203" x="29.5" y="235.8299">(osThreadNew / osMutexNew &#8230;)</text></g><!--entity Rtx--><g id="elem_Rtx"><rect fill="#FDF0E3" height="70.3154" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="143" x="59.5" y="313.2268"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="61" x="77.5" y="344.9822">RTX5 &#20869;&#26680;</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="107" x="77.5" y="362.1399">(Apache 2.0 &#24320;&#28304;)</text></g><!--entity Core--><g id="elem_Core"><rect fill="#EAF4E4" height="70.3154" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="248" x="7" y="439.5468"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="77" x="25" y="471.3022">CMSIS-Core</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="212" x="25" y="488.4599">(SCB / SysTick / NVIC / MSP-PSP)</text></g><!--entity Cpu--><g id="elem_Cpu"><rect fill="#FFF2CC" height="53.1577" rx="7" ry="7" style="stroke:#BF9000;stroke-width:1.6;" width="139" x="61.5" y="565.8568"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="103" x="79.5" y="597.6122">Cortex-M &#22788;&#29702;&#22120;</text></g><g id="elem_GMN11"><path d="M277.5,325.2268 L277.5,371.5423 A7,7 0 0 0 284.5,378.5423 L531.5,378.5423 A7,7 0 0 0 538.5,371.5423 L538.5,328.2268 L528.5,318.2268 L284.5,318.2268 A7,7 0 0 0 277.5,325.2268 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><path d="M528.5,318.2268 L528.5,324.7268 A3.5,3.5 0 0 0 532,328.2268 L538.5,328.2268 L528.5,318.2268 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="224" x="291.5" y="344.9822">&#21478;&#19968;&#26465;&#36335;&#65306;&#24212;&#29992;&#30452;&#36830; FreeRTOS &#31561;&#20869;&#26680;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="202" x="291.5" y="362.1399">&#65288;&#20063;&#21487;&#36866;&#37197;&#20986; CMSIS-RTOS2 &#23618;&#65289;</text></g><!--link App to Api--><g id="link_App_Api"><path d="M131,131.3068 C131,147.7068 131,163.0668 131,180.8368 " fill="none" id="App-to-Api" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="131,186.8368,135,177.8368,131,181.8368,127,177.8368,131,186.8368" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link Api to Rtx--><g id="link_Api_Rtx"><path d="M131,257.6968 C131,274.9368 131,289.7268 131,306.9468 " fill="none" id="Api-to-Rtx" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="131,312.9468,135,303.9468,131,307.9468,127,303.9468,131,312.9468" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link Rtx to Core--><g id="link_Rtx_Core"><path d="M131,384.0168 C131,401.2568 131,416.0368 131,433.2568 " fill="none" id="Rtx-to-Core" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="131,439.2568,135,430.2568,131,434.2568,127,430.2568,131,439.2568" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link Core to Cpu--><g id="link_Core_Cpu"><path d="M131,510.1168 C131,527.8368 131,543.0968 131,559.4268 " fill="none" id="Core-to-Cpu" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="131,565.4268,135,556.4268,131,560.4268,127,556.4268,131,565.4268" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link Rtx to GMN11--><g id="link_Rtx_GMN11"><path d="M202.84,348.3868 C214.76,348.3868 223.33,348.3868 223.33,348.3868 C223.33,348.3868 251.74,348.3868 277.04,348.3868 " fill="none" id="Rtx-GMN11" style="stroke:#5A6B84;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/></g><!--SRC=[RP7FIm915CVlyrUyEjLXDO8k4O89WOSrSIKwT36TT6dTMNPdAM-Rz1CAEmYH_T0Wmaj546MczB_4Zfid_uNUQ4L4C33lCU_xUT_tPamtiuQRen0AXNyEPynmmfPRD1HUe4MghA-6TCm8uJetAAJIoo3Ecn1DgH1Kwprlgxzt6DIs_UvHqBqZnAPPdZ7pM3dkTnlu8DhLeDg4CFYjs_x9e__wD0uP1wAM1NDpguPB8v7VefYgnJKbbLxKfY6QZA-O4yn95soQoINe1bAOexgSRihatRkP_6BfoB9SspB-qD3j38ZTdLwZXQIebSaMA4o7fa1ql5xxU2HFyKsKCnir_vg9CPkYMelDOt-jvAJrx3f6YQLu32zLIof9BJb2oL9avMrApJyePgDjHGLnlHqSxuhJvaXWkLXVeeR1Db10v5eK9I978d8i6QC_8ZtAM3OWmox3p789CHcdOElv0WUsDXnc5aJbnczvlOkhZ-VxGQSs-eFWxF7ZxH8Mq9pSBmIt1z-h6NJs_PUwgDptlN9_vqZijU7tHuY7yg1py0a0]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="550" viewBox="0 0 1100 550">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 11px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1100" height="550" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="550" y="32" text-anchor="middle" font-size="18" class="title">RTX5 在 ARM / CMSIS 生态中的分层架构与替代路径</text>
+  <text x="550" y="52" text-anchor="middle" font-size="12" class="subtitle">CMSIS-RTOS2 是标准 API 规范 · RTX5 是官方开源参考实现内核 · 对汽车 S32K 主力生态属外围教学与原型角色</text>
+
+  <!-- 3. 主视觉区 -->
+  <rect x="24" y="68" width="1052" height="404" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 左侧：ARM/CMSIS 五层标准软件栈 -->
+  <rect x="42" y="84" width="540" height="372" rx="12" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.3"/>
+  <rect x="42" y="84" width="540" height="22" rx="10" fill="#E6ECF5"/>
+  <text x="312" y="100" text-anchor="middle" font-size="12.5" class="label-blue">ARM / Keil MDK 官方参考实现栈</text>
+
+  <!-- Layer 1 -->
+  <rect x="64" y="118" width="496" height="46" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="312" y="137" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2F4B6E">你的应用 / 中间件（Application &amp; Middleware）</text>
+  <text x="312" y="155" text-anchor="middle" font-size="11" class="muted">仅依赖标准 API 契约，不耦合特定内核实现（新工程忌混用原生 API）</text>
+
+  <!-- Layer 2 -->
+  <rect x="64" y="186" width="496" height="50" rx="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="312" y="206" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5B3E96">CMSIS-RTOS2 API 标准层</text>
+  <text x="312" y="225" text-anchor="middle" font-size="11" class="mono">osThreadNew / osMutexNew / osMessageQueueNew / osEventFlags…</text>
+
+  <!-- Layer 3 -->
+  <rect x="64" y="258" width="496" height="54" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6" filter="url(#card-shadow)"/>
+  <text x="312" y="278" text-anchor="middle" font-size="12.5" font-weight="700" fill="#B3541E">RTX5 内核（Apache 2.0 开源 · 参考实现）</text>
+  <text x="312" y="297" text-anchor="middle" font-size="11.5" class="body">固定优先级抢占 · 静态/动态双模（可全关堆）· TrustZone · Event Recorder</text>
+
+  <!-- Layer 4 -->
+  <rect x="64" y="334" width="496" height="48" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="312" y="354" text-anchor="middle" font-size="12.5" font-weight="700" fill="#3F6F35">CMSIS-Core（硬件抽象底层）</text>
+  <text x="312" y="372" text-anchor="middle" font-size="11" class="mono">SCB (PendSV) / SysTick / NVIC / MSP-PSP 双栈指针切换</text>
+
+  <!-- Layer 5 -->
+  <rect x="64" y="402" width="496" height="40" rx="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="312" y="427" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8A6100">ARM Cortex-M 处理器（逐步扩展至 Cortex-A/R 与多核）</text>
+
+  <!-- 层间垂直箭头 -->
+  <line x1="312" y1="164" x2="312" y2="186" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <line x1="312" y1="236" x2="312" y2="258" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <line x1="312" y1="312" x2="312" y2="334" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <line x1="312" y1="382" x2="312" y2="402" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+
+  <!-- 右侧：替代路径与三大 OS 工程定位对照 -->
+  <rect x="646" y="84" width="412" height="372" rx="12" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.3"/>
+  <rect x="646" y="84" width="412" height="22" rx="10" fill="#E6ECF5"/>
+  <text x="852" y="100" text-anchor="middle" font-size="12.5" class="label-blue">替代路径与车规生态定位对照</text>
+
+  <!-- 右上 1：直连路径 -->
+  <rect x="664" y="116" width="376" height="54" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="852" y="136" text-anchor="middle" font-size="12" font-weight="700" fill="#2F4B6E">路径 A：应用直连 FreeRTOS 原生 API</text>
+  <text x="852" y="155" text-anchor="middle" font-size="11.5" class="body">S32K SDK / RTD 默认路线（社区生态最广、移植最多）</text>
+
+  <!-- 右上 2：适配层路径 -->
+  <rect x="664" y="182" width="376" height="58" rx="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="852" y="202" text-anchor="middle" font-size="12" font-weight="700" fill="#5B3E96">路径 B：FreeRTOS 等内核适配 CMSIS-RTOS2</text>
+  <text x="852" y="222" text-anchor="middle" font-size="11.5" class="body">保持上层标准 API 不变，底层按项目需求替换 RTOS 内核</text>
+
+  <!-- 右下：三大 RTOS 定位矩阵 -->
+  <rect x="664" y="254" width="376" height="188" rx="10" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.3"/>
+  <text x="852" y="274" text-anchor="middle" font-size="12" font-weight="700" fill="#1F3A5F">三大体系定位速览（S32K / 车载视角）</text>
+
+  <rect x="678" y="286" width="348" height="44" rx="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.2"/>
+  <text x="690" y="304" font-size="11.5" font-weight="700" fill="#B3541E">RTX5（教学与原型）</text>
+  <text x="690" y="321" font-size="11" class="body">源码短小贴合 Cortex-M；可全静态但无资源天花板</text>
+
+  <rect x="678" y="338" width="348" height="44" rx="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="690" y="356" font-size="11.5" font-weight="700" fill="#2F4B6E">FreeRTOS（通用主力）</text>
+  <text x="690" y="373" font-size="11" class="body">跨架构移植面最广；动态为主可全静态，互斥带继承</text>
+
+  <rect x="678" y="390" width="348" height="44" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="690" y="408" font-size="11.5" font-weight="700" fill="#3F6F35">OSEK / AUTOSAR OS（车规本体）</text>
+  <text x="690" y="425" font-size="11" class="body">纯静态配置 + 优先级天花板防死锁 + 26262 认证生态</text>
+
+  <!-- 跨栏水平直连箭头（零交叉） -->
+  <line x1="560" y1="141" x2="664" y2="141" stroke="#7A96BC" stroke-width="1.7" marker-end="url(#arr-blue)"/>
+  <rect x="572" y="114" width="80" height="20" rx="6" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1"/>
+  <text x="612" y="128" text-anchor="middle" font-size="11" fill="#2F4B6E">可直连替代</text>
+
+  <line x1="560" y1="211" x2="664" y2="211" stroke="#7B5FB5" stroke-width="1.7" marker-end="url(#arr-purple)"/>
+  <rect x="572" y="218" width="80" height="20" rx="6" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1"/>
+  <text x="612" y="232" text-anchor="middle" font-size="11" fill="#5B3E96">标准可换核</text>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="486" width="1052" height="48" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="550" y="506" text-anchor="middle" font-size="12.5" class="label-blue">核心结论：CMSIS-RTOS2 ≈ 标准规范文本，RTX5 ≈ 官方示范工程；新项目应统一经 CMSIS-RTOS2 调用以保留可替换性</text>
+  <text x="550" y="524" text-anchor="middle" font-size="11" class="muted">学习建议：把 RTX5 当成理解 Cortex-M 双栈（MSP/PSP）与 PendSV 抢占内核的最小教材，量产车规项目回到 OSEK/AUTOSAR OS</text>
+</svg>

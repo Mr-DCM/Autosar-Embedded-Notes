@@ -1,1 +1,121 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="632px" preserveAspectRatio="none" style="width:441px;height:632px;background:#FFFFFF;" version="1.1" viewBox="0 0 441 632" width="441px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="367" x="30.31" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="331" x="48.31" y="42.0459">DBC &#22312;&#24037;&#20855;&#38142;&#20013;&#30340;&#20301;&#32622;&#65306;&#20174;&#23383;&#33410;&#27969;&#21040;&#20449;&#21495;</text><!--entity CDB--><g id="elem_CDB"><rect fill="#FDF0E3" height="70.3154" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="110" x="145" y="77.7568"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="65" x="163" y="109.5122">CANdb++</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="74" x="163" y="126.6699">(&#32534;&#36753; / &#27983;&#35272;)</text></g><!--entity DBC--><g id="elem_DBC"><rect fill="#EAF4E4" height="70.3154" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="182" x="109" y="237.0668"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="57" x="127" y="268.8222">DBC &#25991;&#20214;</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="146" x="127" y="285.9799">(BU_ / BO_ / SG_ / BA_)</text></g><!--entity CANOE--><g id="elem_CANOE"><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="158" x="7" y="396.3868"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="122" x="25" y="428.1422">CANoe / CANalyzer</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="114" x="25" y="445.2999">(&#20223;&#30495; / &#24405;&#21046; / &#35299;&#26512;)</text></g><!--entity GEN--><g id="elem_GEN"><rect fill="#F0EBFA" height="70.3154" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="146" x="240" y="396.3868"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="78" x="258" y="428.1422">&#37197;&#32622;&#29983;&#25104;&#24037;&#20855;</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="110" x="258" y="445.2999">(AUTOSAR / &#33050;&#26412;)</text></g><!--entity APP--><g id="elem_APP"><rect fill="#FFF2CC" height="70.3154" rx="7" ry="7" style="stroke:#BF9000;stroke-width:1.6;" width="135" x="18.5" y="555.6968"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="92" x="36.5" y="587.4522">&#24212;&#29992; / &#27979;&#35797;&#33050;&#26412;</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="99" x="36.5" y="604.6099">(CAPL / Python)</text></g><!--link CDB to DBC--><g id="link_CDB_DBC"><path d="M200,148.4368 C200,174.6668 200,204.5768 200,230.7868 " fill="none" id="CDB-to-DBC" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="200,236.7868,204,227.7868,200,231.7868,196,227.7868,200,236.7868" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="48" x="209" y="197.7641">&#32534;&#36753;&#23548;&#20986;</text></g><!--link DBC to CANOE--><g id="link_DBC_CANOE"><path d="M172.37,307.5768 C160.8,321.9568 150,335.3868 150,335.3868 C150,335.3868 130.9393,363.7387 112.6393,390.9387 " fill="none" id="DBC-to-CANOE" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="109.29,395.9168,117.6327,390.6824,112.0811,391.7684,110.9951,386.2167,109.29,395.9168" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="60" x="159" y="357.0841">&#36733;&#20837;&#25968;&#25454;&#24211;</text></g><!--link CANOE to APP--><g id="link_CANOE_APP"><path d="M86,467.0668 C86,493.2968 86,523.2068 86,549.4168 " fill="none" id="CANOE-to-APP" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="86,555.4168,90,546.4168,86,550.4168,82,546.4168,86,555.4168" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="154" x="95" y="516.3941">Trace / Graphic &#26174;&#31034;&#29289;&#29702;&#20540;</text></g><!--link DBC to GEN--><g id="link_DBC_GEN"><path d="M224.8,307.7468 C243.64,333.9768 265.9292,365.014 284.7592,391.224 " fill="none" id="DBC-to-GEN" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="288.26,396.0968,286.2574,386.4537,285.3427,392.0361,279.7603,391.1214,288.26,396.0968" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="150" x="275.62" y="357.0841">&#23548;&#20986; Com / CanIf &#37197;&#32622;&#28165;&#21333;</text></g><!--SRC=[NP1TIm9158RlzrTCNHMXtei8wnOIX4eVTq6iDgaqxigs4dPLaMM5PQGM8aLKLD3NJHdgsf_PcTck-WkTSI8g6ERZp7cVSyuxb3LIfB28aTyV-5csQPALGBwG8puxWtFOjvpqP-6bs5cRO3GUqH1jtTBsDIsrFuxxxji3RswvJeKxZv-zfjize0ydtjucUzcWvMVt_O8UjXN5mYbRDzAW7zRKs69oR6pU6E6zXjS_GW74NWwzc_BeCD9Na3OUGQ6GQK4s3eT_2qLbrjXnkw-WZSmjW30I5_jCT71N5oH1v8L2QGjZuoy0AfiOCk7KIN4DMy1nk- -yTGv1wjHf-HKktiqbEwj-DwF6uXC0IvB2lsO-Ic9WNZjdvQhq0c3gt6nyHfqMaAqcQzrBI7GY1eXymSgJVn3QgV7QxS20VU-fBaN0qTJ454GJHJjZ6XAY9X80AM92p5M0AC8cdoyy63Q8f9FqgKTtEee8YI_PV11vZaDBrwp-p2gFj7EioBZ84D0WchNqbB0bQkdvJ3Q5s6cVNtNuxXslRjFrtWzFp154iWZIp9nmKZScbv3qWhsLQAN-1G00]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="500" viewBox="0 0 1080 500">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 10.5px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+    <marker id="arr-yellow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#BF9000"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1080" height="500" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="540" y="34" text-anchor="middle" class="title" font-size="18">DBC 在工具链中的位置：从裸字节流到物理信号与配置</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle" font-size="12">Vector Data Base CAN：以 BU_ / BO_ / SG_ / BA_ 四大节区为核心，同时驱动仿真解析与 AUTOSAR 协议栈生成</text>
+
+  <!-- Main Container -->
+  <rect x="24" y="70" width="1032" height="346" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- Column 1: CANdb++ -->
+  <g filter="url(#card-shadow)">
+    <rect x="42" y="138" width="206" height="194" rx="12" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.5"/>
+  </g>
+  <rect x="42" y="138" width="206" height="34" rx="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+  <text x="145" y="160" text-anchor="middle" class="label-orange" font-size="12.5">CANdb++（编辑与校核）</text>
+  <text x="56" y="196" class="body" font-size="11">• 信号 Layout 图形摆位</text>
+  <text x="56" y="218" class="body" font-size="11">• 避免手算跨字节起始位</text>
+  <text x="56" y="240" class="body" font-size="11">• 编辑 BA_DEF_ 属性字典</text>
+  <text x="56" y="262" class="body" font-size="11">• 一致性检查：</text>
+  <text x="66" y="280" class="muted" font-size="10.5">ID 冲突 / 信号位重叠</text>
+  <text x="66" y="302" class="muted" font-size="10.5">DLC 范围与枚举 VAL_</text>
+
+  <!-- Arrow: CANdb++ -> DBC -->
+  <line x1="252" y1="235" x2="314" y2="235" stroke="#5B9A4D" stroke-width="2.0" marker-end="url(#arr-green)"/>
+  <text x="283" y="224" text-anchor="middle" class="label-green" font-size="11">编辑导出</text>
+
+  <!-- Column 2: DBC File Core -->
+  <g filter="url(#card-shadow)">
+    <rect x="320" y="92" width="300" height="306" rx="12" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.6"/>
+  </g>
+  <rect x="320" y="92" width="300" height="34" rx="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+  <text x="470" y="114" text-anchor="middle" class="label-green" font-size="12.5">DBC 纯文本数据库（唯一事实源）</text>
+
+  <rect x="336" y="138" width="268" height="44" rx="8" fill="#EAF4E4" stroke="#8EBE82" stroke-width="1.1"/>
+  <text x="348" y="156" class="label-green" font-size="11.5">BU_：网络节点列表</text>
+  <text x="348" y="173" class="mono" font-size="10.5">BU_: BCM DCU GW ICU TBOX</text>
+
+  <rect x="336" y="190" width="268" height="46" rx="8" fill="#EDF3FA" stroke="#9DB4D1" stroke-width="1.1"/>
+  <text x="348" y="208" class="label-blue" font-size="11.5">BO_：报文 ID / DLC / 发送者</text>
+  <text x="348" y="226" class="mono" font-size="10.5">BO_ 100 VehSpdMsg: 8 BCM</text>
+
+  <rect x="336" y="244" width="268" height="62" rx="8" fill="#FFF2CC" stroke="#D8B74B" stroke-width="1.1"/>
+  <text x="348" y="262" class="label-yellow" font-size="11.5">SG_：信号位图与换算公式</text>
+  <text x="348" y="279" class="mono" font-size="10">0|16@1+ (0.01,0) [0|655.35]</text>
+  <text x="348" y="296" class="body" font-size="10.5">物理值 = 原始值 × factor + offset</text>
+
+  <rect x="336" y="314" width="268" height="68" rx="8" fill="#F0EBFA" stroke="#A994D1" stroke-width="1.1"/>
+  <text x="348" y="332" class="label-purple" font-size="11.5">BA_ &amp; VAL_：发送属性与值表</text>
+  <text x="348" y="350" class="body" font-size="10.5">• GenMsgSendType (Cyclic / Event...)</text>
+  <text x="348" y="368" class="body" font-size="10.5">• GenMsgCycleTime (ms) · VAL_ 枚举</text>
+
+  <!-- Arrows from DBC to Right Branches -->
+  <!-- Top Branch: DBC -> CANoe -->
+  <line x1="624" y1="162" x2="704" y2="162" stroke="#7A96BC" stroke-width="2.0" marker-end="url(#arr-blue)"/>
+  <text x="664" y="152" text-anchor="middle" class="label-blue" font-size="11">载入数据库</text>
+
+  <!-- Bottom Branch: DBC -> Config Gen -->
+  <line x1="624" y1="316" x2="704" y2="316" stroke="#7B5FB5" stroke-width="2.0" marker-end="url(#arr-purple)"/>
+  <text x="664" y="306" text-anchor="middle" class="label-purple" font-size="11">导出配置</text>
+
+  <!-- Column 3 Top: CANoe / CANalyzer -->
+  <g filter="url(#card-shadow)">
+    <rect x="710" y="92" width="328" height="136" rx="12" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.5"/>
+  </g>
+  <rect x="710" y="92" width="328" height="32" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <text x="874" y="113" text-anchor="middle" class="label-blue" font-size="12">CANoe / CANalyzer（仿真与解析）</text>
+  <text x="726" y="144" class="body" font-size="11">• Trace 裸字节自动翻译为信号名 + 物理值</text>
+  <text x="726" y="164" class="mono" font-size="10.5">  示例：0xD0,0x07 → 2000×0.01 = 20.00 km/h</text>
+  <text x="726" y="185" class="body" font-size="11">• Graphic 窗口按物理值实时绘制曲线</text>
+  <text x="726" y="206" class="body" font-size="11">• 供 CAPL / Python 测试脚本绑定读写</text>
+
+  <!-- Arrow: CANoe -> APP (small downward link to bottom card? No, keep separate clean branch!) -->
+  <!-- Column 3 Bottom: AUTOSAR / Script Config Generator -->
+  <g filter="url(#card-shadow)">
+    <rect x="710" y="246" width="328" height="152" rx="12" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.5"/>
+  </g>
+  <rect x="710" y="246" width="328" height="32" rx="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+  <text x="874" y="267" text-anchor="middle" class="label-purple" font-size="12">AUTOSAR / 脚本配置生成链</text>
+  <text x="726" y="298" class="body" font-size="11">• Cyclic→Com PERIODIC / Event→DIRECT</text>
+  <text x="726" y="318" class="body" font-size="11">• 导出 Com PDU/Signal 与 CanIf ID 清单</text>
+  <text x="726" y="338" class="body" font-size="11">• 汇入 ARXML 通讯矩阵作全车一致性校验</text>
+  <text x="726" y="362" class="label-yellow" font-size="10.5">注意：SG_ receivers 仅为文档说明，</text>
+  <text x="726" y="380" class="muted" font-size="10.5">真实接收过滤取决于 CanIf / 控制器硬件滤波</text>
+
+  <!-- Bottom Engineering Takeaway Bar -->
+  <rect x="24" y="430" width="1032" height="54" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="452" text-anchor="middle" class="label-blue" font-size="11.5">工程防坑：@1 (Intel) 跨字节向高字节生长，@0 (Motorola) 从下一字节 bit7 接续 —— 严禁纯手算起始位</text>
+  <text x="540" y="471" text-anchor="middle" class="body" font-size="11">CAN-FD 报文 DLC 须配 64 字节（勿沿用 8B）；DBC 须入 Git 版本管理，台架加载前核对哈希与 Com 配置回读</text>
+</svg>

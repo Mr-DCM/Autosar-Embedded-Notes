@@ -1,1 +1,131 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="555px" preserveAspectRatio="none" style="width:840px;height:555px;background:#FFFFFF;" version="1.1" viewBox="0 0 840 555" width="840px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="413" x="206.5" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="377" x="224.5" y="42.0459">CAPL &#20107;&#20214;&#39537;&#21160;&#27169;&#22411;&#65306;&#35841;&#22312;&#20160;&#20040;&#26102;&#20505;&#35843;&#20320;&#30340;&#20195;&#30721;</text><!--cluster KERNEL--><g id="cluster_KERNEL"><rect fill="#FFF2CC" height="161.47" rx="7" ry="7" style="stroke:#BF9000;stroke-width:1.6;" width="827" x="7" y="77.7568"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="266" x="287.5" y="106.8027">CANoe &#27979;&#37327;&#20869;&#26680;&#65288;&#20107;&#20214;&#28304;&#35843;&#24230;&#65289;</text></g><!--entity E1--><g id="elem_E1"><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="88" x="23" y="144.3268"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="52" x="41" y="176.0822">&#27979;&#37327;&#21551;&#21160;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="48" x="41" y="193.2399">on start</text></g><!--entity E2--><g id="elem_E2"><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="183" x="186.5" y="144.3268"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="52" x="204.5" y="176.0822">&#25253;&#25991;&#21040;&#36798;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="147" x="204.5" y="193.2399">on message EngineData</text></g><!--entity E3--><g id="elem_E3"><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="120" x="445" y="144.3268"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="65" x="463" y="176.0822">&#23450;&#26102;&#22120;&#21040;&#26399;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="84" x="463" y="193.2399">on timer cycT</text></g><!--entity E4--><g id="elem_E4"><rect fill="#EDF3FA" height="87.4731" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="178" x="640" y="135.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="66" x="658" y="167.5122">&#38754;&#26495; / &#25353;&#38190;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="142" x="658" y="184.6699">on sysvar Panel::Switch</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="57" x="658" y="201.8276">on key 's'</text></g><!--entity CAPL--><g id="elem_CAPL"><rect fill="#F0EBFA" height="70.3154" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="233" x="274.5" y="284.2268"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="63" x="292.5" y="315.9822">CAPL &#33410;&#28857;</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="197" x="292.5" y="333.1399">(&#32534;&#35793;&#20026; .cbf &#30001; CAPL &#36816;&#34892;&#26102;&#25191;&#34892;)</text></g><!--entity DBC--><g id="elem_DBC"><path d="M173,469.5368 C173,459.5368 254,459.5368 254,459.5368 C254,459.5368 335,459.5368 335,469.5368 L335,528.8523 C335,538.8523 254,538.8523 254,538.8523 C254,538.8523 173,538.8523 173,528.8523 L173,469.5368 " fill="#EAF4E4" style="stroke:#5B9A4D;stroke-width:1.6;"/><path d="M173,469.5368 C173,479.5368 254,479.5368 254,479.5368 C254,479.5368 335,479.5368 335,469.5368 " fill="none" style="stroke:#5B9A4D;stroke-width:1.6;"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="27" x="191" y="505.2922">DBC</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="126" x="191" y="522.4499">(&#25253;&#25991; / &#20449;&#21495;&#31526;&#21495;&#23450;&#20041;)</text></g><!--entity OUT--><g id="elem_OUT"><rect fill="#FDF0E3" height="70.3154" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="238" x="410" y="464.0368"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="118" x="428" y="495.7922">&#24635;&#32447;&#36755;&#20986; / &#35843;&#24230;&#21453;&#39304;</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="202" x="428" y="512.9499">output(msg) / setTimer() / write()</text></g><!--link E1 to CAPL--><g id="link_E1_CAPL"><path d="M109.44,215.0268 C129.45,231.3168 149,247.2268 149,247.2268 C149,247.2268 206.6138,264.1638 268.4938,282.3638 " fill="none" id="E1-to-CAPL" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="274.25,284.0568,266.7444,277.6799,269.4532,282.646,264.487,285.3548,274.25,284.0568" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link E2 to CAPL--><g id="link_E2_CAPL"><path d="M306.22,214.9268 C323.48,235.9868 341.6778,258.1954 358.9378,279.2654 " fill="none" id="E2-to-CAPL" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="362.74,283.9068,360.131,274.4098,359.5715,280.0389,353.9424,279.4794,362.74,283.9068" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link E3 to CAPL--><g id="link_E3_CAPL"><path d="M476.53,214.9268 C459.12,235.9868 440.7419,258.2115 423.3319,279.2815 " fill="none" id="E3-to-CAPL" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="419.51,283.9068,428.3263,279.5168,422.6949,280.0524,422.1592,274.421,419.51,283.9068" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link E4 to CAPL--><g id="link_E4_CAPL"><path d="M647.42,223.6968 C623.2,236.5268 603,247.2268 603,247.2268 C603,247.2268 553.808,263.7371 499.898,281.8371 " fill="none" id="E4-to-CAPL" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="494.21,283.7468,504.0151,284.6743,498.95,282.1554,501.4688,277.0903,494.21,283.7468" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link CAPL to DBC--><g id="link_CAPL_DBC"><path d="M348.45,354.7368 C330.64,369.1068 314,382.5368 314,382.5368 C314,382.5368 294.483,420.1609 277.073,453.7209 " fill="none" id="CAPL-to-DBC" style="stroke:#5A6B84;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><polygon fill="#5A6B84" points="274.31,459.0468,282.0051,452.8999,276.6125,454.6085,274.9038,449.2159,274.31,459.0468" style="stroke:#5A6B84;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="96" x="327" y="404.2341">&#25353;&#31526;&#21495;&#21517;&#35835;&#20889;&#20449;&#21495;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="104" x="323" y="420.072">msg.EngineSpeed</text></g><!--link CAPL to OUT--><g id="link_CAPL_OUT"><path d="M423.61,354.7368 C437.25,369.1068 450,382.5368 450,382.5368 C450,382.5368 478.8353,424.7626 502.1253,458.8526 " fill="none" id="CAPL-to-OUT" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="505.51,463.8068,503.7358,454.1191,502.6894,459.6783,497.1302,458.632,505.51,463.8068" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="156" x="491.42" y="412.2341">&#22238;&#35843;&#20869;&#25191;&#34892;&#21457;&#36865;&#12289;&#32493;&#21629;&#19982;&#26085;&#24535;</text></g><!--SRC=[TPBBJjj058RtVeef6y8YZbfOHP4b2baLKLJeBXl7cGOBtsIFYwAgKa9Rad1fWef0KA19Az9KQhaiIY4Ev67gyMN5A_JOWmf2GhAiCph-l_d_S_n8rYJ5Bc34ywd_3z5rnKePjgeaoJnMSN8XpyjmueXC58mcncUcaDjRTPspyCSfNUbwtJOzMBtkxmOd5RhNTPsoUr7pjizeUISuUUTUjlpTzwxppMzLEA8RYEWehnEYgwWWcrWYigvnN5I8MX7mGnFZqpf6tk_LiDgWon-yrlbrlyRkytfD8D9UvxfV7qAYXPvbNqndfr0cKyAAeYyA0dh38NG7TeDf7eFFdAPho2AYIM9jzZ7eyegD1U6UPkNGswhIsabmTHLhL6nPOX6Zh5QKDJmf4f41dZm0e4UxKVoTBZ2ylIynWyWgDf5KakQOTlG1RRZ_rTiVe1JorkhXvX7pNB9UYoQQ4JMifDEpYpAHvkF60YwXOMkO4STkYM_l3HGM5gmi-KiNEItXzxU2umttl8TuAVyA-PkdRAF1e1cqry2tL_yEnKWCZJkPZ66RXXA12v0zBre0dNmw0J0sAd3h3jgqySV_sO4tn7SlwWm0du6-Q6AiWVpkaCkEtni4LvzejGTwjbRQM0yxDOXc4yCc2TKgZa3FmcGkcbuYEYoQCi491d_-SWxWkWd8o1m76qqcXTWq1ykvhKVlr6EtTPoEvuNOPJgQ-4s0vdfmxD3b7POgfu4HdYr_ri2um8GH9dAGHlJpGUGV_jLuTBIn4POhVyiLt_b5DoxTyu_UzY4TRFy3]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="530" viewBox="0 0 1100 530">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 11px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+    <marker id="arr-yellow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#BF9000"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1100" height="530" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="550" y="34" text-anchor="middle" class="title" font-size="18">CAPL 事件驱动模型：谁在什么时候调你的代码</text>
+  <text x="550" y="54" text-anchor="middle" class="subtitle" font-size="12">无 main() 循环、PC 单线程回调调度：内核捕获总线/定时/面板事件后触发对应 handler，输出并重排定时器</text>
+
+  <!-- 3. 主视觉区外框 -->
+  <rect x="24" y="70" width="1052" height="382" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 左栏：CANoe 测量内核（事件源调度） -->
+  <rect x="42" y="106" width="296" height="330" rx="12" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="42" y="106" width="296" height="32" rx="12" fill="#FBE6A2"/>
+  <text x="190" y="127" text-anchor="middle" class="label-yellow" font-size="12.5">① CANoe 测量内核（事件源调度）</text>
+
+  <rect x="58" y="150" width="264" height="56" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="190" y="172" text-anchor="middle" class="mono" font-size="11.5">on start / on preStart</text>
+  <text x="190" y="193" text-anchor="middle" class="body" font-size="11">测量启动：重置全局变量、启动首个定时器</text>
+
+  <rect x="58" y="218" width="264" height="56" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="190" y="240" text-anchor="middle" class="mono" font-size="11.5">on message EngineData</text>
+  <text x="190" y="261" text-anchor="middle" class="body" font-size="11">报文到达：按 DBC 解析信号、重置超时窗</text>
+
+  <rect x="58" y="286" width="264" height="56" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="190" y="308" text-anchor="middle" class="mono" font-size="11.5">on timer tmSend / tmTimeout</text>
+  <text x="190" y="329" text-anchor="middle" class="body" font-size="11">定时器到期：一次性触发，周期靠回调内续命</text>
+
+  <rect x="58" y="354" width="264" height="66" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="190" y="376" text-anchor="middle" class="mono" font-size="11">on sysvar / on key / on errorFrame</text>
+  <text x="190" y="396" text-anchor="middle" class="body" font-size="11">面板联动、手动按键注入、总线错误帧监测</text>
+  <text x="190" y="412" text-anchor="middle" class="muted" font-size="10">另有 on diagResponse 处理诊断应答</text>
+
+  <!-- 中栏：CAPL 节点运行时 + DBC 符号字典 -->
+  <rect x="404" y="120" width="286" height="194" rx="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6" filter="url(#card-shadow)"/>
+  <rect x="404" y="120" width="286" height="32" rx="12" fill="#E3DAF7"/>
+  <text x="547" y="141" text-anchor="middle" class="label-purple" font-size="12.5">② CAPL 节点运行时（.cbf）</text>
+  <text x="547" y="174" text-anchor="middle" class="mono" font-size="11.5">variables { msTimer tmSend; message ... }</text>
+  <text x="547" y="198" text-anchor="middle" class="body" font-size="11.5">• 节点内全局共享，停止测量不自动清零</text>
+  <text x="547" y="218" text-anchor="middle" class="body" font-size="11.5">• PC 单线程顺序执行回调（回调间不抢占）</text>
+  <rect x="422" y="236" width="250" height="60" rx="8" fill="#FFFFFF" stroke="#A994D1" stroke-width="1.1"/>
+  <text x="547" y="257" text-anchor="middle" class="label-purple" font-size="11">类比单片机中断向量表</text>
+  <text x="547" y="275" text-anchor="middle" class="body" font-size="10.5">长耗时逻辑须拆成定时器分片，否则阻塞</text>
+  <text x="547" y="289" text-anchor="middle" class="muted" font-size="10">其他事件回调并导致丢帧</text>
+
+  <!-- 中下：DBC / CDD 符号字典 -->
+  <rect x="404" y="346" width="286" height="90" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="404" y="346" width="286" height="28" rx="10" fill="#D5EAC9"/>
+  <text x="547" y="365" text-anchor="middle" class="label-green" font-size="12">DBC / CDD 符号定义字典</text>
+  <text x="547" y="392" text-anchor="middle" class="mono" font-size="11">msg.EngineSpeed（物理值） / .raw（原始值）</text>
+  <text x="547" y="414" text-anchor="middle" class="body" font-size="11">按符号名自动处理字节序/缩放及 diagRequest</text>
+
+  <!-- 右栏：回调内动作与调度反馈 -->
+  <rect x="756" y="120" width="298" height="78" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="756" y="120" width="298" height="26" rx="10" fill="#FAE0C8"/>
+  <text x="905" y="138" text-anchor="middle" class="label-orange" font-size="12">③a 定时器续命（调度闭环）</text>
+  <text x="905" y="164" text-anchor="middle" class="mono" font-size="11">setTimer(tmSend, 100) / cancelTimer()</text>
+  <text x="905" y="184" text-anchor="middle" class="body" font-size="11">回调末尾重排下一次到期，实现周期发/超时检测</text>
+
+  <rect x="756" y="216" width="298" height="78" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="756" y="216" width="298" height="26" rx="10" fill="#FAE0C8"/>
+  <text x="905" y="234" text-anchor="middle" class="label-orange" font-size="12">③b 总线报文与诊断输出</text>
+  <text x="905" y="260" text-anchor="middle" class="mono" font-size="11">output(msg) / req.SendRequest()</text>
+  <text x="905" y="280" text-anchor="middle" class="body" font-size="11">立即注入 CANoe 虚拟/物理通道（注意防同 ID 冲突）</text>
+
+  <rect x="756" y="312" width="298" height="78" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="756" y="312" width="298" height="26" rx="10" fill="#DCE7F5"/>
+  <text x="905" y="330" text-anchor="middle" class="label-blue" font-size="12">③c 日志记录与测试断言</text>
+  <text x="905" y="356" text-anchor="middle" class="mono" font-size="11">write("...", val) / testStepPass|Fail()</text>
+  <text x="905" y="376" text-anchor="middle" class="body" font-size="11">输出至 Write 窗口；testStep* 仅限 Test Node 调用</text>
+
+  <!-- 正交连接线 -->
+  <!-- 左栏 4 源 -> 中栏 CAPL -->
+  <line x1="322" y1="178" x2="400" y2="178" stroke="#7A96BC" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <line x1="322" y1="246" x2="400" y2="246" stroke="#7A96BC" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <path d="M 322 314 L 364 314 L 364 274 L 400 274" fill="none" stroke="#7A96BC" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <path d="M 322 387 L 378 387 L 378 294 L 400 294" fill="none" stroke="#7A96BC" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <text x="364" y="168" text-anchor="middle" class="muted" font-size="10">事件回调</text>
+
+  <!-- CAPL <-> DBC -->
+  <line x1="547" y1="318" x2="547" y2="342" stroke="#5B9A4D" stroke-width="1.6" stroke-dasharray="4,3" marker-start="url(#arr-green)" marker-end="url(#arr-green)"/>
+  <text x="614" y="334" text-anchor="middle" class="label-green" font-size="10">按符号读写信号</text>
+
+  <!-- 中栏 CAPL -> 右栏 3 动作（端口均分） -->
+  <path d="M 690 170 L 722 170 L 722 159 L 752 159" fill="none" stroke="#E07B39" stroke-width="1.6" marker-end="url(#arr-orange)"/>
+  <path d="M 690 218 L 722 218 L 722 255 L 752 255" fill="none" stroke="#E07B39" stroke-width="1.6" marker-end="url(#arr-orange)"/>
+  <path d="M 690 268 L 722 268 L 722 351 L 752 351" fill="none" stroke="#7A96BC" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+
+  <!-- 定时器续命闭环（顶部外走廊回到内核） -->
+  <path d="M 905 120 L 905 84 L 190 84 L 190 102" fill="none" stroke="#BF9000" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arr-yellow)"/>
+  <rect x="394" y="74" width="320" height="20" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1"/>
+  <text x="554" y="88" text-anchor="middle" class="label-yellow" font-size="10.5" style="font-size:10.5px;">setTimer() 续命反馈至内核（到期再触发 on timer）</text>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="464" width="1052" height="48" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="550" y="484" text-anchor="middle" class="label-blue" font-size="12">核心选型与防坑：简单免代码发包用 IG，复杂条件与周期/超时逻辑用 CAPL，正式表格化回归用 vTESTstudio 编排</text>
+  <text x="550" y="502" text-anchor="middle" class="muted" font-size="11">高频坑点：word 为无符号 16 位而 DBC 信号可能带符号（必要时用 .raw）；重启测量不重编脚本，所有全局变量须在 on start 显式复位</text>
+</svg>

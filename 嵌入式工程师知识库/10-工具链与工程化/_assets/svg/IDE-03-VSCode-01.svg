@@ -1,1 +1,107 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="575px" preserveAspectRatio="none" style="width:490px;height:575px;background:#FFFFFF;" version="1.1" viewBox="0 0 490 575" width="490px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="457" x="15" y="15"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="421" x="33" y="52.0459">&#26080; IDE &#24037;&#20316;&#27969;&#65306;VSCode &#24403;&#39550;&#39542;&#33329;&#65292;&#21629;&#20196;&#34892;&#24403;&#21457;&#21160;&#26426;</text><ellipse cx="261" cy="90.7568" fill="#1F3A5F" rx="10" ry="10" style="stroke:#5A6B84;stroke-width:1.0;"/><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="284" x="119" y="120.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="92" x="137" y="152.5122">VSCode &#25913;&#20195;&#30721;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="248" x="137" y="169.6699">(IntelliSense &#38752; compile_commands.json)</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="208" x="157" y="211.0723"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="172" x="175" y="242.8276">Ctrl+Shift+B &#35302;&#21457; tasks.json</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="165" x="175" y="259.9854">&#35843; make/cmake &#21629;&#20196;&#34892;&#26500;&#24314;</text><polygon fill="#FFF2CC" points="211,301.3877,311,301.3877,323,317.9666,311,334.5454,211,334.5454,199,317.9666,211,301.3877" style="stroke:#BF9000;stroke-width:1.6;"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="84" x="219" y="323.1431">&#32534;&#35793;&#38142;&#25509;&#36890;&#36807;?</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="179" y="306.8259">&#26159;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="331" y="306.8259">&#21542;</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="226" x="41" y="344.5454"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="78" x="59" y="376.3008">&#20877;&#36305;&#28903;&#24405;&#20219;&#21153;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="190" x="59" y="393.4585">(J-Link Commander / &#33258;&#30740;&#33050;&#26412;)</text><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="153" x="77.5" y="434.8608"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="117" x="95.5" y="466.6162">&#20018;&#21475;/CAN &#26085;&#24535;&#39564;&#35777;</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="162" x="287" y="344.5454"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="126" x="305" y="376.3008">Problems &#38754;&#26495;&#30475;&#25253;&#38169;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="52" x="305" y="393.4585">&#22238;&#31532;&#19968;&#27493;</text><polygon fill="#FFF2CC" points="261,498.0186,273,510.0186,261,522.0186,249,510.0186,261,498.0186" style="stroke:#BF9000;stroke-width:1.6;"/><ellipse cx="261" cy="553.0186" fill="none" rx="11" ry="11" style="stroke:#5A6B84;stroke-width:1.0;"/><ellipse cx="261" cy="553.0186" fill="#1F3A5F" rx="6" ry="6" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="261" x2="261" y1="100.7568" y2="120.7568"/><polygon fill="#5A6B84" points="257,110.7568,261,120.7568,265,110.7568,261,114.7568" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="261" x2="261" y1="191.0723" y2="211.0723"/><polygon fill="#5A6B84" points="257,201.0723,261,211.0723,265,201.0723,261,205.0723" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="154" x2="154" y1="414.8608" y2="434.8608"/><polygon fill="#5A6B84" points="150,424.8608,154,434.8608,158,424.8608,154,428.8608" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="199" x2="154" y1="317.9666" y2="317.9666"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="154" x2="154" y1="317.9666" y2="344.5454"/><polygon fill="#5A6B84" points="150,334.5454,154,344.5454,158,334.5454,154,338.5454" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="323" x2="368" y1="317.9666" y2="317.9666"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="368" x2="368" y1="317.9666" y2="344.5454"/><polygon fill="#5A6B84" points="364,334.5454,368,344.5454,372,334.5454,368,338.5454" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="154" x2="154" y1="488.0186" y2="510.0186"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="154" x2="249" y1="510.0186" y2="510.0186"/><polygon fill="#5A6B84" points="239,506.0186,249,510.0186,239,514.0186,243,510.0186" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="368" x2="368" y1="414.8608" y2="510.0186"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="368" x2="273" y1="510.0186" y2="510.0186"/><polygon fill="#5A6B84" points="283,506.0186,273,510.0186,283,514.0186,279,510.0186" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="261" x2="261" y1="281.3877" y2="301.3877"/><polygon fill="#5A6B84" points="257,291.3877,261,301.3877,265,291.3877,261,295.3877" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="261" x2="261" y1="522.0186" y2="542.0186"/><polygon fill="#5A6B84" points="257,532.0186,261,542.0186,265,532.0186,261,536.0186" style="stroke:#5A6B84;stroke-width:1.0;"/><!--SRC=[FL1RIm9157xVNt5wKqBtNH-Yh8SY8X1w4i9qfCdPMN6dTyMeCBj8bcKMTjbk65PGcQlvPtPcPv_w2qqNWiCvdCFvllDzPmJJ55bD8mY7zVzWfaaiFRTga11RHWOAPPV2M7KQmumW4FKMJ4zE0N-ptK5Jl1G_-us5UCnKB7omxzzz-7UlSlFfir_XrO7hNCdpYfhptIeltufcJxDOCi-qo1z4rDvTvz9h5HCqC4qP8WJ74RKG-ASjI9b63XEqgAgHf6ahl6APD1ZL8Z6M9wFnPPnXenCWRwuLEx2abVtTI53vM08ZcKLwwZl3ln1njiQTNbJ36GXu_KFPgVhx7sB7zWiDETmO2u8oJ24WZZf13I32rxVbMzKhtV31WUiul7okLCw4PZ7DGknN4yg33dBZtclLv5f3DDjAdaAwtMU-Uwd7nkVKlsm-hFlt5TafHZL4bBS0txl-EJ2VDvS8CYpbzaAS3htcbYZRVkquGVd9cTTkkzs2UB0LYgPnHdtEp7q1]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="492" viewBox="0 0 1100 492">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+  </defs>
+
+  <!-- 白底画布 -->
+  <rect x="0" y="0" width="1100" height="492" fill="#FFFFFF"/>
+
+  <!-- 标题区 -->
+  <text x="550" y="34" font-size="18" text-anchor="middle" class="title">无 IDE 工作流：VSCode 当驾驶舱，命令行当发动机</text>
+  <text x="550" y="54" font-size="12" text-anchor="middle" class="subtitle">编辑器 + LSP (compile_commands.json) + tasks.json 串联命令行构建与脚本烧录（本地命令即 CI 命令）</text>
+
+  <!-- 主视觉容器 -->
+  <rect x="24" y="72" width="1052" height="344" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 1. VSCode 改代码 -->
+  <rect x="46" y="102" width="236" height="156" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="47" y="103" width="234" height="32" rx="9" fill="#DCE7F5"/>
+  <text x="164" y="124" font-size="12.5" text-anchor="middle" class="label-blue">① VSCode 改代码与跳转</text>
+  <text x="60" y="156" font-size="11" class="body">• C/C++ 或 clangd（二选一）</text>
+  <text x="60" y="176" font-size="11" class="body">• 喂入 compile_commands.json</text>
+  <text x="60" y="196" font-size="10.5" class="muted">  (CMake 导出 / Bear 录制 make)</text>
+  <text x="60" y="218" font-size="11" class="body">• .editorconfig 统一缩进与换行</text>
+  <text x="60" y="242" font-size="10.5" class="muted">Remote-SSH / WSL 无缝远程开发</text>
+
+  <!-- 2. tasks.json 触发命令行构建 -->
+  <rect x="342" y="102" width="236" height="156" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="343" y="103" width="234" height="32" rx="9" fill="#E3D9F6"/>
+  <text x="460" y="124" font-size="12.5" text-anchor="middle" class="label-purple">② tasks.json 命令行构建</text>
+  <text x="356" y="156" font-size="11" class="body">• Ctrl+Shift+B 触发默认构建任务</text>
+  <text x="356" y="176" font-size="11" class="body">• 调用 make -j8 / cmake 真实编译</text>
+  <text x="356" y="196" font-size="11" class="body">• Task Explorer 一键点选烧录脚本</text>
+  <text x="356" y="218" font-size="11" class="body">• 构建口径完全独立于编辑器</text>
+  <text x="356" y="242" font-size="10.5" class="muted">可复现：本地指令直接复用至 CI</text>
+
+  <!-- 3. 判断分支：编译链接通过? -->
+  <polygon points="698,118 776,180 698,242 620,180" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6" filter="url(#card-shadow)"/>
+  <text x="698" y="176" font-size="12" text-anchor="middle" class="label-yellow">编译链接</text>
+  <text x="698" y="194" font-size="12" text-anchor="middle" class="label-yellow">是否通过?</text>
+
+  <!-- 4. 烧录任务 + 日志验证 -->
+  <rect x="836" y="102" width="220" height="156" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="837" y="103" width="218" height="32" rx="9" fill="#D9ECD0"/>
+  <text x="946" y="124" font-size="12.5" text-anchor="middle" class="label-green">③ 烧录与日志验证</text>
+  <text x="850" y="156" font-size="11" class="body">• 烧录：flash_jlink.py /</text>
+  <text x="850" y="174" font-size="10.5" class="muted">  J-Link Commander (dependsOn build)</text>
+  <text x="850" y="198" font-size="11" class="body">• 调试：Cortex-Debug 连 J-Link</text>
+  <text x="850" y="220" font-size="11" class="body">• 验证：串口 / CAN 日志观测</text>
+  <text x="850" y="242" font-size="10.5" class="muted">GitLens / Git Graph 评审提交</text>
+
+  <!-- 5. 失败分支：Problems 面板看报错 -->
+  <rect x="296" y="302" width="320" height="90" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="297" y="303" width="318" height="28" rx="9" fill="#F8D4D3"/>
+  <text x="456" y="322" font-size="12" text-anchor="middle" class="label-red">Problems 面板定位编译器报错</text>
+  <text x="312" y="349" font-size="11" class="body">• 双击报错直跳源码行，修改后重触发构建</text>
+  <text x="312" y="369" font-size="10.5" class="muted">• 若命令行能编但编辑器飘红 → 修 compile_commands</text>
+
+  <!-- 正交无交叉连线 -->
+  <!-- ① -> ② -->
+  <path d="M 282 180 L 338 180" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text x="310" y="170" font-size="10.5" text-anchor="middle" class="muted">保存</text>
+
+  <!-- ② -> ③ 判断 -->
+  <path d="M 578 180 L 616 180" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- 判断 -> ③ 烧录 (是) -->
+  <path d="M 776 180 L 832 180" fill="none" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <rect x="786" y="156" width="34" height="18" rx="9" fill="#EAF4E4" stroke="#8EBE82" stroke-width="1"/>
+  <text x="803" y="169" font-size="10.5" text-anchor="middle" class="label-green">是</text>
+
+  <!-- 判断 -> Problems (否) -->
+  <path d="M 698 242 L 698 347 L 620 347" fill="none" stroke="#D9534F" stroke-width="1.8" marker-end="url(#arr-red)"/>
+  <rect x="680" y="286" width="36" height="18" rx="9" fill="#FCEAEA" stroke="#E29A97" stroke-width="1"/>
+  <text x="698" y="299" font-size="10.5" text-anchor="middle" class="label-red">否</text>
+
+  <!-- Problems -> ① VSCode 改代码 -->
+  <path d="M 296 347 L 164 347 L 164 262" fill="none" stroke="#D9534F" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arr-red)"/>
+  <rect x="108" y="296" width="112" height="20" rx="10" fill="#FFFFFF" stroke="#E29A97" stroke-width="1"/>
+  <text x="164" y="310" font-size="10.5" text-anchor="middle" class="body">回到第 ① 步修正</text>
+
+  <!-- 底部工程总结栏 -->
+  <rect x="24" y="428" width="1052" height="50" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="550" y="449" font-size="12" text-anchor="middle" class="label-blue">团队共享边界：.vscode/settings.json、tasks.json 与 .editorconfig 随仓入库（路径一律用 ${workspaceFolder}）</text>
+  <text x="550" y="467" font-size="10.5" text-anchor="middle" class="muted">定位分工：VSCode 擅长大型仓库阅读、脚本与远程开发；外设图形配置与专用烧录向导仍回 S32DS / ADS 完成</text>
+</svg>

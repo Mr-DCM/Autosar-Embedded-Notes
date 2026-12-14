@@ -63,10 +63,10 @@
   <rect x="56" y="218" width="440" height="106" rx="8" ry="8" fill="#F7F9FC" stroke="#CBD5E1" stroke-width="1.1"/>
   <line x1="78" y1="256" x2="480" y2="256" stroke="#7A96BC" stroke-width="1.2" stroke-dasharray="4,3"/>
   <text x="74" y="260" text-anchor="end" class="small-muted">VDD</text>
-  <line x1="78" y1="306" x2="480" y2="306" stroke="#5A6B84" stroke-width="1.2"/>
-  <text x="74" y="310" text-anchor="end" class="small-muted">0V</text>
-  <!-- Ringing Overshoot Curve exceeding VDD -->
-  <path d="M 86 306 L 146 306 L 160 228 C 166 222, 174 282, 184 274 C 194 266, 200 242, 210 248 C 220 254, 226 262, 238 258 L 310 256 L 322 316 C 328 320, 336 294, 348 302 C 360 308, 372 305, 470 306" fill="none" stroke="#D9534F" stroke-width="2.4"/>
+  <line x1="78" y1="302" x2="480" y2="302" stroke="#5A6B84" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="74" y="306" text-anchor="end" class="small-muted">0V</text>
+  <!-- Ringing Overshoot Curve exceeding VDD & undershooting 0V -->
+  <path d="M 86 302 L 146 302 L 160 228 C 166 222, 174 282, 184 274 C 194 266, 200 242, 210 248 C 220 254, 226 262, 238 258 L 310 256 L 322 314 C 328 318, 336 292, 348 299 C 360 304, 372 301, 470 302" fill="none" stroke="#D9534F" stroke-width="2.4"/>
   <!-- Overshoot Callout -->
   <rect x="196" y="222" width="160" height="22" rx="5" ry="5" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.0"/>
   <text x="276" y="237" text-anchor="middle" class="label-red" style="font-size:10px;">过冲超 VDD + Vf（振铃）</text>

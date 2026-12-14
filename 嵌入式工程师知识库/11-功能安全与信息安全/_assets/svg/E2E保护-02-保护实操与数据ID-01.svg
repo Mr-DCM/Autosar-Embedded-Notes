@@ -1,1 +1,123 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="995px" preserveAspectRatio="none" style="width:991px;height:995px;background:#FFFFFF;" version="1.1" viewBox="0 0 991 995" width="991px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="522" x="235.5" y="10"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="486" x="253.5" y="47.0459">&#20445;&#25252;&#31471; vs &#26816;&#26597;&#31471;&#65306;Data ID &#19982;&#35745;&#25968;&#22120;&#30340;&#20132;&#20114;&#65288;&#20197; P05 &#20026;&#20363;&#65289;</text><rect fill="#F7F9FC" height="211.8247" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="451.5" x="532.5" y="610.127"/><path d="M532.5,725.1182 L984,725.1182 L984,814.9517 A7,7 0 0 1 977,821.9517 L539.5,821.9517 A7,7 0 0 1 532.5,814.9517 L532.5,725.1182 " fill="#F7F9FC" style="stroke:none;stroke-width:1.0;"/><line style="stroke:#94A3B8;stroke-width:1.2;stroke-dasharray:5.0,5.0;" x1="50" x2="50" y1="141.0723" y2="926.4248"/><line style="stroke:#94A3B8;stroke-width:1.2;stroke-dasharray:5.0,5.0;" x1="195.5" x2="195.5" y1="141.0723" y2="926.4248"/><line style="stroke:#94A3B8;stroke-width:1.2;stroke-dasharray:5.0,5.0;" x1="459.5" x2="459.5" y1="141.0723" y2="926.4248"/><line style="stroke:#94A3B8;stroke-width:1.2;stroke-dasharray:5.0,5.0;" x1="607.5" x2="607.5" y1="141.0723" y2="926.4248"/><line style="stroke:#94A3B8;stroke-width:1.2;stroke-dasharray:5.0,5.0;" x1="929" x2="929" y1="141.0723" y2="926.4248"/><rect fill="#EDF3FA" height="47.1577" rx="6" ry="6" style="stroke:#7A96BC;stroke-width:1.6;" width="90" x="5" y="92.9146"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="60" x="20" y="121.6699">&#21457;&#36865; SWC</text><rect fill="#EDF3FA" height="47.1577" rx="6" ry="6" style="stroke:#7A96BC;stroke-width:1.6;" width="90" x="5" y="925.4248"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="60" x="20" y="954.1802">&#21457;&#36865; SWC</text><rect fill="#EDF3FA" height="64.3154" rx="6" ry="6" style="stroke:#7A96BC;stroke-width:1.6;" width="139" x="126.5" y="75.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="101" x="145.5" y="104.5122">E2E Transformer</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="109" x="141.5" y="121.6699">(&#20445;&#25252;&#31471; Protector)</text><rect fill="#EDF3FA" height="64.3154" rx="6" ry="6" style="stroke:#7A96BC;stroke-width:1.6;" width="139" x="126.5" y="925.4248"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="101" x="145.5" y="954.1802">E2E Transformer</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="109" x="141.5" y="971.3379">(&#20445;&#25252;&#31471; Protector)</text><rect fill="#EDF3FA" height="47.1577" rx="6" ry="6" style="stroke:#7A96BC;stroke-width:1.6;" width="145" x="387.5" y="92.9146"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="115" x="402.5" y="121.6699">Com / PduR / &#24635;&#32447;</text><rect fill="#EDF3FA" height="47.1577" rx="6" ry="6" style="stroke:#7A96BC;stroke-width:1.6;" width="145" x="387.5" y="925.4248"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="115" x="402.5" y="954.1802">Com / PduR / &#24635;&#32447;</text><rect fill="#EDF3FA" height="64.3154" rx="6" ry="6" style="stroke:#7A96BC;stroke-width:1.6;" width="131" x="542.5" y="75.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="101" x="557.5" y="104.5122">E2E Transformer</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="101" x="557.5" y="121.6699">(&#26816;&#26597;&#31471; Checker)</text><rect fill="#EDF3FA" height="64.3154" rx="6" ry="6" style="stroke:#7A96BC;stroke-width:1.6;" width="131" x="542.5" y="925.4248"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="101" x="557.5" y="954.1802">E2E Transformer</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="101" x="557.5" y="971.3379">(&#26816;&#26597;&#31471; Checker)</text><rect fill="#EDF3FA" height="47.1577" rx="6" ry="6" style="stroke:#7A96BC;stroke-width:1.6;" width="90" x="884" y="92.9146"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="60" x="899" y="121.6699">&#25509;&#25910; SWC</text><rect fill="#EDF3FA" height="47.1577" rx="6" ry="6" style="stroke:#7A96BC;stroke-width:1.6;" width="90" x="884" y="925.4248"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="60" x="899" y="954.1802">&#25509;&#25910; SWC</text><polygon fill="#5A6B84" points="184,184.9102,194,188.9102,184,192.9102,188,188.9102" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="50" x2="190" y1="188.9102" y2="188.9102"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="106" x="65" y="175.7695">&#21407;&#22987;&#25968;&#25454; UserData</text><line style="stroke:#5A6B84;stroke-width:1.6;" x1="196" x2="238" y1="250.5859" y2="250.5859"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="238" x2="238" y1="250.5859" y2="263.5859"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="197" x2="238" y1="263.5859" y2="263.5859"/><polygon fill="#5A6B84" points="207,259.5859,197,263.5859,207,267.5859,203,263.5859" style="stroke:#5A6B84;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="130" x="211" y="221.6074">&#35835;&#21462;&#22266;&#23450; 16-bit DataID</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="184" x="211" y="237.4453">+ &#26412;&#22320; 8-bit Counter +1 (0..255)</text><line style="stroke:#5A6B84;stroke-width:1.6;" x1="196" x2="238" y1="325.2617" y2="325.2617"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="238" x2="238" y1="325.2617" y2="338.2617"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="197" x2="238" y1="338.2617" y2="338.2617"/><polygon fill="#5A6B84" points="207,334.2617,197,338.2617,207,342.2617,203,338.2617" style="stroke:#5A6B84;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="226" x="211" y="296.2832">CRC-16 = f(UserData, Counter, DataID)</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="140" x="211" y="312.1211">(P05 &#26080;&#38543;&#24103; Length &#23383;&#27573;)</text><polygon fill="#5A6B84" points="448,395.9375,458,399.9375,448,403.9375,452,399.9375" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="196" x2="454" y1="399.9375" y2="399.9375"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="224" x="211" y="370.959">&#21463;&#20445;&#25252; I-PDU [CRC-16 | Counter | Data]</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="82" x="211" y="386.7969">(16-bit DataID</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="48" x="297" y="386.7969">&#19981;&#19978;&#24635;&#32447;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="4" x="345" y="386.7969">)</text><polygon fill="#5A6B84" points="596,441.7754,606,445.7754,596,449.7754,600,445.7754" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="460" x2="602" y1="445.7754" y2="445.7754"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="34" x="475" y="432.6348">I-PDU</text><line style="stroke:#5A6B84;stroke-width:1.6;" x1="608" x2="650" y1="507.4512" y2="507.4512"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="650" x2="650" y1="507.4512" y2="520.4512"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="609" x2="650" y1="520.4512" y2="520.4512"/><polygon fill="#5A6B84" points="619,516.4512,609,520.4512,619,524.4512,615,520.4512" style="stroke:#5A6B84;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="623" y="478.4727">&#29992;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" font-weight="bold" lengthAdjust="spacing" textLength="48" x="635" y="478.4727">&#26412;&#22320;&#37197;&#32622;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="94" x="683" y="478.4727">&#30340; 16-bit DataID</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="71" x="623" y="494.3105">&#37325;&#31639; CRC-16</text><line style="stroke:#5A6B84;stroke-width:1.6;" x1="608" x2="650" y1="582.127" y2="582.127"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="650" x2="650" y1="582.127" y2="595.127"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="609" x2="650" y1="595.127" y2="595.127"/><polygon fill="#5A6B84" points="619,591.127,609,595.127,619,599.127,615,595.127" style="stroke:#5A6B84;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="235" x="623" y="553.1484">&#35745;&#31639; DeltaCounter = (Rx - Last) mod 256</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="169" x="623" y="568.9863">&#19982; MaxDeltaCounter &#31383;&#21475;&#27604;&#23545;</text><path d="M539.5,610.127 L610.5,610.127 L610.5,635.2847 L600.5,645.2847 L532.5,645.2847 L532.5,617.127 A7,7 0 0 1 539.5,610.127 " fill="#EDF3FA" style="stroke:#7A96BC;stroke-width:1.6;"/><rect fill="none" height="211.8247" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="451.5" x="532.5" y="610.127"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="17" x="555.5" y="632.8823">alt</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="203" x="633.5" y="633.8823">[&#26816;&#26597;&#36890;&#36807; (OK / OKSOMELOST)]</text><polygon fill="#5A6B84" points="917,713.1182,927,717.1182,917,721.1182,921,717.1182" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="608" x2="923" y1="717.1182" y2="717.1182"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="156" x="623" y="688.1396">&#25968;&#25454; + E2E_P05STATUS_OK</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="205" x="623" y="703.9775">(&#25110; E2E_P05STATUS_OKSOMELOST)</text><line style="stroke:#7A96BC;stroke-width:1.0;stroke-dasharray:2.0,2.0;" x1="532.5" x2="984" y1="726.1182" y2="726.1182"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="156" x="545.5" y="747.8735">[CRC / &#35745;&#25968;&#22120; / &#21608;&#26399;&#24322;&#24120;]</text><polygon fill="#5A6B84" points="917,809.9517,927,813.9517,917,817.9517,921,813.9517" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="608" x2="923" y1="813.9517" y2="813.9517"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="281" x="623" y="784.9731">E2E_P05STATUS_ERROR / WRONGSEQUENCE &#31561;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="125" x="623" y="800.811">&#8594; &#26367;&#20195;&#20540; / &#20923;&#32467;&#20540;&#31574;&#30053;</text><path d="M131,840.9517 L131,903.9517 A7,7 0 0 0 138,910.9517 L666,910.9517 A7,7 0 0 0 673,903.9517 L673,843.9517 L663,833.9517 L138,833.9517 A7,7 0 0 0 131,840.9517 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><path d="M663,833.9517 L663,840.4517 A3.5,3.5 0 0 0 666.5,843.9517 L673,843.9517 L663,833.9517 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="267" x="264" y="860.707">P05 &#30340; 16-bit Data ID &#26159;&#25910;&#21457;&#21452;&#26041;&#30340;"&#26263;&#21495;"&#65306;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="228" x="264" y="877.8647">&#38544;&#24335;&#21442;&#19982; CRC-16-CCITT &#21364;&#20174;&#19981;&#20256;&#36755;&#65292;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="256" x="264" y="895.0225">&#36335;&#30001;&#38169; / &#38169;&#25554;&#24103;&#22240;&#26263;&#21495;&#23545;&#19981;&#19978;&#24517;&#28982; CRC &#22833;&#36133;</text><!--SRC=[XLDTJzfW5BxlhpZp2b3m8z4iIroo5R8OdJ0eqMGkfaATH6WD5EE55ypuhTYfA1DTT56YsIPeuXI1oNzP-hw5A__2JijNS1TBclRzEESvptdwd6S1qHUC-WMmsJeRZon9mKZdJ3GKjCfJGaYmJa_O0hXZv80S540jVQNhPzgFBCn6W9x6w74QDu_5b9sNUHYmWvhRAcU-qRqhSd2XfHRL_9cQttaihgg5DBYwUl4-hpviF1RNc1a-B0TyWHbUbA6DADkLs2VmZB1jm4U06sszTlGuW0lpOcHI2eU4y9XeQX9nXILPyCbIs6oakbepMIa4dU3oHztueR62bYyPOQ-zdl-LQBG7x9JWcnPg1TZMFBgLfedR1dFtACEDWlKbkE05aArZShw1Oj1u1hmH8QohnBZgr-LiWIZxv31FCYdexhDE16JG8mRiOs8xqAEVvEWAdXl7h1GLPI4CxTrWwhBPUdfxpKqSrirQk_kW7oPDzI8TzOoE6g8P6zBrfycJIaeXkNCO4iIFyXIGooJD_AgXeIewRILPbHS6h2wx5zxN2imtQCmRg1yGiuKsM2ngBgxcrgj2MoncHaT4O1PX3J26hM-rn8N5KcsoiXJNVcSi5ZJCKnqgAt4jawors4n6Z-d7TY4eytLI_M1opu4LXlY8R8QGv8UUthun4Hq9R_cvbb3jUv8efpIR8DbxXW_ADIjNOgboQGLCpa4qYtFGutph679wE3C3O5HsZsBfskzi1tJCE4hguLvnNi-uSr2tpEh-FyTD524O4VHE4Bmn8xWcsnVqw9WK5qWkrrAf5SdXTZjr4u-udSDlF8vtNiSmwm3jScrC_BEy0_Imf1PEIQoe8ouNjC8khhNBVMqlpGYYdn5nIa2QnUPTQ0wiexlXYU3w0DClMVGppYDHDkd-FKQqqHIgTTU6KuvfbTHdKbI8ig3hMlqjLfOTu3WWyHkriAKRe7XIVjXzB6vYUFakgoMkAua3f8LlgkoWzyZXIHKJvQyQXfIMjCLRGnnoTbs-CJY3plal]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="600" viewBox="0 0 1100 600">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 11px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1100" height="600" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="550" y="34" text-anchor="middle" class="title" font-size="18">E2E 保护端与检查端交互流程（以 AUTOSAR Profile 05 为例）</text>
+  <text x="550" y="54" text-anchor="middle" class="subtitle" font-size="12">核心直觉：16-bit 隐式 Data ID 不上总线却参与 CRC-16-CCITT；两端配置完全同步是 E2E 零误报的前提</text>
+
+  <!-- 3. 主视觉容器 -->
+  <rect x="24" y="70" width="1052" height="458" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 5 条垂直虚线生命线 -->
+  <line x1="112" y1="132" x2="112" y2="516" stroke="#AAB8CC" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <line x1="305" y1="132" x2="305" y2="516" stroke="#AAB8CC" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <line x1="515" y1="132" x2="515" y2="516" stroke="#AAB8CC" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <line x1="725" y1="132" x2="725" y2="516" stroke="#AAB8CC" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <line x1="984" y1="132" x2="984" y2="516" stroke="#AAB8CC" stroke-width="1.4" stroke-dasharray="5 4"/>
+
+  <!-- 5 个参与者顶卡 -->
+  <g filter="url(#card-shadow)">
+    <rect x="44" y="84" width="136" height="48" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+    <text x="112" y="105" text-anchor="middle" class="label-blue" font-size="12.5">发送 SWC</text>
+    <text x="112" y="122" text-anchor="middle" class="muted" font-size="10.5">扭矩 / 控制信号源</text>
+
+    <rect x="210" y="84" width="190" height="48" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+    <text x="305" y="105" text-anchor="middle" class="label-purple" font-size="12.5">E2E Transformer</text>
+    <text x="305" y="122" text-anchor="middle" class="muted" font-size="10.5">保护端 Protector</text>
+
+    <rect x="435" y="84" width="160" height="48" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+    <text x="515" y="105" text-anchor="middle" class="label-orange" font-size="12.5">Com / PduR / 总线</text>
+    <text x="515" y="122" text-anchor="middle" class="muted" font-size="10.5">CAN-FD 传输链路</text>
+
+    <rect x="630" y="84" width="190" height="48" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+    <text x="725" y="105" text-anchor="middle" class="label-purple" font-size="12.5">E2E Transformer</text>
+    <text x="725" y="122" text-anchor="middle" class="muted" font-size="10.5">检查端 Checker</text>
+
+    <rect x="910" y="84" width="148" height="48" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+    <text x="984" y="105" text-anchor="middle" class="label-green" font-size="12.5">接收 SWC</text>
+    <text x="984" y="122" text-anchor="middle" class="muted" font-size="10.5">信号消费端 + 降级</text>
+  </g>
+
+  <!-- Step 1: TX -> Protector -->
+  <line x1="112" y1="164" x2="300" y2="164" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <rect x="142" y="142" width="132" height="20" rx="10" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.1"/>
+  <text x="208" y="156" text-anchor="middle" class="body" font-size="11">① 原始 UserData</text>
+
+  <!-- Step 2: Protector 自处理卡片 -->
+  <g filter="url(#card-shadow)">
+    <rect x="173" y="182" width="264" height="66" rx="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.4"/>
+    <text x="305" y="201" text-anchor="middle" class="label-purple" font-size="11.5">② 保护端计算（P05Protect）</text>
+    <text x="305" y="219" text-anchor="middle" class="body" font-size="11">读取 16-bit DataID · Counter +1 (0..255)</text>
+    <text x="305" y="236" text-anchor="middle" class="body" font-size="11">CRC-16 = f(Data, Counter, DataID)</text>
+  </g>
+
+  <!-- Step 3: Protector -> BUS -->
+  <line x1="305" y1="274" x2="510" y2="274" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <rect x="332" y="252" width="158" height="20" rx="10" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.1"/>
+  <text x="411" y="266" text-anchor="middle" class="mono" font-size="10.5">③ [CRC-16 | Cnt | Data]</text>
+  <text x="411" y="290" text-anchor="middle" class="label-red" font-size="10.5">16-bit Data ID 不上总线</text>
+
+  <!-- Step 4: BUS -> Checker -->
+  <line x1="515" y1="298" x2="720" y2="298" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <rect x="556" y="276" width="128" height="20" rx="10" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.1"/>
+  <text x="620" y="290" text-anchor="middle" class="body" font-size="11">④ 接收 I-PDU</text>
+
+  <!-- Step 5: Checker 自处理卡片 -->
+  <g filter="url(#card-shadow)">
+    <rect x="593" y="316" width="264" height="66" rx="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.4"/>
+    <text x="725" y="335" text-anchor="middle" class="label-yellow" font-size="11.5">⑤ 检查端校验（P05Check + SM）</text>
+    <text x="725" y="353" text-anchor="middle" class="body" font-size="11">用本地 16-bit DataID 重算 CRC-16</text>
+    <text x="725" y="370" text-anchor="middle" class="body" font-size="11">Delta = (Rx - Last) mod 256 ≤ MaxDelta</text>
+  </g>
+
+  <!-- Alt 分支虚线外框 -->
+  <rect x="646" y="396" width="404" height="122" rx="10" fill="none" stroke="#AAB8CC" stroke-width="1.3" stroke-dasharray="5 3"/>
+  <rect x="656" y="388" width="110" height="18" rx="9" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1"/>
+  <text x="711" y="401" text-anchor="middle" class="muted" font-size="10.5">alt 裁决结果分发</text>
+
+  <!-- Step 6: 通过支路 -->
+  <line x1="725" y1="432" x2="979" y2="432" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <rect x="737" y="410" width="236" height="20" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.1"/>
+  <text x="855" y="424" text-anchor="middle" class="label-green" font-size="11">⑥ OK / OKSOMELOST (SM_VALID)</text>
+  <text x="855" y="447" text-anchor="middle" class="body" font-size="10.5">交付已验真数据至应用算法</text>
+
+  <!-- Step 7: 异常支路 -->
+  <line x1="725" y1="486" x2="979" y2="486" stroke="#D9534F" stroke-width="1.8" marker-end="url(#arr-red)"/>
+  <rect x="736" y="464" width="238" height="20" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.1"/>
+  <text x="855" y="478" text-anchor="middle" class="label-red" font-size="11">⑦ ERROR / WRONGSEQ / REPEAT</text>
+  <text x="855" y="502" text-anchor="middle" class="body" font-size="10.5">输出安全替代值(0)/冻结值 + 上报 DEM</text>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="538" width="1052" height="48" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="550" y="558" text-anchor="middle" class="label-blue" font-size="12">暗号防错插：P05 16-bit Data ID 隐式参与 CRC-16-CCITT；网关两侧 Data ID 若独立分配，须“先验后重算”不可透传</text>
+  <text x="550" y="576" text-anchor="middle" class="muted" font-size="11">状态机护航：单帧 P05Check 仅判本帧，链路可信度由 E2E_SM 滑窗五态机（DEINIT/NODATA/INIT/VALID/INVALID）滞回裁决</text>
+</svg>

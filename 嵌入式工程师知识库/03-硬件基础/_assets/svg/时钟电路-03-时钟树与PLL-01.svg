@@ -140,10 +140,10 @@
   <!-- DIV_PB -> CAN/UART/SPI/PWM (y=294 -> 346) -->
   <path d="M 754 294 L 778 294 L 778 346 L 804 346" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
 
-  <!-- LPRC -> CAN/UART/SPI/PWM (bottom straight corridor at y=382, completely below Col 2 & 3!) -->
-  <line x1="220" y1="382" x2="804" y2="382" stroke="#BF9000" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arr-yellow)"/>
-  <rect x="422" y="370" width="212" height="24" rx="6" ry="6" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.1"/>
-  <text x="528" y="386" text-anchor="middle" class="label-yellow" style="font-size:11px;">休眠慢时钟直通（低功耗 / 看门狗）</text>
+  <!-- LPRC -> CAN/UART/SPI/PWM (bottom straight corridor at y=386, label badge sits cleanly above arrow) -->
+  <rect x="422" y="352" width="212" height="24" rx="6" ry="6" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.1"/>
+  <text x="528" y="368" text-anchor="middle" class="label-yellow" style="font-size:11px;">休眠慢时钟直通（低功耗 / 看门狗）</text>
+  <line x1="220" y1="386" x2="804" y2="386" stroke="#BF9000" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arr-yellow)"/>
 
   <!-- Bottom Red-Line Constraints Bar -->
   <rect x="24" y="444" width="1032" height="56" rx="10" ry="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>

@@ -1,1 +1,94 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="349px" preserveAspectRatio="none" style="width:599px;height:349px;background:#FFFFFF;" version="1.1" viewBox="0 0 599 349" width="599px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="425" x="80.21" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="389" x="98.21" y="42.0459">CDD &#22836;&#25991;&#20214;&#32452;&#32455;&#19982;&#20381;&#36182;&#26041;&#21521;&#65288;&#20197; LedCtrl &#20026;&#20363;&#65289;</text><!--entity H--><g id="elem_H"><rect fill="#EDF3FA" height="80.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="298" x="165" y="263.0668"/><rect fill="#EDF3FA" height="10" style="stroke:#7A96BC;stroke-width:1.6;" width="15" x="443" y="268.0668"/><rect fill="#EDF3FA" height="2" style="stroke:#7A96BC;stroke-width:1.6;" width="4" x="441" y="270.0668"/><rect fill="#EDF3FA" height="2" style="stroke:#7A96BC;stroke-width:1.6;" width="4" x="441" y="274.0668"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="55" x="188" y="304.8222">LedCtrl.h</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="242" x="188" y="321.9799">&#65288;include guard + &#31867;&#22411;/&#23439; + API &#22768;&#26126;&#65289;</text></g><!--entity C--><g id="elem_C"><rect fill="#EAF4E4" height="80.3154" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="310" x="7" y="77.7568"/><rect fill="#EAF4E4" height="10" style="stroke:#5B9A4D;stroke-width:1.6;" width="15" x="297" y="82.7568"/><rect fill="#EAF4E4" height="2" style="stroke:#5B9A4D;stroke-width:1.6;" width="4" x="295" y="84.7568"/><rect fill="#EAF4E4" height="2" style="stroke:#5B9A4D;stroke-width:1.6;" width="4" x="295" y="88.7568"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="54" x="30" y="119.5122">LedCtrl.c</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="254" x="30" y="136.6699">&#65288;static &#20869;&#37096;&#23454;&#29616; + API &#23450;&#20041; + &#37197;&#32622;&#25968;&#25454;&#65289;</text></g><!--entity A--><g id="elem_A"><rect fill="#FDF0E3" height="63.1577" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="147" x="392.5" y="86.3368"/><rect fill="#FDF0E3" height="10" style="stroke:#E07B39;stroke-width:1.6;" width="15" x="519.5" y="91.3368"/><rect fill="#FDF0E3" height="2" style="stroke:#E07B39;stroke-width:1.6;" width="4" x="517.5" y="93.3368"/><rect fill="#FDF0E3" height="2" style="stroke:#E07B39;stroke-width:1.6;" width="4" x="517.5" y="97.3368"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="91" x="415.5" y="128.0922">App / &#20854;&#20182;&#27169;&#22359;</text></g><!--link C to H--><g id="link_C_H"><path d="M167.12,158.5668 C171.47,192.2168 177,235.0668 177,235.0668 C177,235.0668 198.0725,245.3958 227.7325,259.9358 " fill="none" id="C-to-H" style="stroke:#5A6B84;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><polygon fill="#5A6B84" points="233.12,262.5768,226.7995,255.0236,228.6304,260.376,223.2781,262.2069,233.12,262.5768" style="stroke:#5A6B84;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="99" x="225.5" y="207.7641">.c &#39318;&#34892;&#21253;&#21547;&#33258;&#36523; .h</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="178" x="186" y="223.602">&#33258;&#26816;&#22768;&#26126;&#19982;&#23450;&#20041;&#19968;&#33268;&#65288;Rule 8.4&#65289;</text></g><!--link A to H--><g id="link_A_H"><path d="M445.04,149.7368 C421.63,184.1468 387,235.0668 387,235.0668 C387,235.0668 377.1954,244.0943 361.3054,258.7143 " fill="none" id="A-to-H" style="stroke:#5A6B84;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><polygon fill="#5A6B84" points="356.89,262.7768,366.2215,259.6267,360.5695,259.3914,360.8048,253.7394,356.89,262.7768" style="stroke:#5A6B84;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="50" x="480.92" y="207.7641">&#21482;&#20381;&#36182; .h</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="155" x="428.42" y="223.602">&#32477;&#19981; #include &#12300;LedCtrl.c&#12301;</text></g><!--SRC=[RP11Iy9W7CRl-nJ_x1ZEIuS84MGU2Zf4vouwNtGqjp6t-w1iYKxjq8f0GQmGXM5WCftvPNpVRPxy2hrg4uBWFRmF_uSVp_CS218lwda4B9lOFqsMnN92qKjYN2kY4ehVv5Y1AaOJD141bya0UHlxjeczIU3T1Pw9tGPUjCClsxUdfFMudZzWxnqkK9xJL16mEyEBsdfUPHXUBYcoX2GDOhzNjdWjKN-Kew1drJmSGV3faKujGPmc5UdBSo2zaV_Ie90OPCjm1ibaJjHHAlKVajyYorfM4tWWzvNLRPyudQ0nYbZEAvvMgLXLhE3RyPz6lkL4Q8wY2of2qbzsMb4W0QGomPxjzxka_RnrfwbRLhDIOHE5uUYEAHhk55WULXzssAsJUeMqXg4v26T3s9IbNxzdxEhGtNPPi6k4vfY6ljBfmYViyMQjz9v6ceFTlbj2uBMnQy5XjDdIgE-RBmth1m00]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="520" viewBox="0 0 1080 520">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 11px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1080" height="520" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="540" y="34" text-anchor="middle" font-size="18" class="title">CDD 头文件组织与依赖方向（以 LedCtrl 为例）</text>
+  <text x="540" y="54" text-anchor="middle" font-size="12" class="subtitle">模块前缀 = 手工命名空间；.h 只放声明与接口契约，.c 首行自含自身 .h（Rule 8.4）</text>
+
+  <!-- 3. 主视觉外框 -->
+  <rect x="24" y="70" width="1032" height="376" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 上方中心契约卡：LedCtrl.h -->
+  <g filter="url(#card-shadow)">
+    <rect x="290" y="86" width="500" height="142" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+    <rect x="290" y="86" width="500" height="28" rx="10" fill="#DCE8F5"/>
+    <text x="308" y="105" font-size="12.5" class="label-blue">LedCtrl.h（对外接口契约 · 所有调用方只依赖此文件）</text>
+    <text x="308" y="132" font-size="11" class="mono">#ifndef LEDCTRL_H / #define LEDCTRL_H  /* Dir 4.10，禁 #pragma once */</text>
+    <text x="308" y="152" font-size="11.5" class="body">• 类型与常量：<tspan class="mono">LedCtrl_ChannelType</tspan>、<tspan class="mono">LEDCTRL_CHANNEL_NUM</tspan>（<tspan class="mono">Std_Types.h</tspan>）</text>
+    <text x="308" y="172" font-size="11.5" class="body">• API 声明：<tspan class="mono">extern void LedCtrl_Init/SetBrightness/MainFunction(...);</tspan></text>
+    <rect x="308" y="188" width="464" height="28" rx="8" fill="#FCEAEA" stroke="#E29A97" stroke-width="1.1"/>
+    <text x="540" y="206" text-anchor="middle" font-size="11" font-weight="700" fill="#A12F2B">头文件“三无”铁律：无变量定义（防 Rule 8.6）· 无函数体 · 无人 include .c</text>
+  </g>
+
+  <!-- 左下实现卡：LedCtrl.c -->
+  <g filter="url(#card-shadow)">
+    <rect x="40" y="286" width="424" height="146" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+    <rect x="40" y="286" width="424" height="28" rx="10" fill="#DAECCF"/>
+    <text x="56" y="305" font-size="12.5" class="label-green">LedCtrl.c（内部实现 · 独立翻译单元 TU）</text>
+    <text x="56" y="332" font-size="11" class="mono" fill="#3F6F35">#include "LedCtrl.h"  /* 第 1 行：自检一致 */</text>
+    <text x="56" y="354" font-size="11" class="body">• 文件级静态：<tspan class="mono">static LedCtrl_BrightnessType LedCtrl_Duty[];</tspan></text>
+    <text x="56" y="375" font-size="11" class="body">• 内部函数：<tspan class="mono">static void LedCtrl_UpdatePwm(...);</tspan>（8.7/8.8）</text>
+    <text x="56" y="396" font-size="11" class="body">• 对外 API 定义 + 配置数据（<tspan class="mono">LedCtrl_Cfg.c</tspan>）</text>
+    <text x="56" y="417" font-size="10.5" class="muted">局部变量放函数内且无前缀（Rule 8.9 收进最小作用域）</text>
+  </g>
+
+  <!-- 右下调用方卡：App / 其他模块 -->
+  <g filter="url(#card-shadow)">
+    <rect x="616" y="286" width="424" height="146" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+    <rect x="616" y="286" width="424" height="28" rx="10" fill="#F9DFC7"/>
+    <text x="632" y="305" font-size="12.5" class="label-orange">App / 其他模块（RTE / SWC / BSW 调用方）</text>
+    <text x="632" y="332" font-size="11" class="mono" fill="#B3541E">#include "LedCtrl.h"  /* 仅通过 .h 获取接口 */</text>
+    <text x="632" y="354" font-size="11" class="body">• 动词语义：<tspan class="mono">Get/Set</tspan>（内存状态）vs <tspan class="mono">Read/Write</tspan>（硬件/NVM）</text>
+    <text x="632" y="375" font-size="11" class="body">• 回调后缀：<tspan class="mono">...Indication</tspan>（收到）/ <tspan class="mono">...Confirmation</tspan>（发完）</text>
+    <text x="632" y="396" font-size="11" class="body">• include 序：自身 .h → <tspan class="mono">Std_Types.h</tspan> → BSW → 其他 CDD</text>
+    <text x="632" y="417" font-size="10.5" class="muted">不可见 <tspan class="mono">LedCtrl.c</tspan> 的任何 <tspan class="mono">static</tspan> 内部符号</text>
+  </g>
+
+  <!-- 依赖箭头 1: LedCtrl.c -> LedCtrl.h -->
+  <line x1="364" y1="286" x2="364" y2="231" stroke="#5B9A4D" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arr-green)"/>
+  <rect x="148" y="244" width="206" height="24" rx="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.1"/>
+  <text x="251" y="260" text-anchor="middle" font-size="10.5" font-weight="700" fill="#3F6F35">首行自包含 · 自检签名一致 (Rule 8.4)</text>
+
+  <!-- 依赖箭头 2: App -> LedCtrl.h -->
+  <line x1="716" y1="286" x2="716" y2="231" stroke="#E07B39" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arr-orange)"/>
+  <rect x="728" y="244" width="194" height="24" rx="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.1"/>
+  <text x="825" y="260" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B3541E">只依赖 .h · 面向接口编程</text>
+
+  <!-- 禁止跨依赖虚线：App X-> LedCtrl.c -->
+  <line x1="616" y1="358" x2="467" y2="358" stroke="#D9534F" stroke-width="1.8" stroke-dasharray="6,3" marker-end="url(#arr-red)"/>
+  <rect x="472" y="324" width="136" height="24" rx="12" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.2"/>
+  <text x="540" y="340" text-anchor="middle" font-size="10" font-weight="700" fill="#A12F2B">严禁 #include .c</text>
+  <text x="540" y="378" text-anchor="middle" font-size="10" fill="#A12F2B">防重复定义与 TU 污染</text>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="458" width="1032" height="48" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="478" text-anchor="middle" font-size="12" class="label-blue">排版四要素与命名铁律：4 空格禁 Tab · 行宽 ≤ 100 · 一行一声明 · 定长类型走 Std_Types.h（Dir 4.6）</text>
+  <text x="540" y="496" text-anchor="middle" font-size="11" class="muted">全工程全局符号必须加模块前缀（满足 Rule 5.1/5.8 链接期唯一），前缀只表达归属不编数据类型</text>
+</svg>

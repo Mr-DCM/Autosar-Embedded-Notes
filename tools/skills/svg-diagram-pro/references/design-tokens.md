@@ -44,6 +44,17 @@
   - 区域胶囊标签 / 卡片标题 `.label-*`（如 `.label-blue` / `.label-green`）：`12.5px`（bold，语义深色），胶囊取 `rx="12" height="24"`
   - 卡片正文 `.body`：`11.5px～12px`（regular，`#3D4E66`）
   - 辅助说明 / 箭头注脚 `.muted`：`10.5px～11px`（regular，`#5A6B84`）
+
+### 3.1 数学公式、运算符与上下标排版规范（`v1.4.0`）
+
+- **标准下标 / 上标写法**：使用 SVG 原生 `baseline-shift="sub"`（下标）与 `baseline-shift="super"`（上标），严禁写平铺 ASCII（如 `Z0`、`Tj`、`Vout`、`ΔIL`、`t_on`）：
+  ```xml
+  <!-- 11px 胶囊标签内用 font-size="8.5"；12px 正文或公式条内用 font-size="9" -->
+  <text x="592" y="166" class="body">参考阻抗 Z<tspan baseline-shift="sub" font-size="8.5">0</tspan>、结温 T<tspan baseline-shift="sub" font-size="9">j</tspan> = T<tspan baseline-shift="sub" font-size="9">a</tspan> + P × θ<tspan baseline-shift="sub" font-size="9">ja</tspan></text>
+  ```
+- **严禁使用 `<tspan dy="...">` 模拟行内下标**：`verify_svg.py` 会把带 `dy`/`x`/`y` 属性的 `<tspan>` 按多行堆叠切片校验并触发误重叠告警；而 `baseline-shift="sub"` 无 `dy` 属性，Chromium 渲染完成后会自动回正基线且兼容门禁。
+- **物理下标 vs 官方寄存器/信号名区分**：物理量与变量必须用下标（$Z_0, L_g, T_j, T_a, \theta_{ja}, f_{\text{sw}}, t_{\text{on}}, t_{\text{off}}, V_{\text{out}}, V_{\text{in}}, I_{\text{out}}, \Delta I_L, C_{\text{in}}, C_{\text{out}}$）；芯片官方信号或寄存器专名保留原字样不变（如 `CPU0_cs`、`MC_RGM`、`CANH/CANL`）。
+- **标准数学运算符**：用 `≫` / `≪`（不用 ASCII `>>` / `<<`）、`≈`（不用 `~0.4 V` 或 `≤ ~40 m`）、`×`、`−`、`≤`、`≥`、`∝`。
 - **圆角与线宽**：
   - 大分区外框：`rx="14" stroke-width="1.4"`
   - 标准节点卡片：`rx="10" stroke-width="1.5"`

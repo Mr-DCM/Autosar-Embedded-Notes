@@ -1,1 +1,171 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="252px" preserveAspectRatio="none" style="width:833px;height:252px;background:#FFFFFF;" version="1.1" viewBox="0 0 833 252" width="833px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="239" x="295.5" y="15"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="203" x="313.5" y="52.0459">&#20845;&#32500;&#25216;&#33021;&#38647;&#36798;&#65288;0~5 &#32423;&#65289;</text><rect fill="#1F3A5F" height="50.3154" rx="6" ry="6" style="stroke:#1F3A5F;stroke-width:1.5;" width="94" x="379" y="135.3357"/><text fill="#FFFFFF" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="78" x="387" y="157.0911">&#25216;&#33021;&#38647;&#36798;&#20845;&#32500;</text><text fill="#FFFFFF" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="69" x="387" y="174.2488">&#65288;0~5 &#32423;&#65289;</text><rect fill="#FDF0E3" height="33.1577" rx="6" ry="6" style="stroke:#E07B39;stroke-width:1.5;" width="78" x="523" y="90.7568"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="62" x="531" y="112.5122">OS &#19982;&#39537;&#21160;</text><rect fill="#EAF4E4" height="33.1577" rx="6" ry="6" style="stroke:#5B9A4D;stroke-width:1.5;" width="137" x="651" y="90.7568"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="121" x="659" y="112.5122">&#35843;&#24230; / MCAL / CDD</text><path d="M601,107.3357 L611,107.3357 C626,107.3357 626,107.3357 641,107.3357 L651,107.3357 " fill="none" style="stroke:#E07B39;stroke-width:1.6;"/><path d="M473,160.4934 L483,160.4934 C498,160.4934 498,107.3357 513,107.3357 L523,107.3357 " fill="none" style="stroke:#1F3A5F;stroke-width:1.6;"/><rect fill="#FDF0E3" height="33.1577" rx="6" ry="6" style="stroke:#E07B39;stroke-width:1.5;" width="81" x="523" y="143.9146"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="65" x="531" y="165.6699">&#35843;&#35797;&#19982;&#25490;&#38556;</text><rect fill="#EAF4E4" height="33.1577" rx="6" ry="6" style="stroke:#5B9A4D;stroke-width:1.5;" width="148" x="654" y="143.9146"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="132" x="662" y="165.6699">&#24037;&#20855;&#38142; / &#26041;&#27861;&#35770; / &#22797;&#30424;</text><path d="M604,160.4934 L614,160.4934 C629,160.4934 629,160.4934 644,160.4934 L654,160.4934 " fill="none" style="stroke:#E07B39;stroke-width:1.6;"/><path d="M473,160.4934 L483,160.4934 C498,160.4934 498,160.4934 513,160.4934 L523,160.4934 " fill="none" style="stroke:#1F3A5F;stroke-width:1.6;"/><rect fill="#FDF0E3" height="33.1577" rx="6" ry="6" style="stroke:#E07B39;stroke-width:1.5;" width="94" x="523" y="197.0723"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="78" x="531" y="218.8276">&#24037;&#31243;&#21270;&#19982;&#21327;&#20316;</text><rect fill="#EAF4E4" height="33.1577" rx="6" ry="6" style="stroke:#5B9A4D;stroke-width:1.5;" width="154" x="667" y="197.0723"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="138" x="675" y="218.8276">Git / CI / &#25991;&#26723; / &#36328;&#37096;&#38376;</text><path d="M617,213.6511 L627,213.6511 C642,213.6511 642,213.6511 657,213.6511 L667,213.6511 " fill="none" style="stroke:#E07B39;stroke-width:1.6;"/><path d="M473,160.4934 L483,160.4934 C498,160.4934 498,213.6511 513,213.6511 L523,213.6511 " fill="none" style="stroke:#1F3A5F;stroke-width:1.6;"/><rect fill="#FDF0E3" height="33.1577" rx="6" ry="6" style="stroke:#E07B39;stroke-width:1.5;" width="107" x="222" y="90.7568"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="91" x="230" y="112.5122">&#35821;&#35328;&#19982;&#20195;&#30721;&#36136;&#37327;</text><rect fill="#EAF4E4" height="33.1577" rx="6" ry="6" style="stroke:#5B9A4D;stroke-width:1.5;" width="151" x="21" y="90.7568"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="135" x="29" y="112.5122">C &#21151;&#24213; / MISRA / &#35780;&#23457;</text><path d="M222,107.3357 L212,107.3357 C197,107.3357 197,107.3357 182,107.3357 L172,107.3357 " fill="none" style="stroke:#E07B39;stroke-width:1.6;"/><path d="M379,160.4934 L369,160.4934 C354,160.4934 354,107.3357 339,107.3357 L329,107.3357 " fill="none" style="stroke:#1F3A5F;stroke-width:1.6;"/><rect fill="#FDF0E3" height="33.1577" rx="6" ry="6" style="stroke:#E07B39;stroke-width:1.5;" width="125" x="204" y="143.9146"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="109" x="212" y="165.6699">&#26550;&#26500;&#19982; AUTOSAR</text><rect fill="#EAF4E4" height="33.1577" rx="6" ry="6" style="stroke:#5B9A4D;stroke-width:1.5;" width="144" x="10" y="143.9146"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="128" x="18" y="165.6699">&#20998;&#23618; / RTE / &#38598;&#25104;&#37197;&#32622;</text><path d="M204,160.4934 L194,160.4934 C179,160.4934 179,160.4934 164,160.4934 L154,160.4934 " fill="none" style="stroke:#E07B39;stroke-width:1.6;"/><path d="M379,160.4934 L369,160.4934 C354,160.4934 354,160.4934 339,160.4934 L329,160.4934 " fill="none" style="stroke:#1F3A5F;stroke-width:1.6;"/><rect fill="#FDF0E3" height="33.1577" rx="6" ry="6" style="stroke:#E07B39;stroke-width:1.5;" width="81" x="248" y="197.0723"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" font-weight="bold" lengthAdjust="spacing" textLength="65" x="256" y="218.8276">&#24635;&#32447;&#19982;&#35786;&#26029;</text><rect fill="#EAF4E4" height="33.1577" rx="6" ry="6" style="stroke:#5B9A4D;stroke-width:1.5;" width="179" x="19" y="197.0723"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="163" x="27" y="218.8276">CAN(FD)/LIN / UDS / XCP</text><path d="M248,213.6511 L238,213.6511 C223,213.6511 223,213.6511 208,213.6511 L198,213.6511 " fill="none" style="stroke:#E07B39;stroke-width:1.6;"/><path d="M379,160.4934 L369,160.4934 C354,160.4934 354,213.6511 339,213.6511 L329,213.6511 " fill="none" style="stroke:#1F3A5F;stroke-width:1.6;"/><!--SRC=[xLXVJzjM57_tfxZhNW0fmOdja4JLXEtOXOfGH4ArINjnaajYuVXwzWsCLanib9QnqKwRODEOkbNTd-m1MBLgR53Oby7vyzIliEl4oUB4fWnrtHwA8EIUUyxvdVCxnyVN7hUmOkAogXVAYa6zeUfvhLA081mUxVvYX3HhrAYKjH0kmJ8CBUJ2AbbHMCKQ1FRwNltuQMrpjR5sqjmzR9oUFd-sGN_0WVhHJy-VVKnH8w1tiwt-hkvL6Xa1DpBWxFVxpP-Vs9jLiXu1ZL_MxACVmIX8Y_mK-IUcKbHRt3ZO9ggr-vytl_wcfMeV_c2l7pQ_E2LgjPq_QhzkD_QFo7Vx-wtwxbTKMwDU_SJ-T8SOsbiFpaxQXjTKx7YURDdTgprwJBuq3glDjMhpooeL2e76mLwZkagCpeuVrx_xiF6qshptW6o4W0ZipM_jesqdmCdCBEzO7jonznyvPhM7lzKUtY5cW9_BtiZmioqJU-Ek_UGZeZYRbSXdS_TkRUEpvlfM_MI_PRHwN3_wanWr3ZPhEtjj57vwI4uDZqvDJXEBkLI6VBujpb3Za5JChHerxYcYjQ3gXc8gPP1JyWj54rNqWeWqP88tvTPFZqO1pYiL3Sj8nzDA6O8hQJLl8WlDO_2ECW7LA_ww6VKM116cPzCgAGMqfEf5CAze5kpPqLGTucK30WDfoywYPwyLMnwPEZH1XEtPC9H2mN4Mxv7fg00jQ80nhjU3eYyuGYv6bLJIk1Q69aGE7aLTjV2o1j-YJ8Gmk4q180Jm0S0v1BGtEnctLwuvasAbM8p8faXQhepZOqASTMNPaffVqA5bWKZOqSjqMQAf5VVwkUtr6P4PdfCzgF7Eoaa7v91M888Pbw68uqanJRJKydJHIFoo-1inIdmQX2ob20E86vCJikZ5utaXBee-UAmNZ-KvVYpgbzDi6w7J3YkK2VDOqOikIttR_ebvUCcZie5qg0UKNqh9ZCnxinZZ4p51z4OSbLaX9bqiWXLAH_XbiCO5L6aW1a_65dol0lKyJAbAqRa-d3Z8bOBLl6eeBW_dCU7FXJyRVR54k-RzDLaXVpdqVX1ubnP_OloRnx_D72HDdOVEdWlNupB1yemGzpMEkiO5TP6C4JCmL5cEYWEX2dA2fkd-KEDyBD8ZzNIw0-KuDluP9oyeIDVh15JEIUAInVP9WlGRLh2dsLg2VxFDs7FRh7Kd38BlpbOFV5Vgs9FRwgMjoHpEOz8_UBcNa8xil-74CnuwBQwKKN2Qbspne8AqXWzMaVwAhlwBDK1R4naNK5oXt8DLRr6TiyYhdwMSfw1nDuza0HguD4GFNx9nFG5rJqG1Gyi5YmI2oIcPbfX-C8aU4vX4FvZ0S6n4UY5OD11CucLMOll1E271iwb-C4QEoGpdbdGfPxqkvuNAIKk2J_O29mjSFnWdC58Y5dol2EUq2dmf9p7YgsX2g0SuwtI5NqyCTWHnXiXZHE1HjzFGVkqysCp4cr4n3It8MuTFFpO7kIJUbg6ckOVxu5djDwa7vpJnPi92W2jHugM-m589Zc5bhoi-4fMZ0d5rTTHzl7hz6k1_yXfWHYCd_Bdq55Y4fkNSSScnbewoOMP8DbKWmno8n03D95awIND0p6I1iprC3LsRcLgC0WjLp3manmCBcsgkujopXwdhog82PYiwLiim2PpLK3Oz339IHmWaVL4raLucJrdKzPlfjXAOG3XZ8DnIZh4XWH2SWIO93DnCKwdscmHYcaVEx4k2kQmSYbDJv2gia6VE9BXLeaJIdDXSJW9n-Yy0]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="580" viewBox="0 0 1100 580">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1100" height="580" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="550" y="34" text-anchor="middle" font-size="18" class="title">六维技能雷达与 0～5 级刻度定义</text>
+  <text x="550" y="54" text-anchor="middle" font-size="12" class="subtitle">每格分数必须挂真实证据（问题单 / 复盘 / 笔记）· 尖刺型适合专家打底 · 圆润型适合集成与管理</text>
+
+  <!-- 3. 左侧：六维雷达图面板 (center cx=319, cy=296, R=125) -->
+  <rect x="24" y="72" width="590" height="436" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="40" y="82" width="248" height="24" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="164" y="98" text-anchor="middle" font-size="12" class="label-blue">六维技能雷达（0～5 级示意对比）</text>
+
+  <!-- 图例 -->
+  <rect x="314" y="82" width="284" height="24" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.0"/>
+  <rect x="326" y="90" width="14" height="8" rx="2" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+  <text x="346" y="98" font-size="11" class="body">去年基线（示意）</text>
+  <rect x="456" y="90" width="14" height="8" rx="2" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+  <text x="476" y="98" font-size="11" class="body">今年目标（拉尖型）</text>
+
+  <!-- 雷达同心六边形环 (r = 25, 50, 75, 100, 125; cx=319, cy=296) -->
+  <!-- Level 5 (r=125): (319,171) (427.25,233.5) (427.25,358.5) (319,421) (210.75,358.5) (210.75,233.5) -->
+  <polygon points="319,171 427.3,233.5 427.3,358.5 319,421 210.7,358.5 210.7,233.5" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.2"/>
+  <!-- Level 4 (r=100) -->
+  <polygon points="319,196 405.6,246 405.6,346 319,396 232.4,346 232.4,246" fill="none" stroke="#CBD5E1" stroke-width="1.0"/>
+  <!-- Level 3 (r=75) -->
+  <polygon points="319,221 384.0,258.5 384.0,333.5 319,371 254.0,333.5 254.0,258.5" fill="none" stroke="#CBD5E1" stroke-width="1.0"/>
+  <!-- Level 2 (r=50) -->
+  <polygon points="319,246 362.3,271 362.3,321 319,346 275.7,321 275.7,271" fill="none" stroke="#CBD5E1" stroke-width="1.0"/>
+  <!-- Level 1 (r=25) -->
+  <polygon points="319,271 340.7,283.5 340.7,308.5 319,321 297.3,308.5 297.3,283.5" fill="none" stroke="#CBD5E1" stroke-width="1.0"/>
+
+  <!-- 6 条径向轴线（虚线不触发边交叉） -->
+  <line x1="319" y1="296" x2="319" y2="171" stroke="#CBD5E1" stroke-width="1.0" stroke-dasharray="3,3"/>
+  <line x1="319" y1="296" x2="427.3" y2="233.5" stroke="#CBD5E1" stroke-width="1.0" stroke-dasharray="3,3"/>
+  <line x1="319" y1="296" x2="427.3" y2="358.5" stroke="#CBD5E1" stroke-width="1.0" stroke-dasharray="3,3"/>
+  <line x1="319" y1="296" x2="319" y2="421" stroke="#CBD5E1" stroke-width="1.0" stroke-dasharray="3,3"/>
+  <line x1="319" y1="296" x2="210.7" y2="358.5" stroke="#CBD5E1" stroke-width="1.0" stroke-dasharray="3,3"/>
+  <line x1="319" y1="296" x2="210.7" y2="233.5" stroke="#CBD5E1" stroke-width="1.0" stroke-dasharray="3,3"/>
+
+  <!-- 刻度数字 (沿正上方轴稍偏移) -->
+  <text x="328" y="274" font-size="10" class="muted">1</text>
+  <text x="328" y="249" font-size="10" class="muted">2</text>
+  <text x="328" y="221" font-size="10" class="muted">3</text>
+  <text x="328" y="199" font-size="10" class="muted">4</text>
+  <text x="328" y="175" font-size="10" class="muted">5</text>
+
+  <!-- 数据多边形 1：去年基线（圆润型：OS 2, 调试 2, 工程 2.5, 总线 3, 架构 2.5, 语言 3） -->
+  <!-- Top(2=50): (319,246), TR(2=50): (362.3,271), BR(2.5=62.5): (373.1,327.3), Bot(3=75): (319,371), BL(2.5=62.5): (264.9,327.3), TL(3=75): (254.0,258.5) -->
+  <polygon points="319,246 362.3,271 373.1,327.3 319,371 264.9,327.3 254.0,258.5" fill="#7A96BC" fill-opacity="0.24" stroke="#7A96BC" stroke-width="2.0"/>
+
+  <!-- 数据多边形 2：今年目标（拉尖型：OS 3, 调试 4.5, 工程 3, 总线 4, 架构 4, 语言 3.5） -->
+  <!-- Top(3=75): (319,221), TR(4.5=112.5): (416.4,239.8), BR(3=75): (384.0,333.5), Bot(4=100): (319,396), BL(4=100): (232.4,346), TL(3.5=87.5): (243.2,252.3) -->
+  <polygon points="319,221 416.4,239.8 384.0,333.5 319,396 232.4,346 243.2,252.3" fill="#E07B39" fill-opacity="0.18" stroke="#E07B39" stroke-width="2.2"/>
+
+  <!-- 顶点圆点 -->
+  <circle cx="319" cy="221" r="4" fill="#E07B39"/>
+  <circle cx="416.4" cy="239.8" r="4" fill="#E07B39"/>
+  <circle cx="384.0" cy="333.5" r="4" fill="#E07B39"/>
+  <circle cx="319" cy="396" r="4" fill="#E07B39"/>
+  <circle cx="232.4" cy="346" r="4" fill="#E07B39"/>
+  <circle cx="243.2" cy="252.3" r="4" fill="#E07B39"/>
+
+  <!-- 6 个维度标签卡片（紧贴外圈不遮挡） -->
+  <!-- 1. Top: OS 与驱动 -->
+  <text x="319" y="138" text-anchor="middle" font-size="12.5" class="label-purple">OS 与驱动</text>
+  <text x="319" y="155" text-anchor="middle" font-size="11" class="muted">调度 / MCAL / CDD</text>
+
+  <!-- 2. Top-Right: 调试与排障 -->
+  <text x="442" y="226" text-anchor="start" font-size="12.5" class="label-orange">调试与排障</text>
+  <text x="442" y="244" text-anchor="start" font-size="11" class="muted">工具链 / 方法论 / 复盘</text>
+
+  <!-- 3. Bot-Right: 工程化与协作 -->
+  <text x="442" y="354" text-anchor="start" font-size="12.5" class="label-green">工程化与协作</text>
+  <text x="442" y="372" text-anchor="start" font-size="11" class="muted">Git / CI / 文档 / 跨部门</text>
+
+  <!-- 4. Bottom: 总线与诊断 -->
+  <text x="319" y="446" text-anchor="middle" font-size="12.5" class="label-green">总线与诊断</text>
+  <text x="319" y="464" text-anchor="middle" font-size="11" class="muted">CAN(FD)/LIN / UDS / XCP</text>
+
+  <!-- 5. Bot-Left: 架构与 AUTOSAR -->
+  <text x="196" y="354" text-anchor="end" font-size="12.5" class="label-blue">架构与 AUTOSAR</text>
+  <text x="196" y="372" text-anchor="end" font-size="11" class="muted">分层 / RTE / 集成配置</text>
+
+  <!-- 6. Top-Left: 语言与代码质量 -->
+  <text x="196" y="226" text-anchor="end" font-size="12.5" class="label-blue">语言与代码质量</text>
+  <text x="196" y="244" text-anchor="end" font-size="11" class="muted">C 功底 / MISRA / 评审</text>
+
+  <!-- 4. 右侧：0～5 级刻度与证据标尺 -->
+  <rect x="630" y="72" width="446" height="436" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="646" y="82" width="268" height="24" rx="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="780" y="98" text-anchor="middle" font-size="12" class="label-green">0～5 级刻度标尺（无证据不算数）</text>
+
+  <!-- Level 0 -->
+  <g filter="url(#card-shadow)">
+    <rect x="646" y="114" width="414" height="54" rx="8" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.2"/>
+    <rect x="656" y="128" width="76" height="24" rx="12" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.1"/>
+    <text x="694" y="144" text-anchor="middle" font-size="11.5" class="body">0 听说过</text>
+    <text x="744" y="136" font-size="11.5" class="body">知道名词，未实际上手配置或编码</text>
+    <text x="744" y="155" font-size="11" class="muted">证据：无（不可写入简历主技能栏）</text>
+  </g>
+
+  <!-- Level 1 -->
+  <g filter="url(#card-shadow)">
+    <rect x="646" y="176" width="414" height="54" rx="8" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.2"/>
+    <rect x="656" y="190" width="76" height="24" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.1"/>
+    <text x="694" y="206" text-anchor="middle" font-size="11.5" class="label-blue">1 用过</text>
+    <text x="744" y="198" font-size="11.5" class="body">在别人搭好的框架里按模板填过</text>
+    <text x="744" y="217" font-size="11" class="muted">证据例：在既有工程里加过一个 CAN 信号</text>
+  </g>
+
+  <!-- Level 2 -->
+  <g filter="url(#card-shadow)">
+    <rect x="646" y="238" width="414" height="54" rx="8" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.2"/>
+    <rect x="656" y="252" width="76" height="24" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.1"/>
+    <text x="694" y="268" text-anchor="middle" font-size="11.5" class="label-blue">2 会做</text>
+    <text x="744" y="260" font-size="11.5" class="body">独立完成标准任务，走通正常路径</text>
+    <text x="744" y="279" font-size="11" class="muted">证据例：独立配通一条 Com → CanIf 链路</text>
+  </g>
+
+  <!-- Level 3 -->
+  <g filter="url(#card-shadow)">
+    <rect x="646" y="300" width="414" height="54" rx="8" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.2"/>
+    <rect x="656" y="314" width="76" height="24" rx="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.1"/>
+    <text x="694" y="330" text-anchor="middle" font-size="11.5" class="label-green">3 能扛</text>
+    <text x="744" y="322" font-size="11.5" class="body">非标异常问题能自己定位并闭环</text>
+    <text x="744" y="341" font-size="11" class="muted">证据例：独立闭环 Bus-Off / Trap 问题单</text>
+  </g>
+
+  <!-- Level 4 -->
+  <g filter="url(#card-shadow)">
+    <rect x="646" y="362" width="414" height="54" rx="8" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.2"/>
+    <rect x="656" y="376" width="76" height="24" rx="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.1"/>
+    <text x="694" y="392" text-anchor="middle" font-size="11.5" class="label-orange">4 能定方案</text>
+    <text x="744" y="384" font-size="11.5" class="body">在多方案间权衡选型并推动落地</text>
+    <text x="744" y="403" font-size="11" class="muted">证据例：选定双分区刷写架构并完成量产</text>
+  </g>
+
+  <!-- Level 5 -->
+  <g filter="url(#card-shadow)">
+    <rect x="646" y="424" width="414" height="54" rx="8" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.2"/>
+    <rect x="656" y="438" width="76" height="24" rx="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.1"/>
+    <text x="694" y="454" text-anchor="middle" font-size="11.5" class="label-purple">5 能立规</text>
+    <text x="744" y="446" font-size="11.5" class="body">沉淀方法论、出规范模板并带出新人</text>
+    <text x="744" y="465" font-size="11" class="muted">证据例：团队排障清单 / 规范被多项目复用</text>
+  </g>
+
+  <text x="853" y="497" text-anchor="middle" font-size="11" class="muted">评分纪律：自评降一档 · 3 分以上须能讲 15 分钟 STAR 故事</text>
+
+  <!-- 5. 底部工程总结栏 -->
+  <rect x="24" y="518" width="1052" height="48" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="550" y="538" text-anchor="middle" font-size="12" class="label-blue">年度复盘四问闭环：做成了什么（数字）· 搞砸了什么（根因）· 学到了什么（知识库回链）· 明年押什么（拉尖 1 维 + 放弃 1 项）</text>
+  <text x="550" y="556" text-anchor="middle" font-size="11" class="muted">避坑：六维全 3 分＝没有记忆点，职业中期至少打造 1 个 4 分尖刺维度作为核心标签</text>
+</svg>

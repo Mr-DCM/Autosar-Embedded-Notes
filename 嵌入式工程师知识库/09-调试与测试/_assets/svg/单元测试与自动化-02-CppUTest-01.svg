@@ -1,1 +1,120 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="935px" preserveAspectRatio="none" style="width:556px;height:935px;background:#FFFFFF;" version="1.1" viewBox="0 0 556 935" width="556px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="437" x="58" y="15"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="401" x="76" y="52.0459">CppUTest &#20869;&#23384;&#27844;&#28431;&#26816;&#27979;&#19982; CppUMock &#27979;&#35797;&#27969;&#31243;</text><ellipse cx="331" cy="90.7568" fill="#1F3A5F" rx="10" ry="10" style="stroke:#5A6B84;stroke-width:1.0;"/><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="276" x="193" y="120.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="117" x="211" y="152.5122">&#34987;&#27979;&#27169;&#22359;&#26377;&#21160;&#24577;&#20869;&#23384;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="240" x="211" y="169.6699">malloc/new&#12289;&#22238;&#35843;&#20381;&#36182;&#12289;&#22797;&#26434;&#35843;&#29992;&#22865;&#32422;&#65311;</text><polygon fill="#FFF2CC" points="271,211.0723,391,211.0723,403,227.6511,391,244.23,271,244.23,259,227.6511,271,211.0723" style="stroke:#BF9000;stroke-width:1.6;"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="104" x="279" y="232.8276">&#38656;&#35201;&#25235;&#20869;&#23384;&#27844;&#28431;&#65311;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="239" y="216.5105">&#26159;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="411" y="216.5105">&#21542;</text><rect fill="#EDF3FA" height="87.4731" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="245" x="64.5" y="254.23"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="90" x="82.5" y="285.9854">&#29992; CppUTest&#65306;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="209" x="82.5" y="303.1431">&#37325;&#36733; operator new / malloc &#23439;&#26367;&#25442;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="117" x="82.5" y="320.3008">&#27599;&#27425;&#29992;&#20363;&#21518;&#33258;&#21160;&#27604;&#23545;</text><rect fill="#EDF3FA" height="104.6309" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="352" x="11" y="428.7798"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="130" x="29" y="460.5352">&#29992;&#20363;&#22833;&#36133;&#24182;&#25171;&#21360;&#20998;&#37197;&#28857;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="133" x="29" y="477.6929">&#65288;&#25991;&#20214;:&#34892;&#21495;&#65292;&#40664;&#35748;&#21551;&#29992;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="250" x="29" y="494.8506">CPPUTEST_USE_MEM_LEAK_DETECTION</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="316" x="29" y="512.0083">&#24182; -include MemoryLeakDetectorMallocMacros.h&#65289;</text><polygon fill="#FFF2CC" points="113.5,361.7031,260.5,361.7031,272.5,378.282,260.5,394.8608,113.5,394.8608,101.5,378.282,113.5,361.7031" style="stroke:#BF9000;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="199" y="415.5581">&#26159;</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="131" x="121.5" y="383.4585">&#26816;&#27979;&#21040;&#27844;&#28431; / &#37326;&#37322;&#25918;&#65311;</text><polygon fill="#FFF2CC" points="187,553.4106,199,565.4106,187,577.4106,175,565.4106,187,553.4106" style="stroke:#BF9000;stroke-width:1.6;"/><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="140" x="405" y="254.23"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="63" x="423" y="285.9854">Unity &#36275;&#30691;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="104" x="423" y="303.1431">&#65288;&#26356;&#36731;&#12289;&#26356;&#32431; C&#65289;</text><polygon fill="#FFF2CC" points="331,587.4106,343,599.4106,331,611.4106,319,599.4106,331,587.4106" style="stroke:#BF9000;stroke-width:1.6;"/><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="310" x="176" y="631.4106"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="91" x="194" y="663.166">&#20381;&#36182;&#27880;&#20837;&#25913;&#36896;&#65306;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="274" x="194" y="680.3237">&#22238;&#35843;&#25351;&#38024; / &#25805;&#20316;&#34920;&#32467;&#26500;&#20307;&#20316;&#20026;&#21442;&#25968;&#20256;&#20837;&#32780;&#38750;&#20840;&#23616;</text><rect fill="#EDF3FA" height="87.4731" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="282" x="190" y="721.7261"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="113" x="208" y="753.4814">CppUMock &#25171;&#26729;&#65306;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="246" x="208" y="770.6392">mock().expectOneCall("CanIf_Transmit")</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="141" x="216" y="787.7969">.andReturnValue(E_OK)</text><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="180" x="241" y="829.1992"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="144" x="259" y="860.9546">&#36793;&#30028;&#20540; / &#31561;&#20215;&#31867;&#29992;&#20363;&#33853;&#22320;</text><ellipse cx="331" cy="913.3569" fill="none" rx="11" ry="11" style="stroke:#5A6B84;stroke-width:1.0;"/><ellipse cx="331" cy="913.3569" fill="#1F3A5F" rx="6" ry="6" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="331" x2="331" y1="100.7568" y2="120.7568"/><polygon fill="#5A6B84" points="327,110.7568,331,120.7568,335,110.7568,331,114.7568" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="187" x2="187" y1="394.8608" y2="428.7798"/><polygon fill="#5A6B84" points="183,418.7798,187,428.7798,191,418.7798,187,422.7798" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="272.5" x2="373" y1="378.282" y2="378.282"/><polygon fill="#5A6B84" points="369,476.8058,373,486.8058,377,476.8058,373,480.8058" style="stroke:#5A6B84;stroke-width:1.6;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="373" x2="373" y1="378.282" y2="565.4106"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="373" x2="199" y1="565.4106" y2="565.4106"/><polygon fill="#5A6B84" points="209,561.4106,199,565.4106,209,569.4106,205,565.4106" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="187" x2="187" y1="533.4106" y2="553.4106"/><polygon fill="#5A6B84" points="183,543.4106,187,553.4106,191,543.4106,187,547.4106" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="187" x2="187" y1="341.7031" y2="361.7031"/><polygon fill="#5A6B84" points="183,351.7031,187,361.7031,191,351.7031,187,355.7031" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="259" x2="187" y1="227.6511" y2="227.6511"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="187" x2="187" y1="227.6511" y2="254.23"/><polygon fill="#5A6B84" points="183,244.23,187,254.23,191,244.23,187,248.23" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="403" x2="475" y1="227.6511" y2="227.6511"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="475" x2="475" y1="227.6511" y2="254.23"/><polygon fill="#5A6B84" points="471,244.23,475,254.23,479,244.23,475,248.23" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="187" x2="187" y1="577.4106" y2="599.4106"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="187" x2="319" y1="599.4106" y2="599.4106"/><polygon fill="#5A6B84" points="309,595.4106,319,599.4106,309,603.4106,313,599.4106" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="475" x2="475" y1="324.5454" y2="599.4106"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="475" x2="343" y1="599.4106" y2="599.4106"/><polygon fill="#5A6B84" points="353,595.4106,343,599.4106,353,603.4106,349,599.4106" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="331" x2="331" y1="191.0723" y2="211.0723"/><polygon fill="#5A6B84" points="327,201.0723,331,211.0723,335,201.0723,331,205.0723" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="331" x2="331" y1="611.4106" y2="631.4106"/><polygon fill="#5A6B84" points="327,621.4106,331,631.4106,335,621.4106,331,625.4106" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="331" x2="331" y1="701.7261" y2="721.7261"/><polygon fill="#5A6B84" points="327,711.7261,331,721.7261,335,711.7261,331,715.7261" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="331" x2="331" y1="809.1992" y2="829.1992"/><polygon fill="#5A6B84" points="327,819.1992,331,829.1992,335,819.1992,331,823.1992" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="331" x2="331" y1="882.3569" y2="902.3569"/><polygon fill="#5A6B84" points="327,892.3569,331,902.3569,335,892.3569,331,896.3569" style="stroke:#5A6B84;stroke-width:1.0;"/><!--SRC=[PL9FKzf07BtdKsmzmK6umwc3EJXATIhqb1acnNNC63PC2DDwYrO458GMj4u55HKc_QF1yIyIw8TfThCvyHMwaAdjJ6TooFljlBVl_Tw-a51IpYv340W4dpzDKUHCC9rDoTFQAap1wRMt0OaXJfCq6O98EXsFmOm6y7OENnwIcorYLSYvJkvsxSUzoN5KIQu1XgcvJ-us76ENosYYgd4XUlQTZOdHmitFf574EmRHDpmT0QL4MLQIGGJV_MB3esFQ_M0Fc_JkO0mlogIvoIPEtS3jZyvJPsITX3bf1VZSXaux6sIdzgyVTke7p3q2Fd9e-Za0Gepvx7raVH6Gco_JmG0eQQYAcg82TZ480iy5m5SLSlIJbCy4HCmA-T5YT7kuYwjxDFzjxDkiOxCNPi9Z3rvyNEXwjpCPDx_dvdT8VVY_4y_BMEpYcjwsSU-U56kutCM5RJTNTZPx0XfP1NAGj_lt8TeguSh3o2gv_KDwTO6h9kCAABAu68_nIx54V8bFHFbeOfv_EPUOuMDy93Qxy4f0J1LC_sat2bEAkZuFnRKPgC4a2nkTf8oAILN915P7Ld6S1A9bQOM3SWO27wvs9bkB8qbR1_J-nZavztmTtT91drN2Vfmd4qGcP8yQyleYDmREjKczv-gdaqrxPP9ItlrKOBiXjR8zQD2MuVHhv7ZB7jGOj1-VS6MJx7TjwvIngLvocySuP-1hFSo5_hwgOesqlavKKmpx_07uFiqYBI0OOPbyKn4HpQuaOgg8CYb9c_8B2820Y9PVGosheZUYd8K-Fh4mvsUgTDXpzajOjvWfvx9ezn-SwxxN3QqESACRPWzNIVy6]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="540" viewBox="0 0 1100 540">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 10.5px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1100" height="540" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="550" y="34" text-anchor="middle" class="title" font-size="18">CppUTest 内存泄漏检测与 CppUMock 测试流程</text>
+  <text x="550" y="54" text-anchor="middle" class="subtitle" font-size="12">测试代码用 C++ 编、被测模块保 C 编译（extern "C"）：用泄漏记账与调用契约打桩补齐 Unity 的重型能力</text>
+
+  <!-- 3. 主视觉区外框 -->
+  <rect x="24" y="70" width="1052" height="390" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 节点 1：被测模块特征评估 -->
+  <rect x="40" y="168" width="176" height="132" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="40" y="168" width="176" height="30" rx="10" fill="#DCE7F5"/>
+  <text x="128" y="188" text-anchor="middle" class="label-blue" font-size="12.5">① 被测模块评估</text>
+  <text x="128" y="218" text-anchor="middle" class="body" font-size="11.5">含 malloc / new 内存？</text>
+  <text x="128" y="238" text-anchor="middle" class="body" font-size="11.5">含回调与多步调用契约？</text>
+  <text x="128" y="260" text-anchor="middle" class="body" font-size="11.5">可编译 C++ 测试工程？</text>
+  <text x="128" y="284" text-anchor="middle" class="muted" font-size="10.5">C 源码 + C++ TEST_GROUP</text>
+
+  <!-- 节点 2：选型判定 -->
+  <rect x="246" y="176" width="166" height="116" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="246" y="176" width="166" height="30" rx="10" fill="#FBE6A2"/>
+  <text x="329" y="196" text-anchor="middle" class="label-yellow" font-size="12.5">② 框架选型判定</text>
+  <text x="329" y="226" text-anchor="middle" class="body" font-size="11.5">需抓取内存泄漏</text>
+  <text x="329" y="246" text-anchor="middle" class="body" font-size="11.5">并严格核验调用序列？</text>
+  <text x="329" y="274" text-anchor="middle" class="muted" font-size="10.5">是 → CppUTest / 否 → Unity</text>
+
+  <!-- 上路径容器：CppUTest 双引擎流水线 -->
+  <rect x="444" y="82" width="616" height="278" rx="10" fill="#FFFFFF" stroke="#A994D1" stroke-width="1.2" stroke-dasharray="5,3"/>
+  <rect x="456" y="90" width="336" height="22" rx="11" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1"/>
+  <text x="624" y="105" text-anchor="middle" class="label-purple" font-size="11">CppUTest 能力双引擎（宿主机 / -fno-exceptions 裁剪）</text>
+
+  <!-- 节点 3：内存泄漏检测闭环 -->
+  <rect x="458" y="122" width="334" height="112" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="458" y="122" width="334" height="28" rx="10" fill="#E3DAF7"/>
+  <text x="625" y="141" text-anchor="middle" class="label-purple" font-size="12">③ 内存泄漏自动检测（默认开启）</text>
+  <text x="625" y="167" text-anchor="middle" class="body" font-size="10.5">重载 new / -include MemoryLeakDetectorMallocMacros.h</text>
+  <text x="625" y="186" text-anchor="middle" class="body" font-size="11">每条用例 teardown() 自动清算 malloc/free 记账表</text>
+  <rect x="472" y="198" width="306" height="26" rx="6" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.1"/>
+  <text x="625" y="215" text-anchor="middle" class="label-red" font-size="10.5">检测到泄漏 / 野释放 → 判失败并打印 文件:行号</text>
+
+  <!-- 节点 4：依赖注入与 CppUMock -->
+  <rect x="458" y="244" width="334" height="106" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="458" y="244" width="334" height="28" rx="10" fill="#DCE7F5"/>
+  <text x="625" y="263" text-anchor="middle" class="label-blue" font-size="12">④ 依赖注入改造 + CppUMock 契约打桩</text>
+  <text x="625" y="287" text-anchor="middle" class="body" font-size="11">操作表注入 CddFan_SetBusIf(&amp;ops) + 地址宏隔离寄存器</text>
+  <text x="625" y="306" text-anchor="middle" class="mono" font-size="10">mock().expectOneCall("CanIf_Transmit")</text>
+  <text x="625" y="322" text-anchor="middle" class="mono" font-size="10">.andReturnValue(E_OK);</text>
+  <text x="625" y="340" text-anchor="middle" class="muted" font-size="10.5">调用次数、参数与顺序均属契约，漏调/多调即报错</text>
+
+  <!-- 节点 5：TEST_GROUP 与边界用例落地 -->
+  <rect x="816" y="148" width="232" height="174" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="816" y="148" width="232" height="30" rx="10" fill="#D5EAC9"/>
+  <text x="932" y="168" text-anchor="middle" class="label-green" font-size="12.5">⑤ TEST_GROUP 与边界落地</text>
+  <text x="932" y="198" text-anchor="middle" class="body" font-size="11">setup() / teardown() 幂等隔离</text>
+  <text x="932" y="218" text-anchor="middle" class="body" font-size="11">LONGS_EQUAL / STRCMP_EQUAL</text>
+  <text x="932" y="238" text-anchor="middle" class="body" font-size="11">等价类：DLC=0/1/8/9 · NULL</text>
+  <text x="932" y="258" text-anchor="middle" class="body" font-size="11">时间轴：tick 注入测超时重试</text>
+  <rect x="828" y="274" width="208" height="34" rx="6" fill="#FFFFFF" stroke="#8EBE82" stroke-width="1"/>
+  <text x="932" y="295" text-anchor="middle" class="label-green" font-size="10.5">哨兵用例：故意泄漏验证检测器</text>
+
+  <!-- 下路径：否 -> Unity 足矣 -->
+  <rect x="444" y="372" width="616" height="72" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4" filter="url(#card-shadow)"/>
+  <rect x="444" y="372" width="616" height="24" rx="10" fill="#FAE0C8"/>
+  <text x="752" y="388" text-anchor="middle" class="label-orange" font-size="12">③' 无需泄漏检测与复杂 Mock → 选用 Unity（更轻、纯 C）</text>
+  <text x="752" y="414" text-anchor="middle" class="body" font-size="11.5">纯 C 逻辑层、无动态内存且目标机资源受限时直接用 Unity；避免引入 C++ 运行库（libstdc++）负担</text>
+  <text x="752" y="432" text-anchor="middle" class="muted" font-size="10.5">两者互补：宿主机复杂模块用 CppUTest，纯 C 轻量级模块与目标板用例用 Unity</text>
+
+  <!-- 正交连接线 -->
+  <line x1="216" y1="234" x2="242" y2="234" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <!-- 2 -> 3 & 4 (是) -->
+  <path d="M 412 214 L 428 214 L 428 178 L 454 178" fill="none" stroke="#7B5FB5" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+  <path d="M 412 248 L 428 248 L 428 297 L 454 297" fill="none" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <rect x="415" y="148" width="24" height="18" rx="6" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1"/>
+  <text x="427" y="161" text-anchor="middle" class="label-purple" font-size="10.5">是</text>
+  <!-- 2 -> 3' (否) -->
+  <path d="M 329 292 L 329 408 L 440 408" fill="none" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <rect x="317" y="342" width="24" height="18" rx="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1"/>
+  <text x="329" y="355" text-anchor="middle" class="label-orange" font-size="10.5">否</text>
+  <!-- 3 & 4 -> 5 -->
+  <path d="M 792 178 L 802 178 L 802 210 L 812 210" fill="none" stroke="#7B5FB5" stroke-width="1.6" marker-end="url(#arr-green)"/>
+  <path d="M 792 297 L 802 297 L 802 260 L 812 260" fill="none" stroke="#7A96BC" stroke-width="1.6" marker-end="url(#arr-green)"/>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="472" width="1052" height="50" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="550" y="492" text-anchor="middle" class="label-blue" font-size="12">可测性设计三件套：依赖进参数（操作表注入）、硬件进抽象（(uintptr_t) 基址宏防 64 位截断）、全局状态进门面</text>
+  <text x="550" y="511" text-anchor="middle" class="muted" font-size="11">坑点提示：被测 .c 文件须保持 C 编译并用 extern "C" 暴露头文件，切勿直接用 C++ 编译器编译生产 C 代码；镜像测试无法替代板上硬件时序验证</text>
+</svg>

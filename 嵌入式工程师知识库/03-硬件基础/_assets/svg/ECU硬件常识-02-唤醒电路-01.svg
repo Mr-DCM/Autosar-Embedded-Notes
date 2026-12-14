@@ -69,11 +69,11 @@
   <text x="475" y="284" text-anchor="middle" class="label-green" style="font-size:10.5px;">识别为唤醒请求 → 从机苏醒</text>
   <text x="475" y="298" text-anchor="middle" class="small-muted" style="font-size:9.5px;">区别于普通报文起始位（显性脉宽更长）</text>
 
-  <!-- Waiting Window Arrow -->
-  <line x1="546" y1="196" x2="754" y2="196" stroke="#BF9000" stroke-width="1.8" marker-start="url(#arr-slate)" marker-end="url(#arr-slate)"/>
+  <!-- Waiting Window Arrow (placed cleanly below card to avoid slicing through card) -->
   <rect x="576" y="176" width="148" height="38" rx="6" ry="6" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
   <text x="650" y="192" text-anchor="middle" class="label-yellow" style="font-size:10.5px;">从机起振 / 初始化窗口</text>
   <text x="650" y="207" text-anchor="middle" class="small-muted" style="font-size:9.5px;">等待主机首帧（超时按规范）</text>
+  <line x1="546" y1="226" x2="754" y2="226" stroke="#BF9000" stroke-width="1.8" marker-start="url(#arr-slate)" marker-end="url(#arr-slate)"/>
 
   <!-- Master First Frame Annotation -->
   <text x="857" y="136" text-anchor="middle" class="label-blue" style="font-size:11px;">主机发送首帧报头</text>

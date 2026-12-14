@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="580" viewBox="0 0 1100 580">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 10.5px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1100" height="580" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="550" y="34" text-anchor="middle" font-size="18" class="title">AUTOSAR 版本演进全景：从 R4.x 奠基到 YY-MM 双平台协同</text>
+  <text x="550" y="54" text-anchor="middle" font-size="12" class="subtitle">三条主线：R4.0 定分层骨架 → R4.2.2 定主流基线（SOME/IP + SecOC）→ R19-11 切换 YY-MM 年月制并拆分 CP / AP</text>
+
+  <!-- 3. 主视觉容器 -->
+  <rect x="24" y="68" width="1052" height="432" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 时代分带标签 -->
+  <rect x="38" y="80" width="582" height="26" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="329" y="97" text-anchor="middle" font-size="12" class="label-blue">旧命名时代（主.次版本制 R主.次 · 2005～2018）</text>
+
+  <rect x="646" y="80" width="416" height="26" rx="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.2"/>
+  <text x="854" y="97" text-anchor="middle" font-size="12" class="label-purple">新命名时代（R年-月 · 一年一版 11 月 · CP + AP 并行）</text>
+
+  <!-- R19-11 换制分水岭虚线 -->
+  <line x1="633" y1="80" x2="633" y2="262" stroke="#7B5FB5" stroke-width="1.5" stroke-dasharray="5,4"/>
+
+  <!-- 4. Classic Platform 主干时间轴 (y=118..248) -->
+  <!-- Card 1: R3.x -->
+  <rect x="38" y="118" width="108" height="130" rx="10" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.4" filter="url(#card-shadow)"/>
+  <path d="M 38 128 A 10 10 0 0 1 48 118 L 136 118 A 10 10 0 0 1 146 128 L 146 146 L 38 146 Z" fill="#E6ECF5"/>
+  <text x="92" y="137" text-anchor="middle" font-size="12" font-weight="700" fill="#3D4E66">R3.x</text>
+  <text x="92" y="164" text-anchor="middle" font-size="10.5" class="muted">2005–2008</text>
+  <text x="92" y="186" text-anchor="middle" font-size="11" class="body">前四代体系</text>
+  <text x="92" y="205" text-anchor="middle" font-size="11" class="body">旧分层 + OSEK</text>
+  <text x="92" y="232" text-anchor="middle" font-size="10.5" class="muted">已退役老平台</text>
+
+  <line x1="146" y1="183" x2="157" y2="183" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+
+  <!-- Card 2: R4.0 -->
+  <rect x="160" y="118" width="130" height="130" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <path d="M 160 128 A 10 10 0 0 1 170 118 L 280 118 A 10 10 0 0 1 290 128 L 290 146 L 160 146 Z" fill="#D9E6F5"/>
+  <text x="225" y="137" text-anchor="middle" font-size="12" class="label-blue">R4.0（奠基版）</text>
+  <text x="225" y="164" text-anchor="middle" font-size="10.5" class="muted">2009 · 现代起点</text>
+  <text x="225" y="186" text-anchor="middle" font-size="11" class="body">五层 / RTE / BSW</text>
+  <text x="225" y="205" text-anchor="middle" font-size="11" class="body">多核与 EcuM 重构</text>
+  <text x="225" y="232" text-anchor="middle" font-size="10.5" fill="#2F4B6E">FlexRay 增强</text>
+
+  <line x1="290" y1="183" x2="301" y2="183" stroke="#7A96BC" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+
+  <!-- Card 3: R4.1 ~ R4.2.2 -->
+  <rect x="304" y="118" width="150" height="130" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6" filter="url(#card-shadow)"/>
+  <path d="M 304 128 A 10 10 0 0 1 314 118 L 444 118 A 10 10 0 0 1 454 128 L 454 146 L 304 146 Z" fill="#D5EBCF"/>
+  <text x="379" y="137" text-anchor="middle" font-size="12" class="label-green">R4.1 → R4.2.2</text>
+  <text x="379" y="164" text-anchor="middle" font-size="10.5" fill="#3F6F35">2013–2015 · 主流基线</text>
+  <text x="379" y="186" text-anchor="middle" font-size="11" class="body">以太网 / SOME/IP 成熟</text>
+  <text x="379" y="205" text-anchor="middle" font-size="11" class="body">SecOC 与内存栈完善</text>
+  <text x="379" y="232" text-anchor="middle" font-size="10.5" font-weight="700" fill="#3F6F35">R4.2.2：OEM 锁版首选</text>
+
+  <line x1="454" y1="183" x2="465" y2="183" stroke="#5B9A4D" stroke-width="1.6" marker-end="url(#arr-green)"/>
+
+  <!-- Card 4: R4.3 ~ R4.4.0 -->
+  <rect x="468" y="118" width="152" height="130" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <path d="M 468 128 A 10 10 0 0 1 478 118 L 610 118 A 10 10 0 0 1 620 128 L 620 146 L 468 146 Z" fill="#D9E6F5"/>
+  <text x="544" y="137" text-anchor="middle" font-size="12" class="label-blue">R4.3 → R4.4.0</text>
+  <text x="544" y="164" text-anchor="middle" font-size="10.5" class="muted">2016–2018 · 旧制终点</text>
+  <text x="544" y="186" text-anchor="middle" font-size="11" class="body">CAN FD 全面支持</text>
+  <text x="544" y="205" text-anchor="middle" font-size="11" class="body">GPTP / StbM 时间同步</text>
+  <text x="544" y="232" text-anchor="middle" font-size="10.5" fill="#2F4B6E">DCM/DEM 扩容 · 以太网</text>
+
+  <line x1="620" y1="183" x2="643" y2="183" stroke="#7B5FB5" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+
+  <!-- Card 5: R19-11 -->
+  <rect x="646" y="118" width="126" height="130" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6" filter="url(#card-shadow)"/>
+  <path d="M 646 128 A 10 10 0 0 1 656 118 L 762 118 A 10 10 0 0 1 772 128 L 772 146 L 646 146 Z" fill="#E3D8F7"/>
+  <text x="709" y="137" text-anchor="middle" font-size="12" class="label-purple">R19-11（起点）</text>
+  <text x="709" y="164" text-anchor="middle" font-size="10.5" fill="#5B3E96">2019-11 · 换 YY-MM</text>
+  <text x="709" y="186" text-anchor="middle" font-size="11" class="body">CP / AP / 方法论分包</text>
+  <text x="709" y="205" text-anchor="middle" font-size="11" class="body">部分 def 路径重组</text>
+  <text x="709" y="232" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5B3E96">并非 R4.5 延续</text>
+
+  <line x1="772" y1="183" x2="783" y2="183" stroke="#7B5FB5" stroke-width="1.6" marker-end="url(#arr-purple)"/>
+
+  <!-- Card 6: R20-11 ~ R22-11 -->
+  <rect x="786" y="118" width="134" height="130" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <path d="M 786 128 A 10 10 0 0 1 796 118 L 910 118 A 10 10 0 0 1 920 128 L 920 146 L 786 146 Z" fill="#F9DEC7"/>
+  <text x="853" y="137" text-anchor="middle" font-size="12" class="label-orange">R20-11 ~ R22-11</text>
+  <text x="853" y="164" text-anchor="middle" font-size="10.5" fill="#B3541E">2020–2022 · 深化期</text>
+  <text x="853" y="186" text-anchor="middle" font-size="11" class="body">SDV 入场 / RTE E2E</text>
+  <text x="853" y="205" text-anchor="middle" font-size="11" class="body">功能 + 信息安全联动</text>
+  <text x="853" y="232" text-anchor="middle" font-size="10.5" fill="#B3541E">SOVD 服务化诊断起步</text>
+
+  <line x1="920" y1="183" x2="931" y2="183" stroke="#E07B39" stroke-width="1.6" marker-end="url(#arr-orange)"/>
+
+  <!-- Card 7: R23-11 ~ R24-11 -->
+  <rect x="934" y="118" width="128" height="130" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <path d="M 934 128 A 10 10 0 0 1 944 118 L 1052 118 A 10 10 0 0 1 1062 128 L 1062 146 L 934 146 Z" fill="#D5EBCF"/>
+  <text x="998" y="137" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3F6F35">R23-11 ~ R24-11</text>
+  <text x="998" y="164" text-anchor="middle" font-size="10.5" fill="#3F6F35">2023–2024 · 最新版</text>
+  <text x="998" y="186" text-anchor="middle" font-size="11" class="body">工具链互操作改进</text>
+  <text x="998" y="205" text-anchor="middle" font-size="11" class="body">AP 功能簇持续扩充</text>
+  <text x="998" y="232" text-anchor="middle" font-size="10.5" fill="#3F6F35">SDV / 平台化演进</text>
+
+  <!-- 5. 下半区左侧：工程版本速认三证据与 xmlns 陷阱 -->
+  <rect x="38" y="280" width="416" height="204" rx="12" fill="#FFFFFF" stroke="#BF9000" stroke-width="1.4" filter="url(#card-shadow)"/>
+  <path d="M 38 292 A 12 12 0 0 1 50 280 L 442 280 A 12 12 0 0 1 454 292 L 454 310 L 38 310 Z" fill="#FFF2CC"/>
+  <text x="246" y="300" text-anchor="middle" font-size="12" class="label-yellow">工程速认：如何判断项目真实 AUTOSAR 版本？</text>
+
+  <text x="54" y="332" font-size="11" class="body">1. SWS / 交付文档头：直接标明规范版本与修订（最权威口径）</text>
+  <text x="54" y="354" font-size="11" class="body">2. xsi:schemaLocation：核对 XSD 编号（4-2-2.xsd vs 00048.xsd）</text>
+  <text x="54" y="376" font-size="11" class="body">3. 模块 DEFINITION-REF 与工具插件：如 CanIf 4.2.2 / MCAL 兼容表</text>
+
+  <rect x="54" y="394" width="384" height="78" rx="8" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.2"/>
+  <text x="68" y="413" font-size="11.5" font-weight="700" fill="#A12F2B">避坑红线：切勿只看 ARXML 的 xmlns 命名空间！</text>
+  <text x="68" y="433" font-size="10" fill="#3D4E66">xmlns="http://autosar.org/schema/r4.0" 贯穿 R4.0～R19-11+ 不变</text>
+  <text x="68" y="452" font-size="10" fill="#3D4E66">跨版本迁配置不可硬导，须先查兼容矩阵并做全量 diff 核对</text>
+
+  <!-- 6. 下半区右侧：Adaptive Platform (AP) 并行演化轨 (aligned with 2017 -> 2024) -->
+  <rect x="468" y="280" width="594" height="204" rx="12" fill="#F4F0FC" stroke="#7B5FB5" stroke-width="1.4"/>
+  <text x="802" y="303" text-anchor="middle" font-size="12" class="label-purple">Adaptive Platform (AP) 并行演进轨（2017 年独立起步，与 CP 同期双发）</text>
+
+  <!-- 分叉箭头：从 R4.3 (2016-2018, x=512) 向下接入 AP 首版 -->
+  <line x1="512" y1="248" x2="512" y2="320" stroke="#7B5FB5" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arr-purple)"/>
+  <text x="522" y="271" font-size="10.5" font-weight="700" fill="#5B3E96">2017 年 AP 并行分叉</text>
+
+  <!-- AP Card 1 -->
+  <rect x="484" y="324" width="160" height="142" rx="10" fill="#FFFFFF" stroke="#A994D1" stroke-width="1.4" filter="url(#card-shadow)"/>
+  <path d="M 484 334 A 10 10 0 0 1 494 324 L 634 324 A 10 10 0 0 1 644 334 L 644 352 L 484 352 Z" fill="#F0EBFA"/>
+  <text x="564" y="343" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5B3E96">R17-03 / R17-10</text>
+  <text x="564" y="371" text-anchor="middle" font-size="10.5" fill="#5B3E96">2017 · AP 首代起步</text>
+  <text x="564" y="393" text-anchor="middle" font-size="11" class="body">率先启用 YY-MM 命名</text>
+  <text x="564" y="413" text-anchor="middle" font-size="11" class="body">面向对象 / POSIX 架构</text>
+  <text x="564" y="433" text-anchor="middle" font-size="10.5" class="muted">与 CP 互补非替代</text>
+
+  <line x1="644" y1="395" x2="656" y2="395" stroke="#7B5FB5" stroke-width="1.6" marker-end="url(#arr-purple)"/>
+
+  <!-- AP Card 2 -->
+  <rect x="659" y="324" width="184" height="142" rx="10" fill="#FFFFFF" stroke="#A994D1" stroke-width="1.4" filter="url(#card-shadow)"/>
+  <path d="M 659 334 A 10 10 0 0 1 669 324 L 833 324 A 10 10 0 0 1 843 334 L 843 352 L 659 352 Z" fill="#F0EBFA"/>
+  <text x="751" y="343" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5B3E96">R19-11 ~ R21-11</text>
+  <text x="751" y="371" text-anchor="middle" font-size="10.5" fill="#5B3E96">统一发布节拍</text>
+  <text x="751" y="393" text-anchor="middle" font-size="11" class="body">每年 11 月 CP+AP 同发</text>
+  <text x="751" y="413" text-anchor="middle" font-size="11" class="body">Methodology 统一编排</text>
+  <text x="751" y="433" text-anchor="middle" font-size="10.5" class="muted">CP/AP 以太网与 SOA 协同</text>
+
+  <line x1="843" y1="395" x2="855" y2="395" stroke="#7B5FB5" stroke-width="1.6" marker-end="url(#arr-purple)"/>
+
+  <!-- AP Card 3 -->
+  <rect x="858" y="324" width="188" height="142" rx="10" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.4" filter="url(#card-shadow)"/>
+  <path d="M 858 334 A 10 10 0 0 1 868 324 L 1036 324 A 10 10 0 0 1 1046 334 L 1046 352 L 858 352 Z" fill="#EAF4E4"/>
+  <text x="952" y="343" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3F6F35">R22-11 ~ R24-11</text>
+  <text x="952" y="371" text-anchor="middle" font-size="10.5" fill="#3F6F35">成熟与 SDV 平台化</text>
+  <text x="952" y="393" text-anchor="middle" font-size="11" class="body">SOVD 面向服务诊断</text>
+  <text x="952" y="413" text-anchor="middle" font-size="11" class="body">AP 功能簇与互操作扩充</text>
+  <text x="952" y="433" text-anchor="middle" font-size="10.5" class="muted">面向中央计算 / 区域协同</text>
+
+  <!-- 7. 底部工程总结栏 -->
+  <rect x="24" y="512" width="1052" height="50" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="550" y="533" text-anchor="middle" font-size="12" class="label-blue">工程口诀：① R4.2.2 是 R4.2 的勘误修订版（非独立大版本）  ② R19-11 ≠ R4.5，是主次制切换至 YY-MM 年月制</text>
+  <text x="550" y="551" text-anchor="middle" font-size="10.5" class="muted">选型直觉：量产求稳多锁 R4.2.2；新平台看中以太网/时间同步/SOVD 生态多选 R19-11+（须与 MCAL / OS / 工具链兼容矩阵对齐）</text>
+</svg>

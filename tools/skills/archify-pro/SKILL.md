@@ -1,6 +1,6 @@
 ---
 name: archify-pro
-description: "交互式 HTML 网页架构图 / 单页 Explainer / 代码架构体检工作坊（基于 Archify v3.3.5，与 svg-diagram-pro 静态工程 SVG 形成互补双刀流）。仅在用户显式要求以下场景之一时激活：（1）生成独立可交互的 HTML 网页图（含暗/亮主题切换、缩放拖拽、节点搜索、路径追踪、Story 演示视频）；（2）做成一页 / 用页面讲（Explainer 单页交互讲解）；（3）本地仓库 Code Analysis 代码架构体检（模块耦合、循环依赖、复杂度热点）；（4）显式点名使用 archify-pro 或 archify。常规 Markdown 静态配图与嵌入式硬件/波形/寄存器/状态机静态 SVG 一律交由 svg-diagram-pro 处理，切勿抢触发。默认静默按需，不主动推销 Explainer 页面。"
+description: "交互式 HTML 网页架构图 / 单页 Explainer / PR 变更可视化 / 全仓库代码架构体检工作坊（基于 Archify v3.3.5，与 svg-diagram-pro 静态工程 SVG/PNG 严格互斥分工）。仅在用户显式要求以下场景之一时激活：（1）生成独立可交互的 HTML 网页图（含暗/亮主题切换、缩放拖拽、节点搜索、路径追踪、Story 演示视频）；（2）做成一页 / 用页面讲（Explainer 单页交互讲解）；（3）PR / 分支 git diff 架构变更可视化；（4）全仓库 Code Analysis 代码架构体检（模块耦合、循环依赖、复杂度热点）；（5）显式点名使用 archify-pro 或 archify。凡常规 Markdown / PPT / 文档静态配图、嵌入式硬件/波形/寄存器/状态机/3D 物理概念静态 SVG 或 PNG，一律交由 svg-diagram-pro 处理，切勿抢触发或同时激活。默认静默按需，不主动推销 Explainer 页面。"
 license: Apache-2.0
 metadata:
   version: "3.3.5"

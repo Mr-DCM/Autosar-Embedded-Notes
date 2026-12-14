@@ -1,1 +1,148 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="596px" preserveAspectRatio="none" style="width:1099px;height:596px;background:#FFFFFF;" version="1.1" viewBox="0 0 1099 596" width="1099px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="376" x="354.5" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="340" x="372.5" y="42.0459">Cortex-M3/M4 &#20301;&#24102;&#21306;&#19982;&#21035;&#21517;&#21306;&#26144;&#23556;&#20851;&#31995;</text><!--cluster ????1 MB?0x20000000 ??--><g id="cluster_&#20301;&#24102;&#21306;&#65288;1 MB&#65292;0x20000000 &#36215;&#65289;"><path d="M13,247.7568 L309,247.7568 A10.5,10.5 0 0 1 316,254.7568 L323,293.5137 L319,293.5137 A7,7 0 0 1 326,300.5137 L326,529.7568 A7,7 0 0 1 319,536.7568 L13,536.7568 A7,7 0 0 1 6,529.7568 L6,254.7568 A7,7 0 0 1 13,247.7568 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.4;"/><line style="stroke:#AAB8CC;stroke-width:1.4;" x1="6" x2="323" y1="293.5137" y2="293.5137"/><text fill="#4A5A72" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="288" x="18" y="276.8027">&#20301;&#24102;&#21306;&#65288;1 MB&#65292;0x20000000 &#36215;&#65289;</text></g><!--cluster ??? SRAM?32 MB?0x22000000 ??--><g id="cluster_&#21035;&#21517;&#21306; SRAM&#65288;32 MB&#65292;0x22000000 &#36215;&#65289;"><path d="M405,76.7568 L774,76.7568 A10.5,10.5 0 0 1 781,83.7568 L788,122.5137 L784,122.5137 A7,7 0 0 1 791,129.5137 L791,581.7568 A7,7 0 0 1 784,588.7568 L405,588.7568 A7,7 0 0 1 398,581.7568 L398,83.7568 A7,7 0 0 1 405,76.7568 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.4;"/><line style="stroke:#AAB8CC;stroke-width:1.4;" x1="398" x2="788" y1="122.5137" y2="122.5137"/><text fill="#4A5A72" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="361" x="410" y="105.8027">&#21035;&#21517;&#21306; SRAM&#65288;32 MB&#65292;0x22000000 &#36215;&#65289;</text></g><!--entity B0--><g id="elem_B0"><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="141" x="95" y="305.5968"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="79" x="113" y="337.3522">0x20000000</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="105" x="113" y="354.5099">&#23383;&#33410; 0&#65306;bit7..bit0</text></g><!--entity B1--><g id="elem_B1"><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="141" x="95" y="450.5968"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="79" x="113" y="482.3522">0x20000001</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="105" x="113" y="499.5099">&#23383;&#33410; 1&#65306;bit7..bit0</text></g><!--entity A00--><g id="elem_A00"><rect fill="#EAF4E4" height="53.1577" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="268" x="460" y="135.1768"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="232" x="478" y="166.9322">0x22000000&#65288;&#23383;&#33410;0.bit0 -&gt; 32&#20301;&#23383;&#65289;</text></g><!--entity A01--><g id="elem_A01"><rect fill="#EAF4E4" height="53.1577" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="268" x="460" y="263.1768"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="232" x="478" y="294.9322">0x22000004&#65288;&#23383;&#33410;0.bit1 -&gt; 32&#20301;&#23383;&#65289;</text></g><!--entity A07--><g id="elem_A07"><rect fill="#EAF4E4" height="53.1577" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="269" x="459.5" y="391.1768"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="233" x="477.5" y="422.9322">0x2200001C&#65288;&#23383;&#33410;0.bit7 -&gt; 32&#20301;&#23383;&#65289;</text></g><!--entity A10--><g id="elem_A10"><rect fill="#EAF4E4" height="53.1577" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="268" x="460" y="519.1768"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="232" x="478" y="550.9322">0x22000020&#65288;&#23383;&#33410;1.bit0 -&gt; 32&#20301;&#23383;&#65289;</text></g><g id="elem_GMN14"><path d="M836,266.5968 L836,285.7568 L728.38,289.7568 L836,293.7568 L836,312.9123 A7,7 0 0 0 843,319.9123 L1085,319.9123 A7,7 0 0 0 1092,312.9123 L1092,269.5968 L1082,259.5968 L843,259.5968 A7,7 0 0 0 836,266.5968 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><path d="M1082,259.5968 L1082,266.0968 A3.5,3.5 0 0 0 1085.5,269.5968 L1092,269.5968 L1082,259.5968 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="195" x="850" y="286.3522">&#20889;&#21035;&#21517;&#21306;&#23383;&#65288;&#38750;0=&#32622;1&#65292;0=&#28165;0&#65289;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="219" x="850" y="303.5099">&#24635;&#32447;&#30697;&#38453;&#23637;&#24320;&#20026;&#23545;&#24212; bit &#30340;&#21407;&#23376;&#35835;&#25913;&#20889;</text></g><!--link B0 to A00--><g id="link_B0_A00"><path d="M235.69,305.1568 C301.33,271.3868 390,225.7568 390,225.7568 C390,225.7568 446.0778,208.0813 501.4778,190.6113 " fill="none" id="B0-to-A00" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="507.2,188.8068,497.4137,187.6987,502.4315,190.3106,499.8196,195.3284,507.2,188.8068" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="22" x="351" y="219.0241">bit0</text></g><!--link B0 to A01--><g id="link_B0_A01"><path d="M236.45,332.3968 C296.83,325.1768 379.7824,315.2492 453.7124,306.4092 " fill="none" id="B0-to-A01" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="459.67,305.6968,450.2588,302.7937,454.7054,306.2905,451.2086,310.7371,459.67,305.6968" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="22" x="351" y="303.9541">bit1</text></g><!--link B0 to A07--><g id="link_B0_A07"><path d="M236.45,353.3868 C296.71,364.2668 379.4854,379.2109 453.3254,392.5409 " fill="none" id="B0-to-A07" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="459.23,393.6068,451.0838,388.0716,454.3095,392.7186,449.6625,395.9443,459.23,393.6068" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="22" x="351" y="362.1941">bit7</text></g><!--link B1 to A10--><g id="link_B1_A10"><path d="M236.37,507.2568 C285.31,522.3168 342,539.7568 342,539.7568 C342,539.7568 393.7117,540.993 453.7817,542.433 " fill="none" id="B1-to-A10" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="459.78,542.5768,450.8784,538.3623,454.7814,542.457,450.6867,546.36,459.78,542.5768" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="22" x="351" y="528.4541">bit0</text></g><!--SRC=[XP9VIy9G6CRlpwTuytvpPmQ3IC6yzgPklV7FIOTp2pr24464XOQ55qKbb5q54MOXaiv9NyRZx6fVeJCdMu7X6EFiuVqzx_FktOQgPxLgZe0eXlsR6ePM2HzKIvf02wH4X696LFaReYhL22ICCYM7GZ8IJcx2T7B9Xi-iQKw7Lwp-obgN_3oxUsBlDNRMj_jZX3IoJu4QK5Rp1GevjKooL3LqX0xIsM8wJo3acpXM7KDonx6Qqg4iUHVC1v-ErGZ14G9msRIUvob2GKLAPztR-SKfI8xLpgXK4KN-b4AGhi2E1DlR6QrAOh5_SEpZU0ME0_mu2EnF2dkxyIHF7P7zsFBQsCiAZdcDfKK_468GaTrFqRrTWBnzN7BZvyk4w2loUpwRVttmQX-ypWSd_leegtsKTJvoC1V-VoxyUwvZXFYQ15xdphi5BXKes5Dme2YUeY2-dOM2VGhf1YNBFytONzBi_DvVs294_VlXKOhQapVihYmw6vxnq8sKFZiPs-QNtNdvlXkmZnjcdKo79kkDc7djseFThh6h3kksvhtnx7h4VNy0]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="540" viewBox="0 0 1080 540">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 11px; fill: #2F4B6E; }
+      .mono-green { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 11px; fill: #3F6F35; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1080" height="540" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="540" y="32" text-anchor="middle" font-size="18" class="title">Cortex-M3/M4 位带区与别名区映射关系</text>
+  <text x="540" y="52" text-anchor="middle" font-size="12" class="subtitle">位带区每 1 bit 膨胀映射为别名区 1 个 32 位字（4 字节） · 写别名由总线矩阵展开为原子读改写</text>
+
+  <!-- 3. 主视觉区 -->
+  <rect x="24" y="68" width="1032" height="394" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 左区：位带区 1 MB -->
+  <rect x="42" y="84" width="290" height="362" rx="12" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.4"/>
+  <rect x="42" y="84" width="290" height="32" rx="12" fill="#EDF3FA" stroke="none"/>
+  <text x="187" y="105" text-anchor="middle" font-size="12.5" class="label-blue">位带区（SRAM 1 MB · 0x20000000 起）</text>
+
+  <!-- 字节 0 卡 -->
+  <g filter="url(#card-shadow)">
+    <rect x="58" y="130" width="258" height="196" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+    <rect x="58" y="130" width="258" height="28" rx="10" fill="#DCE8F6" stroke="none"/>
+    <text x="72" y="149" font-size="11.5" class="label-blue">0x20000000 · 字节 0（offset = 0）</text>
+
+    <rect x="72" y="168" width="230" height="32" rx="6" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.2"/>
+    <text x="84" y="188" font-size="11" class="mono">bit0（LSB） · 标志位 0</text>
+
+    <rect x="72" y="214" width="230" height="32" rx="6" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.2"/>
+    <text x="84" y="234" font-size="11" class="mono">bit1        · 标志位 1</text>
+
+    <text x="187" y="268" text-anchor="middle" font-size="11" class="muted">... bit2 .. bit6 依次占用 4 B 别名字 ...</text>
+
+    <rect x="72" y="280" width="230" height="32" rx="6" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.2"/>
+    <text x="84" y="300" font-size="11" class="mono">bit7（MSB） · 字节 0 最高位</text>
+  </g>
+
+  <!-- 字节 1 卡 -->
+  <g filter="url(#card-shadow)">
+    <rect x="58" y="340" width="258" height="90" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+    <rect x="58" y="340" width="258" height="28" rx="10" fill="#DCE8F6" stroke="none"/>
+    <text x="72" y="359" font-size="11.5" class="label-blue">0x20000001 · 字节 1（offset = 1）</text>
+
+    <rect x="72" y="378" width="230" height="36" rx="6" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.2"/>
+    <text x="84" y="400" font-size="11" class="mono">bit0（LSB） · 跳过前 32 字节</text>
+  </g>
+
+  <!-- 中区：别名区 SRAM 32 MB -->
+  <rect x="424" y="84" width="332" height="362" rx="12" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.4"/>
+  <rect x="424" y="84" width="332" height="32" rx="12" fill="#EAF4E4" stroke="none"/>
+  <text x="590" y="105" text-anchor="middle" font-size="12.5" class="label-green">别名区 SRAM（32 MB · 0x22000000 起）</text>
+
+  <g filter="url(#card-shadow)">
+    <rect x="442" y="162" width="296" height="44" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+    <text x="456" y="181" font-size="11" class="mono-green">0x22000000  (+0x00)</text>
+    <text x="456" y="198" font-size="11" class="body">字节 0 · bit0 对应 32 位字（写非0=1 / 写0=0）</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="442" y="216" width="296" height="44" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+    <text x="456" y="235" font-size="11" class="mono-green">0x22000004  (+0x04)</text>
+    <text x="456" y="252" font-size="11" class="body">字节 0 · bit1 对应 32 位字（每 bit 占 4 字节）</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="442" y="274" width="296" height="44" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+    <text x="456" y="293" font-size="11" class="mono-green">0x2200001C  (+0x1C = 7×4)</text>
+    <text x="456" y="310" font-size="11" class="body">字节 0 · bit7 对应 32 位字（字节 0 末位）</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="442" y="374" width="296" height="44" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+    <text x="456" y="393" font-size="11" class="mono-green">0x22000020  (+0x20 = 1×32)</text>
+    <text x="456" y="410" font-size="11" class="body">字节 1 · bit0 对应 32 位字（每字节占 32 B）</text>
+  </g>
+
+  <!-- 外设位带提示条（中区顶部） -->
+  <rect x="442" y="124" width="296" height="28" rx="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
+  <text x="590" y="142" text-anchor="middle" font-size="11" class="body">外设同理：0x40000000 (1MB) → 0x42000000 (32MB)</text>
+
+  <!-- 右区：硬件原子机制与平台边界 -->
+  <g filter="url(#card-shadow)">
+    <rect x="776" y="84" width="262" height="176" rx="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+    <rect x="776" y="84" width="262" height="30" rx="12" fill="#FAE2CA" stroke="none"/>
+    <text x="907" y="104" text-anchor="middle" font-size="12.5" class="label-orange">BusMatrix 原子性来源</text>
+    <text x="792" y="134" font-size="11.5" class="body">1. CPU 仅执行一条普通 32 位 STR/LDR</text>
+    <text x="792" y="156" font-size="11.5" class="body">2. 总线矩阵硬件展开为原子读-改-写</text>
+    <text x="792" y="178" font-size="11.5" class="body">3. 无需关中断即可实现单 bit 无锁共享</text>
+    <rect x="790" y="194" width="234" height="52" rx="7" fill="#FFFFFF" stroke="#E5A272" stroke-width="1.1"/>
+    <text x="802" y="214" font-size="11" class="mono">写别名：非 0 (常写 1)→置1；0→清0</text>
+    <text x="802" y="234" font-size="11" class="mono">读别名：仅返回 0 或 1（非原字节）</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="776" y="274" width="262" height="172" rx="12" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.5"/>
+    <rect x="776" y="274" width="262" height="30" rx="12" fill="#F8D6D5" stroke="none"/>
+    <text x="907" y="294" text-anchor="middle" font-size="12.5" class="label-red">工程局限与跨核警示</text>
+    <text x="792" y="324" font-size="11.5" class="body">• 仅 M3/M4（含 S32K14x 部分区）支持</text>
+    <text x="792" y="346" font-size="11.5" class="body">• M0/M0+、M7（S32K3xx）均无位带</text>
+    <text x="792" y="368" font-size="11.5" class="body">• TC377/TriCore 无位带：改用关中断</text>
+    <text x="792" y="388" font-size="11.5" class="body">  或 SWAP/MASK 原子指令 / PSOR-PCOR</text>
+    <text x="792" y="412" font-size="11.5" class="body">• 总线仍做读改写，多 bit 改仍需锁</text>
+    <text x="792" y="432" font-size="11" class="muted">越出两个 1MB 区间访问将触发 HardFault</text>
+  </g>
+
+  <!-- 平行水平映射箭头（4 条 strictly parallel，零交叉） -->
+  <line x1="302" y1="184" x2="438" y2="184" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <rect x="342" y="172" width="72" height="22" rx="11" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.1"/>
+  <text x="378" y="187" text-anchor="middle" font-size="11" class="label-blue">bit0 × 4</text>
+
+  <line x1="302" y1="230" x2="438" y2="230" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <rect x="342" y="218" width="72" height="22" rx="11" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.1"/>
+  <text x="378" y="233" text-anchor="middle" font-size="11" class="label-blue">bit1 × 4</text>
+
+  <line x1="302" y1="296" x2="438" y2="296" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <rect x="342" y="284" width="72" height="22" rx="11" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.1"/>
+  <text x="378" y="299" text-anchor="middle" font-size="11" class="label-blue">bit7 × 4</text>
+
+  <line x1="302" y1="396" x2="438" y2="396" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <rect x="340" y="384" width="76" height="22" rx="11" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.1"/>
+  <text x="378" y="399" text-anchor="middle" font-size="11" class="label-green">+32 + 0×4</text>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="474" width="1032" height="48" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="494" text-anchor="middle" font-size="12.5" class="label-blue">地址换算公式：bit_word_addr = bit_band_base + (byte_offset × 32) + (bit_number × 4)</text>
+  <text x="540" y="512" text-anchor="middle" font-size="11" class="muted">其中 byte_offset = byte_addr - 位带区起始（0x20000000 或 0x40000000），bit_band_base 为别名区起始（0x22000000 或 0x42000000）</text>
+</svg>

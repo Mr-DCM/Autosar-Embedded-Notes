@@ -1,1 +1,144 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="432px" preserveAspectRatio="none" style="width:547px;height:432px;background:#FFFFFF;" version="1.1" viewBox="0 0 547 432" width="547px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="414" x="59.75" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="378" x="77.75" y="42.0459">&#38745;&#24577;&#20869;&#23384;&#27744;&#33410;&#28857;&#29983;&#21629;&#21608;&#26399;&#65288;&#26696;&#20363;&#9314;&#30340;&#26680;&#24515;&#32467;&#26500;&#65289;</text><g id="Free"><rect fill="#EAF4E4" height="75.7568" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="177" x="44.5" y="185.7568"/><line style="stroke:#5B9A4D;stroke-width:1.6;" x1="44.5" x2="221.5" y1="235.5137" y2="235.5137"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="141" x="62.5" y="217.8027">&#31354;&#38386;&#65288;FreeList&#65289;</text></g><g id="Used"><rect fill="#EDF3FA" height="75.7568" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="210" x="28" y="350.5068"/><line style="stroke:#7A96BC;stroke-width:1.6;" x1="28" x2="238" y1="400.2637" y2="400.2637"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="174" x="46" y="382.5527">&#20351;&#29992;&#20013;&#65288;Allocated&#65289;</text></g><ellipse cx="133" cy="86.7568" fill="#1F3A5F" rx="10" ry="10" style="stroke:#1F3A5F;stroke-width:1.0;"/><!--link *start* to Free--><g id="link_*start*_Free"><path d="M133,97.0268 C133,114.9368 133,149.1968 133,179.3468 " fill="none" id="*start*-to-Free" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="133,185.3468,137,176.3468,133,180.3468,129,176.3468,133,185.3468" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="118" x="142" y="146.4541">Init &#26102;&#20840;&#37096;&#20018;&#25104;&#31354;&#38386;&#38142;</text></g><!--link Free to Used--><g id="link_Free_Used"><path d="M59.86,261.9968 C31.63,276.4168 6,289.5068 6,289.5068 C6,289.5068 6,322.5068 6,322.5068 C6,322.5068 26.2867,332.8775 54.5167,347.2975 " fill="none" id="Free-to-Used" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="59.86,350.0268,53.6647,342.3706,55.4073,347.7524,50.0255,349.495,59.86,350.0268" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="130" x="15" y="311.2041">Node_Alloc &#25688;&#19979;&#22836;&#33410;&#28857;</text></g><!--link Used to Free--><g id="link_Used_Free"><path d="M153.16,350.0268 C160.94,335.6068 168,322.5068 168,322.5068 C168,322.5068 168,289.5068 168,289.5068 C168,289.5068 163.789,281.6973 156.009,267.2773 " fill="none" id="Used-to-Free" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="153.16,261.9968,153.9131,271.8169,155.5341,266.3972,160.9538,268.0182,153.16,261.9968" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="189" x="177" y="311.2041">Node_Free &#32463; == &#26657;&#39564;&#21518;&#22836;&#25554;&#24402;&#36824;</text></g><!--link Free to Free--><g id="link_Free_Free"><path d="M221.72,208.4468 C261.77,206.9468 296.5,212.0068 296.5,223.6268 C296.5,235.2568 267.7658,240.5414 227.7158,239.0414 " fill="none" id="Free-to-Free" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="221.72,238.8168,230.564,243.1509,226.7165,239.004,230.8634,235.1565,221.72,238.8168" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="170" x="333.5" y="220.8241">&#27744;&#32791;&#23613;&#26102; Alloc &#36820;&#22238; NULL_PTR</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="216" x="310.5" y="236.662">&#35843;&#29992;&#26041;&#24517;&#39035;&#26816;&#26597;&#65288;Rule 17.7 + Dir 4.7&#65289;</text></g><!--SRC=[JL5RIm9157xVNt7oiTYL8114XI22G2Gadof4tQ6MLWrtzzsyX6NabRIRbovWWM0IeNdP_nBEhFlaNsZSpGe6PixCTpdVcIKX4X8L7W77MN-N78sAalLO2OkiV8Z2Y3qASWAj65cGHGJw_JM9d-3JD6vNoLjZUfxG4dsjNCU54Iwqo5rzDioGPcOopduL7hIR56dqi9hK1YLIIys6PmmZoG4PWKLx-TGhNGhUZ27a5YIPFbeW8C6y1eVZW6uHbsi1dunKhToQzDgKiIwAqH2zvHSKduHuIWcA2g8CPdTv7rZMPIhPOIiYo40g7pZTqfDKeaioUTDTBuqP0pH76o9sy4Hvv3SSW1IgaruMFxsR8Ha3yK_OW1fdRP03fnD8ewc_Nk3y9UMGN16FYbEr-kVmGvjFBLx1dH7j2KodgLh6jpNm-Dnk__QEToyoxIHfN7BLnsfQRmx8OvpKdsbqhqA_ODN6sM05DeGOh74sEeHl]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="550" viewBox="0 0 1080 550">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 11px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-yellow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#BF9000"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1080" height="550" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="540" y="34" text-anchor="middle" font-size="18" class="title">静态内存池节点生命周期（案例③：替代 malloc 建链表）</text>
+  <text x="540" y="54" text-anchor="middle" font-size="12" class="subtitle">编译期定容数组 NodePool[16] + 空闲链 Node_FreeList；彻底消除 Rule 21.3 与 Dir 4.12 动态内存违规</text>
+
+  <!-- 3. 主视觉外框 -->
+  <rect x="24" y="70" width="1032" height="402" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 上带：零交叉状态机 -->
+  <rect x="40" y="84" width="1000" height="206" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="52" y="92" width="176" height="24" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.1"/>
+  <text x="140" y="108" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2F4B6E">节点状态迁移（FSM）</text>
+
+  <!-- 池耗尽自环提示卡（置于环路正上方，零遮挡） -->
+  <g filter="url(#card-shadow)">
+    <rect x="238" y="92" width="336" height="36" rx="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.3"/>
+    <text x="406" y="108" text-anchor="middle" font-size="11" font-weight="700" fill="#8A6100">池耗尽（Node_FreeList == NULL_PTR）→ 返回 NULL_PTR</text>
+    <text x="406" y="122" text-anchor="middle" font-size="10.5" fill="#8A6100">调用方必须判空处理（Rule 17.7 + Dir 4.7）</text>
+  </g>
+
+  <!-- 初始黑点 -->
+  <circle cx="76" cy="208" r="9" fill="#1F3A5F"/>
+  <text x="76" y="234" text-anchor="middle" font-size="10.5" class="muted">初始态</text>
+
+  <!-- 状态 1: 空闲（FreeList） -->
+  <g filter="url(#card-shadow)">
+    <rect x="246" y="160" width="236" height="96" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+    <rect x="246" y="160" width="236" height="28" rx="10" fill="#DAECCF"/>
+    <text x="364" y="179" text-anchor="middle" font-size="12.5" class="label-green">空闲（FreeList）</text>
+    <text x="364" y="206" text-anchor="middle" font-size="11.5" class="body">串入 Node_FreeList 单向空闲链</text>
+    <text x="364" y="225" text-anchor="middle" font-size="11" class="mono" fill="#3F6F35">NodePool[i].next -&gt; nextFree</text>
+    <text x="364" y="244" text-anchor="middle" font-size="10.5" class="muted">Init 时全部 16 个节点顺次串入</text>
+  </g>
+
+  <!-- 状态 2: 使用中（Allocated） -->
+  <g filter="url(#card-shadow)">
+    <rect x="748" y="160" width="248" height="96" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
+    <rect x="748" y="160" width="248" height="28" rx="10" fill="#DCE8F5"/>
+    <text x="872" y="179" text-anchor="middle" font-size="12.5" class="label-blue">使用中（Allocated）</text>
+    <text x="872" y="206" text-anchor="middle" font-size="11.5" class="body">已从空闲链摘离，由业务独占</text>
+    <text x="872" y="225" text-anchor="middle" font-size="11" class="mono">n-&gt;next = NULL_PTR; n-&gt;id = id;</text>
+    <text x="872" y="244" text-anchor="middle" font-size="10.5" class="muted">指针可安全加入业务链表</text>
+  </g>
+
+  <!-- 迁移箭头：[*] -> Free -->
+  <line x1="85" y1="208" x2="243" y2="208" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <text x="164" y="198" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2F4B6E">Node_InitPool()</text>
+  <text x="164" y="224" text-anchor="middle" font-size="10.5" class="muted">全部串成空闲链</text>
+
+  <!-- 自环箭头：Free -> Free (池耗尽) -->
+  <path d="M 320 160 L 320 137 L 424 137 L 424 157" fill="none" stroke="#BF9000" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#arr-yellow)"/>
+
+  <!-- 迁移箭头：Free -> Used -->
+  <line x1="482" y1="184" x2="745" y2="184" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <text x="614" y="174" text-anchor="middle" font-size="11" font-weight="700" fill="#2F4B6E">Node_Alloc() 摘下头节点（O(1)）</text>
+
+  <!-- 迁移箭头：Used -> Free -->
+  <line x1="748" y1="232" x2="485" y2="232" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <text x="616" y="250" text-anchor="middle" font-size="11" font-weight="700" fill="#3F6F35">Node_Free(n) 经 == 校验后头插归还</text>
+
+  <!-- 下带：静态池结构 + 安全归还三防线 -->
+  <!-- 左下：静态数组槽位 -->
+  <g filter="url(#card-shadow)">
+    <rect x="40" y="306" width="494" height="150" rx="10" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.4"/>
+    <rect x="40" y="306" width="494" height="26" rx="10" fill="#EDF3FA"/>
+    <text x="58" y="324" font-size="12" class="label-blue">静态池物理结构（static NodeType NodePool[16]）</text>
+
+    <!-- 5 个示例槽位 -->
+    <rect x="58" y="348" width="84" height="58" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+    <text x="100" y="367" text-anchor="middle" font-size="11" class="mono" fill="#3F6F35">Pool[0]</text>
+    <text x="100" y="384" text-anchor="middle" font-size="10.5" fill="#3F6F35">Free (头)</text>
+    <text x="100" y="399" text-anchor="middle" font-size="10" class="muted">next→[2]</text>
+
+    <rect x="152" y="348" width="84" height="58" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
+    <text x="194" y="367" text-anchor="middle" font-size="11" class="mono">Pool[1]</text>
+    <text x="194" y="384" text-anchor="middle" font-size="10.5" fill="#2F4B6E">Allocated</text>
+    <text x="194" y="399" text-anchor="middle" font-size="10" class="muted">next=NULL</text>
+
+    <rect x="246" y="348" width="84" height="58" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+    <text x="288" y="367" text-anchor="middle" font-size="11" class="mono" fill="#3F6F35">Pool[2]</text>
+    <text x="288" y="384" text-anchor="middle" font-size="10.5" fill="#3F6F35">Free</text>
+    <text x="288" y="399" text-anchor="middle" font-size="10" class="muted">next→[3]</text>
+
+    <rect x="340" y="348" width="76" height="58" rx="8" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.2"/>
+    <text x="378" y="382" text-anchor="middle" font-size="12" class="muted">· · ·</text>
+
+    <rect x="426" y="348" width="90" height="58" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
+    <text x="471" y="367" text-anchor="middle" font-size="11" class="mono" fill="#3F6F35">Pool[15]</text>
+    <text x="471" y="384" text-anchor="middle" font-size="10.5" fill="#3F6F35">Free (尾)</text>
+    <text x="471" y="399" text-anchor="middle" font-size="10" class="muted">next=NULL</text>
+
+    <text x="58" y="430" font-size="11" class="body">• <tspan class="mono">Node_FreeList</tspan> 指向当前空闲链表头，分配/归还仅改指针</text>
+    <text x="58" y="446" font-size="11" class="muted">• 存储区位于编译期静态区（.bss），无堆碎片、无时序抖动</text>
+  </g>
+
+  <!-- 右下：Node_Free 安全校验与单元测试要点 -->
+  <g filter="url(#card-shadow)">
+    <rect x="550" y="306" width="490" height="150" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.4"/>
+    <rect x="550" y="306" width="490" height="26" rx="10" fill="#F8D7D7"/>
+    <text x="568" y="324" font-size="12" class="label-red">Node_Free(n) 归还安全三道防线与单测兜底</text>
+    <text x="568" y="352" font-size="11.5" class="body">1. <tspan font-weight="700">显式判空</tspan>：<tspan class="mono">if (n != NULL_PTR)</tspan>（满足 Rule 14.4 本质布尔）</text>
+    <text x="568" y="374" font-size="11.5" class="body">2. <tspan font-weight="700">归属校验（== 遍历）</tspan>：遍历 <tspan class="mono">n == &amp;NodePool[i]</tspan>（符合 Rule 18.3）</text>
+    <text x="568" y="394" font-size="11" fill="#A12F2B">   禁止对外部野指针用 &gt;= / &lt;= 比较（C99 §6.5.8 未定义行为）</text>
+    <text x="568" y="416" font-size="11.5" class="body">3. <tspan font-weight="700">防重复释放</tspan>：量产须附加 <tspan class="mono">inUse</tspan> 状态位，防止环链毁池</text>
+    <text x="568" y="440" font-size="11" class="muted">单测必补 3 用例：池耗尽返回 NULL_PTR · 重复释放拦截 · 越界指针归还拦截</text>
+  </g>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="484" width="1032" height="48" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="504" text-anchor="middle" font-size="12" class="label-blue">合规收益：消除 Rule 21.3 / Dir 4.12（动态内存）+ 满足 Rule 15.5（单出口）+ Rule 17.7（返回值必查）</text>
+  <text x="540" y="522" text-anchor="middle" font-size="11" class="muted">核心经验：先改设计消除动态分配，再用 O(1) 静态池固定上限；内存大小可在编译期完全静态分析</text>
+</svg>

@@ -1,1 +1,124 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="699px" preserveAspectRatio="none" style="width:630px;height:699px;background:#FFFFFF;" version="1.1" viewBox="0 0 630 699" width="630px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="574" x="21.175" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="538" x="39.175" y="42.0459">CAN &#38169;&#35823;&#29366;&#24577;&#26426;&#65288;TEC=&#21457;&#36865;&#38169;&#35823;&#35745;&#25968;&#22120;&#65292;REC=&#25509;&#25910;&#38169;&#35823;&#35745;&#25968;&#22120;&#65289;</text><ellipse cx="276" cy="86.7568" fill="#1F3A5F" rx="10" ry="10" style="stroke:#1F3A5F;stroke-width:1.0;"/><g id="&#38169;&#35823;&#20027;&#21160;"><rect fill="#EDF3FA" height="110.0723" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="169" x="191.5" y="185.7568"/><line style="stroke:#7A96BC;stroke-width:1.6;" x1="191.5" x2="360.5" y1="235.5137" y2="235.5137"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="72" x="240" y="217.8027">&#38169;&#35823;&#20027;&#21160;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="52" x="204.5" y="262.269">&#27491;&#24120;&#25910;&#21457;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="133" x="204.5" y="279.4268">&#21457;&#20027;&#21160;&#38169;&#35823;&#26631;&#24535;(6&#26174;&#24615;)</text></g><g id="&#38169;&#35823;&#34987;&#21160;"><rect fill="#EDF3FA" height="110.0723" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="231" x="97.5" y="384.8368"/><line style="stroke:#7A96BC;stroke-width:1.6;" x1="97.5" x2="328.5" y1="434.5937" y2="434.5937"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="72" x="177" y="416.8827">&#38169;&#35823;&#34987;&#21160;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="195" x="110.5" y="461.349">&#20173;&#21487;&#25910;&#21457;&#65292;&#21457;&#21069;&#22810;&#31561;8&#20301; Suspend</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="133" x="110.5" y="478.5068">&#21457;&#34987;&#21160;&#38169;&#35823;&#26631;&#24535;(6&#38544;&#24615;)</text></g><g id="BusOff"><rect fill="#EDF3FA" height="110.0723" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="201" x="245.5" y="583.9068"/><line style="stroke:#7A96BC;stroke-width:1.6;" x1="245.5" x2="446.5" y1="633.6637" y2="633.6637"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="62" x="315" y="615.9527">BusOff</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="151" x="258.5" y="660.419">&#25511;&#21046;&#22120;&#33073;&#24320;&#24635;&#32447;(&#19981;&#25910;&#19981;&#21457;)</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="165" x="258.5" y="677.5768">&#31561;&#24453;&#36719;&#20214;&#28165; INIT + &#30828;&#20214;&#35745;&#25968;</text></g><!--link *start* to ????--><g id="link_*start*_&#38169;&#35823;&#20027;&#21160;"><path d="M276,96.8168 C276,114.0068 276,146.6068 276,179.3668 " fill="none" id="*start*-to-&#38169;&#35823;&#20027;&#21160;" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="276,185.3668,280,176.3668,276,180.3668,272,176.3668,276,185.3668" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="134" x="285" y="146.4541">&#19978;&#30005;&#21021;&#22987;&#21270; TEC=REC=0</text></g><!--link ???? to ????--><g id="link_&#38169;&#35823;&#20027;&#21160;_&#38169;&#35823;&#20027;&#21160;"><path d="M360.92,222.5268 C400.68,220.4668 435.5,226.5568 435.5,240.7968 C435.5,255.0368 406.672,261.4373 366.912,259.3773 " fill="none" id="&#38169;&#35823;&#20027;&#21160;-to-&#38169;&#35823;&#20027;&#21160;" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="360.92,259.0668,369.701,263.5272,365.9133,259.3255,370.1149,255.5379,360.92,259.0668" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="150" x="449.5" y="245.9941">&#27491;&#24120;&#25910;&#21457;&#65288;TEC/REC &#36882;&#20943;&#65289;</text></g><!--link ???? to ????--><g id="link_&#38169;&#35823;&#20027;&#21160;_&#38169;&#35823;&#34987;&#21160;"><path d="M191.31,267.5268 C112.13,291.5868 6,323.8368 6,323.8368 C6,323.8368 6,356.8368 6,356.8368 C6,356.8368 44.2123,371.9758 91.5123,390.7258 " fill="none" id="&#38169;&#35823;&#20027;&#21160;-to-&#38169;&#35823;&#34987;&#21160;" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="97.09,392.9368,90.1974,385.9018,92.4419,391.0943,87.2493,393.3388,97.09,392.9368" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="159" x="15" y="345.5341">TEC &gt;= 128 &#25110; REC &gt;= 128</text></g><!--link ???? to ????--><g id="link_&#38169;&#35823;&#34987;&#21160;_&#38169;&#35823;&#20027;&#21160;"><path d="M230.33,384.6768 C239.13,357.1268 247.9718,329.4515 256.7918,301.8815 " fill="none" id="&#38169;&#35823;&#34987;&#21160;-to-&#38169;&#35823;&#20027;&#21160;" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="258.62,296.1668,252.0679,303.5201,257.0965,300.9291,259.6875,305.9577,258.62,296.1668" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="141" x="257.27" y="345.5341">TEC &lt; 128 &#19988; REC &lt; 128</text></g><!--link ???? to BusOff--><g id="link_&#38169;&#35823;&#34987;&#21160;_BusOff"><path d="M241.42,495.3568 C256.93,525.0868 273,555.9068 273,555.9068 C273,555.9068 280.1514,563.9445 293.7214,579.1945 " fill="none" id="&#38169;&#35823;&#34987;&#21160;-to-BusOff" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="297.71,583.6768,294.7154,574.2943,294.3862,579.9415,288.7389,579.6124,297.71,583.6768" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="131" x="282" y="544.6041">TEC &gt;= 256 (&#21363; &gt; 255)</text></g><!--link BusOff to ????--><g id="link_BusOff_&#38169;&#35823;&#20027;&#21160;"><path d="M405.53,583.6768 C422.27,568.4268 436,555.9068 436,555.9068 C436,555.9068 436,522.9068 436,522.9068 C436,522.9068 425,323.8368 425,323.8368 C425,323.8368 399.6662,309.8804 366.2062,291.4604 " fill="none" id="BusOff-to-&#38169;&#35823;&#20027;&#21160;" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="360.95,288.5668,366.9052,296.4113,365.3301,290.9781,370.7633,289.4031,360.95,288.5668" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="96" x="480.85" y="429.0641">&#36719;&#20214;&#37325;&#21551;&#25511;&#21046;&#22120;&#21518;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="171" x="443.35" y="444.902">&#26816;&#27979;&#21040; 128 &#27425; 11 &#20010;&#36830;&#32493;&#38544;&#24615;&#20301;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="102" x="477.85" y="460.7399">&#65288;TEC/REC &#28165;&#38646;&#65289;</text></g><!--SRC=[TP7VJzfG5CVV-rUSlO4BC4mqPb6IpVZWYoRgc-nbiqOYLXBWlIOI2bh0XR7XfX5_1AEokYmq3KNvPtfksoV-1K-vf175fBdflUT-lzzpFlTTGlgMp6w840v7_2-pkvjCHrBPdMGeioNkYA7jh-44xOHC8fCKOVxJ4hZLkgDfTb5dyXxxq-btbRM5-Jai7xdo7gyvVnlinptMh_lTmnMgiT8Lg-glQWL1M9_u0g5GREXf6IOMh-4ZM4RHhhPHES7c0HxMm0lmZ3u8BoworWKQ1fbJV5oYXLVuBNQMnzxFm3JxzSZaPd2eTSvlXo6cYcMDQwbHMh6WukMntIhCM0ygh6RJAL7Q6DXoqQYjUrmPs7xEffStDxrcIarKT1hDsV-7NPd9fjtf1In3fGnQoIOObyWT7tFEWsQPEZDoiBYqk0RlmMxSqG678unEEORFyx4v_mZX0LV-Zlco1_OD0tzsKa1i3gAJCy2K6gpusr58Ow8zvUn0Q1dLWN1slCx7CioQd9g60Ah_8KQ_KpwsCH4SZfjNiQBvJB5IYaliGcRj0rJkUUTt3OX6gOyRftTgcot-8FHqSUaP58Bi_jO9oXC0]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="500" viewBox="0 0 1080 500">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 11px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1080" height="500" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="540" y="34" text-anchor="middle" font-size="18" class="title">CAN 错误状态机（TEC / REC 双计数器自治隔离）</text>
+  <text x="540" y="54" text-anchor="middle" font-size="12" class="subtitle">TEC=发送错误计数器 · REC=接收错误计数器 · 发错 +8 / 收错 +1 / 成功 −1，纯接收方永不 Bus-Off</text>
+
+  <!-- 3. 主视觉区容器 -->
+  <rect x="24" y="70" width="1032" height="352" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 上电初始化入口 -->
+  <circle cx="64" cy="184" r="10" fill="#2F4B6E"/>
+  <rect x="38" y="132" width="106" height="24" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="91" y="148" text-anchor="middle" font-size="11" class="label-blue">上电 / 复位</text>
+  <text x="64" y="210" text-anchor="middle" font-size="11" class="mono">TEC=0, REC=0</text>
+  <path d="M 74 184 L 122 184" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- 节点 1：Error Active -->
+  <g filter="url(#card-shadow)">
+    <rect x="128" y="142" width="228" height="148" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
+    <rect x="129" y="143" width="226" height="30" rx="9" fill="#DCEFD2"/>
+    <text x="242" y="163" text-anchor="middle" font-size="12.5" class="label-green">Error Active（错误主动）</text>
+    <text x="242" y="190" text-anchor="middle" font-size="11" class="mono">条件：TEC &lt; 128 且 REC &lt; 128</text>
+    <text x="140" y="214" font-size="11.5" class="body">• 正常收发报文（全速率无附加等待）</text>
+    <text x="140" y="234" font-size="11.5" class="body">• 检测到错误发主动错误标志：</text>
+    <text x="148" y="252" font-size="11.5" class="label-green">6 个显性位（可立即打断总线帧）</text>
+    <text x="140" y="274" font-size="11" class="muted">正常收发成功：TEC−1 / REC−1（≥0）</text>
+  </g>
+
+  <!-- Error Active 自回环（顶部外廊） -->
+  <path d="M 196 142 V 108 H 296 V 136" fill="none" stroke="#5B9A4D" stroke-width="1.6" marker-end="url(#arr-green)"/>
+  <rect x="148" y="78" width="196" height="22" rx="11" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="246" y="93" text-anchor="middle" font-size="11" class="label-green">正常收发成功（TEC/REC 递减）</text>
+
+  <!-- 节点 2：Error Passive -->
+  <g filter="url(#card-shadow)">
+    <rect x="506" y="142" width="236" height="148" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
+    <rect x="507" y="143" width="234" height="30" rx="9" fill="#FAE2C8"/>
+    <text x="624" y="163" text-anchor="middle" font-size="12.5" class="label-orange">Error Passive（错误被动）</text>
+    <text x="624" y="190" text-anchor="middle" font-size="11" class="mono">条件：TEC ∈ [128, 255] 或 REC ≥ 128</text>
+    <text x="518" y="214" font-size="11.5" class="body">• 仍可收发，但发前多等 8 位 Suspend</text>
+    <text x="518" y="234" font-size="11.5" class="body">• 检测到错误发被动错误标志：</text>
+    <text x="526" y="252" font-size="11.5" class="label-orange">6 个隐性位（不再强行打断他帧）</text>
+    <text x="518" y="274" font-size="11" class="muted">单节点无 ACK 错至 TEC=128 停留此态</text>
+  </g>
+
+  <!-- 节点 3：BusOff -->
+  <g filter="url(#card-shadow)">
+    <rect x="840" y="142" width="196" height="148" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.6"/>
+    <rect x="841" y="143" width="194" height="30" rx="9" fill="#F8D7D6"/>
+    <text x="938" y="163" text-anchor="middle" font-size="12.5" class="label-red">Bus-Off（总线关闭）</text>
+    <text x="938" y="190" text-anchor="middle" font-size="11" class="mono">条件：TEC ≥ 256 (即 &gt; 255)</text>
+    <text x="852" y="214" font-size="11.5" class="body">• 控制器脱开总线（不收不发）</text>
+    <text x="852" y="234" font-size="11.5" class="body">• 不发错误标志、不应答 ACK</text>
+    <text x="852" y="254" font-size="11.5" class="label-red">• 仅发送方 TEC 能触发此态</text>
+    <text x="852" y="274" font-size="11" class="muted">等待软件清 INIT + 硬件计数</text>
+  </g>
+
+  <!-- Active <-> Passive 双向迁移（两条平行共轴正交箭头） -->
+  <path d="M 356 192 L 500 192" fill="none" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <rect x="358" y="158" width="146" height="24" rx="12" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
+  <text x="431" y="174" text-anchor="middle" font-size="10.5" class="label-yellow">TEC≥128 或 REC≥128</text>
+
+  <path d="M 506 246 L 362 246" fill="none" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <rect x="358" y="254" width="146" height="24" rx="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="431" y="270" text-anchor="middle" font-size="10.5" class="label-green">TEC&lt;128 且 REC&lt;128</text>
+
+  <!-- Passive -> Bus-Off -->
+  <path d="M 742 216 L 834 216" fill="none" stroke="#D9534F" stroke-width="1.8" marker-end="url(#arr-red)"/>
+  <rect x="750" y="184" width="82" height="24" rx="12" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.2"/>
+  <text x="791" y="200" text-anchor="middle" font-size="11" class="label-red">TEC ≥ 256</text>
+
+  <!-- Bus-Off -> Error Active 底部恢复走廊 -->
+  <path d="M 938 290 V 342 H 246 V 296" fill="none" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <rect x="378" y="352" width="428" height="38" rx="10" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.3"/>
+  <text x="592" y="368" text-anchor="middle" font-size="11.5" class="label-green">恢复通路：软件重启控制器后，硬件检测到 128 次 11 个连续隐性位</text>
+  <text x="592" y="384" text-anchor="middle" font-size="11" class="mono">TEC = 0, REC = 0 清零归位（@500 kbps 约 2.816 ms）</text>
+
+  <!-- 规则提示徽章（主区右上角） -->
+  <rect x="576" y="78" width="460" height="54" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="592" y="95" font-size="11.5" class="label-blue">计数阶梯设计直觉（Bosch CAN 2.0 §8）：</text>
+  <text x="592" y="111" font-size="11" class="body">• 发送错 TEC +8（16 坏帧进被动，32 坏帧 Bus-Off）；接收错 REC +1</text>
+  <text x="592" y="126" font-size="10.5" class="muted">• 被动期单纯 ACK 错按 Rule 3 Exception 1 不再 +8（单节点永不 Bus-Off）</text>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="434" width="1032" height="48" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="454" text-anchor="middle" font-size="12.5" class="label-blue">工程排障链路：TEC/REC 读寄存器（MCAN PSR/ECR · FlexCAN ECR）→ 错误被动为亚健康预警</text>
+  <text x="540" y="472" text-anchor="middle" font-size="11" class="muted">AUTOSAR 上报：CanDrv → CanIf_ControllerBusOff → CanSM/EcuM 执行恢复策略 · 错误界定符 8 隐性 + 帧间隔 3 隐性 = 11 位</text>
+</svg>

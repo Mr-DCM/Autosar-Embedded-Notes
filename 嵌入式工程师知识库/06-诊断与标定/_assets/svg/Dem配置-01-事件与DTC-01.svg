@@ -96,29 +96,29 @@
 
   <!-- Bottom 2 Detail Cards -->
   <!-- Left Card: 4-State EventStatus & Debounce -->
-  <rect x="24" y="310" width="540" height="140" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="24" y="310" width="566" height="140" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
   <rect x="40" y="322" width="376" height="24" rx="12" ry="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
-  <text x="228" y="338" text-anchor="middle" class="label-green" style="font-size:11.5px;">② Dem_SetEventStatus 四态输入与 Debounce 滤抖</text>
+  <text x="228" y="338" text-anchor="middle" font-size="11.5" class="label-green">② Dem_SetEventStatus 四态输入与 Debounce 滤抖</text>
 
-  <rect x="40" y="356" width="248" height="80" rx="8" ry="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
-  <text x="52" y="376" class="label-blue" style="font-size:11.5px;">PREFAILED / PREPASSED（推荐）</text>
-  <text x="52" y="395" class="small">• 计数式：按步长 +Inc/-Dec 逼近阈值</text>
-  <text x="52" y="413" class="small">• 时间式：持续满 Failed/PassedTime</text>
-  <text x="52" y="429" class="small-muted">把瞬时抖动与真实故障有效剥离</text>
+  <rect x="38" y="356" width="256" height="80" rx="8" ry="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="50" y="376" font-size="11.5" class="label-blue">PREFAILED / PREPASSED（推荐）</text>
+  <text x="50" y="395" font-size="11" class="small">• 计数式：按步长 +Inc/-Dec 逼近阈值</text>
+  <text x="50" y="413" font-size="11" class="small">• 时间式：持续满 Failed/PassedTime</text>
+  <text x="50" y="429" font-size="10.5" class="small-muted">把瞬时抖动与真实故障有效剥离</text>
 
-  <rect x="300" y="356" width="248" height="80" rx="8" ry="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
-  <text x="314" y="376" class="label-orange" style="font-size:11.5px;">FAILED / PASSED（旁路直跳）</text>
-  <text x="314" y="395" class="small">• 直接将计数器跳置为 Failed / Passed 阈值</text>
-  <text x="314" y="413" class="small">• 仅用于硬件已锁存故障等明确场景</text>
-  <text x="314" y="429" class="small-muted">切忌所有监控都直报 FAILED 使滤抖失效</text>
+  <rect x="304" y="356" width="272" height="80" rx="8" ry="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="316" y="376" font-size="11.5" class="label-orange">FAILED / PASSED（旁路直跳）</text>
+  <text x="316" y="395" font-size="11" class="small">• 直接将计数器跳置为 Failed / Passed 阈值</text>
+  <text x="316" y="413" font-size="11" class="small">• 仅用于硬件已锁存故障等明确场景</text>
+  <text x="316" y="429" font-size="10.5" class="small-muted">切忌所有监控都直报 FAILED 使滤抖失效</text>
 
   <!-- Right Card: Mapping Cardinality & Enable Conditions -->
-  <rect x="580" y="310" width="476" height="140" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
-  <rect x="596" y="322" width="320" height="24" rx="12" ry="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.2"/>
-  <text x="756" y="338" text-anchor="middle" class="label-purple" style="font-size:11.5px;">③ 工程配置联动要点（DaVinci / Tresos）</text>
+  <rect x="604" y="310" width="452" height="140" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="620" y="322" width="320" height="24" rx="12" ry="12" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.2"/>
+  <text x="780" y="338" text-anchor="middle" font-size="11.5" class="label-purple">③ 工程配置联动要点（DaVinci / Tresos）</text>
 
-  <rect x="596" y="356" width="444" height="80" rx="8" ry="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
-  <text x="608" y="377" class="small"><tspan style="font-weight:700; fill:#5B3E96;">• 映射基数：</tspan>1 个 DTC 可挂 ≥1 事件，EventId 全 ECU 唯一</text>
-  <text x="608" y="398" class="small"><tspan style="font-weight:700; fill:#2F4B6E;">• 使能条件：</tspan>EnableConditionGroups 联控电压/BusOff/0x85</text>
-  <text x="608" y="419" class="small"><tspan style="font-weight:700; fill:#B3541E;">• 差异确认：</tspan>开路单循环（Thr=1），丢帧两循环（Thr=2）</text>
+  <rect x="620" y="356" width="420" height="80" rx="8" ry="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="632" y="377" font-size="11" class="small"><tspan style="font-weight:700; fill:#5B3E96;">• 映射基数：</tspan>1 个 DTC 可挂 ≥1 事件，EventId 全 ECU 唯一</text>
+  <text x="632" y="398" font-size="11" class="small"><tspan style="font-weight:700; fill:#2F4B6E;">• 使能条件：</tspan>EnableConditionGroups 联控电压/BusOff/0x85</text>
+  <text x="632" y="419" font-size="11" class="small"><tspan style="font-weight:700; fill:#B3541E;">• 差异确认：</tspan>开路单循环（Thr=1），丢帧两循环（Thr=2）</text>
 </svg>

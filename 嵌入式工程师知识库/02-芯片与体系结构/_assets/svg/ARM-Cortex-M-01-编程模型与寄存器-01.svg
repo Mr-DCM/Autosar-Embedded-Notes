@@ -1,1 +1,166 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="644px" preserveAspectRatio="none" style="width:482px;height:644px;background:#FFFFFF;" version="1.1" viewBox="0 0 482 644" width="482px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="449" x="15" y="15"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="413" x="33" y="52.0459">Cortex-M &#24322;&#24120;&#36827;&#20837;/&#36820;&#22238;&#26102; MSP/PSP &#30340;&#36873;&#25321;&#35268;&#21017;</text><ellipse cx="241" cy="90.7568" fill="#1F3A5F" rx="10" ry="10" style="stroke:#5A6B84;stroke-width:1.0;"/><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="306" x="88" y="120.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="270" x="106" y="152.5122">Thread &#27169;&#24335;&#36816;&#34892;&#65292;SP &#30001; CONTROL.SPSEL &#36873;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="235" x="106" y="169.6699">(0=MSP &#35064;&#26426;&#40664;&#35748; / 1=PSP RTOS &#20219;&#21153;)</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="318" x="82" y="211.0723"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="282" x="100" y="242.8276">&#24322;&#24120;&#35302;&#21457;&#65292;&#30828;&#20214;&#20808;&#21521;&#24403;&#21069;&#27963;&#36291;&#26632;&#65288;MSP &#25110; PSP&#65289;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="244" x="100" y="259.9854">&#21387;&#20837; 8 &#23383;&#22522;&#26412;&#24103;&#65288;&#33509;&#29992; FPU &#21017;&#21387;&#25193;&#23637;&#24103;&#65289;</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="302" x="90" y="301.3877"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="243" x="108" y="333.1431">&#30828;&#20214;&#36827;&#20837; Handler &#27169;&#24335;&#65292;&#20999;&#25442; SP &#20026; MSP</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="266" x="108" y="350.3008">&#24182;&#32622; LR &#8592; EXC_RETURN&#65288;bit2 &#35760;&#24405;&#26469;&#28304;&#26632;&#65289;</text><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="184" x="149" y="391.7031"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="148" x="167" y="423.4585">&#25191;&#34892; ISR&#65292;&#20840;&#31243;&#20351;&#29992; MSP</text><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="206" x="138" y="464.8608"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="170" x="156" y="496.6162">bx lr&#65288;EXC_RETURN &#22312; LR&#65289;</text><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="319" x="81.5" y="538.0186"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="283" x="99.5" y="569.7739">&#30828;&#20214;&#25353; bit3 &#36873;&#27169;&#24335;&#12289;bit2 &#36873;&#26632;&#12289;bit4 &#36873;&#24103;&#38271;&#20986;&#26632;</text><ellipse cx="241" cy="622.1763" fill="none" rx="11" ry="11" style="stroke:#5A6B84;stroke-width:1.0;"/><ellipse cx="241" cy="622.1763" fill="#1F3A5F" rx="6" ry="6" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="241" x2="241" y1="100.7568" y2="120.7568"/><polygon fill="#5A6B84" points="237,110.7568,241,120.7568,245,110.7568,241,114.7568" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="241" x2="241" y1="191.0723" y2="211.0723"/><polygon fill="#5A6B84" points="237,201.0723,241,211.0723,245,201.0723,241,205.0723" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="241" x2="241" y1="281.3877" y2="301.3877"/><polygon fill="#5A6B84" points="237,291.3877,241,301.3877,245,291.3877,241,295.3877" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="241" x2="241" y1="371.7031" y2="391.7031"/><polygon fill="#5A6B84" points="237,381.7031,241,391.7031,245,381.7031,241,385.7031" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="241" x2="241" y1="444.8608" y2="464.8608"/><polygon fill="#5A6B84" points="237,454.8608,241,464.8608,245,454.8608,241,458.8608" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="241" x2="241" y1="518.0186" y2="538.0186"/><polygon fill="#5A6B84" points="237,528.0186,241,538.0186,245,528.0186,241,532.0186" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="241" x2="241" y1="591.1763" y2="611.1763"/><polygon fill="#5A6B84" points="237,601.1763,241,611.1763,245,601.1763,241,605.1763" style="stroke:#5A6B84;stroke-width:1.0;"/><!--SRC=[JP5TRz9W5CVl-ocETte1zUt2RDaLmMZ2HjEon0iJ0z9an0wMhajsENMuLfXZ4PpRs1mgqYMJkCHWRKlwNPJpzE6Ah-1vO56Jv-Qy_N__SvvhfV9JOwEeGp8f_trMfMAiosiRgqR2Mj5NzSIpGh94aMILB4E7LCMqzCt48c3u0ZsFHyTOxSeyQkBnAJiOmAAco8gcG7oqFTvoMEsSzxRHFfIaTIjlMj9SRiNKyqLWRWV3FHurUAS-2UjYe7a9gUnIJircafgYfJD0yu_Brsyka2JmJnvh- -FWFUz_1XbkBGY6cijgC0e2VDsvCI_DNJdgVS6zVTACEnUZO81L6nlxE7oBpYxx7l0VBzcPFGbj8ShiTq0wav0u-AP6Yy0zmAy7-C5dxGlqUjJ7QzsuwS9zPHbe3UfYpZbUjgP5Xw0pokmCy21VBXgwURKTUK1xX-r-16ADF5_SXa0_1_6m3naLVhrgGFfHwecQpYshIyGgbApRmFlVSDXY9rtcDwPM1OKvFJeKFDHK8LfrOxSs6aR266bIlR09XaaA_-G0sov1_ZV9wWuGueuuxCpXxwtdKwP8dDcpwAw8QBrnAy8TdzBpz7MLjJy0]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="540" viewBox="0 0 1100 540">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 11px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1100" height="540" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="550" y="34" text-anchor="middle" font-size="18" class="title">Cortex-M 异常进入 / 返回时 MSP 与 PSP 的选择规则</text>
+  <text x="550" y="54" text-anchor="middle" font-size="12" class="subtitle">Thread 模式由 CONTROL.SPSEL 选栈，Handler 模式恒用 MSP；返回时硬件凭 LR 中的 EXC_RETURN 魔数还原栈与模式</text>
+
+  <!-- 3. 主视觉区外框 -->
+  <rect x="24" y="70" width="1052" height="394" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 顶部主生命周期流水线: 5 × 168px + 4 × 44px = 840 + 176 = 1016px (x=42..1058) -->
+  <!-- Card 1: x=42, w=168 -->
+  <g filter="url(#card-shadow)">
+    <rect x="42" y="88" width="168" height="176" rx="10" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="42" y="88" width="168" height="34" rx="10" fill="#EDF3FA"/>
+    <rect x="42" y="112" width="168" height="10" fill="#EDF3FA"/>
+    <text x="126" y="110" text-anchor="middle" font-size="12.5" class="label-blue">① Thread 模式运行</text>
+    <text x="54" y="142" font-size="11.5" class="body">SP 由 CONTROL.SPSEL 选：</text>
+    <text x="54" y="164" font-size="11" class="mono">SPSEL=0 → MSP (裸机)</text>
+    <text x="54" y="184" font-size="11" class="mono">SPSEL=1 → PSP (RTOS)</text>
+    <text x="54" y="208" font-size="11.5" class="body">nPRIV=0 特权 / 1 非特权</text>
+    <text x="54" y="228" font-size="11.5" class="body">FPCA 标记浮点上下文</text>
+    <text x="54" y="250" font-size="10.5" class="muted">普通任务与 main 所在模式</text>
+  </g>
+
+  <!-- Card 2: x=254, w=168 -->
+  <g filter="url(#card-shadow)">
+    <rect x="254" y="88" width="168" height="176" rx="10" fill="#FFFFFF" stroke="#BF9000" stroke-width="1.5"/>
+    <rect x="254" y="88" width="168" height="34" rx="10" fill="#FFF2CC"/>
+    <rect x="254" y="112" width="168" height="10" fill="#FFF2CC"/>
+    <text x="338" y="110" text-anchor="middle" font-size="12.5" class="label-yellow">② 异常触发 · 压栈</text>
+    <text x="266" y="142" font-size="11.5" class="body">硬件向当前活跃栈</text>
+    <text x="266" y="160" font-size="11.5" class="body">（MSP 或 PSP）自动压栈：</text>
+    <text x="266" y="182" font-size="11" class="mono">{r0~r3, r12, LR,</text>
+    <text x="266" y="200" font-size="11" class="mono"> PC, xPSR}  (8 字)</text>
+    <text x="266" y="222" font-size="11.5" class="body">用 FPU 再压 S0~S15</text>
+    <text x="266" y="242" font-size="10.5" class="muted">与 FPSCR（扩展栈帧）</text>
+  </g>
+
+  <!-- Card 3: x=466, w=168 -->
+  <g filter="url(#card-shadow)">
+    <rect x="466" y="88" width="168" height="176" rx="10" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.5"/>
+    <rect x="466" y="88" width="168" height="34" rx="10" fill="#FDF0E3"/>
+    <rect x="466" y="112" width="168" height="10" fill="#FDF0E3"/>
+    <text x="550" y="110" text-anchor="middle" font-size="12.5" class="label-orange">③ 切入 Handler 态</text>
+    <text x="478" y="142" font-size="11.5" class="body">强制切换 SP → MSP</text>
+    <text x="478" y="162" font-size="11.5" class="body">强制进入特权级</text>
+    <text x="478" y="184" font-size="11" class="mono">LR ← EXC_RETURN</text>
+    <text x="478" y="206" font-size="11.5" class="body">bit2 记录来源栈：</text>
+    <text x="478" y="224" font-size="11" class="mono">0=MSP / 1=PSP</text>
+    <text x="478" y="246" font-size="10.5" class="muted">bit4 记录帧长 (1=基本)</text>
+  </g>
+
+  <!-- Card 4: x=678, w=168 -->
+  <g filter="url(#card-shadow)">
+    <rect x="678" y="88" width="168" height="176" rx="10" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.5"/>
+    <rect x="678" y="88" width="168" height="34" rx="10" fill="#F0EBFA"/>
+    <rect x="678" y="112" width="168" height="10" fill="#F0EBFA"/>
+    <text x="762" y="110" text-anchor="middle" font-size="12.5" class="label-purple">④ 执行 ISR 服务</text>
+    <text x="690" y="142" font-size="11.5" class="body">ISR 全程使用 MSP</text>
+    <text x="690" y="162" font-size="11.5" class="body">（主栈与任务栈隔离）</text>
+    <text x="690" y="184" font-size="11.5" class="body">可直接用普通 C 函数写</text>
+    <text x="690" y="206" font-size="11.5" class="body">ISR 内读 SP 得 MSP</text>
+    <text x="690" y="226" font-size="11.5" class="body">查故障任务须读 PSP</text>
+    <text x="690" y="248" font-size="10.5" class="muted">手写 SVC/PendSV 先存 LR</text>
+  </g>
+
+  <!-- Card 5: x=890, w=168 -->
+  <g filter="url(#card-shadow)">
+    <rect x="890" y="88" width="168" height="176" rx="10" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.5"/>
+    <rect x="890" y="88" width="168" height="34" rx="10" fill="#EAF4E4"/>
+    <rect x="890" y="112" width="168" height="10" fill="#EAF4E4"/>
+    <text x="974" y="110" text-anchor="middle" font-size="12.5" class="label-green">⑤ bx lr 异常返回</text>
+    <text x="902" y="142" font-size="11.5" class="body">硬件解析 EXC_RETURN：</text>
+    <text x="902" y="164" font-size="11" class="mono">bit3: 1=Thread / 0=Hdl</text>
+    <text x="902" y="184" font-size="11" class="mono">bit2: 0=MSP / 1=PSP</text>
+    <text x="902" y="204" font-size="11" class="mono">bit4: 1=基本 / 0=扩展</text>
+    <text x="902" y="228" font-size="11.5" class="body">从选定栈自动出栈</text>
+    <text x="902" y="248" font-size="10.5" class="muted">8字节对齐由 xPSR.bit9 还原</text>
+  </g>
+
+  <!-- 箭头连接 (gap=44px, y=176) -->
+  <line x1="210" y1="176" x2="248" y2="176" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text x="229" y="166" text-anchor="middle" font-size="10.5" class="muted">中断</text>
+
+  <line x1="422" y1="176" x2="460" y2="176" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <text x="441" y="166" text-anchor="middle" font-size="10.5" class="muted">切换</text>
+
+  <line x1="634" y1="176" x2="672" y2="176" stroke="#7B5FB5" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+  <text x="653" y="166" text-anchor="middle" font-size="10.5" class="muted">进ISR</text>
+
+  <line x1="846" y1="176" x2="884" y2="176" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <text x="865" y="166" text-anchor="middle" font-size="10.5" class="muted">bx lr</text>
+
+  <!-- 下部双列参考卡 (y=282..448) -->
+  <g filter="url(#card-shadow)">
+    <rect x="42" y="282" width="546" height="166" rx="10" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.4"/>
+    <rect x="42" y="282" width="546" height="32" rx="10" fill="#EDF3FA"/>
+    <rect x="42" y="304" width="546" height="10" fill="#EDF3FA"/>
+    <text x="58" y="303" font-size="12" class="label-blue">EXC_RETURN 常见魔数速查（硬件自动写入 LR）</text>
+
+    <text x="58" y="336" font-size="11" class="mono">0xFFFFFFF1</text>
+    <text x="148" y="336" font-size="11.5" class="body">bit3=0, bit2=0, bit4=1 → 返回 Handler，用 MSP（嵌套异常）</text>
+
+    <text x="58" y="362" font-size="11" class="mono">0xFFFFFFF9</text>
+    <text x="148" y="362" font-size="11.5" class="body">bit3=1, bit2=0, bit4=1 → 返回 Thread，用 MSP（裸机 main）</text>
+
+    <text x="58" y="388" font-size="11" class="mono">0xFFFFFFFD</text>
+    <text x="148" y="388" font-size="11.5" class="body">bit3=1, bit2=1, bit4=1 → 返回 Thread，用 PSP（RTOS 任务）</text>
+
+    <text x="58" y="414" font-size="11" class="mono">0xFFFFFFE1/E9/ED</text>
+    <text x="184" y="414" font-size="11.5" class="body">bit4=0 → 模式与栈同上，但出栈 FPU 扩展帧</text>
+
+    <text x="58" y="436" font-size="10.5" class="muted">提示：SVC / PendSV 中修改栈帧里保存的 PC 或切换 PSP，可实现 RTOS 切换</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="606" y="282" width="452" height="166" rx="10" fill="#FFFFFF" stroke="#D9534F" stroke-width="1.4"/>
+    <rect x="606" y="282" width="452" height="32" rx="10" fill="#FCEAEA"/>
+    <rect x="606" y="304" width="452" height="10" fill="#FCEAEA"/>
+    <text x="622" y="303" font-size="12" class="label-red">软件主动切栈与特权级陷阱（CONTROL 寄存器）</text>
+
+    <text x="622" y="336" font-size="11.5" class="body">1. 首次切任务：先 __set_PSP() 备栈，再置 SPSEL=1</text>
+    <text x="622" y="356" font-size="11" class="muted">   紧跟 __ISB() 冲刷流水线，保证后续指令立即生效</text>
+
+    <text x="622" y="380" font-size="11.5" class="body">2. nPRIV=1 是单程票：非特权下写 CONTROL 静默无效</text>
+    <text x="622" y="400" font-size="11" class="muted">   想重回特权态必须经 SVC 等异常由 Handler 模式改写</text>
+
+    <text x="622" y="424" font-size="11.5" class="body">3. HardFault 现场解析：先判 EXC_RETURN.bit2 再取栈</text>
+    <text x="622" y="440" font-size="10.5" class="muted">   注：8 字节对齐补 pad 由出栈时自动按 xPSR.bit9 扣除</text>
+  </g>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="478" width="1052" height="46" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="550" y="498" text-anchor="middle" font-size="12" class="label-blue">核心铁律：Handler 模式永远用 MSP 且永远特权，没有例外；硬件自动压栈 AAPCS 调用者保存组，使 C 函数可直接作 ISR</text>
+  <text x="550" y="516" text-anchor="middle" font-size="11" class="muted">双平台对照：TriCore 架构不使用压栈 8 字，而是通过硬件 CSA（Context Save Area）链表自动保存上下文</text>
+</svg>

@@ -1,1 +1,114 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="597px" preserveAspectRatio="none" style="width:485px;height:597px;background:#FFFFFF;" version="1.1" viewBox="0 0 485 597" width="485px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="392" x="39.5" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="356" x="57.5" y="42.0459">VxWorks &#24418;&#24577;&#65306;&#20687;&#19968;&#20010;&#23567; Unix &#36305;&#22312;&#35064;&#26426;&#19978;</text><!--cluster ??? RTP???????????--><g id="cluster_&#29992;&#25143;&#24577; RTP&#65288;&#23454;&#26102;&#36827;&#31243;&#65292;&#22320;&#22336;&#38548;&#31163;&#65289;"><path d="M78,76.7568 L379,76.7568 A10.5,10.5 0 0 1 386,83.7568 L393,122.5137 L389,122.5137 A7,7 0 0 1 396,129.5137 L396,214.0768 A7,7 0 0 1 389,221.0768 L78,221.0768 A7,7 0 0 1 71,214.0768 L71,83.7568 A7,7 0 0 1 78,76.7568 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.4;"/><line style="stroke:#AAB8CC;stroke-width:1.4;" x1="71" x2="393" y1="122.5137" y2="122.5137"/><text fill="#4A5A72" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="293" x="83" y="105.8027">&#29992;&#25143;&#24577; RTP&#65288;&#23454;&#26102;&#36827;&#31243;&#65292;&#22320;&#22336;&#38548;&#31163;&#65289;</text></g><!--cluster ???--><g id="cluster_&#20869;&#26680;&#24577;"><path d="M13,245.0768 L75,245.0768 A10.5,10.5 0 0 1 82,252.0768 L89,290.8337 L471,290.8337 A7,7 0 0 1 478,297.8337 L478,382.3868 A7,7 0 0 1 471,389.3868 L13,389.3868 A7,7 0 0 1 6,382.3868 L6,252.0768 A7,7 0 0 1 13,245.0768 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.4;"/><line style="stroke:#AAB8CC;stroke-width:1.4;" x1="6" x2="89" y1="290.8337" y2="290.8337"/><text fill="#4A5A72" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="54" x="18" y="274.1227">&#20869;&#26680;&#24577;</text></g><!--entity POSIX--><g id="elem_POSIX"><rect fill="#EAF4E4" height="70.3154" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="208" x="129" y="134.7568"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="69" x="147" y="166.5122">POSIX &#24212;&#29992;</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="172" x="147" y="183.6699">pthreads / mqueue / socket</text></g><!--entity WK--><g id="elem_WK"><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="137" x="22.5" y="303.0768"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="62" x="40.5" y="334.8322">Wind &#20869;&#26680;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="101" x="40.5" y="351.9899">&#20219;&#21153; / &#35843;&#24230; / IPC</text></g><!--entity Svc--><g id="elem_Svc"><rect fill="#F0EBFA" height="70.3154" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="227" x="234.5" y="303.0768"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="85" x="252.5" y="334.8322">VxWorks &#26381;&#21153;</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="191" x="252.5" y="351.9899">&#25991;&#20214;&#31995;&#32479; / &#32593;&#32476;&#26632; / C++ &#36816;&#34892;&#26102;</text></g><!--entity Bsp--><g id="elem_Bsp"><rect fill="#FDF0E3" height="53.1577" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="151" x="143.5" y="429.3868"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="115" x="161.5" y="461.1422">BSP&#65288;&#26495;&#32423;&#25903;&#25345;&#21253;&#65289;</text></g><!--entity Hw--><g id="elem_Hw"><rect fill="#FFF2CC" height="53.1577" rx="7" ry="7" style="stroke:#BF9000;stroke-width:1.6;" width="223" x="107.5" y="538.5468"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="187" x="125.5" y="570.3022">PowerPC / ARM / RISC-V &#30828;&#20214;</text></g><!--link POSIX to WK--><g id="link_POSIX_WK"><path d="M203.58,205.3768 C179.21,233.9268 148.647,269.7246 124.277,298.2546 " fill="none" id="POSIX-to-WK" style="stroke:#5A6B84;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><polygon fill="#5A6B84" points="120.38,302.8168,129.2669,298.5715,123.6275,299.015,123.184,293.3756,120.38,302.8168" style="stroke:#5A6B84;stroke-width:1.0;"/></g><!--link POSIX to Svc--><g id="link_POSIX_Svc"><path d="M256.83,205.3768 C276.56,233.9268 301.0573,269.3519 320.7873,297.8819 " fill="none" id="POSIX-to-Svc" style="stroke:#5A6B84;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><polygon fill="#5A6B84" points="324.2,302.8168,322.3708,293.1393,321.356,298.7044,315.791,297.6897,324.2,302.8168" style="stroke:#5A6B84;stroke-width:1.0;"/></g><!--link WK to Bsp--><g id="link_WK_Bsp"><path d="M129.06,373.6468 C148.66,391.3668 167.7197,408.6026 185.7897,424.9426 " fill="none" id="WK-to-Bsp" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="190.24,428.9668,186.2474,419.9636,186.5314,425.6133,180.8817,425.8973,190.24,428.9668" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link Svc to Bsp--><g id="link_Svc_Bsp"><path d="M309.65,373.6468 C289.89,391.3668 270.6546,408.6185 252.4546,424.9585 " fill="none" id="Svc-to-Bsp" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="247.99,428.9668,257.3592,425.9307,251.7105,425.6265,252.0147,419.9779,247.99,428.9668" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link Bsp to Hw--><g id="link_Bsp_Hw"><path d="M219,482.9068 C219,499.6368 219,515.3068 219,532.0568 " fill="none" id="Bsp-to-Hw" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="219,538.0568,223,529.0568,219,533.0568,215,529.0568,219,538.0568" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--SRC=[PP1XQzD07CRVvrFyxTkHz0kCWkkRbI6MLbTVz4sQ7brecel9nKv4w1ZJEYjpK2RCJDSDPX7HWh25fgDV9dSNN_Kh-4_Aj28SntFSFR__SyyzqpOilqb0q_9_5gFKylAEtx5KjaCwH6qtD1DF2ZEPHM1xjqRTjWVyzaBqzXQpKxv_58UzEFpA9qVms3Pt8Ravvi4ukGn5C8t3GuLH1nY51cMCTg1fkiHW9hKLHpVQUej0JWx7ed-3EAWyAYzcVVxza_XmdSm_ol7RnMp0Wma_w_qw7SghQ35xauCN2a0AqUqM9igL7rPBJu1FXyYfsmxRSOdUz20FdQS-yGaAZnfjmdAWUx1ylBxUSWcn2mNbvTyO_DM1E0ynndyJQgRTXELrtOwZY1-Ea9fCzldq2aMfNCpOjIq4DooV8FSV_rrf8dY7rhejJbx7qRNy6SdeC_hbxR6C0d7UHrrSMuDa_ZuP3R22Z5fzPY3MyLt78bdW5V16DUrBdCtbz8iO_X23FJuuo3f2uuRde96w-3OrhZP6kyGj5t7S_Se3t2kbQb7T1ZdwXh4oxsONhS-9PT4kMfUbQLe1lxXom6GA_bbL2-ai9GrwfzFPgTxi_WO0]--></g></svg>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="540" viewBox="0 0 1080 540">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1080" height="540" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="540" y="34" text-anchor="middle" font-size="18" class="title">VxWorks 形态：像一个小 Unix 跑在裸机上</text>
+  <text x="540" y="54" text-anchor="middle" font-size="12" class="subtitle">动态创建 + 完整 POSIX + 地址隔离 RTP（对照 AUTOSAR OS 静态哲学）</text>
+
+  <!-- 3. 左侧分层架构主栈 -->
+  <!-- Layer 1: 用户态 RTP -->
+  <rect x="24" y="72" width="696" height="78" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="36" y="99" width="116" height="24" rx="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="94" y="115" text-anchor="middle" font-size="12" class="label-green">用户态 · RTP</text>
+
+  <rect x="166" y="82" width="536" height="58" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="434" y="104" text-anchor="middle" font-size="12.5" class="label-green">POSIX 应用（实时进程 · 地址空间隔离）</text>
+  <text x="434" y="125" text-anchor="middle" font-size="11.5" class="body">pthreads / mqueue / socket / 信号 / 定时器（可动态创建）</text>
+
+  <!-- Layer 2: 内核态 -->
+  <rect x="24" y="174" width="696" height="96" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="36" y="210" width="116" height="24" rx="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="94" y="226" text-anchor="middle" font-size="12" class="label-blue">内核态</text>
+
+  <rect x="166" y="184" width="256" height="76" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="294" y="206" text-anchor="middle" font-size="12.5" class="label-blue">Wind 内核</text>
+  <text x="294" y="227" text-anchor="middle" font-size="11.5" class="body">taskSpawn 动态任务 · 固定优先级抢占</text>
+  <text x="294" y="245" text-anchor="middle" font-size="11.5" class="body">256 级优先级（0 最高）· 信号量/IPC</text>
+
+  <rect x="446" y="184" width="256" height="76" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="574" y="206" text-anchor="middle" font-size="12.5" class="label-purple">VxWorks 系统服务</text>
+  <text x="574" y="227" text-anchor="middle" font-size="11.5" class="body">文件系统 · TCP/IP 网络协议栈</text>
+  <text x="574" y="245" text-anchor="middle" font-size="11.5" class="body">C++ 运行时 · 调试代理与日志</text>
+
+  <!-- Layer 3: BSP -->
+  <rect x="24" y="294" width="696" height="58" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="36" y="311" width="116" height="24" rx="12" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.2"/>
+  <text x="94" y="327" text-anchor="middle" font-size="12" class="label-orange">硬件抽象</text>
+
+  <rect x="166" y="302" width="536" height="42" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="434" y="327" text-anchor="middle" font-size="12.5" class="label-orange">BSP（板级支持包）：板级初始化 · 中断控制器 · 外设驱动</text>
+
+  <!-- Layer 4: 硬件 -->
+  <rect x="24" y="376" width="696" height="56" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <rect x="36" y="392" width="116" height="24" rx="12" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
+  <text x="94" y="408" text-anchor="middle" font-size="12" class="label-yellow">处理器硬件</text>
+
+  <rect x="166" y="384" width="536" height="40" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="434" y="408" text-anchor="middle" font-size="12.5" class="label-yellow">PowerPC / ARM / RISC-V 硬件平台（航天 · 航电 · 高端工控）</text>
+
+  <!-- 层间竖向连接线（零交叉正交对齐） -->
+  <line x1="294" y1="140" x2="294" y2="181" stroke="#5A6B84" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arr-slate)"/>
+  <text x="302" y="165" font-size="11" class="muted">系统调用 (syscall)</text>
+
+  <line x1="574" y1="140" x2="574" y2="181" stroke="#5A6B84" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arr-slate)"/>
+  <text x="582" y="165" font-size="11" class="muted">POSIX / I/O 请求</text>
+
+  <line x1="294" y1="260" x2="294" y2="299" stroke="#7A96BC" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <line x1="574" y1="260" x2="574" y2="299" stroke="#7B5FB5" stroke-width="1.6" marker-end="url(#arr-purple)"/>
+  <line x1="434" y1="344" x2="434" y2="381" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+
+  <!-- 4. 右侧参考栏 -->
+  <rect x="738" y="72" width="318" height="178" rx="12" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="746" y="80" width="302" height="26" rx="8" fill="#EDF3FA"/>
+  <text x="897" y="97" text-anchor="middle" font-size="12.5" class="label-blue">Wind 内核机制与认证变体</text>
+  <text x="754" y="128" font-size="11.5" class="body">• 运行时 taskSpawn 创建，内核高度可抢占</text>
+  <text x="754" y="156" font-size="11.5" class="body">• 256 优先级：0 最高（与 FreeRTOS 相反）</text>
+  <text x="754" y="184" font-size="11.5" class="body">• 互斥量带优先级继承（防优先级反转）</text>
+  <text x="754" y="212" font-size="11.5" class="body">• 变体：VxWorks 653 (ARINC 653 分区)</text>
+  <text x="762" y="232" font-size="11" class="muted">与 VxWorks Cert (DO-178C 航电认证版)</text>
+
+  <rect x="738" y="266" width="318" height="166" rx="12" fill="#FFFFFF" stroke="#D9534F" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <rect x="746" y="274" width="302" height="26" rx="8" fill="#FCEAEA"/>
+  <text x="897" y="291" text-anchor="middle" font-size="12.5" class="label-red">vs AUTOSAR OS 哲学对照</text>
+  <text x="754" y="322" font-size="11.5" class="body">• VxWorks：动态 + 完整 POSIX，灵活度高</text>
+  <text x="754" y="350" font-size="11.5" class="body">• AUTOSAR：编译期静态定死，可证明实时</text>
+  <text x="754" y="378" font-size="11.5" class="body">• RTP 进程隔离 ≠ MPU 分区（认证体系异）</text>
+  <text x="754" y="406" font-size="11.5" class="body">• 车规量产主线不用（闭源/授权/动态不合）</text>
+
+  <!-- 5. 底部工程总结栏 -->
+  <rect x="24" y="452" width="1032" height="68" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="477" text-anchor="middle" font-size="12.5" class="label-blue">工程认门牌三要点：① Wind River 商业闭源 + 完整 POSIX；② 固定优先级抢占且数字越小越高；③ 653 版对应航电时空隔离</text>
+  <text x="540" y="501" text-anchor="middle" font-size="11" class="muted">跨 RTOS 避坑：VxWorks 优先级 0 最高、FreeRTOS 0 最低，切勿凭直觉反向；ISR 严格区分于任务上下文，禁止调用可阻塞内核接口。</text>
+</svg>

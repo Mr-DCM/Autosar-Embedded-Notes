@@ -69,15 +69,15 @@
   <text x="1022" y="162" text-anchor="middle" font-size="11.5" fill="#4A5A72">目标区清空</text>
 
   <!-- Exception return path from 安全解锁 -> App运行 (routed cleanly ABOVE top row) -->
-  <path d="M 814 112 L 814 76 L 160 76 L 160 110" fill="none" stroke="#D9534F" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#arr-red)"/>
-  <rect x="380" y="64" width="218" height="22" rx="6" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.1"/>
-  <text x="489" y="79" text-anchor="middle" font-size="11.2" font-weight="bold" fill="#A12F2B">S3 超时 / 27 超次 (NRC 0x36/0x37)</text>
+  <path d="M 814 112 L 814 78 L 160 78 L 160 110" fill="none" stroke="#D9534F" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#arr-red)"/>
+  <rect x="380" y="51" width="218" height="22" rx="6" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.1"/>
+  <text x="489" y="66" text-anchor="middle" font-size="11.2" font-weight="bold" fill="#A12F2B">S3 超时 / 27 超次 (NRC 0x36/0x37)</text>
 
   <!-- Turn down S5 (擦除) -> S6 (下载中) -->
   <line x1="1022" y1="178" x2="1022" y2="314" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr)"/>
-  <rect x="950" y="226" width="144" height="38" rx="6" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1"/>
-  <text x="1022" y="242" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#2F4B6E">34 通过</text>
-  <text x="1022" y="257" text-anchor="middle" font-size="10.8" fill="#4A5A72">地址 / 大小合法</text>
+  <rect x="866" y="226" width="144" height="38" rx="6" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1"/>
+  <text x="938" y="242" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#2F4B6E">34 通过</text>
+  <text x="938" y="257" text-anchor="middle" font-size="10.8" fill="#4A5A72">地址 / 大小合法</text>
 
   <!-- MIDDLE/BOTTOM ROW (Right -> Left): 下载中 -> 校验 -> 激活 -> 复位 -->
   <!-- S6: 下载中 -->
@@ -120,24 +120,24 @@
 
   <!-- Return path S9 (复位) -> S1 (App运行) -->
   <path d="M 230 351 L 178 351 L 178 180" fill="none" stroke="#5B9A4D" stroke-width="2" marker-end="url(#arr-green)"/>
-  <rect x="130" y="236" width="144" height="38" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.1"/>
-  <text x="202" y="252" text-anchor="middle" font-size="11.2" font-weight="bold" fill="#3F6F35">BL 校验镜像头有效</text>
-  <text x="202" y="267" text-anchor="middle" font-size="10.8" fill="#3F6F35">跳转运行新 App</text>
+  <rect x="190" y="236" width="144" height="38" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.1"/>
+  <text x="262" y="252" text-anchor="middle" font-size="11.2" font-weight="bold" fill="#3F6F35">BL 校验镜像头有效</text>
+  <text x="262" y="267" text-anchor="middle" font-size="10.8" fill="#3F6F35">跳转运行新 App</text>
 
   <!-- Error Branch: 校验 -> 激活失败 -> App运行 -->
   <line x1="792" y1="384" x2="792" y2="478" stroke="#D9534F" stroke-width="1.8" marker-end="url(#arr-red)"/>
-  <rect x="702" y="414" width="180" height="36" rx="6" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.1"/>
-  <text x="792" y="429" text-anchor="middle" font-size="11.2" font-weight="bold" fill="#A12F2B">CRC / 签名不符</text>
-  <text x="792" y="444" text-anchor="middle" font-size="10.5" fill="#A12F2B">拒绝激活，保持 / 回滚</text>
+  <rect x="602" y="414" width="176" height="36" rx="6" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.1"/>
+  <text x="690" y="429" text-anchor="middle" font-size="11.2" font-weight="bold" fill="#A12F2B">CRC / 签名不符</text>
+  <text x="690" y="444" text-anchor="middle" font-size="10.5" fill="#A12F2B">拒绝激活，保持 / 回滚</text>
 
   <rect x="716" y="482" width="152" height="58" rx="14" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.8"/>
   <text x="792" y="508" text-anchor="middle" font-size="14" font-weight="bold" fill="#A12F2B">激活失败</text>
   <text x="792" y="527" text-anchor="middle" font-size="11.2" fill="#A12F2B">新镜像标记无效</text>
 
   <!-- Return path 激活失败 -> App运行 (routed cleanly along bottom-left, clear of green badge!) -->
-  <path d="M 716 511 L 106 511 L 106 180" fill="none" stroke="#D9534F" stroke-width="1.7" stroke-dasharray="5,3" marker-end="url(#arr-red)"/>
-  <rect x="330" y="499" width="208" height="24" rx="6" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.1"/>
-  <text x="434" y="515" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#A12F2B">回滚旧分区启动（详见 03 篇双分区）</text>
+  <path d="M 716 518 L 106 518 L 106 180" fill="none" stroke="#D9534F" stroke-width="1.7" stroke-dasharray="5,3" marker-end="url(#arr-red)"/>
+  <rect x="330" y="486" width="208" height="24" rx="6" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.1"/>
+  <text x="434" y="502" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#A12F2B">回滚旧分区启动（详见 03 篇双分区）</text>
 
   <!-- Legend / Note Bar -->
   <rect x="30" y="564" width="1060" height="40" rx="10" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.3"/>

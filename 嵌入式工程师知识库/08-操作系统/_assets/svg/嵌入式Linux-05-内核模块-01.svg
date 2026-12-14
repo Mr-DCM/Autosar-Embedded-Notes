@@ -1,1 +1,91 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="763px" preserveAspectRatio="none" style="width:787px;height:763px;background:#FFFFFF;" version="1.1" viewBox="0 0 787 763" width="787px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="331" x="220.75" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="295" x="238.75" y="42.0459">&#20869;&#26680;&#27169;&#22359;&#29983;&#21629;&#21608;&#26399; vs MCU &#22266;&#20214;&#21333;&#20307;</text><g id="S1"><rect fill="#FFF2CC" height="99.5137" rx="7" ry="7" style="stroke:#BF9000;stroke-width:1.6;" width="213" x="61" y="153.7568"/><line style="stroke:#BF9000;stroke-width:1.6;" x1="61" x2="274" y1="227.2705" y2="227.2705"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="54" x="140.5" y="185.8027">&#26410;&#21152;&#36733;</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="177" x="79" y="209.5596">&#65288;.ko &#22312;&#25991;&#20214;&#31995;&#32479;&#37324;&#65289;</text></g><g id="S2"><rect fill="#EAF4E4" height="99.5137" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="234" x="50.5" y="358.2668"/><line style="stroke:#5B9A4D;stroke-width:1.6;" x1="50.5" x2="284.5" y1="431.7805" y2="431.7805"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="54" x="140.5" y="390.3127">&#24050;&#21152;&#36733;</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="198" x="68.5" y="414.0696">&#65288;&#31526;&#21495;&#24182;&#20837;&#20869;&#26680;&#31526;&#21495;&#34920;&#65289;</text></g><g id="S3"><rect fill="#EDF3FA" height="75.7568" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="90" x="122.5" y="562.7868"/><line style="stroke:#7A96BC;stroke-width:1.6;" x1="122.5" x2="212.5" y1="612.5437" y2="612.5437"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="54" x="140.5" y="594.8327">&#24050;&#21368;&#36733;</text></g><ellipse cx="167.5" cy="86.7568" fill="#1F3A5F" rx="10" ry="10" style="stroke:#1F3A5F;stroke-width:1.0;"/><g id="elem_GMN10"><path d="M569.5,384.8668 L569.5,431.1823 A7,7 0 0 0 576.5,438.1823 L772.5,438.1823 A7,7 0 0 0 779.5,431.1823 L779.5,387.8668 L769.5,377.8668 L576.5,377.8668 A7,7 0 0 0 569.5,384.8668 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><path d="M769.5,377.8668 L769.5,384.3668 A3.5,3.5 0 0 0 773,387.8668 L779.5,387.8668 L769.5,377.8668 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="109" x="583.5" y="404.6222">/proc/modules &#19982;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="173" x="583.5" y="421.7799">/sys/module/&lt;name&gt;/ &#21487;&#35265;</text></g><g id="elem_GMN13"><path d="M6,702.5368 L6,748.8523 A7,7 0 0 0 13,755.8523 L322,755.8523 A7,7 0 0 0 329,748.8523 L329,705.5368 L319,695.5368 L171.5,695.5368 L167.5,638.9068 L163.5,695.5368 L13,695.5368 A7,7 0 0 0 6,702.5368 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><path d="M319,695.5368 L319,702.0368 A3.5,3.5 0 0 0 322.5,705.5368 L329,705.5368 L319,695.5368 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="218" x="20" y="722.2922">MCU &#23545;&#29031;&#65306;&#19981;&#23384;&#22312;&#36816;&#34892;&#26102;&#35013;&#21368;&#29366;&#24577;&#26426;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="286" x="20" y="739.4499">&#22266;&#20214;&#28903;&#24405;&#21363;&#25972;&#20307;&#29983;&#25928;&#65292;&#25913;&#20219;&#20309;&#19968;&#34892;&#37117;&#35201;&#37325;&#21047;&#20840;&#38236;&#20687;</text></g><!--link *start* to S1--><g id="link_*start*_S1"><path d="M167.5,97.1468 C167.5,109.5168 167.5,126.1668 167.5,147.3168 " fill="none" id="*start*-to-S1" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="167.5,153.3168,171.5,144.3168,167.5,148.3168,163.5,144.3168,167.5,153.3168" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link S1 to S2--><g id="link_S1_S2"><path d="M167.5,253.5368 C167.5,285.2568 167.5,320.4068 167.5,352.1068 " fill="none" id="S1-to-S2" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="167.5,358.1068,171.5,349.1068,167.5,353.1068,163.5,349.1068,167.5,358.1068" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="111" x="235" y="302.9641">insmod/modprobe</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="228" x="176.5" y="318.802">module_init &#34987;&#35843;&#65288;&#27880;&#20876;&#39537;&#21160;/&#23383;&#31526;&#35774;&#22791;...&#65289;</text></g><!--link S2 to S3--><g id="link_S2_S3"><path d="M167.5,458.1168 C167.5,490.6668 167.5,526.6968 167.5,556.4768 " fill="none" id="S2-to-S3" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="167.5,562.4768,171.5,553.4768,167.5,557.4768,163.5,553.4768,167.5,562.4768" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="131" x="195.5" y="507.4841">rmmod&#65288;&#24341;&#29992;&#35745;&#25968;=0&#65289;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="169" x="176.5" y="523.322">module_exit &#34987;&#35843;&#65288;&#36870;&#24207;&#27880;&#38144;&#65289;</text></g><!--link S2 to S2--><g id="link_S2_S2"><path d="M284.67,388.8668 C325.98,388.5568 359.5,394.9468 359.5,408.0268 C359.5,421.1068 331.9798,427.5419 290.6698,427.2319 " fill="none" id="S2-to-S2" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="284.67,427.1868,293.6397,431.2543,289.6699,427.2244,293.6998,423.2545,284.67,427.1868" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="164" x="373.5" y="413.2241">&#20854;&#20182;&#27169;&#22359;&#20381;&#36182;&#23427;&#65292;&#24341;&#29992;&#35745;&#25968; +1</text></g><!--link S2 to GMN10--><g id="link_S2_GMN10"><path d="M284.88,408.0268 C313.71,408.0268 336.5,408.0268 336.5,408.0268 C336.5,408.0268 505.5,408.0268 505.5,408.0268 C505.5,408.0268 535.02,408.0268 569.39,408.0268 " fill="none" id="S2-GMN10" style="stroke:#5A6B84;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/></g><!--SRC=[LP9DSz9G58Rt-HNNBdL8RDavbOrhLuuhwpXGhcsc-UYGe7O7mmIG0R5J0exIeVXHuaTf5UKhfFwPd9kR5N_10r46PvAPcpFl-vptvfmRihQhPDEKYAAqUanTLmpfCAigCNEVgZHsa19b_19CsLGeWQB5piRCwS9fAsXquDY3OuUrE-IPGUxVUqZWtTHtXr2pVUz4CCoaISa6Qt-1oXdtl1rjFYkB1pg1jiEQ9HG60pTmEs6fEf-zt219WppO9DlRHrHHzEU9n3y0Z7wi0O9lvr0VmMG8rgSeJbJXNMT5sKBANePIxNz8ROoGI157HKh9KXGyklcOn689x2rW- -LfYzmXicQeUbh2zp2Zf-YEXgUiGf_8ccmI_luhlofW6ZPme5WDFt-7YYF1HGkpyFurV2o9eeXn14GjYN4aPbH4e0TcTj1mUB_BxAkxjr6rOjCNw-mmLuHf7Jk4ZTmwQv4EhA7lDgD1-DUd_5SJ-kYfhhF9hKr1q_7o6NbltoJwKxGAX4XudrqfwcWGV_ngKJEEZBybQLjBgZGX4QXVybvUe5gQB2WHAgMRfgukMN7qBMT-EGcitdpsrX_NuE8D3fV_VisxLTOQyWyM_lIWCcIvF6jFqH0jI53eWMT3RS3idxWfk4dCBcDwrfZuhkjxjZ_E8I4iUFmy7vPgK1w1vOHs6mhrLQ0_]--></g></svg>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="520" viewBox="0 0 1100 520">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1100" height="520" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="550" y="34" text-anchor="middle" font-size="18" class="title">内核模块生命周期 vs MCU 固件单体</text>
+  <text x="550" y="54" text-anchor="middle" font-size="12" class="subtitle">Linux 将可插拔驱动拆成运行时装卸的 .ko；MCU 全部静态链接为单一 .elf 整镜像</text>
+
+  <!-- 3. 状态机主区 -->
+  <rect x="24" y="72" width="1052" height="338" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 初始态标记 -->
+  <circle cx="52" cy="206" r="8" fill="#1F3A5F"/>
+  <line x1="60" y1="206" x2="92" y2="206" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- State 1: 未加载 -->
+  <rect x="96" y="156" width="206" height="100" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6" filter="url(#card-shadow)"/>
+  <text x="199" y="182" text-anchor="middle" font-size="12.5" class="label-yellow">未加载（磁盘态 .ko）</text>
+  <text x="199" y="206" text-anchor="middle" font-size="11.5" class="body">位于 /lib/modules/ 文件系统</text>
+  <text x="199" y="226" text-anchor="middle" font-size="11" class="muted">未并入内核，modinfo 查 vermagic</text>
+
+  <!-- Transition 1 -> 2 -->
+  <line x1="302" y1="206" x2="452" y2="206" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <text x="378" y="176" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3F6F35">insmod / modprobe</text>
+  <text x="378" y="194" text-anchor="middle" font-size="10.5" class="muted">校验 vermagic 与依赖</text>
+  <text x="378" y="225" text-anchor="middle" font-size="11" class="body">调 module_init() 注册</text>
+
+  <!-- State 2: 已加载 -->
+  <rect x="456" y="148" width="274" height="116" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6" filter="url(#card-shadow)"/>
+  <text x="593" y="174" text-anchor="middle" font-size="12.5" class="label-green">已加载（内核运行态）</text>
+  <text x="593" y="198" text-anchor="middle" font-size="11.5" class="body">符号并入内核符号表 (EXPORT_SYMBOL)</text>
+  <text x="593" y="218" text-anchor="middle" font-size="11.5" class="body">/proc/modules (lsmod) 可见计数</text>
+  <text x="593" y="238" text-anchor="middle" font-size="11" class="muted">/sys/module/&lt;name&gt;/ 可见运行参数</text>
+
+  <!-- 自环引用计数 +1（在 State 2 上方，胶囊标签位于连线正上方不重叠） -->
+  <rect x="454" y="80" width="278" height="24" rx="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="593" y="96" text-anchor="middle" font-size="11" class="label-green">其他模块依赖或设备打开 → 引用计数 +1</text>
+  <path d="M 542 148 L 542 114 L 644 114 L 644 145" fill="none" stroke="#5B9A4D" stroke-width="1.6" marker-end="url(#arr-green)"/>
+
+  <!-- Transition 2 -> 3 -->
+  <line x1="730" y1="206" x2="880" y2="206" stroke="#7A96BC" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <text x="806" y="182" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2F4B6E">rmmod（引用计数 = 0）</text>
+  <text x="806" y="225" text-anchor="middle" font-size="11" class="body">调 module_exit() 逆序注销</text>
+
+  <!-- State 3: 已卸载 -->
+  <rect x="884" y="156" width="170" height="100" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6" filter="url(#card-shadow)"/>
+  <text x="969" y="182" text-anchor="middle" font-size="12.5" class="label-blue">已卸载</text>
+  <text x="969" y="206" text-anchor="middle" font-size="11.5" class="body">释放设备号 / 中断 / 内存</text>
+  <text x="969" y="226" text-anchor="middle" font-size="11" class="muted">.ko 仍在文件系统可重载</text>
+
+  <!-- 底部回环：可重新装载 -->
+  <path d="M 969 256 L 969 292 L 199 292 L 199 259" fill="none" stroke="#5A6B84" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arr-slate)"/>
+  <rect x="424" y="302" width="332" height="22" rx="11" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.1"/>
+  <text x="590" y="317" text-anchor="middle" font-size="11" class="muted">无需重刷整机：可随时重新 modprobe 或热替换单模块</text>
+
+  <!-- 内核态编程军规条 -->
+  <rect x="46" y="338" width="1008" height="56" rx="8" fill="#FFFFFF" stroke="#D8B74B" stroke-width="1.2"/>
+  <text x="550" y="360" text-anchor="middle" font-size="11.5" class="label-yellow">内核态编程军规：① 无 libc（用 pr_info / kmalloc）；② 小栈（8～16KB 禁大数组）；③ 持锁/中断上下文禁睡眠（防 oops/panic）</text>
+  <text x="550" y="381" text-anchor="middle" font-size="11" class="muted">依赖提醒：insmod 不解析前置依赖易报 Unknown symbol；日常装卸用 modprobe（按 modules.dep 自动顺序加载）。</text>
+
+  <!-- 4. 底部 MCU 对照栏 -->
+  <rect x="24" y="424" width="1052" height="74" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.3"/>
+  <text x="550" y="450" text-anchor="middle" font-size="12.5" class="label-red">MCU 固件单体对照（TC377 / S32K）：不存在运行时装卸状态机</text>
+  <text x="550" y="476" text-anchor="middle" font-size="11.5" class="body">全部代码与静态配置链接为单一 .elf 烧录进 Flash；全局符号天然可见，改任何一行均须重编重刷全镜像。</text>
+</svg>

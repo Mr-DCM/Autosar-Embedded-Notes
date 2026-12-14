@@ -1,1 +1,154 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="776px" preserveAspectRatio="none" style="width:475px;height:776px;background:#FFFFFF;" version="1.1" viewBox="0 0 475 776" width="475px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="378" x="47" y="15"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="342" x="65" y="52.0459">&#20174;&#26426;&#36880;&#24103;&#33258;&#21516;&#27493;&#27969;&#31243;&#65288;&#20813;&#26230;&#25391;&#30340;&#26680;&#24515;&#26426;&#21046;&#65289;</text><ellipse cx="205.5" cy="90.7568" fill="#1F3A5F" rx="10" ry="10" style="stroke:#5A6B84;stroke-width:1.0;"/><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="140" x="135.5" y="120.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="64" x="153.5" y="152.5122">&#25910;&#21040; Break</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="104" x="153.5" y="169.6699">&#22797;&#20301;&#27874;&#29305;&#29575;&#29366;&#24577;&#26426;</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="196" x="107.5" y="211.0723"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="133" x="125.5" y="242.8276">&#25429;&#33719; Sync &#23383;&#33410; (0x55)</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="160" x="125.5" y="259.9854">&#36830;&#32493; 5 &#20010;&#19979;&#38477;&#27839;&#26102;&#21051; t0~t4</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="190" x="110.5" y="301.3877"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="154" x="128.5" y="333.1431">&#20301;&#26102;&#38388; Tbit = (t4 - t0) / 8</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="153" x="128.5" y="350.3008">(5 &#20010;&#19979;&#38477;&#27839;&#36328; 8 &#20010;&#20301;&#21608;&#26399;)</text><polygon fill="#FFF2CC" points="113.5,391.7031,297.5,391.7031,309.5,408.282,297.5,424.8608,113.5,424.8608,101.5,408.282,113.5,391.7031" style="stroke:#BF9000;stroke-width:1.6;"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="168" x="121.5" y="413.4585">Tbit &#19982;&#24403;&#21069;&#20998;&#39057;&#20559;&#24046; &lt; &#38408;&#20540;?</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="12" x="81.5" y="397.1414">&#26159;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="72" x="317.5" y="397.1414">&#21542;&#65292;&#20559;&#24046;&#36807;&#22823;</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="161" x="11" y="434.8608"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="91" x="29" y="466.6162">&#24494;&#35843;&#20998;&#25968;&#20998;&#39057;&#27604;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="125" x="29" y="483.7739">(&#25968;&#23383;&#38145;&#30456;&#65292;&#24179;&#28369;&#25910;&#25947;)</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="127" x="256" y="434.8608"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="91" x="274" y="466.6162">&#30452;&#25509;&#37325;&#35774;&#20998;&#39057;&#27604;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="86" x="274" y="483.7739">(&#25429;&#33719;&#26032;&#27874;&#29305;&#29575;)</text><polygon fill="#FFF2CC" points="205.5,515.1763,217.5,527.1763,205.5,539.1763,193.5,527.1763,205.5,515.1763" style="stroke:#BF9000;stroke-width:1.6;"/><path d="M296,555.5974 L296,590.334 L276,594.334 L296,598.334 L296,633.0706 A0,0 0 0 0 296,633.0706 L463,633.0706 A0,0 0 0 0 463,633.0706 L463,565.5974 L453,555.5974 L296,555.5974 A0,0 0 0 0 296,555.5974 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><path d="M453,555.5974 L453,565.5974 L463,565.5974 L453,555.5974 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="117" x="310" y="582.3528">&#24103;&#20869;&#19981;&#20877;&#36880;&#20301;&#37325;&#21516;&#27493;</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="130" x="310" y="599.5105">&#8212;&#8212;&#36825;&#26159; LIN &#19982; CAN</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="65" x="310" y="616.6682">&#30340;&#26412;&#36136;&#24046;&#24322;</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="141" x="135" y="559.1763"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="91" x="153" y="590.9316">&#25353;&#26657;&#27491;&#21518;&#27874;&#29305;&#29575;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="105" x="153" y="608.0894">&#25509;&#25910; PID / &#21457;&#21709;&#24212;</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="166" x="122.5" y="653.0706"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="130" x="140.5" y="684.8259">&#24103;&#32467;&#26463;&#65292;&#31561;&#24453;&#19979;&#19968;&#24103;&#22836;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="78" x="140.5" y="701.9836">&#37325;&#26032;&#26657;&#20934;&#19968;&#27425;</text><ellipse cx="205.5" cy="754.386" fill="none" rx="11" ry="11" style="stroke:#5A6B84;stroke-width:1.0;"/><ellipse cx="205.5" cy="754.386" fill="#1F3A5F" rx="6" ry="6" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="205.5" x2="205.5" y1="100.7568" y2="120.7568"/><polygon fill="#5A6B84" points="201.5,110.7568,205.5,120.7568,209.5,110.7568,205.5,114.7568" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="205.5" x2="205.5" y1="191.0723" y2="211.0723"/><polygon fill="#5A6B84" points="201.5,201.0723,205.5,211.0723,209.5,201.0723,205.5,205.0723" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="205.5" x2="205.5" y1="281.3877" y2="301.3877"/><polygon fill="#5A6B84" points="201.5,291.3877,205.5,301.3877,209.5,291.3877,205.5,295.3877" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="101.5" x2="91.5" y1="408.282" y2="408.282"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="91.5" x2="91.5" y1="408.282" y2="434.8608"/><polygon fill="#5A6B84" points="87.5,424.8608,91.5,434.8608,95.5,424.8608,91.5,428.8608" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="309.5" x2="319.5" y1="408.282" y2="408.282"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="319.5" x2="319.5" y1="408.282" y2="434.8608"/><polygon fill="#5A6B84" points="315.5,424.8608,319.5,434.8608,323.5,424.8608,319.5,428.8608" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="91.5" x2="91.5" y1="505.1763" y2="527.1763"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="91.5" x2="193.5" y1="527.1763" y2="527.1763"/><polygon fill="#5A6B84" points="183.5,523.1763,193.5,527.1763,183.5,531.1763,187.5,527.1763" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="319.5" x2="319.5" y1="505.1763" y2="527.1763"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="319.5" x2="217.5" y1="527.1763" y2="527.1763"/><polygon fill="#5A6B84" points="227.5,523.1763,217.5,527.1763,227.5,531.1763,223.5,527.1763" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="205.5" x2="205.5" y1="371.7031" y2="391.7031"/><polygon fill="#5A6B84" points="201.5,381.7031,205.5,391.7031,209.5,381.7031,205.5,385.7031" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="205.5" x2="205.5" y1="539.1763" y2="559.1763"/><polygon fill="#5A6B84" points="201.5,549.1763,205.5,559.1763,209.5,549.1763,205.5,553.1763" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="205.5" x2="205.5" y1="629.4917" y2="653.0706"/><polygon fill="#5A6B84" points="201.5,643.0706,205.5,653.0706,209.5,643.0706,205.5,647.0706" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="205.5" x2="205.5" y1="723.386" y2="743.386"/><polygon fill="#5A6B84" points="201.5,733.386,205.5,743.386,209.5,733.386,205.5,737.386" style="stroke:#5A6B84;stroke-width:1.0;"/><!--SRC=[LP9BJnfH5CVtyobETyC2S269WPgcZur9Ovgqozdu6Ej470oCIRjfG2iFOKO8KAJG2XOhCV98fJ3AwxiqS-xChFWAFOC9YSdTt7lE__U_zt_kCqdU2XvkY-3nU1TB2OM24U_1uNxGhUoA-w9xRzCZqOvJ92KeWZ7KMFN1ZcPHlxOIDvZDiDOL-nipc-dPA8adAYltMQPZVl_AQZfEZwaPa_tPACL5b8smmlbPeO_9BhmAYnjxWemDrHYhxExIJDsRMi8yxRDeZ3G1QbIBbZQ0zv_bBS1MoJez0dxfay_d4cHh-jCSji07XdvZw6cxhB8_KrOYy12KfI_ACiaTRAblbthmOLDIO1LuPHdSL7Q15rO4cN-gjWPDM9cVZ5NCDLdrmXNWf1tWvsf3rt2SnvIAoRXzcSFO6GxQy1piyoH6HozSG579mBFpZei3yEEaRNMFgPSLkuyArYcGfRDjbUn2pApeir46x-_OC4U1i6A5tCHWH0GUix-Tqjp1cYQmSJr7cfKUqwxiX6gr9q-GyvJOj-uYGuSaRqixb60cnMfrrlg5MMrH5cJYa2UyMtj3IU1P3lCgFXG2d1nIH0XB7tSLy0ED5-CdXgvYNALfKoha_JXjGVuNBT2ofcLwCBnTMtVoWTSlrmNPcNlrrkerwVOuEkByn367UVRZWXvbjb8u8MRQqACElz4JPA8wbw_LCH6dOtPR3z1F2Hty1m00]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="530" viewBox="0 0 1080 530">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 11px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1080" height="530" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="540" y="34" text-anchor="middle" font-size="18" class="title">LIN 从机逐帧自同步流程（免晶振的核心机制）</text>
+  <text x="540" y="54" text-anchor="middle" font-size="12" class="subtitle">帧头 Sync 字节 (0x55) 提供 5 个等距下降沿测出 Tbit，分数分频逐帧追频，帧内靠 ±2% 预算维持</text>
+
+  <!-- 3. 主视觉区 -->
+  <rect x="24" y="70" width="1032" height="384" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 上部：Sync 0x55 帧头物理波形测量示意 -->
+  <rect x="42" y="82" width="996" height="136" rx="10" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.2"/>
+  <text x="58" y="102" font-size="12" class="label-blue">帧头 Sync (0x55) 边沿测频原理（LSB first：0 1 0 1 0 1 0 1 0 1）</text>
+  <text x="1022" y="102" text-anchor="end" font-size="11" class="mono">Tbit = (t4 − t0) / 8</text>
+
+  <!-- 波形标注段背景色带（高度 18 < 24，不误判叶卡片） -->
+  <rect x="64" y="110" width="144" height="18" rx="4" fill="#EDF3FA"/>
+  <text x="136" y="123" text-anchor="middle" font-size="10.5" class="label-blue">Break ≥13 bit + Delim</text>
+  <rect x="216" y="110" width="440" height="18" rx="4" fill="#FFF2CC"/>
+  <text x="436" y="123" text-anchor="middle" font-size="10.5" class="label-yellow">Sync Byte 0x55（5 个下降沿 t0～t4 跨 8 个位周期）</text>
+  <rect x="664" y="110" width="350" height="18" rx="4" fill="#EAF4E4"/>
+  <text x="839" y="123" text-anchor="middle" font-size="10.5" class="label-green">PID 场 &amp; Response 数据场（帧内不再逐位重同步）</text>
+
+  <!-- 数字波形折线（高电平 y=138, 低电平 y=164） -->
+  <polyline points="56,138 64,138 64,164 176,164 176,138 216,138 216,164 260,164 260,138 304,138 304,164 348,164 348,138 392,138 392,164 436,164 436,138 480,138 480,164 524,164 524,138 568,138 568,164 612,164 612,138 664,138 664,164 708,164 708,138 752,138 752,164 820,164 820,138 892,138 892,164 956,164 956,138 1014,138" fill="none" stroke="#2F4B6E" stroke-width="2"/>
+
+  <!-- 5 个下降沿标线（虚线无箭头） -->
+  <line x1="216" y1="134" x2="216" y2="174" stroke="#E07B39" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <line x1="304" y1="134" x2="304" y2="174" stroke="#E07B39" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <line x1="392" y1="134" x2="392" y2="174" stroke="#E07B39" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <line x1="480" y1="134" x2="480" y2="174" stroke="#E07B39" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <line x1="568" y1="134" x2="568" y2="174" stroke="#E07B39" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <text x="216" y="185" text-anchor="middle" font-size="10.5" class="label-orange">t0</text>
+  <text x="304" y="185" text-anchor="middle" font-size="10.5" class="label-orange">t1</text>
+  <text x="392" y="185" text-anchor="middle" font-size="10.5" class="label-orange">t2</text>
+  <text x="480" y="185" text-anchor="middle" font-size="10.5" class="label-orange">t3</text>
+  <text x="568" y="185" text-anchor="middle" font-size="10.5" class="label-orange">t4</text>
+
+  <!-- 8 位周期跨度标尺（放在 t0~t4 之下，分段箭头不压标签） -->
+  <line x1="220" y1="202" x2="328" y2="202" stroke="#E07B39" stroke-width="1.3" marker-start="url(#arr-orange)"/>
+  <rect x="334" y="193" width="116" height="18" rx="9" fill="#FDF0E3" stroke="#E07B39" stroke-width="1"/>
+  <text x="392" y="206" text-anchor="middle" font-size="10" class="label-orange">8 × Tbit 跨度</text>
+  <line x1="456" y1="202" x2="564" y2="202" stroke="#E07B39" stroke-width="1.3" marker-end="url(#arr-orange)"/>
+
+  <!-- 下部：5 步自同步流程（L -> R） -->
+  <!-- Step 1 -->
+  <g filter="url(#card-shadow)">
+    <rect x="42" y="252" width="150" height="126" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="43" y="253" width="148" height="26" rx="9" fill="#DDE9F6"/>
+    <text x="117" y="271" text-anchor="middle" font-size="12" class="label-blue">1. 检测 Break 场</text>
+    <text x="54" y="298" font-size="11" class="body">• 识别帧头 Break</text>
+    <text x="54" y="316" font-size="11" class="body">• 复位波特率状态机</text>
+    <text x="54" y="334" font-size="11" class="body">• 准备捕获下降沿</text>
+    <text x="54" y="358" font-size="10.5" class="muted">每帧头重校一次</text>
+  </g>
+  <path d="M 192 315 L 218 315" fill="none" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+
+  <!-- Step 2 -->
+  <g filter="url(#card-shadow)">
+    <rect x="224" y="252" width="164" height="126" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+    <rect x="225" y="253" width="162" height="26" rx="9" fill="#FCE8B2"/>
+    <text x="306" y="271" text-anchor="middle" font-size="12" class="label-yellow">2. 捕获 Sync 测频</text>
+    <text x="236" y="298" font-size="11" class="body">• 采集 5 个下降沿</text>
+    <text x="236" y="316" font-size="11" class="mono">  t0, t1, t2, t3, t4</text>
+    <text x="236" y="336" font-size="11" class="label-yellow">• 计算位时间：</text>
+    <text x="236" y="354" font-size="11" class="mono">  Tbit = (t4 - t0) / 8</text>
+  </g>
+  <path d="M 388 315 L 414 315" fill="none" stroke="#5A6B84" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+
+  <!-- Step 3: 分支判断与双分频策略 -->
+  <g filter="url(#card-shadow)">
+    <rect x="420" y="252" width="132" height="126" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+    <rect x="421" y="253" width="130" height="26" rx="9" fill="#E3DAF6"/>
+    <text x="486" y="271" text-anchor="middle" font-size="12" class="label-purple">3. 偏差判定</text>
+    <text x="486" y="302" text-anchor="middle" font-size="11.5" class="body">Tbit 与当前</text>
+    <text x="486" y="320" text-anchor="middle" font-size="11.5" class="body">分频比偏差</text>
+    <text x="486" y="340" text-anchor="middle" font-size="11.5" class="label-purple">&lt; 阈值 ?</text>
+    <text x="486" y="362" text-anchor="middle" font-size="10.5" class="muted">分数 BRG / NCO</text>
+  </g>
+
+  <!-- 分支上下两卡 -->
+  <path d="M 552 288 H 576 V 264 H 596" fill="none" stroke="#5B9A4D" stroke-width="1.6" marker-end="url(#arr-green)"/>
+  <path d="M 552 342 H 576 V 366 H 596" fill="none" stroke="#E07B39" stroke-width="1.6" marker-end="url(#arr-orange)"/>
+
+  <g filter="url(#card-shadow)">
+    <rect x="602" y="226" width="164" height="76" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+    <text x="684" y="247" text-anchor="middle" font-size="11.5" class="label-green">是：微调分数分频比</text>
+    <text x="684" y="267" text-anchor="middle" font-size="11" class="body">数字锁相平滑收敛</text>
+    <text x="684" y="285" text-anchor="middle" font-size="10.5" class="muted">常规热漂移（±2% 内）</text>
+
+    <rect x="602" y="328" width="164" height="76" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+    <text x="684" y="349" text-anchor="middle" font-size="11.5" class="label-orange">否：直接重设分频比</text>
+    <text x="684" y="369" text-anchor="middle" font-size="11" class="body">快速捕获新波特率</text>
+    <text x="684" y="387" text-anchor="middle" font-size="10.5" class="muted">上电初始（±14% 内）</text>
+  </g>
+
+  <!-- 汇合进 Step 4 -->
+  <path d="M 766 264 H 790 V 298 H 810" fill="none" stroke="#5B9A4D" stroke-width="1.6" marker-end="url(#arr-green)"/>
+  <path d="M 766 366 H 790 V 332 H 810" fill="none" stroke="#E07B39" stroke-width="1.6" marker-end="url(#arr-orange)"/>
+
+  <!-- Step 4 -->
+  <g filter="url(#card-shadow)">
+    <rect x="816" y="252" width="222" height="126" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="817" y="253" width="220" height="26" rx="9" fill="#DDE9F6"/>
+    <text x="927" y="271" text-anchor="middle" font-size="12" class="label-blue">4. 收发 PID 与响应帧</text>
+    <text x="828" y="298" font-size="11" class="body">• 按校正后波特率接收 PID</text>
+    <text x="828" y="316" font-size="11" class="body">• 响应收发期间不再重同步</text>
+    <text x="828" y="334" font-size="11" class="label-blue">• 帧结束等待下一帧头再校</text>
+    <text x="828" y="358" font-size="10.5" class="muted">以周期重校准替代 CAN 逐位同步</text>
+  </g>
+
+  <!-- 顶部三层容差速查条 -->
+  <rect x="42" y="414" width="996" height="30" rx="8" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.1"/>
+  <text x="58" y="433" font-size="11.5" class="label-blue">LIN 2.x 三层时钟容差预算：</text>
+  <text x="242" y="433" font-size="11.5" class="label-green">主节点 ±0.5%（必须晶振作全网锚点）</text>
+  <text x="518" y="433" font-size="11.5" class="label-purple">从机帧内保持 ±2%（8 字节约 124 位不穿采样点）</text>
+  <text x="836" y="433" font-size="11.5" class="label-orange">从机未同步 ±14%（Sync 粗捕获）</text>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="466" width="1032" height="46" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="485" text-anchor="middle" font-size="12" class="label-blue">典型错配指纹：短帧正常、8 字节长帧尾部 checksum 错 → 帧内偏差踩穿 ±2%（如 9600 vs 10400 相差 8% 能锁 Sync 却错数据）</text>
+  <text x="540" y="503" text-anchor="middle" font-size="11" class="muted">主节点若误用 ±2% 内部 RC，从机能跟随但 CANoe 按标称采样报错；软件测 Sync 切忌把起始/停止位沿混入 5 下降沿窗口</text>
+</svg>

@@ -1,1 +1,115 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="657px" preserveAspectRatio="none" style="width:424px;height:657px;background:#FFFFFF;" version="1.1" viewBox="0 0 424 657" width="424px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="324" x="43" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="288" x="61" y="42.0459">&#36873;&#35838;&#28431;&#26007;&#65306;&#20174;&#21457;&#29616;&#21040;&#25910;&#34255;&#30340;&#22235;&#27493;&#32426;&#24459;</text><!--entity S1--><g id="elem_S1"><rect fill="#EDF3FA" height="87.4731" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="127" x="31.5" y="77.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="43" x="49.5" y="109.5122">&#9312; &#21457;&#29616;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="91" x="49.5" y="126.6699">&#24179;&#21488;&#25628;&#32034;&#20851;&#38190;&#35789;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="79" x="49.5" y="143.8276">&#65288;&#35265; 2.1 &#34920;&#65289;</text></g><!--entity S2--><g id="elem_S2"><rect fill="#FDF0E3" height="87.4731" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="167" x="11.5" y="239.7568"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="43" x="29.5" y="271.5122">&#9313; &#35797;&#21548;</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="65" x="29.5" y="288.6699">&#20813;&#36153;&#21069;&#20960;&#38598;</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="131" x="29.5" y="305.8276">&#30475;&#24037;&#31243;&#25130;&#22270; / &#24037;&#20855;&#29256;&#26412;</text></g><!--entity S3--><g id="elem_S3"><rect fill="#F0EBFA" height="87.4731" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="153" x="18.5" y="401.7568"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="43" x="36.5" y="433.5122">&#9314; &#39564;&#35777;</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="117" x="36.5" y="450.6699">&#23545;&#29031;&#23448;&#26041;&#25991;&#26723;&#26680;&#19968;&#20010;</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="52" x="36.5" y="467.8276">&#20855;&#20307;&#32467;&#35770;</text></g><!--entity S4--><g id="elem_S4"><rect fill="#EAF4E4" height="87.4731" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="176" x="7" y="563.7568"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="43" x="25" y="595.5122">&#9315; &#25910;&#34255;</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="140" x="25" y="612.6699">&#35760;&#24179;&#21488; + &#35762;&#24072; + &#20851;&#38190;&#35789;</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="52" x="25" y="629.8276">&#36807;&#26102;&#21363;&#24323;</text></g><!--entity X1--><g id="elem_X1"><rect fill="#FCEAEA" height="70.3154" rx="7" ry="7" style="stroke:#D9534F;stroke-width:1.6;" width="127" x="286" y="248.3368"/><text fill="#A12F2B" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="78" x="304" y="280.0922">&#28120;&#27760;&#65306;&#26631;&#39064;&#20826;</text><text fill="#A12F2B" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="91" x="304" y="297.2499">&#12298;&#19977;&#22825;&#31934;&#36890;&#12299;&#31867;</text></g><!--entity X2--><g id="elem_X2"><rect fill="#FCEAEA" height="70.3154" rx="7" ry="7" style="stroke:#D9534F;stroke-width:1.6;" width="137" x="281" y="410.3368"/><text fill="#A12F2B" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="91" x="299" y="442.0922">&#28120;&#27760;&#65306;&#29256;&#26412;&#36807;&#26102;</text><text fill="#A12F2B" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="101" x="299" y="459.2499">&#22522;&#20110; 4.x / &#32769;&#24037;&#20855;</text></g><!--link S1 to S2--><g id="link_S1_S2"><path d="M95,165.5868 C95,171.4568 95,175.4868 95,175.4868 C95,175.4868 95,229.4868 95,229.4868 C95,229.4868 95,227.5268 95,233.3968 " fill="none" id="S1-to-S2" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="95,239.3968,99,230.3968,95,234.3968,91,230.3968,95,239.3968" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link S2 to S3--><g id="link_S2_S3"><path d="M95,327.5868 C95,333.4568 95,337.4868 95,337.4868 C95,337.4868 95,391.4868 95,391.4868 C95,391.4868 95,389.5268 95,395.3968 " fill="none" id="S2-to-S3" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="95,401.3968,99,392.3968,95,396.3968,91,392.3968,95,401.3968" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link S3 to S4--><g id="link_S3_S4"><path d="M95,489.5868 C95,495.4568 95,499.4868 95,499.4868 C95,499.4868 95,553.4868 95,553.4868 C95,553.4868 95,551.5268 95,557.3968 " fill="none" id="S3-to-S4" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="95,563.3968,99,554.3968,95,558.3968,91,554.3968,95,563.3968" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link S2 to X1--><g id="link_S2_X1"><path d="M178.68,283.4868 C213.48,283.4868 247.33,283.4868 279.67,283.4868 " fill="none" id="S2-to-X1" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="285.67,283.4868,276.67,279.4868,280.67,283.4868,276.67,287.4868,285.67,283.4868" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="24" x="220" y="272.1841">&#31579;&#38500;</text></g><!--link S3 to X2--><g id="link_S3_X2"><path d="M171.76,445.4868 C206.33,445.4868 240.95,445.4868 274.53,445.4868 " fill="none" id="S3-to-X2" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="280.53,445.4868,271.53,441.4868,275.53,445.4868,271.53,449.4868,280.53,445.4868" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="24" x="220" y="434.1841">&#31579;&#38500;</text></g><!--SRC=[PT7FRjem70VmUvx2wtK2LCffgdY9NNR8fIqPZPOwA0tQZa5RHZ86j6e7Z20LQAjsg4tIKfK06NkNDVwJ4wymWpNQgf8F_jdMn_Rtzqg6Eqen9u5aChKQkgeg-wb2SKz9wBlIdfJui9sKMINeigv883PiwirmMCUDvZniHzCQgX-Iceyi7n_VqsQTjByWny7NvsGoGBEA82ZIUnteAj3a_AuESh8cxUYo2WLXCTc2UOQk_Jti0kw848s7gExZWmwvwoDp61-xrAkAS1vQzA84qibrG7kNyz1U0rlxuEqwsDpSLefIDllSwm7g_K07Lympg_HkZEmgAdTZvwi8IQU2HkVaieAj0N9c80LOYSmHiItSkU9ich6gnhGNS1_4W-_KAp7O6nFp0hajt1ZZHXdtJd4tY08Z2WQBMqVHxoCoFQBkX9CRZ2mKjOBoWZm5F3eHKjVdtmUl0NLlKM2noPCGw9yoRjwZwX25dxcQOMfUaoJ8qASg7hNmZSywXBlbkDz2Pbk43yQtAB3HsIzoEukDzeDH8JVJ9VDk4QCcvPw_R6NmPFZbx6idasXI0vda9nOTDKeyFUwaLux0MfDOzZoHPNaABDB7SaDWSJoMcULkJlq8MSNUyWQGQoV-UROyzNyvlLh-1m00]--></g></svg>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="470" viewBox="0 0 1080 470">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1080" height="470" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="540" y="34" text-anchor="middle" class="title" font-size="18">选课漏斗：从发现到收藏的四步纪律</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle" font-size="12">专治标题党与过期课程：按「发现 → 试听 → 验证 → 收藏」逐级过滤，视频仅作导游、不替代文档与实操</text>
+
+  <!-- 3. 主视觉区 -->
+  <rect x="24" y="72" width="1032" height="318" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 主流程 4 步卡片（L -> R） -->
+  <!-- S1：发现 -->
+  <g filter="url(#card-shadow)">
+    <rect x="44" y="96" width="208" height="124" rx="10" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="44" y="96" width="208" height="32" rx="10" fill="#EDF3FA"/>
+    <rect x="44" y="116" width="208" height="12" fill="#EDF3FA"/>
+    <text x="148" y="117" text-anchor="middle" class="label-blue" font-size="12.5">① 发现（搜索坐标）</text>
+    <text x="148" y="150" text-anchor="middle" class="body" font-size="11.5">按「课程类型 × 平台」搜索</text>
+    <text x="148" y="170" text-anchor="middle" class="body" font-size="11.5">对照 2.1 表关键词检索</text>
+    <text x="148" y="196" text-anchor="middle" class="muted" font-size="11">厂商官方课优先级 &gt; 第三方</text>
+  </g>
+
+  <!-- S2：试听 -->
+  <g filter="url(#card-shadow)">
+    <rect x="304" y="96" width="208" height="124" rx="10" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.5"/>
+    <rect x="304" y="96" width="208" height="32" rx="10" fill="#FDF0E3"/>
+    <rect x="304" y="116" width="208" height="12" fill="#FDF0E3"/>
+    <text x="408" y="117" text-anchor="middle" class="label-orange" font-size="12.5">② 试听（看硬货）</text>
+    <text x="408" y="150" text-anchor="middle" class="body" font-size="11.5">看免费前几集内容密度</text>
+    <text x="408" y="170" text-anchor="middle" class="body" font-size="11.5">核查工程截图与工具版本</text>
+    <text x="408" y="196" text-anchor="middle" class="muted" font-size="11">tresos / CANoe / 示波器实操</text>
+  </g>
+
+  <!-- S3：验证 -->
+  <g filter="url(#card-shadow)">
+    <rect x="564" y="96" width="208" height="124" rx="10" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.5"/>
+    <rect x="564" y="96" width="208" height="32" rx="10" fill="#F0EBFA"/>
+    <rect x="564" y="116" width="208" height="12" fill="#F0EBFA"/>
+    <text x="668" y="117" text-anchor="middle" class="label-purple" font-size="12.5">③ 验证（核版本与结论）</text>
+    <text x="668" y="150" text-anchor="middle" class="body" font-size="11.5">抽 1 个具体结论回查</text>
+    <text x="668" y="170" text-anchor="middle" class="body" font-size="11.5">对照官方 SWS / 手册核真伪</text>
+    <text x="668" y="196" text-anchor="middle" class="muted" font-size="11">顺带在板卡/工具上复现一遍</text>
+  </g>
+
+  <!-- S4：收藏 -->
+  <g filter="url(#card-shadow)">
+    <rect x="824" y="96" width="212" height="124" rx="10" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.5"/>
+    <rect x="824" y="96" width="212" height="32" rx="10" fill="#EAF4E4"/>
+    <rect x="824" y="116" width="212" height="12" fill="#EAF4E4"/>
+    <text x="930" y="117" text-anchor="middle" class="label-green" font-size="12.5">④ 收藏（记三元组）</text>
+    <text x="930" y="150" text-anchor="middle" class="body" font-size="11.5">记「平台 + 讲师 + 关键词」</text>
+    <text x="930" y="170" text-anchor="middle" class="body" font-size="11.5">截帧沉淀进笔记 / 练手项目</text>
+    <text x="930" y="196" text-anchor="middle" class="muted" font-size="11">不存易失效深链 · 过时即弃</text>
+  </g>
+
+  <!-- 淘汰分支 X1（在 S2 下方） -->
+  <g filter="url(#card-shadow)">
+    <rect x="304" y="286" width="208" height="84" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.5"/>
+    <text x="408" y="310" text-anchor="middle" class="label-red" font-size="12">淘汰：标题党速成课</text>
+    <text x="408" y="332" text-anchor="middle" class="body" font-size="11">《三天精通》《月薪 30k》画饼</text>
+    <text x="408" y="352" text-anchor="middle" class="muted" font-size="10.5">10 分钟无真实工具界面直接关</text>
+  </g>
+
+  <!-- 淘汰分支 X2（在 S3 下方） -->
+  <g filter="url(#card-shadow)">
+    <rect x="564" y="286" width="208" height="84" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.5"/>
+    <text x="668" y="310" text-anchor="middle" class="label-red" font-size="12">淘汰：版本过时课程</text>
+    <text x="668" y="332" text-anchor="middle" class="body" font-size="11">基于 AUTOSAR 4.x / 老旧工具</text>
+    <text x="668" y="352" text-anchor="middle" class="muted" font-size="10.5">超 3 年实操课须按新版重新核对</text>
+  </g>
+
+  <!-- 横向推进箭头 -->
+  <line x1="252" y1="158" x2="299" y2="158" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <line x1="512" y1="158" x2="559" y2="158" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <line x1="772" y1="158" x2="819" y2="158" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- 向下筛除箭头与胶囊 -->
+  <line x1="408" y1="220" x2="408" y2="281" stroke="#D9534F" stroke-width="1.8" marker-end="url(#arr-red)"/>
+  <rect x="420" y="240" width="52" height="22" rx="11" fill="#FCEAEA" stroke="#D9534F" stroke-width="1"/>
+  <text x="446" y="255" text-anchor="middle" class="label-red" font-size="11">筛除</text>
+
+  <line x1="668" y1="220" x2="668" y2="281" stroke="#D9534F" stroke-width="1.8" marker-end="url(#arr-red)"/>
+  <rect x="680" y="240" width="52" height="22" rx="11" fill="#FCEAEA" stroke="#D9534F" stroke-width="1"/>
+  <text x="706" y="255" text-anchor="middle" class="label-red" font-size="11">筛除</text>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="402" width="1032" height="50" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="423" text-anchor="middle" class="label-blue" font-size="12.5">视频定位铁律：视频搭骨架（建立画面感，占比 ≤ 20%）→ 文档长肉（SWS/手册查证）→ 动手定型</text>
+  <text x="540" y="442" text-anchor="middle" class="muted" font-size="11">面试里「我看过某课」无说服力；必须落成带截帧的笔记、练手工程或排障记录</text>
+</svg>

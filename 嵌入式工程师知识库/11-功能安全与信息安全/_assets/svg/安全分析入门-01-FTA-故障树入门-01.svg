@@ -1,1 +1,157 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="785px" preserveAspectRatio="none" style="width:793px;height:785px;background:#FFFFFF;" version="1.1" viewBox="0 0 793 785" width="793px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="305" x="237.25" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="269" x="255.25" y="42.0459">&#36710;&#36742;&#24847;&#22806;&#21152;&#36895;&#19977;&#23618;&#25925;&#38556;&#26641;&#65288;FTA&#65289;</text><!--entity TOP--><g id="elem_TOP"><rect fill="#FCEAEA" height="70.3154" rx="7" ry="7" style="stroke:#D9534F;stroke-width:1.6;" width="114" x="356.5" y="77.7568"/><text fill="#A12F2B" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="78" x="374.5" y="109.5122">&#36710;&#36742;&#24847;&#22806;&#21152;&#36895;</text><text fill="#A12F2B" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="65" x="374.5" y="126.6699">&#65288;&#39030;&#20107;&#20214;&#65289;</text></g><!--entity G_TOP--><g id="elem_G_TOP"><rect fill="#FFF2CC" height="70.3154" rx="7" ry="7" style="stroke:#BF9000;stroke-width:1.6;" width="127" x="350" y="204.0668"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="47" x="368" y="235.8222">AND &#38376;</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="91" x="368" y="252.9799">&#65288;&#38656;&#21516;&#26102;&#21457;&#29983;&#65289;</text></g><!--entity TRQ--><g id="elem_TRQ"><rect fill="#FDF0E3" height="70.3154" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="114" x="262.5" y="330.3868"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="78" x="280.5" y="362.1422">&#25197;&#30697;&#35831;&#27714;&#24322;&#24120;</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="78" x="280.5" y="379.2999">&#65288;&#20013;&#38388;&#20107;&#20214;&#65289;</text></g><!--entity G_TRQ--><g id="elem_G_TRQ"><rect fill="#FFF2CC" height="70.3154" rx="7" ry="7" style="stroke:#BF9000;stroke-width:1.6;" width="114" x="256.5" y="456.6968"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="36" x="274.5" y="488.4522">OR &#38376;</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="78" x="274.5" y="505.6099">&#65288;&#20219;&#19968;&#21457;&#29983;&#65289;</text></g><!--entity PED--><g id="elem_PED"><rect fill="#FDF0E3" height="70.3154" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="140" x="21.5" y="583.0168"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="104" x="39.5" y="614.7722">&#21152;&#36895;&#36367;&#26495;&#20449;&#21495;&#38169;&#35823;</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="78" x="39.5" y="631.9299">&#65288;&#20013;&#38388;&#20107;&#20214;&#65289;</text></g><!--entity B_PED--><g id="elem_B_PED"><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="153" x="7" y="709.3268"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="117" x="25" y="741.0822">&#21452;&#36890;&#36947;&#36367;&#26495;&#21516;&#26102;&#22833;&#25928;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="78" x="25" y="758.2399">&#65288;&#22522;&#26412;&#20107;&#20214;&#65289;</text></g><!--entity G_ECU--><g id="elem_G_ECU"><rect fill="#FFF2CC" height="70.3154" rx="7" ry="7" style="stroke:#BF9000;stroke-width:1.6;" width="140" x="243.5" y="583.0168"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="47" x="261.5" y="614.7722">AND &#38376;</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="104" x="261.5" y="631.9299">&#65288;&#31639;&#38169;&#19988;&#26410;&#25318;&#25130;&#65289;</text></g><!--entity B_CALC--><g id="elem_B_CALC"><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="157" x="235" y="709.3268"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="121" x="253" y="741.0822">ECU &#20869;&#25197;&#30697;&#35745;&#31639;&#38169;&#35823;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="78" x="253" y="758.2399">&#65288;&#22522;&#26412;&#20107;&#20214;&#65289;</text></g><!--entity B_E2E--><g id="elem_B_E2E"><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="127" x="467" y="709.3268"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="91" x="485" y="741.0822">E2E &#26657;&#39564;&#26410;&#25318;&#25130;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="78" x="485" y="758.2399">&#65288;&#22522;&#26412;&#20107;&#20214;&#65289;</text></g><!--entity BRK--><g id="elem_BRK"><rect fill="#FDF0E3" height="70.3154" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="114" x="454.5" y="330.3868"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="78" x="472.5" y="362.1422">&#21049;&#36710;&#20248;&#20808;&#22833;&#25928;</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="78" x="472.5" y="379.2999">&#65288;&#20013;&#38388;&#20107;&#20214;&#65289;</text></g><!--entity G_BRK--><g id="elem_G_BRK"><rect fill="#FFF2CC" height="70.3154" rx="7" ry="7" style="stroke:#BF9000;stroke-width:1.6;" width="114" x="458.5" y="456.6968"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="36" x="476.5" y="488.4522">OR &#38376;</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="78" x="476.5" y="505.6099">&#65288;&#20219;&#19968;&#21457;&#29983;&#65289;</text></g><!--entity B_LOSS--><g id="elem_B_LOSS"><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="114" x="458.5" y="583.0168"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="78" x="476.5" y="614.7722">&#21046;&#21160;&#20449;&#21495;&#20002;&#22833;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="78" x="476.5" y="631.9299">&#65288;&#22522;&#26412;&#20107;&#20214;&#65289;</text></g><!--entity B_BUG--><g id="elem_B_BUG"><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="140" x="647.5" y="583.0168"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="104" x="665.5" y="614.7722">&#21046;&#21160;&#20248;&#20808;&#36923;&#36753;&#32570;&#38519;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="78" x="665.5" y="631.9299">&#65288;&#22522;&#26412;&#20107;&#20214;&#65289;</text></g><!--link TOP to G_TOP--><g id="link_TOP_G_TOP"><path d="M413.5,148.5368 C413.5,165.7868 413.5,180.5668 413.5,197.7868 " fill="none" id="TOP-to-G_TOP" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="413.5,203.7868,417.5,194.7868,413.5,198.7868,409.5,194.7868,413.5,203.7868" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link G_TOP to TRQ--><g id="link_G_TOP_TRQ"><path d="M387.32,274.8568 C374.28,292.0968 362.18,308.1019 349.16,325.3119 " fill="none" id="G_TOP-to-TRQ" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="345.54,330.0968,354.1599,325.3327,348.5567,326.1094,347.78,320.5061,345.54,330.0968" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link G_TOP to BRK--><g id="link_G_TOP_BRK"><path d="M440.8,274.8568 C454.39,292.0968 467.065,308.1753 480.635,325.3853 " fill="none" id="G_TOP-to-BRK" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="484.35,330.0968,481.9185,320.5528,481.2541,326.1706,475.6364,325.5062,484.35,330.0968" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link TRQ to G_TRQ--><g id="link_TRQ_G_TRQ"><path d="M317.83,401.1668 C317,418.4168 316.2789,433.2038 315.4489,450.4238 " fill="none" id="TRQ-to-G_TRQ" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="315.16,456.4168,319.5887,447.6198,315.4007,451.4226,311.5979,447.2347,315.16,456.4168" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link G_TRQ to PED--><g id="link_G_TRQ_PED"><path d="M256.04,525.0368 C224.57,542.6568 190.7753,561.5857 158.6253,579.5857 " fill="none" id="G_TRQ-to-PED" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="153.39,582.5168,163.1971,581.6104,157.7528,580.0742,159.2889,574.6299,153.39,582.5168" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link G_TRQ to G_ECU--><g id="link_G_TRQ_G_ECU"><path d="M313.5,527.4868 C313.5,544.7268 313.5,559.5168 313.5,576.7268 " fill="none" id="G_TRQ-to-G_ECU" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="313.5,582.7268,317.5,573.7268,313.5,577.7268,309.5,573.7268,313.5,582.7268" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link PED to B_PED--><g id="link_PED_B_PED"><path d="M89.27,653.8068 C88.16,671.0468 87.2025,685.839 86.1025,703.059 " fill="none" id="PED-to-B_PED" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="85.72,709.0468,90.2856,700.3201,86.0387,704.057,82.3019,699.8101,85.72,709.0468" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link G_ECU to B_CALC--><g id="link_G_ECU_B_CALC"><path d="M313.5,653.8068 C313.5,671.0468 313.5,685.8268 313.5,703.0468 " fill="none" id="G_ECU-to-B_CALC" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="313.5,709.0468,317.5,700.0468,313.5,704.0468,309.5,700.0468,313.5,709.0468" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link G_ECU to B_E2E--><g id="link_G_ECU_B_E2E"><path d="M373.95,653.8068 C404.04,671.0468 435.1137,688.8444 465.1737,706.0644 " fill="none" id="G_ECU-to-B_E2E" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="470.38,709.0468,464.5589,701.1024,466.0415,706.5615,460.5823,708.044,470.38,709.0468" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link BRK to G_BRK--><g id="link_BRK_G_BRK"><path d="M512.61,401.1668 C513.17,418.4168 513.6485,433.1999 514.1985,450.4199 " fill="none" id="BRK-to-G_BRK" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="514.39,456.4168,518.1007,447.2937,514.2304,451.4194,510.1047,447.5491,514.39,456.4168" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link G_BRK to B_LOSS--><g id="link_G_BRK_B_LOSS"><path d="M515.5,527.4868 C515.5,544.7268 515.5,559.5168 515.5,576.7268 " fill="none" id="G_BRK-to-B_LOSS" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="515.5,582.7268,519.5,573.7268,515.5,577.7268,511.5,573.7268,515.5,582.7268" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--link G_BRK to B_BUG--><g id="link_G_BRK_B_BUG"><path d="M571.77,527.4868 C599.79,544.7268 628.4499,562.3726 656.4199,579.5826 " fill="none" id="G_BRK-to-B_BUG" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="661.53,582.7268,655.961,574.6037,657.2716,580.1066,651.7686,581.4172,661.53,582.7268" style="stroke:#5A6B84;stroke-width:1.6;"/></g><!--SRC=[dLD1Jnf16BtlhvXw1nFFXWIGUgWf5lNMX8XisaqNrk2IfhSjAMPHaYqHIpKOe376aYeXQM0BM_qpCyFEoR_GcPqL1rqvDDbay-qtx-rxx_lcXPBVKOjP6OJ3YzD7rpHrRt6tc5D3-div9uS-PC8AhIHTqLKPk7ylt9jz_CL2vz_GGPiOBMXNKB-4Zylaj8dRjJl7VBaPlNCgagxj0bq36KtNjHp8AWLvHrUqlCJUs_btb6pXATlRF2KWdG4S7SBnWD8iWEqzi9bS1ylB1JaRYOZmwEiLG1gN7DCqqDSgRWoGLPlKM_V8rJJ7Vf9LLVj8uI8ULwuchPzkRuZx9UIKa6rxLD2-8etVZnIatb0MhK2Hygo8P6gg0Ox7q3QU2F2WWGAuPzUsyDajlEqWQqZg9swlzwoCzSJACpAGLIN6AVbynDdyBCxx-DZqs51hX9k_PjbYQSwNKOlo8sLYj9Fh1fK5xJfkTl7X1JQx3-OIyItHdC30EcY_x6TytU4iz-Q2vSIZQ_47FIBPKWBWTeTqgrCDSsZOwK1NoFn3Lmuwtr7P5B89IZgMUlM_0-VGe4oGEK07btpIqFv19SnniPRSs0WCmsVnN11ZxDxK9iw8d0pdSCMsLeL4s9K8XIBySaZyYh2QRgfGKHlqA5rU_oXl-ZLT7A7oza1Yo-G1qxpBDe3NRAup7-Y498dbnD7iLpmttcRMPpvG_Vy0]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="620" viewBox="0 0 1100 620">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1100" height="620" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="550" y="34" text-anchor="middle" class="title" font-size="18">车辆意外加速三层故障树（FTA · IEC 61025 标准符号）</text>
+  <text x="550" y="54" text-anchor="middle" class="subtitle" font-size="12">自顶向下布尔演绎：顶事件下挂与门体现双路冗余保护，支路或门暴露单点故障（SPF）与潜在共因风险</text>
+
+  <!-- 3. 主视觉容器 -->
+  <rect x="24" y="70" width="1052" height="474" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 左上角 IEC 61025 符号图例卡 -->
+  <g filter="url(#card-shadow)">
+    <rect x="44" y="84" width="212" height="92" rx="10" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.2"/>
+    <text x="150" y="102" text-anchor="middle" class="label-blue" font-size="11.5">IEC 61025 图例速查</text>
+    <rect x="58" y="112" width="26" height="14" rx="3" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.2"/>
+    <text x="92" y="123" class="body" font-size="10.5">矩形：顶事件 / 中间事件</text>
+    <circle cx="71" cy="142" r="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+    <text x="92" y="146" class="body" font-size="10.5">圆圈：基本事件（硬件 λ）</text>
+    <path d="M 59 169 L 59 161 A 12 10 0 0 1 83 161 L 83 169 Z" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
+    <text x="92" y="167" class="body" font-size="10.5">拱顶 AND / 弧底盾牌 OR</text>
+  </g>
+
+  <!-- 顶事件 -->
+  <g filter="url(#card-shadow)">
+    <rect x="410" y="84" width="280" height="50" rx="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.6"/>
+    <text x="550" y="106" text-anchor="middle" class="label-red" font-size="13">顶事件：车辆意外加速</text>
+    <text x="550" y="124" text-anchor="middle" class="body" font-size="11">违背安全目标：非预期正向驱动扭矩</text>
+  </g>
+
+  <!-- 连线：顶事件 -> AND1 -->
+  <line x1="550" y1="134" x2="550" y2="152" stroke="#5A6B84" stroke-width="1.8"/>
+
+  <!-- G1: 顶层 AND 门（平底拱顶） -->
+  <g filter="url(#card-shadow)">
+    <path d="M 526 196 L 526 172 A 24 20 0 0 1 574 172 L 574 196 Z" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+    <text x="550" y="184" text-anchor="middle" class="label-yellow" font-size="12">AND</text>
+  </g>
+  <rect x="586" y="166" width="134" height="22" rx="11" fill="#FFFFFF" stroke="#BF9000" stroke-width="1"/>
+  <text x="653" y="181" text-anchor="middle" class="label-yellow" font-size="10.5">需两支同时成立（冗余）</text>
+
+  <!-- G1 分支正交总线 -->
+  <path d="M 550 196 L 550 214 L 330 214 L 330 227" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <path d="M 550 214 L 840 214 L 840 227" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- 第二层中间事件 -->
+  <g filter="url(#card-shadow)">
+    <rect x="195" y="232" width="270" height="50" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+    <text x="330" y="253" text-anchor="middle" class="label-orange" font-size="12.5">中间事件 1：扭矩请求异常</text>
+    <text x="330" y="271" text-anchor="middle" class="body" font-size="11">驱动系统输出非驾驶员意图高扭矩</text>
+
+    <rect x="705" y="232" width="270" height="50" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+    <text x="840" y="253" text-anchor="middle" class="label-orange" font-size="12.5">中间事件 2：刹车优先失效</text>
+    <text x="840" y="271" text-anchor="middle" class="body" font-size="11">踩制动踏板时未能切断异常扭矩请求</text>
+  </g>
+
+  <!-- 连线：中间事件 -> OR 门 -->
+  <line x1="330" y1="282" x2="330" y2="300" stroke="#5A6B84" stroke-width="1.8"/>
+  <line x1="840" y1="282" x2="840" y2="300" stroke="#5A6B84" stroke-width="1.8"/>
+
+  <!-- G2: 左侧 OR 门（弧底盾牌） -->
+  <g filter="url(#card-shadow)">
+    <path d="M 306 342 Q 330 328 354 342 Q 354 314 330 298 Q 306 314 306 342 Z" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+    <text x="330" y="325" text-anchor="middle" class="label-yellow" font-size="12">OR</text>
+  </g>
+  <rect x="364" y="310" width="96" height="22" rx="11" fill="#FFFFFF" stroke="#BF9000" stroke-width="1"/>
+  <text x="412" y="325" text-anchor="middle" class="label-yellow" font-size="10.5">任一支路成立</text>
+
+  <!-- G3: 右侧 OR 门（弧底盾牌） -->
+  <g filter="url(#card-shadow)">
+    <path d="M 816 342 Q 840 328 864 342 Q 864 314 840 298 Q 816 314 816 342 Z" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+    <text x="840" y="325" text-anchor="middle" class="label-yellow" font-size="12">OR</text>
+  </g>
+  <rect x="874" y="310" width="128" height="22" rx="11" fill="#FFFFFF" stroke="#D9534F" stroke-width="1"/>
+  <text x="938" y="325" text-anchor="middle" class="label-red" font-size="10.5">单支直通底端风险</text>
+
+  <!-- G2 分支总线 -->
+  <path d="M 330 335 L 330 356 L 136 356 L 136 371" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <path d="M 330 356 L 440 356 L 440 371" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- G3 分支总线 -->
+  <path d="M 840 335 L 840 356 L 740 356 L 740 442" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <path d="M 840 356 L 940 356 L 940 442" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- 左侧分支节点：中间事件 加速踏板信号错误 -->
+  <g filter="url(#card-shadow)">
+    <rect x="46" y="376" width="180" height="46" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+    <text x="136" y="397" text-anchor="middle" class="label-orange" font-size="12">加速踏板信号错误</text>
+    <text x="136" y="413" text-anchor="middle" class="muted" font-size="10.5">中间事件 · 传感输入异常</text>
+  </g>
+  <line x1="136" y1="422" x2="136" y2="442" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- G4: 左下 AND 门（算错且未拦截） -->
+  <g filter="url(#card-shadow)">
+    <path d="M 416 418 L 416 394 A 24 20 0 0 1 464 394 L 464 418 Z" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+    <text x="440" y="406" text-anchor="middle" class="label-yellow" font-size="12">AND</text>
+  </g>
+  <rect x="474" y="388" width="128" height="22" rx="11" fill="#FFFFFF" stroke="#BF9000" stroke-width="1"/>
+  <text x="538" y="403" text-anchor="middle" class="label-yellow" font-size="10.5">算错且 E2E 未拦截</text>
+
+  <!-- G4 分支总线 -->
+  <path d="M 440 418 L 440 432 L 330 432 L 330 442" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <path d="M 440 432 L 550 432 L 550 442" fill="none" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- 底端 5 个基本事件圆圈 (cy=490, r=43 -> y=447..533) -->
+  <g filter="url(#card-shadow)">
+    <circle cx="136" cy="490" r="43" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+    <text x="136" y="483" text-anchor="middle" class="label-blue" font-size="11">双通道踏板</text>
+    <text x="136" y="499" text-anchor="middle" class="label-blue" font-size="11">同时失效</text>
+    <text x="136" y="514" text-anchor="middle" class="muted" font-size="10">BE1</text>
+
+    <circle cx="330" cy="490" r="43" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+    <text x="330" y="483" text-anchor="middle" class="label-blue" font-size="11">ECU 内扭矩</text>
+    <text x="330" y="499" text-anchor="middle" class="label-blue" font-size="11">计算错误</text>
+    <text x="330" y="514" text-anchor="middle" class="muted" font-size="10">BE2</text>
+
+    <circle cx="550" cy="490" r="43" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+    <text x="550" y="483" text-anchor="middle" class="label-blue" font-size="11">E2E 校验</text>
+    <text x="550" y="499" text-anchor="middle" class="label-blue" font-size="11">未拦截</text>
+    <text x="550" y="514" text-anchor="middle" class="muted" font-size="10">BE3</text>
+
+    <circle cx="740" cy="490" r="43" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+    <text x="740" y="483" text-anchor="middle" class="label-blue" font-size="11">制动信号</text>
+    <text x="740" y="499" text-anchor="middle" class="label-blue" font-size="11">丢失</text>
+    <text x="740" y="514" text-anchor="middle" class="muted" font-size="10">BE4</text>
+
+    <circle cx="940" cy="490" r="43" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+    <text x="940" y="483" text-anchor="middle" class="label-blue" font-size="11">制动优先</text>
+    <text x="940" y="499" text-anchor="middle" class="label-blue" font-size="11">逻辑缺陷</text>
+    <text x="940" y="514" text-anchor="middle" class="muted" font-size="10">BE5</text>
+  </g>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="556" width="1052" height="48" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="550" y="576" text-anchor="middle" class="label-blue" font-size="12">最小割集（MCS）直觉：Top = (BE1 + BE2·BE3) · (BE4 + BE5) —— 与门贡献双点低风险（λ₁λ₂T_life），或门暴露高风险支路</text>
+  <text x="550" y="594" text-anchor="middle" class="muted" font-size="11">工程红线：软件系统性逻辑缺陷不赋随机 FIT 值（做定性 SW-FTA）；双通道冗余必须做 DFA 检查共因失效（β 因子）</text>
+</svg>

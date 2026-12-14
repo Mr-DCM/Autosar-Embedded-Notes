@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="580" viewBox="0 0 1100 580">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #8A6100; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 11px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1100" height="580" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="550" y="34" text-anchor="middle" font-size="18" class="title">ECUC ARXML 地层骨架与三招手读定位 SOP</text>
+  <text x="550" y="54" text-anchor="middle" font-size="12" class="subtitle">先沿 AR-PACKAGES → MODULE-CONFIGS → CONTAINERS 缩骨寻树，再用 SHORT-NAME / DEFINITION-REF / VALUE 三招闭环</text>
+
+  <!-- 3. 左半区：ECUC ARXML 地层骨架（缩进树） -->
+  <rect x="24" y="70" width="528" height="424" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <text x="42" y="95" font-size="12.5" class="label-blue">一、ECUC ARXML 地层骨架（缩进一层 = 树深一层）</text>
+
+  <!-- 树状垂直连接导轨（无箭头装饰线，避免穿卡） -->
+  <line x1="44" y1="134" x2="44" y2="448" stroke="#9DB4D1" stroke-width="2"/>
+  <line x1="44" y1="134" x2="58" y2="134" stroke="#9DB4D1" stroke-width="2"/>
+  <line x1="44" y1="197" x2="78" y2="197" stroke="#9DB4D1" stroke-width="2"/>
+  <line x1="44" y1="266" x2="98" y2="266" stroke="#9DB4D1" stroke-width="2"/>
+  <line x1="44" y1="355" x2="108" y2="355" stroke="#9DB4D1" stroke-width="2"/>
+  <line x1="44" y1="448" x2="58" y2="448" stroke="#9DB4D1" stroke-width="2"/>
+
+  <!-- Level 1: AR-PACKAGES -->
+  <rect x="58" y="108" width="474" height="52" rx="10" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.4" filter="url(#card-shadow)"/>
+  <text x="74" y="129" font-size="11" font-weight="700" class="mono">&lt;AR-PACKAGES&gt; → &lt;AR-PACKAGE&gt;</text>
+  <text x="74" y="148" font-size="11" class="body">&lt;SHORT-NAME&gt;CanIf&lt;/SHORT-NAME&gt; 确定模块值树根（如 /CanIf/...）</text>
+
+  <!-- Level 2: ECUC-MODULE-CONFIGURATION-VALUES -->
+  <rect x="78" y="170" width="454" height="54" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="94" y="191" font-size="11" font-weight="700" class="mono">&lt;ELEMENTS&gt; → &lt;ECUC-MODULE-CONFIGURATION-VALUES&gt;</text>
+  <text x="94" y="211" font-size="10.5" class="body">模块总入口：DEFINITION-REF 指向 /AUTOSAR/EcucDefs/CanIf</text>
+
+  <!-- Level 3: CONTAINERS / SUB-CONTAINERS -->
+  <rect x="98" y="234" width="434" height="64" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="114" y="255" font-size="11" font-weight="700" fill="#5B3E96" font-family="Consolas, 'JetBrains Mono', Menlo, monospace">&lt;CONTAINERS&gt; / &lt;SUB-CONTAINERS&gt; → &lt;ECUC-CONTAINER-VALUE&gt;</text>
+  <text x="114" y="274" font-size="11" class="body">分组抽屉与多重实例：CanIfGeneral、CanIfTxPduCfg_EngSpd、TaskEt_10ms</text>
+  <text x="114" y="290" font-size="10.5" class="muted">手读技巧：先折叠全部 &lt;PARAMETER-VALUES&gt; 看容器骨架，10 秒定分支</text>
+
+  <!-- Level 4 Leaves: PARAMETER-VALUES & REFERENCE-VALUES -->
+  <rect x="108" y="306" width="206" height="98" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="122" y="325" font-size="11" font-weight="700" fill="#3F6F35" font-family="Consolas, 'JetBrains Mono', Menlo, monospace">&lt;PARAMETER-VALUES&gt;</text>
+  <text x="122" y="343" font-size="10" fill="#3D4E66" font-family="Consolas, 'JetBrains Mono', Menlo, monospace">&lt;ECUC-NUMERICAL-PARAM-VALUE&gt;</text>
+  <text x="122" y="361" font-size="11.5" font-weight="700" fill="#3F6F35" font-family="Consolas, 'JetBrains Mono', Menlo, monospace">&lt;VALUE&gt;291&lt;/VALUE&gt;</text>
+  <text x="122" y="379" font-size="10.5" class="body">十进制 291 = 0x123</text>
+  <text x="122" y="395" font-size="10" class="muted">（参数节点无 SHORT-NAME）</text>
+
+  <rect x="326" y="306" width="206" height="98" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="340" y="325" font-size="11" font-weight="700" fill="#B3541E" font-family="Consolas, 'JetBrains Mono', Menlo, monospace">&lt;REFERENCE-VALUES&gt;</text>
+  <text x="340" y="343" font-size="10" fill="#3D4E66" font-family="Consolas, 'JetBrains Mono', Menlo, monospace">&lt;ECUC-REFERENCE-VALUE&gt;</text>
+  <text x="340" y="361" font-size="10.5" font-weight="700" fill="#B3541E" font-family="Consolas, 'JetBrains Mono', Menlo, monospace">&lt;VALUE-REF DEST="..."&gt;</text>
+  <text x="340" y="379" font-size="10.5" class="body">值树指针：/Os/OS/Ev_10ms</text>
+  <text x="340" y="395" font-size="10" class="muted">（跨节点/跨模块引用）</text>
+
+  <!-- Appendix: ADMIN-DATA -->
+  <rect x="58" y="414" width="474" height="68" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.3" filter="url(#card-shadow)"/>
+  <text x="74" y="434" font-size="11.5" class="label-yellow">&lt;ADMIN-DATA&gt; 附录（生成工具 &lt;SW-Tool&gt; 版本与时间戳）</text>
+  <text x="74" y="453" font-size="10.5" class="body">• 溯源作用：判断文件是由 tresos / DaVinci 哪一版工具导出</text>
+  <text x="74" y="471" font-size="10.5" class="body">• 警惕误判：手工改文件不更新此段，仅作出生线索，改动证据靠 diff</text>
+
+  <!-- 4. 右半区上：三招快速定位 SOP -->
+  <rect x="572" y="70" width="504" height="244" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <text x="590" y="95" font-size="12.5" class="label-purple">二、快速定位三招 SOP（以 C 代码 0x123 反查报文为例）</text>
+
+  <!-- Step 1 -->
+  <rect x="590" y="108" width="400" height="54" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="606" y="129" font-size="11.5" class="label-blue">① 搜 SHORT-NAME（实例名直达）</text>
+  <text x="822" y="129" font-size="10.5" font-weight="700" class="mono">CanIfTxPduCfg_EngSpd</text>
+  <text x="606" y="149" font-size="10.5" class="body">已知 GUI 名称或报文代号时，直接跳到目标容器节点确认实例</text>
+
+  <!-- Step 2 -->
+  <rect x="590" y="172" width="400" height="54" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="606" y="193" font-size="11.5" class="label-purple">② 搜 DEFINITION-REF 尾段（同类全抓）</text>
+  <text x="850" y="193" font-size="10.5" font-weight="700" fill="#5B3E96" font-family="Consolas, 'JetBrains Mono', Menlo, monospace">/CanIfTxPduCanId&lt;</text>
+  <text x="606" y="213" font-size="10.5" class="body">只知参数类型时一网打尽同类项；搜 VALUE 命中后必核此尾段防噪音</text>
+
+  <!-- Step 3 -->
+  <rect x="590" y="236" width="400" height="54" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <text x="606" y="257" font-size="11.5" class="label-green">③ 搜 VALUE（由代码常量反查）</text>
+  <text x="822" y="257" font-size="10.5" font-weight="700" fill="#3F6F35" font-family="Consolas, 'JetBrains Mono', Menlo, monospace">&gt;291&lt;（即 0x123）</text>
+  <text x="606" y="277" font-size="10.5" class="body">从生成代码里的怪值 0x123 换算十进制 &gt;291&lt; 反搜，向上追父节点</text>
+
+  <!-- 右侧闭环反查箭头 -->
+  <path d="M 990 263 L 1016 263 L 1016 135 L 994 135" fill="none" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <text x="1048" y="185" text-anchor="middle" font-size="10.5" font-weight="700" fill="#3F6F35">反查</text>
+  <text x="1048" y="201" text-anchor="middle" font-size="10.5" font-weight="700" fill="#3F6F35">闭环</text>
+  <text x="1048" y="217" text-anchor="middle" font-size="10" fill="#5A6B84">③→②→①</text>
+
+  <!-- 5. 右半区下：DEST 引用解析对比 -->
+  <rect x="572" y="328" width="504" height="166" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <text x="590" y="353" font-size="12.5" class="label-orange">三、DEST 属性路径解析：定义树 vs 值树</text>
+
+  <!-- Left card: DEFINITION-REF -->
+  <rect x="590" y="366" width="226" height="114" rx="10" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <path d="M 590 376 A 10 10 0 0 1 600 366 L 806 366 A 10 10 0 0 1 816 376 L 816 394 L 590 394 Z" fill="#F0EBFA"/>
+  <text x="703" y="385" text-anchor="middle" font-size="11.5" class="label-purple">DEFINITION-REF（定义树）</text>
+  <text x="604" y="413" font-size="10" fill="#5B3E96" font-family="Consolas, 'JetBrains Mono', Menlo, monospace">DEST="ECUC-INTEGER-PARAM-DEF"</text>
+  <text x="604" y="431" font-size="10" fill="#5B3E96" font-family="Consolas, 'JetBrains Mono', Menlo, monospace">DEST="...CONF-CONTAINER-DEF"</text>
+  <text x="604" y="451" font-size="10.5" class="body">指向：/AUTOSAR/EcucDefs/...</text>
+  <text x="604" y="470" font-size="10.5" font-weight="700" fill="#5B3E96">作用：确认“这是哪类参数/抽屉”</text>
+
+  <!-- Right card: VALUE-REF -->
+  <rect x="832" y="366" width="226" height="114" rx="10" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.5" filter="url(#card-shadow)"/>
+  <path d="M 832 376 A 10 10 0 0 1 842 366 L 1048 366 A 10 10 0 0 1 1058 376 L 1058 394 L 832 394 Z" fill="#FDF0E3"/>
+  <text x="945" y="385" text-anchor="middle" font-size="11.5" class="label-orange">VALUE-REF（值树指针）</text>
+  <text x="846" y="413" font-size="10" fill="#B3541E" font-family="Consolas, 'JetBrains Mono', Menlo, monospace">DEST="ECUC-CONTAINER-VALUE"</text>
+  <text x="846" y="431" font-size="10.5" fill="#2F4B6E" font-family="Consolas, 'JetBrains Mono', Menlo, monospace">例：/Os/OS/Ev_10ms</text>
+  <text x="846" y="451" font-size="10.5" class="body">指向：CanIf→Buffer→CanDrv</text>
+  <text x="846" y="470" font-size="10.5" font-weight="700" fill="#B3541E">作用：跨文件追引用链（断链即失效）</text>
+
+  <!-- 6. 底部工程总结栏 -->
+  <rect x="24" y="508" width="1052" height="52" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="550" y="529" text-anchor="middle" font-size="12" class="label-blue">手读红线：① &lt;VALUE&gt;291&lt;/VALUE&gt; 是十进制（= 0x123 ≠ 0x291）  ② 搜 &gt;1&lt; 等高频值必核父节点 DEFINITION-REF</text>
+  <text x="550" y="548" text-anchor="middle" font-size="10.5" class="muted">③ 单文件只反映该层配置，tresos 工程存在多层叠加，最终交付评审以工具导出的 effective ARXML 为准；改后须回读校验</text>
+</svg>

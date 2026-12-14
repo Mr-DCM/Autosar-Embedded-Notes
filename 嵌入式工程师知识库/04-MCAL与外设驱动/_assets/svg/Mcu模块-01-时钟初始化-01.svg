@@ -1,1 +1,159 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="835px" preserveAspectRatio="none" style="width:604px;height:835px;background:#FFFFFF;" version="1.1" viewBox="0 0 604 835" width="604px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="506" x="47.5" y="15"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="470" x="65.5" y="52.0459">Mcu &#26102;&#38047;&#21021;&#22987;&#21270;&#33410;&#22863;&#65288;AUTOSAR SWS_Mcu &#26631;&#20934;&#27969;&#31243;&#65289;</text><ellipse cx="184" cy="90.7568" fill="#1F3A5F" rx="10" ry="10" style="stroke:#5A6B84;stroke-width:1.0;"/><rect fill="#FFF2CC" height="70.3154" rx="7" ry="7" style="stroke:#BF9000;stroke-width:1.6;" width="221" x="73.5" y="120.7568"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="175" x="91.5" y="152.5122">&#19978;&#30005;/&#22797;&#20301;&#21518;&#65306;&#33455;&#29255;&#36305;&#40664;&#35748;&#26102;&#38047;</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="185" x="91.5" y="169.6699">(&#20869;&#37096; RC&#65292;&#20302;&#39057;&#65292;&#33021;&#36305;&#21551;&#21160;&#20195;&#30721;)</text><path d="M279,216.0723 L279,233.6511 L259,237.6511 L279,241.6511 L279,259.23 A0,0 0 0 0 279,259.23 L485,259.23 A0,0 0 0 0 485,259.23 L485,226.0723 L475,216.0723 L279,216.0723 A0,0 0 0 0 279,216.0723 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><path d="M475,216.0723 L475,226.0723 L485,226.0723 L475,216.0723 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="169" x="293" y="242.8276">&#20165;&#21152;&#36733;&#39537;&#21160;&#37197;&#32622;&#65292;&#23578;&#26410;&#20999;&#26102;&#38047;</text><rect fill="#FDF0E3" height="53.1577" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="150" x="109" y="211.0723"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="114" x="127" y="242.8276">Mcu_Init(&#37197;&#32622;&#25351;&#38024;)</text><path d="M315,289.23 L315,306.8088 L295,310.8088 L315,314.8088 L315,332.3877 A0,0 0 0 0 315,332.3877 L592,332.3877 A0,0 0 0 0 592,332.3877 L592,299.23 L582,289.23 L315,289.23 A0,0 0 0 0 315,289.23 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><path d="M582,289.23 L582,299.23 L592,299.23 L582,289.23 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="240" x="329" y="315.9854">&#25353;&#37197;&#32622;&#21551;&#21160;&#24182;&#38145;&#23450; PLL&#65288;&#20493;&#39057;/&#20998;&#39057;&#35013;&#36733;&#65289;</text><rect fill="#FDF0E3" height="53.1577" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="222" x="73" y="284.23"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="186" x="91" y="315.9854">Mcu_InitClock(ClockSettingId)</text><rect fill="#F0EBFA" height="53.1577" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="209" x="79.5" y="449.9004"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="173" x="97.5" y="481.6558">&#31561;&#24453; PLL &#38145;&#23450;&#65288;&#24517;&#39035;&#24102;&#36229;&#26102;&#65289;</text><polygon fill="#FFF2CC" points="108.5,357.3877,259.5,357.3877,271.5,382.5454,259.5,407.7031,108.5,407.7031,96.5,382.5454,108.5,357.3877" style="stroke:#BF9000;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="36" x="196" y="428.4004">&#26410;&#38145;&#23450;</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="135" x="116.5" y="379.1431">Mcu_GetPllStatus() !=</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="124" x="116.5" y="396.3008">MCU_PLL_LOCKED?</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="36" x="52.5" y="371.4048">&#24050;&#38145;&#23450;</text><path d="M297,541.4792 L297,567.637 L277,571.637 L297,575.637 L297,601.7947 A0,0 0 0 0 297,601.7947 L501,601.7947 A0,0 0 0 0 501,601.7947 L501,551.4792 L491,541.4792 L297,541.4792 A0,0 0 0 0 297,541.4792 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><path d="M491,541.4792 L491,551.4792 L501,551.4792 L491,541.4792 " fill="#F7F9FC" style="stroke:#AAB8CC;stroke-width:1.5;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="130" x="311" y="568.2346">&#31995;&#32479;&#26102;&#38047;&#27491;&#24335;&#20999;&#21040; PLL</text><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="167" x="311" y="585.3923">fCPU / fSPB / &#22806;&#35774;&#26102;&#38047;&#29983;&#25928;</text><rect fill="#EAF4E4" height="53.1577" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="186" x="91" y="545.0581"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="150" x="109" y="576.8135">Mcu_DistributePllClock()</text><rect fill="#EAF4E4" height="70.3154" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="346" x="11" y="621.7947"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="143" x="29" y="653.55">&#25353;&#38656;&#20351;&#33021;&#21508;&#22806;&#35774;&#26102;&#38047;&#38376;&#25511;</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="310" x="29" y="670.7078">(TC377: CCUCON / S32K1: PCC / S32K3: MC_ME)</text><rect fill="#EDF3FA" height="70.3154" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="198" x="85" y="712.1101"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="91" x="103" y="743.8655">&#19978;&#23618;&#32487;&#32493;&#21021;&#22987;&#21270;</text><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="162" x="103" y="761.0232">(Port / Gpt / Pwm / Adc...)</text><ellipse cx="184" cy="813.4255" fill="none" rx="11" ry="11" style="stroke:#5A6B84;stroke-width:1.0;"/><ellipse cx="184" cy="813.4255" fill="#1F3A5F" rx="6" ry="6" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="184" x2="184" y1="100.7568" y2="120.7568"/><polygon fill="#5A6B84" points="180,110.7568,184,120.7568,188,110.7568,184,114.7568" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="184" x2="184" y1="191.0723" y2="211.0723"/><polygon fill="#5A6B84" points="180,201.0723,184,211.0723,188,201.0723,184,205.0723" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="184" x2="184" y1="264.23" y2="284.23"/><polygon fill="#5A6B84" points="180,274.23,184,284.23,188,274.23,184,278.23" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="184" x2="184" y1="407.7031" y2="449.9004"/><polygon fill="#5A6B84" points="180,439.9004,184,449.9004,188,439.9004,184,443.9004" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="184" x2="184" y1="503.0581" y2="513.0581"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="184" x2="300.5" y1="513.0581" y2="513.0581"/><polygon fill="#5A6B84" points="296.5,451.9814,300.5,441.9814,304.5,451.9814,300.5,447.9814" style="stroke:#5A6B84;stroke-width:1.6;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="300.5" x2="300.5" y1="382.5454" y2="513.0581"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="300.5" x2="271.5" y1="382.5454" y2="382.5454"/><polygon fill="#5A6B84" points="281.5,378.5454,271.5,382.5454,281.5,386.5454,277.5,382.5454" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="96.5" x2="67.5" y1="382.5454" y2="382.5454"/><polygon fill="#5A6B84" points="63.5,445.9814,67.5,455.9814,71.5,445.9814,67.5,449.9814" style="stroke:#5A6B84;stroke-width:1.6;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="67.5" x2="67.5" y1="382.5454" y2="530.0581"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="67.5" x2="184" y1="530.0581" y2="530.0581"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="184" x2="184" y1="530.0581" y2="545.0581"/><polygon fill="#5A6B84" points="180,535.0581,184,545.0581,188,535.0581,184,539.0581" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="184" x2="184" y1="337.3877" y2="357.3877"/><polygon fill="#5A6B84" points="180,347.3877,184,357.3877,188,347.3877,184,351.3877" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="184" x2="184" y1="598.2158" y2="621.7947"/><polygon fill="#5A6B84" points="180,611.7947,184,621.7947,188,611.7947,184,615.7947" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="184" x2="184" y1="692.1101" y2="712.1101"/><polygon fill="#5A6B84" points="180,702.1101,184,712.1101,188,702.1101,184,706.1101" style="stroke:#5A6B84;stroke-width:1.0;"/><line style="stroke:#5A6B84;stroke-width:1.6;" x1="184" x2="184" y1="782.4255" y2="802.4255"/><polygon fill="#5A6B84" points="180,792.4255,184,802.4255,188,792.4255,184,796.4255" style="stroke:#5A6B84;stroke-width:1.0;"/><!--SRC=[VLBBJjj05DtxAuPTiY1HomB9fLJK88GWnS94tKIAGZ842sD7pbYeErucJaWWe1IgY2gqq99M8a0h7fLZ-9cC7wlyGgzZIX-BIjOTZtNkEUSUtpvHJajQ1gD89Fhu44MHyj6SjYJramMyXFiNvo8Yt1WY4WcZM5f3zi6rjzUWndjwkaNB-svfZNxQwRQDaVZij30oWuJNGhA7EohGmgPzjUeqjxhj8iFaIKeb3DkvBJcrgoWzgNIi2grkTzjrjtJk50lkpQvdldDR9u52GWxHJTrRRw8PhjikTwnjx-CklBZh5Y1fzPoMcXtps3bQ3Jz3GqDli2GfoyF330lYoGbP925FhpXMoouNl3sZXr7Kb9p5W94LWf4gPXS8Ob77r6dfoBKixyibS0PT84GlwlRXLseK0Z-_YJb9II-6UbN0X8XoTYBp7twxN0mu0y_qnxLNMwMjEkAdfY0tkbA1mQBKs8J3FTR1Y1_Nye88WOTypN5CU4aII8fe-L0OzJrFo34kdeJsvDGqDpas-YACn3mAWTk0ESmWn3fdHNgd-o8e-EfhtUlU1vFUVdQlTPWAT7pREKtDIRvjB6SUPEdDjrzKlR57nJnHnJcDO70IpD-REAjYBFyxiFFTTCn6a9fzTapREn0YDIvyBmbvdkFZA8hc1Vub7FHatstT1LYdrh3V6Wph1tQuqh7kuLVJwiQV4E-WQM-VmchCSWE3WopYk3Wt_GfuX86daqzOn7FSmsM0HJ4k6HlxowQ_VFHopJ5F7VFiSOM1ZbTK0etZER_ooqjGHpBfI2JIQv-JD3-UF55oFm40]--></g></svg>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="560" viewBox="0 0 1100 560">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 10.5px; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1100" height="560" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="550" y="34" text-anchor="middle" font-size="18" class="title">Mcu 时钟初始化标准节奏（AUTOSAR SWS_Mcu）</text>
+  <text x="550" y="54" text-anchor="middle" font-size="12" class="subtitle">核心纪律：装载配置 → 启动 PLL → 带超时确认 MCU_PLL_LOCKED → 再分发切换系统时钟与使能外设门控</text>
+
+  <!-- 3. 主视觉区容器 -->
+  <rect x="24" y="72" width="1052" height="408" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- Row 1 Cards (y=118..244, w=214, h=126) -->
+  <!-- Card 0: 上电默认时钟 -->
+  <g filter="url(#card-shadow)">
+    <rect x="58" y="118" width="214" height="126" rx="10" fill="#FFFFFF" stroke="#BF9000" stroke-width="1.5"/>
+    <rect x="58" y="118" width="214" height="34" rx="10" fill="#FFF2CC"/>
+    <rect x="58" y="140" width="214" height="12" fill="#FFF2CC"/>
+    <text x="165" y="140" text-anchor="middle" font-size="12.5" class="label-yellow">0. 上电 / 复位默认态</text>
+  </g>
+  <text x="165" y="176" text-anchor="middle" font-size="11" class="body">芯片先跑默认低频内部 RC</text>
+  <text x="165" y="196" text-anchor="middle" font-size="11" class="body">(S32K: FIRC / TC377: 内部 RC)</text>
+  <text x="165" y="218" text-anchor="middle" font-size="10.5" class="muted">仅够运行启动代码，尚未倍频</text>
+
+  <!-- Card 1: Mcu_Init -->
+  <g filter="url(#card-shadow)">
+    <rect x="314" y="118" width="214" height="126" rx="10" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.5"/>
+    <rect x="314" y="118" width="214" height="34" rx="10" fill="#FDF0E3"/>
+    <rect x="314" y="140" width="214" height="12" fill="#FDF0E3"/>
+    <text x="421" y="140" text-anchor="middle" font-size="12.5" class="label-orange">1. Mcu_Init(&amp;Mcu_Config)</text>
+  </g>
+  <text x="421" y="176" text-anchor="middle" font-size="11" class="body">加载时钟树 / RAM / 复位配置</text>
+  <text x="421" y="196" text-anchor="middle" font-size="11" class="body">仅做驱动初始化，尚未启动 PLL</text>
+  <text x="421" y="218" text-anchor="middle" font-size="10.5" class="muted">系统仍运行在默认低频时钟</text>
+
+  <!-- Card 2: Mcu_InitClock -->
+  <g filter="url(#card-shadow)">
+    <rect x="570" y="118" width="214" height="126" rx="10" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.5"/>
+    <rect x="570" y="118" width="214" height="34" rx="10" fill="#FDF0E3"/>
+    <rect x="570" y="140" width="214" height="12" fill="#FDF0E3"/>
+    <text x="677" y="140" text-anchor="middle" font-size="12.5" class="label-orange">2. Mcu_InitClock(Id)</text>
+  </g>
+  <text x="677" y="176" text-anchor="middle" font-size="11" class="body">装载 McuPLLSettingConfig</text>
+  <text x="677" y="196" text-anchor="middle" font-size="11" class="body">启振外部晶振并启动 PLL 倍频</text>
+  <text x="677" y="218" text-anchor="middle" font-size="10.5" class="muted">例：20MHz → 200MHz 级目标频</text>
+
+  <!-- Card 3: 等待 PLL 锁定 -->
+  <g filter="url(#card-shadow)">
+    <rect x="826" y="118" width="214" height="126" rx="10" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.5"/>
+    <rect x="826" y="118" width="214" height="34" rx="10" fill="#F0EBFA"/>
+    <rect x="826" y="140" width="214" height="12" fill="#F0EBFA"/>
+    <text x="933" y="140" text-anchor="middle" font-size="12.5" class="label-purple">3. 等待 PLL 锁定（带超时）</text>
+  </g>
+  <text x="933" y="176" text-anchor="middle" font-size="10.5" class="mono">Mcu_GetPllStatus()</text>
+  <text x="933" y="196" text-anchor="middle" font-size="10.5" class="mono">!= MCU_PLL_LOCKED ?</text>
+  <text x="933" y="218" text-anchor="middle" font-size="10.5" class="muted">轮询必须配 timeout 计数防死等</text>
+
+  <!-- Card 3 自环：未锁定继续轮询（顶部独立走廊 y=84..118） -->
+  <polyline points="978,118 978,90 888,90 888,114" fill="none" stroke="#7B5FB5" stroke-width="1.6" marker-end="url(#arr-purple)"/>
+  <text x="933" y="84" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5B3E96">未锁定且未超时：继续轮询</text>
+
+  <!-- Row 2 Cards (y=322..448, w=214, h=126) -->
+  <!-- Col 4 Row 2: 超时异常降级卡（告警红） -->
+  <g filter="url(#card-shadow)">
+    <rect x="826" y="322" width="214" height="126" rx="10" fill="#FFFFFF" stroke="#D9534F" stroke-width="1.5"/>
+    <rect x="826" y="322" width="214" height="34" rx="10" fill="#FCEAEA"/>
+    <rect x="826" y="344" width="214" height="12" fill="#FCEAEA"/>
+    <text x="933" y="344" text-anchor="middle" font-size="12.5" class="label-red">异常分支：PLL 锁定超时</text>
+  </g>
+  <text x="933" y="380" text-anchor="middle" font-size="10.5" class="mono">timeout == 0 退出轮询</text>
+  <text x="933" y="400" text-anchor="middle" font-size="11" class="body">报 Det_ReportError / 错误钩子</text>
+  <text x="933" y="422" text-anchor="middle" font-size="10.5" font-weight="700" fill="#A12F2B">走降级时钟，严禁继续分发！</text>
+
+  <!-- Col 3 Row 2: 4. Mcu_DistributePllClock -->
+  <g filter="url(#card-shadow)">
+    <rect x="570" y="322" width="214" height="126" rx="10" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.5"/>
+    <rect x="570" y="322" width="214" height="34" rx="10" fill="#EAF4E4"/>
+    <rect x="570" y="344" width="214" height="12" fill="#EAF4E4"/>
+    <text x="677" y="344" text-anchor="middle" font-size="12.5" class="label-green">4. Mcu_DistributePllClock()</text>
+  </g>
+  <text x="677" y="380" text-anchor="middle" font-size="11" class="body">系统时钟正式切至目标 PLL</text>
+  <text x="677" y="400" text-anchor="middle" font-size="11" class="body">fCPU / fSPB / 域分频全面生效</text>
+  <text x="677" y="422" text-anchor="middle" font-size="10.5" class="muted">不可逆全局切换，锁定后调一次</text>
+
+  <!-- Col 2 Row 2: 5. 使能外设时钟门控 -->
+  <g filter="url(#card-shadow)">
+    <rect x="314" y="322" width="214" height="126" rx="10" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.5"/>
+    <rect x="314" y="322" width="214" height="34" rx="10" fill="#EAF4E4"/>
+    <rect x="314" y="344" width="214" height="12" fill="#EAF4E4"/>
+    <text x="421" y="344" text-anchor="middle" font-size="12.5" class="label-green">5. 使能外设时钟门控</text>
+  </g>
+  <text x="421" y="380" text-anchor="middle" font-size="10.5" class="mono">TC377: CCUCON0..8 寄存器</text>
+  <text x="421" y="400" text-anchor="middle" font-size="10.5" class="mono">S32K1: PCC | K3: MC_ME</text>
+  <text x="421" y="422" text-anchor="middle" font-size="10.5" class="muted">用前必开；未开则写寄存器无效</text>
+
+  <!-- Col 1 Row 2: 6. 上层外设 MCAL 初始化 -->
+  <g filter="url(#card-shadow)">
+    <rect x="58" y="322" width="214" height="126" rx="10" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="58" y="322" width="214" height="34" rx="10" fill="#EDF3FA"/>
+    <rect x="58" y="344" width="214" height="12" fill="#EDF3FA"/>
+    <text x="165" y="344" text-anchor="middle" font-size="12.5" class="label-blue">6. 外设 MCAL 继续初始化</text>
+  </g>
+  <text x="165" y="380" text-anchor="middle" font-size="11" class="body">Port / Gpt / Pwm / Adc / Can...</text>
+  <text x="165" y="400" text-anchor="middle" font-size="11" class="body">按时钟参考点换算各模块 tick</text>
+  <text x="165" y="422" text-anchor="middle" font-size="10.5" class="muted">时钟必须先于所有外设驱动就绪</text>
+
+  <!-- Row 1 水平箭头 (L -> R) -->
+  <line x1="272" y1="181" x2="310" y2="181" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <line x1="528" y1="181" x2="566" y2="181" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <line x1="784" y1="181" x2="822" y2="181" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- Card 3 -> 超时分支 (垂直向下, x=962) -->
+  <line x1="962" y1="244" x2="962" y2="318" stroke="#D9534F" stroke-width="1.8" marker-end="url(#arr-red)"/>
+  <text x="970" y="286" text-anchor="start" font-size="10.5" font-weight="700" fill="#A12F2B">超时 (==0)</text>
+
+  <!-- Card 3 -> Card 4 (已锁定，走中间走廊正交转入 Col 3, 零交叉) -->
+  <polyline points="866,244 866,282 677,282 677,318" fill="none" stroke="#5B9A4D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <text x="772" y="274" text-anchor="middle" font-size="10.5" font-weight="700" fill="#3F6F35">已锁定 (MCU_PLL_LOCKED)</text>
+
+  <!-- Row 2 水平箭头 (R -> L) -->
+  <line x1="570" y1="385" x2="532" y2="385" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+  <line x1="314" y1="385" x2="276" y2="385" stroke="#5A6B84" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="494" width="1052" height="50" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="550" y="514" text-anchor="middle" font-size="12" class="label-blue">工程铁律：McuClockReferencePointFrequency 是下游 Gpt / Pwm / Adc 换算 tick 的"公尺" · 改频必联动重算全链</text>
+  <text x="550" y="533" text-anchor="middle" font-size="10.5" class="muted">常见坑：① 未等锁定即分发导致总线超时/通信错乱 ② 未开外设门控直接写寄存器静默失效或触发 Trap/HardFault</text>
+</svg>

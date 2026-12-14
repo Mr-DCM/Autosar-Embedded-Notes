@@ -1,14 +1,14 @@
 ---
 name: svg-diagram-pro
 description: >-
-  嵌入式高级插图（全开发流程统一 7 色低饱和工程风 SVG 与混合 3D 概念 PNG 制图工作坊）。当为系统、架构、软件（含应用层代码状态机逆向分析）、硬件（原理图/高清数字波形/寄存器位域/2D 工程曲线/电机与物理 3D 剖面概念图）或测试排障编写 Markdown / PPT / HTML 技术配图，或需要将文字逻辑、ASCII 字符画、PlantUML、WaveDrom、实拍/手册底图或劣质旧 SVG 升级为统一、美观、零交叉、零插件依赖的静态 SVG / 2× 高清 PNG 时激活。
+  嵌入式高级静态插图（全开发流程统一 7 色低饱和工程风静态 SVG 与混合 3D 概念 PNG 制图工作坊，常规静态图默认首选）。当为系统、架构、软件（含单模块应用层代码状态机逆向分析）、硬件（原理图/高清数字波形/寄存器位域/2D 工程曲线/电机与物理 3D 剖面概念图）或测试排障编写 Markdown / PPT / 文档静态配图，或需要将文字逻辑、ASCII 字符画、PlantUML、WaveDrom、实拍/手册底图或劣质旧 SVG 升级为统一、美观、零交叉、零插件依赖的静态 SVG / 2× 高清 PNG 时激活。凡用户显式要求独立可交互 HTML 网页图、Explainer 单页交互讲解、Story 演示视频、PR diff 可视化、全仓库 Code Analysis 架构体检（模块耦合/循环依赖/复杂度热点）或点名 archify 时，一律交由 archify-pro 处理，切勿抢触发或同时激活。
 ---
 
-# 嵌入式高级插图（`svg-diagram-pro` · `v1.3.1`）
+# 嵌入式高级插图（`svg-diagram-pro` · `v1.4.0`）
 
 为嵌入式与软件工程全开发流程（**系统 / 架构 / 软件 / 硬件 / 测试 / 性能优化 / 变更评审 / 物理概念直觉**）生产**逻辑清晰、色彩统一、零交叉、零插件依赖**的高级静态插图（白底 `#FFFFFF` + 7 色低饱和工程风，覆盖轻量 `.svg` 与 2× 锐利 `.png`）。
 
-> **版本**：`v1.3.1`（2026-12-11，详见 [VERSION](./VERSION)） · 所有辅助脚本与皮肤均自包含于本 Skill 目录（下称 `<SKILL>`），跨任意项目与 Agent 开箱即用，无需外部 `pip` 依赖。新环境可运行 `python <SKILL>/scripts/doctor.py` 一键体检。
+> **版本**：`v1.4.0`（2026-12-14，详见 [VERSION](./VERSION)） · 所有辅助脚本与皮肤均自包含于本 Skill 目录（下称 `<SKILL>`），跨任意项目与 Agent 开箱即用，无需外部 `pip` 依赖。新环境可运行 `python <SKILL>/scripts/doctor.py` 一键体检。
 
 ---
 
@@ -58,7 +58,7 @@ description: >-
 1. **零交叉正交布线与端口均分**：先排平面拓扑再写坐标；同侧多入口间距 `>= 18px` 均分，近正对端口偏差 `<= 12px` 强制拉直共轴；严禁连线横穿无关卡片或压过文字正中，回环统一走外围走廊；`<marker>` 箭头放 `<defs>`。
 2. **中英测宽与留白防溢框**：估算文本宽统一按「中文 `1.0 × font-size` + ASCII `0.58 × font-size`」，卡片左右至少留 `24～32px` 内边距；箭头上方文字须给足水平跨度，**绝不把短词挤成两行或压在相邻方框上**。
 3. **特殊类型保留内核信号（时序对比铁律）**：对比两种机制的时间响应/延迟/带宽（如轮询 vs 中断、CPU 搬运 vs DMA、阻塞 vs 异步、经典 CAN vs CAN-FD）时，**必须采用上下共享同一横向时间轴 + 贯通垂直事件基准线 `t_event` + 保留真实往返交互箭头 + 同刻延迟跨度对比（`Δt_A` vs `Δt_B`）**，禁止拆成左右两栏而丢失同刻对齐参照。
-4. **技术、源码与示意/实测零硬伤**：硬件图交付前必核拓扑极性（PMOS `S` 接电源且体二极管反偏、续流二极管阴极朝正电源、运放负反馈回反相端、复位按钮与放电二极管并联）；代码/标准图顺箭头做 Reader Check 与源码寄存器/枚举 100% 核对；凡估算或手册典型耗时须标明「示意」。
+4. **技术、公式、算例与下标零硬伤（几何过关 ≠ 内容正确）**：硬件图交付前必核拓扑极性（PMOS `S` 接电源且体二极管反偏、续流二极管阴极朝正电源、运放负反馈回反相端、复位按钮与放电二极管并联）；**严禁盲抄旧图/旧笔记文字**，图上每条物理公式必核量纲（如区分磁通量 $\Phi \propto A\cdot I$ 与感应势 $d\Phi/dt \propto A\cdot di/dt$）、每处数值算例必独立手算复核；物理下标一律用 `<tspan baseline-shift="sub">`（不用平铺 ASCII 或 `<tspan dy>` 行内偏移，见 `design-tokens.md §3.1`）；代码/标准图顺箭头做 Reader Check 与源码寄存器/枚举 100% 核对；凡估算或手册典型耗时须标明「示意」。
 5. **底部工程总结栏**：复杂系统/电路/决策图在画布底部加一条浅底圆角注脚条，收敛 1～2 条核心公式、参数红线或选型结论，大幅提升“一眼看懂”体验。
 6. **Markdown 集成与交付卫生（仅在嵌入文档时适用）**：
    - 纯相对路径嵌入 `![清晰标题](相对路径.svg)`，**不写多余 `> 图源：` 尾注**；
@@ -79,7 +79,7 @@ python <SKILL>/scripts/finalize_svg.py <target.svg> --out-dir <tmp_preview_dir>
 python <SKILL>/scripts/finalize_svg.py <target.svg> --clean --scale 2 --out-dir <export_dir>
 
 # 批量目录检查或分步排查时，也可单独调用：
-python <SKILL>/scripts/verify_svg.py <target.svg-or-dir>
+python <SKILL>/scripts/verify_svg.py --strict-math <target.svg-or-dir>
 python <SKILL>/scripts/audit_svg_aesthetics.py --strict <target.svg-or-dir>
 python <SKILL>/scripts/render_svg_gallery.py --gallery <dir> --out-dir <gallery_dir>
 
@@ -87,14 +87,15 @@ python <SKILL>/scripts/render_svg_gallery.py --gallery <dir> --out-dir <gallery_
 python <SKILL>/scripts/compose_hybrid_png.py --base <base.jpg|png> --overlay <overlay.svg> --out <final.png> --scale 2 --verify
 ```
 
-**多模态目视复核与修补纪律（不可省略）**：
-- 使用 `read_file` 查看导出的 PNG，核对无截断、无溢框、无连线穿卡/压字、无悬空/交叉箭头、重心平衡；若无头浏览器不可用，回复中必须如实声明「仅通过静态门禁，未执行目视复核」。
+**多模态目视复核、内容终审与修补纪律（不可省略）**：
+- 使用 `read_file` 查看导出的 PNG，核对无截断、无溢框、无连线穿卡/压字、无悬空/交叉箭头、重心平衡；**同时独立完成一次「量纲/公式/算例/下标」内容复核**（视觉过关不能替代物理正确性审查）；若无头浏览器不可用，回复中必须如实声明「仅通过静态门禁，未执行目视复核」。
 - 修图严禁为凑过审删减语义标签或关键条件；连续 2 轮坐标微调不收敛时直接换骨架重画（详见 [references/pitfalls-and-qa.md](./references/pitfalls-and-qa.md)）；最后清理临时预览 PNG（除非用户需要导出 PNG）。
 
 ---
 
 ## 5. 版本与维护（SemVer）
 
+- **`v1.4.0`（2026-12-14）**：公式、物理量纲与 3D 锚点质检跃升——沉淀全库 v7 与路线 D D1～D5 实战教训：[verify_svg.py](./scripts/verify_svg.py) 新增 Check 11（拦截 `Φ ∝ di/dt` 量纲错误与 `≤ ~` 冗余运算符，并支持 `--strict-math` 扫描平铺物理下标 / ASCII `>>` / `~数值`）；在 [design-tokens.md](./references/design-tokens.md) §3.1 固化 `<tspan baseline-shift="sub">` 规范（禁用行内 `<tspan dy>` 防堆叠误报）；在 [pitfalls-and-qa.md](./references/pitfalls-and-qa.md) 与 [hybrid-3d-overlay.md](./references/hybrid-3d-overlay.md) 强制前置「独立公式量纲 + 算例手算 + PIL 像素锚点采样」三复核，并升级 [hybrid-overlay-template.svg](./examples/hybrid-overlay-template.svg) 下标示范。
 - **`v1.3.1`（2026-12-11）**：调整路线 D 底图归位方式——将 [references/hybrid-3d-overlay.md](./references/hybrid-3d-overlay.md) 后端 1 由同盘移动（`Move-Item` / `mv`）改为原样复制（`Copy-Item` / `cp`）至 `<项目根>/_ai_staging/`，保留会话原图避免破坏对话预览并兼容跨盘/文件占用场景（仍严禁解密或剥离加密头）。
 - **`v1.3.0`（2026-12-11）**：高性价比精度与护栏升级——新增零依赖数学曲线生成器 [gen_math_curve.py](./scripts/gen_math_curve.py)（内置三相 `120°`、严格 `90°` 正交波、RC 充放电、一阶波特图及自定义安全公式）；在路线 D 明确“非 3D 需求默认纯 SVG、显式要求或征得同意才调文生图”防误触发护栏；补齐 [waterfall-ecu-boot.svg](./examples/waterfall-ecu-boot.svg)（骨架 ⑨ 标杆）与 [hybrid-overlay-template.svg](./examples/hybrid-overlay-template.svg)（路线 D 叠层模板）。
 - **`v1.2.1`（2026-12-11）**：优化路线 D 原始底图落位规范——约定文生图底图出图后立即原样原子移动至 `<项目根>/_ai_staging/` 浅目录（不留存深层会话临时目录、建议 `.gitignore` 忽略、不改变加密状态），便于用户一眼查找与合规处理。

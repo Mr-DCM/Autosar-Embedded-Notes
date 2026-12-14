@@ -1,1 +1,122 @@
-<?xml version="1.0" encoding="us-ascii" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" height="455px" preserveAspectRatio="none" style="width:943px;height:455px;background:#FFFFFF;" version="1.1" viewBox="0 0 943 455" width="943px" zoomAndPan="magnify"><defs/><g><rect fill="none" height="59.7568" id="_title" rx="7" ry="7" style="stroke:#5A6B84;stroke-width:1.6;" width="399" x="265.25" y="5"/><text fill="#1F3A5F" font-family="Microsoft YaHei" font-size="18" font-weight="bold" lengthAdjust="spacing" textLength="363" x="283.25" y="42.0459">UDS / Dcm / Dem &#19982;&#35786;&#26029;&#25968;&#25454;&#24211;&#30340;&#20998;&#24037;&#20851;&#31995;</text><!--entity TESTER--><g id="elem_TESTER"><rect fill="#EDF3FA" height="53.1577" rx="7" ry="7" style="stroke:#7A96BC;stroke-width:1.6;" width="75" x="436.5" y="77.7568"/><text fill="#2F4B6E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="39" x="454.5" y="109.5122">&#35786;&#26029;&#20202;</text></g><!--entity DCM--><g id="elem_DCM"><rect fill="#EAF4E4" height="70.3154" rx="7" ry="7" style="stroke:#5B9A4D;stroke-width:1.6;" width="244" x="352" y="219.9168"/><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="29" x="370" y="251.6722">Dcm</text><text fill="#3F6F35" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="208" x="370" y="268.8299">&#65288;&#35805;&#21153;&#21592;&#65306;&#25509;&#30005;&#35805;&#12289;&#26597;&#20998;&#26426;&#12289;&#36716;&#25509;&#65289;</text></g><!--entity APP--><g id="elem_APP"><rect fill="#FDF0E3" height="70.3154" rx="7" ry="7" style="stroke:#E07B39;stroke-width:1.6;" width="296" x="7" y="379.2268"/><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="103" x="25" y="410.9822">&#24212;&#29992; SWC / CDD</text><text fill="#B3541E" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="260" x="25" y="428.1399">&#65288;&#20869;&#23481;&#25552;&#20379;&#32773;&#65306;&#29256;&#26412;&#21495;&#12289;&#26631;&#23450;&#20540;&#12289;&#25511;&#21046;&#20363;&#31243;&#65289;</text></g><!--entity DEM--><g id="elem_DEM"><rect fill="#F0EBFA" height="70.3154" rx="7" ry="7" style="stroke:#7B5FB5;stroke-width:1.6;" width="192" x="378" y="379.2268"/><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="29" x="396" y="410.9822">Dem</text><text fill="#5B3E96" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="156" x="396" y="428.1399">&#65288;&#20869;&#23481;&#25552;&#20379;&#32773;&#65306;&#25925;&#38556;&#36134;&#26412;&#65289;</text></g><!--entity DB--><g id="elem_DB"><rect fill="#FFF2CC" height="70.3154" rx="7" ry="7" style="stroke:#BF9000;stroke-width:1.6;" width="293" x="644.5" y="379.2268"/><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="133" x="662.5" y="410.9822">&#35786;&#26029;&#25968;&#25454;&#24211; CDD/ODX</text><text fill="#8A6100" font-family="Microsoft YaHei" font-size="13" lengthAdjust="spacing" textLength="257" x="662.5" y="428.1399">&#65288;&#30005;&#35805;&#31807;&#65306;DID/&#20363;&#31243;/&#20250;&#35805;&#26435;&#38480;&#37117;&#30331;&#35760;&#22312;&#20876;&#65289;</text></g><!--link TESTER to DCM--><g id="link_TESTER_DCM"><path d="M474,131.2468 C474,155.7168 474,186.5868 474,213.5368 " fill="none" id="TESTER-to-DCM" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="474,219.5368,478,210.5368,474,214.5368,470,210.5368,474,219.5368" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="113" x="483" y="180.6141">UDS &#25253;&#25991;&#65288;&#26222;&#36890;&#35805;&#65289;</text></g><!--link DCM to APP--><g id="link_DCM_APP"><path d="M403.99,290.5968 C350.9,316.7768 283.6215,349.9636 230.5015,376.1536 " fill="none" id="DCM-to-APP" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="225.12,378.8068,234.961,378.4146,229.6046,376.5958,231.4234,371.2393,225.12,378.8068" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="80" x="352.07" y="339.9241">22/2E/31 &#36716;&#25509;</text></g><!--link DCM to DEM--><g id="link_DCM_DEM"><path d="M474,290.5968 C474,316.8268 474,346.7368 474,372.9468 " fill="none" id="DCM-to-DEM" style="stroke:#5A6B84;stroke-width:1.6;"/><polygon fill="#5A6B84" points="474,378.9468,478,369.9468,474,373.9468,470,369.9468,474,378.9468" style="stroke:#5A6B84;stroke-width:1.6;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="138" x="483" y="339.9241">19/14 &#36716;&#25509;&#65288;&#35835;/&#28165;&#25925;&#38556;&#65289;</text></g><!--link DCM to DB--><g id="link_DCM_DB"><path d="M570.92,290.6968 C610.87,304.9668 648,318.2268 648,318.2268 C648,318.2268 693.0849,348.2329 733.9749,375.4429 " fill="none" id="DCM-to-DB" style="stroke:#5A6B84;stroke-width:1.0;stroke-dasharray:7.0,7.0;"/><polygon fill="#5A6B84" points="738.97,378.7668,733.6933,370.4508,734.8074,375.9969,729.2613,377.111,738.97,378.7668" style="stroke:#5A6B84;stroke-width:1.0;"/><text fill="#3D4E66" font-family="Microsoft YaHei" font-size="12" lengthAdjust="spacing" textLength="144" x="703.25" y="339.9241">&#37197;&#32622;&#26399;&#23545;&#29031;&#65288;&#26435;&#38480;&#19982;&#26144;&#23556;&#65289;</text></g><!--SRC=[TP9DRn91683l-ol6tc42Uf4q99NbuC7OI8qUl1GwgHltWz0bnXkcNKgffJNIfgpRj1wmnDI5f6fRMEgFSMTczyHVy9rT8KfYijdCpZlpFE_7tb7qabfT8oYPnBF7D0nr0vUhcfemNnAD95uLamfyIQPYgWGzbGi88xcaYJVHa7_T2lfDTlIL7GxOdak77xYzHHjrUjMbrYM_74ccKKQcWOg6QHeQMbCgf6GgXYv9Oh6ghmDq8KRueoyBQ7K3hUGBA_adQ76ng5P9DlltGH2_q2TU8-YVqEOd-lvuujcirUNjxx3pg_QMdNP1pfmXh8Fn1OGctau4bNEFWBXU8KJ_5qc7RTxkeSAp79IKa-M8J-iMTM_O_e5_-p6eMM3XEmtcND3zAs4vswQkJMkUMBVEQUE7VxlBUxjJrzBoChYC2XZcyoVQV_Ziq0fj9_Zs6IopdFCYvtArKbRdE7Cz5tdZn_BpY1qtWmz-0bL-AECuD-nxDcopaysmSn1kZdbd5BW3wlHe_TtCzm1qRuYg6gz19_sPGoAHZRgNYORFcbrsj0qQrd73ca32RKd4nJbHUGQbqpYTntTJA1x1B2hgoQ3KVPowXwRJWL6ECBksulgdh6GoAxB9eD3QusENEQUqVyEjS-6DAe3_ZXsVqS4MtFWD]--></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="470" viewBox="0 0 1080 470">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11.5px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #5A6B84; }
+    </style>
+    <filter id="card-shadow" x="-6%" y="-8%" width="114%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#1F3A5F" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+    <marker id="arr-yellow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#BF9000"/>
+    </marker>
+  </defs>
+
+  <!-- 1. 白底画布 -->
+  <rect x="0" y="0" width="1080" height="470" fill="#FFFFFF"/>
+
+  <!-- 2. 标题区 -->
+  <text x="540" y="34" text-anchor="middle" font-size="18" class="title">UDS / Dcm / Dem 与诊断数据库的分工关系</text>
+  <text x="540" y="54" text-anchor="middle" font-size="12" class="subtitle">一句口诀：UDS 是普通话（协议）、Dcm 是话务员（接线）、应用 SWC 与 Dem 是内容提供者、CDD/ODX 是电话簿</text>
+
+  <!-- 3. 主视觉区 -->
+  <rect x="24" y="70" width="1032" height="324" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 左栏：诊断仪 -->
+  <g filter="url(#card-shadow)">
+    <rect x="40" y="128" width="176" height="114" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>
+    <rect x="40" y="128" width="176" height="26" rx="10" fill="#DCE8F6" stroke="none"/>
+    <text x="128" y="146" text-anchor="middle" font-size="12.5" class="label-blue">诊断仪（Tester）</text>
+    <text x="128" y="175" text-anchor="middle" font-size="11.5" class="body">CANoe / 产线工装 / 售后</text>
+    <text x="128" y="196" text-anchor="middle" font-size="11" class="body">永远是诊断发起方</text>
+    <text x="128" y="216" text-anchor="middle" font-size="11" class="muted">按 CDD/ODX 组帧并解析</text>
+  </g>
+
+  <!-- 中栏：Dcm（话务员） -->
+  <g filter="url(#card-shadow)">
+    <rect x="352" y="96" width="256" height="172" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
+    <rect x="352" y="96" width="256" height="28" rx="10" fill="#D7EACF" stroke="none"/>
+    <text x="480" y="115" text-anchor="middle" font-size="12.5" class="label-green">Dcm 模块（话务员）</text>
+    <text x="480" y="141" text-anchor="middle" font-size="11.5" class="body">接电话 · 查分机 · 权限门禁 · 转接</text>
+
+    <rect x="368" y="154" width="224" height="30" rx="6" fill="#FFFFFF" stroke="#8EBE82" stroke-width="1.1"/>
+    <text x="480" y="173" text-anchor="middle" font-size="11" class="body">DSL：收发缓冲 · P2/P2*/S3 定时</text>
+
+    <rect x="368" y="190" width="224" height="30" rx="6" fill="#FFFFFF" stroke="#8EBE82" stroke-width="1.1"/>
+    <text x="480" y="209" text-anchor="middle" font-size="11" class="body">DSD：查会话/安全门禁与 SID 分发</text>
+
+    <rect x="368" y="226" width="224" height="30" rx="6" fill="#FFFFFF" stroke="#8EBE82" stroke-width="1.1"/>
+    <text x="480" y="245" text-anchor="middle" font-size="11" class="body">DSP：执行 22/2E/31/19/14 路由</text>
+  </g>
+
+  <!-- 中下：诊断数据库 CDD/ODX -->
+  <g filter="url(#card-shadow)">
+    <rect x="352" y="308" width="256" height="72" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.5"/>
+    <rect x="352" y="308" width="256" height="24" rx="10" fill="#FBE6A2" stroke="none"/>
+    <text x="480" y="325" text-anchor="middle" font-size="12.5" class="label-yellow">诊断数据库 CDD / ODX（电话簿）</text>
+    <text x="480" y="348" text-anchor="middle" font-size="11" class="body">DID / RID / DTC / 会话与安全权限</text>
+    <text x="480" y="366" text-anchor="middle" font-size="11" class="muted">全项目登记在册，供工具链与 ECU 对表</text>
+  </g>
+
+  <!-- 右栏：两个内容提供者 -->
+  <g filter="url(#card-shadow)">
+    <rect x="748" y="92" width="288" height="106" rx="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.5"/>
+    <rect x="748" y="92" width="288" height="26" rx="10" fill="#F9DFC7" stroke="none"/>
+    <text x="892" y="110" text-anchor="middle" font-size="12.5" class="label-orange">应用 SWC / CDD（内容提供者）</text>
+    <text x="892" y="136" text-anchor="middle" font-size="11.5" class="body">• 软件版本号 / VIN / 实时车速电压</text>
+    <text x="892" y="156" text-anchor="middle" font-size="11.5" class="body">• 标定参数写入（2E）与校验存储</text>
+    <text x="892" y="176" text-anchor="middle" font-size="11.5" class="body">• 控制例程（31）执行与条件检查</text>
+
+    <rect x="748" y="218" width="288" height="106" rx="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
+    <rect x="748" y="218" width="288" height="26" rx="10" fill="#E1D6F5" stroke="none"/>
+    <text x="892" y="236" text-anchor="middle" font-size="12.5" class="label-purple">Dem 模块（故障账本）</text>
+    <text x="892" y="262" text-anchor="middle" font-size="11.5" class="body">• 故障事件记账（Debounce / Status）</text>
+    <text x="892" y="282" text-anchor="middle" font-size="11.5" class="body">• DTC 列表、冻结帧（19 04）与扩展数据</text>
+    <text x="892" y="302" text-anchor="middle" font-size="11.5" class="body">• 老化统计与 14 清码（写入 NvM）</text>
+  </g>
+
+  <!-- 正交连接线（零交叉、端口均分） -->
+  <!-- Tester <-> Dcm -->
+  <line x1="216" y1="184" x2="348" y2="184" stroke="#7A96BC" stroke-width="1.8" marker-start="url(#arr-blue)" marker-end="url(#arr-blue)"/>
+  <text x="282" y="174" text-anchor="middle" font-size="11.5" class="label-blue">UDS 报文</text>
+  <text x="282" y="201" text-anchor="middle" font-size="11" class="muted">ISO 14229 普通话</text>
+
+  <!-- Dcm -> App SWC (上端口 y=145) -->
+  <line x1="608" y1="145" x2="744" y2="145" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <text x="678" y="135" text-anchor="middle" font-size="11.5" class="label-orange">22 / 2E / 31 转接</text>
+  <text x="678" y="162" text-anchor="middle" font-size="11" class="muted">RTE 端口 / 回调</text>
+
+  <!-- Dcm -> Dem (下端口 y=244, 正对 Dem 上半部) -->
+  <line x1="608" y1="244" x2="744" y2="244" stroke="#7B5FB5" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+  <text x="678" y="234" text-anchor="middle" font-size="11.5" class="label-purple">19 / 14 转接</text>
+  <text x="678" y="261" text-anchor="middle" font-size="11" class="muted">读 / 清故障账本</text>
+
+  <!-- CDD/ODX -> Dcm (竖向配置期对照) -->
+  <line x1="480" y1="308" x2="480" y2="272" stroke="#BF9000" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#arr-yellow)"/>
+  <text x="492" y="294" text-anchor="start" font-size="11" class="label-yellow">配置期对照（生成静态表）</text>
+
+  <!-- CDD/ODX -> Tester (左侧外走廊正交虚线) -->
+  <polyline points="352,344 128,344 128,246" fill="none" stroke="#BF9000" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#arr-yellow)"/>
+  <text x="240" y="335" text-anchor="middle" font-size="11" class="label-yellow">导入诊断仪解析请求/响应</text>
+
+  <!-- 4. 底部工程总结栏 -->
+  <rect x="24" y="406" width="1032" height="48" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="540" y="426" text-anchor="middle" font-size="12" class="label-blue">分层解耦核心价值：UDS 协议稳定不变 · Dcm 接线随项目配置 · 应用与 Dem 内容持续演进</text>
+  <text x="540" y="444" text-anchor="middle" font-size="11" class="muted">换车型时仅需更新 Dcm 配置表与 CDD/ODX 数据库，UDS 协议栈代码一行不用动（裸机工程也可实现 UDS 而无需 AUTOSAR Dcm）</text>
+</svg>
