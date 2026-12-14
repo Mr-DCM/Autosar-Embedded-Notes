@@ -4,14 +4,14 @@
 > 以软件工程方式治理：设计规范、自动化门禁、三层漏斗全盘审计与渐进式升级闭环齐备。
 > 日常主线：CAN/LIN 通讯配置与诊断；补强线：MCAL 与硬件基础；高价值增量：12 区《AUTOSAR-CP项目手册》16 章实战 + 11 区功能安全深度重构。
 
-## 速览（v6 · 2026-12）
+## 速览（v7 · 2026-12）
 
 | 维度 | 现状 |
 |---|---|
 | 知识域 | 16 区（`00-总览` ～ `15-资源收藏` + `99-归档`） |
 | 规模 | **441 篇正文 + 18 篇入门导读（459 域笔记）** + 6 篇总览 + 230 README = **694 md** |
-| 质量 | **459/459 域笔记一手规范复核（0 已知硬错）** · 死链 `0/8306` · 头部行 100% · UTF-8 无 BOM |
-| 可视化 | **624 张静态 SVG**（`508` `_assets` + `116` 手册）+ **338 张项目实战 PNG** = **962 张零插件静态图**（全库内容 ASCII 字符画 `0`、SVG 交叉线 `0`） |
+| 质量 | **459/459 域笔记一手规范复核（0 已知硬错）** · 死链 `0/8333` · 头部行 100% · UTF-8 无 BOM |
+| 可视化 | **634 张静态 SVG**（`518` `_assets`：`409` 原生 7 色 SVG + `86` 短时序 PUML + `23` WaveDrom；另含 `116` 手册原图）+ **343 张 PNG**（`338` 手册 + `5` 路线 D 3D 剖面图）= **977 张零插件静态图**（`518/518` Tier A、0 交叉、0 内容 ASCII） |
 | 难度分级 | L0～L3 分带：`00-入门导读 / 1-L1基础 / 2-L2进阶 / 3-L3高级`（13 区按 0～7 资源架归档，15 区按类型平铺） |
 
 ## 仓库结构
@@ -36,7 +36,7 @@
 │   ├── 14-面试与成长/           # 手写代码题、面试题库 128 题（全带出处回链）、职业发展
 │   ├── 15-资源收藏/             # 官方文档、社区、开源项目、课程链接索引
 │   └── 99-归档/                 # 草稿与过时笔记暂存区
-├── tools/                       # 工程门禁与渲染工具（check.ps1 / verify_svg.py / audit_svg_aesthetics.py / 主题与波形脚本）
+├── tools/                       # 工程门禁与渲染工具（check.ps1 / verify_svg.py / audit_svg_aesthetics.py / skills/svg-diagram-pro v1.4.0 & archify-pro）
 ├── .github/workflows/check.yml  # GitHub Actions 自动体检（死链/BOM/编码/头部行 + SVG 视觉语义与孤儿门禁）
 ├── .gitignore
 └── README.md
@@ -50,17 +50,18 @@
 
 ## 治理方式（像软件项目一样维护）
 
-- **设计规范**：笔记骨架"首尾固定 + 中段菜单"；命名 `序号-主题.md`；架构/流程/电路/波形图统一以静态 SVG 存于本区 `_assets/svg/`（PlantUML/WaveDrom 源码存 `_assets/puml/`、`_assets/wavedrom/`，见[图表规范与模板](嵌入式工程师知识库/00-总览/图表规范与模板.md)）
+- **设计规范**：笔记骨架"首尾固定 + 中段菜单"；命名 `序号-主题.md`；架构/流程/电路/波形图统一以静态 SVG 存于本区 `_assets/svg/`，路线 D 3D 剖面概念图存 `_assets/png/`（干净短时序源码存 `_assets/puml/`、波形源码存 `_assets/wavedrom/`，见[图表规范与模板](嵌入式工程师知识库/00-总览/图表规范与模板.md)）
 - **自动化门禁**：
-  - `tools/check.ps1`（死链、UTF-8 无 BOM、头部等级行、编码卫生）
-  - `tools/verify_svg.py --check-orphans`（624 张 SVG XML/越界/隐形白条/孤儿文件/活动图反模式）
-  - `tools/audit_svg_aesthetics.py`（508 张 `_assets` SVG 几何线段零交叉与构图评级）
+  - `tools/check.ps1`（死链、UTF-8 无 BOM、头部等级行、编码卫生、GFM 单 `~` 防误删线）
+  - `tools/verify_svg.py --check-orphans`（634 张 SVG XML/越界/隐形白条/孤儿文件/活动图反模式）
+  - `tools/audit_svg_aesthetics.py`（518 张 `_assets` SVG 几何线段零交叉与 Tier A 构图评级）
+  - `tools/skills/svg-diagram-pro/scripts/verify_svg.py`（11 项硬门禁含公式量纲、下标与 `--strict-math`）
 - **CI 守护**：每次 push 到 `main` 自动执行 `.github/workflows/check.yml`（文本体检 + SVG 视觉语义门禁）
 
 ## 版本控制约定
 
-- **入库**：Markdown 笔记与 README 索引、`_assets/{svg,puml,wavedrom}/` 静态图与源码、12 区项目手册 454 张原图资产、`_images/` 截图、`tools/` 门禁与渲染工具
-- **不入库**：`.trae/` 过程工作区；13 区大体积标准原件 / 芯片手册 / 电子书（`*.pdf`、`*.zip` 等）及 75 MB 源 HTML 手册原件（已拆解入库 12 区 16 章 + 454 图，见 `.gitignore`）
+- **入库**：Markdown 笔记与 README 索引、`_assets/{svg,png,puml,wavedrom}/` 静态图与源码、12 区项目手册 454 张原图资产、`_images/` 截图、`tools/` 门禁与技能包
+- **不入库**：`.trae/` 过程工作区、`_ai_staging/` 路线 D 原始底图暂存；13 区大体积标准原件 / 芯片手册 / 电子书（`*.pdf`、`*.zip` 等）及 75 MB 源 HTML 手册原件（已拆解入库 12 区 16 章 + 454 图，见 `.gitignore`）
 
 ## Roadmap
 
@@ -69,6 +70,7 @@
 - [x] v2～v4 融入 77 MB《AUTOSAR-CP项目手册》（16 章 / 454 原图）+ 全库图表零插件静态 SVG 化（2026-12）
 - [x] v5 `11-功能安全与信息安全` 深度重构（17 篇 / 17 份 GCC 实编 C11 代码）+ 459/459 篇 100% 独立全盘审计（2026-12）
 - [x] v6 93 处确认 P0 归零 + 85 处内容 ASCII 升原生 SVG + 35 张不达标 SVG 重绘零交叉（2026-12）
+- [x] v7 全库视觉精装：`00～15` 区升级 269 张与新增 10 张原生 7 色 SVG + 增配 5 张路线 D 3D 剖面 PNG + 清理 223 个旧 PUML（`518/518` Tier A）+ 升级 `svg-diagram-pro`（`v1.4.0`）与入库 `archify-pro`（2026-12）
 - [ ] Stage C 持续增厚：补厚 `08-操作系统` 短篇、为 `05/06/10` 补齐 CAPL/Python/链接脚本与 BSW 回调代码
 
 ---
