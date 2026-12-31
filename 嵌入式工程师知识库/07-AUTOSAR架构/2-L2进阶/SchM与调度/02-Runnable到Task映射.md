@@ -9,7 +9,7 @@
 
 ### Runnable 是什么，为什么必须被映射
 
-Runnable 是 SWC 内部可被调度的最小函数单位（`xxx runnable entity`），但它自己没有"腿"——不映射进 Task 就永远没人调用。映射的本质：**给每个 Runnable 的触发事件指定一个 Os Task 作为宿主**，由 RTE 生成代码在 Task 体内按序调用。
+Runnable 是 SWC 内部可被调度的最小函数单位（`RunnableEntity`），但它自己没有"腿"——不映射进 Task 就永远没人调用。映射的本质：**给每个 Runnable 的触发事件指定一个 Os Task 作为宿主**，由 RTE 生成代码在 Task 体内按序调用。
 
 ### 三类触发事件，三种映射规则
 
@@ -20,6 +20,9 @@ Runnable 是 SWC 内部可被调度的最小函数单位（`xxx runnable entity`
 | 模式切换触发 | ModeSwitchEvent（ON-ENTRY/ON-EXIT/ON-TRANSITION） | 挂到模式管理相关 Task（常由 BswM/RTE 模式机驱动；同步/异步语义由请求端 `Rte_Switch` 与 `ModeSwitchAckEvent` 配置决定） | 进入睡眠模式前收尾 |
 
 周期触发是绝对主力：若是单周期 Basic Task，**TimingEvent 的 period 必须与宿主 Task 的实际触发周期一致**（映射进 10ms Task 的 Runnable period 就得是 10ms）；若是基于 `WaitEvent` 的多事件 Extended Task，可把多个周期档（如 1ms/2ms/10ms）各自挂到独立 OS Event 下同居一任务，但仍须保证任务内最长 RE 执行时间远小于最小周期档，且同一任务内不得混入周期小于任务实际调度周期的 RE（依据：项目手册第15章，[来源](../../../../AutoSAR%20CP开发学习资料_2026_12_04.html#第-15-章-OS-调度)）。
+
+> [!TIP]
+> **Position 排序黄金法则**：同一 Task 激活内多个 Runnable 严格串行执行。务必按 **"生产者在前、消费者在后"** 排好 `Position`（如先采样/解包，再控制计算，最后发送/DAQ 采集），否则消费方会读到上一拍旧数据，引发 1 周期延迟或成对双帧抖动（见下方 ch09-27 实操案例）。
 
 ### 映射表长什么样（配置直觉）
 
@@ -56,6 +59,9 @@ Runnable 是 SWC 内部可被调度的最小函数单位（`xxx runnable entity`
 
 SchM（Schedule Manager）不是独立 BSW 模块，而是**专门服务于 BSW 模块的调度与排他区粘合层**（生成的 `SchM_<Bsw>.c/.h`）：把 BSW 模块的 `BswSchedulableEntity`（如 `Com_MainFunctionRx`、`CanSM_MainFunction`）按配置挂进对应 Task，并提供 `SchM_Enter`/`SchM_Exit` 临界区保护；而 **SWC 的 Runnable 实体则由 RTE（`Rte.c` / `Rte_<Swc>.h`）直接生成调用**，不存在 `SchM_<Swc>_Main_10ms()`。因为两者的 Task 映射视图在工具里常并排呈现，工程上常统称“Task Mapping / 调度映射”。这也是本目录把"SchM 与调度"合并讲的原因：Os 侧（上篇）+ RTE/SchM 侧（本篇）合起来才是完整调度图景。
 
+> [!WARNING]
+> **查生成代码别找错文件**：核对 SWC Runnable 的调用顺序必须翻 `Rte.c` 里的 `TASK(...)` 函数体；核对 BSW MainFunction 才看 `SchM_<Bsw>.c` 与 OS 任务挂载表。两者生成器角色不同，切勿混为一谈。
+
 ### 常见问题三连的自查路径
 
 1. **"为什么不跑"**：查链条五环——事件建了吗→映射了吗→Task 被谁唤醒（表/闹钟）→核/OS-Application 使能了吗→（数据触发的）触发源在跑吗；
@@ -88,16 +94,48 @@ SchM（Schedule Manager）不是独立 BSW 模块，而是**专门服务于 BSW 
 5. **跨核映射没算代价**：Runnable 与其数据源不在同核，每次读写都走 IOC（核间通信+锁），高频小数据会放大延迟与总线占用——"数据和算它的 runnable 同核"是默认原则。
 6. **改了映射不重新生成/不评审生成物**：映射是配置不是代码，但生效全靠生成——忘了生成或生成失败被无视，等于没改。
 
+> [!CAUTION]
+> **多核与功能安全映射红线**：
+> - **同核亲和**：高频交互的生产者与消费者 Runnable 尽量映射在同一核，跨核端口会自动生成 IOC 通道与 SpinLock 开销；
+> - **安全隔离**：严禁把 ASIL-D 级 Runnable 混挂进 QM 级 OS-Application 的 Task，否则安全分区与内存/时序监控直接失效。
+
 ## 面试高频题
 
-1. RTE 如何把 Runnable 映射进 Task？三类触发事件分别怎么落位？
-   答：映射本质是"Runnable 的触发事件 → Os Task"的引用：周期触发（TimingEvent）挂到周期匹配的 Task（整数倍分频或错配校验）；数据触发（DataReceivedEvent 等）挂到通信回调可达的 Task（BSW 事件任务或专设任务）；模式切换触发（ModeSwitchEvent）挂到模式管理相关 Task，由 BswM/RTE 模式机驱动。RTE 生成代码在 `Rte.c` 的 Task 体内按序直接调用各 SWC Runnable（而 BSW 模块的 MainFunction 才经 `SchM_<Bsw>.c` 调度）。
-2. 同一个 Task 里多个 Runnable 的执行顺序由什么决定？有什么工程讲究？
-   答：由映射配置显式指定的顺序（RTE 生成顺序）决定，同一次激活内严格串行、互不抢占。讲究：生产者放前、消费者放后，一个周期内跑完整链少等一拍；重活别塞短周期 Task；ASIL 域的 Runnable 不能混挂进 QM 域 Task。
-3. Runnable 映射到另一个核的 Task 会发生什么？IOC 起什么作用？
-   答：Runnable 跑在其宿主 Task 所在核，跨核端口通信由 RTE 自动生成 IOC 通道（核间通信+SpinLock）承载——代价是访问延迟与锁占用，高频小数据会被放大。默认原则："数据和算它的 Runnable 同核"。
-4. 一个 Runnable 从来不执行，你的排查步骤？
-   答：沿五环查链条：①事件建了吗（TimingEvent/DataReceivedEvent）→②映射配了吗（RunnableToTaskMapping）→③宿主 Task 被谁唤醒（调度表/Alarm 到点了吗）→④核与 OS-Application 使能了吗→⑤数据触发的触发源在跑吗。任何一环断，现象都是"从来不跑"。
+1. **RTE 如何把 Runnable 映射进 Task？三类触发事件分别怎么落位？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+映射本质是"Runnable 的触发事件 → Os Task"的引用：周期触发（`TimingEvent`）挂到周期匹配的 Task（整数倍分频或错配校验）；数据触发（`DataReceivedEvent` 等）挂到通信回调可达的 Task（BSW 事件任务或专设任务）；模式切换触发（`ModeSwitchEvent`）挂到模式管理相关 Task，由 BswM/RTE 模式机驱动。RTE 生成代码在 `Rte.c` 的 Task 体内按序直接调用各 SWC Runnable（而 BSW 模块的 MainFunction 才经 `SchM_<Bsw>.c` 调度）。
+
+</details>
+
+2. **同一个 Task 里多个 Runnable 的执行顺序由什么决定？有什么工程讲究？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+由映射配置显式指定的顺序（RTE 生成顺序）决定，同一次激活内严格串行、互不抢占。讲究：生产者放前、消费者放后，一个周期内跑完整链少等一拍；重活别塞短周期 Task；ASIL 域的 Runnable 不能混挂进 QM 域 Task。
+
+</details>
+
+3. **Runnable 映射到另一个核的 Task 会发生什么？IOC 起什么作用？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+Runnable 跑在其宿主 Task 所在核，跨核端口通信由 RTE 自动生成 IOC 通道（核间通信 + SpinLock）承载——代价是访问延迟与锁占用，高频小数据会被放大。默认原则："数据和算它的 Runnable 同核"。
+
+</details>
+
+4. **一个 Runnable 从来不执行，你的排查步骤？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+沿五环查链条：① 事件建了吗（`TimingEvent`/`DataReceivedEvent`）→② 映射配了吗（RunnableToTaskMapping）→③ 宿主 Task 被谁唤醒（调度表/Alarm 到点了吗）→④ 核与 OS-Application 使能了吗→⑤ 数据触发的触发源在跑吗。任何一环断，现象都是"从来不跑"。
+
+</details>
 
 ## 延伸
 

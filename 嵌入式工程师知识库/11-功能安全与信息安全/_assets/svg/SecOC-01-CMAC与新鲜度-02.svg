@@ -36,7 +36,7 @@
   <text x="867" y="138" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="10.5" fill="#8A4218">Profile 3 JASPAR: 4B Data + 4b FV + 28b MAC</text>
 
   <!-- CAN-FD Row (16B / 24B / 64B) -->
-  <text x="44" y="180" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" font-weight="bold" fill="#3F6F35">CAN-FD (16~64 B)</text>
+  <text x="44" y="180" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" font-weight="bold" fill="#3F6F35">CAN-FD (16～64 B)</text>
   <text x="44" y="197" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11" fill="#4A5A72">扩展高强度配置</text>
 
   <rect x="176" y="160" width="356" height="44" rx="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.5"/>
@@ -95,7 +95,7 @@
 
   <!-- Bracket for Sync Message vs Tx Truncated FV -->
   <path d="M 48,404 L 48,414 L 550,414 L 550,404" fill="none" stroke="#5B9A4D" stroke-width="1.6"/>
-  <text x="299" y="431" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" font-weight="bold" fill="#3F6F35">Master Sync 报文广播内容（40 bit + Sync CMAC，周期 100 ms ~ 1 s）</text>
+  <text x="299" y="431" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" font-weight="bold" fill="#3F6F35">Master Sync 报文广播内容（40 bit + Sync CMAC，周期 100 ms～1 s）</text>
 
   <path d="M 778,404 L 778,414 L 1010,414 L 1010,404" fill="none" stroke="#BF9000" stroke-width="1.6"/>
   <text x="894" y="431" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="11.5" font-weight="bold" fill="#8A6100">随业务帧发送的 Tx Trunc-FV (8 bit)</text>

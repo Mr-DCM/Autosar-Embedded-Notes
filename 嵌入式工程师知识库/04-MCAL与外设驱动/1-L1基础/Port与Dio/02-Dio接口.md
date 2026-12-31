@@ -3,6 +3,9 @@
 > 一句话定位：Dio 是 MCAL 里最"瘦"的模块——没有 Init、不管方向，只做读写电平和翻转；分清 Channel/Port/Group 三个概念，就能解释它为什么这么瘦、以及为什么瘦是对的。
 > 等级：L1 ｜ 前置：[01-Port配置](01-Port配置.md)
 
+> [!TIP]
+> **一句话核心直觉**：Dio 是 MCAL 中唯一**没有 `Init` 函数**的无状态驱动——它不管引脚方向和复用（全交给 `Port_Init()`），只直接读写 IO 数据寄存器；其中 `Dio_ReadChannel()` 读的是**引脚实际物理输入电平**，而非输出锁存器。
+
 ## 原理
 
 ### 1. 与 Port 的分工：配置归 Port，读写归 Dio
@@ -41,6 +44,9 @@
 - **Dio_FlipChannel 在 TC377 / S32K1 上均落在原子操作寄存器上**（TC377 `Pn_OMR` 同时置位 `PSx=1` 与 `PCLx=1` / S32K1 `PTOR`；S32K3 SIUL2 无独立 `PTOR`，经 `GPDO`/`MPGPDO` 实现），单脚翻转在支持硬件原子改写的平台上不需要临界区；但 `Dio_WritePort` 这类整组读改写不是处处原子，并发写同一端口要靠调用方互斥（漏泄问题详见 [02-抽象与移植性](../驱动分层思想/02-抽象与移植性.md)）。
 
 ![Dio 一次翻转调用的落地路径](../../_assets/svg/Port与Dio-02-Dio接口-01.svg)
+
+> [!WARNING]
+> **抽象漏泄与并发写陷阱**：`Dio_FlipChannel()` 在 TC377（`Pn_OMR`）和 S32K1（`PTOR`）上可单条写指令硬件原子翻转，但在 S32K3 SIUL2（无独立 `PTOR`）等平台以及 `Dio_WritePort()` 整组写场景下，若底层退化为“读-改-写”，ISR 与任务并发写同端口不同位会发生丢位——必须确认驱动临界区保护或由调用方保证互斥。
 
 ## 接口与配置详解
 
@@ -102,6 +108,9 @@ void App_KeyAndLeds(void)
 }
 ```
 
+> [!CAUTION]
+> **传参与回读两大高频红线**：`DioConf_DioChannelGroup_*` 本身已是 `const Dio_ChannelGroupType *` 指针宏，严禁再对其取地址 `&`；此外，在 S32K3 SIUL2 平台上回读输出引脚电平必须在 Port 中配置 `MSCR.IBE = 1`（使能输入缓冲），否则 `Dio_ReadChannel()` 回读始终为固定无效值。
+
 ## 易错点与陷阱
 
 1. **以为 Dio 能改方向/复用**：现象是翻遍 Dio.h 找不到方向接口；对策是认清方向归 Port（运行期唯一口子是 `Port_SetPinDirection`）。
@@ -114,16 +123,40 @@ void App_KeyAndLeds(void)
 ## 面试高频题
 
 **Q1：Dio 为什么没有 Init 函数？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
 答：SWS 设计上 Dio 是无状态模块——没有运行时状态要初始化，引脚的一切配置由 Port_Init 完成。无 Init 还带来一个好处：没有初始化顺序依赖，任何模块都能直接调用。
 
+</details>
+
 **Q2：Channel、Port、Group 三者的区别与选择？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
 答：Channel 是单脚逻辑名（最常用）；Port 是整个端口整组读写（并行输出/快照，但耦合全部位）；Group 是端口内连续几位（offset+mask，段选类场景）。粒度与耦合之间的折中，按"要动几个脚"选。
 
+</details>
+
 **Q3：Dio_FlipChannel 是原子的吗？为什么要在意？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
 答：在 TC377（`Pn_OMR` 同时置位 `PSx` 与 `PCLx`）与 S32K1（`PTOR`）上都落到单次硬件写指令，无需关中断；而在 S32K3 SIUL2（无独立 `PTOR`）或无原子寄存器的平台上若退化成"读-改-写"，ISR 与任务并发翻转会丢动作（需依赖驱动内部临界区保护）——这是典型的抽象漏泄点，SWS 没承诺底层硬件原子性，靠的是平台实现。
 
+</details>
+
 **Q4：为什么写了 STD_HIGH 读回来却是 STD_LOW？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
 答：Dio_ReadChannel 读的是引脚实际电平（输入寄存器），不是输出锁存：开漏脚没上拉读回 0、脚被复用给外设、负载把电平拉塌都会如此。排查看电路与复用状态，而不是怀疑 Dio。
+
+</details>
 
 ## 延伸
 

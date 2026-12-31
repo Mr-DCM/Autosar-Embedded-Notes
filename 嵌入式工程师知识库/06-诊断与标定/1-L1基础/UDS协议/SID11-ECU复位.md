@@ -15,7 +15,7 @@
 | 0x02 | keyOffOnReset 点火复位 | 模拟 KL15 off/on 一个循环（软模拟，非真断电） | 复现"下电再上电"才能暴露的问题 |
 | 0x03 | softReset 软复位 | 最浅：软件重启（跳复位向量/重初始化栈），RAM 可保留 | 写完配置字让任务快速重新加载 |
 
-此外 ISO 14229-1（Table 29）还标准定义了 `0x04`（`enableRapidPowerShutDown`）与 `0x05`（`disableRapidPowerShutDown`）；OEM 自定义复位子功能号段为 **`0x40~0x5F`**，供应商自定义号段为 **`0x60~0x7E`**（如"复位进 Bootloader"），具体以 CDD 为准——**子功能表永远以目标 ECU 的诊断数据库为准，不是背标准**。
+此外 ISO 14229-1（Table 29）还标准定义了 `0x04`（`enableRapidPowerShutDown`）与 `0x05`（`disableRapidPowerShutDown`）；OEM 自定义复位子功能号段为 **`0x40～0x5F`**，供应商自定义号段为 **`0x60～0x7E`**（如"复位进 Bootloader"），具体以 CDD 为准——**子功能表永远以目标 ECU 的诊断数据库为准，不是背标准**。
 
 ### 复位后一定回默认会话
 
@@ -24,6 +24,9 @@
 ### 报文时序的细节：先应答还是先复位？
 
 协议要求 ECU **先发正响应 51，再执行复位**——否则诊断仪永远等不到那条 51。这意味着抓包看到 `51 01` 之后 ECU 会"消失"几秒（重启中），这期间的诊断请求全部超时，属正常现象。
+
+> [!IMPORTANT]
+> **Tx Confirmation 决定复位时机（`suppressPosRspMsgIndicationBit` 例外）**：正常 `11 01` 必须等 CAN 驱动完成 `51 01` 发送确认（`BEFORE_RESET` 阶段结束）后才触发硬件复位；若请求带抑制位 `11 81`（`bit7=0x80`），ECU 跳过正响应发送步骤直接复位（但校验失败时仍会返回 NRC）。
 
 ## 详解
 
@@ -58,6 +61,9 @@
 
 AUTOSAR 里 11 的执行链是 **Dcm → 经 RTE ModeSwitch Port（`DcmEcuReset`）或复位回调 → EcuM/BswM（请求 `EcuM_StateReset` 或直接 `Mcu_PerformReset`）**：硬复位通常直接喂看门狗/调 `Mcu_PerformReset`；软复位走 RUN→下电序列再快速回 RUN。理解这句就够了，EcuM 细节在 07 区系统服务栈（EcuM）展开。
 
+> [!WARNING]
+> **复位清零全套诊断上下文**：`0x11` 执行后不仅退回默认会话与锁定安全等级，还会自动解除 `0x28` 通信控制与 `0x85` DTC 冻结设置——这也是刷写收尾必须发 `11 01` 的原因之一；后续脚本若要继续写配置，必须重新 `10 03 → 27`。
+
 ![0x11复位调用栈](../../../12-项目实战/2-L2进阶/AUTOSAR-CP项目手册/assets/ch08-4.svg)
 
 > 图：展示 0x11 先回正响应（BEFORE_RESET）再经 Mode Switch Port 触发系统管理 SWC 执行复位的调用栈（来源：[《AutoSAR CP开发学习资料》第8章](../../../../AutoSAR%20CP开发学习资料_2026_12_04.html#第-8-章-诊断)）
@@ -77,19 +83,46 @@ AUTOSAR 里 11 的执行链是 **Dcm → 经 RTE ModeSwitch Port（`DcmEcuReset`
 5. **现象：诊断仪在 11 之后用旧会话发 22，报 0x7F。原因：复位已跌回默认会话且 S3 停止。对策：复位后重走 10 03 → 27 完整握手**；
 6. **现象：期望 RAM 保留的数据在 03 软复位后也丢了。原因：实现上软复位仍走了完整下电/初始化，RAM 未按"保留区"处理。对策：与软件负责人确认 no-init/retained RAM 划分，别按标准字面推断**。
 
+> [!CAUTION]
+> **硬复位前必须保证 NvM 落盘安全**：刚执行完 `0x2E` 写配置或操作完标定参数时，若软件未在 `11 01` 复位序列里等待 `NvM_WriteAll` 完成就直接调 `Mcu_PerformReset`，正在写入的 Flash/EEPROM 页可能损坏并导致下轮启动 CRC 校验失败。
+
 ## 面试高频题
 
 **Q1：11 的三个标准子功能差在哪？**
-答：硬复位=断电级（RAM 丢）；点火复位=模拟 KL15 循环；软复位=软件重启（RAM 可保留）。深度递减、用途各异。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+硬复位=断电级（RAM 丢）；点火复位=模拟 KL15 循环；软复位=软件重启（RAM 可保留）。深度递减、用途各异。
+
+</details>
 
 **Q2：复位后 ECU 处于什么会话？**
-答：默认会话，安全锁定状态。任何高权限操作都要重新 10→27。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+默认会话，安全锁定状态。任何高权限操作都要重新 10→27。
+
+</details>
 
 **Q3：ECU 是先复位还是先回正响应？**
-答：先回 51 正响应再执行复位，否则诊断仪收不到确认。复位期间的请求超时是正常的。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+先回 51 正响应再执行复位，否则诊断仪收不到确认。复位期间的请求超时是正常的。
+
+</details>
 
 **Q4：AUTOSAR 中 11 的执行链？**
-答：Dcm 收到请求 → 先回 `51` 正响应 → 经 RTE ModeSwitch Port（`DcmEcuReset`）或复位回调通知 EcuM/BswM 执行状态切换或 MCU 复位。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+Dcm 收到请求 → 先回 `51` 正响应 → 经 RTE ModeSwitch Port（`DcmEcuReset`）或复位回调通知 EcuM/BswM 执行状态切换或 MCU 复位。
+
+</details>
 
 ## 延伸
 

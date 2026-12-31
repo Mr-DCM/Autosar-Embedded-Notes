@@ -29,6 +29,9 @@ set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)  # 裸机不能跑试链接
 
 三要素：系统名、处理器、编译器路径。`TRY_COMPILE_TARGET_TYPE` 是裸机工程的标配——否则 CMake 配置期试图"编一个可执行并跑起来"做探测，板上程序跑不了，配置直接失败。
 
+> [!WARNING]
+> **切忌把 `include_directories()` / `add_compile_options()` 全局乱挂**：早期 CMake 习惯的全局指令会污染同工程下的 PC 单元测试目标或第三方库。现代 CMake 务必一律采用 `target_*`（`PRIVATE` / `PUBLIC` / `INTERFACE`）精确绑定到具体目标。
+
 ### 2. 最小可用 CMakeLists.txt（嵌入式视角）
 
 ```cmake
@@ -78,6 +81,17 @@ cmake --build . -j8
 - CMake 缓存（CMakeCache.txt）记住首次配置——**换工具链文件必须换新 build 目录**（或清缓存），否则旧探测结果"粘住"；
 - `CMAKE_BUILD_TYPE` 的 Debug/Release 切换选项组合，思路与 Makefile 双套配置一致。
 
+| 命令行 / 变量 | 典型用法 | 核心作用 |
+|---|---|---|
+| `-DCMAKE_TOOLCHAIN_FILE=...` | `cmake -DCMAKE_TOOLCHAIN_FILE=../arm.cmake ..` | 指定交叉工具链配置（仅空 `build/` 首次配置生效） |
+| `CMAKE_TRY_COMPILE_TARGET_TYPE` | `set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)` | 裸机跳过可执行试链接探测，防配置期报错 |
+| `-DCMAKE_EXPORT_COMPILE_COMMANDS=ON` | 配置时传入 | 导出 `compile_commands.json` 供 VSCode / clangd 跳转 |
+| `-DCMAKE_BUILD_TYPE=Release` | 区分 `Debug` / `Release` / `RelWithDebInfo` | 单配置生成器（Make/Ninja）下切换优化与调试符号 |
+| `cmake --build . -j8` | 跨生成器统一构建命令 | 屏蔽底层是 Make 还是 Ninja 的命令差异 |
+
+> [!CAUTION]
+> **修改工具链文件或编译器路径后必须清空重建 `build/`**：`CMakeCache.txt` 会把首次探测到的编译器路径与编译参数死死缓存下来；直接原地重跑 `cmake ..` 往往仍在沿用旧工具链，最稳妥的做法是换目录或脚本里先 `rm -rf build` 再重新配置。
+
 ## 易错点与陷阱
 
 1. **现象：配置期报"compiler not able to compile a simple test program"。原因：裸机工具链链接了主机式测试程序（缺链接脚本/启动文件）。对策：工具链文件加 `set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)`，跳过可执行探测。**
@@ -89,13 +103,31 @@ cmake --build . -j8
 ## 面试高频题
 
 **Q：CMake 相比手写 Makefile 好在哪，嵌入式工程为什么也用它？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
 答：三个实质收益——多目标多目录的原生组织（add_subdirectory 复用）、一份描述生成多种构建系统（Makefile/Ninja/IDE）与多平台（目标机/PC 单元测试）、工具链文件把交叉编译配置与工程描述解耦。嵌入式用它主要在自研工程、CDD 的 PC 端单元测试、工具侧脚本工程；AUTOSAR vendor 交付工程多为 make 系，两者并存是常态。
 
+</details>
+
 **Q：CMake 交叉编译为什么要写 toolchain 文件，里面最关键的设置是什么？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
 答：CMake 默认探测本机编译器，交叉编译必须提前声明"系统/处理器/编译器"，让配置期跳过本机探测。关键项：`CMAKE_SYSTEM_NAME=Generic`、`CMAKE_SYSTEM_PROCESSOR`、`CMAKE_C_COMPILER` 指向交叉 gcc，以及裸机必备的 `CMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY`（避免配置期尝试链接运行测试程序）。传入方式：`-DCMAKE_TOOLCHAIN_FILE=...`，且只在空 build 目录首次配置生效。
 
+</details>
+
 **Q：CMakeLists 里怎么组织 Debug/Release 两套配置？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
 答：用 `CMAKE_BUILD_TYPE` 切换，配合对应变量（CMAKE_C_FLAGS_DEBUG/RELEASE）或按类型条件追加目标选项——Debug 带 `-O0 -g`，Release 带 `-Os` 与裁剪。两个类型各用独立 build 目录（build/debug、build/release），互不污染；CI 出包只走 Release 目录，与 Makefile 双套配置思路一致。
+
+</details>
 
 ## 延伸
 

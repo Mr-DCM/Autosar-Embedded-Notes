@@ -74,9 +74,12 @@ AUTOSAR 通过 `WdgM_SetMode(Mode)` 联动底层 `WdgIf_SetMode(DeviceIndex, Wdg
 
 | WdgM / WdgIf 模式 | 适用工况 | 典型窗口配置（例：TLF35584） | Trigger Condition 计算原则 |
 |---|---|---|---|
-| **`WDGIF_FAST_MODE`** | 正常行驶控制（RUN 模式） | `CW = 15 ms, OW = 25 ms`（喂狗周期 `20~30 ms`） | `WdgMTriggerConditionValue` 须略大于两次 `WdgM_MainFunction` 正常触发间隔（如 `Main=10 ms` 时配 `40~50 ms`），并小于硬件最大允许超时 `WdgMaxTimeout` |
-| **`WDGIF_SLOW_MODE`** | 上电初始化、下电 NvM 写盘、UDS 刷写擦除 PFlash | `CW = 50 ms, OW = 450 ms`（喂狗周期 `100~300 ms`） | 放宽 `TriggerConditionValue`（如 `500 ms`），防止慢速 Flash 擦写阻塞导致误复位 |
+| **`WDGIF_FAST_MODE`** | 正常行驶控制（RUN 模式） | `CW = 15 ms, OW = 25 ms`（喂狗周期 `20～30 ms`） | `WdgMTriggerConditionValue` 须略大于两次 `WdgM_MainFunction` 正常触发间隔（如 `Main=10 ms` 时配 `40～50 ms`），并小于硬件最大允许超时 `WdgMaxTimeout` |
+| **`WDGIF_SLOW_MODE`** | 上电初始化、下电 NvM 写盘、UDS 刷写擦除 PFlash | `CW = 50 ms, OW = 450 ms`（喂狗周期 `100～300 ms`） | 放宽 `TriggerConditionValue`（如 `500 ms`），防止慢速 Flash 擦写阻塞导致误复位 |
 | **`WDGIF_OFF_MODE`** | 仅限台架调试或允许关狗的非安全休眠前阶段 | 禁用看门狗 | **ASIL B～D 量产配置中须将 `WdgDisableAllowed = FALSE`**，防止跑飞程序调用 `SetMode(OFF)` 关闭看门狗！ |
+
+> [!IMPORTANT]
+> **区分 `TriggerCondition` 与硬件窗口 `[CW, OW]`**：`WdgMTriggerConditionValue` 是 WdgM 交给 `Wdg` 驱动的**软件允许续命倒计时**（如 `40 ms`），而非 SBC 的物理闭窗时间；一旦 WdgM 进入 `STOPPED` 并下发 `TriggerCondition = 0`，`Wdg` 驱动会立刻停止向硬件发喂狗脉冲，之后硬件将在剩余的 `CW + OW` 窗口内到期复位。
 
 ### 2. 外部监控式：SBC + MCU 互相看
 
@@ -87,6 +90,9 @@ MCU 内部看门狗再强，也和被监控对象共生死：时钟挂了、内�
 - **正向**：SBC 的窗口+问答狗监督 MCU。MCU 软件卡死/跑飞 → 答错或超窗 → SBC 复位 MCU，复位无效则直接切断安全相关负载供电（SBC 握有 `SS1/SS2` 安全路径开关与电源开关，这是它比内部狗硬气的地方）。
 - **反向**：MCU 周期性读 SBC 的状态/错误标志（如 TLF35584 的 `MONSF`/`SYSSF`/`WWDSTAT`），SBC 自身失效（如内部时钟漂了或错误计数异常）→ MCU 主动进自己的安全状态。只做正向是常见设计缺陷。
 - **附带收益**：SBC 天然集成欠压/过压、过温监控，构成 MCU 内部监控之外的**独立监控通道**（多样性），直接支撑 ISO 26262-5 的诊断覆盖率（SPFM/LFM）计算。
+
+> [!CAUTION]
+> **两个高频安全审核否决项**：① **单向看门狗缺陷**——只配 SBC 喂狗而不做 MCU 周期性读回 SBC 故障状态（`MONSF`/`WWDSTAT`），会导致 SBC 自身时钟漂移或潜伏失效无法检出，拉低 LFM；② **量产开启 `WdgDisableAllowed = TRUE`**——允许运行时切至 `WDGIF_OFF_MODE` 等于给跑飞代码留了关狗后门，ASIL B～D 量产工程必须强制设为 `FALSE`。
 
 ### 3. C11 工程骨架：WdgM 模式切换、打卡与 `EXPIRED` 预关断钩子
 
@@ -224,7 +230,8 @@ static void wdgm_main_arbitrate_step(bool any_se_expired, bool any_se_failed)
 
 ### 4. 跨 ECU 外部监控（系统级扩展设计）
 
-> 注：标准 AUTOSAR `SWS_WdgM` 的 SE 打卡与状态机聚合默认运行在**本 ECU 内部**；下文所述的跨 ECU 外部监控属于**系统级扩展架构设计**（由外部监控节点/区域控制器/SBC 配合自定义心跳或监控报文实现），并非 `SWS_WdgM` 的默认内建机制。
+> [!NOTE]
+> **标准边界说明**：标准 AUTOSAR `SWS_WdgM` 的 SE 打卡与状态机聚合默认运行在**本 ECU 内部**；下文所述的跨 ECU 外部监控属于**系统级扩展架构设计**（由外部监控节点/区域控制器/SBC 配合自定义心跳或监控报文实现），并非 `SWS_WdgM` 的默认内建机制。
 
 在系统架构扩展下，可将"判定+喂狗决策"放到独立芯片上：被监控 ECU 将关键状态/打卡摘要经总线发往外部监控节点（如区域控制器/网关或主控 MCU），由外部判定后再决定是否继续向 SBC 续命或触发系统级降级。架构意义：**判定者与被判定者物理分离**，被监控 ECU 整个瘫掉，外部照样能发现并处置。代价是跨芯片传输的监控数据本身要走受保护的链路（又回到 [E2E保护](../E2E保护/01-profile与CRC.md)）。
 
@@ -262,20 +269,50 @@ static void wdgm_main_arbitrate_step(bool any_se_expired, bool any_se_failed)
 
 ## 面试高频题
 
-**Q：为什么安全相关的看门狗必须是窗口式的？**
-答：普通看门狗只判"喂晚了"（卡死），判不出"喂早了"——程序跑飞后高速乱转完全可能提前撞进喂狗代码，狗反而喂得更准时。窗口式规定必须在 [T_open, T_close] 内喂：早于开窗说明节奏异常（跑飞/提前跳转），立即复位；晚于关窗才复位。窗口把监控对象从"活着"收紧为"以正常节奏活着"。
+**Q1：为什么安全相关的看门狗必须是窗口式的？**
 
-**Q：问答式（Challenge-Response）喂狗解决什么问题？**
-答：固定魔数喂狗挡不住两类情况：跑飞程序碰巧跳到喂狗代码、喂狗调用散落多处谁都能喂。问答式由外部看门狗/SBC（如 TLF35584、FS85）每次出随机题，软件按约定算法算出答案——答案依赖题目且只有正确流程算得出，答错立即复位，天然消灭多点喂狗。片上类似防误喂思路还有 S32K3 SWT 的 Keyed Service Sequence（密钥递推服务序列）与 TC377 内部 WDT 的密码+Time-Check 保护。
+<details>
+<summary>点击展开参考答案与解析</summary>
 
-**Q：`WdgMExpiredSupervisionCycleTol` 有什么用？是不是必须配成 0？**
-答：它规定全局状态进入 `EXPIRED` 后、转入 `STOPPED`（停喂狗/复位）前宽限多少个 `WdgM_MainFunction` 周期。不必一刀切配 0：配 `1~2` 个周期能让安全关断钩子完成温和断扭矩、记录 DEM 冻结帧与 NVM 关键故障快照，方便售后复现；前提是总响应时间 `T_detect + ExpiredTol × T_WdgM + T_WDT_Timeout + T_SafeState` 必须严格小于 FTTI。若 FTTI 极紧则配 0 并开启 `WdgMImmediateReset`。
+普通看门狗只判"喂晚了"（卡死），判不出"喂早了"——程序跑飞后高速乱转完全可能提前撞进喂狗代码，狗反而喂得更准时。窗口式规定必须在 `[T_open, T_close]` 内喂：早于开窗说明节奏异常（跑飞/提前跳转），立即复位；晚于关窗才复位。窗口把监控对象从"活着"收紧为"以正常节奏活着"。
 
-**Q：WdgM 的三种监督分别抓什么故障？**
-答：Alive 查监督周期内 checkpoint 到达次数（太少=任务停转，太多=风暴），适合周期任务；Deadline 查两个 checkpoint 之间的时长（太慢=阻塞，太快=跳过了工作），适合初始化等阶段流程；Logical 查 checkpoint 到达顺序是否符合预定义合法转移图（跳步/回跳=控制流跑偏），适合有分支的状态机。注意在 `SWS_WdgM` 中，只有 Alive 有 `FAILED` 防抖态，Deadline 和 Logical 违规会直接进入 `EXPIRED`。
+</details>
 
-**Q：为什么外部 SBC 看门狗比 MCU 内部看门狗更可靠？两者如何配合？**
-答：内部狗与被监控对象共生死——时钟/电源/内核整体失效时内部狗可能一起哑。SBC 独立供电独立时钟，MCU 失控时能复位它甚至直接通过 `SS1/SS2` 切断安全负载供电，构成异构冗余。配合是双向的：SBC 用窗口+问答监督 MCU（正向），MCU 周期读 SBC 状态做反向监督，任一方单独失效另一方都能把系统推进安全状态。
+**Q2：问答式（Challenge-Response）喂狗解决什么问题？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+固定魔数喂狗挡不住两类情况：跑飞程序碰巧跳到喂狗代码、喂狗调用散落多处谁都能喂。问答式由外部看门狗/SBC（如 TLF35584、FS85）每次出随机题，软件按约定算法算出答案——答案依赖题目且只有正确流程算得出，答错立即复位，天然消灭多点喂狗。片上类似防误喂思路还有 S32K3 SWT 的 Keyed Service Sequence（密钥递推服务序列）与 TC377 内部 WDT 的密码+Time-Check 保护。
+
+</details>
+
+**Q3：`WdgMExpiredSupervisionCycleTol` 有什么用？是不是必须配成 0？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+它规定全局状态进入 `EXPIRED` 后、转入 `STOPPED`（停喂狗/复位）前宽限多少个 `WdgM_MainFunction` 周期。不必一刀切配 0：配 `1～2` 个周期能让安全关断钩子完成温和断扭矩、记录 DEM 冻结帧与 NVM 关键故障快照，方便售后复现；前提是总响应时间 `T_detect + ExpiredTol × T_WdgM + T_WDT_Timeout + T_SafeState` 必须严格小于 FTTI。若 FTTI 极紧则配 0 并开启 `WdgMImmediateReset`。
+
+</details>
+
+**Q4：WdgM 的三种监督分别抓什么故障？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+Alive 查监督周期内 checkpoint 到达次数（太少=任务停转，太多=风暴），适合周期任务；Deadline 查两个 checkpoint 之间的时长（太慢=阻塞，太快=跳过了工作），适合初始化等阶段流程；Logical 查 checkpoint 到达顺序是否符合预定义合法转移图（跳步/回跳=控制流跑偏），适合有分支的状态机。注意在 `SWS_WdgM` 中，只有 Alive 有 `FAILED` 防抖态，Deadline 和 Logical 违规会直接进入 `EXPIRED`。
+
+</details>
+
+**Q5：为什么外部 SBC 看门狗比 MCU 内部看门狗更可靠？两者如何配合？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+内部狗与被监控对象共生死——时钟/电源/内核整体失效时内部狗可能一起哑。SBC 独立供电独立时钟，MCU 失控时能复位它甚至直接通过 `SS1/SS2` 切断安全负载供电，构成异构冗余。配合是双向的：SBC 用窗口+问答监督 MCU（正向），MCU 周期读 SBC 状态做反向监督，任一方单独失效另一方都能把系统推进安全状态。
+
+</details>
 
 ## 延伸
 

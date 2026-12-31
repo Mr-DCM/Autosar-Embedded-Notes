@@ -93,7 +93,7 @@
   <text x="946" y="201" text-anchor="middle" font-size="11.5" class="label-green">CAN_H / CAN_L</text>
   <text x="946" y="218" text-anchor="middle" font-size="10.5" class="muted">双绞线差分信号传输</text>
   <rect x="868" y="236" width="156" height="44" rx="8" fill="#FFFFFF" stroke="#8EBE82" stroke-width="1.1"/>
-  <text x="946" y="255" text-anchor="middle" font-size="11.5" class="body">显性 ~2V / 隐性 ~0V</text>
+  <text x="946" y="255" text-anchor="middle" font-size="11.5" class="body">显性 ≈2V / 隐性 ≈0V</text>
   <text x="946" y="272" text-anchor="middle" font-size="10.5" class="muted">两端 120Ω 终端匹配</text>
   <text x="946" y="302" text-anchor="middle" font-size="10.5" class="muted">多节点共挂（整车长尾）</text>
   <text x="946" y="320" text-anchor="middle" font-size="10.5" class="muted">注：ETH PHY 走 RGMII/MDIO</text>

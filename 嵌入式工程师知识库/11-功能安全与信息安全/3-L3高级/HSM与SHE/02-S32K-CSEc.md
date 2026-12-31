@@ -35,6 +35,9 @@ SHE Boot 安全启动流程——CSEc 上电自动校验 Boot 区、Bootloader �
 | **固件可升级性** | 微码固化在芯片 ROM，**不可升级** | 支持 NXP 签名加密的 **HSE_B 固件现场升级** | 支持第三方/自研 HSM 固件升级（锁定在 PFlash0 独占区） |
 | **EVITA 定位 & 典型场景** | **EVITA Light（SHE 1.1）**：车身/执行器节点 ECU 的 SecOC + CMAC 安全启动 | **EVITA Medium～Full**：域控、中央网关、OTA 非对称验签、V2X/TLS | **EVITA Medium～Full**：动力/底盘域控、网关、ASIL D + 高安全融合 |
 
+> [!TIP]
+> **从 S32K1xx 迁移到 S32K3xx 的软件分层边界**：若项目从 S32K1xx 升级到 S32K3xx，AUTOSAR 上层加密服务栈（`Csm` → `CryIf` → `SecOC`）配置架构可基本复用，但底层 **`Crypto` MCAL 驱动必须彻底更换**（从 `FTFC + CSEc PRAM` 换为 `HSE_B MU` 邮箱驱动），且只有 S32K3xx `HSE_B` 才能硬件原生胜任 OTA 的 RSA/ECDSA 非对称验签。
+
 ### 2. SHE 1.1 密钥槽地图、属性标志位与 M1–M5 密钥更新协议
 
 #### 2.1 SHE 1.1 密钥槽地图（含 S32K1xx 20 槽扩展）
@@ -83,7 +86,8 @@ SHE Boot 安全启动流程——CSEc 上电自动校验 Boot 区、Bootloader �
 | **校验失败后果** | 设置 `BOOT_STATUS` 失败标志，**锁定所有 `BOOT_PROT` 密钥**，但仍释放主核允许进入恢复模式 | 校验失败后同样锁定 `BOOT_PROT` 密钥；但失败前主核已跑了一段未经验证的代码 | 校验失败后锁定 `BOOT_PROT` 密钥；且**强约束 `CMD_BOOT_OK` 与自动计算行为**，严禁跳过校验阶段直接使用受保护密钥 |
 | **安全强度与适用场景** | **平衡主力**：校验精简 Bootloader（32～64 KB）既快又堵死冷启动抢跑，再由 BL 校验 App | 对冷启动耗时极其严苛的节点（须注意：主核在校验结束前不能访问 `BOOT_PROT` 密钥且存在时间窗口风险） | 最高安全合规需求（如防篡改要求严苛的关键控制节点） |
 
-> **语义辨析**：调用 `CMD_BOOT_FAILURE` **只会在本次上电周期内锁定带 `BOOT_PROT` 标志的密钥**，**不会永久锁死芯片或禁止下次上电启动**；下次复位仍会重新执行 Secure Boot。
+> [!NOTE]
+> **安全启动失败语义辨析**：调用 `CMD_BOOT_FAILURE` **只会在本次上电周期内锁定带 `BOOT_PROT` 标志的密钥**，**不会永久锁死芯片或禁止下次上电启动**；下次复位仍会重新执行 Secure Boot。
 
 ### 4. 可编译 C11 参考：S32K1xx CSEc PRAM 命令投递与 `CMD_GENERATE_MAC` / `CMD_BOOT_OK` 骨架
 
@@ -226,6 +230,9 @@ uint16_t S32kCsec_ReportBootResult(bool app_verified_ok)
 | **坑 3：启用 `BOOT_MAC_KEY` + `DEBUG_PROT` 后 Mass-Erase 被拒** | 调试器执行常规 `Erase All Blocks / Mass Erase` 失败，板卡无法重新烧录或重置密钥区 | 一旦写入了非空密钥（尤其带 `WRITE_PROT` / `DEBUG_PROT` 或激活了 `BOOT_MAC_KEY`），为防止攻击者一键清空密钥并覆盖 Flash，`FTFC` 硬件会**拒绝普通 Mass Erase 擦除安全密钥区** | 必须先通过 **`CMD_DBG_CHAL`** 从芯片取 128-bit 随机挑战数，用产线保存的 **`MASTER_ECU_KEY` + 芯片 120-bit UID** 计算应答并下发 **`CMD_DBG_AUTH`**——认证通过后 CSEc 会自动擦除全部用户密钥并解除锁定，之后才可正常重分区/重烧录 |
 | **坑 4：FlexRAM / FlexNVM 模拟 EEPROM 耐久耗尽** | 运行数月后 `CMD_LOAD_KEY` 或伴随的 EEPROM 写操作开始偶发失败，触发 Flash ECC 错 | S32K1xx 的 CSEc 密钥与单调计数器（`CID`）底层共享 FlexNVM 模拟 EEPROM 扇区；如果把高频变化的会话密钥或 SecOC 报文计数器频繁调用 `CMD_LOAD_KEY` 写入 Flash 槽，会迅速耗尽 FlexNVM 擦写耐久上限 | 长期密钥放 Flash 槽（生命周期内极少更新），**高频会话密钥放 `RAM_KEY`（`0x0E`）**；普通应用 EEPROM 写入尽量与 CSEc 错峰，并按 NXP AN11983 核算 FlexNVM 备份比与总写入字节寿命 |
 
+> [!CAUTION]
+> **S32K1xx 两条不可逆与总线阻塞红线**：① **绝不对 `MASTER_ECU_KEY`（`0x01` 槽）误置 `WRITE_PROT`**，否则一旦同时启用 `DEBUG_PROT` 或 `BOOT_MAC_KEY`，连 `CMD_DBG_AUTH` 回收解锁路径都会永久失效；② **CSEc 与 PFlash/FlexNVM 擦写共用唯一 `FTFC->FSTAT[CCIF]` 状态机**，写 NvM 期间所有 SecOC CMAC 请求会被阻塞数毫秒，必须调度错峰并预留发送时序裕量。
+
 ## 易错点与陷阱
 
 1. **现象：掉电重启后 SecOC 报 `ERC_KEY_EMPTY` / Key 未初始化。** 原因：把会话密钥放在 `RAM_KEY`（`0x0E`），掉电即失，上电未重建。对策：长期 SecOC 密钥放 Flash 槽（`KEY_1..KEY_10`）；若用 `RAM_KEY`，上电握手阶段用 `CMD_GENERATE_RND` / 密钥派生流程重新装载。
@@ -235,17 +242,41 @@ uint16_t S32kCsec_ReportBootResult(bool app_verified_ok)
 
 ## 面试高频题
 
-**Q：S32K1xx 的 CSEc 和 S32K3xx 的 HSE_B 有什么本质区别？**
-答：两者是完全不同的两代安全架构。S32K1xx（Cortex-M4F/M0+）的 CSEc 没有独立 CPU，是嵌入在 `FTFC` Flash 模块里的固定微码引擎，仅符合 SHE 1.1（AES-128 对称运算，无 SHA-2/RSA/ECC，不可升级固件，借用 FlexNVM 模拟 EEPROM 存 3/10/20 个密钥槽）；而 S32K3xx（Cortex-M7 主核）的 HSE_B 是独立硬件安全岛，内置专用 **Arm Cortex-M0+** 安全核、MU 邮箱通信、可升级固件及完整 AES/SHA-2/RSA/ECC PKI 加速器，可直接胜任 OTA 非对称验签与域控网关安全需求。
+**Q1：S32K1xx 的 CSEc 和 S32K3xx 的 HSE_B 有什么本质区别？**
 
-**Q：S32K1xx CSEc 的 Sequential / Parallel / Strict 三种安全启动模式怎么选？**
-答：Sequential 模式上电由 CSEc 先阻塞校验 `BOOT_SIZE` 再释放主核，安全与启动速度最均衡，适合只校验精简 Bootloader（32～64 KB）再由 BL 验 App 的量产架构；Parallel 模式上电立刻释放主核与 CSEc 并行，首帧最快但存在校验完成前主核先跑未经验证代码的窗口风险；Strict 模式是最严格的串行校验，适用于对启动期零窗口有强合规要求的节点。
+<details>
+<summary>点击展开参考答案与解析</summary>
 
-**Q：启用 CSEc `DEBUG_PROT` 和 `BOOT_MAC_KEY` 后板卡擦不掉了怎么办？**
-答：这是 SHE 1.1 的防篡改保护机制，不能靠强行 Mass Erase 绕过。合法解锁流程是向 CSEc 发 `CMD_DBG_CHAL` 获取 128-bit 随机挑战，利用产线归档的 `MASTER_ECU_KEY` 与芯片 120-bit UID 计算认证应答并发送 `CMD_DBG_AUTH`；认证通过后 CSEc 自动清空所有密钥槽并恢复 Flash 擦写权限。前提是当初绝对没有给 `MASTER_ECU_KEY` 误置不可逆的 `WRITE_PROT`！
+两者是完全不同的两代安全架构。S32K1xx（Cortex-M4F/M0+）的 CSEc 没有独立 CPU，是嵌入在 `FTFC` Flash 模块里的固定微码引擎，仅符合 SHE 1.1（AES-128 对称运算，无 SHA-2/RSA/ECC，不可升级固件，借用 FlexNVM 模拟 EEPROM 存 3/10/20 个密钥槽）；而 S32K3xx（Cortex-M7 主核）的 HSE_B 是独立硬件安全岛，内置专用 **Arm Cortex-M0+** 安全核、MU 邮箱通信、可升级固件及完整 AES/SHA-2/RSA/ECC PKI 加速器，可直接胜任 OTA 非对称验签与域控网关安全需求。
 
-**Q：为什么 S32K1xx 上写 NvM/EEPROM 时会导致 SecOC CMAC 延迟突然暴涨？**
-答：因为 CSEc 直接复用 `FTFC` Flash 控制器状态机（共享 `FSTAT[CCIF]`）。当主核发起一次 FlexNVM/PFlash 擦写（耗时数毫秒）时，`CCIF` 持续为 0，在此期间所有下发给 CSEc 的 `CMD_GENERATE_MAC` 都会被迫排队阻塞。因此必须把 NvM 写操作避开关键控车窗口，或合理拆分写入时机并预留时序余量。
+</details>
+
+**Q2：S32K1xx CSEc 的 Sequential / Parallel / Strict 三种安全启动模式怎么选？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+Sequential 模式上电由 CSEc 先阻塞校验 `BOOT_SIZE` 再释放主核，安全与启动速度最均衡，适合只校验精简 Bootloader（32～64 KB）再由 BL 验 App 的量产架构；Parallel 模式上电立刻释放主核与 CSEc 并行，首帧最快但存在校验完成前主核先跑未经验证代码的窗口风险；Strict 模式是最严格的串行校验，适用于对启动期零窗口有强合规要求的节点。
+
+</details>
+
+**Q3：启用 CSEc `DEBUG_PROT` 和 `BOOT_MAC_KEY` 后板卡擦不掉了怎么办？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+这是 SHE 1.1 的防篡改保护机制，不能靠强行 Mass Erase 绕过。合法解锁流程是向 CSEc 发 `CMD_DBG_CHAL` 获取 128-bit 随机挑战，利用产线归档的 `MASTER_ECU_KEY` 与芯片 120-bit UID 计算认证应答并发送 `CMD_DBG_AUTH`；认证通过后 CSEc 自动清空所有密钥槽并恢复 Flash 擦写权限。前提是当初绝对没有给 `MASTER_ECU_KEY` 误置不可逆的 `WRITE_PROT`！
+
+</details>
+
+**Q4：为什么 S32K1xx 上写 NvM/EEPROM 时会导致 SecOC CMAC 延迟突然暴涨？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+因为 CSEc 直接复用 `FTFC` Flash 控制器状态机（共享 `FSTAT[CCIF]`）。当主核发起一次 FlexNVM/PFlash 擦写（耗时数毫秒）时，`CCIF` 持续为 0，在此期间所有下发给 CSEc 的 `CMD_GENERATE_MAC` 都会被迫排队阻塞。因此必须把 NvM 写操作避开关键控车窗口，或合理拆分写入时机并预留时序余量。
+
+</details>
 
 ## 延伸
 

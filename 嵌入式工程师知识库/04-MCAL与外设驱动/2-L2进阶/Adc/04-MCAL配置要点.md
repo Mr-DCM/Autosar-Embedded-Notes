@@ -15,6 +15,9 @@
 
 为什么标准把缓冲交给应用而不是驱动内部分配：结果数据的**消费节奏和内存归属**只有应用知道（放哪个分区、复不复用、给谁共享），MCAL 只定契约。
 
+> [!CAUTION]
+> **缓冲生存期与尺寸双红线**：严禁向 `Adc_SetupResultBuffer()` 传入函数局部（栈上）数组地址！一旦函数返回，驱动在中断或 DMA 里继续写结果会直接踩穿调用栈；流式组的缓冲长度也必须按 **`STREAM_DEPTH * CH_NUM`** 分配，漏乘通道数会导致相邻变量越界覆写。
+
 ### 组完成通知：Enable 是独立开关
 
 `Adc_EnableGroupNotification(Group)`/`Disable` 是运行期开关：**配置里写了回调≠运行时会进**——通知默认未使能，忘了 Enable 就是永远的静默（与 [Gpt](../Gpt与Icu/01-Gpt定时器.md)、[Pwm](../Pwm/04-MCAL配置要点.md) 同款坑）。通知语义是**整组转换完成**才回调一次，回调里拿到的是"一次完整快照"。
@@ -41,6 +44,9 @@
 ```
 
 两个常量（位数、Vref）是历史事故高发点：改了分辨率配置忘了改换算宏、板子换参考电压没同步——集中成一个换算模块，别让除法散落各处。
+
+> [!TIP]
+> **电压换算防溢出实操**：C 语言里写 `raw * VrefMv / 4095u` 时，若 `raw` 与 `VrefMv` 均为 `uint16`（如 `4095 * 5000 = 20,475,000`），**必先把前项强转为 `(uint32)`**，否则 `16` 位乘法瞬间溢出归零！此外满量程分母（`4095u` vs `4096u`）须全工程统一在单一换算模块中。
 
 ## 双平台硬件单元对照
 
@@ -96,13 +102,16 @@ void Task_AdcConsume(void)
         numSamples = Adc_GetStreamLastPointer(AdcConf_AdcGroup_Stream, &pLastSample);
         if ((numSamples > 0u) && (pLastSample != NULL_PTR))
         {
-            /* 两步换算：比例 → 电压（常量集中于 Adc_Calc 模块） */
+            /* 两步换算：比例 → 电压（常量集中于 Adc_Calc 模块，内部按 uint32 计算防溢出） */
             uint32 mv = Adc_Calc_RawToMillivolt(*pLastSample);
             TempMonitor_Update(mv);
         }
     }
 }
 ```
+
+> [!WARNING]
+> **高频触发与通知静默检查点**：① 配置了回调函数并不代表运行时会自动触发，初始化后必须显式调用 `Adc_EnableGroupNotification()`；② 高频硬件触发场景下务必核对 `AdcGroupReplacement`（`ABORT_RESTART` / `STOP_CONTINUE` 等策略），避免 `BUSY` 重触发时出现结果批错位。
 
 ## 易错点与陷阱
 
@@ -115,14 +124,44 @@ void Task_AdcConsume(void)
 
 ## 面试高频题
 
-1. **Adc_SetupResultBuffer 的契约有哪几条？**
-   答：生命周期（静态有效）、尺寸（含流式深度）、并发（事件同步读写）；缓冲归应用、驱动只写。
-2. **流式采样 Linear 和 Circular 怎么选？**
-   答：定长捕获/事件窗=Linear（写满停）；持续监控取最新=Circular（覆盖旧数据是特性）。
-3. **为什么组通知默认不使能？**
-   答：通知是运行期资源决策（中断负载、消费方就绪时机），配置只声明"有这个回调"，Enable 权留给集成者。
-4. **raw 值怎么变物理量？**
-   答：raw÷满量程→比例，比例×Vref→电压，再按调理电路（分压/增益）换物理量；两个常量必须与配置/硬件同源。
+**Q1：Adc_SetupResultBuffer 的契约有哪几条？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+1. **生命周期**：必须用静态/全局缓冲，确保从 Setup 起全程有效，严禁传栈上局部数组地址；
+2. **尺寸与对齐**：深度等于“通道数”（普通组）或“流式深度 × 通道数”（流式组），类型为 `Adc_ValueGroupType`（如带 DMA/Cache 还要满足对齐/非缓存要求）；
+3. **并发同步**：缓冲归属应用、驱动只写，应用层须按完成事件或 `Adc_GetStreamLastPointer` 错峰读取。
+
+</details>
+
+**Q2：流式采样 Linear 和 Circular 怎么选？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+- **Linear（线性模式）**：写满 N 批后自动停止并触发完成通知，需软件重新触发启动——适合定长波形捕获或故障前后事件窗抓拍；
+- **Circular（循环模式）**：写满回卷覆盖旧数据，始终保留最近 N 批样本——适合持续监控并按事件消费最新窗口。
+
+</details>
+
+**Q3：为什么组通知默认不使能？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+中断通知属于运行期资源与调度决策（决定何时接入中断负载、消费方是否已就绪）。配置工具只声明“回调入口函数是谁”，而 `Adc_EnableGroupNotification()` 的开关权留给集成者在 `Adc_SetupResultBuffer()` 等前置准备完成后显式打开。
+
+</details>
+
+**Q4：raw 值怎么变物理量？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+遵循两步走纪律：`比例 = raw ÷ 满量程`（如 12-bit 用 `4095u`），`电压 = 比例 × Vref`（按 `uint32` 防乘法溢出），再按前端分压比/运放增益/偏置换算为真实物理量；分辨率和 `Vref` 常量必须与硬件原理图和 MCAL 配置同源集中管理。
+
+</details>
 
 ## 延伸
 

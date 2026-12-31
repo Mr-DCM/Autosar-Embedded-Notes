@@ -23,6 +23,9 @@
 2. **配 eDMA**：为该通道填 TCD（源地址、目的地址、搬运宽度、major/minor 计数、步进、完成中断使能）；
 3. **使能通道**：置 ERQ（通道请求使能）位，请求一来即开始搬运；完成后按 TCD 配置发中断/自动加载下一 TCD。
 
+> [!TIP]
+> **严格使能顺序避免“冷启动纹丝不动/丢首拍”**：按 **“开时钟（K1 `PCC` / K3 `MC_ME`）→ 配 `DMAMUX` → 写全 `TCD` → 置 `ERQ` → 最后开外设侧 DMA 请求输出”** 执行；少开 `DMAMUX` 请求永远排不进 eDMA，先开外设请求则首拍直接丢失。
+
 ### 软件生态一句话（注意区分 S32K1 SDK 与 S32K3 RTD）
 
 - **S32K1xx（SDK 生态）**：时钟门控走 **`PCC`**，DMA 驱动 API 为 **`EDMA_DRV_*`**（配合 `DMAMUX`）；
@@ -33,6 +36,9 @@
 
 - **LPUART 收发**：收 = 请求源"接收满" → 路由 CHx → TCD（`LPUART->DATA` 固定地址 → RAM 递增）；发 = 请求源"发送空" → 另一条通道（RAM 递增 → `LPUART->DATA`），两条通道配一对，高速串口不再逐字节进中断；
 - **LPSPI 全双工收发**：由于单条 eDMA TCD 仅支持单一传输方向（`SADDR → DADDR`），全双工 LPSPI DMA **必须配置两条独立通道**——**TX 通道（RAM → `LPSPI->TDR`，由 TX 空请求触发）** 与 **RX 通道（`LPSPI->RDR` → RAM，由 RX 满请求触发）**，不可用单条 TCD 同时完成收发。
+
+> [!WARNING]
+> **区分 S32K1 SDK 与 S32K3 RTD，且全双工必须双通道**：K1（K11x 4ch / K14x 16ch）走 `PCC` + `EDMA_DRV_*`，K3（32ch）已移除 `PCC` 改用 `MC_ME`/`MC_CGM` + `Dma_Ip_*`（MCAL `Mcl`）；无论哪代，单张 `TCD` 只支持单一 `SADDR → DADDR` 方向，切勿试图用单通道完成 `LPSPI` 全双工收发。
 
 ## 双平台对照
 
@@ -50,11 +56,13 @@
 
 ## 配置要点
 
-- **请求源编号表**：每个外设事件的 Source Number 是芯片手册定死的（LPUART0 RX、LPSPI0 TX/RX…各一个号），配置前先抄一张表，DMAMUX 的 CHCFG 全靠它；
-- **TCD 一次写全**：源/目的、宽度、minor/major 计数、步进、完成中断、是否链接下一 TCD——半张 TCD 就开跑是最隐蔽的坑；
-- **通道分配表**：全工程统一编号（**S32K14x 共 16 通道，S32K3xx 共 32 通道**，哪路外设用哪条），避免 CDD 之间撞车；全双工收发成对分配两条独立通道便于维护；
-- **初始化顺序（区分代际）**：S32K1 SDK 为时钟（`PCC`）→ DMAMUX init → eDMA init（`EDMA_DRV_*`）→ 通道配置；S32K3 RTD 为时钟（`MC_ME`/`MC_CGM`，无 PCC）→ `Dma_Ip_Init` → 配置逻辑通道与传输列表；关中断窗口里更新 TCD，配完再开；
-- **AUTOSAR 视角**：以 CDD 形态接入时，对外只暴露"搬运服务"接口，TCD/CHCFG 细节封在 CDD 内部（接口边界见 CDD/01，集成见 CDD/03）。
+| 配置项 | 关键字段 / 动作 | 工程约定 | 易错点 |
+|---|---|---|---|
+| 请求源映射（DMAMUX） | 写 `CHCFG` 选 `Source Number` 并使能 | 源编号严格对照芯片 RM 手册建表 | 凭印象填错源号，或写完忘置使能位 |
+| 通道资源表 | S32K14x 16ch / K11x 4ch / S32K3xx 32ch | 全工程统一分配，全双工收发成对分配 | 多 CDD 撞上同一通道互覆盖 |
+| TCD 完整性 | 源/目的、位宽、`minor`/`major` 计数、步进、中断 | 关中断窗口内一次写全再开跑 | `minor` 与 `major` 计数概念混用，搬运总量算错 |
+| 代际初始化路径 | K1：`PCC`→DMAMUX→`EDMA_DRV_*`；K3：`MC_ME`→`Dma_Ip_Init` | 按平台分代封装或交由 MCAL `Mcl` 管理 | 把 K1 `PCC` / `EDMA_DRV` 代码直接套给 K3 |
+| AUTOSAR 接口边界 | 以 CDD 或 `Mcl` 暴露搬运服务 | TCD/CHCFG 细节内聚于驱动层（见 CDD/01、CDD/03） | 上层业务直接操作通道寄存器破坏封装 |
 
 ## 代码示例
 
@@ -108,16 +116,46 @@ void CddDma_UartRxDone(void *param)
 5. **现象**：外设侧不动，只有 DMA 空等。**原因**：外设的 DMA 请求输出没打开（LPUART 的 DMA 使能位，或 S32K1 的 PCC / S32K3 的 MC_ME 时钟门控没开）。**对策**：使能路径最后一步"外设侧开请求"别漏。
 6. **现象**：多 CDD 各配各的通道，偶发互相覆盖。**原因**：没有全工程通道分配表，两个 CDD 用了同一条。**对策**：通道号集中分配、宏定义统一管理（见 CDD/04 模板）。
 
+> [!CAUTION]
+> **S32K3xx Cortex-M7 D-Cache 一致性红线**：S32K1xx（Cortex-M4/M0+）无数据 Cache，而 S32K3xx（Cortex-M7）开启 D-Cache 后，eDMA 绕过内核直写 SRAM——若不把 DMA 缓冲放在 **Non-Cacheable MPU 段**（或 TX 前执行 `Cache Clean`、RX 后执行 `Cache Invalidate`），CPU 会持续读到陈旧的 Cache 脏数据。
+
 ## 面试高频题
 
 1. **DMAMUX 和 eDMA 各干什么？为什么 S32K 要两层？**
-   答：MUX 是请求路由器（源→通道），eDMA 是真搬运引擎（TCD 规则执行）；分层让有限的 eDMA 通道（S32K14x 16 通道 / S32K3xx 32 通道）能对上百个外设请求源灵活重排，不用硬件固化。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+`DMAMUX` 是请求路由器（外设源 → 通道），`eDMA` 是实际搬运引擎（按 `TCD` 规则执行）；两层解耦让有限的 eDMA 通道（S32K11x 4ch / S32K14x 16ch / S32K3xx 32ch）能灵活承接上百路外设请求源，无需硬件写死绑定。
+
+</details>
+
 2. **描述一条通道的完整使能路径。**
-   答：DMAMUX 选源+使能 → eDMA 填 TCD → 置 ERQ 使能 → 外设侧开 DMA 请求输出。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+开外设时钟（K1 `PCC` / K3 `MC_ME`）→ 配 `DMAMUX` 选定 Source Number 并使能 → 写全 `eDMA TCD`（含步进、计数与中断）→ 置 `ERQ` 使能通道请求 → 最后打开外设侧 DMA 请求输出。
+
+</details>
+
 3. **TCD 是什么？为什么说它是"工单"？**
-   答：每通道的传输控制描述符：源/目的/宽度/次数/步进/完成动作全在里面，CPU 只交单，DMA 照单执行。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+`TCD`（Transfer Control Descriptor）是每条通道的传输控制描述符，源/目的地址、数据位宽、`minor`/`major` 循环次数、偏移步进与完成后动作（中断/scatter-gather 链接下一 TCD）全部写在里面；CPU 只负责填好交单，eDMA 硬件照单全自动执行。
+
+</details>
+
 4. **LPUART / LPSPI 的 DMA 收发怎么搭？**
-   答：单条 TCD 仅支持单方向，因此必须成对配置两条独立通道：收（RX 满请求 → 外设 `DATA`/`RDR` 到 RAM）与发（TX 空请求 → RAM 到外设 `DATA`/`TDR`），配合完成中断切换双缓冲。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+单条 `TCD` 仅支持单一传输方向，因此必须成对配置两条独立通道：收（RX 满请求 → 外设 `DATA`/`RDR` 到 RAM）与发（TX 空请求 → RAM 到外设 `DATA`/`TDR`），配合完成中断（或链表 TCD）切换双缓冲；若在 S32K3xx 上开启了 D-Cache，还需保证缓冲位于 Non-Cacheable 区或显式维护 Cache 一致性。
+
+</details>
 
 ## 延伸
 

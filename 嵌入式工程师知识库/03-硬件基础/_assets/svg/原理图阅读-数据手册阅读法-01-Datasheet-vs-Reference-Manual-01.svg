@@ -59,7 +59,7 @@
     <rect x="256" y="88" width="232" height="24" rx="10" ry="10" fill="#EDF3FA"/>
     <text x="372" y="105" text-anchor="middle" class="label-blue" font-size="11.5">涉及电压 / 电流 / 时序极限？</text>
     <text x="372" y="128" text-anchor="middle" class="body" font-size="11">IO 灌电流 · 5V 容忍 · tSU/tH ·</text>
-    <text x="372" y="143" text-anchor="middle" class="muted" font-size="10.5">上电时序 · 功耗域 · 热阻 θja</text>
+    <text x="372" y="143" text-anchor="middle" class="muted" font-size="10.5">上电时序 · 功耗域 · 热阻 θ<tspan baseline-shift="sub" font-size="8.5">ja</tspan></text>
   </g>
   <g filter="url(#card-shadow)">
     <rect x="524" y="88" width="308" height="62" rx="10" ry="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.5"/>

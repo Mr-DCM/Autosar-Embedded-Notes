@@ -51,6 +51,9 @@ Git 的核心是**三区模型**：工作区（你正在改的文件）、暂存
 | 源码、头文件、makefile、lsl | 不忽略 | 真源 |
 | *.arxml | 不忽略 | 配置真源，必须入库（见 ARXML 篇） |
 
+> [!CAUTION]
+> **大文件一旦误 commit，光 `git rm` 救不了仓库**：`.git` 历史里依然存着完整的 `.elf` / `.hex` / SDK 压缩包，克隆体积照样几 GB。推送前务必用 `git status` 和 `git diff --cached --stat` 扫一眼暂存列表；若尚未 `push` 且刚提交，立刻 `git reset --soft HEAD~1` 撤回重挑。
+
 ### 4. 汽车项目的托管：GitLab 私有部署
 
 车企/供应商基本是**内网私有化 GitLab**：代码不出厂墙（合规与客户保密要求）、按项目组精细授权、MR（merge request）评审留痕、内置 CI runner 挂编译环境（每个 tag 自动出包）。对你而言要习惯三件事：内网才能推拉、权限找项目管理员、CI 是流水线的一部分而不是可选项。
@@ -87,6 +90,9 @@ Thumbs.db
 
 提交前自检三问：编译产物进来了吗？工具生成的垃圾进来了吗？这版能独立编译通过吗？
 
+> [!TIP]
+> **提交前 5 秒安检命令**：执行 `git diff --cached --stat` 看改动文件行数与路径，再执行 `git status -s` 确认无游离构建产物——比事后翻历史省心十倍。
+
 ## 易错点与陷阱
 
 1. **现象：仓库几个月膨胀到几个 GB。原因：把 .elf/.hex/SDK 包全提交了。对策：.gitignore 先行；已进历史的走专门清理流程，光删当前文件没用。**
@@ -99,16 +105,40 @@ Thumbs.db
 ## 面试高频题
 
 **Q1：add 和 commit 的区别？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
 答：add 把工作区改动取景进暂存区（可反复调整），commit 把暂存区定格成一条不可变历史。中间隔一层是为了保证"一次提交 = 一个完整意图"。
 
+</details>
+
 **Q2：pull 和 fetch 的区别？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
 答：fetch 只把远端历史拉到本地库、不动你的分支；pull = fetch + merge/rebase，会直接更新当前分支。想先看看再合，用 fetch。
 
+</details>
+
 **Q3：嵌入式工程的 .gitignore 怎么写？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
 答：忽略可再生物（build 输出、*.o/*.elf/*.map/*.hex）、个人 IDE 元数据、大文件；真源全部入库——源码、链接脚本、makefile、ARXML；团队约定的 IDE 配置（tasks、editorconfig）入库，个人偏好忽略。
 
+</details>
+
 **Q4：为什么汽车项目多用私有 GitLab？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
 答：合规（客户代码不出内网、审计留痕）、权限（按项目组隔离）、CI 一体（runner 挂编译环境、tag 自动出包）。公有云代码托管在车规供应链里基本不让用。
+
+</details>
 
 ## 延伸
 

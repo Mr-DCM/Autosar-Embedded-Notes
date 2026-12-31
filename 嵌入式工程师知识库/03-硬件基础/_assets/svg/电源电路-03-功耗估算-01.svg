@@ -106,7 +106,7 @@
     <text x="832" y="253" class="body" font-size="11">• 上拉网络：Σ(V / R) 持续漏流</text>
     <text x="832" y="272" class="body" font-size="11">  例：10k 上拉 12V = 1.2 mA/脚！</text>
     <text x="832" y="291" class="body" font-size="11">• KL30 分压：改 MΩ 级或开关切</text>
-    <text x="832" y="310" class="body" font-size="11">• 常电 LDO Iq：1～50 μA（全温最大）</text>
+    <text x="832" y="310" class="body" font-size="11">• 常电 LDO I<tspan baseline-shift="sub" font-size="8.5">q</tspan>：1～50 μA（全温最大）</text>
     <text x="832" y="337" class="muted" font-size="10.5">隐形大户：调试器连着测永远偏高</text>
   </g>
 
@@ -125,7 +125,7 @@
     <rect x="560" y="372" width="498" height="24" rx="10" ry="10" fill="#E1D7F6"/>
     <text x="576" y="389" class="label-purple" font-size="11.5">电源拓扑折算 ②：LDO 轨（线性稳压严禁按电压比折算！）</text>
     <text x="576" y="414" class="label-blue" font-size="11">I_in = I_out + I_q （后级电流 1:1 透传至 12V 侧）</text>
-    <text x="576" y="432" class="body" font-size="11">例：常电 LDO 供 3.3V 深睡 20 μA + Iq 25 μA → 12V 实耗 45 μA</text>
+    <text x="576" y="432" class="body" font-size="11">例：常电 LDO 供 3.3V 深睡 20 μA + I<tspan baseline-shift="sub" font-size="8.5">q</tspan> 25 μA → 12V 实耗 45 μA</text>
     <text x="576" y="450" class="muted" font-size="10.5">线性稳压多余压降全部发热消耗，绝不可按电压比缩小折算</text>
   </g>
 

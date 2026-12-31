@@ -3,6 +3,9 @@
 > 一句话定位：把一次 NvM_WriteBlock 从应用到 Flash 硅片的完整旅程拉直了看——四层调用、异步工单、逐层回调，以及"你以为写了，其实还没落盘"的三种写策略。
 > 等级：L2 ｜ 前置：[02-Fee模拟EEPROM](02-Fee模拟EEPROM.md)
 
+> [!TIP]
+> **一句话核心直觉**：从 `NvM_WriteBlock()` 到物理 Flash 落盘是一条“**向下登记工单、周期 `MainFunction` 接力推进、完成反向回调上报**”的四层异步流水线（`NvM → MemIf → Fee → Fls`）。返回 `E_OK` 远不代表写入完成——只有 `NvM_GetErrorStatus()` 变为 `NVM_REQ_OK`，数据才真正安全进入 Flash。
+
 ## 原理
 
 ### 四层调用链：各管一段，谁也不越界
@@ -66,6 +69,9 @@ MemIf 是四层里最"薄"的一层——它存在的唯一意义是：上层不
 - **Shutdown 路径**：EcuM 下电流程要给 NvM 留"把脏块写完"的时间预算（NvM_WriteAll/超时）；
 - **优先级块**：碰撞/故障码等高优先块配 NvMDatasetSelection 与立即写，别排队排在慢块后面。
 
+> [!WARNING]
+> **块长对齐与三层节拍匹配**：若 NvM 启用了 CRC 或静态块 ID 校验，`FeeBlockSize` 必须包含管理开销而不能只填纯 RAM 结构体大小，否则底层长度校验必败；同时 `NvM_MainFunction` / `Fee_MainFunction` / `Fls_MainFunction` 必须全部挂载到周期调度表，且下层推进节拍应不慢于上层（通常 `Fls` 最快、`NvM` 最慢），防止垃圾回收期间作业积压超时。
+
 ## 代码示例
 
 ```c
@@ -73,24 +79,31 @@ MemIf 是四层里最"薄"的一层——它存在的唯一意义是：上层不
 #define NVM_BLK_CFG      NvMConf_NvMBlockDescriptor_Block_Cfg      /* 普通块 */
 #define NVM_BLK_CRASH    NvMConf_NvMBlockDescriptor_Block_CrashRec /* 立即块 */
 
-/* 1) 隐式写：只写 RAM 镜像，NvM 攒批落盘（默认策略） */
-memcpy(cfgRamMirror, &newCfg, sizeof(newCfg));
-NvM_SetRamBlockStatus(NVM_BLK_CFG, TRUE);   /* 标脏，等周期/Shutdown 落盘 */
+void App_NvM_WriteDemo(void)
+{
+    NvM_RequestResultType res = NVM_REQ_PENDING;
 
-/* 2) 显式单次写：直接发起一个写作业（异步，受理即返回） */
-(void)NvM_WriteBlock(NVM_BLK_CFG, cfgRamMirror);
+    /* 1) 隐式写：只写 RAM 镜像，NvM 攒批落盘（默认策略） */
+    memcpy(cfgRamMirror, &newCfg, sizeof(newCfg));
+    NvM_SetRamBlockStatus(NVM_BLK_CFG, TRUE);   /* 标脏，等周期/Shutdown 落盘 */
 
-/* 3) 立即写：关键数据当周期穿透落盘（配置 NvMWriteVerification+Fee 立即属性） */
-(void)NvM_WriteBlock(NVM_BLK_CRASH, &crashRec);
+    /* 2) 显式单次写：直接发起一个写作业（异步，受理即返回） */
+    (void)NvM_WriteBlock(NVM_BLK_CFG, cfgRamMirror);
 
-/* 查作业结果（异步链的终点确认） */
-NvM_RequestResultType res = NVM_REQ_PENDING;
-while (res == NVM_REQ_PENDING) {            /* 实际工程用状态机/回调，别死等 */
-    NvM_MainFunction();                     /* 周期推进：NvM→MemIf→Fee→Fls */
-    NvM_GetErrorStatus(NVM_BLK_CFG, &res);
+    /* 3) 立即写：关键数据当周期穿透落盘（配置 NvMWriteVerification+Fee 立即属性） */
+    (void)NvM_WriteBlock(NVM_BLK_CRASH, &crashRec);
+
+    /* 查作业结果（异步链的终点确认；实际工程用状态机/回调，别死等） */
+    while (res == NVM_REQ_PENDING) {
+        NvM_MainFunction();                     /* 周期推进：NvM→MemIf→Fee→Fls */
+        NvM_GetErrorStatus(NVM_BLK_CFG, &res);
+    }
+    /* res == NVM_REQ_OK：此时（且仅此时）数据真正进了 Flash */
 }
-/* res == NVM_REQ_OK：此时（且仅此时）数据真正进了 Flash */
 ```
+
+> [!CAUTION]
+> **下电掉电丢数与“立即写”滥用红线**：普通标定块采用隐式写时，更新仅存在于 RAM 镜像，若下电状态机（EcuM/BswM）未给 `NvM_WriteAll()` 留足含最坏 Fee 垃圾回收时间的落盘窗口就切断电源，重启后配置必丢；相反，若滥用 `FeeImmediateData` 立即写，每次改动都穿透擦写 Flash，会迅速耗尽扇区寿命。
 ## 易错点与陷阱
 
 1. **现象**：NvM_WriteBlock 返回 E_OK 就断电，重启数据丢了。**原因**：E_OK 只表示作业受理，异步链还没走完；隐式写更是只写了 RAM。**对策**：轮询 NvM_GetErrorStatus 到 NVM_REQ_OK（或等作业回调）才认为落盘；下电流程走 NvM_WriteAll。
@@ -102,14 +115,41 @@ while (res == NVM_REQ_PENDING) {            /* 实际工程用状态机/回调�
 
 ## 面试高频题
 
-1. **画/描述一次 NvM 写的调用链。**
-   答：NvM_WriteBlock(登记)→NvM_MainFunction→MemIf_Write→Fee_Write(追加写)→Fls_Erase/Write(异步工单)→硬件完成→Fls_JobEndNotification→Fee→NvM 置 NVM_REQ_OK。
-2. **MemIf 存在的意义是什么？**
-   答：薄路由层：按 DeviceIndex 在 Fee/Ea 之间转发，让 NvM 不关心存储介质是片内模拟 EEPROM 还是外挂 EEPROM。
-3. **NvM 写入何时真正落 Flash？三种策略各适合谁？**
-   答：隐式（RAM 标脏攒批，默认）、显式（应用定时点）、立即写（关键小数据当周期穿透）；寿命与掉电安全的权衡。
-4. **一次 NvM_WriteBlock 会触发几次 Fls 作业？**
-   答：至少一次写；页满时是"擦页+搬多块+写新块"接力，故作业超时必须按最坏（含回收）预算。
+**Q1：画/描述一次 NvM 写的调用链。**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+答：NvM_WriteBlock(登记)→NvM_MainFunction→MemIf_Write→Fee_Write(追加写)→Fls_Erase/Write(异步工单)→硬件完成→Fls_JobEndNotification→Fee→NvM 置 NVM_REQ_OK。
+
+</details>
+
+**Q2：MemIf 存在的意义是什么？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+答：薄路由层：按 DeviceIndex 在 Fee/Ea 之间转发，让 NvM 不关心存储介质是片内模拟 EEPROM 还是外挂 EEPROM。
+
+</details>
+
+**Q3：NvM 写入何时真正落 Flash？三种策略各适合谁？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+答：隐式（RAM 标脏攒批，默认）、显式（应用定时点）、立即写（关键小数据当周期穿透）；寿命与掉电安全的权衡。
+
+</details>
+
+**Q4：一次 NvM_WriteBlock 会触发几次 Fls 作业？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+答：至少一次写；页满时是"擦页+搬多块+写新块"接力，故作业超时必须按最坏（含回收）预算。
+
+</details>
 
 ## 延伸
 

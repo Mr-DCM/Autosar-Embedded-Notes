@@ -46,6 +46,9 @@ EB tresos Studio 的骨架是**Eclipse + 插件**：每个 BSW 模块（Com、Pd
 | 用途 | 夜间构建自动重生成 MCAL/BSW 代码，保证库里的 `.xdm`/ARXML 配置与代码一致 |
 | 注意 | 命令行对插件版本、workspace 路径敏感，CI 机器要装同版本工具+插件 |
 
+> [!TIP]
+> **CI 批处理门禁黄金流水线**：用 `tresos_cmd.bat`（Linux 下 `tresos_cmd.sh`）依次串联 `import` → `calculate` → `validate` → `generate`，并将 `validate` 返回的非 0 退出码直接设为 CI 失败门禁——确保代码仓中的 `.xdm`/ARXML 永远处于“可校验、可重新生成”状态。
+
 ### 5. 与 S32DS/NXP S32K 的协作关系
 
 - **区分 S32CT 与 EB tresos**：S32DS（NXP 的 Eclipse 系 IDE）内置的是 **S32 Configuration Tools (S32CT)**；而 **EB tresos Studio** 是 Elektrobit 独立的 Eclipse IDE，需单独安装并加载 NXP RTD/MCAL 插件，并非 S32DS 菜单一键调起；
@@ -79,6 +82,9 @@ EB tresos Studio 的骨架是**Eclipse + 插件**：每个 BSW 模块（Com、Pd
 2. **双击错误跳容器**：跳到具体参数位置，对照 schema 描述看值域；
 3. **跨模块引用错**（如 PduR 找不到 CanIf 的 Pdu）：先到被引用模块确认定义存在，再回来刷校验。
 
+> [!CAUTION]
+> **裁剪掉模块后必须清旧生成目录**：在 `Modules` 中取消勾选某模块后，若不清理输出目录直接增量 Generate，残留的旧 `*_Cfg.c`/`*_PBcfg.c` 仍会被 Makefile/S32DS 编进工程引发符号冲突或运行时异常。批处理脚本与本地切换前务必先清空输出目录再 Generate。
+
 ## 易错点与陷阱
 
 1. **现象：Import 后整个工程红、模块打不开。原因：CI/同事机器缺对应模块插件，或插件版本低于配置 schema 版本。对策：工程 README 固定插件清单与版本；Import 报错信息里看缺哪个模块，装齐再开。**
@@ -91,16 +97,40 @@ EB tresos Studio 的骨架是**Eclipse + 插件**：每个 BSW 模块（Com、Pd
 ## 面试高频题
 
 **Q1：EB tresos 怎么接入 CI/自动化构建？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
 答：用 `tresos_cmd.bat` 批处理模式：脚本串"导入工程→校验→生成"，非零退出码即失败；生成产物交给下游构建系统编译。关键是 CI 机器装与开发机同版本的工具与模块插件，并把原生 `config/*.xdm`（及导入/导出的 ARXML）作为唯一配置源码进版本库。
 
+</details>
+
 **Q2：tresos 的"模块插件"机制解决什么问题？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
 答：解耦与裁剪——每个 BSW 模块的参数定义（schema）、编辑界面、生成模板封装成插件，按需安装启停；不用整个 BSW 全家桶铺开，工程里只配用到的模块，生成的代码也只含用到的部分，RAM/Flash 与维护面都可控。
 
+</details>
+
 **Q3：S32DS 和 EB tresos 是什么关系？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
 答：独立工具、分工协作——S32DS 是 NXP 的 IDE（编译/调试/烧录，其内置的是 **S32 Configuration Tools (S32CT)**，而非 tresos）；**EB tresos Studio** 是 Elektrobit 独立的 Eclipse IDE，通过加载 NXP RTD/MCAL（及 BSW）插件完成 AUTOSAR 配置与代码生成，生成产物再交由 S32DS 或命令行构建系统编译。
 
+</details>
+
 **Q4：校验通过但运行时配置没生效，怎么排查？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
 答：沿生成链路查四点：Generate 是否真的跑了（输出目录时间戳）→ 生成物是否参与编译（构建日志/map 里找符号）→ 烧的映像是不是最新（.hex 时间戳）→ 运行时读配置生效点（如 Com 周期在总线上实测）。任何一拍断了都是"看起来改了"。
+
+</details>
 
 ## 延伸
 

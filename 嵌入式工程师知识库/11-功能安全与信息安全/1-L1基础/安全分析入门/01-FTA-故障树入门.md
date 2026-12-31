@@ -59,6 +59,9 @@ FTA（Fault Tree Analysis，依据 IEC 61025 与 ISO 26262-9）的核心逻辑�
    - 1 阶最小割集（SPF）：`{A}` —— **单点隐患！**
    - 2 阶最小割集（DPF）：`{B, C}`、`{B, D}` —— 均需两故障凑齐，注意基本事件 $B$ 同时出现在两个 2 阶割集中（属于关键共模节点）。
 
+> [!TIP]
+> **5 秒抓故障树重点的工程直觉**：优先扫 **1 阶最小割集**，它往往直接主导整棵树的 PMHF 数量级；对 **2 阶最小割集**，重点盯防同时跨多个割集出现的高频节点（如上例的 $B$）以及各支路之间是否隐含共用电源、时钟或软件区。
+
 ---
 
 ### 3. 定量概率与 PMHF 计算（FIT 与全寿命 $T_{\text{life}}$）
@@ -85,7 +88,8 @@ FTA（Fault Tree Analysis，依据 IEC 61025 与 ISO 26262-9）的核心逻辑�
 | `{B, D}` | 2 阶（DPF） | $40 \times 20 \times 10^{-9} \times 8000 = 0.00640\text{ FIT}$ | $0.00640\text{ FIT}$ | 同上（前提：B 与 C/D 无共因失效） |
 | **合计 PMHF** | — | **`50.01600 FIT`（超 10 FIT，FAIL！）** | **`0.51600 FIT`（< 10 FIT，PASS！）** | **消除 1 阶割集收益远大于优化 2 阶割集** |
 
-> **关键警示（共因失效 β 因子）**：若上例中 $B$ 和 $C$ 共用同一个电源芯片（假设共因比例 $\beta = 5\%$），那么原本仅 0.0096 FIT 的与门立刻多出一条 1 阶共因支路 $\lambda_{\text{CCF}} = \beta \cdot \min(\lambda_B, \lambda_C) = 0.05 \times 30 = 1.5\text{ FIT}$，瞬间暴涨 **156 倍**！这就是为什么 FTA 必须配对做 **DFA（相关失效分析）**。
+> [!CAUTION]
+> **共因失效 $\beta$ 因子陷阱**：若上例中 $B$ 和 $C$ 共用同一个电源芯片（假设共因比例 $\beta = 5\%$），那么原本仅 0.0096 FIT 的与门立刻多出一条 1 阶共因支路 $\lambda_{\text{CCF}} = \beta \cdot \min(\lambda_B, \lambda_C) = 0.05 \times 30 = 1.5\text{ FIT}$，瞬间暴涨 **156 倍**！这就是为什么定量 FTA 必须配对做 **DFA（相关失效分析）**。
 
 ---
 
@@ -95,6 +99,9 @@ FTA（Fault Tree Analysis，依据 IEC 61025 与 ISO 26262-9）的核心逻辑�
 |---|---|---|
 | **FTA ↔ FMEDA（Part 5）** | FMEDA 自底向上逐元件算 $\lambda_{\text{SPF}} / \lambda_{\text{RF}} / \lambda_{\text{MPF,L}}$ 得 SPFM/LFM；FTA 自顶向下按架构逻辑组合算整机 **PMHF** | FTA 底部基本事件的失效率 $\lambda$ 与诊断覆盖率 DC 直接取自 FMEDA 表格，确保两份报告口径一致 |
 | **FTA ↔ 软件安全分析（Part 6）** | 软件无随机失效率（不填 FIT），因此做**定性软件 FTA（Qualitative SW-FTA）** | 从"安全关键输出错误"倒推到软件分区、共享内存、中断抢占、IPC 通信，直接找出破坏 **FFI（免于干扰）** 的单点软件路径 |
+
+> [!WARNING]
+> **禁止给软件缺陷硬凑 FIT 失效率**：ISO 26262 认定软件失效属于**系统性失效（Systematic Failure）**而非随机硬件失效，因此不允许在硬件定量 FTA 中给软件模块填 FIT 并宣称“达标”。软件层做 FTA 的核心价值是定性穷举 FFI 干扰路径与时序竞争点，并用 Part 6 流程和 MPU/WdgM/E2E 加固。
 
 ---
 
@@ -173,16 +180,40 @@ FtaResult_t Fta_EvaluateExampleTree(const FtaInput_t *in)
 ## 面试高频题
 
 **Q1：FTA 和 FMEA/FMEDA 的核心区别是什么？为什么项目里两个都要做？**
-答：FTA 是自顶向下（演绎法），从安全目标违背出发用与/或门找故障组合，擅长分析多重故障、冗余架构与系统级 PMHF；FMEA/FMEDA 是自底向上（归纳法），从每个元件失效模式出发查影响与诊断覆盖率，擅长全面排查单点故障并计算 SPFM/LFM。两者一顶一底，互为校验。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+FTA 是自顶向下（演绎法），从安全目标违背出发用与/或门找故障组合，擅长分析多重故障、冗余架构与系统级 PMHF；FMEA/FMEDA 是自底向上（归纳法），从每个元件失效模式出发查影响与诊断覆盖率，擅长全面排查单点故障并计算 SPFM/LFM。两者一顶一底，互为校验。
+
+</details>
 
 **Q2：什么是最小割集（MCS）？1 阶割集和 2 阶割集在工程上分别意味着什么？**
-答：最小割集是能引起顶事件发生的最小基本事件组合。1 阶割集只有一个基本事件，直接对应**单点故障（SPF）或残余故障（RF）**，对 PMHF 贡献最大，是首要整改对象；2 阶割集对应**双点故障（DPF）**，需要通过 MPFDI 自检压低潜伏时间，并通过 DFA 排除共因失效。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+最小割集是能引起顶事件发生的最小基本事件组合。1 阶割集只有一个基本事件，直接对应**单点故障（SPF）或残余故障（RF）**，对 PMHF 贡献最大，是首要整改对象；2 阶割集对应**双点故障（DPF）**，需要通过 MPFDI 自检压低潜伏时间，并通过 DFA 排除共因失效。
+
+</details>
 
 **Q3：为什么一个 2 阶与门在定量计算时，PMHF 近似公式是 $\lambda_1 \lambda_2 T_{\text{life}}$？**
-答：每个独立基本事件在整车寿命 $T_{\text{life}}$ 内的累积失效概率 $Q_i \approx \lambda_i T_{\text{life}}$；与门要求两者在寿命内同时处于失效态，联合概率 $Q_{\text{AND}} = Q_1 Q_2 \approx \lambda_1 \lambda_2 T_{\text{life}}^2$；将其平摊到每小时即得平均每小时失效率 $\text{PMHF}_{\text{AND}} = Q_{\text{AND}} / T_{\text{life}} = \lambda_1 \lambda_2 T_{\text{life}}$（若存在周期自检且检出修复，则暴露时间可用 $T_{\text{MPFDI}}$ 替代）。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+每个独立基本事件在整车寿命 $T_{\text{life}}$ 内的累积失效概率 $Q_i \approx \lambda_i T_{\text{life}}$；与门要求两者在寿命内同时处于失效态，联合概率 $Q_{\text{AND}} = Q_1 Q_2 \approx \lambda_1 \lambda_2 T_{\text{life}}^2$；将其平摊到每小时即得平均每小时失效率 $\text{PMHF}_{\text{AND}} = Q_{\text{AND}} / T_{\text{life}} = \lambda_1 \lambda_2 T_{\text{life}}$（若存在周期自检且检出修复，则暴露时间可用 $T_{\text{MPFDI}}$ 替代）。
+
+</details>
 
 **Q4：嵌入式软件工程师不画整车硬件故障树，那在项目里什么时候会接触 FTA？**
-答：两个高频场景：① 在**硬件/系统 FTA 评审**中认领挂在自己模块上的安全机制节点（例如 E2E 漏检、WdgM 未触发），核对检测时间是否小于 FTTI、DC 声明是否有配置和代码支撑；② 参与 **Part 6 定性软件 FTA**，排查共享 RAM、共用 ISR、DMA 通道等可能导致 QM 干扰 ASIL 的级联失效路径。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+两个高频场景：① 在**硬件/系统 FTA 评审**中认领挂在自己模块上的安全机制节点（例如 E2E 漏检、WdgM 未触发），核对检测时间是否小于 FTTI、DC 声明是否有配置和代码支撑；② 参与 **Part 6 定性软件 FTA**，排查共享 RAM、共用 ISR、DMA 通道等可能导致 QM 干扰 ASIL 的级联失效路径。
+
+</details>
 
 ---
 

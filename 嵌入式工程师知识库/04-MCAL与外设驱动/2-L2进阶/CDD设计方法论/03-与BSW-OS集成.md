@@ -19,6 +19,9 @@
 
 选型一句话：**给 BSW 打工/纯后台 → 形态 A；直接面向应用、端口语义清晰 → 形态 B**；两者都合法，但一个 CDD 只选一种，别两头挂。
 
+> [!TIP]
+> **为什么严禁“双头挂接”**：BSW 形态走 `SchM_Enter_<Cdd>_...` 临界区保护与 `BswM`/`EcuM` 生命周期；SWC 形态走 RTE 端口契约与 `Rte_Start()` 调度。同一个 CDD 既挂 SchM 又挂 RTE，极易在启动阶段造成二次初始化或两套任务并发重入。
+
 ![CDD 两种集成形态在调度链上的位置](../../_assets/svg/CDD设计方法论-03-与BSW-OS集成-01.svg)
 
 ### MainFunction 挂接方式：周期任务表
@@ -38,15 +41,18 @@
 
 > 图：发送完成回调 `Cdd_TpTxConfirmation` 由 `Os_Task_BswTask_Core0` 内的 `CanTp_MainFunctionTx` 经 `PduR` 触发，体现 Core0 BSW 周期任务驱动状态推进与资源释放的集成上下文（来源：[《AutoSAR CP开发学习资料》第16章](../../../../AutoSAR%20CP开发学习资料_2026_12_04.html#第-16-章-诊断报文路由配置)）
 
+> [!WARNING]
+> **同模块跨上下文竞态红线**：上面两张实车调试栈揭示了典型事实——同一 CDD 的 `StartOfReception` 运行在 **CAN Rx 中断上下文**，而 `TpTxConfirmation` 运行在 **Core0 周期任务上下文**。二者若读写同一份通道状态机或会话缓冲，必须通过 `SchM_Enter_<Cdd>_EXCLUSIVE_AREA()`（或中断锁）严格互斥。
+
 ### 初始化顺序：EcuM 阶段表
 
 CDD 的 Init 不是想什么时候调就什么时候调，要排进 EcuM 启动序列：
 
 | EcuM 阶段 | 干什么 | CDD 在这里的事 |
 |---|---|---|
-| Startup I（ECU 初始化早期，调度前） | Mcu/Port/EcuM 基础 | 一般不放 CDD（除 OS 未起就要动的硬件） |
-| Startup II | OS 启动、驱动逐步就绪 | 依赖 MCU 时钟/Pin 的 CDD 在此 Init |
-| RUN（Init 阶段） | BSW 各模块 Init、SchM 启动 | 大多数 CDD 的 Cdd_Xxx_Init() 挂这里（经 BswM/SchM 编排） |
+| Startup I（`DriverInitZero/One`，调度前） | Mcu/Port/EcuM 基础 | 一般不放 CDD（除 OS 未起就要动的硬件） |
+| Startup II（`DriverInitTwo/Three`，OS 已起） | OS 启动、驱动逐步就绪 | 依赖 MCU 时钟/Pin 或 OS 服务的 CDD 在此 Init |
+| RUN（`BswM` Init 阶段） | BSW 各模块 Init、SchM 启动 | 大多数 CDD 的 Cdd_Xxx_Init() 挂这里（经 BswM/SchM 编排） |
 | RUN（运行） | 正常业务 | MainFunction/Runnable 周期跑 |
 | POST_RUN / Shutdown | 收尾 | CDD 反初始化/关中断、释放资源 |
 
@@ -123,16 +129,46 @@ void BswM_ShutdownSequence(void)
 5. **现象**：双核同时配置同一外设，寄存器偶发错乱。**原因**：外设归属未定义，两核都碰。**对策**：归属唯一原则，跨核只借消息通道。
 6. **现象**：CDD 主函数里等标志位自旋，任务超时。**原因**：把轮询当调度，MainFunction 里忙等。**对策**：等事件用 OS 机制（中断激活任务），MainFunction 只做非阻塞推进。
 
+> [!CAUTION]
+> **多核外设归属与关机悬空中断红线**：① 多核 ECU 上，同一个硬件外设及其 DMA/中断通道**只能归属唯一核心**，跨核调用必须走 OS IOC/RTE 通道，严禁双核直接并发写寄存器；② Shutdown/休眠路径必须先调用 `DisableInterrupts()` 再 `DeInit()`，严禁带着活跃中断进低功耗或关闭外设时钟。
+
 ## 面试高频题
 
-1. **CDD 集成进 AUTOSAR 有哪两种形态？怎么选？**
-   答：BSW 模块式（SchM/BSW Scheduler 调度 MainFunction，给 BSW 层打工）或 SWC 式（RTE 事件驱动 Runnable，面向应用）；看服务对象与接口语义，一个 CDD 只选一种。
-2. **CDD 的初始化为什么要排进 EcuM 序列？原则是什么？**
-   答：保证依赖（时钟/引脚/OS）就绪且全局可追溯；原则：依赖谁排谁后，Init 不开中断，使能放最后。
-3. **MainFunction 挂接的典型做法？周期怎么定？**
-   答：进周期 OS 任务与标准 BSW MainFunction 并列；状态推进 10/20ms 级，紧实时靠中断不靠轮询。
-4. **多核集成 CDD 的核心规矩？**
-   答：外设/中断归属唯一核；跨核只传消息；共享数据 volatile+屏障/原子，通知用跨核 ActivateTask 或 IOC。
+**Q1：CDD 集成进 AUTOSAR 有哪两种形态？怎么选？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+分为 **BSW 模块式**（进 `BSWMD`，由 `SchM`/OS 周期任务调用 `MainFunction`，函数直调服务底层 BSW）和 **SWC 式**（进 `SWCD`，通过 P/R 端口与 `Rte_Start()` 事件驱动 `Runnable`，面向应用）。选型看服务对象与接口形态，且一个 CDD 严禁双头挂接。
+
+</details>
+
+**Q2：CDD 的初始化为什么要排进 EcuM 序列？原则是什么？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+为了保证时钟（`Mcu`）、引脚（`Port`）与 OS 资源依赖满足且启动/关机路径全局可追溯。原则是：依赖谁就排在谁之后（典型在 `DriverInitTwo` 或 `BswM` Init 阶段）；`Init` 阶段不开硬件中断，等全部数据结构就绪后在最后一步再使能中断。
+
+</details>
+
+**Q3：MainFunction 挂接的典型做法？周期怎么定？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+BSW 形态的 `Cdd_Xxx_MainFunction()` 挂入对应周期的 OS BSW 任务（与 `NvM`/`Fee`/`CanTp` 并列）；一般状态机推进选 `10～20 ms` 级，硬件高实时收发交由中断（见实车调试栈），`MainFunction` 只做非阻塞状态推进，绝不忙等。
+
+</details>
+
+**Q4：多核集成 CDD 的核心规矩？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+三条核心规矩：① **归属唯一**：外设、DMA 与中断绑定到唯一核心；② **中断就地消化**：ISR 在哪个核触发，底层缓冲处理尽量留在该核；③ **安全跨核通信**：跨核共享状态需 `volatile` + 内存屏障/原子操作，通知使用跨核 `ActivateTask` 或 OS `IOC`/RTE 通道。
+
+</details>
 
 ## 延伸
 

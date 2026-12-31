@@ -13,7 +13,13 @@ TC377（三核 TriCore）的易失存储不是"一大块 SRAM"，而是一个按
 - PSPR（Program Scratchpad RAM，程序紧耦合存储）：每核一块（PSPR0/1/2），本核取指零等待，是放关键 ISR 代码的首选；
 - DLMU（Distributed Local Memory Unit，分布式本地存储，每核 64 KB：`DLMU0/1/2`）与 DAM0（Default Application Memory，32 KB）：TC377 上实际承担"共享/分布式系统 SRAM"的硬件实体（工程中常被口头泛称为共享 DSRAM；需注意 TC377 并无名为 `DSRAM` 的硬件单元，而独立的全局 `LMU0..2` 仅见于 TC38x/TC39x）。
 
+> [!TIP]
+> **紧耦合 TCM 与共享 SRAM 的本质分野**：`DSPR`/`PSPR` 不经过 D-Cache 且对本核走直连端口（确定性零等待），专门承接**每核栈、高频控制变量、核心 ISR**；而 `DLMU`/`DAM0` 挂在 SRI 互联上供多核与 DMA 共享，用确定性换取了全系统可达性。
+
 以上 RAM 均带 ECC：上电后从未初始化的 RAM 直接读，可能触发 ECC 错误——启动代码必须先清 RAM 再交给应用。
+
+> [!CAUTION]
+> **未初始化 RAM 即读必踩 ECC Trap**：TC377 所有片内 RAM（`DSPR`/`PSPR`/`DLMU`/`DAM0`）上电复位后均开启 ECC，且内部为未定义随机状态。启动代码（`cstart`）在进入 C 函数或压栈前，必须先通过硬件清除（如 MTU/MBIST 自动初始化）或 64 位写零完成 RAM ECC 初始化，否则首次读操作立即触发 ECC Bus/Context Trap。
 
 ### 核到内存的连接路径
 
@@ -52,6 +58,9 @@ AUTOSAR 的 MemMap 机制（通过 `#pragma section` 等编译指示把代码/�
 3. **链接落位**：链接脚本把段映射到 DSPR/PSPR/DSRAM/PFlash 地址区间，map 文件作为最终凭证归档，供评审与事后排障对照。
 
 配套动作：上电启动代码完成 `.bss` 清零与 `.data` 搬运（PFlash 加载镜像 → RAM 目标区）；DMA 缓冲还要关注对齐与边界（是否涉及缓存一致性问题，以所用型号的缓存配置与 UM 为准）。
+
+> [!WARNING]
+> **共享区地址镜像与缓存一致性**：在 TC3xx 中，共享 `DLMU`/`DAM0` 通常存在可缓存（Cached）与非缓存（Non-cached）两套地址段别名；若 DMA 直接读写共享区而 CPU 开启了 D-Cache 并走可缓存地址段，必须改用非缓存镜像地址或显式执行 Cache Clean/Invalidate，否则 CPU 会读到陈旧的 Cache 脏数据。
 
 ## 寄存器与位表
 
@@ -93,19 +102,49 @@ AUTOSAR 的 MemMap 机制（通过 `#pragma section` 等编译指示把代码/�
 ## 面试高频题
 
 1. **为什么关键 ISR 要放 PSPR？**
-   答：PSPR 本核取指零等待，不受 PFlash 等待状态、擦写阻塞和 SRI 总线争用影响，执行时间确定，适合硬实时中断。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+PSPR 本核取指零等待，不受 PFlash 等待状态、擦写阻塞和 SRI 总线争用影响，执行时间确定，适合硬实时中断。
+
+</details>
 
 2. **DSPR 和 DLMU/DAM0（共享 SRAM）的本质区别？**
-   答：归属与路径。DSPR 每核私有、本核走本地端口零等待；DLMU/DAM0（常被泛称为共享 DSRAM）可经 SRI 供所有主设备仲裁访问（独立 LMU 仅见于 TC38x/TC39x）。前者快但独占，后者通用但有争用。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+归属与路径。DSPR 每核私有、本核走本地端口零等待；DLMU/DAM0（常被泛称为共享 DSRAM）可经 SRI 供所有主设备仲裁访问（独立 LMU 仅见于 TC38x/TC39x）。前者快但独占，后者通用但有争用。
+
+</details>
 
 3. **每核栈应该放哪？为什么？**
-   答：本核 DSPR。栈访问频率极高且对延迟敏感，放私有紧耦合 RAM 收益最大；放共享区会被 DMA/他核流量拖慢。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+本核 DSPR。栈访问频率极高且对延迟敏感，放私有紧耦合 RAM 收益最大；放共享区会被 DMA/他核流量拖慢。
+
+</details>
 
 4. **多核共享变量需要注意什么？**
-   答：放共享区只是前提，还要保证访问原子性（对齐+原子指令或锁）、防止编译器乱序（volatile/屏障），必要时用核间中断做事件通知。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+放共享区只是前提，还要保证访问原子性（对齐+原子指令或锁）、防止编译器乱序（volatile/屏障）及缓存一致性（使用非缓存地址段或 Cache 维护），必要时用核间中断做事件通知。
+
+</details>
 
 5. **MemMap 机制与链接脚本是什么关系？**
-   答：MemMap 在源码层把代码/数据标记到逻辑段，链接脚本把段映射到物理地址（DSPR/PSPR/DSRAM/PFlash）。两者配套使用，是"放置决策"的落地手段。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+MemMap 在源码层把代码/数据标记到逻辑段，链接脚本把段映射到物理地址（DSPR/PSPR/DLMU/DAM0/PFlash）。两者配套使用，是"放置决策"的落地手段。
+
+</details>
 
 ## 延伸
 

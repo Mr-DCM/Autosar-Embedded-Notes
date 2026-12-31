@@ -48,6 +48,9 @@ CP 假设的世界：一颗 MCU、硬实时、全部行为在编译期静态确�
 
 量产车里不是二选一，而是**分层协作**：CP 的车身/底盘 ECU 干硬实时活，AP 域控干算力活，之间用以太网 + SOME/IP 通信（CP 侧由 `RTE → SomeIpXf → Com/LdCom → PduR → SoAd → TcpIp → EthIf → Eth` 配合 `Sd` 服务发现模块桥到 SOME/IP）；典型智驾域控还是"CP 桥片/安全岛 + AP 大核"的异构布局——安全监控跑 CP，算法跑 AP。
 
+> [!TIP]
+> **CP 工程师的 AP 真实接触面**：在异构域控项目里，做 CP 侧集成并不需要手写 `ara::com` C++ 代码——你真正要盯紧的是 CP 侧 `SomeIpXf → SoAd → TcpIp` 与 `Sd` 的服务路由配置，以及与 AP 侧 `ServiceInterfaceDeployment`（ARXML）的端口/Service ID 一一对齐。
+
 ### 何时你会接触 AP
 
 - 做座舱/智驾域控集成、服务设计与 SOME/IP 矩阵评审时；
@@ -62,6 +65,9 @@ CP 假设的世界：一颗 MCU、硬实时、全部行为在编译期静态确�
 - AP 工程师的工具链：服务设计（ARXML Service Interface Deployment）→ 生成 ara::com 代理/骨架代码 → CMake 构建 → Manifest 打包部署——不再有 ECUC 容器树，配置重心从"容器与参数"移到"服务接口与部署描述"；
 - 交界处的配置最容易被忽视：CP 侧 SoAd 的 SocketConnection、Tpdu 路由，要与 AP 侧 SOME/IP 服务端口一一对应，配置评审时两侧要对着查。
 
+> [!WARNING]
+> **跨平台联调防踩空**：AP 侧使用动态服务发现（SOME/IP-SD），CP 侧 `SoAd` 的 `SocketConnection` 与静态缓冲池却在编译期焊死。联调前必须先冻结双方的 Service ID / Instance ID / Eventgroup 与端口号映射，否则极易出现"AP 发得出去、CP 静默丢包"。
+
 ## 易错点与陷阱
 
 1. **把 AP 当 CP 的下一代升级版**：不是替代关系，是并存分工——硬实时车身/底盘短期内仍是 CP 天下，"CP 会淘汰"是错误叙事。
@@ -71,16 +77,46 @@ CP 假设的世界：一颗 MCU、硬实时、全部行为在编译期静态确�
 5. **以为 AP 就等于 QNX/Linux 本身**：AP 是规范（功能簇+接口契约），OS 只是承载；拿裸 Linux 就说"我们是 AP"，缺 ara 层与 Manifest 约束不算。
 6. **对比表背了就乱用**：AP 也能跑实时核（混合关键性系统），"AP 无实时"是简化说法，面试里要说"软实时为主、可配实时增强"。
 
+> [!CAUTION]
+> **概念混用红线**：切忌把"裸 Linux 跑几个 C++ 进程"称作 AUTOSAR AP（缺少 `ara` 功能簇、PSE51 约束与 Manifest 机制不算 AP），也切忌在面试或方案评审中把 AP 说成"CP 的淘汰升级版"——硬实时车身与底盘控制仍是 CP 的绝对主场。
+
 ## 面试高频题
 
-1. CP 和 AP 的核心区别？各自的典型应用场景与硬件？
-   答：CP=C+OSEK/RTOS+RTE+编译期静态配置，跑在 MCU（TC377/S32K 级）上做硬实时车身/底盘/动力；AP=C++14/17+POSIX OS（AA 侧遵守 PSE51 子集）+ara::com 面向服务，跑在 SoC（A 核+GPU/NPU）上做智驾/座舱等高算力软实时。两者是并存分工，不是升级替代。
-2. ara::com 与 RTE 的通信模型差异？SOME/IP 在其中扮演什么角色？
-   答：RTE 是编译期静态生成的端口通信（S/R、C/S），ara::com 是面向服务的动态模型（服务发现、事件/方法/字段，Proxy/Skeleton 代码），支持运行期上下线——类比可以、画等号不行。SOME/IP 是 ara::com 的主要承载协议（也可 DDS），负责把服务调用/事件序列化到车载以太网上。
-3. AP 的 Execution Management 与 State Management 分别管什么？类比 CP 的哪个模块？
-   答：EM 按 Manifest 声明拉起/监控进程生命周期（谁先起、依赖谁、崩了怎么办），类比 CP 的 EcuM+Os 对启动的静态安排；SM 协调功能组（Function Group）状态切换并调用 `ara::exec`（EM）执行切态，类比 CP 的 BswM——但管理对象从"模式"变成了"一组进程"。
-4. 一个量产智驾项目里 CP 和 AP 如何分工与通信？
-   答：典型异构布局——CP 做安全岛/桥片（硬实时监控、CAN 侧网关），AP 大核跑感知/融合/规划。通信走车载以太网 + SOME/IP：CP 侧由 `RTE → SomeIpXf → Com/LdCom → PduR → SoAd → TcpIp → EthIf → Eth`（配合 `Sd` 服务发现）按服务路由配置桥接，两侧 SocketConnection/端口映射要一一对应、联调前先对齐服务部署描述（ARXML）。
+1. **CP 和 AP 的核心区别？各自的典型应用场景与硬件？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+CP = C + OSEK/RTOS + RTE + 编译期静态配置，跑在 MCU（TC377/S32K 级）上做硬实时车身/底盘/动力；AP = C++14/17 + POSIX OS（AA 侧遵守 PSE51 子集）+ `ara::com` 面向服务，跑在 SoC（A 核 + GPU/NPU）上做智驾/座舱等高算力软实时。两者是并存分工，不是升级替代。
+
+</details>
+
+2. **ara::com 与 RTE 的通信模型差异？SOME/IP 在其中扮演什么角色？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+RTE 是编译期静态生成的端口通信（S/R、C/S），`ara::com` 是面向服务的动态模型（服务发现、事件/方法/字段，Proxy/Skeleton 代码），支持运行期上下线——类比可以、画等号不行。SOME/IP 是 `ara::com` 的主要承载协议（也可用 DDS），负责把服务调用与事件序列化到车载以太网上。
+
+</details>
+
+3. **AP 的 Execution Management 与 State Management 分别管什么？类比 CP 的哪个模块？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+EM 按 Manifest 声明拉起/监控进程生命周期（谁先起、依赖谁、崩了怎么办），类比 CP 的 EcuM + Os 对启动的静态安排；SM 协调功能组（Function Group）状态切换并调用 `ara::exec`（EM）执行切态，类比 CP 的 BswM——但管理对象从"模式"变成了"一组进程"。
+
+</details>
+
+4. **一个量产智驾项目里 CP 和 AP 如何分工与通信？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+典型异构布局——CP 做安全岛/桥片（硬实时监控、CAN 侧网关），AP 大核跑感知/融合/规划。通信走车载以太网 + SOME/IP：CP 侧由 `RTE → SomeIpXf → Com/LdCom → PduR → SoAd → TcpIp → EthIf → Eth`（配合 `Sd` 服务发现）按服务路由配置桥接，两侧 SocketConnection / 端口映射要一一对应、联调前先对齐服务部署描述（ARXML）。
+
+</details>
 
 ## 延伸
 

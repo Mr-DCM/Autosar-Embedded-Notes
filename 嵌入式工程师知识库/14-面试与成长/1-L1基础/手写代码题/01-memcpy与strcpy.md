@@ -13,6 +13,9 @@
 
 ## 手写参考实现
 
+<details>
+<summary>点击展开参考答案与解析</summary>
+
 ```c
 #include <stddef.h>   /* size_t */
 
@@ -86,6 +89,8 @@ void *my_memmove(void *dest, const void *src, size_t n)
 }
 ```
 
+</details>
+
 ## 考点解析
 
 1. **void* 的用法**：`void*` 不能解引用、不能做算术运算（GNU 扩展除外），必须先转成 `unsigned char*` 再逐字节操作——用 `char` 而非 `int` 是因为拷贝单位是字节，且 `unsigned` 避免符号扩展干扰；
@@ -107,11 +112,50 @@ void *my_memmove(void *dest, const void *src, size_t n)
 
 ## 变形追问
 
-- **Q：为什么 strcpy 危险？怎么防？**——无长度检查，dest 空间不足即缓冲区溢出。防法：用 `strncpy`/`snprintf`，且 strncpy 也要注意"源超长时目标无 `\0`"的坑（自己补终止符）；
-- **Q：restrict 关键字知道吗？**——C99 起标准库签名是 `void *memcpy(void * restrict s1, const void * restrict s2, size_t n);`，restrict 是编译器承诺"这两块不重叠"，是"重叠即 UB"的形式化表达；
-- **Q：怎么写一个更快的 memcpy？**——按字长拷贝：先按字节对齐到 4/8 字节边界，再整字（uint32_t/uint64_t）搬运，尾部剩余字节单拷；更深的答案涉及 DMA（[04 区 DMA 专题](../../../04-MCAL与外设驱动/3-L3高级/DMA专题/01-DMA原理.md)）；
-- **Q：dest 和 src 部分重叠，my_memcpy 哪步出错？**——正向逐字节拷时，若 dest 落在 src+n 范围内，前面的写入会污染尚未读取的源数据——所以 memmove 倒着拷；
-- **Q：MISRA C 怎么看这几段代码？**——`my_strcpy` 中 `while ((*dest++ = *src++) != '\0')` 直接违反 **MISRA-C:2012 Rule 13.4**（赋值表达式结果不得被使用），`my_memmove` 中不同数组/对象指针的 `d < s` 比较在 C99 §6.5.8 下属未定义行为且违反 **Rule 18.3**（标准库实现通常转成 `uintptr_t` 再比较或用平台内建原语）；此外工程版还应满足函数单一出口、显式字符比较与圈复杂度控制（[01 区 MISRA 高频违规条目](../../../01-编程语言/2-L2进阶/代码规范与MISRA-C/03-高频违规条目解析.md)）。
+**Q：为什么 strcpy 危险？怎么防？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+答：无长度检查，dest 空间不足即缓冲区溢出。防法：用 `strncpy`/`snprintf`，且 strncpy 也要注意"源超长时目标无 `\0`"的坑（自己补终止符）。
+
+</details>
+
+**Q：restrict 关键字知道吗？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+答：C99 起标准库签名是 `void *memcpy(void * restrict s1, const void * restrict s2, size_t n);`，restrict 是编译器承诺"这两块不重叠"，是"重叠即 UB"的形式化表达。
+
+</details>
+
+**Q：怎么写一个更快的 memcpy？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+答：按字长拷贝：先按字节对齐到 4/8 字节边界，再整字（uint32_t/uint64_t）搬运，尾部剩余字节单拷；更深的答案涉及 DMA（[04 区 DMA 专题](../../../04-MCAL与外设驱动/3-L3高级/DMA专题/01-DMA原理.md)）。
+
+</details>
+
+**Q：dest 和 src 部分重叠，my_memcpy 哪步出错？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+答：正向逐字节拷时，若 dest 落在 src+n 范围内，前面的写入会污染尚未读取的源数据——所以 memmove 倒着拷。
+
+</details>
+
+**Q：MISRA C 怎么看这几段代码？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+答：`my_strcpy` 中 `while ((*dest++ = *src++) != '\0')` 直接违反 **MISRA-C:2012 Rule 13.4**（赋值表达式结果不得被使用），`my_memmove` 中不同数组/对象指针的 `d < s` 比较在 C99 §6.5.8 下属未定义行为且违反 **Rule 18.3**（标准库实现通常转成 `uintptr_t` 再比较或用平台内建原语）；此外工程版还应满足函数单一出口、显式字符比较与圈复杂度控制（[01 区 MISRA 高频违规条目](../../../01-编程语言/2-L2进阶/代码规范与MISRA-C/03-高频违规条目解析.md)）。
+
+</details>
 
 ## 延伸
 

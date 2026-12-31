@@ -44,7 +44,19 @@ LinIf 收口 LinDrv，但多了**主机侧调度职责**：按 LinSM 请求的�
 
 **发送满邮箱返回 `CAN_BUSY` 与可选 Tx 缓冲**：依据 `[SWS_Can_00214]`，底层硬件邮箱满时 `Can_Write` 返回的是 **`CAN_BUSY`**（而非 `E_NOT_OK`）。`CanIf` 行为取决于配置项 **`CanIfPublicTxBuffering`**：默认关闭时，`CanIf` 作为"直通门"直接将 `CAN_BUSY` 转为 `E_NOT_OK` 返回给上层，把重试/节流交给 Com（MDT/重发）或 CanTp（STmin）；若开启 `CanIfPublicTxBuffering` 并配置了 `CanIfBufferCfg`（常用于 BasicCAN 共享 HTH 场景），`CanIf` 会在收到 `CAN_BUSY` 时将 PDU 暂存进发送缓冲并向上返回 `E_OK`，待后续 `CanIf_TxConfirmation` 到来时再刷出（仅当缓冲关闭或已满无法入队时才返回 `E_NOT_OK`）。把"发送失败=CanIf 有 bug"的直觉丢掉，先查缓冲开关与上层是否处理了 `E_NOT_OK`。
 
+| 场景 | `Can_Write` 返回值 | `CanIfPublicTxBuffering = FALSE` | `CanIfPublicTxBuffering = TRUE` |
+|---|---|---|---|
+| 硬件邮箱空闲 | `CAN_OK` | `CanIf_Transmit` 返回 `E_OK` | `CanIf_Transmit` 返回 `E_OK` |
+| 硬件邮箱满 | `CAN_BUSY` | 直返 `E_NOT_OK`（交 Com/CanTp 重试） | 暂存 `CanIfBufferCfg` 返 `E_OK`（缓冲满才返 `E_NOT_OK`） |
+| 通道 `TX_OFFLINE` | 未调用驱动 | 直接拒绝并返回 `E_NOT_OK` | 直接拒绝并返回 `E_NOT_OK` |
+
+> [!WARNING]
+> **切勿混淆两层返回值契约**：底层 `Can_Write` 邮箱满时返回 **`CAN_BUSY`**，但依据 `[SWS_CANIF_00005]`，`CanIf_Transmit` 向上层**绝不返回 `CAN_BUSY`**——关闭 `CanIfPublicTxBuffering`（或缓冲已满）时统一转化为 **`E_NOT_OK`**。
+
 **Confirmation 是资源释放信号**：Com 的发送缓冲要等 Com_TxConfirmation 才认为"这帧真出去了"——确认链断（CanDrv 中断没挂、CanIf 映射缺）表现为：第一帧能发、之后永远发不出（Com 缓冲占死），这是经典排障指纹。
+
+> [!TIP]
+> **"只发得出一帧"排障指纹**：首帧成功发出、后续全部卡死，九成是 `TxConfirmation` 链断开。按顺序查三处：`CanDrv` 发送完成中断是否挂接 → `CanIfTxPduUserTxConfirmationUL`（如 `COM`/`CAN_TP`）是否配置 → `PduR` 路由确认回调是否闭合。
 
 **PduMode 是闸门**：`CanIf_SetPduMode(CANIF_TX_OFFLINE)` 时 `CanIf_Transmit` 直接拒绝，控制器可能完全正常——"控制器好的但就是发不出"先查 CanSM 有没有把 Pdu 模式切到 `CANIF_ONLINE`。
 
@@ -96,16 +108,46 @@ LinIf 收口 LinDrv，但多了**主机侧调度职责**：按 LinSM 请求的�
 5. **DLC 尾巴脏数据**：现象是接收信号偶发跳变到非法值；原因是实收帧比配置短而长度检查关闭，Com 读了未初始化字节；对策：开启接收 DLC 检查，信号层加范围校验（见 [01-Com](01-Com.md) 失效值机制）。
 6. **多控制器 ID 体系混用**：把 SwTxPduId 当 Hoh 句柄、或反之，现象是随机帧内容错乱；对策：认死两层命名——上层 PDU ID 配置态全局唯一，驱动句柄只在 CanIf↔CanDrv 边界出现。
 
+> [!CAUTION]
+> **接收 DLC 校验关闭的隐蔽风险**：若关闭接收 DLC 长度检查且对端发来短帧，`Com` 会直接读取接收缓冲末尾未初始化的脏字节，引发信号偶发跳变到非法值；量产工程默认开启接收 DLC 检查，并配合 `Com` 信号失效值兜底。
+
 ## 面试高频题
 
-- **Q：完整描述一次 CAN 发送链路。**
-  A：Com 触发 → PduR 路由 → `CanIf_Transmit(CanTxPduId, PduInfo)`：查 `CanIfTxPduCfg` 得 Hth/CanId/DLC → `Can_Write(Hth, PduInfo)` 写硬件对象（邮箱满时 `Can_Write` 返回 `CAN_BUSY`：若关闭 `CanIfPublicTxBuffering` 则 `CanIf_Transmit` 直返 `E_NOT_OK`；若开启且 `CanIfBufferCfg` 有余量则暂存缓冲待 `TxConfirmation` 后补发）→ 总线发送成功后驱动发完成中断 → `CanIf_TxConfirmation(CanTxPduId)` → `PduR_CanIfTxConfirmation` → `Com_TxConfirmation` 释放缓冲。
-- **Q：CanIf 可以做发送排队吗？为什么很多项目选择关闭？**
-  A：AUTOSAR 标准提供可选的 `CanIfPublicTxBuffering`（配 `CanIfBufferCfg`），用于在 BasicCAN 多 PDU 共享 HTH 发生 `CAN_BUSY` 时按配置缓存待发帧并在 `TxConfirmation` 时刷出；但在 FullCAN 或内存受限项目中常关闭直返 `E_NOT_OK`，避免缓冲隐藏上层流量控制语义（Com 的 MDT/重发、CanTp 的 STmin）并节省每 PDU 缓冲 RAM。
-- **Q：Tx Confirmation 断了会怎样？为什么第一帧能发？**
-  A：第一帧写入邮箱时 Com 缓冲还没被"确认占用"，发送本身不经确认链；之后 Com 等 Com_TxConfirmation 释放/推进缓冲，确认不来则状态机卡死，表现为只发一帧。排障从驱动完成中断往上层逐级查。
-- **Q：CanIf 和 LinIf 的同与不同？**
-  A：同：收发确认三段式、PDU 级抽象、经 PduR 对接上层；不同：LinIf 在主机侧还要执行调度表（逐槽发帧头、管理从机应答），CanIf 则面对多控制器/收发器绑定与硬件滤波路由。
+**Q1：完整描述一次 CAN 发送链路。**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+Com 触发 → PduR 路由 → `CanIf_Transmit(CanTxPduId, PduInfo)`：查 `CanIfTxPduCfg` 得 Hth/CanId/DLC → `Can_Write(Hth, PduInfo)` 写硬件对象（邮箱满时 `Can_Write` 返回 `CAN_BUSY`：若关闭 `CanIfPublicTxBuffering` 则 `CanIf_Transmit` 直返 `E_NOT_OK`；若开启且 `CanIfBufferCfg` 有余量则暂存缓冲待 `TxConfirmation` 后补发）→ 总线发送成功后驱动发完成中断 → `CanIf_TxConfirmation(CanTxPduId)` → `PduR_CanIfTxConfirmation` → `Com_TxConfirmation` 释放缓冲。
+
+</details>
+
+**Q2：CanIf 可以做发送排队吗？为什么很多项目选择关闭？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+AUTOSAR 标准提供可选的 `CanIfPublicTxBuffering`（配 `CanIfBufferCfg`），用于在 BasicCAN 多 PDU 共享 HTH 发生 `CAN_BUSY` 时按配置缓存待发帧并在 `TxConfirmation` 时刷出；但在 FullCAN 或内存受限项目中常关闭直返 `E_NOT_OK`，避免缓冲隐藏上层流量控制语义（Com 的 MDT/重发、CanTp 的 STmin）并节省每 PDU 缓冲 RAM。
+
+</details>
+
+**Q3：Tx Confirmation 断了会怎样？为什么第一帧能发？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+第一帧写入邮箱时 Com 缓冲还没被"确认占用"，发送本身不经确认链；之后 Com 等 Com_TxConfirmation 释放/推进缓冲，确认不来则状态机卡死，表现为只发一帧。排障从驱动完成中断往上层逐级查。
+
+</details>
+
+**Q4：CanIf 和 LinIf 的同与不同？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+同：收发确认三段式、PDU 级抽象、经 PduR 对接上层；不同：LinIf 在主机侧还要执行调度表（逐槽发帧头、管理从机应答），CanIf 则面对多控制器/收发器绑定与硬件滤波路由。
+
+</details>
 
 ## 延伸
 

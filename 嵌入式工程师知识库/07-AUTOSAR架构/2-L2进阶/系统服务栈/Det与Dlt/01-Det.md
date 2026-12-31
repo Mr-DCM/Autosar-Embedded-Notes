@@ -31,6 +31,9 @@ Std_ReturnType Det_ReportError(uint16 ModuleId, uint8 InstanceId,
 
 一句直觉：**Det 抓"代码写错了"，Dem 记"车坏了"**。
 
+> [!TIP]
+> **AUTOSAR R4.3+ 三类错误细分（面试加分项）**：Det 不止 `Det_ReportError`（开发错误，量产通过 `<Module>DevErrorDetect = STD_OFF` 编掉）；R4.3+ 还新增了 **`Det_ReportRuntimeError`**（运行期偶发异常，如队列满/Rx 溢出，量产常保留计数或轻量回调）和 **`Det_ReportTransientFault`**（瞬态硬件干扰，如 Flash/通信校验瞬时故障），三者共用 `ModuleId/InstanceId/ApiId/ErrorId` 四元组签名但量产裁剪策略不同。
+
 ## 详解
 
 ### 开发期：两种抓现行的方法
@@ -73,11 +76,14 @@ Std_ReturnType Det_ErrorHook(uint16 mid, uint8 iid, uint8 api, uint8 err)
 
 ### 量产裁剪：零开销
 
-- **编译期裁**：DetEnable=FALSE（或预处理开关）时，`Det_ReportError` 宏/函数体为空——调用点还在但**零运行开销**，代码体积也缩；
-- **运行期关**：DetEnable 运行时开关，便于同一版本在台架开、路试关；
-- **折中留计数**：量产保留计数器实现（每 ModuleId×ApiId 一个计数字），售后分析"历史上有没有报过错"，开销极小。
+- **模块级预处理裁（真正零开销的关键）**：将各 BSW 模块的 `<Module>DevErrorDetect` 配为 `STD_OFF` 后，调用方内部的 `if (Ptr == NULL_PTR) { Det_ReportError(...); }` 判断分支会在预处理阶段被整段剔除——既省下 Flash 体积，也消除了每次 API 入口的指针/状态检查开销；
+- **Det 侧接收开关**：若仅关闭 Det 模块自身开关（厂商开关如 `DetEnableDet = FALSE`）却忘了关各模块的 `DevErrorDetect`，调用方仍会白跑参数检查再跳进一个空壳 `Det_ReportError`，无法实现真正的零开销；
+- **运行期留计数折中**：量产版通常保留全局错误计数器或环形缓冲区（仅记录 `Det_ReportRuntimeError` 或关键错误计数），用于售后或路试复盘“历史上是否命中过某异常”，CPU 开销极低。
 
-典型配置梯度：Debug 版（全开+打印）→ 台架版（开+计数）→ 量产版（裁或仅计数）。
+> [!CAUTION]
+> **严禁在 `Det_ErrorHook` 中执行阻塞或重负载操作**：不要在 Hook 里直接刷阻塞串口 `printf`、写 Flash/NvM 或加长锁——这会彻底扭曲调用出错时的现场时序，导致“一开 Det 时序类 Bug 反而消失或加重”；规范做法是仅置位原子标志、写入无锁环形缓冲或触发调试器断点。
+
+典型配置梯度：Debug 版（全模块 `DevErrorDetect` 开 + Hook 打印/Dlt 转发）→ 台架版（关键模块开 + 计数）→ 量产版（`DevErrorDetect` 全关，仅留 `RuntimeError` 计数）。
 
 ## 配置层
 
@@ -101,14 +107,41 @@ Std_ReturnType Det_ErrorHook(uint16 mid, uint8 iid, uint8 api, uint8 err)
 
 ## 面试高频题
 
-- **Q：Det 和 Dem 的区别？**
-  A：Det 抓开发期错误（BSW API 参数/状态检查失败，给开发者，可裁剪）；Dem 管运行期故障（产品级 DTC 存储、UDS 读取、快照老化，量产保留）；一个抓"代码写错"，一个记"车坏了"。
-- **Q：Det_ReportError 的四个参数是什么？**
-  A：ModuleId（哪个模块）、InstanceId（哪个实例）、ApiId（哪个 API）、ErrorId（什么错误）；错误码语义查各模块 SWS 错误表。
-- **Q：量产版 Det 怎么处理才是"零开销"？**
-  A：编译期裁剪（DetEnable=FALSE，宏展开为空）；若需售后观测可留计数器实现，开销为每 API 一次数组自增。
-- **Q：开发期怎么高效利用 Det？**
-  A：在集成 Hook 上下断点抓调用栈；或接串口/Dlt 打印带时间戳，联调时序类问题（"某 API 在错误状态被调用"）一抓一个准。
+**Q1：Det 和 Dem 的区别？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+Det 抓开发期错误（BSW API 参数/状态检查失败，面向开发者，量产通常编译裁剪）；Dem 管运行期故障（产品级 DTC 存储、UDS `0x19` 读取、快照与老化计数，量产必须保留）。一句话总结：Det 抓“代码写错了”，Dem 记“车坏了”。
+
+</details>
+
+**Q2：`Det_ReportError` 的四个参数分别是什么？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+依次为 `ModuleId`（哪个模块）、`InstanceId`（哪个硬件/逻辑实例）、`ApiId`（哪个 API 服务）、`ErrorId`（什么具体错误）；错误码的具体语义按 `ModuleId` 查阅对应模块 AUTOSAR SWS 文档中的 Development Errors 表即可精确定位。
+
+</details>
+
+**Q3：量产版 Det 怎么配置才能达到真正的“零开销”？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+核心是关闭**各 BSW 模块**的 `<Module>DevErrorDetect`（设为 `STD_OFF`），而不仅是把 `Det_ReportError` 改成空函数——只有模块侧开关关闭，API 入口的 `if` 合法性判断分支才会连同上报调用一起被预处理器剥离，实现 Flash 与 CPU 零开销。若需保留售后观测，可仅对 `Det_ReportRuntimeError` 保留轻量计数器。
+
+</details>
+
+**Q4：开发期怎么高效利用 Det 定位时序或集成类 Bug？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+两种标准姿势：① 在 `Det_ErrorHook` 下调试器断点，一旦命中直接查看 Call Stack，一秒还原“谁在错误状态调了该 API”；② 无调试器路试场景下将 `Det_ErrorHook` 接入无锁环形缓冲或 `Dlt_DetForwardErrorTrace`，配合时间戳在上位机日志时间线上串联上下文时序。
+
+</details>
 
 ## 延伸
 

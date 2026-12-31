@@ -15,9 +15,18 @@ ASCLIN = **ASC/LIN/SPI 三合一串行接口**。英飞凌把三种串行协议�
 - **英飞凌 TC3xx MCAL `Spi` 驱动运行在专用 QSPI 之上**，而非 ASCLIN；标准 AUTOSAR 工程中的 SPI 外设（SBC、EEPROM、外部 ADC、高边驱动等）首选 QSPI + MCAL `Spi`；
 - **ASCLIN 的 SPI 模式仅作轻量补充**：① **仅支持 Master 模式，不支持 Slave 模式**（需要 SPI Slave 时必须使用 QSPI）；② 通常通过 iLLD（`IfxAsclin_Spi`）或 CDD 驱动使用，用于 QSPI 资源已占满时的低中速主站扩展。
 
+> [!IMPORTANT]
+> **TC377 SPI 外设选型铁律：`QSPI0～4` 是主力，`ASCLIN-SPI` 只是 Master 补充**
+> 凡是标准 AUTOSAR MCAL `Spi` 驱动、高速器件或 **SPI Slave** 需求，硬件上**必须规划到专用 `QSPI0～4`**；`ASCLIN` 仅在 QSPI 通道紧张且只需低中速 **SPI Master** 时，以 iLLD/CDD 形式补位。
+
 ### 输入源选择（Input Multiplexing）
 
 TC377 上**"引脚复用"和"输入信号选择"是两件事**：Port 模块把某引脚设为 ASCLIN 功能，只是把输出路径接上；输入方向还要在 ASCLIN 的输入控制寄存器（`IOCR.ALTI`）里声明"本模块的 RX/MISO 从几号脚进来"——同一个 ASCLIN 的输入可以来自多组可选引脚（板级布线自由），但配错就是"发得出收不到"。
+
+> [!CAUTION]
+> **跨平台移植最易踩的两颗雷：`IOCR.ALTI` 漏配 & `ASCLIN` 实例撞车**
+> 1. S32K 上引脚复用通常同时接通输入，而 TC377 必须在 `ASCLIN.IOCR.ALTI`（或 `QSPI.PISEL`）里显式指定 RX/MISO 输入源，否则示波器看 MOSI/SCLK 正常、MISO 却永远读回全 `0`/`0xFF`；
+> 2. 同一个 `ASCLINx` 模块不能同时跑 UART、LIN 与 SPI，严禁让 MCAL `Lin` 与自研 `ASCLIN-SPI` CDD 指向同一个硬件实例。
 
 ### TX/RX FIFO 与波特率/帧时序
 
@@ -85,16 +94,46 @@ Std_ReturnType Spi_ReadFlashId(void)
 5. **Mcu 降频忘了联动 SPI 时钟**：改低 PLL 或 `fASCLIN`/`fQSPI` 分频后波特率与时序整体偏慢甚至超时；对策：波特率与 Mcu 时钟树联动评审。
 6. **在 ASCLIN-SPI 中遗漏片选建立/保持延迟**：从机首字节丢失或末字节粘连；对策：按从机手册核对 `FRAMECON.LEAD`/`STOP`/`IDLE` 与 CPOL/CPHA 配置。
 
+> [!TIP]
+> **`Spi_SetAsyncMode` 的真实边界**：按 AUTOSAR SWS，`Spi_SetAsyncMode()` 仅在 `SPI_LEVEL_DELIVERED == 2` 时可用，合法参数仅有 `SPI_POLLING_MODE`（配合 `Spi_MainFunction_Handling`）与 `SPI_INTERRUPT_MODE`，它只控制异步传输 `Spi_AsyncTransmit` 的推进方式，且必须在无异步 Sequence 运行时才能切换。
+
 ## 面试高频题
 
-- **Q：TC377 上 QSPI 和 ASCLIN-SPI 怎么选？**
-  A：TC377 内置 5 个专用 QSPI（QSPI0～4），支持高速 Master/Slave 且是英飞凌 TC3xx MCAL `Spi` 的标准硬件底座，常规量产和所有 Slave 场景都用 QSPI；ASCLIN-SPI 仅支持 Master，只适合在 QSPI 通道紧张时通过 iLLD/CDD 充当低中速主站补充。
-- **Q：输入源选择（`IOCR.ALTI`）和 Port 引脚复用有什么区别？**
-  A：Port 复用管"输出路由与引脚功能归属"，输入源选择管"芯片内部把哪根脚的信号接进外设 RX/MISO 输入端"——两步都配对数据通路才通；S32K1 上输入通常随引脚复用固定映射，所以跨平台移植到 TC377 时最容易漏配输入源选择。
-- **Q：ASCLIN 三合一的好处与代价？**
-  A：好处是外设资源复用、引脚灵活（空闲单元可按板级需求充当 UART/LIN/SPI Master）；代价是三协议互斥、SPI 仅支持 Master，配置不当易与 MCAL Lin/Uart 发生实例抢占。
-- **Q：`Spi_SetAsyncMode` 的两个合法参数是什么？什么时候生效？**
-  A：依据 AUTOSAR SWS，参数类型为 `Spi_AsyncModeType`，仅有 `SPI_POLLING_MODE`（轮询模式，靠 `Spi_MainFunction_Handling` 推进）与 `SPI_INTERRUPT_MODE`（中断模式）；它只影响异步传输 API `Spi_AsyncTransmit`，且仅在配置为 Level 2（同时支持同步与异步）且当前无异步序列在跑时允许切换。
+1. **TC377 上 QSPI 和 ASCLIN-SPI 怎么选？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+TC377 内置 5 个专用 `QSPI`（`QSPI0～4`），支持高速 Master/Slave 且是英飞凌 TC3xx MCAL `Spi` 的标准硬件底座，常规量产和所有 Slave 场景都用 QSPI；`ASCLIN-SPI` 仅支持 Master，只适合在 QSPI 通道紧张时通过 iLLD/CDD 充当低中速主站补充。
+
+</details>
+
+2. **输入源选择（`IOCR.ALTI`）和 Port 引脚复用有什么区别？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+Port 复用管"引脚电气属性与输出路由归属"，输入源选择（ASCLIN 为 `IOCR.ALTI`，QSPI 为 `PISEL`）管"芯片内部把哪根脚的信号接进外设 RX/MISO 输入端"——两步都配对数据通路才通；S32K 上输入通常随引脚复用固定映射，因此从 S32K 移植到 TC377 时最容易漏配输入源选择。
+
+</details>
+
+3. **ASCLIN 三合一的好处与代价？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+好处是外设资源复用、引脚灵活（空闲单元可按板级需求充当 UART/LIN/SPI Master）；代价是三协议互斥、SPI 仅支持 Master，配置不当极易与 MCAL `Lin`/串口发生实例抢占。
+
+</details>
+
+4. **`Spi_SetAsyncMode` 的两个合法参数是什么？什么时候生效？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+依据 `AUTOSAR_SWS_SPIHandlerDriver`，参数类型为 `Spi_AsyncModeType`，仅有 `SPI_POLLING_MODE`（轮询模式，靠 `Spi_MainFunction_Handling` 推进）与 `SPI_INTERRUPT_MODE`（中断模式）；它只影响异步传输 `Spi_AsyncTransmit`，且仅在配置为 Level 2（同时支持同步与异步）且当前无异步序列在跑时允许切换。
+
+</details>
 
 ## 延伸
 

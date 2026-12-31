@@ -56,6 +56,9 @@ MemManage/BusFault/UsageFault 若**未使能**（`SHCSR` 相应 ENABLE 位为 0�
 
 ![HardFault 定位决策](../../_assets/svg/异常与Trap-03-HardFault定位-01.svg)
 
+> [!TIP]
+> **排障必知硬件事实**：即使量产/开发工程未使能 `SHCSR` 里的分错误开关导致异常升级到 HardFault（`HFSR.FORCED=1`），**硬件仍会忠实置位 `CFSR`（`MMFSR`/`BFSR`/`UFSR`）并在 VALID 有效时锁存 `MMFAR`/`BFAR`**——无需重编固件就能直接查清精确错误子类型！
+
 ### 三个典型触发
 
 - **除零**：UDIV/SDIV 除数为 0，DIV_0_TRP 使能时 UsageFault，否则结果填 0（静默）；
@@ -118,6 +121,13 @@ void HardFault_Handler_C(Frame_T *f)
 4. `per.dump SCB` 或直接读 CFSR/BFAR 地址，对位域表归因；
 5. 源码级：把 PC 抄回 ELF，用 addr2line（`arm-none-eabi-addr2line -e app.elf <pc>`）得到文件行号。
 
+> [!CAUTION]
+> **HardFault 取证四条现场红线**：
+> 1. **Handler 禁跑复杂 C 逻辑**：异常里再触发异常会直接进 **LOCKUP**，彻底失去取证窗口；
+> 2. **读 `BFAR`/`MMFAR` 前先查 `BFARVALID`/`MMARVALID`**：VALID 位为 0 时里面全是陈旧垃圾值；
+> 3. **`CFSR` 属于写 1 清零（W1C）**：若未及时清除，下次排障会读到上次残留的混合状态位；
+> 4. **连同 `xPSR` 一并留存**：函数指针跳转漏置最低位会导致 **`EPSR.T == 0`**（Thumb 状态丢失），单看 `PC` 极难发现！
+
 ## 易错点与陷阱
 
 - **在 handler 里跑复杂 C 逻辑**：二次异常直接 LOCKUP，取证窗口消失——handler 只做"存五元组 + 停机等复位"。
@@ -129,18 +139,59 @@ void HardFault_Handler_C(Frame_T *f)
 
 ## 面试高频题
 
-1. **HardFault 入栈帧有哪些内容？PC 在哪？**
-   答：R0-R3、R12、LR、PC、xPSR 共 8 字；PC 在 SP+0x18——直接反查出错指令。
-2. **CFSR 的三段分别是什么？**
-   答：低 8 位 MMFSR（MemManage）、中 8 位 BFSR（BusFault）、高 16 位 UFSR（UsageFault），按位置对号入座。
-3. **为什么很多 BusFault 最后显示成 HardFault？**
-   答：分错误未使能时硬件自动升级到 HardFault（HFSR.FORCED=1）；开发期应使能分错误获得细粒度。
-4. **BFAR 和 MMFAR 什么时候可信？**
-   答：对应状态位域的 VALID 位为 1 时才可信，读后按规范写 1 清除。
-5. **除零一定触发异常吗？**
-   答：不一定：默认结果为 0 且不异常，只有使能 DIV_0_TRP 才报 UsageFault——"静默错误"更危险，建议打开。
-6. **Cortex-M 与 TriCore 排查异常的最大差异？**
-   答：Cortex-M 靠压栈帧+CFSR 位域取证；TriCore 靠 CSA 链+Class/TIN 取证；错误地址前者有专用寄存器，后者依类型从现场推断。
+**Q1：HardFault 入栈帧有哪些内容？PC 在哪？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+标准硬件自动压栈 8 个字：`R0`、`R1`、`R2`、`R3`、`R12`、`LR`、`PC`、`xPSR`；出错 **`PC` 位于 `SP + 0x18`**（具体用 `MSP` 还是 `PSP` 需先用 `TST LR, #4` 检查 `EXC_RETURN[2]`），拿到后即可直接反查出错指令。
+
+</details>
+
+**Q2：CFSR 的三段分别是什么？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+低 8 位为 **`MMFSR`**（MemManage 错误），中 8 位为 **`BFSR`**（BusFault 错误），高 16 位为 **`UFSR`**（UsageFault 错误），根据置位的 bit 即可对号入座判断具体故障类型。
+
+</details>
+
+**Q3：为什么很多 BusFault 最后显示成 HardFault？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+分错误（MemManage/BusFault/UsageFault）在 `SHCSR` 中默认未使能时，硬件自动将异常**升级（escalate）**到 HardFault 并置位 `HFSR.FORCED = 1`；不过硬件仍会如实记录 `CFSR` 位域。开发期使能 `SHCSR` 对应位的作用是让它们进入各自独立 Handler，便于分层拦截处置。
+
+</details>
+
+**Q4：BFAR 和 MMFAR 什么时候可信？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+只有当 `CFSR` 中对应的 `BFARVALID`（位 15）或 `MMARVALID`（位 7）为 1 时才可信；读完故障信息后按规范对状态寄存器写 1 清除（W1C），以免污染后续诊断。
+
+</details>
+
+**Q5：除零一定触发异常吗？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+不一定：默认情况下 `SCB->CCR.DIV_0_TRP` 为 0，除零后硬件静默返回结果 0 而不报错；只有显式置位 `DIV_0_TRP` 才会触发 `UsageFault`。“静默错误”危害极大，车规工程开发期建议打开 `DIV_0_TRP` 与 `UNALIGN_TRP`。
+
+</details>
+
+**Q6：Cortex-M 与 TriCore 排查异常的最大差异是什么？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+Cortex-M 依赖**硬件压栈帧（`SP+0x18`）+ `CFSR` 位域 + 专用 `MMFAR`/`BFAR` 地址寄存器**取证；TriCore 依赖 **硬件 CSA 链表（`PCXI`）+ Class（0～7）+ `D15`（TIN）+ `A11` 故障 PC** 取证，错误地址需依故障类别从对应现场寄存器推断。
+
+</details>
 
 ## 延伸
 

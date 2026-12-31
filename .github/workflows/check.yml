@@ -18,3 +18,5 @@ jobs:
         run: ./tools/check.ps1 -SkipLocalHtml
       - name: Run SVG quality & orphan gate
         run: python3 tools/verify_svg.py --quiet --check-orphans "嵌入式工程师知识库"
+      - name: Build & test foc_ref_c11 (C11 simulation)
+        run: make -C "嵌入式工程师知识库/16-电机控制与电驱/examples/foc_ref_c11" test

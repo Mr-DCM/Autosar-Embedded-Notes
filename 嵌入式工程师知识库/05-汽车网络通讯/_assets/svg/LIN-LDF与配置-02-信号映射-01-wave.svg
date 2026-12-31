@@ -16,8 +16,7 @@
   <rect x="520.0" y="68.0" width="52.0" height="84.0" rx="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
   <text x="546.0" y="104.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#B3541E">Err</text>
   <text x="546.0" y="130.0" text-anchor="middle" font-size="12" fill="#4A5A72">off=16</text>
-  <text x="582.0" y="60.0" font-size="12" fill="#64748B">bit 17</text>
-  <text x="660.0" y="60.0" text-anchor="end" font-size="12" fill="#64748B">bit 19</text>
+  <text x="619.0" y="60.0" text-anchor="middle" font-size="12" fill="#64748B">bit 17～19</text>
   <rect x="576.0" y="68.0" width="86.0" height="84.0" rx="8" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
   <text x="619.0" y="104.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#5B3E96">状态</text>
   <text x="619.0" y="130.0" text-anchor="middle" font-size="12" fill="#4A5A72">offset=17</text>

@@ -8,6 +8,9 @@
 - 本表基于 TC3xx 系 iLLD（随 AURIX Development Studio 交付）；不同版本接口有出入，**动手前打开对应头文件确认签名**；
 - 统一用法套路：`IfxXxx_Config` + `IfxXxx_initConfig()` 填默认 → 改成员 → `IfxXxx_init()` 出句柄 → 句柄调操作（见 [01-iLLD分层设计](01-iLLD分层设计.md)）。
 
+> [!TIP]
+> **现场使用铁律**：① **绝不跳过 `initConfig()` 直接手填栈上结构体**（未初始化的时钟/超时/优先级成员会带进随机垃圾值）；② **绝不跨 ADS/iLLD 版本背函数签名**，直接打开当前工程 `Libraries/iLLD/.../Ifx*.h` 核对参数与枚举定义！
+
 ## 主速查表
 
 ### Port（引脚）
@@ -105,6 +108,12 @@
 - [ ] 保留"回退开关"：CDD 对外接口窄、内部实现可整体替换成 MCAL 方案；
 - [ ] 版本受控：iLLD 与 ADS 版本、芯片型号匹配，不手改库源文件。
 
+> [!CAUTION]
+> **MCAL + CDD(iLLD) 共存三大红线**：
+> 1. **严禁重复调用模块级全局初始化**：MCAL 已接管全局时钟/模块时，CDD 调 `IfxGtm_enable` 或 `IfxEvadc_Adc_initModule` 会直接冲掉 MCAL 配置——CDD 只准做私有通道的 `initChannel` 且排在 MCAL 初始化之后；
+> 2. **严禁裸拷 ADS 例程的 `IFX_INTERRUPT` 宏**：AUTOSAR OS 工程中所有中断必须走 OS Cat1/Cat2 登记并核对 SRC 优先级，裸宏会绕过 OS 调度与内存保护；
+> 3. **严禁解锁 `ENDINIT` 后漏写回锁**：`IfxScuWdt_clearCpuEndinit(password)` / `clearSafetyEndinit(password)` 解锁后，必须成对调用 `setCpuEndinit(password)` / `setSafetyEndinit(password)`（硬件不会自动复锁）！
+
 ## 易错点与陷阱
 
 1. **跳过 `initConfig` 直接上 `init`**：Config 结构体栈上成员是随机垃圾值，漏配时钟、超时或中断优先级会导致外设行为完全不可控。
@@ -116,16 +125,40 @@
 ## 面试高频题
 
 **Q1：iLLD 接口的统一使用套路是什么？**
-答：四步套路：定义 `IfxXxx_Config` 结构 → 调 `IfxXxx_initConfig()` 填默认值 → 按需修改成员（引脚/波特率/中断优先级等）→ 调 `IfxXxx_init()` 初始化并拿到句柄，之后用句柄调运行期操作接口。切忌不跑 initConfig 直接手填 Config——漏填成员带未定义值上产线。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+四步套路：定义 `IfxXxx_Config` 结构 → 调 `IfxXxx_initConfig()` 填默认值 → 按需修改成员（引脚/波特率/中断优先级等）→ 调 `IfxXxx_init()` 初始化并拿到句柄，之后用句柄调运行期操作接口。切忌不跑 `initConfig` 直接手填 Config——漏填成员带未定义值上产线。
+
+</details>
 
 **Q2：在 CDD 里用 iLLD 与用 MCAL，怎么选、怎么共存？**
-答：AUTOSAR 标准分层覆盖的外设走 MCAL（可移植、配置受控）；MCAL 覆盖不了或需要深度定制的外设（如特驱动芯片协议）才用 iLLD 进 CDD。共存纪律：资源 owner 先确认不与 MCAL 冲突（查 tresos 配置）；CDD 的 iLLD init 排在 MCAL 之后且不做全局复位/时钟重配；中断按 OS 体系登记；保留"整体替换回 MCAL"的退路（CDD 对外接口要窄）。
 
-**Q3：TC377 喂狗与改配置为什么先要"取密码"？**
-答：AURIX 的看门狗经 SCU 管理（`SCU_WDTCPUxCON0/1` 与 `SCU_WDTSCON0/1`），采用两步密码访问与 ENDINIT 保护——调用 `IfxScuWdt_serviceCpuWatchdog(password)` 或 `changeCpuWatchdogConfig` 时内部按密码序列完成操作并重新加锁；若手动调 `IfxScuWdt_clearCpuEndinit(password)` 解锁受保护寄存器，修改完**必须显式调用 `setCpuEndinit(password)` 恢复上锁**，防止程序跑飞误改关键安全配置。
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+AUTOSAR 标准分层覆盖的外设走 MCAL（可移植、配置受控）；MCAL 覆盖不了或需要深度定制的外设（如特驱动芯片协议）才用 iLLD 进 CDD。共存纪律：资源 owner 先确认不与 MCAL 冲突（查 tresos 配置）；CDD 的 iLLD init 排在 MCAL 之后且不做全局复位/时钟重配；中断按 OS 体系登记；保留“整体替换回 MCAL”的退路（CDD 对外接口要窄）。
+
+</details>
+
+**Q3：TC377 喂狗与改配置为什么先要“取密码”？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+AURIX 的看门狗经 SCU 管理（`SCU_WDTCPUxCON0/1` 与 `SCU_WDTSCON0/1`），采用两步密码访问与 ENDINIT 保护——调用 `IfxScuWdt_serviceCpuWatchdog(password)` 或 `changeCpuWatchdogConfig` 时内部按密码序列完成操作并重新加锁；若手动调 `IfxScuWdt_clearCpuEndinit(password)` 解锁受保护寄存器，修改完**必须显式调用 `setCpuEndinit(password)` 恢复上锁**，防止程序跑飞误改关键安全配置。
+
+</details>
 
 **Q4：iLLD 接口签名记不准怎么办？工程上的正确做法？**
-答：以随芯片包交付的 `Ifx*.h` 头文件为准——不同 iLLD/ADS 版本接口有出入，网上旧例程常对不上。做法：头文件驱动法（接口注释里有用法与参数说明）+ ADS 官方例程当"官方范文"先跑通再搬；版本受控（iLLD 与 ADS、芯片型号匹配），不手改库源文件。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+以随芯片包交付的 `Ifx*.h` 头文件为准——不同 iLLD/ADS 版本接口有出入，网上旧例程常对不上。做法：头文件驱动法（接口注释里有用法与参数说明）+ ADS 官方例程当“官方范文”先跑通再搬；版本受控（iLLD 与 ADS、芯片型号匹配），不手改库源文件。
+
+</details>
 
 ## 延伸
 

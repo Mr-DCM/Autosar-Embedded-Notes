@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="560" viewBox="0 0 1100 560">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 10.5px; font-weight: 700; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-5%" y="-8%" width="112%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#1F3A5F" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7A96BC"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1100" height="560" fill="#FFFFFF"/>
+  <text x="550" y="32" text-anchor="middle" class="title">车规无感 FOC 控制器双时间片全景架构与硬件即时保护</text>
+  <text x="550" y="52" text-anchor="middle" class="subtitle">三条独立时间轨协同：µs 级硬故障瞬时封波红线 + 100 µs 电流内环中断 + 1 ms 外环决策与 BSW/CDD 边界</text>
+
+  <!-- ==================== LANE 1: 硬故障与硬件同步轨 (y=68~156) ==================== -->
+  <rect x="24" y="68" width="1052" height="88" rx="12" fill="#FFF9F9" stroke="#E29A97" stroke-width="1.3"/>
+  <rect x="36" y="80" width="128" height="64" rx="8" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.2"/>
+  <text x="100" y="106" text-anchor="middle" class="label-red">硬件即时保护</text>
+  <text x="100" y="126" text-anchor="middle" class="muted">µs 级中断优先级 0</text>
+
+  <g filter="url(#card-shadow)">
+    <rect x="190" y="80" width="230" height="64" rx="8" fill="#FFFFFF" stroke="#D9534F" stroke-width="1.3"/>
+    <text x="305" y="104" text-anchor="middle" class="label-red">V<tspan baseline-shift="sub" font-size="8.5">ds</tspan>/V<tspan baseline-shift="sub" font-size="8.5">gs</tspan> 短路 · 比较器过流 · 欠压</text>
+    <text x="305" y="126" text-anchor="middle" class="body">预驱故障 / 过流中断立即拉低触发源</text>
+  </g>
+  <path d="M 420 112 L 472 112" fill="none" stroke="#D9534F" stroke-width="1.8" marker-end="url(#arr-red)"/>
+
+  <g filter="url(#card-shadow)">
+    <rect x="474" y="80" width="260" height="64" rx="8" fill="#FFFFFF" stroke="#D9534F" stroke-width="1.3"/>
+    <text x="604" y="104" text-anchor="middle" class="label-red">硬件直接封锁三相 PWM 输出</text>
+    <text x="604" y="126" text-anchor="middle" class="body">绕过状态机零延迟关管 + 抓拍异常时刻 ADC</text>
+  </g>
+  <path d="M 734 112 L 786 112" fill="none" stroke="#7B5FB5" stroke-width="1.6" marker-end="url(#arr-purple)"/>
+
+  <g filter="url(#card-shadow)">
+    <rect x="788" y="80" width="272" height="64" rx="8" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.3"/>
+    <text x="924" y="104" text-anchor="middle" class="label-purple">ADC 链表完成中断（每 100 µs）</text>
+    <text x="924" y="126" text-anchor="middle" class="body">锁存 I<tspan baseline-shift="sub" font-size="8.5">0</tspan>/I<tspan baseline-shift="sub" font-size="8.5">1</tspan> 并重载下一周期双采样时刻</text>
+  </g>
+
+  <!-- 同步箭头向下喂给 HF 环 -->
+  <path d="M 924 144 L 924 168 L 285 168 L 285 190" fill="none" stroke="#7B5FB5" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-purple)"/>
+
+  <!-- ==================== LANE 2: 10 kHz 高频闭环轨 (y=176~328) ==================== -->
+  <rect x="24" y="176" width="1052" height="152" rx="12" fill="#F7F9FC" stroke="#9DB4D1" stroke-width="1.3"/>
+  <rect x="36" y="192" width="128" height="120" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="100" y="236" text-anchor="middle" class="label-blue">10 kHz 内环</text>
+  <text x="100" y="256" text-anchor="middle" class="mono">Ts = 100 µs</text>
+  <text x="100" y="276" text-anchor="middle" class="muted">PWM 周期溢出触发</text>
+
+  <!-- HF 节点 1 -->
+  <g filter="url(#card-shadow)">
+    <rect x="184" y="192" width="196" height="120" rx="10" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.4"/>
+    <rect x="185" y="193" width="194" height="26" rx="9" fill="#EDF3FA"/>
+    <text x="282" y="211" text-anchor="middle" class="label-blue">1. 单电阻重构与变换</text>
+    <text x="282" y="242" text-anchor="middle" class="body">I<tspan baseline-shift="sub" font-size="8.5">0</tspan>/I<tspan baseline-shift="sub" font-size="8.5">1</tspan> − 零偏校准 → I<tspan baseline-shift="sub" font-size="8.5">a</tspan>, I<tspan baseline-shift="sub" font-size="8.5">b</tspan>, I<tspan baseline-shift="sub" font-size="8.5">c</tspan></text>
+    <text x="282" y="266" text-anchor="middle" class="body">窄窗安全回退历史电流</text>
+    <text x="282" y="290" text-anchor="middle" class="muted">Clarke → i<tspan baseline-shift="sub" font-size="8.5">αβ</tspan> · Park → i<tspan baseline-shift="sub" font-size="8.5">dq</tspan></text>
+  </g>
+  <path d="M 380 252 L 408 252" fill="none" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+
+  <!-- HF 节点 2 -->
+  <g filter="url(#card-shadow)">
+    <rect x="410" y="192" width="196" height="120" rx="10" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.4"/>
+    <rect x="411" y="193" width="194" height="26" rx="9" fill="#F0EBFA"/>
+    <text x="508" y="211" text-anchor="middle" class="label-purple">2. 观测器与状态机</text>
+    <text x="508" y="242" text-anchor="middle" class="body">自适应 LPF 磁链观测器</text>
+    <text x="508" y="266" text-anchor="middle" class="body">环形缓冲测速 + 前馈 PLL</text>
+    <text x="508" y="290" text-anchor="middle" class="muted">I/F 强拖 → Otc 融切 → FOC</text>
+  </g>
+  <path d="M 606 252 L 634 252" fill="none" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+
+  <!-- HF 节点 3 -->
+  <g filter="url(#card-shadow)">
+    <rect x="636" y="192" width="198" height="120" rx="10" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.4"/>
+    <rect x="637" y="193" width="196" height="26" rx="9" fill="#EDF3FA"/>
+    <text x="735" y="211" text-anchor="middle" class="label-blue">3. 电流环与电压限制</text>
+    <text x="735" y="242" text-anchor="middle" class="body">MTPA + 电压裕度弱磁角</text>
+    <text x="735" y="266" text-anchor="middle" class="body">I<tspan baseline-shift="sub" font-size="8.5">d</tspan>/I<tspan baseline-shift="sub" font-size="8.5">q</tspan> 定点 PI + V<tspan baseline-shift="sub" font-size="8.5">bus</tspan> 突变衰减</text>
+    <text x="735" y="290" text-anchor="middle" class="muted">圆限幅 → InvPark → u<tspan baseline-shift="sub" font-size="8.5">αβ</tspan></text>
+  </g>
+  <path d="M 834 252 L 862 252" fill="none" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+
+  <!-- HF 节点 4 -->
+  <g filter="url(#card-shadow)">
+    <rect x="864" y="192" width="196" height="120" rx="10" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.4"/>
+    <rect x="865" y="193" width="194" height="26" rx="9" fill="#FDF0E3"/>
+    <text x="962" y="211" text-anchor="middle" class="label-orange">4. 单电阻移相输出</text>
+    <text x="962" y="242" text-anchor="middle" class="body">双边非对称移相扩窗</text>
+    <text x="962" y="266" text-anchor="middle" class="body">装载 PWM 占空比与偏移</text>
+    <text x="962" y="290" text-anchor="middle" class="muted">在线缺相诊断 + DMA 波形</text>
+  </g>
+
+  <!-- 高频到低频 & 低频到高频的垂直交换通道 -->
+  <path d="M 508 312 L 508 360" fill="none" stroke="#5B9A4D" stroke-width="1.6" marker-end="url(#arr-green)"/>
+  <text x="498" y="344" text-anchor="end" class="muted">i<tspan baseline-shift="sub" font-size="8.5">dq</tspan>, ω<tspan baseline-shift="sub" font-size="8.5">e</tspan>, V<tspan baseline-shift="sub" font-size="8.5">bus</tspan>, 故障字</text>
+  <path d="M 735 362 L 735 314" fill="none" stroke="#7A96BC" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <text x="745" y="344" text-anchor="start" class="muted">使能 En、限幅后 I<tspan baseline-shift="sub" font-size="8.5">q,ref</tspan></text>
+
+  <!-- ==================== LANE 3: 1 kHz 低频外环与 BSW/CDD 边界 (y=362~492) ==================== -->
+  <rect x="24" y="362" width="1052" height="130" rx="12" fill="#F6FBF4" stroke="#8EBE82" stroke-width="1.3"/>
+  <rect x="36" y="376" width="128" height="102" rx="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.2"/>
+  <text x="100" y="410" text-anchor="middle" class="label-green">1 kHz 外环</text>
+  <text x="100" y="430" text-anchor="middle" class="mono">Ts = 1 ms</text>
+  <text x="100" y="450" text-anchor="middle" class="muted">主循环 / BSW 周期</text>
+
+  <!-- LF 节点 1 -->
+  <g filter="url(#card-shadow)">
+    <rect x="184" y="376" width="196" height="102" rx="10" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.4"/>
+    <text x="282" y="400" text-anchor="middle" class="label-green">BSW / RTE 接口层</text>
+    <text x="282" y="424" text-anchor="middle" class="body">LIN / CAN 指令 → 目标转速</text>
+    <text x="282" y="444" text-anchor="middle" class="body">清错信号 / 阀门切换标识</text>
+    <text x="282" y="464" text-anchor="middle" class="muted">反馈转速 · 估算功率 · 故障码</text>
+  </g>
+  <path d="M 380 427 L 408 427" fill="none" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+
+  <!-- LF 节点 2 -->
+  <g filter="url(#card-shadow)">
+    <rect x="410" y="376" width="196" height="102" rx="10" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.4"/>
+    <text x="508" y="400" text-anchor="middle" class="label-green">外设慢循环与消抖</text>
+    <text x="508" y="424" text-anchor="middle" class="body">NTC/MCU 温度 · 电源轨监控</text>
+    <text x="508" y="444" text-anchor="middle" class="body">停机顺逆风转速估算</text>
+    <text x="508" y="464" text-anchor="middle" class="muted">20 ms 对称计数故障消抖</text>
+  </g>
+  <path d="M 606 427 L 634 427" fill="none" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+
+  <!-- LF 节点 3 -->
+  <g filter="url(#card-shadow)">
+    <rect x="636" y="376" width="198" height="102" rx="10" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.4"/>
+    <text x="735" y="400" text-anchor="middle" class="label-green">双层限功与速度环</text>
+    <text x="735" y="424" text-anchor="middle" class="body">I<tspan baseline-shift="sub" font-size="8.5">s</tspan> 过流保护 · 功率/I<tspan baseline-shift="sub" font-size="8.5">bus</tspan> 估算</text>
+    <text x="735" y="444" text-anchor="middle" class="body">限速 PI + V<tspan baseline-shift="sub" font-size="8.5">bus</tspan>/ω 前馈上限</text>
+    <text x="735" y="464" text-anchor="middle" class="muted">速度 PI + 外部反算抗饱和</text>
+  </g>
+  <path d="M 834 427 L 862 427" fill="none" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+
+  <!-- LF 节点 4 -->
+  <g filter="url(#card-shadow)">
+    <rect x="864" y="376" width="196" height="102" rx="10" fill="#FFFFFF" stroke="#D9534F" stroke-width="1.4"/>
+    <text x="962" y="400" text-anchor="middle" class="label-red">堵转保护与黑匣子</text>
+    <text x="962" y="424" text-anchor="middle" class="body">低速大电流堵转判定</text>
+    <text x="962" y="444" text-anchor="middle" class="body">首次故障快照锁存</text>
+    <text x="962" y="464" text-anchor="middle" class="muted">Dem / 诊断冻结帧回调导出</text>
+  </g>
+
+  <!-- 底部工程总结栏 -->
+  <rect x="24" y="502" width="1052" height="44" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="550" y="520" text-anchor="middle" class="label-blue">架构解耦原则：内环专注 100 µs 确定性矢量计算，外环负责 1 ms 策略/限功/保护，硬故障不经过软件调度直接由中断与外设联动封波</text>
+  <text x="550" y="537" text-anchor="middle" class="muted">工程要点：BSW 仅通过精简抽象 API 读写指令与状态，芯片寄存器操作与中断向量全数收口于底层硬件抽象模块</text>
+</svg>

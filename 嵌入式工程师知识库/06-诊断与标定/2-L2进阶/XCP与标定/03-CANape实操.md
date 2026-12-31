@@ -42,6 +42,10 @@ CANape 是 Vector 的测量标定上位机（XCP master）。它的工作模型�
 
 > 图：在 Measurement Configuration 中将变量 `gVariant` 的 `Measurement mode` 绑定至 `XcpEventChannel1ms`（来源：[《AutoSAR CP开发学习资料》第9章](../../../../AutoSAR%20CP开发学习资料_2026_12_04.html#第-9-章-XCP-标定与测量)）
 
+> [!TIP]
+> **台架建工程与 DAQ 分组习惯（防越界、防丢点）**
+> ① **A2L 与 Hex 必须严格成对归档**：每次重编固件后第一时间更新 A2L，否则 `ECU_ADDRESS` 错位轻则读出乱码、重则写坏相邻变量；② **DAQ 按快慢分列表**：快量放 `1 ms`/`10 ms` 列表、慢量放 `100 ms` 列表，避免 ODT 槽溢出或打满总线；③ **Seed & Key DLL 用相对路径随工程分发**，防止换电脑立刻连不上。
+
 ### 3. 标定页切换：RAM page ↔ Flash page
 
 标定量在 ECU 里有两份"页"：**RAM page** 是运行时真正被读的，**Flash page** 是断电不丢的存档。CANape 的 Page Switcher 面板干三件事：
@@ -53,6 +57,10 @@ CANape 是 Vector 的测量标定上位机（XCP master）。它的工作模型�
 | 固化（download to flash） | `COPY_CAL_PAGE` / `SET_REQUEST(STORE_CAL_REQ)` 或 `PROGRAM_*`（编程命令组） | 把 RAM 里验证过的值持久化到 Flash/NVM，重启仍生效（具体命令取决于 ECU 采用页拷贝、NvM 存储还是 XCP PGM 烧录方案） |
 
 日常节奏：**RAM 页改 → 台架验证 → 固化 Flash → 记录变更单**。改完不固化，一断电就回到老值——台架最常见的"昨天的标定怎么丢了"。
+
+> [!CAUTION]
+> **标定固化防丢红线：改完必须切页检查 + 断电重启复测**
+> 在线调参务必确认当前激活的是 **RAM page**（写 Flash page 运行期不生效）；台架验证通过并执行固化后，必须做一次**断电重启再读回**，确认 `Fee`/`NvM` 启动加载链路没有用旧块把新标定覆盖掉。
 
 ### 4. 数据记录与导出
 
@@ -76,6 +84,10 @@ CANape 是 Vector 的测量标定上位机（XCP master）。它的工作模型�
 - 与诊断并存：台架上诊断（CANdela/CANoe.DiVa）与 CANape 可同时挂总线，但**刷写时先停 DAQ**，避免 36 大块传输被 XCP 流量拖超时（CanTp 的 BS/STmin 会放大这个问题，见 [CanTp分段15765-2](../../../05-汽车网络通讯/2-L2进阶/传输层/01-CanTp分段15765-2.md)）；
 - 标定数据治理：变更的参数集要导出（`.par`/`.dcm`/`.vcd`/`.cdfx`）入版本库，与 A2L、hex 三件套一起归档——追溯靠它。
 
+> [!WARNING]
+> **UDS 刷写与多工位并发避坑**
+> ① 执行 `0x34`/`0x36`/`0x37` 诊断刷写前**务必先停止 CANape DAQ 测量**，防止高频 XCP 上传帧把 `CanTp` 大块传输与流控挤超时；② 一颗 ECU 同一时刻只接受一个 XCP master 的 `CONNECT` 会话，多人共用台架必须排班或先断开再连，避免互相顶掉会话。
+
 ## 易错点与陷阱
 
 1. **现象：DAQ 波形周期性"断点"。原因：DAQ 列表超载或事件周期小于 ECU 支持档位，ODT 丢发。对策：分组降频，核对 ECU DAQ 配置的最小周期。**
@@ -88,16 +100,40 @@ CANape 是 Vector 的测量标定上位机（XCP master）。它的工作模型�
 ## 面试高频题
 
 **Q1：CANape 建工程的必要三步？**
-A：导入 A2L 数据库；配置 Transport Layer（通道/波特率/XCP ID）；配置 seed&key DLL。三者分别解决"认识 ECU""找得到 ECU""有权限写"。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+导入 A2L 数据库；配置 Transport Layer（通道/波特率/XCP ID）；配置 seed&key DLL。三者分别解决"认识 ECU""找得到 ECU""有权限写"。
+
+</details>
 
 **Q2：RAM page 和 Flash page 怎么用？**
-A：在线标定在 RAM page 改值即时生效；验证通过后经 Page Switcher 固化到 Flash page，重启不丢。运行时 ECU 读 RAM 页，启动时把 Flash 页初值加载到 RAM 页。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+在线标定在 RAM page 改值即时生效；验证通过后经 Page Switcher 固化到 Flash page，重启不丢。运行时 ECU 读 RAM 页，启动时把 Flash 页初值加载到 RAM 页。
+
+</details>
 
 **Q3：DAQ 列表配置的原则？**
-A：按周期分组——同周期量进同一列表省 ODT 与总线；快慢量分列表；总量受 ECU DAQ 配置限制。宁可多列表低频率，不要单列表高频打满总线。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+按周期分组——同周期量进同一列表省 ODT 与总线；快慢量分列表；总量受 ECU DAQ 配置限制。宁可多列表低频率，不要单列表高频打满总线。
+
+</details>
 
 **Q4：连不上 ECU，你的排查顺序？**
-A：一 ID（抓包看方向）、二波特率、三 ECU 是否使能 XCP、四 A2L 地址版本、五 seed&key 锁定——由链路层往应用层排。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+一 ID（抓包看方向）、二波特率、三 ECU 是否使能 XCP、四 A2L 地址版本、五 seed&key 锁定——由链路层往应用层排。
+
+</details>
 
 ## 延伸
 

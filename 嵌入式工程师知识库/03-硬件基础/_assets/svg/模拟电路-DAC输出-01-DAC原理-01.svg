@@ -24,7 +24,7 @@
 
   <!-- Header -->
   <text x="540" y="34" text-anchor="middle" class="title">4-bit 电压型 R-2R 梯形 DAC 电路原理与戴维南等效输出阻抗</text>
-  <text x="540" y="54" text-anchor="middle" class="subtitle">仅需 R 与 2R 两种阻值（片上工艺易匹配、温漂跟踪一致）· 末端 2R 接地，LSB (b0) 在左 → MSB (b3) 在右接 Vout</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle">仅需 R 与 2R 两种阻值（片上工艺易匹配、温漂跟踪一致）· 末端 2R 接地，LSB (b0) 在左 → MSB (b3) 在右接 V<tspan baseline-shift="sub" font-size="8.5">out</tspan></text>
 
   <!-- Main Panel -->
   <rect x="24" y="72" width="1032" height="314" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
@@ -86,7 +86,7 @@
   <polyline points="894,188 894,228 784,228 784,202 800,202" fill="none" stroke="#5B9A4D" stroke-width="1.8"/>
   <!-- Vout Badge -->
   <rect x="944" y="174" width="76" height="28" rx="8" ry="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
-  <text x="982" y="192" text-anchor="middle" class="label-green">Vout</text>
+  <text x="982" y="192" text-anchor="middle" class="label-green">V<tspan baseline-shift="sub" font-size="8.5">out</tspan></text>
 
   <!-- 4 Ladder Nodes + Weight Badges Above -->
   <!-- Node 0 (b0 LSB) -->
@@ -196,11 +196,11 @@
   <!-- ==================== BOTTOM FORMULA & THEVENIN CARDS ==================== -->
   <rect x="24" y="402" width="504" height="74" rx="12" ry="12" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
   <text x="276" y="426" text-anchor="middle" class="label-blue">4-bit 电压型 R-2R 输出公式（无负载 / 经缓冲）</text>
-  <text x="276" y="447" text-anchor="middle" class="small" style="font-weight:700; font-size:12px;">Vout = Vref × (b3/2 + b2/4 + b1/8 + b0/16) = Vref × Code / 2^N</text>
+  <text x="276" y="447" text-anchor="middle" class="small" style="font-weight:700; font-size:12px;">V<tspan baseline-shift="sub" font-size="8.5">out</tspan> = Vref × (b3/2 + b2/4 + b1/8 + b0/16) = Vref × Code / 2^N</text>
   <text x="276" y="465" text-anchor="middle" class="small-muted">满码 Code = 2^N − 1（12-bit 为 4095），最高输出 Vref × (4095/4096)</text>
 
   <rect x="546" y="402" width="510" height="74" rx="12" ry="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
   <text x="801" y="426" text-anchor="middle" font-size="12" class="label-green">戴维南等效验证（为何必须加电压跟随缓冲）</text>
   <text x="801" y="447" text-anchor="middle" font-size="11" class="small">b0 端：2R∥2R = R → 串 R 得 2R → b1 端 2R∥2R = R → … → 输出 R_out = R</text>
-  <text x="801" y="465" text-anchor="middle" font-size="10.5" class="small-muted">片内 R 常达 10~50 kΩ，不加缓冲直带负载会严重分压：Vout' = Vout·R_L/(R_L+R)</text>
+  <text x="801" y="465" text-anchor="middle" font-size="10.5" class="small-muted">片内 R 常达 10～50 kΩ，不加缓冲直带负载会严重分压：V<tspan baseline-shift="sub" font-size="8.5">out</tspan>' = V<tspan baseline-shift="sub" font-size="8.5">out</tspan>·R_L/(R_L+R)</text>
 </svg>

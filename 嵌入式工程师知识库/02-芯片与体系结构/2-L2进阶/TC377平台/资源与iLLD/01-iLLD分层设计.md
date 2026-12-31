@@ -27,9 +27,15 @@ iLLD 的模块几乎都长一个样，三段式：
 
 句柄里保存了模块/通道/引脚等运行状态，所以同一份驱动代码可以在多个通道实例上复用——这与 MCAL"全局静态配置 + 通道号"的风格是两种流派。
 
+> [!TIP]
+> **`initConfig` 不可跳过**：局部定义 `IfxXxx_Config cfg;` 时栈上是随机垃圾值，`initConfig` 负责把它清零并填入安全的时钟、触发与默认参数；且 `init(&drv, &cfg)` 之后再修改 `cfg` 成员不会生效，运行期改参必须调用对应的 `set*` 接口。
+
 ### 中断怎么挂
 
 外设事件到 CPU 走的是 SRC（Service Request Node，服务请求节点）。iLLD 里通常在 Config 中填服务请求优先级与类型，init 时一并写入 SRC；ISR（中断服务函数）由用户按编译器约定实现并在向量表登记（具体接口以 `IfxSrc.h` 与各驱动头文件为准）。这也是与 AUTOSAR OS 中断体系冲突的高发区，见 [02-iLLD与MCAL的关系](02-iLLD与MCAL的关系.md)。
+
+> [!CAUTION]
+> **配了 `isrPriority` ≠ 中断就能进**：Config 里的优先级只负责把外设侧 `SRC` 节点使能起来；还必须在代码中按编译器宏（如 `IFX_INTERRUPT(isrFn, vectabNum, prio)`）登记向量入口且保证同核 `prio`（`SRPN`）唯一，否则硬件发出请求后无人接住（AUTOSAR 工程须改走 OS Cat1/Cat2 登记）。
 
 ## 寄存器与位表
 
@@ -93,18 +99,55 @@ IfxAsclin_Asc_write(&asc, buf, &len, timeout); /* 阻塞式发送概念 */
 - 一边用 iLLD API、一边手戳同一寄存器：API 句柄里的缓存状态与硬件脱节，行为诡异。
 - 在 AUTOSAR 工程里把 ADS 例程的 `core_main` 初始化原样搬进来：会重复甚至破坏 MCAL 已做的时钟/外设初始化（见下篇）。
 
+> [!WARNING]
+> **切忌句柄 API 与裸写 SFR 混用**：同一个外设通道一旦交由 iLLD 句柄管理，就不要在外部直接手戳 `MODULE_XXX...` 寄存器——驱动句柄内缓存的状态字段会与硬件脱节，造成极难排查的间歇性错乱。
+
 ## 面试高频题
 
 1. **iLLD 分几层？各层职责？**
-   答：寄存器层（SFR 映射+内联访问）、驱动层（每外设的 Config/init/操作模块）、服务层（标准接口、中断挂接、引脚等跨外设服务）。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+寄存器层（SFR 映射+内联访问）、驱动层（每外设的 Config/init/操作模块）、服务层（标准接口、中断挂接、引脚等跨外设服务）。
+
+</details>
+
 2. **描述 iLLD 的句柄式编程模式。**
-   答：`initConfig` 填默认 → 覆盖 Config 成员 → `init` 生成驱动句柄 → 用句柄调操作接口；句柄承载实例状态，可多实例复用。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+`initConfig` 填默认 → 覆盖 Config 成员 → `init` 生成驱动句柄 → 用句柄调操作接口；句柄承载实例状态，可多实例复用。
+
+</details>
+
 3. **iLLD 与 MCAL 的定位差异？**
-   答：iLLD 是厂商私有底层库、面向裸驱/快速原型；MCAL 是 AUTOSAR 标准化抽象、面向可移植的基础软件（详见下篇）。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+iLLD 是厂商私有底层库、面向裸驱/快速原型；MCAL 是 AUTOSAR 标准化抽象、面向可移植的基础软件（详见下篇）。
+
+</details>
+
 4. **iLLD 里外设中断怎么接上 CPU？**
-   答：Config 中填服务请求优先级，init 写入对应 SRC 节点，用户按向量表约定实现 ISR（以 IfxSrc 与驱动头文件为准）。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+Config 中填服务请求优先级，init 写入对应 SRC 节点，用户按向量表约定（`IFX_INTERRUPT` 或 AUTOSAR OS ISR 框架）实现 ISR（以 `IfxSrc` 与驱动头文件为准）。
+
+</details>
+
 5. **为什么 CDD 里常用 iLLD 而不直接写寄存器？**
-   答：iLLD 封装了初始化次序、影子更新、引脚映射等易错细节，又有寄存器层兜底；开发效率与可维护性都高于纯手写。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+iLLD 封装了初始化次序、影子更新、引脚映射等易错细节，又有寄存器层兜底；开发效率与可维护性都高于纯手写。
+
+</details>
 
 ## 延伸
 

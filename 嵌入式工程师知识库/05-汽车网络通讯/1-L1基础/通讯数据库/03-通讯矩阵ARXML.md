@@ -20,6 +20,9 @@
 3. **导入生成**：EB tresos/DaVinci 导入 EcuExtract，自动生成 Com（Signal/IPdu/TxMode）、CanIf（TxPdu/RxPdu 映射）、PduR（路由）的大半配置——工程师只做校验与补齐（NvM 关联、超时监控、DEB）；
 4. **变更管理**：矩阵改版（信号挪位/新增报文）后重新走 2～3 步，工具 diff 出配置差异——**矩阵是唯一事实源（single source of truth）**，手改生成物是大忌。
 
+> [!TIP]
+> **工程红线：生成物只读原则**：一旦使用 EcuExtract 生成 `Com / CanIf / PduR` 基础配置，任何 ID、周期、位布局变更都必须回到上游通讯矩阵修改并重导，严禁在工具里直接手改生成后的配置项；否则下轮矩阵迭代覆盖时，Bug 会悄无声息地“复活”。
+
 ### ARXML 关键容器（看懂结构即可，不必背 schema）
 
 ```xml
@@ -58,7 +61,7 @@
 </ISIGNALS>
 ```
 
-结构直觉：**System 管网段拓扑 → Cluster 管"哪张网" → ECU-Instance 管"谁在网" → IPdu 管"哪班车" → ISignal/Mapping 管"哪个座位"**。周期/发送模式长在 PDU 的 Timing 容器上，换算（factor/offset）长在 SystemSignal 的 Compumethod 上。
+结构直觉：**System 管网段拓扑 → Cluster 管"哪张网" → ECU-Instance 管"谁在网" → IPdu 管"哪班车" → ISignal/Mapping 管"哪个座位"**。其中 `PACKING-BYTE-ORDER` 的常见枚举为 `MOST-SIGNIFICANT-BYTE-LAST`（Intel 小端）、`MOST-SIGNIFICANT-BYTE-FIRST`（Motorola 大端）与 `OPAQUE`（原始字节数组）；周期/发送模式挂在 PDU 的 Timing 容器上，物理值换算（factor/offset 与枚举表）挂在 `SystemSignal` 关联的 `COMPU-METHOD`（如 `LINEAR` / `TEXTTABLE`）上。
 
 ### 与 DBC/LDF 的互转
 
@@ -70,6 +73,9 @@
 | EcuExtract ↔ DBC | 开发期校验 | 用脚本比对"矩阵生成的配置"与"DBC 内容"，防两本账 |
 
 一句话原则：**以矩阵（ARXML）为正本，DBC/LDF 是面向工具的视图**；正本与视图不一致时，先修流程（谁改了没同步），再修数据。
+
+> [!WARNING]
+> **ARXML ↔ DBC 转换的起始位暗坑**：ARXML 中的 `<START-POSITION>` 与 DBC 的 Motorola（`@0`）起始位在不同工具间可能存在“MSB 位编号 vs LSB 位编号 / Sawtooth 编号”差异；跨格式转换后，务必抽查跨字节信号（尤其 Motorola 大端 16/32 位信号）的起始位与高低字节顺序。
 
 ## 配置层
 
@@ -93,16 +99,46 @@
 4. **周期属性默认值兜底**：矩阵里没填周期的报文被工具按默认 100ms 生成，实际应为事件型——矩阵数据质量检查（空值/越界）要进 CI。
 5. **只导不改后不校验**：导入生成后不做"收发清单比对"（脚本对比矩阵与生成配置），映射静默丢失；生成后比对是必做工序。
 
-## 面试高频题
+> [!CAUTION]
+> **EcuExtract 导入前必做三项门禁校验**：① 核对 ARXML Schema 版本与配置工具兼容范围；② 用脚本检查空周期/重复 CAN ID/信号位域重叠；③ 导入后生成“收发清单 diff 报告”，逐项核对关键信号的 `StartPosition`、`ByteOrder` 与 `CompuMethod`。
 
-- **Q：什么是通讯矩阵？包含哪些维度？**
-  A：全网络信号交互的总表：ECU（谁）× 报文（哪班车）× 信号（什么内容、什么类型换算）× 周期/属性（多久/什么方式）；DBC/LDF 是单网视图，ARXML 是整车正本。
-- **Q：从 OEM 矩阵到 ECU 配置的生成链路？**
-  A：System ARXML（OEM 矩阵工具维护）→ 按 ECU 裁剪出 EcuExtract → EB tresos/DaVinci 导入自动生成 Com/CanIf/PduR 基础配置 → 工程师校验补齐；矩阵改版后重走流程 diff 同步。
-- **Q：ARXML 里报文周期、信号排布分别定义在哪？**
-  A：周期在 IPdu 的 I-PDU-TIMING-SPECIFICATION（CyclicTiming/TimePeriod 或事件模式声明）；信号排布在 I-Signal-To-I-Pdu-Mapping（起始位、字节序）；信号类型与换算在 SystemSignal 及其 Compumethod。
-- **Q：DBC 和矩阵 ARXML 的关系？**
-  A：矩阵是唯一事实源，DBC 是面向测试工具（CANoe 生态）的导出视图；用脚本/工具互转并做一致性比对，避免"两本账"。
+## 面试高频题（先独立思考，再点开核对解析）
+
+**Q1：什么是通讯矩阵？包含哪些核心维度？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+通讯矩阵是整车网络信号交互的总账本，核心涵盖四维关系：**ECU（谁）× 报文（哪班车）× 信号（内容、位宽与换算）× 周期/发送属性（多久、何种模式）**。DBC/LDF 属于单网段局部视图，而 System ARXML 是整车多网段正本。
+
+</details>
+
+**Q2：从 OEM 矩阵到单颗 ECU AUTOSAR 配置的完整生成链路是什么？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+OEM 网络团队维护整车 **System ARXML** → 按各节点收发关系裁剪导出单个 ECU 的 **EcuExtract** → Tier1 在 EB tresos / DaVinci 中导入 EcuExtract，自动生成 **Com / CanIf / PduR** 等基础通讯配置 → 工程师校验映射并补齐超时监控、E2E、NvM 关联等参数。矩阵升级后需重新导出 diff 同步。
+
+</details>
+
+**Q3：ARXML 里报文周期、信号排布和物理量换算分别定义在哪个容器？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+报文周期与发送模式定义在 `I-SIGNAL-I-PDU` 下的 `I-PDU-TIMING-SPECIFICATION`（`CYCLIC-TIMING` / `EVENT-CONTROLLED-TIMING`）；信号在报文内的起始位与字节序定义在 `I-SIGNAL-TO-I-PDU-MAPPING`（`START-POSITION`、`PACKING-BYTE-ORDER`）；信号类型、因子/偏移与枚举表定义在 `SYSTEM-SIGNAL` 关联的 `COMPU-METHOD`。
+
+</details>
+
+**Q4：DBC 和通讯矩阵 ARXML 的工程关系是什么？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+**通讯矩阵 ARXML 是唯一事实源（Single Source of Truth）**，DBC 主要是面向 CANoe 等总线测试/仿真工具导出的单网段视图。工程上应通过脚本或统一工具链实现自动转换并做一致性比对，杜绝手改 DBC 或手改生成代码造成的“两本账”。
+
+</details>
 
 ## 延伸
 

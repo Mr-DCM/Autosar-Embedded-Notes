@@ -35,6 +35,9 @@ map 开头的内存区域表给出每区 used/free。盯两个数：PFlash 剩�
 
 两个版本 map 对比：把符号按大小排序取 top，diff 出新增/暴涨项。典型元凶：printf 家族、误开的浮点库、某 CDD 里的大静态缓冲、意外以 `-O0` 编译的文件。
 
+> [!TIP]
+> **10 秒揪出“是谁吃光了 RAM/Flash”**：把上次与本次 `.map` 里的模块汇总表或符号表导入 Python/Excel 按 `Size` 降序作差（diff），不要从头肉眼翻——90% 的体积暴涨都集中在排名前 3 的 `.o` 或新引入的库函数（如误拖入 `printf` / 软浮点库）。
+
 ### 2. 查表实例（伪 map 片段）
 
 ```text
@@ -55,11 +58,20 @@ Symbol Info:
 
 map 是"结果"，链接脚本（`.lsl`/`.ld`）是"规则"：map 里段落在哪，是脚本写的；想让段搬家，改脚本再链接，用 map 验证搬对了。改脚本前先备份、改完先比对 map 全量段表——**脚本一动，全量符号地址都可能变**，回归别只看功能，还要看时序敏感部分的地址假设。
 
+> [!CAUTION]
+> **警惕“总 RAM 还有剩，链接却报溢出”的假象**：在 TC377 多核或分区内存架构下，`.bss` 或栈往往被链接脚本限定在单一核的局部内存（如 `CPU0 DSPR`）或固定区域。看 `.map` 时必须核对**具体物理子区（Region）的剩余字节**，而非拿全芯片 RAM 总量来估算。
+
 ### 4. 跨编译器读 map 的通用心法
 
 - TASKING/GHS/GCC 的 map 前缀表头不同，但都有"区域总表—段表—符号表"三层；
 - 写解析脚本时按"列结构"而不是按"行前缀"提取，一份脚本稍作适配可服务多家（处理思路见 [Python处理ARXML](../../../01-编程语言/2-L2进阶/辅助脚本/01-Python处理ARXML.md) 的正则/表格解析套路）；
 - hex 时间戳 + map 生成时间 + elf 的 build id（若有）三对齐，是"烧的就是刚编的"的证据链。
+
+| 编译器 | 生成 `.map` 的常用开关 | 高频排查关注表区 |
+|---|---|---|
+| **GCC（arm-none-eabi / HighTec）** | `-Wl,-Map=output.map`（可选 `-Wl,--cref`） | 开头段汇总 + `Memory Configuration` + `Linker script and memory map` |
+| **TASKING（TriCore `cctc`）** | `--map-file=output.map`（或 `-Wl,--map-file=output.map`） | `Memory Usage` 区域水位表 + `Locate Result` / `Global Symbols` |
+| **GHS MULTI（`ccarm` / `elxr`）** | `-map`（默认产出同名 `.map`，可配 `-keepmap`） | `Image Summary` 区域汇总 + `Module Summary`（逐 `.o` 体积账） |
 
 ## 易错点与陷阱
 
@@ -72,13 +84,31 @@ map 是"结果"，链接脚本（`.lsl`/`.ld`）是"规则"：map 里段落在�
 ## 面试高频题
 
 **Q：给你一个 map 文件，怎么快速判断这个工程的内存健康度？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
 答：先看区域总表：PFlash/DSPR/PSPR 各区水位与剩余，栈预留是否合理（一般 ≥ 实测峰值 ×1.5）；再看段分布有无异常（如 .bss 占比畸高查大缓冲，.data 畸高查大初值表）；最后抽查 top 大户符号的归属是否合理。有历史 map 就做趋势对比，看增速是否可持续。
 
+</details>
+
 **Q：.data 和 .bss 的区别是什么？谁在什么时候初始化它们？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
 答：.data 是有初值的全局/静态变量，初值存在 Flash、启动代码把初值拷贝到 RAM（拷贝表由链接器生成）；.bss 是无初值/零初值的全局/静态变量，只占 RAM、启动代码统一清零，Flash 里不存内容。所以"初始值是 0"是免费的，"初始值非 0"要用 Flash 换。
 
+</details>
+
 **Q：调试器里变量地址和 map 对不上，可能是什么问题？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
 答：按可能性排查：烧录的 hex 与加载符号的 elf 不是同一构建（最常见）；链接脚本改过但烧的还是旧映像；变量被优化放置（寄存器变量/内联）根本不在内存；多核工程里符号重名，查到了另一个核的同名符号。先做"三对齐"（hex/elf/map 时间戳与 build id）再谈别的。
+
+</details>
 
 ## 延伸
 

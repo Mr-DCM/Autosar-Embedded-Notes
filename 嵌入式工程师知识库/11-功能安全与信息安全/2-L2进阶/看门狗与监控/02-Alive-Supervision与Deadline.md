@@ -56,7 +56,10 @@ Alive Supervision 的核心交互（三监督中最常用，先看懂它）：
 | **关键细节：永远到不了结束 CP 怎么办？** | 依据 `[SWS_WdgM_00299]`，**`WdgM_MainFunction` 也会周期巡检所有"已过 Start CP 但尚未到达 Stop CP"的活跃 Deadline**，一旦当前已耗时 $> \text{WdgMDeadlineMax}$ 立即判违规！ | 解决了"任务死循环在 Start 与 Stop 之间、永远调不到 Stop CP"的盲区 |
 | **状态机直达规则** | **无 `FAILED` 防抖态**！只要触发一次 Deadline 违规，SE 本地状态直接跳入 `LOCAL_EXPIRED` | 因此 `WdgMDeadlineMin` 须留足快路径实测下限（或若仅防超时直接设 `0`），`WdgMDeadlineMax` 须覆盖最坏 WCET + 抢占延迟 |
 
-例：10 ms 控制任务中 `CP_SAMPLE_START` → `CP_CTRL_DONE` 正常实测执行时间为 `0.8 ms ~ 2.4 ms`，最坏抢占后 `3.6 ms`，则可配 `WdgMDeadlineMin = 0.3 ms`（抓采样/计算被跳过）、`WdgMDeadlineMax = 5.0 ms`（抓 SPI 读传感器卡死或算力过载）。
+例：10 ms 控制任务中 `CP_SAMPLE_START` → `CP_CTRL_DONE` 正常实测执行时间为 `0.8～2.4 ms`，最坏抢占后 `3.6 ms`，则可配 `WdgMDeadlineMin = 0.3 ms`（抓采样/计算被跳过）、`WdgMDeadlineMax = 5.0 ms`（抓 SPI 读传感器卡死或算力过载）。
+
+> [!TIP]
+> **零防抖设计直觉**：Alive 允许通过 `WdgMFailedAliveSupervisionRefCycleTol` 吸收偶发调度抖动（先进 `FAILED`）；而 **Deadline 与 Logical 没有任何防抖态**，单次超窗或顺序错误立即将 SE 推入 `LOCAL_EXPIRED`。因此 `WdgMDeadlineMax` 绝不能按单任务裸跑 WCET 紧贴设定，必须叠加上游最高优先级 ISR 与高优任务的累计抢占延时。
 
 ### 3. Logical Supervision（逻辑监督）：内部图与外部跨 SE 图
 
@@ -71,7 +74,8 @@ AUTOSAR `SWS_WdgM` 将 Logical Supervision 分为两类图结构：
 | **内部逻辑图（Internal Graph）** | `WdgMInternalTransition`（挂在单个 SE 内） | 单任务/单状态机内部路径：`Initial CP` → `Branch A（正常控制）` 或 `Branch B（安全降级）` → `Final CP` | 维护该图 `ActivityFlag`（初始 `FALSE`）：踩到 `Initial CP` 置 `TRUE`；中间每次打卡查 `(LastCP → CurrCP)` 是否为合法边；踩到 `Final CP` 置 `FALSE` 闭环 |
 | **外部逻辑图（External Graph）** | `WdgMExternalLogicalSupervision` + `WdgMExternalTransition` | **跨多个 SE 的端到端执行链**：`SE_Sensor:CP_DONE` → `SE_TorqueCalc:CP_START` → `SE_ActuatorOut:CP_END` | 证明多个独立任务/模块按严格先后顺序执行（如防止执行器任务在传感器校验尚未完成前抢先输出旧值） |
 
-> **关键规则**：若图已处于活跃状态（`ActivityFlag == TRUE`），程序未经过 `Final CP` 又重新踩到 `Initial CP`（或跳过中间安全校验节点直奔输出节点），WdgM 立即判定控制流违规并转入 `LOCAL_EXPIRED`。此外，逻辑图支持按 WdgM 模式切换（如刷写模式与正常行驶模式绑定不同的转移图）。
+> [!WARNING]
+> **逻辑图闭环与重入禁忌**：若图已处于活跃状态（`ActivityFlag == TRUE`），程序未经过 `Final CP` 又重新踩到 `Initial CP`（或跳过中间安全校验节点直奔输出节点），WdgM 立即判定控制流违规并转入 `LOCAL_EXPIRED`。此外，逻辑图支持按 WdgM 模式切换（如刷写模式与正常行驶模式绑定不同的转移图）。
 
 ### 4. 三监督对比一张表
 
@@ -228,6 +232,9 @@ static int16_t task_torque_ctrl_10ms(bool sensor_e2e_valid, int16_t req_torque_n
    - 若必须监控高频 ISR，应为该 ISR 单独建独立 SE（且仅配 Alive 监督，注意关中断临界区保护 `WdgM_CheckpointReached` 共享计数）。
    - 计算 `WdgMDeadlineMax` 时，必须把**可能打断本任务的更高优先级 ISR 与 Task 的最坏累计抢占耗时**计入预算，而不能只算本任务裸跑耗时。
 
+> [!CAUTION]
+> **多核隔离与重入红线**：绝对不要把同一个 SE 的 Deadline / Logical 检查点分散埋在 Task 和可抢占它的 ISR 中，也不要跨核直接写同一个 SE 状态表——前者会因异步插队打卡直接炸出虚假 `LOCAL_EXPIRED`，后者会破坏 MPU 免于干扰（FFI）并引入跨核缓存与自旋锁死锁风险。
+
 ### 7. 监控实体（SE）配置表结构
 
 | SE 配置容器/参数 | 说明 |
@@ -262,16 +269,40 @@ static int16_t task_torque_ctrl_10ms(bool sensor_e2e_valid, int16_t req_torque_n
 ## 面试高频题
 
 **Q1：Alive Supervision 的判定逻辑和参数公式是什么？**
-答：被监控实体在 checkpoint 调 `WdgM_CheckpointReached` 打卡；每个 Alive 实例按独立配置的 `WdgMSupervisionReferenceCycle`（$R$ 个 `WdgM_MainFunction` 周期）统计打卡次数 $N$，期望值 $E = (R \times T_{\text{WdgM}}) / T_{\text{SE}}$，落在 $[E - \text{MinMargin},\; E + \text{MaxMargin}]$ 内才通过。次数偏少抓任务停转/饿死，偏多抓重复调度风暴；失败先使 SE 本地与全局进入 `FAILED`（防抖态，仍正常喂狗），连续失败超 `WdgMFailedAliveSupervisionRefCycleTol` 后转 `EXPIRED`，并在超 `WdgMExpiredSupervisionCycleTol` 后进入 `STOPPED` 才停喂狗/复位。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+被监控实体在 checkpoint 调 `WdgM_CheckpointReached` 打卡；每个 Alive 实例按独立配置的 `WdgMSupervisionReferenceCycle`（$R$ 个 `WdgM_MainFunction` 周期）统计打卡次数 $N$，期望值 $E = (R \times T_{\text{WdgM}}) / T_{\text{SE}}$，落在 $[E - \text{MinMargin},\; E + \text{MaxMargin}]$ 内才通过。次数偏少抓任务停转/饿死，偏多抓重复调度风暴；失败先使 SE 本地与全局进入 `FAILED`（防抖态，仍正常喂狗），连续失败超 `WdgMFailedAliveSupervisionRefCycleTol` 后转 `EXPIRED`，并在超 `WdgMExpiredSupervisionCycleTol` 后进入 `STOPPED` 才停喂狗/复位。
+
+</details>
 
 **Q2：Deadline 监督中，如果任务在 Start CP 之后直接死循环、永远到不了 Stop CP，Deadline 还能抓到吗？**
-答：能。依据 AUTOSAR `SWS_WdgM`（`[SWS_WdgM_00299]`），Deadline 有两重检查：正常情况下在到达 Stop CP 瞬间检查 $\Delta T \in [\text{Min}, \text{Max}]$；若任务卡死永远未到达 Stop CP，`WdgM_MainFunction` 会周期巡检所有活跃中的 Deadline 时间戳，一旦当前已流逝时间超过 `WdgMDeadlineMax`，同样立即判定超时并直接进入 `LOCAL_EXPIRED`。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+能。依据 AUTOSAR `SWS_WdgM`（`[SWS_WdgM_00299]`），Deadline 有两重检查：正常情况下在到达 Stop CP 瞬间检查 $\Delta T \in [\text{Min}, \text{Max}]$；若任务卡死永远未到达 Stop CP，`WdgM_MainFunction` 会周期巡检所有活跃中的 Deadline 时间戳，一旦当前已流逝时间超过 `WdgMDeadlineMax`，同样立即判定超时并直接进入 `LOCAL_EXPIRED`。
+
+</details>
 
 **Q3：Logical Supervision 的内部图和外部图有什么区别？违规后会进 `FAILED` 吗？**
-答：内部图（`WdgMInternalTransition`）监控单个 SE 内部从 `Initial CP` 经各合法分支到 `Final CP` 的控制流顺序；外部图（`WdgMExternalLogicalSupervision`）跨越多个 SE，监控"传感器采样 SE → 算法计算 SE → 执行器输出 SE"这样的端到端任务链路顺序。Logical 违规与 Deadline 违规一样**没有 `FAILED` 防抖态**，一旦检测到非法边或未闭环重入，立即跳入 `LOCAL_EXPIRED`。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+内部图（`WdgMInternalTransition`）监控单个 SE 内部从 `Initial CP` 经各合法分支到 `Final CP` 的控制流顺序；外部图（`WdgMExternalLogicalSupervision`）跨越多个 SE，监控"传感器采样 SE → 算法计算 SE → 执行器输出 SE"这样的端到端任务链路顺序。Logical 违规与 Deadline 违规一样**没有 `FAILED` 防抖态**，一旦检测到非法边或未闭环重入，立即跳入 `LOCAL_EXPIRED`。
+
+</details>
 
 **Q4：WdgM 和底层看门狗驱动是什么关系？多核 MCU 上怎么部署 WdgM？**
-答：分工是"决策与执行分离"——WdgM 拥有判定权，聚合所有 SE 本地状态决定全局状态，并在 `OK`/`FAILED`/`EXPIRED`（容忍内）通过 WdgIf 刷新非零触发条件，进入 `STOPPED` 后将触发条件置 0 停喂狗；WdgDrv/外部 SBC 负责窗口与问答执行。在多核 MCU（如 TC377/S32K3）上，每个核运行独立的 WdgM 分区实例实现核内 SE 监督与 MPU 隔离，再由 Master 核汇集各核健康状态统一驱动外部 SBC。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+分工是"决策与执行分离"——WdgM 拥有判定权，聚合所有 SE 本地状态决定全局状态，并在 `OK`/`FAILED`/`EXPIRED`（容忍内）通过 WdgIf 刷新非零触发条件，进入 `STOPPED` 后将触发条件置 0 停喂狗；WdgDrv/外部 SBC 负责窗口与问答执行。在多核 MCU（如 TC377/S32K3）上，每个核运行独立的 WdgM 分区实例实现核内 SE 监督与 MPU 隔离，再由 Master 核汇集各核健康状态统一驱动外部 SBC。
+
+</details>
 
 ## 延伸
 

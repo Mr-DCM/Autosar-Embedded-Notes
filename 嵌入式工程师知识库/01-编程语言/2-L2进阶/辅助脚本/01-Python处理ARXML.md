@@ -256,19 +256,43 @@ if __name__ == "__main__":
 6. **多个 arxml 分片**：DaVinci 常按模块分文件导出（每个模块一个 arxml）；脚本要支持多文件输入，跨模块引用（如 CanIf→Com 的 Pdu）可能需要两遍扫描先建索引。
 7. **参数名以工程为准**：不同 AUTOSAR 版本/供应商 xsd 的参数名有出入，别照抄本笔记的 `NvMSelectBlockForWriteAll`——先在工具里看一眼 DEFINITION-REF 抄准。
 
-## 面试高频题
+## 面试高频题（先独立思考，再点开核对解析）
 
-1. **为什么用 ElementTree 而不是正则/lxml？**
-   答：ARXML 是结构化配置树，正则在嵌套标签前必脆；ElementTree 标准库自带、零依赖、`iter()` 递归天然适合容器树；lxml 优势在性能/XPath 2.0，内部工具通常用不上。
+**Q1：为什么用 ElementTree 而不是正则/lxml？**
 
-2. **命名空间问题怎么系统性解决？**
-   答：统一在入口做 `local(tag)` 归一化（或 `endswith` 匹配），解析函数只面对裸 tag；这样对 r3/r4 各版本的命名空间都免疫。
+<details>
+<summary>点击展开参考答案</summary>
 
-3. **DEFINITION-REF 和 SHORT-NAME 的区别？**
-   答：DEFINITION-REF 指向 schema 里的定义（类型/模板，跨工程稳定），SHORT-NAME 是当前配置实例的名字（人起的）。做过滤/匹配用前者，做展示/报告用后者。
+ARXML 是结构化配置树，正则在嵌套标签前必脆；ElementTree 标准库自带、零依赖、`iter()` 递归天然适合容器树；lxml 优势在性能/XPath 2.0，内部工具通常用不上。
 
-4. **两个版本的配置要比对差异，思路是什么？**
-   答：把每版导出成 `(容器路径, 参数名) -> 值` 的扁平字典，再做集合差集 + 逐键比对；容器路径用各级 SHORT-NAME 拼接保证唯一（见 [02-常用脚本索引](02-常用脚本索引.md) 第 1 条）。
+</details>
+
+**Q2：命名空间问题怎么系统性解决？**
+
+<details>
+<summary>点击展开参考答案</summary>
+
+统一在入口做 `local(tag)` 归一化（或 `endswith` 匹配），解析函数只面对裸 tag；这样对 r3/r4 各版本的命名空间都免疫。
+
+</details>
+
+**Q3：DEFINITION-REF 和 SHORT-NAME 的区别？**
+
+<details>
+<summary>点击展开参考答案</summary>
+
+DEFINITION-REF 指向 schema 里的定义（类型/模板，跨工程稳定），SHORT-NAME 是当前配置实例的名字（人起的）。做过滤/匹配用前者，做展示/报告用后者。
+
+</details>
+
+**Q4：两个版本的配置要比对差异，思路是什么？**
+
+<details>
+<summary>点击展开参考答案</summary>
+
+把每版导出成 `(容器路径, 参数名) -> 值` 的扁平字典，再做集合差集 + 逐键比对；容器路径用各级 SHORT-NAME 拼接保证唯一（见 [02-常用脚本索引](02-常用脚本索引.md) 第 1 条）。
+
+</details>
 
 ## 延伸
 

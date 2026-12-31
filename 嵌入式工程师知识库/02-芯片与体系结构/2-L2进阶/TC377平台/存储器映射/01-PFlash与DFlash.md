@@ -29,6 +29,9 @@ Flash 物理特性：通用 NOR Flash 多为擦除态 `0xFF`、编程 `1→0`，
 
 推论：改一个字节往往要"读出整扇区 → 内存中改 → 擦除扇区 → 回写"，这正是 Fee 要做地址管理、磨损均衡（Wear Leveling）的原因。
 
+> [!CAUTION]
+> **切忌直接 CPU 读取已擦除未编程的 PFlash**：TC377 的 PFlash 物理擦除态为全 `0x00`，且采用**地址折叠 ECC**（ECC 校验码与物理地址绑定）。对未编程的空白 PFlash 做普通指针读（包括 `memcpy`/`memcmp` 判空）会因全 `0` 码字与地址不匹配而立即触发**不可纠正 ECC Trap（Class 4 Bus Trap）**；判空必须通过 DMU 硬件 `Verify Erased` 命令完成（DFlash 读取空白页则返回 `0x00` 并置位 `ALL0` 标志）。
+
 ### 双 Bank 切换与 OTA
 
 ![TC377 非易失存储与 AUTOSAR 软件承接](../../../_assets/svg/TC377平台-存储器映射-01-PFlash与DFlash-01.svg)
@@ -59,11 +62,17 @@ OTA 典型布局（概念，A/B 分区大小按项目划分）：
 
 分区边界要在链接脚本与 Fee/Fls 配置里保持同一套数字——三处各写一份常量是漂移的起点。
 
+> [!TIP]
+> **分区边界单源维护（SSOT）**：将 PFlash A/B 边界、DFlash Fee 区与产线区起止地址统一抽成一份公共头文件或构建脚本参数，供链接脚本（`.lsl`）、MCAL `Fls` 与 `Fee` 共同引用，杜绝三处手抄常量的隐性漂移。
+
 ### 写保护概念
 
 - 每个扇区可配置写保护（Write Protection），防止误擦写破坏程序；
 - 保护配置存放在 UCB（User Configuration Block，用户配置块）中，如 PFlash/DFlash 各自的保护配置字段（字段名与布局查 UM 的 UCB 章节）；
 - UCB 本身也是 Flash：写入"确认（Confirm）"字后固化，修改需先解除保护/输入密码（Password），密码丢失可能导致无法再改保护配置——按"接近烧砖"的严重度对待。
+
+> [!WARNING]
+> **UCB 固化与密码丢失红线**：写错 `UCB_BMHD*` 或忘记同步写入 `ORIG` + `COPY` 双副本、或在丢失密码的情况下固化 `PROCON*` 写保护，会导致调试口锁死或扇区永久无法擦写。任何 UCB 烧写都必须先校验 CRC 与内容，再写入 `CONFIRMATION` 字。
 
 ## 寄存器与位表
 
@@ -108,22 +117,58 @@ OTA 典型布局（概念，A/B 分区大小按项目划分）：
 ## 面试高频题
 
 1. **PFlash 和 DFlash 的分工是什么？为什么不用一块 Flash 通吃？**
-   答：PFlash 为取指优化（XIP、等待状态、双 Bank），DFlash 为数据更新优化（擦写次数寿命、页大小适合小写入）。分开后代码区可整片写保护，数据区高频擦写不危及程序，寿命模型也各自独立。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+PFlash 为取指优化（XIP、等待状态、双 Bank），DFlash 为数据更新优化（擦写次数寿命、页大小适合小写入）。分开后代码区可整片写保护，数据区高频擦写不危及程序，寿命模型也各自独立。
+
+</details>
 
 2. **擦除单位与编程单位为什么差这么多？**
-   答：Flash 物理上按"块"擦除（浮栅集体复位），按"页"编程（页缓冲一次写入保证位线时序）。擦大写小是所有 NOR Flash 的共性，也正是 Fee 地址管理与磨损均衡存在的原因。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+Flash 物理上按"块"擦除（浮栅集体复位），按"页"编程（页缓冲一次写入保证位线时序）。擦大写小是所有 NOR Flash 的共性，也正是 Fee 地址管理与磨损均衡存在的原因。
+
+</details>
 
 3. **双 Bank 怎么支撑 OTA？**
-   答：A/B 各存一份完整程序，运行 A 擦写 B；升级完成经启动头/swap 机制切换到 B，失败回退 A。擦写与取指在不同 Bank，互不阻塞。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+A/B 各存一份完整程序，运行 A 擦写 B；升级完成经 `UCB_SWAP` 机制切换到 B，失败回退 A。擦写与取指在不同 Bank，互不阻塞。
+
+</details>
 
 4. **误擦了程序区会怎样？为什么写保护能挡住？**
-   答：轻则取指读到错误数据触发 ECC Trap，重则直接变砖需重刷。扇区写保护配置固化在 UCB 中，DMU 对受保护扇区拒绝擦写命令，属于硬件级兜底。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+轻则取指读到错误数据触发 ECC Trap，重则直接变砖需重刷。扇区写保护配置固化在 UCB 中，DMU 对受保护扇区拒绝擦写命令，属于硬件级兜底。
+
+</details>
 
 5. **Fee 和直接操作 DFlash 的区别？**
-   答：Fee 提供"逻辑块"抽象，内部做地址翻译、磨损均衡、掉电一致性；直接操作 DFlash 则要自己处理这一切，且与 Fee 并存会互相踩踏（详见 Fls与Fee 目录）。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+Fee 提供"逻辑块"抽象，内部做地址翻译、磨损均衡、掉电一致性；直接操作 DFlash 则要自己处理这一切，且与 Fee 并存会互相踩踏（详见 Fls与Fee 目录）。
+
+</details>
 
 6. **BMHD 和 `UCB_SWAP` 在 TC377 启动和 OTA 里起什么作用？**
-   答：TC377 的 BMHD 存放在 **DFlash0 UCB（`UCB_BMHD0..3_ORIG/COPY`）** 而非 PFlash，上电由 SSW 按顺序校验 CRC 通过后跳至 `STAD` 启动；双 Bank OTA 切区则靠 DFlash0 中的 **`UCB_SWAP_ORIG/COPY`** 控制硬件地址重映射，新 Bank 镜像校验通过后更新 `UCB_SWAP` 完成切换，失败可回退旧 Bank。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+TC377 的 BMHD 存放在 **DFlash0 UCB（`UCB_BMHD0..3_ORIG/COPY`）** 而非 PFlash，上电由 SSW 按顺序校验 CRC 通过后跳至 `STAD` 启动；双 Bank OTA 切区则靠 DFlash0 中的 **`UCB_SWAP_ORIG/COPY`** 控制硬件地址重映射，新 Bank 镜像校验通过后更新 `UCB_SWAP` 完成切换，失败可回退旧 Bank。
+
+</details>
 
 ## 延伸
 

@@ -23,6 +23,9 @@ AUTOSAR OS 不是重写的内核，而是 **OSEK OS 的严格超集**：单核�
 | SC3 | SC1 + OS-Application + 内存保护（MPU/MMU）+ 服务保护（无时间保护） | 需要空间隔离/QM 与 ASIL 混布 |
 | SC4 | SC2 + SC3 全部（内存保护 + 时间保护 + 服务保护 + 多核标配） | 多核 + 全隔离，域控标配 |
 
+> [!TIP]
+> **FFI（免于干扰）的 OS 侧落地条件**：仅把任务划入不同的 OS-Application 并不能自动实现隔离——**Trusted** 应用仍不受 MPU/时间保护监控；只有将 QM 或隔离模块设为 **Non-trusted** 并配合 SC3/SC4 开启内存保护与时间保护，才能在 ISO 26262 中支撑混合 ASIL 等级的免于干扰论证。
+
 ![AUTOSAR OS 多核形态：每核一个调度器 + SpinLock + IOC](../../_assets/svg/OSEK与AUTOSAR-OS-02-AUTOSAR-OS扩展-01.svg)
 
 ## 详解
@@ -48,9 +51,13 @@ AUTOSAR 多核不是"一个调度器管多核"，而是**每核一个完整调�
 - **IOC**（Inter-OSApplication Communicator）：静态配置的数据通道（单向，可带通知），跨 OS-Application/跨核传数据——可以理解为"配置出来的安全全局变量 + 可选事件通知"。
 - **Counter 多源**：Counter 的 tick 可以来自硬件定时器，也可以来自外设事件计数（如 GPT 通道、角度信号）——ScheduleTable 挂在"角度 Counter"上就是曲轴同步调度。
 
+> [!CAUTION]
+> **SpinLock 持锁红线**：`GetSpinlock()` 采用忙等自旋，持锁期间**严禁调用绝大多数 OS 服务**（如 `WaitEvent`、`ActivateTask`、`TerminateTask` 等），否则极易引发核间死锁或调度状态破坏；临界区应压到几十条指令的纯内存读写，大块跨核交互请改用 **IOC**。
+
 ### Hook 家族速览（与 07 区分工）
 
 ErrorHook/PreTaskHook/PostTaskHook/ProtectionHook/StartupHook/ShutdownHook 各自的触发时机与典型用途，[07 区 Hook 篇](../../../07-AUTOSAR架构/2-L2进阶/系统服务栈/Os/04-Hook.md)有配置实操；本篇只需要记住一句话：**ProtectionHook 是分区容错的决策点，其余是观测与兜底点**。
+
 ## 易错点与陷阱
 
 1. **现象：跨核 ActivateTask 后，"激活成功"但目标任务迟迟不跑。原因：多核是核本地调度**——激活只是把请求投递到目标核，何时执行由目标核自己的就绪队列与优先级决定，还受核间中断延迟影响。对策：跨核关键路径做端到端实测，别拿"激活返回 E_OK"当"已执行"；高频跨核交互考虑改 IOC+本地任务。
@@ -60,19 +67,46 @@ ErrorHook/PreTaskHook/PostTaskHook/ProtectionHook/StartupHook/ShutdownHook 各�
 5. **以为软件分了 OS-Application 就有了隔离。原因：Trusted 应用完全不受监控**，分区保护只对 Non-trusted 生效。对策：安全相关的模块（ASIL）设为 Non-trusted 才能获得 Freedom from Interference 论证；Trusted 只给可信基础软件。
 6. **现象：多核启动后核 1 空转。原因：各核 StartupHook/任务自启动配置遗漏**——多核下每个核都要有自己的启动链。对策：检查生成代码里各核的启动任务与 AppMode； ShutdownAllCores 与 ShutdownOS 的区别（全网关机 vs 本核）写进 checklist。
 
+> [!WARNING]
+> **多核启动与关机协同**：主核需按板级策略显式调用 `StartCore()` 后再在各核同步执行 `StartOS()`；关机时需明确区分全局关机的 `ShutdownAllCores()` 与单核退出的 `ShutdownOS()`，避免出现一核已下电、另一核仍在访问共享外设的撕裂态。
+
 ## 面试高频题
 
 **Q：AUTOSAR OS 相比 OSEK 增加了什么？为什么是这些？**
-答：四件扩展——ScheduleTable（多任务严格相位）、OS-Application 分区（供应商/等级间容错隔离）、多核支持（每核本地调度 + SpinLock + IOC）、多源 Counter（曲轴角等非定时器时基）。它们对应汽车电子的四个新现实：动力调度精细化、多源软件集成、多核 MCU 普及、时间源多样化。向下兼容 OSEK 单核形态（SC1）。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+四件扩展——ScheduleTable（多任务严格相位）、OS-Application 分区（供应商/等级间容错隔离）、多核支持（每核本地调度 + SpinLock + IOC）、多源 Counter（曲轴角等非定时器时基）。它们对应汽车电子的四个新现实：动力调度精细化、多源软件集成、多核 MCU 普及、时间源多样化。向下兼容 OSEK 单核形态（SC1）。
+
+</details>
 
 **Q：SC1 到 SC4 怎么选？**
-答：按需缩放（遵循 AUTOSAR `SWS_OS` 定义）：SC1 在 OSEK（BCC1～ECC2）基础上已包含基础 ScheduleTable 与栈监控，够用于传统单核小 ECU；SC2 在 SC1 上增加时间保护（执行预算/到达间隔/锁时长监控）与 ScheduleTable 全局时间同步，给时间约束严格的系统；SC3 在 SC1 上增加 OS-Application、MPU 内存保护与服务保护（不含时间保护），给多供应商/QM 混布 ASIL 的空间隔离场景；SC4 合并 SC2 + SC3 全部保护能力，是多核域控的标准选择。选择由安全与隔离需求倒推，配置工具据此裁剪内核体积。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+按需缩放（遵循 AUTOSAR `SWS_OS` 定义）：SC1 在 OSEK（BCC1～ECC2）基础上已包含基础 ScheduleTable 与栈监控，够用于传统单核小 ECU；SC2 在 SC1 上增加时间保护（执行预算/到达间隔/锁时长监控）与 ScheduleTable 全局时间同步，给时间约束严格的系统；SC3 在 SC1 上增加 OS-Application、MPU 内存保护与服务保护（不含时间保护），给多供应商/QM 混布 ASIL 的空间隔离场景；SC4 合并 SC2 + SC3 全部保护能力，是多核域控的标准选择。选择由安全与隔离需求倒推，配置工具据此裁剪内核体积。
+
+</details>
 
 **Q：ScheduleTable 相比 Alarm 的本质优势是什么？**
-答：Alarm 是单点定时器，多个任务间的相位关系靠多个独立 Alarm 的配置巧合维持；ScheduleTable 把多个到期点（expiry point）放到同一条绝对时间轴上，相位由表结构硬性保证，duration 结束自动重复，还支持显式同步启动。凡"必须错开相位/贴准时序刻度"的调度（如曲轴角同步），ScheduleTable 是标准答案。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+Alarm 是单点定时器，多个任务间的相位关系靠多个独立 Alarm 的配置巧合维持；ScheduleTable 把多个到期点（expiry point）放到同一条绝对时间轴上，相位由表结构硬性保证，duration 结束自动重复，还支持显式同步启动。凡"必须错开相位/贴准时序刻度"的调度（如曲轴角同步），ScheduleTable 是标准答案。
+
+</details>
 
 **Q：多核 AUTOSAR OS 里为什么用 SpinLock 而不是阻塞式互斥量保护核间共享数据？**
-答：单核里互斥可以靠"关中断+必要时阻塞"，因为竞争者都在同一核上排队；多核下关中断只影响本核，护不住他核访问，而跨核阻塞（睡眠再唤醒）的代价远大于短临界区的自旋等待。所以核间共享的短临界区用 SpinLock 忙等（几十条指令级），配合"锁内禁止 OS 服务"的纪律；长的共享交互改用 IOC 或消息化设计。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+单核里互斥可以靠"关中断+必要时阻塞"，因为竞争者都在同一核上排队；多核下关中断只影响本核，护不住他核访问，而跨核阻塞（睡眠再唤醒）的代价远大于短临界区的自旋等待。所以核间共享的短临界区用 SpinLock 忙等（几十条指令级），配合"锁内禁止 OS 服务"的纪律；长的共享交互改用 IOC 或消息化设计。
+
+</details>
 
 ## 延伸
 

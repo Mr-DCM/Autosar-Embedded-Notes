@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="540" viewBox="0 0 1100 540">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 10.5px; font-weight: 700; fill: #2F4B6E; }
+    </style>
+    <filter id="card-shadow" x="-5%" y="-8%" width="112%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#1F3A5F" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#E07B39"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#D9534F"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1100" height="540" fill="#FFFFFF"/>
+  <text x="550" y="32" text-anchor="middle" class="title">三相逆变桥与单分流电阻电流采样硬件拓扑</text>
+  <text x="550" y="52" text-anchor="middle" class="subtitle">仅在直流负母线放置 1 颗毫欧级采样电阻 · 配合可编程偏置运放与硬件过流比较器实现低成本高可靠采集</text>
+
+  <!-- ==================== 左侧：三相逆变桥 + 单电阻硬件回路 (x=24~630) ==================== -->
+  <rect x="24" y="68" width="606" height="404" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <text x="44" y="92" class="label-blue">功率逆变级与单电阻模拟前端电路</text>
+
+  <!-- 正母线 Vbus 轨 -->
+  <line x1="76" y1="112" x2="346" y2="112" stroke="#D9534F" stroke-width="2.4"/>
+  <text x="76" y="105" class="label-red">+V<tspan baseline-shift="sub" font-size="8.5">bus</tspan>（9～16 V）</text>
+
+  <!-- 逆变桥外框（内部 U/V/W 三相半桥） -->
+  <rect x="64" y="124" width="298" height="148" rx="10" fill="#FFFFFF" stroke="#E5A272" stroke-width="1.3"/>
+  <line x1="118" y1="112" x2="118" y2="132" stroke="#5A6B84" stroke-width="1.6"/>
+  <line x1="213" y1="112" x2="213" y2="132" stroke="#5A6B84" stroke-width="1.6"/>
+  <line x1="308" y1="112" x2="308" y2="132" stroke="#5A6B84" stroke-width="1.6"/>
+
+  <!-- U 相 (x=118) -->
+  <rect x="86" y="132" width="64" height="36" rx="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.3"/>
+  <text x="118" y="154" text-anchor="middle" class="label-orange">Q<tspan baseline-shift="sub" font-size="8.5">1</tspan> UH</text>
+  <line x1="118" y1="168" x2="118" y2="216" stroke="#5A6B84" stroke-width="1.6"/>
+  <circle cx="118" cy="192" r="4" fill="#E07B39"/>
+  <text x="136" y="196" class="mono">U</text>
+  <rect x="86" y="216" width="64" height="36" rx="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.3"/>
+  <text x="118" y="238" text-anchor="middle" class="label-orange">Q<tspan baseline-shift="sub" font-size="8.5">2</tspan> UL</text>
+
+  <!-- V 相 (x=213) -->
+  <rect x="181" y="132" width="64" height="36" rx="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.3"/>
+  <text x="213" y="154" text-anchor="middle" class="label-orange">Q<tspan baseline-shift="sub" font-size="8.5">3</tspan> VH</text>
+  <line x1="213" y1="168" x2="213" y2="216" stroke="#5A6B84" stroke-width="1.6"/>
+  <circle cx="213" cy="192" r="4" fill="#E07B39"/>
+  <text x="231" y="196" class="mono">V</text>
+  <rect x="181" y="216" width="64" height="36" rx="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.3"/>
+  <text x="213" y="238" text-anchor="middle" class="label-orange">Q<tspan baseline-shift="sub" font-size="8.5">4</tspan> VL</text>
+
+  <!-- W 相 (x=308) -->
+  <rect x="276" y="132" width="64" height="36" rx="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.3"/>
+  <text x="308" y="154" text-anchor="middle" class="label-orange">Q<tspan baseline-shift="sub" font-size="8.5">5</tspan> WH</text>
+  <line x1="308" y1="168" x2="308" y2="216" stroke="#5A6B84" stroke-width="1.6"/>
+  <circle cx="308" cy="192" r="4" fill="#E07B39"/>
+  <text x="326" y="196" class="mono">W</text>
+  <rect x="276" y="216" width="64" height="36" rx="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.3"/>
+  <text x="308" y="238" text-anchor="middle" class="label-orange">Q<tspan baseline-shift="sub" font-size="8.5">6</tspan> WL</text>
+
+  <!-- 逆变桥右侧平行三相出线至 PMSM（0 交叉） -->
+  <path d="M 362 166 L 444 166" fill="none" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <path d="M 362 198 L 444 198" fill="none" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <path d="M 362 230 L 444 230" fill="none" stroke="#E07B39" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <text x="403" y="159" text-anchor="middle" class="muted">U / V / W</text>
+
+  <!-- 三相电机绕组卡 -->
+  <g filter="url(#card-shadow)">
+    <rect x="446" y="152" width="154" height="92" rx="10" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.5"/>
+    <text x="523" y="182" text-anchor="middle" class="label-orange">PMSM 三相绕组</text>
+    <text x="523" y="204" text-anchor="middle" class="body">120° 对称 Y/Δ 接法</text>
+    <text x="523" y="226" text-anchor="middle" class="muted">I<tspan baseline-shift="sub" font-size="8.5">a</tspan> + I<tspan baseline-shift="sub" font-size="8.5">b</tspan> + I<tspan baseline-shift="sub" font-size="8.5">c</tspan> = 0</text>
+  </g>
+
+  <!-- 公共源极母线汇流到单电阻 R_shunt -->
+  <line x1="118" y1="252" x2="118" y2="282" stroke="#2F4B6E" stroke-width="1.8"/>
+  <line x1="213" y1="252" x2="213" y2="282" stroke="#2F4B6E" stroke-width="1.8"/>
+  <line x1="308" y1="252" x2="308" y2="282" stroke="#2F4B6E" stroke-width="1.8"/>
+  <line x1="118" y1="282" x2="308" y2="282" stroke="#2F4B6E" stroke-width="2.2"/>
+  <line x1="184" y1="282" x2="184" y2="308" stroke="#2F4B6E" stroke-width="2.2"/>
+
+  <!-- 单电阻 R_shunt (x=156..212, y=308..366) -->
+  <rect x="156" y="308" width="56" height="58" rx="6" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.6"/>
+  <text x="184" y="334" text-anchor="middle" class="mono">R<tspan baseline-shift="sub" font-size="8">shunt</tspan></text>
+  <text x="184" y="352" text-anchor="middle" class="muted">1 mΩ</text>
+  <line x1="184" y1="366" x2="184" y2="402" stroke="#2F4B6E" stroke-width="2.2"/>
+  <!-- GND 符号 -->
+  <line x1="166" y1="402" x2="202" y2="402" stroke="#2F4B6E" stroke-width="2"/>
+  <line x1="172" y1="408" x2="196" y2="408" stroke="#2F4B6E" stroke-width="1.6"/>
+  <line x1="178" y1="414" x2="190" y2="414" stroke="#2F4B6E" stroke-width="1.2"/>
+  <text x="184" y="432" text-anchor="middle" class="muted">PGND 功率地</text>
+
+  <!-- Kelvin 差分采样线到运放 -->
+  <circle cx="184" cy="296" r="3.5" fill="#7A96BC"/>
+  <circle cx="184" cy="382" r="3.5" fill="#7A96BC"/>
+  <path d="M 184 296 L 306 296" fill="none" stroke="#7A96BC" stroke-width="1.5" marker-end="url(#arr-slate)"/>
+  <path d="M 184 382 L 306 382" fill="none" stroke="#7A96BC" stroke-width="1.5" marker-end="url(#arr-slate)"/>
+  <text x="260" y="290" text-anchor="middle" class="muted">IN+</text>
+  <text x="260" y="376" text-anchor="middle" class="muted">IN−</text>
+
+  <!-- 差分放大器 + Vref/2 偏置 -->
+  <g filter="url(#card-shadow)">
+    <rect x="308" y="280" width="152" height="118" rx="10" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.4"/>
+    <text x="384" y="306" text-anchor="middle" class="label-blue">片上电流运放</text>
+    <text x="384" y="330" text-anchor="middle" class="body">增益 G = 10～100×</text>
+    <text x="384" y="352" text-anchor="middle" class="body">零偏置 V<tspan baseline-shift="sub" font-size="8.5">ref</tspan> / 2</text>
+    <text x="384" y="376" text-anchor="middle" class="muted">允许双向正负电流采样</text>
+  </g>
+
+  <!-- 分支去 ADC 和 硬件比较器 -->
+  <path d="M 460 314 L 498 314" fill="none" stroke="#7A96BC" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <path d="M 460 364 L 498 364" fill="none" stroke="#D9534F" stroke-width="1.6" marker-end="url(#arr-red)"/>
+
+  <g filter="url(#card-shadow)">
+    <rect x="500" y="284" width="114" height="50" rx="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.3"/>
+    <text x="557" y="305" text-anchor="middle" class="label-blue">ADC 链表</text>
+    <text x="557" y="323" text-anchor="middle" class="muted">双点采集 I<tspan baseline-shift="sub" font-size="8">0</tspan>/I<tspan baseline-shift="sub" font-size="8">1</tspan></text>
+  </g>
+  <g filter="url(#card-shadow)">
+    <rect x="500" y="344" width="114" height="50" rx="8" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.3"/>
+    <text x="557" y="365" text-anchor="middle" class="label-red">过流比较器</text>
+    <text x="557" y="383" text-anchor="middle" class="muted">窗口门限即时封波</text>
+  </g>
+
+  <!-- ==================== 右侧：三种电流采样拓扑对比矩阵 (x=646~1076) ==================== -->
+  <rect x="646" y="68" width="430" height="404" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+  <text x="666" y="92" class="label-blue">三电阻 / 双电阻 / 单电阻拓扑工程权衡</text>
+
+  <g filter="url(#card-shadow)">
+    <rect x="666" y="106" width="390" height="108" rx="10" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.4"/>
+    <rect x="667" y="107" width="388" height="26" rx="9" fill="#EDF3FA"/>
+    <text x="680" y="125" class="label-blue">1. 三电阻采样（3 × R<tspan baseline-shift="sub" font-size="8.5">shunt</tspan>）</text>
+    <text x="1042" y="125" text-anchor="end" class="muted">成本最高 · 算法最简</text>
+    <text x="680" y="154" class="body">• 下桥臂各自串联电阻，每周期同时直采至少两相电流</text>
+    <text x="680" y="176" class="body">• 仅需避开高调制窄脉冲，极易挑出未饱和两相做重构</text>
+    <text x="680" y="198" class="muted">适用：主驱大功率逆变器或算力充裕平台</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="666" y="226" width="390" height="108" rx="10" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.4"/>
+    <rect x="667" y="227" width="388" height="26" rx="9" fill="#EAF4E4"/>
+    <text x="680" y="245" class="label-green">2. 双电阻 / 霍尔相采样</text>
+    <text x="1042" y="245" text-anchor="end" class="muted">成本居中 · 无盲区</text>
+    <text x="680" y="274" class="body">• 在线端或两相下臂采集，第三相由 I<tspan baseline-shift="sub" font-size="8.5">a</tspan> + I<tspan baseline-shift="sub" font-size="8.5">b</tspan> + I<tspan baseline-shift="sub" font-size="8.5">c</tspan> = 0 补全</text>
+    <text x="680" y="296" class="body">• 在线端霍尔方案全占空比范围均无最小导通窗口限制</text>
+    <text x="680" y="318" class="muted">适用：中大功率 EPS / 压缩机 / 高动态伺服</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="666" y="346" width="390" height="112" rx="10" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.5"/>
+    <rect x="667" y="347" width="388" height="26" rx="9" fill="#FDF0E3"/>
+    <text x="680" y="365" class="label-orange">3. 单电阻采样（车规水泵/风机主流）</text>
+    <text x="1042" y="365" text-anchor="end" class="muted">BOM 最优 · 强依赖移相</text>
+    <text x="680" y="394" class="body">• 省 2 颗精密合金电阻 + 2 路运放，PCB 布局最紧凑</text>
+    <text x="680" y="416" class="body">• 必须在一个 PWM 周期内两个有效矢量时刻分时采样</text>
+    <text x="680" y="438" class="muted">代偿：扇区边界与低调制区需双边移相保障最小采样窗</text>
+  </g>
+
+  <!-- 底部总结栏 -->
+  <rect x="24" y="484" width="1052" height="42" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="550" y="502" text-anchor="middle" class="label-blue">电流重构黄金准则：高电平仅一相导通时母线电阻流过 +I<tspan baseline-shift="sub" font-size="8.5">max</tspan>；两相导通时流过 −I<tspan baseline-shift="sub" font-size="8.5">min</tspan>；全导通或全关断（零矢量）母线无电流</text>
+  <text x="550" y="519" text-anchor="middle" class="muted">硬件要点：采样放大器偏置设为 V<tspan baseline-shift="sub" font-size="8.5">ref</tspan>/2，上电及故障复位必须闭环自校准零偏；过流比较器门限应设于软件过流点之上留出消抖裕度</text>
+</svg>

@@ -18,9 +18,12 @@
 
 关键认知：**测量模式下，"两个跳变之间的时间"由硬件定时器锁存**，软件不参与掐表——这就是输入捕获比"外部中断+读时钟"高级的地方：不丢沿、不抖、不吃 CPU。
 
+> [!TIP]
+> **区分两套易混淆的 `ICU_MODE_*` 枚举**：上表四项属于通道功能模式 `Icu_MeasurementModeType`（`SWS_Icu_00294`，配置期选定）；而全局低功耗接口 `Icu_SetMode()` 接收的则是功耗状态枚举 `Icu_ModeType`（`SWS_Icu_00277`：`ICU_MODE_NORMAL` 与 `ICU_MODE_SLEEP`）。写代码或排查唤醒时别把两者混为一谈。
+
 ### 激活条件：先说清楚等什么沿
 
-Icu_SetActivationCondition 设定通道关心哪个沿：上升/下降/双沿。它决定了硬件何时锁存/计数/通知，**没设置（或设了 NONE）通道就永远不触发**。
+`Icu_SetActivationCondition` 设定通道关心哪个沿：`ICU_RISING_EDGE`（上升沿）、`ICU_FALLING_EDGE`（下降沿）或 `ICU_BOTH_EDGES`（双沿）。它决定了硬件何时锁存/计数/通知，**没配置有效沿或未调用对应启动/使能 API，通道就永远不触发**。
 
 ### 一次信号测量的时序
 
@@ -47,7 +50,7 @@ Icu_SetActivationCondition 设定通道关心哪个沿：上升/下降/双沿。
 | 配置项 | 含义 | 典型值 | 易错点 |
 |---|---|---|---|
 | IcuChannelMode | 四种模式选一 | 按用途选 | 测周期选成边沿计数，结果全是无意义整数 |
-| IcuDefaultStartEdge | 默认激活沿 | ICU_RISING_EDGE | 忘了设/设 NONE，通道永不触发 |
+| IcuDefaultStartEdge | 默认激活沿 | ICU_RISING_EDGE | 忘了配默认沿或未调用启动/使能 API，通道永不触发 |
 | IcuSignalMeasurementProperty | 量什么：周期/高电平/低电平/占空比 | DUTY_CYCLE | 参考沿理解错，ActiveTime 与 PeriodTime 对不上号 |
 | IcuChannelClkSrc | 测量时间基准 | 高频（分辨率） | 频率低则短周期测不准；高则长周期溢出 |
 | IcuNotification | 通知回调 | 新结果/新周期时进 | 高频信号通知风暴，宁可轮询 |
@@ -82,7 +85,7 @@ float App_ReadSensorDuty(void)
     {
         return SENSOR_INVALID;                  /* 信号丢失/未起振，报无效 */
     }
-    return (float)active / (float)period;       /* 0.0~1.0 占空比 */
+    return (float)active / (float)period;       /* 0.0～1.0 占空比 */
 }
 
 /* 另一路：按键长按（边沿检测 + Gpt 超时） */
@@ -92,25 +95,62 @@ void IcuNotification_Key(void)
 }
 ```
 
+> [!WARNING]
+> **高频脉冲严禁开边沿检测通知风暴**：对 kHz 级 PWM 或高速轮速脉冲使用 `ICU_MODE_SIGNAL_EDGE_DETECT` 并开启中断通知，会导致 CPU 疲于进出 ISR 甚至拖垮通信任务。高频测量应改用 `ICU_MODE_SIGNAL_MEASUREMENT`（硬件锁存 + 任务周期轮询）或 `ICU_MODE_TIMESTAMP`（批量缓冲读取）。
+
 ## 易错点与陷阱
 
-1. **通道永不触发**——现象：启动测量后读值恒 0/旧值。原因：激活沿没设（或 NONE）；或未调用 `Icu_StartSignalMeasurement` / `Icu_EnableEdgeDetection`；或引脚没配成输入/复用没选对（Port 层问题）。对策：按 Port 复用→激活沿→启动 API 顺序排查。
+1. **通道永不触发**——现象：启动测量后读值恒 0/旧值。原因：未调用 `Icu_StartSignalMeasurement` / `Icu_EnableEdgeDetection` / `Icu_EnableEdgeCount`；或引脚没配成输入/复用没选对（Port 层问题）。对策：按 Port 复用→激活沿→启动 API 顺序排查。
 2. **测量结果偶尔跳大数**——现象：占空比偶发 200%。原因：高频信号+低时间基准，计数器溢出回绕，高/低电平时长跨了溢出点。对策：提高基准频率并核对最长周期，或驱动/硬件支持链式计数时启用。
 3. **读值抖动/丢沿**——现象：转速显示抖。原因：软件轮询间隔内多个沿只留最后值，或通道没进测量模式而在裸中断计数。对策：用测量模式硬件锁存；轮询周期对齐信号周期；必要时开 averaging/滤波（以实现能力为准）。
 4. **通知风暴**——现象：高频输入时 CPU 全耗在 Icu 回调。原因：`ICU_MODE_SIGNAL_EDGE_DETECT` 模式对 kHz 级信号开通知。对策：改信号测量/边沿计数+低频轮询（或 `ICU_MODE_TIMESTAMP` 批量缓冲）；通知仅用于低频事件。
 5. **双沿理解偏差**——现象：高电平时间读出来像周期。原因：激活条件与"高/低电平时长的参考沿"定义没对齐（SWS 对 RISING/FALLING/BOTH 下的测量语义有精确定义）。对策：拿示波器对一次真值，确认 ActiveTime/PeriodTime 语义再写换算。
 6. **资源与引脚冲突**——现象：加 Icu 通道后某 Pwm 失效。原因：在 S32K（eMIOS/FTM）上同一统一通道在 Pwm/Gpt/Icu 间互斥；在 TC377 上虽 TIM（Icu）与 TOM/ATOM（Pwm/Gpt）独立不冲突，但共享外部 **Port 引脚复用**与 **CMU 时钟簇**。对策：全芯片定时器与引脚规划表统一分配。
 
+> [!CAUTION]
+> **计数器溢出回绕与通道资源互斥**：① 测量低频输入信号时，若基准时钟过快而计数器位宽有限（如 16 bit），单周期内计数器发生回绕会导致占空比突跳或算错；② S32K 的 `eMIOS`/`FTM` 通道在 `Pwm`/`Gpt`/`Icu` 间互斥占用，增删通道前必须核对全芯片资源分配表与 Port 引脚复用表。
+
 ## 面试高频题
 
-1. **Icu 四种模式分别适用什么场景？**
-   答：边沿检测（`ICU_MODE_SIGNAL_EDGE_DETECT`）= 事件通知；边沿计数（`ICU_MODE_EDGE_COUNTER`）= 脉冲累计；信号测量（`ICU_MODE_SIGNAL_MEASUREMENT`）= 周期/占空比，硬件掐表不占 CPU；时间戳（`ICU_MODE_TIMESTAMP`）= 硬件连续记录多跳变时刻缓冲（如齿信号/波形记录）。
-2. **用 Icu 测转速，轮询和通知怎么选？**
-   答：通知适合低频事件；高频信号用测量模式+周期轮询，或边沿计数+固定时间窗差值，避免中断风暴。
-3. **输入捕获比"外部中断里读定时器"好在哪？**
-   答：跳变与时间戳由硬件同拍锁存，无软件延迟抖动；不丢沿；CPU 占用低；还能在睡眠模式下工作（视平台）。
-4. **占空比测量为什么要设激活沿？**
-   答：它定义周期与高电平时长的参考起点，设错则 ActiveTime/PeriodTime 语义全偏。
+**Q1：Icu 四种模式分别适用什么场景？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+按 `Icu_MeasurementModeType`（`SWS_Icu_00294`）分为四种：
+- `ICU_MODE_SIGNAL_EDGE_DETECT`：边沿检测触发通知/查 `Icu_GetInputState()`，用于按键、唤醒等低频外部事件；
+- `ICU_MODE_EDGE_COUNTER`：硬件累计脉冲沿数（`Icu_GetEdgeNumbers()`），用于轮速/流量脉冲统计；
+- `ICU_MODE_SIGNAL_MEASUREMENT`：硬件锁存周期与高低电平时长（`Icu_GetDutyCycleValues()` / `Icu_GetTimeElapsed()`），用于 PWM 传感器解码；
+- `ICU_MODE_TIMESTAMP`：将连续跳变时刻写入环形/线性时间戳缓冲（`Icu_StartTimestamp()`），用于曲轴齿信号与波形序列分析。
+
+</details>
+
+**Q2：用 Icu 测转速，轮询和通知怎么选？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+低频离散事件才用通知；高频转速/PWM 信号务必使用 `ICU_MODE_SIGNAL_MEASUREMENT` 配合周期任务轮询，或用 `ICU_MODE_EDGE_COUNTER` 在固定时间窗内作差算频，避免高频边沿中断打满 CPU。
+
+</details>
+
+**Q3：输入捕获比"外部中断里读定时器"好在哪？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+外部跳变到达的同一时钟拍由硬件直接锁存计数值，完全消除了中断响应延迟与抢占带来的软件掐表抖动；高频脉冲不丢沿、CPU 开销极低，且部分硬件可在低功耗模式下独立工作。
+
+</details>
+
+**Q4：占空比测量为什么要设激活沿？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+激活沿（`ICU_RISING_EDGE` / `ICU_FALLING_EDGE`）决定了测量周期的参考起点与有效电平（`ActiveTime`）定义；如果参考沿设反，硬件锁存的 `ActiveTime` 实际上可能是低电平时长，导致算出的占空比与物理量正好互补颠倒。
+
+</details>
 
 ## 延伸
 

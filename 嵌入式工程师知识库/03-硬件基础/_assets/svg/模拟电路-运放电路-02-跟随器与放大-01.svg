@@ -25,7 +25,7 @@
 
   <!-- Header -->
   <text x="540" y="34" text-anchor="middle" class="title">电压跟随器（阻抗变换器）与汽车 ECU 高阻分压检测全链路</text>
-  <text x="540" y="54" text-anchor="middle" class="subtitle">100% 负反馈实现 Gain = 1（Vout = Vin）· 核心价值：Rin → ∞ 不取流、Rout ≈ 几十 Ω 强带载，化解 ADC 源阻抗陷阱</text>
+  <text x="540" y="54" text-anchor="middle" class="subtitle">100% 负反馈实现 Gain = 1（V<tspan baseline-shift="sub" font-size="8.5">out</tspan> = V<tspan baseline-shift="sub" font-size="8.5">in</tspan>）· 核心价值：Rin → ∞ 不取流、Rout ≈ 几十 Ω 强带载，化解 ADC 源阻抗陷阱</text>
 
   <!-- ==================== LEFT PANEL: VOLTAGE FOLLOWER ==================== -->
   <rect x="24" y="72" width="424" height="328" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
@@ -42,7 +42,7 @@
 
   <!-- Vin to + -->
   <rect x="54" y="164" width="48" height="24" rx="6" ry="6" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.4"/>
-  <text x="78" y="180" text-anchor="middle" class="label-blue" style="font-size:11px;">Vin</text>
+  <text x="78" y="180" text-anchor="middle" class="label-blue" style="font-size:11px;">V<tspan baseline-shift="sub" font-size="8.5">in</tspan></text>
   <line x1="102" y1="176" x2="178" y2="176" stroke="#4A78B8" stroke-width="2.2"/>
   <text x="140" y="168" text-anchor="middle" class="small-muted">I+ ≈ 0</text>
 
@@ -50,13 +50,13 @@
   <line x1="274" y1="196" x2="356" y2="196" stroke="#5B9A4D" stroke-width="2.2" marker-end="url(#arr-green)"/>
   <circle cx="312" cy="196" r="4" fill="#5B9A4D"/>
   <rect x="360" y="184" width="60" height="24" rx="6" ry="6" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
-  <text x="390" y="200" text-anchor="middle" class="label-green" style="font-size:11px;">Vout=Vin</text>
+  <text x="390" y="200" text-anchor="middle" class="label-green" style="font-size:11px;">V<tspan baseline-shift="sub" font-size="8.5">out</tspan>=V<tspan baseline-shift="sub" font-size="8.5">in</tspan></text>
 
   <!-- Direct Negative Feedback Loop -->
   <polyline points="312,196 312,268 144,268 144,216 178,216" fill="none" stroke="#E07B39" stroke-width="2.2"/>
   <rect x="156" y="256" width="144" height="24" rx="6" ry="6" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.1"/>
   <text x="228" y="272" text-anchor="middle" class="label-orange" style="font-size:10.5px;">输出直连反相端 (−)</text>
-  <text x="236" y="302" text-anchor="middle" class="small" style="font-weight:700;">虚短 V− = V+ = Vin  ⇒  Vout = Vin</text>
+  <text x="236" y="302" text-anchor="middle" class="small" style="font-weight:700;">虚短 V− = V+ = V<tspan baseline-shift="sub" font-size="8.5">in</tspan>  ⇒  V<tspan baseline-shift="sub" font-size="8.5">out</tspan> = V<tspan baseline-shift="sub" font-size="8.5">in</tspan></text>
 
   <!-- Impedance Transformation Strip -->
   <rect x="40" y="326" width="392" height="62" rx="8" ry="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
@@ -73,7 +73,7 @@
 
   <!-- KL30 Input Rail -->
   <rect x="494" y="136" width="84" height="30" rx="6" ry="6" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.4"/>
-  <text x="536" y="155" text-anchor="middle" class="label-red" style="font-size:11px;">KL30 9~18V</text>
+  <text x="536" y="155" text-anchor="middle" class="label-red" style="font-size:11px;">KL30 9～18V</text>
 
   <!-- Vertical R1 (470k) & R2 (100k) Divider -->
   <line x1="536" y1="166" x2="536" y2="178" stroke="#D9534F" stroke-width="2.0"/>
@@ -129,10 +129,10 @@
   <rect x="482" y="326" width="558" height="62" rx="8" ry="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
   <text x="761" y="346" text-anchor="middle" class="label-yellow">低静态电流（28 µA）与快速 ADC 采样兼得：分压省电，跟随器降阻至几十 Ω</text>
   <text x="761" y="365" text-anchor="middle" class="small">软件定点还原：Vbat_mv = raw × 3300 × 57 / (4096 × 10)（uint32 零溢出）</text>
-  <text x="761" y="381" text-anchor="middle" class="small-muted">反相单电源偏置提醒：Gain = −1 欲得 Vout = 1.65 − Vin 时，V+ 须偏置在 0.825 V（非 1.65 V）</text>
+  <text x="761" y="381" text-anchor="middle" class="small-muted">反相单电源偏置提醒：Gain = −1 欲得 V<tspan baseline-shift="sub" font-size="8.5">out</tspan> = 1.65 − V<tspan baseline-shift="sub" font-size="8.5">in</tspan> 时，V+ 须偏置在 0.825 V（非 1.65 V）</text>
 
   <!-- Bottom GBW Engineering Constraint Strip -->
   <rect x="24" y="414" width="1032" height="44" rx="10" ry="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.3"/>
   <text x="540" y="433" text-anchor="middle" class="label-purple">运放带宽校核铁律（GBW 增益带宽积）：信号最高频率 f_sig × 闭环增益 Gain &lt; GBW / 10（留 10 倍相位裕度）</text>
-  <text x="540" y="449" text-anchor="middle" class="small">示例：10 kHz 信号 × 增益 11 → 需 GBW &gt; 1.1 MHz（应选 ≥ 3 MHz 运放）；驱动容性负载/长线须串 50~100 Ω 隔离电阻</text>
+  <text x="540" y="449" text-anchor="middle" class="small">示例：10 kHz 信号 × 增益 11 → 需 GBW &gt; 1.1 MHz（应选 ≥ 3 MHz 运放）；驱动容性负载/长线须串 50～100 Ω 隔离电阻</text>
 </svg>

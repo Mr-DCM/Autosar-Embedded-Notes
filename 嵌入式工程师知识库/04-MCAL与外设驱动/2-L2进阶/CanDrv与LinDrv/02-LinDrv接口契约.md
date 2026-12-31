@@ -9,8 +9,8 @@ LIN 是**主机调度型总线**：没有仲裁，主机（通常是网关 ECU�
 
 | 类型 | 直觉 | 谁发帧头 | 谁发数据 |
 |---|---|---|---|
-| M2A（主机→从机） | 主机广播指令 | 主机 | 主机 |
-| A2M（从机→主机） | 主机点名叫号 | 主机 | 被点名的从机 |
+| M2A（Master→Slave，主机发布） | 主机广播指令 | 主机 | 主机 |
+| A2M（Slave→Master，从机发布） | 主机点名叫号 | 主机 | 被点名的从机 |
 | 响应（应答段） | 上表里"数据+校验"那半截 | — | 发布者 |
 
 **帧槽与调度表一句话**：帧槽=时刻表上的一格（本帧帧头+响应+空间的时间），调度表=一格接一格的列车时刻表，主机只按表开车，槽长算错整条线晚点。
@@ -28,6 +28,9 @@ LIN 是**主机调度型总线**：没有仲裁，主机（通常是网关 ECU�
 ![LIN Slave 发送调用链与 TriggerTransmit 现取机制](../../../12-项目实战/2-L2进阶/AUTOSAR-CP项目手册/assets/ch07-23.svg)
 
 > 图：Slave 判定 `Drc=TX` 后按诊断（`sendResponseFlag` 门控）或无条件帧（`PduR_LinIfTriggerTransmit` 现取缓冲）完成响应发送与确认（来源：[《AutoSAR CP开发学习资料》第7章](../../../../AutoSAR%20CP开发学习资料_2026_12_04.html#第-7-章-LIN-通信)）
+
+> [!TIP]
+> **Master 与 Slave 两套交互模型的钥匙**：Master 节点由 `LinIf_MainFunction` 主动推进调度表，调用 `Lin_SendFrame` 发帧头并在下一时隙用 `Lin_GetStatus` 轮询取回状态与 A2M 数据；Slave 节点（AUTOSAR R4.4+）被动等帧头，由中断调用 `LinIf_HeaderIndication` 动态决策 `Drc`（注意：R4.2 枚举叫 `LIN_MASTER_RESPONSE`/`LIN_SLAVE_RESPONSE`/`LIN_SLAVE_TO_SLAVE`，R4.3+ 统一改名为 `LIN_FRAMERESPONSE_TX`/`LIN_FRAMERESPONSE_RX`/`LIN_FRAMERESPONSE_IGNORE`）。
 
 ## 双平台硬件单元对照
 
@@ -71,8 +74,8 @@ void LinIf_MainFunction(void)
     }
 
     const LinIf_ScheduleTableEntryType *e = &CurTable->Entry[u8SlotIdx];
-    Lin_PduType Pdu = { .Pid = e->Pid, .Drc = e->Direction /* LIN_MASTER_RESPONSE / LIN_SLAVE_RESPONSE */ };
-    if (LIN_MASTER_RESPONSE == e->Direction) /* M2A：数据由主机填 */
+    Lin_PduType Pdu = { .Pid = e->Pid, .Drc = e->Direction /* R4.2: LIN_MASTER_RESPONSE/SLAVE_RESPONSE; R4.3+: LIN_FRAMERESPONSE_TX/RX */ };
+    if (LIN_MASTER_RESPONSE == e->Direction) /* M2A：数据由主机填（R4.3+ 为 LIN_FRAMERESPONSE_TX） */
     {
         Pdu.Dl = e->Length;  Pdu.SduPtr = e->BufPtr;
     }
@@ -80,6 +83,9 @@ void LinIf_MainFunction(void)
     /* 注：LinDrv 不感知调度表；整表切换确认由 LinIf 通知 LinSM_ScheduleRequestConfirmation */
 }
 ```
+
+> [!WARNING]
+> **Checksum 错配与诊断帧特例**：LIN 2.x 普通无条件帧默认使用 **Enhanced Checksum**（校验范围含 PID + 数据），而主从诊断帧 **`0x3C` / `0x3D`** 按规范强制使用 **Classic Checksum**（仅校验数据段）。一旦主从或诊断帧校验类型配反，节点必报校验错或超时无响应。
 
 ## 易错点与陷阱
 
@@ -95,16 +101,47 @@ void LinIf_MainFunction(void)
 
 > 图：`Lin_GoToSleepInternal` 设置 `RXWAKE_SET` 后被 `Lin_Isr_TxRx_Internal` 尾部无条件重写 `INTR_MASK` 覆盖的故障根因链（来源：[《AutoSAR CP开发学习资料》第7章](../../../../AutoSAR%20CP开发学习资料_2026_12_04.html#第-7-章-LIN-通信)）
 
+> [!CAUTION]
+> **休眠唤醒双防线**：① LIN 2.2A 规定从机唤醒后最长需 **100 ms** 才能就绪应答，主机发完唤醒脉冲后切忌立即跑调度表，否则首帧必丢；② 从机处理完休眠帧并置位 `RXWAKE_SET` 后，ISR 尾部恢复 Header 接收前必须门控休眠状态，严禁覆盖唤醒中断掩码。
+
 ## 面试高频题
 
-- **Q：LIN 为什么必须有调度表，而 CAN 不用？**
-  A：LIN 无仲裁、主机独裁——从机只在被点名帧槽里说话，谁来点名、何时点名全靠调度表；CAN 有 CSMA 仲裁，节点随时竞争，无需时间表。
-- **Q：M2A/A2M 帧在驱动层有什么区别？**
-  A：帧头都由主机发；区别在响应段发布者：M2A 主机把数据随帧头后送出，A2M 主机只发帧头、等被 ID 点名的从机回数据——驱动配置里的 Direction/TX-RX 就是对这件事的声明。
-- **Q：LinDrv 和 LinIf 的分工？**
-  A：LinDrv 管"一帧"的物理收发（帧头+响应段+中断），LinIf 管"一张表"（调度、切换、休眠唤醒策略、把帧映射到 PDU）——帧级 vs 表级。
-- **Q：Master 模式和 Slave 模式下，LinDrv 与 LinIf 的数据交互方式有什么不同？**
-  A：Master 模式下 `LinDrv` 不感知调度表，`LinIf_MainFunction` 通过 `Lin_SendFrame` 发帧头，并在下一时隙用 `Lin_GetStatus` 轮询取回状态与 A2M 响应指针；Slave 模式下（AUTOSAR R4.4+）则由 `LinDrv` 收到帧头/响应后在中断中回调 `LinIf_HeaderIndication` / `LinIf_RxIndication` / `LinIf_TxConfirmation` / `LinIf_LinErrorIndication`。调度表管理与 `LinSM_ScheduleRequestConfirmation` 完全属于 `LinIf` 职责。
+**Q1：LIN 为什么必须有调度表，而 CAN 不用？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+LIN 是单主机、无仲裁总线，从机绝对禁止主动抢占总线发言，只能在被主机帧头点名的帧槽里应答；谁在什么时候说话全靠调度表确定性编排。CAN 采用 CSMA/CR 非破坏性逐位仲裁，节点随时可竞争总线，因此无需全局时间表。
+
+</details>
+
+**Q2：M2A/A2M 帧在驱动层有什么区别？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+两者的帧头（Break+Sync+PID）都由主机发出；区别在于响应段发布者：M2A（`LIN_FRAMERESPONSE_TX`）由主机随帧头后立即送出数据+校验；A2M（`LIN_FRAMERESPONSE_RX`）主机只发帧头，随后切为接收态等待被点名从机回传响应段。驱动配置中的 `Drc`（方向）正是对此的声明。
+
+</details>
+
+**Q3：LinDrv 和 LinIf 的分工？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+**帧级 vs 表级**：`LinDrv` 只负责“单帧”的物理收发（产生 Break/Sync/PID、发/收响应段、硬件校验与休眠唤醒脉冲），完全不知道调度表的存在；`LinIf` 负责“整表”管理（调度表推进、切表确认 `LinSM_ScheduleRequestConfirmation`、超时/错帧策略、将帧映射为上下层 PDU）。
+
+</details>
+
+**Q4：Master 模式和 Slave 模式下，LinDrv 与 LinIf 的数据交互方式有什么不同？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+- **Master 模式**：`LinIf_MainFunction` 周期调用 `Lin_SendFrame` 发帧头，并在下一时隙调用 `Lin_GetStatus` 轮询获取上一帧状态（`LIN_RX_OK`/`LIN_TX_OK` 等）与 A2M 接收数据指针；
+- **Slave 模式（AUTOSAR R4.4+）**：`LinDrv` 收到帧头或响应后直接在中断上下文回调 `LinIf_HeaderIndication`（询问 `Drc`）、`LinIf_RxIndication`、`LinIf_TxConfirmation` 与 `LinIf_LinErrorIndication`。
+
+</details>
 
 ## 延伸
 

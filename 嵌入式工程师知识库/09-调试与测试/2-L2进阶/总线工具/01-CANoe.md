@@ -3,6 +3,9 @@
 > 一句话定位：Vector 的总线仿真与分析全家桶底座——DBC 加载、通道映射、Trace/Graphic 窗口、仿真节点一站搞定，台架调试 CAN/LIN/FlexRay 的主战场。
 > 等级：L2 ｜ 前置：[从一个坏掉的ECU说起-调试全景](../../00-入门导读/01-从一个坏掉的ECU说起-调试全景.md)
 
+> [!TIP]
+> **台架三件套分工口诀**：**CANoe 管线上行为**（仿真节点/Trace/Statistics/错误帧），**CANape 管 ECU 内部**（XCP 标定与 DAQ 测量），**CANdela/ODX 管诊断字典**。排“发没发/丢没丢”先看 CANoe Trace，再回 ECU 内部。
+
 ## 原理
 
 CANoe 工程的本质是**在 PC 上重建一条虚拟总线**：真实 ECU（被测件）经 VN1630/VN7640 等硬件接口卡接入，缺席的 ECU 由 PC 上的**仿真节点**（CAPL/模型）扮演，两者在 CANoe 内部总线里混跑。于是你能"缺谁补谁"——只挂一块被测 ECU，其余全网用仿真节点搭起来做台架。
@@ -85,6 +88,9 @@ CANoe 工程的本质是**在 PC 上重建一条虚拟总线**：真实 ECU（�
 
 ## 易错点与陷阱
 
+> [!CAUTION]
+> **Error Frames 盲区警示**：CANoe Trace 默认过滤器可能隐藏或弱化错误帧显示，busoff 现场切勿只看正常报文列表；务必勾选 **Error Frames** 过滤并在 **Statistics** 窗口盯紧 `Busload` 与错误帧计数，同时确保硬件通道映射与 `DBC` 通道号一致。
+
 1. **现象：Trace 里报文显示原始 hex、信号名不解析。原因：DBC 没加载或没绑定到对应通道。对策：Databases 页核对 DBC 与通道绑定；改完 DBC 要重起测量才生效。**
 2. **现象：真实 ECU 报文进不来，仿真节点自嗨。原因：Channel Mapping 映错硬件通道，或 VN 驱动被别的程序占用。对策：Vector Hardware Config 里确认通道占用；Mapping 页重新指认，Error 窗口看驱动报错。**
 3. **现象：busoff 时 CANoe 一片绿，以为天下太平。原因：默认视图不显错误帧/错误计数。对策：Trace 过滤里勾上 Error Frames；Statistics 看 bus load 与 error 统计；配合 [busoff恢复策略](../../../05-汽车网络通讯/1-L1基础/CAN/总线错误与恢复/02-busoff恢复策略.md) 分析。**
@@ -95,16 +101,40 @@ CANoe 工程的本质是**在 PC 上重建一条虚拟总线**：真实 ECU（�
 ## 面试高频题
 
 **Q1：CANoe 和 CANalyzer 的区别？**
-答：定位不同——CANalyzer 是纯分析工具（抓包/统计/简单发注），不能跑节点仿真与测试自动化；CANoe 是仿真+测试+分析平台，可建仿真节点、跑 Test Configuration/TSE、做 HIL。日常排障 CANalyzer 够用，台架开发与自动化回归必须 CANoe。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+定位不同——CANalyzer 是纯分析工具（抓包/统计/简单发注），不能跑节点仿真与测试自动化；CANoe 是仿真+测试+分析平台，可建仿真节点、跑 Test Configuration/TSE、做 HIL。日常排障 CANalyzer 够用，台架开发与自动化回归必须 CANoe。
+
+</details>
 
 **Q2：怎么用 CANoe 验证一个周期报文发送超时缺陷？**
-答：三步——Statistics 窗口看该 ID 的 max 周期是否超 DBC 标称（含抖动容限）；Graphic 窗口对该信号设触发条件抓丢失瞬间的总线状态；同步 Trace 过滤错误帧确认是否总线异常（如错误帧风暴、busoff）导致，最终区分"应用没发"还是"总线上丢了"。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+三步——Statistics 窗口看该 ID 的 max 周期是否超 DBC 标称（含抖动容限）；Graphic 窗口对该信号设触发条件抓丢失瞬间的总线状态；同步 Trace 过滤错误帧确认是否总线异常（如错误帧风暴、busoff）导致，最终区分"应用没发"还是"总线上丢了"。
+
+</details>
 
 **Q3：什么是 restbus 仿真？怎么搭？**
-答：让被测 ECU 以为全网都在：其余 ECU 的周期/事件报文由 CANoe 仿真节点按 DBC 发出。搭法是 DBC 里每个 Tx 节点建对应仿真节点（或直接右键节点 → Set node as simulated），节点带 CAPL 循环发送；优点是单件台架即可测网络交互（如 NM 报文、丢失检测）。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+让被测 ECU 以为全网都在：其余 ECU 的周期/事件报文由 CANoe 仿真节点按 DBC 发出。搭法是 DBC 里每个 Tx 节点建对应仿真节点（或直接右键节点 → Set node as simulated），节点带 CAPL 循环发送；优点是单件台架即可测网络交互（如 NM 报文、丢失检测）。
+
+</details>
 
 **Q4：台架上 NM 不睡眠/假醒，CANoe 怎么配合？**
-答：用 Trace/Graphic 观察 NM 报文的发送源与周期；把无关仿真节点的 NM 报文停发做变量隔离（Panel 开关控制）；对照 [睡眠与假醒](../../../05-汽车网络通讯/2-L2进阶/网络管理/03-睡眠与假醒.md) 的状态机逐个排查哪个节点持续持有网络请求（`CanNm_NetworkRequest`）发送 NM PDU 或在 CBV 中置位 Repeat Message Request（注：Ring 报文属于早期 OSEK NM，AUTOSAR CanNm 为无中心广播状态机，无 Ring 报文）。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+用 Trace/Graphic 观察 NM 报文的发送源与周期；把无关仿真节点的 NM 报文停发做变量隔离（Panel 开关控制）；对照 [睡眠与假醒](../../../05-汽车网络通讯/2-L2进阶/网络管理/03-睡眠与假醒.md) 的状态机逐个排查哪个节点持续持有网络请求（`CanNm_NetworkRequest`）发送 NM PDU 或在 CBV 中置位 Repeat Message Request（注：Ring 报文属于早期 OSEK NM，AUTOSAR CanNm 为无中心广播状态机，无 Ring 报文）。
+
+</details>
 
 ## 延伸
 

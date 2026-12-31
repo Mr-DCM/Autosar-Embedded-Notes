@@ -39,7 +39,7 @@
   <!-- Step 1: KL30 Entry -->
   <rect x="44" y="176" width="136" height="84" rx="10" ry="10" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.8"/>
   <text x="112" y="204" text-anchor="middle" class="label-red" font-size="13">KL30 常电</text>
-  <text x="112" y="224" text-anchor="middle" class="small" font-size="11">12 V（9~16 V）</text>
+  <text x="112" y="224" text-anchor="middle" class="small" font-size="11">12 V（9～16 V）</text>
   <text x="112" y="242" text-anchor="middle" class="small-muted" font-size="10">冷启 6V / 抛负载</text>
 
   <!-- Step 2: Frontend Protection -->
@@ -94,7 +94,7 @@
   <!-- Lower Standby Branch: Always-On Sleep LDO -->
   <line x1="398" y1="354" x2="424" y2="354" stroke="#7B5FB5" stroke-width="2.2" marker-end="url(#arr-purple)"/>
   <rect x="428" y="320" width="212" height="68" rx="10" ry="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.6"/>
-  <text x="534" y="344" text-anchor="middle" class="label-purple" font-size="12">休眠常电 LDO（超低静态 Iq）</text>
+  <text x="534" y="344" text-anchor="middle" class="label-purple" font-size="12">休眠常电 LDO（超低静态 I<tspan baseline-shift="sub" font-size="8.5">q</tspan>）</text>
   <text x="534" y="363" text-anchor="middle" class="small" font-size="10.5">KL30 直供 · μA 级静态功耗</text>
   <text x="534" y="379" text-anchor="middle" class="small-muted" font-size="10">（或 SBC 内置常电稳压通道）</text>
 

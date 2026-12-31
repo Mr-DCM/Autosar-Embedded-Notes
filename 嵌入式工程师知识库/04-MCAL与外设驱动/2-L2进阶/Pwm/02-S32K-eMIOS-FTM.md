@@ -17,7 +17,10 @@ eMIOS（Enhanced Modular Input Output Subsystem）的核心概念是 **UC（Unif
 | MC(MCB) | 模计数器（缓冲） | 当"总线时间基准"，给别的通道共用计数器 |
 | SAIC / IPM | 单动作捕获 / 脉冲测量 | 输入侧（Icu 用，见 [Gpt/02-Icu输入捕获](../Gpt与Icu/02-Icu输入捕获.md)） |
 
-**Master Bus 机制**是 eMIOS 的省资源设计：少数通道跑成 MC 模式当"公共时间基准"，一堆 OPWMB 通道挂在同一条 Master Bus 上共享计数器——每路只需存自己的比较值。MCAL 配置工具会替你分配谁当 Master、谁挂总线，但**通道模式决定它能挂在哪条总线**，理解这点才能看懂工具报的冲突。
+**Master Bus 机制**是 eMIOS 的省资源设计：只有固定编号的通道才能运行在 `MC/MCB` 模式充当"公共时间基准"，其余 `OPWMB`/`OPWMCB` 通道挂在同一条 Master Bus 上共享计数器——每路只需存自己的比较值。MCAL 配置工具会替你分配谁当 Master、谁挂总线，但**通道模式与物理通道号共同决定它能挂在哪条总线**，理解这点才能看懂工具报的冲突。
+
+> [!TIP]
+> **eMIOS Master Bus 同频同相 vs 独立变频取舍**：挂载到同一条 Master Bus 的输出通道共享同一个模计数器与周期，天然**同频同相**，但也意味着它们**无法各自独立变频**；需要不同频率的通道必须分配到不同的 Master Bus 上。
 
 ### FTM：S32K1xx 专属，死区内建
 
@@ -82,7 +85,8 @@ void PwmNotification_MotorU(void)
 }
 ```
 
-> 底层是 eMIOS 还是 FTM，取决于配置的映射；应用代码完全一致——这正是 MCAL 分层价值的直接体现。
+> [!WARNING]
+> **占空比满量程与同步采样红线**：AUTOSAR `Pwm_SetDutyCycle()` 以 `0x8000` 表示 100%（而非 `0xFFFF` 或 `100`）；底层是 eMIOS 还是 FTM 由配置映射层消化，应用代码完全一致。另外电机相电流采样切勿依赖软件边沿回调触发 ADC，优先采用硬件触发链路（S32K3xx 用 `OPWMT → BCTU → SAR_ADC`，S32K1xx 用 `FTM → PDB → ADC`）。
 
 ## 易错点与陷阱
 
@@ -92,16 +96,46 @@ void PwmNotification_MotorU(void)
 4. **分辨率不够还不自知**——现象：占空比小步进没反应。原因：tick 低+周期短，比较值只剩几个台阶。对策：算一遍"每 1% 占空比对应几个 tick"，低于 10 就升 tick 或改周期。
 5. **MCAL 与 CDD 争抢同一 FTM/eMIOS 实例或时基**——现象：MCAL Pwm 波形突然变周期或失相。原因：S32K3xx 上 CDD 改写了 MCAL 所用的 eMIOS Master Bus（`MC/MCB`）计数基准，或 S32K1xx 上 CDD 操作同一 FTM 实例的全局分频/写保护寄存器。对策：建立项目级外设/通道/Master Bus 资源规划表，一实例或一通道一个 owner。
 
+> [!CAUTION]
+> **量产死区与外设归属红线**：死区长度必须按功率管数据手册的**最坏关断时间（低温/老化）+ 驱动器延迟裕量**计算并在示波器上实测双管关断间隙；同芯片上 S32K1xx 仅有 `FTM`、S32K3xx 仅有 `eMIOS`，同一实例的全局时基/写保护寄存器严禁由 MCAL 与 CDD 双头写入。
+
 ## 面试高频题
 
 1. **eMIOS 的 Master Bus 是干嘛的？**
-   答：MC/MCB 模式通道充当公共时间基准，多个输出通道共享计数器，省资源且天然同频同相。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+只有特定物理通道支持以 `MC/MCB` 模式充当公共时间基准，多个输出通道共享同一个计数器，既节省寄存器资源又天然同频同相；但挂在同一条 Master Bus 上的通道周期被强制绑定，需要独立变频时必须拆到不同总线。
+
+</details>
+
 2. **OPWMB、OPWMCB 和 OPWMT 差异？**
-   答：OPWMB 为边沿对齐（带缓冲），OPWMCB 为中心对齐（支持死区，谐波友好），OPWMT 则在周期内可编程时刻产生触发输出，用于同步触发 BCTU/SAR_ADC 采样。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+`OPWMB` 为边沿对齐（带影子缓冲），`OPWMCB` 为中心对齐（对称三角波且支持可编程死区，电机谐波友好），`OPWMT` 则在周期内可编程时刻产生触发输出，用于同步触发 `BCTU / SAR_ADC` 采样。
+
+</details>
+
 3. **FTM 死区怎么工作？要配多长？**
-   答：S32K1xx FTM 通过 `FTM_DEADTIME` 硬件死区插入器在互补通道切换时强制双关断一段可配时长；长度按管子最坏关断时间+裕量。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+S32K1xx FTM 通过 `FTM_DEADTIME` 硬件死区插入器在互补通道切换时强制双关断一段可配时长；长度必须大于功率管最坏关断时间与门极驱动延时的总和并留足裕量。
+
+</details>
+
 4. **为什么 MCAL 下应用代码感知不到 FTM（S32K1xx）或 eMIOS（S32K3xx）？**
-   答：通道映射在配置层完成，标准 API（如 `Pwm_SetDutyCycle`、`Pwm_SetPeriodAndDuty`）只操作逻辑通道；跨平台移植时只需重新配置 MCAL，无需修改上层应用代码。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+通道映射、时钟源（K1 `SCG/PCC`、K3 `MC_CGM/MC_ME`）与外设模式差异全部封装在 MCAL 配置层，标准 API（如 `Pwm_SetDutyCycle`、`Pwm_SetPeriodAndDuty`）只操作逻辑通道；跨平台移植时只需重新配置 MCAL，无需修改上层应用代码。
+
+</details>
 
 ## 延伸
 

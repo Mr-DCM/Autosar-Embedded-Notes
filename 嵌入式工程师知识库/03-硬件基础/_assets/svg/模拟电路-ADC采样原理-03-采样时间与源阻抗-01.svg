@@ -40,7 +40,7 @@
 
   <!-- External Sensor / Divider -->
   <rect x="52" y="176" width="56" height="40" rx="8" ry="8" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
-  <text x="80" y="194" text-anchor="middle" class="label-orange" style="font-size:11px;">Vin</text>
+  <text x="80" y="194" text-anchor="middle" class="label-orange" style="font-size:11px;">V<tspan baseline-shift="sub" font-size="8.5">in</tspan></text>
   <text x="80" y="209" text-anchor="middle" class="small-muted" style="font-size:9.5px;">传感器源</text>
   <line x1="108" y1="196" x2="128" y2="196" stroke="#E07B39" stroke-width="2.2"/>
 
@@ -86,12 +86,12 @@
   <line x1="395" y1="281" x2="413" y2="281" stroke="#5A6B84" stroke-width="1.6"/>
   <line x1="400" y1="286" x2="408" y2="286" stroke="#5A6B84" stroke-width="1.3"/>
   <text x="428" y="248" text-anchor="start" class="label-purple" style="font-size:11px;">Ch 保持电容</text>
-  <text x="428" y="264" text-anchor="start" class="small-muted">5~15 pF 级</text>
+  <text x="428" y="264" text-anchor="start" class="small-muted">5～15 pF 级</text>
   <text x="428" y="280" text-anchor="start" class="small-muted">残留上通道 V0</text>
 
   <!-- Formula Strip inside Left Panel -->
   <rect x="40" y="344" width="508" height="44" rx="8" ry="8" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.2"/>
-  <text x="294" y="363" text-anchor="middle" class="label-yellow" style="font-size:11px;" font-size="11">充电时间常数 τ = (Rs + Ron) × Ch · V_Ch(t) = Vin − (Vin − V0)·e^(−t/τ)</text>
+  <text x="294" y="363" text-anchor="middle" class="label-yellow" style="font-size:11px;" font-size="11">充电时间常数 τ = (Rs + Ron) × Ch · V_Ch(t) = V<tspan baseline-shift="sub" font-size="8.5">in</tspan> − (V<tspan baseline-shift="sub" font-size="8.5">in</tspan> − V0)·e^(−t/τ)</text>
   <text x="294" y="379" text-anchor="middle" class="small-muted" font-size="10.5">多通道切换后若 Ch 带前通道残压 V0 且采样窗太短 → 读数偏低或随扫描顺序串扰</text>
 
   <!-- ==================== RIGHT PANEL: EXPONENTIAL SETTLING CURVE ==================== -->
@@ -113,7 +113,7 @@
   <line x1="648" y1="322" x2="648" y2="148" stroke="#5A6B84" stroke-width="1.6"/>
   <!-- Target Vin 100% Dashed Line -->
   <line x1="648" y1="162" x2="1010" y2="162" stroke="#5B9A4D" stroke-width="1.3" stroke-dasharray="5,3"/>
-  <text x="642" y="166" text-anchor="end" class="label-green" style="font-size:10.5px;">Vin</text>
+  <text x="642" y="166" text-anchor="end" class="label-green" style="font-size:10.5px;">V<tspan baseline-shift="sub" font-size="8.5">in</tspan></text>
   <text x="642" y="326" text-anchor="end" class="small-muted">0</text>
   <text x="1026" y="338" text-anchor="end" class="small-muted">t (τ)</text>
 
@@ -147,7 +147,7 @@
   <rect x="854" y="246" width="166" height="58" rx="8" ry="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.3"/>
   <text x="937" y="264" text-anchor="middle" class="label-green" style="font-size:11px;">12-bit &lt; ½LSB 门槛</text>
   <text x="937" y="280" text-anchor="middle" class="small">t ≥ τ·ln(2^13) ≈ 9.01τ</text>
-  <text x="937" y="295" text-anchor="middle" class="small-muted">工程留余量取 15~20τ</text>
+  <text x="937" y="295" text-anchor="middle" class="small-muted">工程留余量取 15～20τ</text>
 
   <text x="819" y="372" text-anchor="middle" class="small">现场铁证：采样时间翻倍后读数变化 &gt; 2 LSB → 100% 坐实源阻抗/采样窗不足</text>
 

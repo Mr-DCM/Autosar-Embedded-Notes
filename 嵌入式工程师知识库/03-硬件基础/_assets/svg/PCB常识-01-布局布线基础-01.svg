@@ -40,7 +40,7 @@
   <!-- PCB Stackup Cross-Section / Loop Illustration -->
   <!-- Solid GND Plane Layer -->
   <rect x="64" y="218" width="416" height="26" rx="4" ry="4" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
-  <text x="272" y="235" text-anchor="middle" class="label-green" style="font-size:11px;">完整参考地平面（GND Plane，紧邻信号层，h ≈ 0.1~0.2 mm）</text>
+  <text x="272" y="235" text-anchor="middle" class="label-green" style="font-size:11px;">完整参考地平面（GND Plane，紧邻信号层，h ≈ 0.1～0.2 mm）</text>
 
   <!-- Driver Chip & Receiver Chip -->
   <rect x="64" y="144" width="84" height="54" rx="8" ry="8" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.6"/>
@@ -65,7 +65,7 @@
   <text x="272" y="198" text-anchor="middle" class="label-green" style="font-size:11px;">环路面积 A 极小 · 磁场高度抵消</text>
 
   <text x="272" y="272" text-anchor="middle" class="small">高频回流自动聚在信号线正下方（电感最小路径）</text>
-  <text x="272" y="292" text-anchor="middle" class="label-green" style="font-size:11px;">→ 环路面积减半 = 辐射直降 6 dB，特性阻抗 Z0 稳定</text>
+  <text x="272" y="292" text-anchor="middle" class="label-green" style="font-size:11px;">→ 环路面积减半 = 辐射直降 6 dB，特性阻抗 Z<tspan baseline-shift="sub" font-size="8.5">0</tspan> 稳定</text>
   <text x="272" y="310" text-anchor="middle" class="small-muted">电源路径同理：KL30 → 防护 → DCDC → 负载粗短直连，不绕板</text>
 
   <!-- ==================== RIGHT PANEL: LARGE LOOP ANTENNA (BAD) ==================== -->
@@ -104,6 +104,6 @@
 
   <!-- Bottom Rule Strip -->
   <rect x="24" y="358" width="1012" height="44" rx="10" ry="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.3"/>
-  <text x="530" y="377" text-anchor="middle" class="label-yellow">布线四铁律：电源粗短（1 oz 铜 0.3 mm ≈ 1 A，1 mm ≈ 2.5~3 A）· 信号短直（45° 拐角）· CAN 差分 120 Ω 等长伴行 · 完整参考地</text>
+  <text x="530" y="377" text-anchor="middle" class="label-yellow">布线四铁律：电源粗短（1 oz 铜 0.3 mm ≈ 1 A，1 mm ≈ 2.5～3 A）· 信号短直（45° 拐角）· CAN 差分 120 Ω 等长伴行 · 完整参考地</text>
   <text x="530" y="393" text-anchor="middle" class="small">软件工程师评审必查：复位/Boot/CAN RXD/唤醒测试点是否预留？调试口（SWD/JTAG）与 Boot 电阻是否可达？</text>
 </svg>

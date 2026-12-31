@@ -28,6 +28,10 @@ AUTOSAR MCAL 的 Pwm 模块只规定**标准接口**（`Pwm_Init`、`Pwm_SetDuty
 - **通知（Notification）**：边沿/周期事件走 GTM 的 SRC 中断节点进入 CPU；
 - **资源共享与互斥边界**：在 TC377 GTM 中，**TOM/ATOM（输出，供 `Pwm` 与 `Gpt` 使用）** 与 **TIM（输入捕获，供 `Icu` 使用）** 是彼此独立的硬件子模块，因此 **不存在 `Pwm` 与 `Icu` 争抢同一条 GTM 定时器通道的情况**（那是 S32K FTM/eMIOS 统一通道的特征）。真正存在通道级互斥的是 **`Pwm` 与 `Gpt` 共争 TOM/ATOM 通道**；而 `Pwm` 与 `Icu` 仅在**外部 Port 引脚复用或 CMU 时钟源规划**层面存在共享约束，配置工具会做资源检查（检查粒度以工具与驱动版本为准）。
 
+> [!TIP]
+> **破除 S32K 惯性思维：TC377 上 `Pwm` 只和 `Gpt` 抢通道，不和 `Icu` 抢通道**
+> 硬件架构决定了：**`TOM`/`ATOM` = 输出资源池（`Pwm` 与 `Gpt` 互斥分配）**；**`TIM` = 独立输入捕获资源池（专供 `Icu`）**。因此在 EB tresos 做冲突检查时，重点防 `Pwm` 和 `Gpt` 撞上同一物理 TOM/ATOM 通道，而 `Pwm` 与 `Icu` 只需避开 Port 引脚撞车与 CMU 分频规划冲突。
+
 ### MCAL 生成代码与 iLLD 的关系
 
 - EB tresos 生成的是**配置代码**（`Pwm_Cfg.c`/`Pwm_PBcfg.c` 一类）+ 标准接口的静态代码骨架；
@@ -54,6 +58,10 @@ MCAL 配置语义 → GTM 落点对照（具体 SFR 位定义查 UM GTM 章节�
 | Pwm 与 Gpt 通道 | 共享 TOM/ATOM 资源池，互斥分配 | 配置期通道冲突检查（Icu 另用独立 TIM 子模块） |
 
 `Pwm_SetDutyCycle` 的占空比按 AUTOSAR 规范以 0x8000 表示 100%（16 位表示法，具体以所采用规范的 SWS 定义为准）——换算错误会出现"占空比只有一半"的经典现象。
+
+> [!WARNING]
+> **AUTOSAR `Pwm_SetDutyCycle()` 经典的 `0x8000` 占空比误区**
+> `DutyCycle` 参数范围不是 `0～100` 也不是 `0～0xFFFF`，而是 **`0x0000`（0%）到 `0x8000`（100%）**！常见翻车：以为 `0xFFFF` 是 100% 于是传入 `0x8000` 期望得到 50%，结果直接输出 100% 满占空；或传入百分比 `50`，实际只得到 `0.15%` 窄脉冲。
 
 ## 双平台对照
 
@@ -83,6 +91,10 @@ Pwm_SetOutputToIdle(PwmChannel_0);     /* 输出回空闲态 */
 
 若同一工程里 CDD 又用 iLLD 碰 GTM：**初始化次序与通道/时钟归属要在集成设计里写死**（谁拥有 GTM 全局配置、谁只碰自己的通道），否则相互冲掉。
 
+> [!CAUTION]
+> **MCAL 与 iLLD/CDD 共用 GTM 的集成红线**
+> 严禁在 CDD 中绕过 `Pwm` MCAL 直接改写已归属 MCAL 通道的 `CM0`/`CM1` 或 `CMU` 全局分频寄存器！一旦两边同时初始化 `GTM`/`CMU`，后执行的初始化会直接抹掉先前的通道使能与时钟设置；跨路线共存必须在架构文档中按子模块/通道物理切分所有权。
+
 ## 易错点与陷阱
 
 - **逻辑通道号 ≠ GTM 物理通道号**：排查时先查分配表，别按界面序号猜硬件通道。
@@ -97,15 +109,49 @@ Pwm_SetOutputToIdle(PwmChannel_0);     /* 输出回空闲态 */
 ## 面试高频题
 
 1. **MCAL Pwm 底层落到哪里？画出链路。**
-   答：应用/RTE → Pwm 标准接口 → 英飞凌 Pwm 驱动（逻辑→物理通道映射）→ GTM（CMU 时钟、TOM/ATOM 比较值、输出映射）→ 引脚。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+应用/RTE → `Pwm` 标准接口 → 英飞凌 Pwm 驱动（逻辑→物理通道映射）→ GTM（CMU 时钟、TOM/ATOM 比较值、输出映射）→ Port 引脚。
+
+</details>
+
 2. **Pwm 和 Gpt / Icu 在 GTM 上会如何冲突？**
-   答：在 TC377 GTM 中，TOM/ATOM（输出）与 TIM（输入捕获）是独立子模块：`Pwm` 与 `Gpt` 会通道级互斥争抢同一 TOM/ATOM 通道；而 `Pwm` 与 `Icu` 各自用 TOM/ATOM 与 TIM，不抢定时器通道，仅需避开外部 Port 引脚复用冲突并规划好 CMU 时钟。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+在 TC377 GTM 中，TOM/ATOM（输出）与 TIM（输入捕获）是独立子模块：`Pwm` 与 `Gpt` 会通道级互斥争抢同一 TOM/ATOM 通道；而 `Pwm` 与 `Icu` 各自用 TOM/ATOM 与 TIM，不抢定时器通道，仅需避开外部 Port 引脚复用冲突并规划好 CMU 时钟。
+
+</details>
+
 3. **PWM 不输出，你的排查顺序？**
-   答：GTM 使能/时钟 → 通道初始化与映射 → CMU 时钟源 → 通道/输出使能 → 引脚复用与覆盖 → 空闲/安全态，最后回参数层（背本文决策树）。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+GTM 使能/时钟（`Mcu`）→ 通道初始化与映射 → CMU 时钟源 → 通道/输出使能（`ENDIS`/`OUTEN`）→ 引脚复用与覆盖（`Port`）→ 空闲/安全态，最后回周期/占空比参数层。
+
+</details>
+
 4. **Pwm_SetDutyCycle 的参数含义？**
-   答：AUTOSAR 用 16 位占空表示，0x8000 对应 100%（以所依据 SWS 为准）；驱动内部换算成通道比较值。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+AUTOSAR 用 16 位定点比例表示占空比，`0x0000` 对应 0%，`0x8000` 对应 100%（以所依据 SWS 为准）；驱动内部按当前周期换算成通道比较值并写入影子寄存器。
+
+</details>
+
 5. **EB tresos 生成的代码和 iLLD 是什么关系？**
-   答：tresos 生成 MCAL 配置与标准接口集成层；iLLD 是独立厂商底层库。MCAL 驱动实现与 iLLD 同厂同思路但相互独立，共存时要管好资源归属。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+tresos 生成 MCAL 配置（`Pwm_Cfg.c`/`Pwm_PBcfg.c`）与标准接口集成层；iLLD 是独立厂商底层库。MCAL 驱动实现与 iLLD 同厂同思路但相互独立，共存时必须在集成设计中划清资源与时钟初始化归属。
+
+</details>
 
 ## 延伸
 

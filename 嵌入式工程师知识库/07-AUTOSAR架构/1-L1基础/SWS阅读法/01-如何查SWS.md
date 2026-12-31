@@ -48,6 +48,17 @@
 
 一次走查同时用到了：概述定位→行为条目→配置项三段式，这就是三步法的肌肉记忆版。
 
+### 高频模块 SWS 前缀速查（防搜错文档）
+
+| 模块前缀 | 所属模块与文档名关键词 | 典型条目示例 | 易混淆对端 |
+|---|---|---|---|
+| `SWS_Can_` | MCAL CanDrv（`CANDriver`） | `[SWS_Can_00233]` | 别与 `CanIf`/`CanNm` 混为一谈 |
+| `SWS_CanIf_` | CAN 接口层（`CANInterface`） | `[SWS_CanIf_00007]` | 路由收发校验在这里查，不在 `Can` |
+| `SWS_CanSM_` | CAN 状态管理（`CANStateManager`） | `[SWS_CanSM_00388]` | BusOff 恢复状态机在这里，不在 `CanNm` |
+| `SWS_CanNm_` | CAN 网络管理（`CANNetworkManagement`） | `[SWS_CanNm_00109]` | 超时/休眠状态转移在这里查 |
+| `SWS_Com_` / `SWS_Dcm_` | 信号通信（`Communication`）/ 诊断（`DiagnosticCommunicationManager`） | `[SWS_Com_00368]` / `[SWS_Dcm_00253]` | UDS 服务行为查 `Dcm`，DTC 存储查 `Dem` |
+| `SWS_EcuM_` / `SWS_BswM_` | 上下电状态管理 / 规则仲裁管理 | `[SWS_EcuM_02951]` / `[SWS_BswM_00046]` | 机制时序查 `EcuM`，规则策略查 `BswM` |
+
 ### 官网下载与本地检索技巧
 
 - **下载路径**：AUTOSAR 官网 → Development → Classic Platform（或 Adaptive）→ 选版本（如 R19-11）→ Document List 里按类别（Specification/Template/Report）勾选下载 PDF 包；旧版 R4.x 在同一页归档区；
@@ -56,11 +67,19 @@
 - **认编号不认页码**：引用规范一律带条目号 `SWS_Can_00xxx`（PDF 里可搜），页码换版就漂移；
 - **对照 BSWMD**：SWS 配置项章节 ↔ tresos 里打开该模块 xdm 的 Calculator/校验规则，两边互证最稳。
 
+> [!TIP]
+> **实战检索速赢配方**：PDF 搜索框直接搜 **`[SWS_模块前缀_`** 或 **`Configuration Parameter`**，10 秒直达规范核心；写缺陷单/评审意见一律贴 **`[SWS_xxx_00xxx]` 条目编号**，绝不贴“第 XX 页”，换小版本文档也不会漂移失效。
+
 ## 配置层/工程关联
 
 - tresos 报的配置校验错误（"value out of range"），最终依据就是 SWS 配置规范 + BSWMD 定义——报错信息里的参数名直接回 SWS 搜，别瞎试值；
 - 评审配置 diff 时，每个"改了值的参数"都应能在 SWS 配置规范里找到它影响的行为条款（见 [04-diff-review技巧](../../2-L2进阶/方法论与ARXML/04-diff-review技巧.md)）；
 - OEM 差异化需求落 ARXML 时，用 TPS（如 TPS_ECUC）确认语法——手改 arxml 前必读。
+
+> [!WARNING]
+> **版本锁死与前置条件防踩坑**：
+> 1. 查之前先看项目锁定的 AUTOSAR 版本（如 `R4.2.2` vs `R19-11`），跨版本混查会导致参数范围、条目编号甚至状态转移逻辑完全错位；
+> 2. 查 API 时绝不能只扫函数签名，必须连带阅读同条目的 **`Reentrancy` / `Precondition` / `ISR 上下文限制`**（比如能否在 Cat2 ISR 调用、是否要求模块先完成 Init）。
 
 ## 易错点与陷阱
 
@@ -70,16 +89,46 @@
 4. **混淆 SWS 与 RS**：SWS 讲实现行为，RS 讲需求动机；配置项的行为定义在 SWS，别在 RS 里找不到参数而怀疑人生；
 5. **忽略 BSWMD 与 SWS 的对应关系**：SWS 配置项表的每个参数在 BSWMD 里都有定义节点，配置工具报"未知容器"时，先比对 BSWMD 版本。
 
+> [!CAUTION]
+> **评审与跨团队争议裁决铁律**：任何涉及 OEM、Tier1 或 BSW 供应商之间的模块行为争议，严禁拿百度/CSDN 二手笔记或“以前项目一直这样”当依据，必须在当前项目锁定版本的官方 SWS + BSWMD 中贴出精确条目编号与约束原文闭环。
+
 ## 面试高频题
 
 1. SWS、RS、BSWMD、TPS 分别是什么？查一个模块的配置参数范围应该看哪份？
-   答：RS 讲模块存在的需求动机，SWS 讲 API/行为/配置/时序（主战场），BSWMD 是配置容器树的 arxml 形式化定义，TPS 管 ARXML 元模型语法。查参数范围看 SWS 的 Configuration Specification 章节，再与 BSWMD/配置工具定义互证。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+RS 讲模块存在的需求动机，SWS 讲 API/行为/配置/时序（主战场），BSWMD 是配置容器树的 arxml 形式化定义，TPS 管 ARXML 元模型语法。查参数范围看 SWS 的 Configuration Specification 章节，再与 BSWMD/配置工具定义互证。
+
+</details>
+
 2. 描述一次你按 SWS 排查问题的经历（考察点：会不会用条目编号、能不能走"现象→机制→配置项"链路）。
-   答：以 CanNm 超时停发为例：先读功能概述确认状态机里"超时"对应 Ready Sleep State 下的 NM-Timeout 转移，再在关键机制章搜 Timeout 命中条目 **`[SWS_CanNm_00109]`**（RSS 超时后迁入 Prepare Bus-Sleep Mode 并回调 **`Nm_PrepareBusSleepMode()`**），最后到配置规范查 `CanNmTimeoutTime` 的类型/范围核对工程值，把条目编号写进排查记录闭环。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+以 CanNm 超时停发为例：先读功能概述确认状态机里"超时"对应 Ready Sleep State 下的 NM-Timeout 转移，再在关键机制章搜 Timeout 命中条目 **`[SWS_CanNm_00109]`**（RSS 超时后迁入 Prepare Bus-Sleep Mode 并回调 **`Nm_PrepareBusSleepMode()`**），最后到配置规范查 `CanNmTimeoutTime` 的类型/范围核对工程值，把条目编号写进排查记录闭环。
+
+</details>
+
 3. AUTOSAR 规范条目编号（SWS_xxx）有什么用？为什么引用规范要带编号？
-   答：编号是条目的稳定 ID，PDF 里可直接检索，还能顺着引用挂回 RS 需求编号；页码换版本会漂移而编号不会，所以评审意见、工单引用一律带编号，换版本也能对得上。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+编号是条目的稳定 ID，PDF 里可直接检索，还能顺着引用挂回 RS 需求编号；页码换版本会漂移而编号不会，所以评审意见、工单引用一律带编号，换版本也能对得上。
+
+</details>
+
 4. 项目锁 R4.2.2，你手上只有 R19-11 的文档，有什么风险？
-   答：版本不对口：条目编号、参数取值范围、默认值甚至模块行为都可能已变，拿新文档解释老工程会得出错误结论。先去官网归档区下载对应版本，所有引用锁定项目版本号。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+版本不对口：条目编号、参数取值范围、默认值甚至模块行为都可能已变，拿新文档解释老工程会得出错误结论。先去官网归档区下载对应版本，所有引用锁定项目版本号。
+
+</details>
 
 ## 延伸
 

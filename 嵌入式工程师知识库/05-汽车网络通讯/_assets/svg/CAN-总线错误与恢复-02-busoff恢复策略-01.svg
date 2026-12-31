@@ -157,7 +157,7 @@
   <rect x="44" y="394" width="992" height="54" rx="8" fill="#FFFFFF" stroke="#AAB8CC" stroke-width="1.2"/>
   <text x="60" y="415" font-size="11.5" class="label-purple">SWS_CanSM 标准边界：</text>
   <text x="206" y="415" font-size="11.5" class="body">标准 CanSM 不存在“L2 尝试超限后放弃进 NO_COM”——L2 持续周期重试直至恢复或上层 ComM/BswM 请求 NO_COM；</text>
-  <text x="60" y="435" font-size="11" class="muted">典型算例：3×(50+100)=450 ms 升入 L2，随后每轮 1000+100=1100 ms（须与整车 NM 超时 ~2 s 对齐时间预算；指数退避为 OEM 定制扩展）</text>
+  <text x="60" y="435" font-size="11" class="muted">典型算例：3×(50+100)=450 ms 升入 L2，随后每轮 1000+100=1100 ms（须与整车 NM 超时 ≈2 s 对齐时间预算；指数退避为 OEM 定制扩展）</text>
 
   <!-- 4. 底部工程总结栏 -->
   <rect x="24" y="476" width="1032" height="46" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>

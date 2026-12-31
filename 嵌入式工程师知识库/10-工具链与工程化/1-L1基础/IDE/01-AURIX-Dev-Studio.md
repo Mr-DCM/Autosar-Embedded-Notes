@@ -21,6 +21,9 @@ AURIX Development Studio（下称 ADS）本体是 Eclipse CDT + 一包英飞凌�
 | ConfigWizard 配置文件 | 图形化外设配置（时钟/GPIO/中断优先级）的产物 | 双击进图形界面改，别手改生成物 |
 | Debug/Launch 配置 | 烧录调试参数（探针类型、Flash 算法） | 换板换探针新建一份，别共用 |
 
+> [!WARNING]
+> **ADS 内置编译器授权边界**：AURIX Development Studio 自带的是 **非商业评估版 TASKING TriCore**，仅可用于学习、评估与原型验证；**车规量产交付与商业项目必须采购商业编译器授权**（TASKING / HighTec / GHS 等）并在 CI/出包机上统一构建。
+
 ### 2. AURIX 特有的三件事：Core、编译器选项、MemMap
 
 - **Core 选择**：TC377 是三核（CPU0/1/2）。向导直接提供单核/多核模板；多核工程里"哪个核跑哪些代码"最终由链接段与启动配置决定——查证据永远看 map 文件里符号落在哪个核的地址空间。
@@ -57,6 +60,9 @@ AURIX Development Studio（下称 ADS）本体是 Eclipse CDT + 一包英飞凌�
 | Debug Configurations > Connection | 探针类型与速率 | 连不上第一个查这里 |
 | Project Explorer 双击配置文件 | ConfigWizard 图形配置 | 改完保存，生成代码别手摸 |
 
+> [!TIP]
+> **一线排障“找真命令”动作**：遇到宏未定义或头文件找不到时，别在 IDE 属性页里盲猜——打开 `Console` 视图把失败那条 `cctc` 完整命令行复制到记事本里核对 `-I`、`-D` 与 `-Ctc37x` 参数，30 秒内定位真因。
+
 ## 易错点与陷阱
 
 1. **现象：编译过了、烧进去外设不动。原因：烧了另一个 build 配置的旧产物。对策：烧录前在输出目录确认时间戳，"哪个配置编的就烧哪个"。**
@@ -69,16 +75,40 @@ AURIX Development Studio（下称 ADS）本体是 Eclipse CDT + 一包英飞凌�
 ## 面试高频题
 
 **Q1：ADS 和 TRACE32 怎么分工？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
 答：ADS 管开发期快速迭代（编辑、编译、源码级调试）；TRACE32 管疑难杂症与产线（脚本化、观察点、多核同步、Trap 现场保留）。同一根 DAP 线、同一份 ELF，两边符号地址才一致。
 
+</details>
+
 **Q2：TC377 三核工程怎么控制代码跑在哪个核？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
 答：向导选多核模板；代码归属本质由链接段与启动配置决定——每个核有自己的 PSPR/DSPR 与启动入口。证据看 map 里符号落在哪个核的地址空间，调试时先切到对应核再设断点。
 
+</details>
+
 **Q3：DAP miniWiggler 扮演什么角色？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
 答：英飞凌调试探针，经 AURIX 的 DAP 口承担 Flash 擦写与在线调试访问；ADS 用它下载与断点，TRACE32 也能接管同一接口，两者不冲突。
 
+</details>
+
 **Q4：编译器优化选项在哪改？和命令行什么关系？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
 答：Project Properties > C/C++ Build > Settings 的 Compiler/Linker 页；GUI 每个选项都对应命令行一个参数，Console 里能看到完整命令——出问题要读得懂这条命令，而不是只会点按钮。
+
+</details>
 
 ## 延伸
 

@@ -25,7 +25,7 @@
 
   <!-- Header -->
   <text x="530" y="34" text-anchor="middle" class="title">地弹（Ground Bounce）物理机制与三大故障传导链</text>
-  <text x="530" y="54" text-anchor="middle" class="subtitle">大电流 IO 翻转瞬间 di/dt 流过地路径电感 Lg → 芯片地电位相对板地瞬间抬升 ΔV = Lg · di/dt</text>
+  <text x="530" y="54" text-anchor="middle" class="subtitle">大电流 IO 翻转瞬间 di/dt 流过地路径电感 L<tspan baseline-shift="sub" font-size="8.5">g</tspan> → 芯片地电位相对板地瞬间抬升 ΔV = L<tspan baseline-shift="sub" font-size="8.5">g</tspan> · di/dt</text>
 
   <!-- ==================== LEFT PANEL: GROUND BOUNCE EQUIVALENT CIRCUIT ==================== -->
   <rect x="24" y="72" width="440" height="278" rx="14" ry="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
@@ -47,7 +47,7 @@
 
   <!-- Parasitic Ground Inductance Lg (Inductor Loops) -->
   <path d="M 156 232 C 170 232, 170 246, 156 246 C 170 246, 170 260, 156 260 C 170 260, 170 274, 156 274" fill="none" stroke="#E07B39" stroke-width="2.4"/>
-  <text x="142" y="258" text-anchor="end" class="label-orange" style="font-size:11px;">Lg ≈ 10 nH</text>
+  <text x="142" y="258" text-anchor="end" class="label-orange" style="font-size:11px;">L<tspan baseline-shift="sub" font-size="8.5">g</tspan> ≈ 10 nH</text>
   <text x="178" y="258" text-anchor="start" class="small-muted">细地走线 / 封装键合线电感</text>
 
   <!-- Return Current Down Arrow -->
@@ -60,7 +60,7 @@
 
   <!-- Right-side Calculation Badge inside Panel 1 -->
   <rect x="272" y="136" width="160" height="72" rx="8" ry="8" fill="#FCEAEA" stroke="#D9534F" stroke-width="1.4"/>
-  <text x="352" y="158" text-anchor="middle" class="label-red">ΔV = Lg × di/dt</text>
+  <text x="352" y="158" text-anchor="middle" class="label-red">ΔV = L<tspan baseline-shift="sub" font-size="8.5">g</tspan> × di/dt</text>
   <text x="352" y="177" text-anchor="middle" class="small">10 nH × 50 mA/ns</text>
   <text x="352" y="196" text-anchor="middle" class="label-red" style="font-size:13px;">≈ 0.5 V 地弹尖峰！</text>
 
@@ -103,6 +103,6 @@
 
   <!-- Bottom Mitigation Strip -->
   <rect x="24" y="364" width="1012" height="44" rx="10" ry="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.3"/>
-  <text x="530" y="383" text-anchor="middle" class="label-green">地弹软硬件协同治理：硬件减 Lg（粗短地/完整平面/功率单点地/驱动就近去耦）+ 软件降叠加 di/dt（多路驱动错峰 1 ms 翻转）</text>
+  <text x="530" y="383" text-anchor="middle" class="label-green">地弹软硬件协同治理：硬件减 L<tspan baseline-shift="sub" font-size="8.5">g</tspan>（粗短地/完整平面/功率单点地/驱动就近去耦）+ 软件降叠加 di/dt（多路驱动错峰 1 ms 翻转）</text>
   <text x="530" y="399" text-anchor="middle" class="small">原则：大电流驱动地与 MCU 逻辑地严禁共用细长走线，非必要 IO 不开最快 Slew Rate 档位</text>
 </svg>

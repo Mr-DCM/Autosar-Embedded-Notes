@@ -30,20 +30,23 @@
 ```c
 static int my_probe(struct platform_device *pdev)
 {
-    struct resource *res;
     void __iomem *regs;
     int irq;
 
     regs = devm_platform_ioremap_resource(pdev, 0);      /* 取 reg 并映射，remove 自动取消 */
+    if (IS_ERR(regs))
+        return PTR_ERR(regs);
     irq  = platform_get_irq(pdev, 0);                    /* 取 interrupts 第 0 个 */
+    if (irq < 0)
+        return irq;
     devm_request_irq(&pdev->dev, irq, my_isr, 0, "mydev", priv);
     /* ...初始化器件、注册字符设备入口（衔接 03 篇）... */
     return 0;   /* 失败返回负错误码，总线保留可重试机会 */
 }
 
-static int my_remove(struct platform_device *pdev)
+static int my_remove(struct platform_device *pdev)       /* Linux 6.11+ 为 void 返回值；5.15～6.6 LTS 常见 int */
 {
-    /* devm_ 拿的资源不用手工还；只清理自己 malloc 的东西 */
+    /* devm_ 拿的资源不用手工还；只清理自己额外申请的非托管资源 */
     return 0;
 }
 
@@ -64,9 +67,15 @@ module_platform_driver(my_driver);       /* 一行替代 init/exit 注册样板 
 
 deferred probe 一句话：probe 里依赖的外设（时钟、 regulators）还没就绪时返回 `-EPROBE_DEFER`，总线记下稍后重试——解决"初始化顺序"问题，对应 MCU 世界"初始化顺序人工排序"的自动化版本。
 
+> [!TIP]
+> **“器件没起来”三查排障链**：只要确认三件事全齐，`probe` 必进——① 设备树节点 `status = "okay"`（`/proc/device-tree/` 可查）；② 节点 `compatible` 与驱动 `of_match_table` 严格匹配；③ 驱动已编译进内核或 `insmod` 加载（`/sys/bus/platform/drivers/` 可见）。若三项全齐仍未绑定，排查 `/sys/kernel/debug/devices_deferred` 看是否卡在 `-EPROBE_DEFER` 依赖未就绪。
+
 ### devm_：Linux 版资源托管
 
 `devm_kzalloc/devm_ioremap_resource/devm_request_irq` 等函数把资源挂在 device 生命周期上：probe 失败或 remove 时**逆序自动释放**。对照 MCU：AUTOSAR 里 DeInit 全靠人工按依赖逆序调用、漏一个就泄漏或踩已释放内存——devm_ 用"设备对象析构"机制消灭这类手工配对。
+
+> [!CAUTION]
+> **严禁 `devm_` 与手工释放混用**：所有通过 `devm_*` 申请的内存、寄存器映射和中断都会在 `probe` 失败或 `remove` 时由设备模型自动逆序释放；若在 `remove` 中又手工调用 `kfree`/`free_irq`，会导致**双重释放（Double Free）**引发内核崩溃。
 
 ### 与 MCU"配置驱动初始化"的对照
 
@@ -90,16 +99,40 @@ deferred probe 一句话：probe 里依赖的外设（时钟、 regulators）还
 ## 面试高频题
 
 **Q：platform 总线存在的意义？和 I2C/SPI 总线驱动的区别？**
-答：platform 是给非物理总线设备（SoC 内部内存映射外设）的虚拟总线，统一享受"设备-驱动撮合、probe/remove 生命周期、sysfs 拓扑"的驱动模型红利；I2C/SPI 总线则既描述真实物理拓扑（谁挂谁），又有自己的 client/driver 结构——但它们的控制器本身也是 platform 设备。一句话：platform 是"根"，物理总线驱动是长在根上的枝。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+platform 是给非物理总线设备（SoC 内部内存映射外设）的虚拟总线，统一享受"设备-驱动撮合、probe/remove 生命周期、sysfs 拓扑"的驱动模型红利；I2C/SPI 总线则既描述真实物理拓扑（谁挂谁），又有自己的 client/driver 结构——但它们的控制器本身也是 platform 设备。一句话：platform 是"根"，物理总线驱动是长在根上的枝。
+
+</details>
 
 **Q：probe 和 init 什么区别？为什么不把所有初始化都放 module init？**
-答：module init 只负责"把驱动注册到总线"（声明我能干什么）；probe 是"驱动与具体设备绑定后"的初始化（针对这个实例映射寄存器、申请中断、建设备入口）。分开的收益：一份驱动管多个实例、实例数量由设备侧决定、未匹配的器件不消耗资源。对应 MCU：init≈模块通用骨架初始化，probe≈针对具体通道/器件的配置——Linux 把"实例"从代码里抽到了设备树数据里。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+module init 只负责"把驱动注册到总线"（声明我能干什么）；probe 是"驱动与具体设备绑定后"的初始化（针对这个实例映射寄存器、申请中断、建设备入口）。分开的收益：一份驱动管多个实例、实例数量由设备侧决定、未匹配的器件不消耗资源。对应 MCU：init≈模块通用骨架初始化，probe≈针对具体通道/器件的配置——Linux 把"实例"从代码里抽到了设备树数据里。
+
+</details>
 
 **Q：deferred probe 是怎么解决问题的？**
-答：驱动间有依赖（先有时钟/电源/引脚配置，才有本器件）时，probe 若发现依赖未就绪返回 -EPROBE_DEFER，总线把设备挂入待重试列表，依赖方注册或就绪时统一重跑。它把 MCU 世界"人工排序 init 表"变成"声明式依赖 + 自动重试"，代价是启动时序不再严格线性（debug 时要知道这个语义）。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+驱动间有依赖（先有时钟/电源/引脚配置，才有本器件）时，probe 若发现依赖未就绪返回 -EPROBE_DEFER，总线把设备挂入待重试列表，依赖方注册或就绪时统一重跑。它把 MCU 世界"人工排序 init 表"变成"声明式依赖 + 自动重试"，代价是启动时序不再严格线性（debug 时要知道这个语义）。
+
+</details>
 
 **Q：devm_ 系列函数解决了什么问题？举两个例子。**
-答：解决资源获取/释放的人工配对问题：devm_platform_ioremap_resource（映射寄存器，remove 自动 iounmap）、devm_request_irq（申请中断，解绑自动 free_irq）。资源挂在 device 对象上，probe 失败或设备注销时逆序自动释放——把"忘了 DeInit"这类 MCU 常见泄漏从机制上消灭，代价是必须统一用 devm_ 家族、不能与手工接口混搭。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+解决资源获取/释放的人工配对问题：devm_platform_ioremap_resource（映射寄存器，remove 自动 iounmap）、devm_request_irq（申请中断，解绑自动 free_irq）。资源挂在 device 对象上，probe 失败或设备注销时逆序自动释放——把"忘了 DeInit"这类 MCU 常见泄漏从机制上消灭，代价是必须统一用 devm_ 家族、不能与手工接口混搭。
+
+</details>
 
 ## 延伸
 

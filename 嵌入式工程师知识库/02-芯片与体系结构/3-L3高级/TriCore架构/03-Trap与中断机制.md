@@ -38,6 +38,9 @@ TriCore 中断体系（模块名以 UM 为准）三层概念：
 
 **抢占规则**：新请求优先级必须**严格高于**核内当前优先级 **`ICR.CCPN`** 才抢占（同级不抢）；嵌套的每一层都自动入 CSA 链（见 [02-CSA上下文机制](02-CSA上下文机制.md)）。**NMI（Class 7）** 不可被 `disable` 屏蔽，典型来源是 SMU 安全报警（时钟/电压/ECC/lockstep 失配，见 [05-Lockstep安全机制](05-Lockstep安全机制.md)）。
 
+> [!WARNING]
+> **区分 `ICR.IE` 与 `PCXI.PIE`，以及 `mtcr` 后的 `isync`**：TriCore 的 `PSW` 寄存器**不存在 `IE` 位**，全局中断开关位于 `ICR.IE`（CSFR `0xFE2C` bit 15）。中断/Trap 进入时硬件自动把旧 `ICR.IE` 与 `ICR.CCPN` 保存进 `PCXI.PIE` 与 `PCXI.PCPN` 并在 `rfe` 返回时自动恢复；因此直接在 ISR 里手工改 `ICR.IE` 若期望“返回后保持”，会被 `rfe` 还原覆盖。此外，startup 使用 `mtcr` 装载 `BTV`/`BIV` 或修改 `ICR` 后，**必须紧跟 `isync`**。
+
 ### trap 路径：机制只讲全景，代码细节去 01 区
 
 trap 按 Class 0～7 八类向量（0=MMU、1=内部保护、2=指令错误、3=上下文管理、4=总线与外设错误、5=断言、6=系统调用、7=NMI），TIN 给出类内细分，完整分类表与 handler 骨架在 [trap 入口代码与崩溃定位](../../../01-编程语言/2-L2进阶/汇编基础/TriCore汇编/04-trap入口代码.md)。本篇只补两个机制视角：
@@ -53,6 +56,13 @@ trap 按 Class 0～7 八类向量（0=MMU、1=内部保护、2=指令错误、3=
 | A10 栈护栏 | 架构不直接监视 A10 越界；用 MPU（若配置）划分栈区 + 栈护栏值（canary）/OS 栈监控兜底 | 局部变量写穿栈（CSA 管不到的部分） |
 
 两道护栏分工记住一句：**CDC 管"调用了多少层"，MPU/canary 管"栈被写了多深"**——前者架构免费送，后者要工程自己配。
+
+> [!TIP]
+> **分清 Class 3 上下文管理四类高频 TIN（`FCD` / `CDO` / `FCU` / `CSU`）**：
+> - **`FCD`（TIN 1，空闲链耗尽预警）**：保存上下文时触发 **`FCX == LCX`**，此时仍留有少量兜底 CSA 供 Trap Handler 正常进入与留痕；
+> - **`CDO`（TIN 2，调用深度溢出）**：`PSW.CDC` 计数超过设定位宽上限，常在 `FCD` 之前提前捕获失控递归；
+> - **`FCU`（TIN 4，空闲链下溢）**：保存上下文时 **`FCX == 0`**（已无任何可用 CSA），属于致命不可恢复异常（常见于未处置 `FCD` 或启动初始化遗漏 CSA）；
+> - **`CSU`（TIN 5，调用栈下溢）**：执行 `ret`/`rfe`/`rslcx` 恢复上下文时 **`PCXI.PCX == 0`**（前驱链为空），多由重复 `rfe`/`ret`、`svlcx`/`rslcx` 不配对或软件破坏 `PCXI` 引起。
 
 ### 抢占与重入
 
@@ -107,6 +117,9 @@ enable                ; 置 ICR.IE
 2. **中断不进来** → 三层排查：`ICR.IE` 总开关 / `ICR.CCPN` 阈值 → SRN 源使能/优先级 → 外设本身的请求标志。
 3. **偶发跑飞** → 看是不是 NMI（**Class 7**，SMU 报警，查 SMU 状态寄存器定报警源，查 UM）。
 
+> [!CAUTION]
+> **`disable` 挡不住 Class 7 NMI**：执行 `disable` 只能清 `ICR.IE` 以屏蔽普通可屏蔽中断，无法阻断 Class 7 NMI（通常直连 SMU 锁步失配、时钟丢失、电源故障或不可纠正 ECC 报警）。工程上遇到进 Class 7 向量，**第一时间读取 SMU 报警状态寄存器（`SMU_AGx`）** 并持久化记录，切勿当作普通软件中断处理。
+
 ## 易错点与陷阱
 
 1. **拿 NVIC 直觉套 TriCore**：没有"一张向量表+NVIC 使能位"的统一模型，trap/中断两套向量、源级 SRN 独立配置——排查路径完全不同。
@@ -119,22 +132,67 @@ enable                ; 置 ICR.IE
 ## 面试高频题
 
 1. **trap 和中断的本质区别？**
-   答：同步性——trap 由具体指令触发（出错/主动），向量走 BTV、Class+TIN 定位；中断异步、由外设事件触发，走 BIV、优先级仲裁。一句话：trap "错在哪条指令"，中断"什么时候来事件"。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+核心在于**同步性**：`trap` 由当前正在执行的某条具体指令同步触发（访存出错、非法指令、CSA 异常或主动 `syscall`），走 `BTV` 向量表，由 **Class + TIN（D15）** 定位；中断是异步事件，由外设或定时器通过 SRN/IR 路由触发，与当前指令流无关，走 `BIV` 向量表，按优先级 `SRPN` 仲裁。一句话：**trap 回答“错在哪条指令”，中断回答“事件何时到达”。**
+
+</details>
 
 2. **TriCore 中断使能有几层？**
-   答：三层——核级 `ICR.IE` 总开关（`disable`/`enable`）、核内优先级阈值 `ICR.CCPN` 比较、源级 SRN 使能与优先级配置。中断受理时旧 IE 状态进 PCXI.PIE，`rfe` 自动还原。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+三层控制：
+1. **核级总开关**：`ICR.IE`（`0xFE2C` bit 15，`disable`/`enable` 指令直接操作；注：`PSW` 中无 `IE` 位）；
+2. **核内优先级阈值**：新请求必须严格高于 `ICR.CCPN`（bit7:0）才能抢占；
+3. **源级控制**：外设对应 SRN 节点的使能位 `SRE` 与优先级配置 `SRPN`。
+
+中断受理时，旧的 `ICR.IE` 与 `ICR.CCPN` 会自动存入 `PCXI.PIE`/`PCXI.PCPN`，在 `rfe` 返回时由硬件自动恢复。
+
+</details>
 
 3. **抢占是怎么决定的？同级会互相打断吗？**
-   答：新请求 `SRPN` 必须严格高于核内当前优先级 `ICR.CCPN` 才抢占；同级不抢、低级挂起。嵌套每层现场自动入 CSA 链，天然形成调用栈镜像。
 
-4. **PSW.CDC 是干什么的？和 CSA 耗尽什么关系？**
-   答：CDC 是调用深度硬件计数（call +1/ret −1），超限触发 **Class 3** 调用深度溢出 trap（CDO）——通常在 CSA 池耗尽（FCD）之前报警，是失控递归的早期护栏；两者都在 **Class 3（上下文管理）**，排查时看 TIN 区分（细分号查 UM）。
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+新请求的 `SRPN` **严格大于** 当前核内 `ICR.CCPN` 才允许抢占；**同级或更低优先级绝不互相打断**，只会在 IR 中挂起等待。每次中断嵌套均由硬件自动摘取空闲 CSA 保存高上下文并串接 `PCXI` 链，退出时 `rfe` 逐层还原。
+
+</details>
+
+4. **PSW.CDC、FCD、FCU 和 CSU 各自触发条件与区别是什么？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+四者均属于 **Class 3（上下文管理类 Trap）**：
+- `CDO`（TIN 2）：`PSW.CDC` 调用深度计数（`call` +1 / `ret` -1）溢出，用于提前捕获失控递归；
+- `FCD`（TIN 1）：保存上下文时 `FCX == LCX`（空闲 CSA 链表到达警戒线，仍保留少量兜底 CSA 供 Trap Handler 运行）；
+- `FCU`（TIN 4）：保存上下文时 `FCX == 0`（空闲 CSA 彻底枯竭，致命错误）；
+- `CSU`（TIN 5）：恢复上下文（`ret`/`rfe`/`rslcx`）时 `PCXI.PCX == 0`（前驱上下文链为空，多由多返回或 `svlcx`/`rslcx` 失配导致）。
+
+</details>
 
 5. **syscall 在 TriCore 上怎么实现？AUTOSAR OS 怎么用？**
-   答：`syscall const9` 指令走 **trap Class 6（SYS）** 向量进 OS 分发入口，9 位立即数由硬件写入 D15，其余参数按 ABI 寄存器传递；AUTOSAR OS 用它作为任务激活/调度等内核服务的受控入口，兼顾性能与保护。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+`syscall const9` 指令触发 **Trap Class 6（SYS）** 向量进入内核分发入口，9 位立即数 `const9` 由硬件写入 `D15`，其余参数按 ABI 约定寄存器传递，`A11` 记录返回地址。AUTOSAR OS 常利用它作为系统服务（如任务激活、特权切换、内存保护域调用）的受控入口。
+
+</details>
 
 6. **和 Cortex-M 的异常模型对比，最大的三处不同？**
-   答：①两张向量表（BTV/BIV）vs 一张 VTOR；②入口现场入 CSA（16 寄存器级）vs 压 8 寄存器入栈；③架构自带 CDC 调用深度护栏，M 上只能靠软件/MPU。再加一句 NMI 常接 SMU 安全报警更显体系理解。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+① **双向量表 vs 单向量表**：TriCore 分 `BTV`（trap）+ `BIV`（中断）两套基址，Cortex-M 统一为一张 `VTOR` 表；② **CSA 链表 vs 栈压栈**：TriCore 硬件保存高上下文入 CSA 链表（`rfe` 恢复并还原 `PCXI.PIE`/`A11`），Cortex-M 压 8 个寄存器进主/进程栈；③ **硬件深度护栏**：TriCore 自带 `PSW.CDC` 与 `LCX` 警戒线，Cortex-M 需依赖软件检测或 MPU。此外 TriCore Class 7 NMI 典型对接 SMU 安全管理报警。
+
+</details>
 
 ## 延伸
 

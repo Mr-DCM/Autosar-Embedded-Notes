@@ -31,6 +31,9 @@ printf 是"往串口扔一行文本"；Dlt 是"把日志当数据管道运营"�
 
 一句话：**printf 是给自己看的草稿纸，Dlt 是给团队和产线看的档案系统**。
 
+> [!TIP]
+> **为什么 `AppID`/`ContextID` 强制最多 4 字节 ASCII？**：DLT 协议帧头采用定长 4 字节字段（例如 `"PWR\0"` / `"INIT"`），省去了变长字符串的 `\0` 扫描与长度字节开销，既固定了协议头偏移，又能让 ECU 在本地用一条 `uint32` 整数比较就完成日志级别/ID 过滤。
+
 ### 抓取工具一句
 
 上位机用 **DLT Viewer**（GENIVI/COVESA 开源）或 **CANoe**（挂 DLT/DoIP 分析窗）连接 ECU，即可实时查看、按 AppID/Context/级别过滤、离线回放——诊断口里跑的就是标准 DLT 协议帧。
@@ -43,7 +46,10 @@ printf 是"往串口扔一行文本"；Dlt 是"把日志当数据管道运营"�
 
 **与 Det 的配合**：启用 `DetForwardToDlt` 时，Det 上报可自动转发至 `Dlt_DetForwardErrorTrace`（或在 Det 钩子里调 Dlt）输出一条带级别的错误日志——Det 负责"发现"，Dlt 负责"运输"，开发期一条链路打通：BSW 参数错 → `Det_ReportError` → `Dlt_DetForwardErrorTrace` → Dlt ERROR 帧 → CANoe 时间线上一条红。
 
-**缓冲策略**：日志风暴（如循环里误打 VERBOSE）会撑爆环形缓冲——新消息丢弃或覆盖旧消息（按配置）；打日志前想一句"这条线最坏每秒出现多少次"。
+**缓冲策略与异步发送**：应用调 `Dlt_SendLogMessage` 时只是把负载拷贝进本地环形缓冲；真正的协议封包与外发在 `Dlt_MainFunction` 中经 `PduR`（走 CanTp 或 SoAd/DoIP）异步完成。日志风暴（如循环里误打 VERBOSE）会瞬间撑爆环形缓冲，导致新消息丢弃或覆盖旧消息——打日志前先评估“最坏每秒出现多少次”。
+
+> [!CAUTION]
+> **严禁在中断（ISR）或 SpinLock 临界区内调用 Dlt 打日志**：`Dlt_SendLogMessage` 内部需要保护环形缓冲写入指针（非完全无锁/非中断安全，或持锁期触发重入）；在 Cat1/Cat2 ISR 或持多核自旋锁时调用，轻则丢帧撕裂，重则引发优先级反转或自旋死锁。正确姿势是在 ISR 中置位标志/计数，由周期任务代打日志。
 
 ## 配置层
 
@@ -68,14 +74,41 @@ printf 是"往串口扔一行文本"；Dlt 是"把日志当数据管道运营"�
 
 ## 面试高频题
 
-- **Q：Dlt 和 printf 调试的本质区别？**
-  A：Dlt 是标准化日志协议：带 AppID/Context/级别、ECU 内先过滤再经诊断口（CAN/以太网）异步输出，可远程、可分级、多 ECU 对齐；printf 是裸串口文本，阻塞、不可分级、需专用调试线。
-- **Q：Dlt 的级别过滤在哪里生效？为什么不占满诊断口？**
-  A：ECU 内部：每条日志先按（AppID/Context/运行时 level）过滤，被滤掉的封装都不做、不上总线；上位机还能经控制报文动态调级别。
-- **Q：Det 和 Dlt 怎么配合？**
-  A：Det 负责发现开发错误（参数/状态检查失败），集成层在 Det 钩子里调 Dlt 输出 ERROR 日志——发现+运输一条链，错误直接出现在 CANoe/DLT Viewer 时间线上。
-- **Q：量产版 Dlt 应该怎么配？**
-  A：默认级别收到 ERROR/FATAL（关键故障可追溯），DEBUG/VERBOSE 按需运行时打开；缓冲按峰值日志率配置；确保通道随诊断栈正常初始化。
+**Q1：Dlt 和 `printf` 调试的本质区别是什么？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+Dlt 是面向整车与产线的标准化结构化日志协议：每条消息携带 4 字节 `AppID`/`ContextID`、日志级别和时间戳，在 ECU 内先过滤后进环形缓冲，再通过诊断总线（CAN/以太网 DoIP）异步输出，支持多 ECU 时间线对齐与运行时动态调级；`printf` 是裸串口文本，常阻塞 CPU、不可分级过滤，且依赖拆车接调试串口线。
+
+</details>
+
+**Q2：Dlt 的级别过滤在哪里生效？为什么开了调试点也不一定会占满诊断口？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+过滤就在 **ECU 内部**的 Dlt 模块入口生效：每条日志先核对 `(AppID, ContextID)` 当前对应的运行时级别阈值（`Dlt_SetLogLevel` 可由上位机在线下发修改）；低于阈值的日志在入口直接返回，既不进缓冲也不做协议封装、更不上总线，从而把诊断带宽留给真正高优先级的错误日志。
+
+</details>
+
+**Q3：Det 和 Dlt 怎么配合形成一条完整的错误追踪链路？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+Det 负责“发现”开发/运行期 API 错误，Dlt 负责“运输”日志：开启 `DetForwardToDlt`（或在 `Det_ErrorHook` 中转发调用 `Dlt_DetForwardErrorTrace`），一旦 BSW 参数或状态检查失败，错误四元组就会立刻被封装成一条 `DLT_LOG_ERROR` 帧异步发往诊断口，直接亮在 CANoe 或 DLT Viewer 的时间线上。
+
+</details>
+
+**Q4：量产版 Dlt 应该如何平衡“可追溯性”与“资源开销”？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+默认输出级别收紧至 `DLT_LOG_ERROR` / `DLT_LOG_FATAL`（保留关键故障追溯能力），`DEBUG` / `VERBOSE` 类默认屏蔽、仅在售后抓障时通过控制报文动态打开；同时按“峰值日志速率 × 传输排空周期”留足环形缓冲深度，并确认 `PduR`/`SoAd` 传输通道随诊断栈同步就绪。
+
+</details>
 
 ## 延伸
 

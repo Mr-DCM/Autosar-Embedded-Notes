@@ -25,6 +25,9 @@
 - trap 入口自动保存 Upper Context，PCXI 指向最近一段 CSA；沿链回溯即可重建调用栈（机制见 [../TriCore架构/02-CSA上下文机制](../TriCore架构/02-CSA上下文机制.md)）。
 - **注意**：如果 trap 根因就是栈溢出/CSA 耗尽，链本身可能已损坏——此时回溯不可信，先核对栈边界标志。
 
+> [!CAUTION]
+> **Handler 取证保命红线**：Trap Handler 内部**严禁调用 `printf`、动态内存分配或复杂驱动**——只做“汇编序言保存 `D15`/`A11` + 写入 NoInit 复位存活区 + 停机等复位”，否则触发二次 Trap 直接锁死丢光现场；若怀疑根因是栈溢出或 CSA 耗尽，回溯前先查 `__USTACK` 水位与 `FCX/LCX` 差值！
+
 ### 常见根因清单（按命中率排序的经验表）
 
 | 根因 | 典型 trap 表现 | 验证手段 |
@@ -59,7 +62,7 @@ y.svsp /c
 ; 2) 当前核寄存器（D15 若尚未被污染即 TIN）
 r.s /c
 ; 3) 反汇编出错 PC 前后（PC 用记录值替换）
-d.l 0x<AADDR> -20 ++40
+d.l 0x<FAULT_PC> -20 ++40
 ; 4) 调用栈回溯
 stack.unwind
 ; 5) 栈水位核对（栈顶/栈底符号）
@@ -87,6 +90,9 @@ v.v %quad &__STACK_TOP &__STACK_END sp()
 | 看 CSA 链 | `d.dump <PCXI指向> /walk` |
 | map 反查符号 | 文本搜索 map 中包含该地址的符号区间 |
 | 源码行级定位 | `addr2line -e app.elf 0x8001234`（对应工具链版本） |
+
+> [!TIP]
+> **10 分钟 TRACE32 标准化排查口诀**：向量入口挂硬件断点或停在现场 → `r.s /c` 保住 `D15`（TIN）与 `A11`/`PCXI` → `d.l <PC> -20 ++40` 看肇事汇编指令 → `stack.unwind` / `d.dump <PCXI> /walk` 沿 CSA 链抓上游传参函数 → `tricore-addr2line` 一步落回源码行号！
 
 **handler 落地检查单**（NoInit 记录区）：
 
@@ -116,22 +122,68 @@ typedef struct {                 /* 复位存活区，放 NOLOAD 段 */
 
 ## 面试高频题
 
-1. **trap 后你第一步看什么？**
-   答：保存现场后取"Class + TIN + 出错 PC"三元组：Class/TIN 定方向，PC 反查源码行。
-2. **怎么从出错地址定位到源码？**
-   答：PC 先对 map 文件找符号区间，再用工具链 addr2line/elf 解析得到源码文件与行号。
-3. **TC377 怎么重建调用栈？**
-   答：trap 已把上下文存入 CSA，从 PCXI 沿链遍历（TRACE32 stack unwind），重建出错调用链。
-4. **栈溢出为什么常表现为"别处 trap"？**
-   答：溢出先破坏相邻内存（别的任务数据/TCB），被破坏方先出错，溢出点反而是"案发现场之外的尸体"。
-5. **有哪些手段把偶发 trap 变必现？**
-   答：栈涂鸦 + MPU 保护把越界写当场化；注入测试（置错指针/关外设时钟）复现同类路径；WdgM 缩短监督窗口暴露跑飞。
-6. **volatile 能防止 trap 吗？**
-   答：不能。volatile 只约束编译器访问行为，不解决非法地址/非对齐/竞态——多核下更要靠屏障与原子操作（见 [../多核架构/03-核间通讯与共享资源](../多核架构/03-核间通讯与共享资源.md)）。
+**Q1：trap 后你第一步看什么？**
 
+<details>
+<summary>点击展开参考答案与解析</summary>
 
-7. **为什么建议"handler 只记录、复位后上报"？**
-   答：handler 里跑复杂逻辑易二次 trap 且现场被污染；NoInit 记录 + 重启后走正常诊断链路，稳且可复用。
+保存现场后立即提取 **“Class + TIN + 出错 PC”三元组**：Class/TIN 定性故障方向（寻址、非法指令还是 CSA 上下文），出错 PC 反查源码与指令上下文。
+
+</details>
+
+**Q2：怎么从出错地址定位到源码？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+先拿出错 PC 对照 `.map` 文件锁定所属函数和模块符号区间，再用工具链自带的 `tricore-addr2line -e app.elf <PC>` 解析出精确的文件名与代码行号。
+
+</details>
+
+**Q3：TC377 怎么重建调用栈？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+trap 入口已由硬件把 Upper Context 存入 CSA 链表，从当前 `PCXI` 出发沿节点 `+0x00` 链字逐层遍历（或直接使用 TRACE32 `stack.unwind`），即可挖出各层 `A11` 返回地址重建完整调用链。
+
+</details>
+
+**Q4：栈溢出为什么常表现为“别处 trap”？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+栈溢出往往先默默踩穿相邻内存（如别的任务全局变量、OS TCB 控制块或邻近指针），等被破坏的一方后续被读出使用时才爆发总线或非法指令 Trap——第一现场反而成了“案发现场之外的受害者”。
+
+</details>
+
+**Q5：有哪些手段把偶发 trap 变必现？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+① 用 **栈涂鸦（Canary Pattern）+ MPU 写保护** 把延迟踩踏变成“越界即刻捕获”；② 针对嫌疑路径做**故障注入**（置错指针/关外设时钟）；③ 缩短 WdgM 监督窗口暴露跑飞时序。
+
+</details>
+
+**Q6：`volatile` 能防止 trap 吗？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+不能。`volatile` 只约束编译器的访存优化，解决不了野指针非法地址、非对齐访问或多核竞态——后者要靠边界保护、对齐约束与原子/内存屏障（见 [../多核架构/03-核间通讯与共享资源](../多核架构/03-核间通讯与共享资源.md)）。
+
+</details>
+
+**Q7：为什么建议“handler 只记录、复位后上报”？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+在异常上下文里跑通信或 Flash 写入等复杂逻辑极易引发二次 Trap 并污染现场；把三元组写进 NoInit 复位存活 RAM 后受控重启，上电后走正常的 BSW/Dem 诊断链路存储与上报，最稳且可复用。
+
+</details>
 ## 延伸
 
 - 三元组来源与分类表：[01-TC377-Trap分类与TIN](01-TC377-Trap分类与TIN.md)

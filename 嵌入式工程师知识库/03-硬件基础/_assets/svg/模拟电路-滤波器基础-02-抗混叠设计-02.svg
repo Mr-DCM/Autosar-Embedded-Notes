@@ -24,7 +24,7 @@
   <rect x="0" y="0" width="1060" height="390" fill="#FFFFFF"/>
 
   <!-- Header -->
-  <text x="530" y="34" text-anchor="middle" class="title">抗混叠滤波器在信号链中的必选位置与频率窗口规划（f_bw &lt; fc &lt;&lt; fs/2）</text>
+  <text x="530" y="34" text-anchor="middle" class="title">抗混叠滤波器在信号链中的必选位置与频率窗口规划（f_bw &lt; fc ≪ fs/2）</text>
   <text x="530" y="54" text-anchor="middle" class="subtitle">模拟域拦截高频干扰是抗混叠唯一有效防线 · 软件降采样（Decimation）前同样须先数字低通再抽点</text>
 
   <!-- ==================== TOP PANEL: ANALOG vs DIGITAL DOMAIN CHAIN ==================== -->
@@ -83,7 +83,7 @@
   <!-- Frequency Bar -->
   <rect x="40" y="294" width="210" height="36" rx="8" ry="8" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
   <text x="145" y="310" text-anchor="middle" class="label-green" style="font-size:11px;">① 信号通带 f_bw</text>
-  <text x="145" y="324" text-anchor="middle" class="small">0 ~ 50 Hz（保真）</text>
+  <text x="145" y="324" text-anchor="middle" class="small">0～50 Hz（保真）</text>
 
   <line x1="250" y1="312" x2="282" y2="312" stroke="#5A6B84" stroke-width="2.0" marker-end="url(#arr-slate)"/>
 

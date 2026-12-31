@@ -37,6 +37,9 @@ MCU 与 Linux 的软件形态对照——你在 MCU 里熟悉的"一个 elf 烧�
 - sysroot = "目标板的根目录快照"（目标架构的 libc、头文件、.so），链接器 `-Lsysroot/usr/lib`、头文件 `-Isysroot/usr/include` 都从里面找——相当于把 TC377 工程里"Infra/编译器自带库 + Mcal lib"的目录结构标准化了。
 - 最小闭环：`aarch64-linux-gnu-gcc hello.c -o hello` → `scp hello root@板IP:~` → 板上 `./hello`。
 
+> [!TIP]
+> **一秒排查 `-sh: ./hello: not found`**：文件明明存在却报 `not found`，最常见原因不是缺文件本身，而是 ELF 记录的动态链接器路径（如 `/lib/ld-linux-aarch64.so.1`）在目标板 rootfs 中不存在（常见于 glibc 与 musl 工具链混用）；用 `readelf -l hello | grep interpreter` 或 `file hello` 即可立刻确诊。
+
 ### 目录速查（rootfs 一张图装下）
 
 | 目录 | 放什么 | MCU 世界对应 |
@@ -62,19 +65,46 @@ MCU 与 Linux 的软件形态对照——你在 MCU 里熟悉的"一个 elf 烧�
 5. **现象：板起不来，串口一片空白。原因：串口波特率不匹配或看的不是 console 口**。对策：`bootargs` 里 `console=ttyS0,115200` 决定内核打印走哪；U-Boot 阶段打印由其自身配置决定——排查从"物理串口对不对"开始。
 6. **现象：rootfs 挂载失败内核 panic（"not syncing: VFS"）。原因：bootargs 的 `root=` 指向与实际不符，或 rootfs 里没有对应文件系统驱动**。对策：先在 U-Boot 里 `ls mmc 0:2 /` 验证分区内容；内核 config 确认开了对应 fs（ext4/squashfs）。
 
+> [!WARNING]
+> **两条架构红线**：① **用户态禁碰裸物理地址**——MMU 隔离下直接解引用物理地址会立即触发 `SIGSEGV`，硬件访问必须走驱动（或仅调试用 `/dev/mem`）；② **别拿标准 Linux 硬扛微秒级确定性**——分时调度无法提供硬实时保证，即便合入 `PREEMPT_RT` 补丁，车载 µs 级安全控制仍需留在 MCU（这正是域控 `SoC + MCU` 异构分工的根因）。
+
 ## 面试高频题
 
 **Q：Linux 启动流程简述，并类比 MCU 启动。**
-答：上电 → 片上 BootROM（读启动介质）→ SPL/U-Boot（初始化 DDR 与外设，装载内核 Image+dtb，设 bootargs）→ 内核（架构/MMU/调度/驱动初始化，挂载 rootfs）→ init/systemd（拉起服务与 shell）。对应 MCU：复位 → BMI/BMHD 查启动源 → 启动软件/SBL → EcuM_Init 起 OS → BswM 点亮应用。两者都是"接力棒"结构，差别在每棒厚度：Linux 每棒都是可独立替换的组件，MCU 则最终汇成一个静态链接镜像。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+上电 → 片上 BootROM（读启动介质）→ SPL/U-Boot（初始化 DDR 与外设，装载内核 Image+dtb，设 bootargs）→ 内核（架构/MMU/调度/驱动初始化，挂载 rootfs）→ init/systemd（拉起服务与 shell）。对应 MCU：复位 → BMI/BMHD 查启动源 → 启动软件/SBL → EcuM_Init 起 OS → BswM 点亮应用。两者都是"接力棒"结构，差别在每棒厚度：Linux 每棒都是可独立替换的组件，MCU 则最终汇成一个静态链接镜像。
+
+</details>
 
 **Q：为什么嵌入式 Linux 要用设备树，而不是像 MCU 那样把引脚配置写进代码？**
-答：Linux 内核是"一份二进制跑所有板子"的通用内核，板级差异（哪个 I2C 接了什么器件、内存多大）必须以数据形式在启动时传给内核——这就是 dtb；MCU 的 AUTOSAR/裸机工程是"一个工程一个镜像"，配置编译期定死即可（Tresos/EB tresos 生成的静态配置）。设备树 = 把"编译期静态配置"挪到"启动期数据描述"，换取内核二进制的板级通用性。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+Linux 内核是"一份二进制跑所有板子"的通用内核，板级差异（哪个 I2C 接了什么器件、内存多大）必须以数据形式在启动时传给内核——这就是 dtb；MCU 的 AUTOSAR/裸机工程是"一个工程一个镜像"，配置编译期定死即可（Tresos/EB tresos 生成的静态配置）。设备树 = 把"编译期静态配置"挪到"启动期数据描述"，换取内核二进制的板级通用性。
+
+</details>
 
 **Q：用户空间和内核空间为什么要隔离？对驱动开发意味着什么？**
-答：MMU 给内核与每个进程独立地址空间与权限位，用户态错误不会直接打崩内核，安全与稳定都靠这层隔离。对驱动意味着：应用与驱动之间数据传递必须显式跨界（copy_to_user/copy_from_user），不能直接传指针——这与 MCU"全系统一个平坦地址空间、指针随便传"是根本差异，也是移植 MCU 驱动逻辑到 Linux 时最容易踩的坑。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+MMU 给内核与每个进程独立地址空间与权限位，用户态错误不会直接打崩内核，安全与稳定都靠这层隔离。对驱动意味着：应用与驱动之间数据传递必须显式跨界（copy_to_user/copy_from_user），不能直接传指针——这与 MCU"全系统一个平坦地址空间、指针随便传"是根本差异，也是移植 MCU 驱动逻辑到 Linux 时最容易踩的坑。
+
+</details>
 
 **Q：交叉编译时 sysroot 是什么，没有它会怎样？**
-答：sysroot 是"目标架构根文件系统"的最小集合（libc、启动文件、头文件、库），交叉链接器把它当作查找根，保证链接到的是目标架构库而非 host 库。没有它：要么链接到 x86 库直接报架构错误，要么运行时找不到目标板的动态链接器；BSP 提供的工具链（如 Yocto 生成的 SDK）会自带正确 sysroot。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+sysroot 是"目标架构根文件系统"的最小集合（libc、启动文件、头文件、库），交叉链接器把它当作查找根，保证链接到的是目标架构库而非 host 库。没有它：要么链接到 x86 库直接报架构错误，要么运行时找不到目标板的动态链接器；BSP 提供的工具链（如 Yocto 生成的 SDK）会自带正确 sysroot。
+
+</details>
 
 ## 延伸
 

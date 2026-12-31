@@ -89,12 +89,18 @@ Signal_encoding_types { }                   /* ⑦ 物理值换算(可选) */
 
 **版本敏感**：LIN 1.3 / 2.0 / 2.1 / 2.2A 的 LDF 语法互有出入（2.0 起默认增强校验和、新增 node_attributes 大量字段）。混用版本的工具解析会静默丢字段——文件头版本声明要当真。
 
+> [!WARNING]
+> **两大静默解析坑：小端连续 bit 序与协议版本头**：① LDF 的信号 `offset` 从 `D0.0` 起按**小端连续 bit 序号**累加，绝不能按 CAN DBC 的 Motorola 大端直译；② 将 `2.2A` 语法的 LDF 喂给仅支持 `2.1` 的解析器时工具常不报错直接丢字段，导入 ARXML 后务必做 diff 校验。
+
 ## 配置层/工程关联
 
 - 工程流：Vector LDF Explorer / OEM 下发 LDF → 工具导出 ARXML → EB tresos 里 LinIf/LinSM/Com 各模块导入比对；主节点侧还要配置主任务与表切换策略（见 [主从与调度表](../协议原理/01-主从与调度表.md)）。
 - `LIN_speed` 必须与主从两侧 LinDrv 配置一致，容差口径见 [波特率与同步](../协议原理/03-波特率与同步.md)。
 - `response_error` 是从机错误上报通道：从机检测帧头/响应错误置位该信号，主节点轮询到 MotorStatus 即可拿到从机健康度——排障时先看它（见 [01-帧超时](../排障/01-帧超时.md)）。
 - 表切换与网络管理：睡眠流程由 `ComM → LinSM → LinIf` 协同触发（`LinSM_RequestComMode(COMM_NO_COMMUNICATION)` 下发 Go-to-Sleep 命令并切至睡眠态；注：`LinNm` 已在 AUTOSAR CP R4.4.0 中废弃/移除），别在 BswM 里绕开 LinSM 手切调度表。
+
+> [!TIP]
+> **`response_error` 是 LIN 系统的“健康哨兵”**：每个从机的 `Node_attributes` 都必须绑定一个 1-bit 状态信号到 `response_error`。一旦从机在帧头、响应或校验阶段检出异常，就会把该信号置 `1` 随常规帧带回主节点——这是台架排查“谁偶发丢帧”的第一线索。
 
 ## 易错点与陷阱
 
@@ -106,14 +112,41 @@ Signal_encoding_types { }                   /* ⑦ 物理值换算(可选) */
 
 ## 面试高频题
 
-1. **问：LDF 有哪几个核心节区？各自作用？**
-   答：`Nodes`（主从拓扑）、`Signals`（信号目录）、`Frames`（帧与信号排布）、`Node_attributes`（`LIN_protocol`/NAD/超时/`response_error`）、`Schedule_tables`（槽序列）、`Diagnostic_signals`/`Diagnostic_frames`（诊断信号与 0x3C/0x3D 诊断帧）——前四者描述"静态结构"，调度表描述"动态行为"。
-2. **问：LDF 与 DBC 的本质区别？**
-   答：DBC 是平面报文目录，发送时机交给各 ECU；LDF 除帧/信号外还内置主从角色、调度表与从机诊断属性——因为 LIN 的时序行为由主节点集中决定，必须把"剧本"写进数据库。
-3. **问：LDF 如何映射到 AUTOSAR 配置？**
-   答：frames→LinIfFrame+PDU、schedule_tables→LinIfScheduleTable（LinSM 引用）、signals→Com Signal、node_attributes→LinIf 从机参数与 Dcm 寻址，工具链自动搬运+人工校核。
-4. **问：response_error 信号的作用？**
-   答：从机把自身检测到的响应错误位（帧头/响应/校验错误）写入该信号上报主节点，是 LIN 网健康度监控的标准通道。
+**Q1：LDF 有哪几个核心节区？各自作用？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+答：`Nodes`（主从拓扑）、`Signals`（信号目录）、`Frames`（帧与信号排布）、`Node_attributes`（`LIN_protocol`/NAD/超时/`response_error`）、`Schedule_tables`（槽序列）、`Diagnostic_signals`/`Diagnostic_frames`（诊断信号与 0x3C/0x3D 诊断帧）——前四者描述"静态结构"，调度表描述"动态行为"。
+
+</details>
+
+**Q2：LDF 与 DBC 的本质区别？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+答：DBC 是平面报文目录，发送时机交给各 ECU；LDF 除帧/信号外还内置主从角色、调度表与从机诊断属性——因为 LIN 的时序行为由主节点集中决定，必须把"剧本"写进数据库。
+
+</details>
+
+**Q3：LDF 如何映射到 AUTOSAR 配置？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+答：frames→LinIfFrame+PDU、schedule_tables→LinIfScheduleTable（LinSM 引用）、signals→Com Signal、node_attributes→LinIf 从机参数与 Dcm 寻址，工具链自动搬运+人工校核。
+
+</details>
+
+**Q4：response_error 信号的作用？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+答：从机把自身检测到的响应错误位（帧头/响应/校验错误）写入该信号上报主节点，是 LIN 网健康度监控的标准通道。
+
+</details>
 
 ## 延伸
 

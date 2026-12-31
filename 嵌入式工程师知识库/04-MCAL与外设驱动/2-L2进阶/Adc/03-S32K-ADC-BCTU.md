@@ -3,6 +3,9 @@
 > 一句话定位：S32K 上"定时器踢一脚、ADC 自动转一组、结果 DMA 落内存"的硬件触发链由 BCTU（S32K3）编排——它取代了 S32K1 时代的 PDB，把 [01-原理与转换链路](01-原理与转换链路.md) 的"硬件触发组"做成不占 CPU 的流水线。
 > 等级：L2 ｜ 前置：[01-原理与转换链路](01-原理与转换链路.md)
 
+> [!TIP]
+> **一句话核心直觉**：S32K3 的 **BCTU** 是整个 ADC 采样链的“硬件总调度员”——由 eMIOS/定时器产生一个触发边沿，BCTU 按预设触发列表（Trigger List）背靠背分发转换命令给 `ADC0/1/2`，转完经 eDMA 直接落入内存流式缓冲，全链路零 CPU 干预、无中断抖动。
+
 ## 原理
 
 ### 触发链演进：PDB 已弃，BCTU 上位
@@ -28,6 +31,9 @@
 | DMA 搬运 | 转完直接由 eDMA 搬到内存（流式缓冲），可选搬完中断 | 高频、大组、CPU 不想被打扰（如电流环 20kHz） |
 
 DMA 路线天然衔接 MCAL 的流式采样语义（[04-MCAL配置要点](04-MCAL配置要点.md)）：硬件往环形缓冲里写，软件按窗口读。
+
+> [!WARNING]
+> **DMA 搬运不等于“永不丢数”**：开启 eDMA 搬运后，若 DMA 通道优先级过低被总线抢占、或环形缓冲深度小于 `最坏消费延迟 × 采样率`，数据会在静默覆盖中发生新旧撕裂。消费侧必须结合 `Adc_GetStreamLastPointer()` 或 DMA 完成事件按完整窗口读取，并监控 FIFO/缓冲溢出标志。
 
 ## 双平台硬件单元对照
 
@@ -76,11 +82,14 @@ void Task_MotorSample(void)
     if (Motor_SampleTick != Motor_ConsumedTick)
     {
         Motor_ConsumedTick = Motor_SampleTick;
-        const Adc_ValueGroupType *win = MotorStreamBuf_GetLatest(); /* 取最新窗口指针 */
+        const Adc_ValueGroupType *win = MotorStreamBuf_GetLatest(); /* 应用辅助取最新完整窗口（工程中常基于 Adc_GetStreamLastPointer() 定位） */
         Foc_Update(win[0], win[1], win[2], win[3]);                 /* 一次快照=4通道同触发 */
     }
 }
 ```
+
+> [!CAUTION]
+> **HW 触发静默三步排障红线**：硬件触发组无数据进入回调时，按顺序核查：① 初始化末尾是否显式调用了 `Adc_EnableHardwareTrigger()`（`SWS_Adc_00265`）；② 触发源（S32K3 `eMIOS/BCTU` 或 S32K1 `FTM/PDB`）与 ADC 模块时钟门控是否已在 Mcu 中使能（K3 查 `MC_ME`/`MC_CGM`，K1 查 `PCC`）；③ BCTU 触发列表通道顺序是否与 MCAL `AdcGroupDefinition` 严格对齐。
 
 ## 易错点与陷阱
 
@@ -93,14 +102,41 @@ void Task_MotorSample(void)
 
 ## 面试高频题
 
-1. **BCTU 解决什么问题？与 PDB 的关系？**
-   答：把"触发→多通道/多单元转换序列"编排成硬件流水线，零 CPU、背靠背确定性；BCTU 是 S32K3 上 PDB 的继任者。
-2. **软件触发和硬件触发链路的本质差别？**
-   答：时刻决定权：软件（调度延迟+抖动）vs 硬件（确定性）；高频与对齐采样必须硬件链。
-3. **什么时候选 DMA 搬结果？**
-   答：高频/大组/CPU 不想被逐次中断打扰；配合流式环形缓冲与完成事件消费。
-4. **怎么保证一次读到的是"同一快照"？**
-   答：同触发的整批转换（S32K3 BCTU 触发列表 / TC377 EVADC `GxSYNCTR` 主从同步组）+ 按窗口读缓冲，别逐通道独立采再拼。
+**Q1：BCTU 解决什么问题？与 PDB 的关系？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+答：把"触发→多通道/多单元转换序列"编排成硬件流水线，零 CPU、背靠背确定性；BCTU 是 S32K3 上 PDB 的继任者。
+
+</details>
+
+**Q2：软件触发和硬件触发链路的本质差别？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+答：时刻决定权：软件（调度延迟+抖动）vs 硬件（确定性）；高频与对齐采样必须硬件链。
+
+</details>
+
+**Q3：什么时候选 DMA 搬结果？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+答：高频/大组/CPU 不想被逐次中断打扰；配合流式环形缓冲与完成事件消费。
+
+</details>
+
+**Q4：怎么保证一次读到的是"同一快照"？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+答：同触发的整批转换（S32K3 BCTU 触发列表 / TC377 EVADC `GxSYNCTR` 主从同步组）+ 按窗口读缓冲，别逐通道独立采再拼。
+
+</details>
 
 ## 延伸
 

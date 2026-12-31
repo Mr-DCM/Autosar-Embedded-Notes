@@ -38,6 +38,7 @@
 | [S32K工程模板](2-L2进阶/S32K工程模板/README.md) | 【L2】 | S32K 工程骨架与交付节奏。 |
 | [TC377工程模板](2-L2进阶/TC377工程模板/README.md) | 【L2】 | TC377 工程骨架与平台差异。 |
 | [AUTOSAR-CP项目手册](2-L2进阶/AUTOSAR-CP项目手册/README.md) | 【L2】 | AUTOSAR CP 16 章真实项目配置、排查链与工程原图沉淀。 |
+| [车规电子水泵FOC实战](2-L2进阶/车规电子水泵FOC实战/README.md) | 【L2】 | 无感 FOC 车规水泵 CDD 边界、双时间片预算、NVM 标定 Schema 与 PC 仿真回归。 |
 
 ### 3-L3高级
 

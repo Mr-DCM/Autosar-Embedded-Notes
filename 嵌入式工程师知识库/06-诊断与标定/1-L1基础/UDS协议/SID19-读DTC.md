@@ -26,6 +26,9 @@
 
 三点直觉：**mask=0x08 只看已立案**（售后"读历史故障码"）；**mask=0x01 只看当前仍坏的**（"还有没有活的故障"）；**bit4/6 的"没测过"位**是隐蔽坑——清码后不上电循环就回读，看到的不是"好了"而是"没测"。
 
+> [!TIP]
+> **statusMask 过滤是"按位与非零即命中"**：ECU 按 `(statusOfDTC & statusMask & statusAvailabilityMask) != 0` 匹配——例如 `19 02 09`（`0x01 | 0x08`）返回的是“当前失败 **或** 已确认”的并集，而非同时满足两位；此外 `0x19` 虽有子功能字节，但实际读取严禁设 `bit7=0x80` 抑制正响应，否则会丢掉整个 DTC 列表。
+
 ### 子功能一览表
 
 | 子功能 | 名称 | 干什么 | 典型用途 |
@@ -63,9 +66,14 @@
 
 | NRC | 场景 |
 |---|---|
-| 0x12/0x13 | 子功能不支持/长度错 |
+| 0x12/0x13 | 子功能不支持/长度或格式错 |
+| 0x22 | 读取条件不满足（部分 OEM 对快照/扩展数据设前置条件） |
 | 0x31 | DTC 号不存在、快照/扩展记录号越界 |
+| 0x78 | 读取 NvM 快照耗时超 P2 时的挂起续命（随后仍回 `59`） |
 | 0x7E/0x7F | 会话不支持（多数 ECU 默认会话也放行 01/02，看 CDD） |
+
+> [!WARNING]
+> **别把 `19 01` 和 `19 02` 的正响应格式写混**：`59 01` 的第 3～6 字节固定为 `statusAvailabilityMask(1B) + DTCFormatIdentifier(1B) + DTCCount(2B)`；而 `59 02` 在 `statusAvailabilityMask` 后**没有计数字节**，直接排列 4 字节一组的 `[DTC(3B) + status(1B)]` 列表。
 
 ### 快照与扩展数据的差别
 
@@ -90,19 +98,46 @@
 5. **现象：扩展数据记录号报 0x31。原因：请求的 record number 超出该 DTC 配置的扩展数据条目。对策：按 CDD 的 Extended Data 表逐条读**；
 6. **现象：诊断仪显示 DTC 号与 3 字节对不上。原因：工具做了 P/C/B/U 前缀与高低位的换算，字节序填错。对策：用十六进制原始报文核对 3 字节 DTC 的换算规则（首字节高 2 bit→组别字母）**。
 
+> [!CAUTION]
+> **3 字节 DTC 解码速查**：首字节高 2 bit `00/01/10/11` 对应 `P/C/B/U`，余下 14 bit 组成 4 位十六进制故障主码，第 3 字节为失效类型码（FTB）——例如 `01 21 03` 解码为 **`P0121-03`**；在 Dem 与 CDD 核对码表时务必以原始 3 字节十六进制为准。
+
 ## 面试高频题
 
 **Q1：DTC 记录的结构？**
-答：3 字节 DTC 编号（高 2 bit 定 P/C/B/U 组）+ 1 字节状态位图，状态 8 位从 bit0 testFailed 到 bit7 warningIndicatorRequested。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+3 字节 DTC 编号（高 2 bit 定 P/C/B/U 组）+ 1 字节状态位图，状态 8 位从 bit0 testFailed 到 bit7 warningIndicatorRequested。
+
+</details>
 
 **Q2：mask=0x08 与 0x01 分别读到什么？**
-答：0x08 只读"已确认（立案）"的故障——历史+当前；0x01 只读"当前仍失败"的——判断是否修好。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+0x08 只读"已确认（立案）"的故障——历史+当前；0x01 只读"当前仍失败"的——判断是否修好。
+
+</details>
 
 **Q3：pending（bit2）和 confirmed（bit3）的区别？**
-答：pending：本循环首次失败、尚未达确认门槛的"疑似"；confirmed：连续失败达阈值正式立案的"实锤"——OBD 用两步确认防误报。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+pending：本循环首次失败、尚未达确认门槛的"疑似"；confirmed：连续失败达阈值正式立案的"实锤"——OBD 用两步确认防误报。
+
+</details>
 
 **Q4：快照与扩展数据的区别？**
-答：快照是故障触发瞬间的环境值冻结帧（车速/电压，通常由 Dem 配置为 `DEM_TRIGGER_ON_TEST_FAILED` 在首次失败沿抓取，也可按需配为 `DEM_TRIGGER_ON_CONFIRMED`），扩展数据是累计统计（发生计数/老化计数）——都由 Dem 记账、19 的 04/06 子功能读出。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+快照是故障触发瞬间的环境值冻结帧（车速/电压，通常由 Dem 配置为 `DEM_TRIGGER_ON_TEST_FAILED` 在首次失败沿抓取，也可按需配为 `DEM_TRIGGER_ON_CONFIRMED`），扩展数据是累计统计（发生计数/老化计数）——都由 Dem 记账、19 的 04/06 子功能读出。
+
+</details>
 
 ## 延伸
 

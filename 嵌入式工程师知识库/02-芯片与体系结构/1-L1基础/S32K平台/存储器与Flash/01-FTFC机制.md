@@ -28,6 +28,10 @@ K3 上的对应控制器命名、寄存器与命令体系不同（查 K3 RM Flas
 2. **错误位必须检查**：ACCERR（访问错误，命令/参数非法）、FPVIOL（保护违例，目标在保护区内）置位时命令不执行，写 1 清除后才能继续（位定义与清除方式查 RM FSTAT 寄存器）；
 3. **命令格式有宽度要求**：FCCOB 各字段按半字/字组织，写错宽度直接 ACCERR——这是手搓驱动的高发错误区。
 
+> [!TIP]
+> **读懂 `FTFC_FSTAT` 的反直觉 `w1c`（写 1 清零）握手**
+> 启动命令不是往 `CCIF` 写 `0`，而是向 `FTFC_FSTAT[CCIF]` **写 `1` 将其清零**（硬件执行完后再自动置 `1`）。并且 `ACCERR` / `FPVIOL` 同样是 `w1c`——一旦置位，不先写 `1` 清错，后续所有 FCCOB 命令都会被硬件静默拒绝。
+
 ### 擦写单位与"擦慢写快"
 
 | 操作 | 单位（量级） | 典型耗时（量级） |
@@ -43,6 +47,10 @@ K3 上的对应控制器命名、寄存器与命令体系不同（查 K3 RM Flas
 - 后果链：擦写函数若本身在 Flash 里执行，发起命令后自己就被 stall 卡死到命令结束；更糟的是喂狗代码也在 Flash 里时，长擦除直接触发看门狗复位；
 - 标准规避：把 Flash 驱动关键函数与喂狗逻辑放进 **RAM** 执行（SDK 的 flash 驱动即按此设计，把命令序列放 RAM 例程；放置手段与 K1 SRAM 分区见 DS 存储映射）。
 
+> [!CAUTION]
+> **在被擦写的 Flash Bank 上取指 = 现场卡死甚至看门狗复位**
+> 擦写同一 Flash Bank 时，不仅是 FCCOB 发起循环，**任何在擦写窗口内被触发的 ISR（包括中断向量表）或看门狗喂狗函数**，只要代码或常量还在该 Flash Bank，CPU 就会直接 stall。量产驱动务必将命令轮询例程放进 **RAM**，并在关键窗口期关中断或将向量表/喂狗路径也迁入 RAM。
+
 ### 读时序约束：无软件 Wait-State，靠 SCG DIVSLOW 限频
 
 与自带可编程 Wait-State 寄存器的芯片不同，**NXP S32K1xx 的 FTFC 没有软件可编程的 Flash Wait-State（等待状态）寄存器**。Flash 物理读取时间固定，S32K1xx 通过 SCG 时钟控制器的 **`DIVSLOW` 分频字段**（位于 `SCG_RCCR` / `SCG_HCCR` / `SCG_VCCR`）约束 `FLASH_CLK` 频率上限来保证读时序：
@@ -50,6 +58,10 @@ K3 上的对应控制器命名、寄存器与命令体系不同（查 K3 RM Flas
 - 典型上限（以具体型号 DS/RM 为准）：**RUN 模式下 `FLASH_CLK ≤ 26.67 MHz`**，**HSRUN 模式下 `FLASH_CLK ≤ 28 MHz`**；
 - 提频（如切入 HSRUN 到 112 MHz）而没同步调大 `DIVSLOW` 导致 `FLASH_CLK` 超标：高频下会偶发取指错乱或总线异常，极难定位；
 - 时钟源/PLL 配错导致实际 `FLASH_CLK` 超限：Flash 读不再是确定行为，时钟变更评审时必查 `DIVSLOW` 分频结果。
+
+> [!WARNING]
+> **S32K1xx 无软件 Wait-State 寄存器，提频全靠 `DIVSLOW` 兜底**
+> 切入 `HSRUN`（如 112 MHz）或拉高 `CORE_CLK` 时若忘了同步调大 `SCG_HCCR[DIVSLOW]`，一旦 `FLASH_CLK` 突破上限（RUN `≤ 26.67 MHz` / HSRUN `≤ 28 MHz`），高频下会出现极难定位的偶发取指异常与 HardFault。
 
 ### ECC 概念
 
@@ -106,22 +118,58 @@ TC377 侧细节见 [03-DMU与扇区](../../../2-L2进阶/TC377平台/存储器�
 ## 面试高频题
 
 1. **S32K1 上软件怎么写 Flash？为什么不能像 RAM 一样直接赋值？**
-   答：写 FCCOB 寄存器组提交命令（命令码+地址+数据），向 `FTFC_FSTAT[CCIF]` **写 1 清零（w1c）**触发启动，等硬件将 CCIF 置 1 完成，并检查 ACCERR/FPVIOL。Flash 编程是物理位翻转操作，需要命令状态机控制时序与校验，不能随机写。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+写 FCCOB 寄存器组提交命令（命令码 + 地址 + 数据），向 `FTFC_FSTAT[CCIF]` **写 1 清零（w1c）**触发启动，等硬件将 CCIF 置 1 完成，并检查 `ACCERR`/`FPVIOL`。Flash 编程是物理电荷注入/擦除操作，需要命令状态机控制高电压脉冲与校验，不能像 RAM 一样随机直写。
+
+</details>
 
 2. **擦 Flash 时 CPU 在干什么？怎么规避？**
-   答：擦写期间该 Flash Bank 读通路被占，CPU 取指/取数会 stall。规避：把 Flash 驱动与喂狗逻辑放 RAM 执行；Bootloader 场景整体规划"擦写窗口内只跑 RAM 代码"。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+擦写期间该 Flash Bank 读通路被占，CPU 取指/取数会 stall。规避：把 Flash 驱动与喂狗逻辑放 RAM 执行；Bootloader 场景整体规划"擦写窗口内只跑 RAM 代码"，必要时把向量表也重定位到 RAM。
+
+</details>
 
 3. **CCIF、ACCERR、FPVIOL 分别是什么？**
-   答：CCIF 是命令完成标志（**w1c 语义**：软件写 1 清 0 以启动命令，硬件完成后自动置 1）；ACCERR 表示命令/参数非法的访问错误；FPVIOL 表示目标地址处于保护区。错误位同样要写 1 清除后才能继续发命令。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+`CCIF` 是命令完成标志（**w1c 语义**：软件写 1 清 0 以启动命令，硬件完成后自动置 1）；`ACCERR` 表示命令/参数非法的访问错误；`FPVIOL` 表示目标地址处于保护区。错误位同样要写 1 清除后才能继续发命令。
+
+</details>
 
 4. **为什么擦除单位远大于编程单位？对上层软件有什么影响？**
-   答：物理机制决定：擦除按扇区把浮栅集体复位，编程按 phrase 小粒度写入。上层必须聚合小数据（Fee 的职责），否则写几个字节就要擦一整个扇区，寿命与耗时都不可接受。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+物理机制决定：擦除按扇区把浮栅集体复位，编程按 phrase（8 字节）小粒度写入。上层必须聚合小数据（Fee 的职责），否则写几个字节就要擦一整个扇区，寿命与耗时都不可接受。
+
+</details>
 
 5. **S32K1xx 的 Flash 读时序怎么保证？切入 HSRUN 提频时要注意什么？**
-   答：S32K1xx FTFC **无软件可编程 Flash Wait-State 寄存器**，而是通过 SCG 的 `DIVSLOW`（`SCG_RCCR`/`SCG_HCCR`）限制 `FLASH_CLK` 频率不超标（RUN ≤ 26.67 MHz / HSRUN ≤ 28 MHz，具体见 DS/RM）。提频或进 HSRUN 时必须同步调大 `DIVSLOW`，否则 `FLASH_CLK` 超限会导致高频下取指出错。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+S32K1xx FTFC **无软件可编程 Flash Wait-State 寄存器**，而是通过 SCG 的 `DIVSLOW`（`SCG_RCCR`/`SCG_HCCR`）限制 `FLASH_CLK` 频率不超标（RUN `≤ 26.67 MHz` / HSRUN `≤ 28 MHz`，具体见 DS/RM）。提频或进 HSRUN 时必须同步调大 `DIVSLOW`，否则 `FLASH_CLK` 超限会导致高频下取指出错。
+
+</details>
 
 6. **S32K1 与 TC377 的 Flash 管理机制有何异同？**
-   答：同：命令式擦写、完成标志轮询、同 Bank 擦写会 stall、擦慢写快。异：命令载体（FCCOB 寄存器组 vs 命令序列接口）、保护体系（FPROT+后门密钥 vs ENDINIT+UCB）、S32K1 独有硬件 EEE。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+同：命令式擦写、完成标志轮询、同 Bank 擦写会 stall、擦慢写快。异：命令载体（FCCOB 寄存器组 vs 命令序列接口）、保护体系（FPROT + 后门密钥 vs ENDINIT + UCB）、S32K1 独有硬件 EEE。
+
+</details>
 
 ## 延伸
 

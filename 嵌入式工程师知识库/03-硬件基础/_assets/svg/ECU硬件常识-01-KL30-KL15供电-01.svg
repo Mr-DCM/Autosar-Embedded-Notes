@@ -46,7 +46,7 @@
   <!-- Alternator -->
   <rect x="216" y="136" width="146" height="66" rx="10" ry="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.6"/>
   <text x="289" y="160" text-anchor="middle" class="label-orange">发电机 (Alternator)</text>
-  <text x="289" y="178" text-anchor="middle" class="small">调节器稳压 ~14.2 V</text>
+  <text x="289" y="178" text-anchor="middle" class="small">调节器稳压 ≈14.2 V</text>
   <text x="289" y="193" text-anchor="middle" class="small-muted">断电池时触发抛负载</text>
 
   <!-- Arrow Alternator -> Battery -->
@@ -80,7 +80,7 @@
   <text x="924" y="152" text-anchor="middle" class="label-blue">整车各 ECU 节点</text>
   <text x="924" y="170" text-anchor="middle" class="small">动力域 / 底盘域 / 车身域</text>
   <text x="924" y="186" text-anchor="middle" class="small">网关 / 智驾域控制器</text>
-  <text x="924" y="201" text-anchor="middle" class="small-muted">单节点睡眠预算 μA~mA 级</text>
+  <text x="924" y="201" text-anchor="middle" class="small-muted">单节点睡眠预算 μA～mA 级</text>
 
   <!-- Chassis Ground Bus (KL31) -->
   <line x1="289" y1="202" x2="289" y2="238" stroke="#5A6B84" stroke-width="2.0"/>
@@ -124,5 +124,5 @@
   <text x="902" y="348" text-anchor="middle" class="label-red">KL50 · 起动机控制线</text>
   <text x="902" y="366" text-anchor="middle" class="small">Cranking 起动瞬间接通起动机</text>
   <text x="902" y="382" text-anchor="middle" class="small-muted">危害：数百 A 冲击拉低全车电压</text>
-  <text x="902" y="397" text-anchor="middle" class="small-muted">后果：冷启动 KL30 跌至 ~6 V 级</text>
+  <text x="902" y="397" text-anchor="middle" class="small-muted">后果：冷启动 KL30 跌至 ≈6 V 级</text>
 </svg>

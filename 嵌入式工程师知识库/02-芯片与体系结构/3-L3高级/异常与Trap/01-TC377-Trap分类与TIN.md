@@ -20,9 +20,15 @@ trap 入口汇编（BTV 寻址、上下文保存代码级细节）见 [TriCore�
 
 - **Class（Trap Class，0～7）**：决定"走哪个向量"。trap 向量表基址在 BTV 寄存器，向量按 Class 索引（偏移关系查 UM）；操作系统初始化时把各 Class 的处理函数挂到 BTV 表里。
 - **TIN（Trap Identification Number，Trap 识别号）**：同类内的细分编号，**trap 进入时由硬件放在 D15 传给处理函数**——所以 trap handler 第一件事往往就是读 D15。
-- trap 入口与中断一样自动保存 Upper Context（PCXI 链入 CSA），因此**出错现场 PC 就保存在 CSA 链上的栈帧里**，这是事后回溯的依据（CSA 机制见 [../TriCore架构/02-CSA上下文机制](../TriCore架构/02-CSA上下文机制.md)）。
+- trap 入口与中断一样自动保存 Upper Context（PCXI 链入 CSA）；同时硬件把当前故障/返回 PC 放入实时 `A11`（若执行 `svlcx` 则保存在新 Lower CSA `+0x04`），沿 `PCXI` 链即可回溯完整调用栈（CSA 机制见 [../TriCore架构/02-CSA上下文机制](../TriCore架构/02-CSA上下文机制.md)）。
 
 ![trap 两级分发：Class 决定向量，TIN 决定细节](../../_assets/svg/异常与Trap-01-TC377-Trap分类与TIN-01.svg)
+
+> [!CAUTION]
+> **Trap 入口保命三要素（现场绝不能自己毁掉）**：
+> 1. **向量槽位必须用 `j` 跳走（严禁 `jl`）**：`jl` 会瞬间覆写硬件刚放进实时 `A11` 的故障指令地址；
+> 2. **Handler 进门第一条指令必须先保存 `D15`（TIN）**：后继任意 C 序言或指令都可能污染 `D15`；
+> 3. **可恢复 Trap 返回必须成对写 `rslcx; rfe`**：错写成 `ret` 会当场触发二次异常！
 
 ### Class 0～7 全景（TriCore TC1.6.2P 官方分类）
 
@@ -38,6 +44,9 @@ trap 入口汇编（BTV 寻址、上下文保存代码级细节）见 [TriCore�
 | 7 | NMI（不可屏蔽中断） | 硬件级严重错误（如 SMU 安全报警、不可纠正 ECC 错、锁步失配等），细节以 UM 为准 |
 
 > **纪律**：上表用于建立索引直觉；**每类的确切名称、TIN 取值与触发条件一律以 UM 的 Trap Classification 表为准**，写 trap handler 时按 UM 逐项核对。
+
+> [!TIP]
+> **两条高速分流直觉**：日志里看到 **Class 6（`SYSCALL`）** 不是故障，而是 AUTOSAR OS 正常的系统服务入口；而 **Class 7（`NMI`）** 无法被 `disable` 屏蔽，一旦命中直接排查 SMU 硬件安全告警（双位 ECC / 锁步失配 / 时钟供电异常）。
 
 ### trap vs 中断：一字之差的三点不同
 
@@ -123,20 +132,68 @@ AUTOSAR OS 侧：trap 入口通常由 OS 提供（把三元组转交 hook，如 
 
 ## 面试高频题
 
-1. **Trap 的 Class 和 TIN 分别是什么关系？**
-   答：Class 决定向量分发（BTV 表索引），TIN 是类内细分编号，由硬件经 D15 传给 trap 处理函数。
-2. **野指针函数调用（跳到垃圾地址）通常进哪个 Class？**
-   答：跳到合法区间却译出非法操作码进入 **Class 2（指令错误）**，跳到未映射/总线错误地址则进入 **Class 4（系统总线与外设错误）**；具体 TIN 以 UM 为准。
-3. **CSA 耗尽 / 调用深度超限对应哪个 Class？**
-   答：上下文管理类（**Class 3** `Context Management`）：包含 CSA 空闲链耗尽 `FCD`、下溢 `FCU` 与调用深度超限 `CDO` 等（注：A10 软件栈写穿需配合 Class 1 MPU 保护或软件水位检查拦截）。
-4. **非对齐访问呢？**
-   答：指令错误类（**Class 2** `Instruction Errors`，TIN 4 `ALN`），TriCore 对非对齐的 load/store 有严格约束，违规即 trap。
-5. **trap handler 第一步做什么？**
-   答：保存现场后立即读 D15 取 TIN，再取出错 PC，形成"Class+TIN+PC"三元组记录。
-6. **trap 和中断的现场有什么本质不同？**
-   答：trap 的出错 PC 指向肇事指令本身（同步），中断的 PC 指向被打断的下一条指令（异步）——取证价值完全不同。
-7. **TC377 的 trap 和 Cortex-M 的 HardFault 有何本质对应关系？**
-   答：都是同步异常入口，但 TC377 用 Class 细分向量 + TIN 细分原因，Cortex-M 用固定向量 + CFSR 位域细分原因；现场保存方式也不同（CSA vs 自动压栈）。
+**Q1：Trap 的 Class 和 TIN 分别是什么关系？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+Class（0～7）决定走 BTV 向量表的哪一个槽位入口；TIN（Trap Identification Number）是同一 Class 内部的细分原因编号，在进入 Trap 时由硬件写入 `D15` 传给处理函数。
+
+</details>
+
+**Q2：野指针函数调用（跳到垃圾地址）通常进哪个 Class？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+跳到合法地址区间却译出非法操作码进入 **Class 2（指令错误）**，跳到未映射或外设总线错误地址则进入 **Class 4（系统总线与外设错误）**；具体 TIN 以芯片 UM 为准。
+
+</details>
+
+**Q3：CSA 耗尽 / 调用深度超限对应哪个 Class？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+上下文管理类（**Class 3** `Context Management`）：包含 CSA 空闲链耗尽 `FCD`（TIN 1）、空闲链空 `FCU`（TIN 4）与调用深度超限 `CDO`（TIN 2）等（注：`A10` 软件栈写穿需配合 Class 1 MPU 保护或软件水位检查拦截）。
+
+</details>
+
+**Q4：非对齐访问呢？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+指令错误类（**Class 2** `Instruction Errors`，TIN 4 `ALN`），TriCore 对特定指令或开启检查下的非对齐访存有严格约束，违规即触发 Trap。
+
+</details>
+
+**Q5：trap handler 第一步做什么？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+立即把 `D15` 里的 TIN 抢救保存下来（防止被后续指令或 C 序言覆盖），随后保存低上下文（`svlcx`）并读出实时 `A11`（故障/返回 PC）及 `PCXI` 链，形成“Class + TIN + PC”三元组写入 NoInit 复位存活区。
+
+</details>
+
+**Q6：trap 和中断的现场有什么本质不同？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+trap 是同步异常，出错 PC 指向**肇事指令本身**（或紧凑指向触发点）；中断是异步事件，PC 指向**被打断的下一条将执行指令**——两者的定位取证价值完全不同。
+
+</details>
+
+**Q7：TC377 的 trap 和 Cortex-M 的 HardFault 有何本质对应关系？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+都是同步异常入口，但 TC377 用 BTV 表的 Class（0～7）细分向量 + `D15`（TIN）细分原因；Cortex-M 用固定向量 + `SCB->CFSR` 位域细分原因；现场保存机制也不同（硬件 CSA 链表 vs 硬件自动压栈 8 字）。
+
+</details>
 
 ## 延伸
 

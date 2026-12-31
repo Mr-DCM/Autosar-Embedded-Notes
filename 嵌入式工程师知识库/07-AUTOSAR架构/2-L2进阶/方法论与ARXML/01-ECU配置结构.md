@@ -49,6 +49,9 @@ tresos 点 Generate 时的直觉流程：
 
 要点：BSW 模块的**逻辑代码是厂商预编译交付的库/源码，生成器产出的主要是"配置数据"**（初始化表、宏开关、常量数组）。所以改一个 CanId → 重新生成 → 变的往往是一个数组元素——这也是配置能被 diff review 的根基（详见 [04-diff-review技巧](04-diff-review技巧.md)）。
 
+> [!TIP]
+> **切勿手改生成的 `*_Cfg.c/.h`**：生成物本质上只是把 ARXML 值侧渲染成 C 初始化表和宏开关，模块逻辑仍在厂商库/源码里。任何手改都会在下一次点击 Generate 时被瞬间覆盖；要改配置行为，必须回配置工具源头改值再重生成。
+
 ## 详解
 
 ### tresos 的分层配置文件惯例
@@ -62,6 +65,9 @@ tresos 点 Generate 时的直觉流程：
 | Variant | 变体文件（如 PredefinedVariant/派生变体） | 你/配置经理 | 同平台多车型的差异（左舵/右舵、高配/低配） |
 
 叠加直觉：**值查找顺序 = Variant → Extension → Base，越靠近工程层优先级越高**。好处：升级厂商包时 base 换掉，你的工程层改动保留；多车型共用一个工程，只差一个变体文件。副作用：一个参数的"生效值"可能藏在三层之一——查找请用工具的"effective value/计算值"视图，别肉眼逐层翻（怎么核对见 [03-ARXML手读](03-ARXML手读.md)）。
+
+> [!WARNING]
+> **严禁在 Base 层直接改项目参数**：把项目差异写进厂商 Base `.xdm`，一旦升级 BSW/MCAL 交付包就会被整包冲掉。差异永远落在工程 Extension 或 Variant 层，并在工具的 effective value 视图确认最终生效值。
 
 ### Module 列表从哪来
 
@@ -82,16 +88,46 @@ tresos 点 Generate 时的直觉流程：
 4. **混淆"配置参数"与"生成代码"**：生成器产出的多是配置数据表，模块逻辑代码在交付库里；别指望在生成文件里改逻辑，那是下次生成就会消失的。
 5. **变体叠加顺序想当然**：不同工具/不同配置项的覆盖规则有细节差异（有的按"最后定义优先"，有的按层优先级），关键参数用 effective 值视图确认，别赌记忆。
 
+> [!CAUTION]
+> **跨版本搬配置必须盯紧 `DEFINITION-REF`**：不同 AUTOSAR 版本或不同工具链厂商对同一参数的定义路径可能微调。直接导入旧工程 `.arxml`/`.xdm` 后即使没有报错，也可能悄悄丢项或落回默认值，务必跑全量校验 + diff review（见 [04-diff-review技巧](04-diff-review技巧.md)）。
+
 ## 面试高频题
 
-1. 什么是 ECU 配置（EcuC）？ModuleDef/ContainerDef/ParamDef 三级各是什么？
-   答：EcuC 是一个 ECU 全部模块配置的逻辑总集（Os/Com/PduR/CanIf…各占一分支，物理上可拆多文件）。定义侧三级：ModuleDef 是模块可配置面全集，ContainerDef 是可实例化的配置"抽屉"（可多实例），ParamDef 是叶子参数（类型/范围/默认值/多值性）；值侧每个节点用 DEFINITION-REF 锚回定义——定义管"能不能配、配多大"，值侧管"配成啥"。
-2. tresos 里 Base/Extension/Variant 三层配置文件的关系与优先级？为什么这样分？
-   答：Base=厂商层默认值（随 BSW/MCAL 包升级被替换），Extension=工程层差异值，Variant=车型/变体差异；查找顺序 Variant → Extension → Base，越靠近工程层优先级越高。分层是为了升级厂商包不冲掉项目改动、多车型共工程只差一个变体文件。副作用是生效值可能藏在任一层，要用工具的 effective value 视图核对。
-3. BSW 生成代码与配置是什么关系？改一个 CanId 之后生成产物里变的是什么？
-   答：模块逻辑代码是厂商预交付的库/源码，生成器产出的是"配置数据"（初始化表/常量数组/宏开关）。改 CanId 重新生成后，变的往往是 CanIf/Com 配置表里的一个数组元素或常量——这也是配置能做 diff review 的根基。
-4. 配置工具报"definition not found / out of range"是什么机制在起作用？
-   答：ECUC 校验在做值侧↔定义侧配对：值节点的 DEFINITION-REF 在定义树里找不到锚点（跨版本/跨厂商搬配置 def 路径变了）报 not found；参数值超出 ParamDef 声明的范围/多值性报 out of range——红叉本质是锚点丢失或越界。
+1. **什么是 ECU 配置（EcuC）？ModuleDef/ContainerDef/ParamDef 三级各是什么？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+EcuC 是一个 ECU 全部模块配置的逻辑总集（Os/Com/PduR/CanIf…各占一分支，物理上可拆多文件）。定义侧三级：`ModuleDef` 是模块可配置面全集，`ContainerDef` 是可实例化的配置"抽屉"（可多实例），`ParamDef` 是叶子参数（类型/范围/默认值/多值性）；值侧每个节点用 `DEFINITION-REF` 锚回定义——定义管"能不能配、配多大"，值侧管"配成啥"。（注意区分全局 ECUC 元模型与具体存放全局 PDU 的 `EcuC` BSW 模块。）
+
+</details>
+
+2. **tresos 里 Base/Extension/Variant 三层配置文件的关系与优先级？为什么这样分？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+Base = 厂商层默认值（随 BSW/MCAL 包升级被替换），Extension = 工程层差异值，Variant = 车型/变体差异；查找顺序 `Variant → Extension → Base`，越靠近工程层优先级越高。分层是为了升级厂商包不冲掉项目改动、多车型共工程只差一个变体文件。副作用是生效值可能藏在任一层，要用工具的 effective value 视图核对。
+
+</details>
+
+3. **BSW 生成代码与配置是什么关系？改一个 CanId 之后生成产物里变的是什么？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+模块逻辑代码是厂商预交付的库/源码，生成器产出的是"配置数据"（初始化表/常量数组/宏开关）。改 CanId 重新生成后，变的往往是 CanIf/Com 配置表里的一个数组元素或常量——这也是配置能做 diff review 的根基。
+
+</details>
+
+4. **配置工具报"definition not found / out of range"是什么机制在起作用？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+ECUC 校验在做值侧↔定义侧配对：值节点的 `DEFINITION-REF` 在定义树里找不到锚点（跨版本/跨厂商搬配置 def 路径变了）报 not found；参数值超出 `ParamDef` 声明的范围/多值性报 out of range——红叉本质是锚点丢失或越界。
+
+</details>
 
 ## 延伸
 

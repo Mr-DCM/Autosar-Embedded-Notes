@@ -36,10 +36,16 @@
 3. 人工复核：DID 数据提供者挂钩（RTE/应用回调）、例程的回调函数——这些是工具生成不了的"接线"；
 4. 后续 CDD 变更（OEM 加了 DID）→ 重新导入 → 增量更新配置——**单向流：CDD/ODX 是真源，Dcm 配置是产物**，反过来手改 Dcm 再回填 CDD 是大忌。
 
+> [!TIP]
+> **单向流水线铁律**：把 `CDD/ODX` 当成"诊断接口源码"——任何 DID、NRC、会话权限改动都先改 CDD 并重新导入配置工具生成 `DcmDsp`，只允许手工补全应用回调绑定（`ReadDataFnc`/`WriteDataFnc`）。手改生成容器而不同步 CDD，下次一重导就会全部丢失。
+
 ### OEM 模板约束与变体管理（一句话版）
 
 - 模板约束：OEM 模板规定"必选项与格式"——必配的服务/DID、DTC 格式、安全等级、甚至界面分组；供应商只能加"ECU 自有项"，不能删 OEM 项。
 - 变体管理：`基础变体 ← 派生变体` 继承结构，公共能力放基础层，配置差异（传感器数量、功能裁剪）放派生层——改基础层全家族生效，改派生层只影响该变体。
+
+> [!WARNING]
+> **变体分层放错位 + 模板保护未开**：新建 ECU 公共服务如果误挂在某一个派生变体上，换高/低配变体导出就会神秘缺服务；编辑前务必开启 OEM 模板锁定保护，避免误删强制服务或篡改 NRC 规则导致 OEM 审核打回。
 
 ### 交付物怎么选：CDD、ODX 还是 PDX
 
@@ -50,6 +56,9 @@
 | PDX（打包） | OEM 集成交付/产线 EOL 的常用形态 | 将 `ODX-D / ODX-C / ODX-V / ODX-F` 等相关类别打包成一个 zip 容器，版本自包含，优先选它 |
 
 经验：跨公司一律交付 PDX（自包含、可校验版本）；团队内部 Vector 工具链协作才传 CDD。
+
+> [!CAUTION]
+> **导出交付前先跑 Consistency Check**：CDD 里只要存在漏填超时（P2/P2*）、未绑定的 DOP 或权限冲突，导出的 ODX/PDX 往往能打包成功却在产线 EOL/第三方诊断仪加载阶段报错。每次发版前必须通过 CANdela 一致性检查并做到“零 Error”。
 
 ## 配置层/工程关联
 
@@ -68,16 +77,40 @@
 ## 面试高频题
 
 **Q1：CDD 和 ODX 是什么关系？**
-A：CDD 是 CANdela Studio 的工程文件（Vector 私有），ODX 是 ISO 22901 标准交换格式。CDD 是编辑态，ODX 是交付态——CANdela 里编辑 CDD，按需导出 ODX 给非 Vector 工具。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+CDD 是 CANdela Studio 的工程文件（Vector 私有），ODX 是 ISO 22901 标准交换格式。CDD 是编辑态，ODX 是交付态——CANdela 里编辑 CDD，按需导出 ODX/PDX 给非 Vector 工具。
+
+</details>
 
 **Q2：CANdela 的典型工作流程？**
-A：基于 OEM 模板创建 → 派生 ECU 变体 → 定义服务/DID/例程及会话安全矩阵 → 一致性检查 → 导出 CDD/ODX/ARXML 供诊断仪、Dcm 配置生成器、测试工具消费。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+基于 OEM 模板创建 → 派生 ECU 变体 → 定义服务/DID/例程及会话安全矩阵 → 一致性检查 → 导出 CDD/ODX/PDX/ARXML 供诊断仪、Dcm 配置生成器、测试工具消费。
+
+</details>
 
 **Q3：CDD 怎么变成 Dcm 配置？**
-A：导出诊断描述（ARXML/ODX）→ DaVinci 或 EB tresos 导入插件生成 DcmDsp 服务/DID 配置与会话安全矩阵 → 人工挂钩 DID 数据提供者与例程回调。原则是 CDD 为真源、配置为产物，单向生成。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+导出诊断描述（ARXML/ODX）→ DaVinci 或 EB tresos 导入插件生成 DcmDsp 服务/DID 配置与会话安全矩阵 → 人工挂钩 DID 数据提供者与例程回调。原则是 CDD 为真源、配置为产物，单向生成。
+
+</details>
 
 **Q4：为什么用变体管理？**
-A：一个 ECU 家族有高低配等差异，全部复制成独立文件会导致维护爆炸。基础变体放公共定义，派生变体只写差异，继承机制保证改一处、全家族同步。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+一个 ECU 家族有高低配等差异，全部复制成独立文件会导致维护爆炸。基础变体放公共定义，派生变体只写差异，继承机制保证改一处、全家族同步。
+
+</details>
 
 ## 延伸
 

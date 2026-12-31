@@ -36,6 +36,9 @@ SecOC（Secure Onboard Communication）的解法：**发送端算 MAC（消息�
 - **时间型**：基于全局时间基派生；
 - 收发同步：收端本地维护期望值，与收到截断值对比+容差窗口恢复；失步（长时间下电/丢帧）需 FvM（Freshness Value Manager）负责管理同步（含经诊断/专帧同步，一句：**FvM 管新鲜度值的派生与同步，SecOC 只管用**）。
 
+> [!TIP]
+> **截断与同步边界**：总线上只传截断后的低位新鲜度（节省带宽），收端结合本地完整值在容差窗内还原；下电失步或长期丢帧后的重同步全部由 **FvM** 承担，SecOC 模块本身不维护跨唤醒持久同步协议。
+
 ### 接收验证链
 
 ![SecOC 接收验证链：收到→验 MAC→放行或丢弃](../../_assets/svg/加密栈-02-SecOC配置-01.svg)
@@ -52,6 +55,9 @@ MAC 与新鲜度都截短（省带宽），安全性靠"截断+高频变化"折�
 
 丢帧只是底线动作，完整设计要答三个问题：①失败如何上报（Dem 故障/SecOC 计数器）；②连续失败怎么办（进入受限模式/触发 BswM 动作，联动 [模式仲裁](../../2-L2进阶/系统服务栈/BswM/01-模式仲裁.md)）；③应用层数据"保持旧值还是失效处理"（信号失效超时策略）。这三问没答=集成没做完。
 
+> [!WARNING]
+> **切忌“验证失败只丢帧不上报”**：SecOC 静默丢帧叠加 `Com` 保持旧值，会导致现场表现为“功能突然卡死且无任何 DTC”；必须同时配齐失败计数/Dem 上报、连续失败 BswM 降级动作以及 `Com` 接收超时失效策略。
+
 ### 与部分网络（PN）的一句话关系
 
 部分网络唤醒场景下（见 [部分网络](../../../05-汽车网络通讯/2-L2进阶/网络管理/04-部分网络.md)），睡眠期间新鲜度计数器仍在变——唤醒后收发两端可能失步，FvM 的同步机制与 PN 唤醒时序要联合设计，否则"每次唤醒第一帧必认证失败"。
@@ -61,6 +67,11 @@ MAC 与新鲜度都截短（省带宽），安全性靠"截断+高频变化"折�
 加截断新鲜度+截断 MAC 后 PDU 变长：8 字节 CAN 报文塞不下就得上 CAN-FD 或砍数据长度——**哪些报文值得保护**（安全分析定清单，见 [功能安全与信息安全](../../../11-功能安全与信息安全/README.md)）是第一决策，不是所有报文都上 SecOC。
 
 ## 配置层/工程关联
+
+| 方向 | SecOC 配置容器 | 关联 Csm 接口 | PduR 路由路径 |
+|---|---|---|---|
+| **发送侧** | `SecOCTxPduProcessing` | `Csm_MacGenerate`（共用同一密钥 `KeyId`） | `Com → PduR → SecOC → PduR → CanIf` |
+| **接收侧** | `SecOCRxPduProcessing` | `Csm_MacVerify`（共用同一密钥 `KeyId`） | `CanIf → PduR → SecOC → PduR → Com` |
 
 - **配置链一（发送）**：SecOC Freshness Value 派生配置（或 FvM 引用）→ `SecOCTxPduProcessing`（拼装布局：数据/新鲜度/MAC 偏移与长度）→ 引用 `CsmJob`（`Csm_MacGenerate`）→ PduR 路由：`Com → PduR → SecOC → PduR → CanIf`；
 - **配置链二（接收）**：`SecOCRxPduProcessing`（含截断参数、验证失败策略）→ 同样引用 `CsmJob`（`Csm_MacVerify`）→ PduR 路由：`CanIf → PduR → SecOC → PduR → Com`（验证通过的数据交 Com 拆信号，应用无感）；
@@ -77,16 +88,46 @@ MAC 与新鲜度都截短（省带宽），安全性靠"截断+高频变化"折�
 5. **验证失败无任何上报**：失败静默丢弃，现场"功能偶发失灵"无从定位——失败计数器+Dem 上报是最小可观测集。
 6. **收端忘了 Com 侧超时联动**：SecOC 丢帧后信号维持旧值，应用无失效处理——信号超时（Com timeout）策略与 SecOC 丢弃行为要联合设计。
 
+> [!CAUTION]
+> **联调必锁三张对齐表**：跨 ECU 联调失败九成出在参数矩阵未对齐——`Data ID`（`AuthDataInfo`）、Freshness/MAC 截断偏移与位宽、以及对应 `KeyId` 必须与收发对端和 OEM 规范 100% 一致，差 1 bit 即全网认证失败。
+
 ## 面试高频题
 
-1. SecOC 解决哪两类攻击？分别靠什么机制？
-   答：解决篡改与重放。篡改靠 MAC（消息认证码）：发送端以密钥对"数据+新鲜度+AuthDataInfo"算 MAC 随报文发，攻击者不知密钥造不出合法 MAC，改一个 bit 验证即失败；重放靠新鲜度值（流水号）参与 MAC 计算——重放的历史报文新鲜度值过期，收端比对拒绝。
-2. 画出受保护 I-PDU 的字段布局；新鲜度为什么截断传输？收端如何恢复？
-   答：I-PDU = Authentic 数据本体 + Truncated Freshness Value（4～8bit）+ Truncated MAC（24～64bit）。完整新鲜度值太占带宽，只传低位截断；收端用本地维护的完整期望值与截断值比对、在容差窗口内恢复对齐，长时间失步由 FvM（Freshness Value Manager）经诊断/专帧同步——FvM 管新鲜度派生与同步，SecOC 只管用。
-3. 描述一帧受保护报文从接收到数据放行的完整验证链。
-   答：`CanIf → PduR` 把受保护 I-PDU 送到 `SecOC_RxIndication` → SecOC 恢复完整新鲜度（本地值+截断值比对）→ 经 `Csm_MacVerify` 提交 MAC 校验 Job（用 `KeyId` 对数据+新鲜度+AuthDataInfo 验 AES-CMAC，异步回调）→ 验证通过则经 `PduR_SecOCRxIndication → Com_RxIndication` 放行数据（Com 更新信号，SWC 无感）；不匹配或新鲜度过期则丢弃该 PDU，可选 Dem 上报/失败计数。发送方向对称（`Com → PduR → SecOC → Csm_MacGenerate → PduR → CanIf`）。
-4. SecOC 验证失败后系统应该做什么？与 BswM/Dem 如何联动？
-   答：丢帧只是底线，完整设计答三问：①失败可观测——失败计数器+Dem 故障上报（最小可观测集，否则"功能偶发失灵"无从定位）；②连续失败响应——进入受限模式/触发 BswM 规则动作（模式级降级或熔断）；③应用层数据策略——信号保持旧值还是失效处理，与 Com 超时策略联合设计。三问没答完=集成没做完。
+**Q1：SecOC 解决哪两类攻击？分别靠什么机制？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+解决篡改与重放。篡改靠 MAC（消息认证码）：发送端以密钥对"数据+新鲜度+AuthDataInfo"算 MAC 随报文发，攻击者不知密钥造不出合法 MAC，改一个 bit 验证即失败；重放靠新鲜度值（流水号）参与 MAC 计算——重放的历史报文新鲜度值过期，收端比对拒绝。
+
+</details>
+
+**Q2：画出受保护 I-PDU 的字段布局；新鲜度为什么截断传输？收端如何恢复？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+I-PDU = Authentic 数据本体 + Truncated Freshness Value（4～8bit）+ Truncated MAC（24～64bit）。完整新鲜度值太占带宽，只传低位截断；收端用本地维护的完整期望值与截断值比对、在容差窗口内恢复对齐，长时间失步由 FvM（Freshness Value Manager）经诊断/专帧同步——FvM 管新鲜度派生与同步，SecOC 只管用。
+
+</details>
+
+**Q3：描述一帧受保护报文从接收到数据放行的完整验证链。**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+`CanIf → PduR` 把受保护 I-PDU 送到 `SecOC_RxIndication` → SecOC 恢复完整新鲜度（本地值+截断值比对）→ 经 `Csm_MacVerify` 提交 MAC 校验 Job（用 `KeyId` 对数据+新鲜度+AuthDataInfo 验 AES-CMAC，异步回调）→ 验证通过则经 `PduR_SecOCRxIndication → Com_RxIndication` 放行数据（Com 更新信号，SWC 无感）；不匹配或新鲜度过期则丢弃该 PDU，可选 Dem 上报/失败计数。发送方向对称（`Com → PduR → SecOC → Csm_MacGenerate → PduR → CanIf`）。
+
+</details>
+
+**Q4：SecOC 验证失败后系统应该做什么？与 BswM/Dem 如何联动？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+丢帧只是底线，完整设计答三问：①失败可观测——失败计数器+Dem 故障上报（最小可观测集，否则"功能偶发失灵"无从定位）；②连续失败响应——进入受限模式/触发 BswM 规则动作（模式级降级或熔断）；③应用层数据策略——信号保持旧值还是失效处理，与 Com 超时策略联合设计。三问没答完=集成没做完。
+
+</details>
 
 ## 延伸
 

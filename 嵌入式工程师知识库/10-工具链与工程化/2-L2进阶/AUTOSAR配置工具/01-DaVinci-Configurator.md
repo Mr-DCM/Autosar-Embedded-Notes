@@ -25,6 +25,9 @@ DaVinci 家族两兄弟先分清：**Configurator 负责 BSW 模块参数配置�
 | 手写集成层目录 | CDD、应用回调、Hook 代码的家，与生成物隔离 |
 | schema/插件目录 | 每个 BSW 模块的参数定义与约束，换版本=换法律 |
 
+> [!CAUTION]
+> **严禁手改 `_generated` 目录下的任何生成文件**：虽然 `Com_Cfg.c`、`Os_Cfg.h` 看起来就是普通 C 代码，但下一次点击 Generate 时工具会整目录覆写，所有临时手改会静默回退消失。任何定制逻辑必须通过配置参数或放到独立的手写集成层（CDD / Callout / Hook）实现。
+
 ![DaVinci Configurator Project Settings 模块定义添加向导（Add Module Assistant）](../../../12-项目实战/2-L2进阶/AUTOSAR-CP项目手册/assets/ch06-31.png)
 
 > 图：在 Project Settings → Modules → Additional Definitions 中通过 Add Module Assistant 按 Definition Reference（`/MICROSAR/...` 与 `/AURIX2G/EcucDefs/...`）导入缺失 BSW/MCAL 模块（来源：[《AutoSAR CP开发学习资料》第6章](../../../../AutoSAR%20CP开发学习资料_2026_12_04.html#第-6-章-休眠唤醒与下电时序)）
@@ -82,6 +85,9 @@ DaVinci 家族两兄弟先分清：**Configurator 负责 BSW 模块参数配置�
 | 4 | 编译 | 生成物与手写代码无符号冲突 |
 | 5 | 烧录+总线验证 | 报文周期/信号值与配置一致 |
 
+> [!TIP]
+> **大改动校验排错顺序**：一次导入新 DBC/ARXML 后若 Validate 报数十条红叉，先按**“底层定义 → 上游引用 → 本模块属性”**顺序修第一条缺失引用错误（如 `EcuC` PDU / `CanIf` 定义缺失）再重新校验，往往一次能消掉一大片连坐报错。
+
 ### 3. OS 任务挂钩（配置影响调度的典型）
 
 - 在 OS 视图给 BSW 模块配 task 映射（如 Com 的 MainFunction 周期任务）；
@@ -100,16 +106,40 @@ DaVinci 家族两兄弟先分清：**Configurator 负责 BSW 模块参数配置�
 ## 面试高频题
 
 **Q1：DaVinci Configurator 和 Developer 的分工？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
 答：Configurator 负责"BSW 配置→校验→生成"：配置全部 BSW 模块参数并生成 MICROSAR BSW 配置代码（含 Task Mapping 等集成步骤）；Developer 负责"SWC 应用设计"：设计 SWC 端口/接口、数据类型、Data Mapping 与创建 Runnable。一个管底层 BSW 配置生成，一个管上层 SWC 建模对接（依据：项目手册第1章，[来源](../../../../AutoSAR%20CP开发学习资料_2026_12_04.html#第-1-章-AUTOSAR-架构与开发环境总览)）。
 
+</details>
+
 **Q2：为什么 AUTOSAR 配置要"校验通过才能生成"而不是直接生成？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
 答：配置间存在大量跨模块引用约束（PduR 引用、OS 优先级、E2E 参数组），文本层面看不出来；schema 校验把这些约束前置到生成阶段拦截，避免错误配置流入编译/运行期才爆出难查的运行时问题。这也是"配置即代码"质量的兜底。
 
+</details>
+
 **Q3：在 DaVinci 里新增一个 Com 发送信号，改动会波及哪些模块？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
 答：至少 Com（ComSignal/IPdu/TxMode/超时）+ PduR（若路由未通）+ CanIf/Can（报文与 DLC 若新增）；若配了周期任务还牵动 OS（task/alarm 映射）；应用层要换用新 signal handle。答出"Com 为主、PduR/OS 可能连坐"即合格。
 
+</details>
+
 **Q4：BSW 生成代码怎么和手写代码共存？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
 答：目录隔离——生成物在工具管理的输出目录（禁止手改），CDD/Hook/应用在独立源码目录；两边的"接头"是生成头文件里的 API 与 handle 定义。构建系统统一编译，map 文件最终对账。
+
+</details>
 
 ## 延伸
 

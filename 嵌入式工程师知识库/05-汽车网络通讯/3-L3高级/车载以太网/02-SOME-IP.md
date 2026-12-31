@@ -42,6 +42,9 @@
 
 头部 16 字节后跟序列化负载（常用 SOME/IP/TP 处理超 UDP MTU 的大报文分段）。三个工程抓手：**Message ID 是路由钥匙**（TCP/IP 栈按它分派给服务实例）、**Session ID 单调递增**（新旧会话判别）、**Interface Version 是兼容性闸门**。
 
+> [!TIP]
+> **SOME/IP 头部速算防错**：`Length` 字段是从 `Request ID` 起始一直算到报文末尾的总字节数（即 **`Length = 8 + Payload字节数`**，空负载最小为 `8`）；同时在 `Message ID` 里看 `Method ID` 最高 bit（`bit15 == 0` 为 Method、`bit15 == 1` 为 Event/Notification），抓包时一眼能分清请求与推送。
+
 ### SD（Service Discovery）协议直觉
 
 - 载体：统一使用端口 **30490**（`FindService` 与周期 `OfferService` 走 UDP 多播，对 `FindService` 的应答 `OfferService` 可单播；`SubscribeEventgroup` 与 `SubscribeEventgroupAck` **必须走 UDP 单播**）；报文体 = 若干 16 字节 **Entry**（含 Type、Service/Instance ID、**24-bit TTL**、Eventgroup ID 等） + 若干 **Option**（仅承载 IPv4/IPv6 Endpoint、Multicast、Configuration、Load Balancing 等）；
@@ -67,6 +70,9 @@ AUTOSAR CP 里 SOME/IP 由服务发现 **`Sd`**（Service Discovery）、序列�
 | 订阅超时/重试 | 客户端 SD | 无 Ack 的处理 | 秒级 | 重试过猛放大风暴 |
 | SOME/IP-TP 使能 | SomeIpTp | 大报文 UDP 分段 | MTU 1500 内尽量不用 | 忘配→超 MTU 报文被丢 |
 
+> [!WARNING]
+> **多播不通与 TTL 震荡两大致命参数**：在车载交换机开启 VLAN / IGMP Snooping 的网络里，如果缺少 IGMP Querier 或多播静态转发表，SD 的 `OfferService` / `FindService` 根本过不了交换机；同时 `TTL` 必须大于 `Offer 周期 × 允许丢包数`（如 1s 周期配 3s TTL），否则服务会周期性“假下线再重连”。
+
 ## 易错点与陷阱
 
 1. **Interface Version 演进踩雷**：服务端升级改了序列化布局但版本号没动，客户端解析错位——版本号与接口变更必须同节奏（服务清单管理）；
@@ -75,14 +81,46 @@ AUTOSAR CP 里 SOME/IP 由服务发现 **`Sd`**（Service Discovery）、序列�
 4. **重启后幽灵会话**：没处理 Reboot 标志，客户端沿用旧 Session 订阅，服务端视作无效，事件"订阅了却不来"；
 5. **把订阅当矩阵的一次性配置**：服务实例不在（模块没起）时订阅一直失败，上线依赖顺序（先起服务再起客户端）要进启动脚本/状态机。
 
-## 面试高频题
+> [!CAUTION]
+> **接口版本与 Reboot 标志红线**：`Interface Version` 属于服务契约闸门——修改序列化字段布局却不升主版本号，会导致对端静默解析出“错位脏数据”；而服务端重启后若未按 `PRS_SOMEIPSD_00256/00257` 将 `Reboot` 标志持续置 `1` 直至 Session ID 回绕，客户端旧订阅不会重建，现象就是“服务明明 Offer 了却永远收不到事件”。
 
-- **Q：SOME/IP 与经典信号通信的本质区别？**
-  A：范式从"矩阵写死的周期广播"变为"运行时发现+订阅的服务通信"：方法可请求-响应、事件订阅后才推送、字段可读写；带宽按需、耦合在运行时建立，代价是多了发现与状态管理。
-- **Q：SD 的三个核心报文与作用？**
-  A：OfferService（服务端多播宣告服务与终点）、FindService（客户端多播主动询问）、SubscribeEventgroup(+Ack)（客户端与服务端之间通过 **UDP 单播 30490** 订阅事件组并确认）；16 字节 Entry 内携带 24-bit TTL 靠软状态维持。
-- **Q：SOME/IP 头里 Request ID 由什么组成、为什么需要？**
-  A：Client ID + Session ID：区分"哪个客户端的哪次请求"，让方法响应精确对号（事件通知 `0x02` 的 Client ID 固定为 `0x0000`）；Session 单调递增配合 Reboot 标志（重启后持续置 1 直至 Session ID 回绕清 0）识别服务端重启后的会话失效。
+## 面试高频题（先独立思考，再点开核对解析）
+
+**Q1：SOME/IP 与经典 CAN 信号通信的本质区别是什么？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+范式从**“静态矩阵写死的周期广播”**演进为**“运行时发现与按需订阅的面向服务通信（SOA）”**：提供方支持方法请求-响应、事件订阅后按需推送、字段读写与通知；耦合关系由“按固定字节 bit 位绑定”转为“Service/Instance/Method 接口契约 + 序列化负载”，无订阅时零事件流量，代价是引入了 SD 服务发现与会话状态管理。
+
+</details>
+
+**Q2：SOME/IP-SD 的三个核心报文类型与传输方式是什么？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+统一使用 UDP **30490** 端口：① **`OfferService`**：服务端周期多播宣告服务与终点 Endpoint（对 `FindService` 的应答可单播），16 字节 Entry 中含 24-bit TTL 维持软状态；② **`FindService`**：客户端冷启动后多播主动询问服务位置；③ **`SubscribeEventgroup` / `Ack`**：客户端与服务端之间**必须走 UDP 单播**完成事件组订阅与确认。
+
+</details>
+
+**Q3：SOME/IP 报文头里 `Request ID` 由什么组成、为什么需要它？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+`Request ID`（4 字节）= **`Client ID`（2B）+ `Session ID`（2B）**。在并发请求场景下，它让服务端和客户端精确区分“**哪个客户端发起的哪一次调用**”，使方法响应（`0x80`）或错误（`0x81`）能够严格对号入座；对于事件通知（`0x02`），`Client ID` 固定填 `0x0000`。此外，Session ID 单调递增（配合 SD 的 Reboot 标志）用于识别节点重启后的会话失效。
+
+</details>
+
+**Q4：为什么服务端重启时不能只在第一条 SD 报文里把 `Reboot` 标志置 `1`？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+因为 SOME/IP-SD 承载在无连接、不保可靠送达的 UDP 之上，第一条报文一旦丢包，客户端将永远错过重启信号并继续沿用旧订阅状态。因此 `PRS_SOMEIPSD_00256/00257` 规定：节点重启后**所有后续 SD 报文**的 `Reboot` 标志都必须保持 `1`，直到 16 位 `Session ID` 从 `0xFFFF` 回绕到 `0x0001` 时才清为 `0`；对端检测到 `Reboot 0→1` 或 `Reboot=1 且新 Session ID ≤ 旧 Session ID` 即可可靠触发重建订阅。
+
+</details>
 
 ## 延伸
 

@@ -3,6 +3,9 @@
 > 一句话定位：把"Flash 先擦后写、双平台擦除极性（NOR/S32K 擦=全 1 写 `1→0`，AURIX TC3xx 擦=全 0）"这套物理规矩，装进 Fls 这个"递工单式"异步驱动的标准接口里，让上层拿到一把用不坏的仓库钥匙。
 > 等级：L2 ｜ 前置：[MCAL第一课-从点灯到分层驱动](../../00-入门导读/01-MCAL第一课-从点灯到分层驱动.md)
 
+> [!TIP]
+> **一句话核心直觉**：`Fls` 是典型的**“递工单式”异步驱动**——`Fls_Erase/Write/Read/Compare/BlankCheck` 返回 `E_OK` 仅代表驱动受理成功（进入 `MEMIF_BUSY`），真正落盘靠 `Fls_MainFunction()` 或完成中断推进；且 **TC377 物理擦除态是全 `0x00`（直读未写 PFlash 会触发 ECC Trap）**，与 **S32K/传统 NOR 全 `0xFF`** 截然相反。
+
 ## 原理
 
 ### 先立三条物理铁律
@@ -18,6 +21,11 @@ Flash 的存储单元像一块只能“单向写入、擦除复位”的画板�
 ### Fls 的作业模型：递工单，不是亲自搬
 
 `Fls_Erase`/`Fls_Write`/`Fls_Read`/`Fls_Compare`/`Fls_BlankCheck` 在 AUTOSAR `SWS_Fls` 中**均为异步作业接口**：返回 `E_OK` 只表示**工单受理**（状态进入 `MEMIF_BUSY`），硬件或驱动由 `Fls_MainFunction`/完成中断推进；干完了 Fls 通过回调（`Fls_JobEndNotification` / `Fls_JobErrorNotification`，经配置指向 Fee 的通知函数）上报，上层也可以用 `Fls_GetJobResult` 轮询结果（同步状态查询 API 仅有 `Fls_GetStatus`/`Fls_GetJobResult`/`Fls_Cancel`/`Fls_SetMode`）。
+
+| 接口类别 | 代表 API | 返回与推进语义 |
+|---|---|---|
+| 异步作业接口 | `Fls_Erase` / `Fls_Write` / `Fls_Read` / `Fls_Compare` / `Fls_BlankCheck` | 返回 `E_OK` 仅代表工单受理（状态进入 `MEMIF_BUSY`），由 `Fls_MainFunction` 或完成中断推进 |
+| 同步查询/控制 | `Fls_GetStatus` / `Fls_GetJobResult` / `Fls_Cancel` / `Fls_SetMode` | 立即返回当前模块状态（`IDLE`/`BUSY`）或上一工单结果（`JOB_OK`/`PENDING`/`FAILED`） |
 
 ![Fls 模块状态与作业结果（AUTOSAR SWS_Fls 全异步作业生命周期）](../../_assets/svg/Fls与Fee-01-Fls驱动-01.svg)
 记住三件套：**Fls_GetStatus 看忙不忙（IDLE/BUSY），Fls_GetJobResult 看上一张工单干得怎样（OK/FAILED/PENDING/CANCELED），通知回调是"干完了主动喊你"**。
@@ -47,17 +55,26 @@ Fls 扇区表覆盖的 Flash 通常划成两段用途：**Program 分区**（P-F
 - **基地址与总量**：FlsBaseAddress + FlsTotalSize 要与链接脚本/内存映射一致，DFlash 的 CPU 数据映射地址别和操作地址段搞混；
 - **驱动代码位置**：擦写 P-Flash 时驱动自身不能在被擦的 bank 里跑——把擦写 API 配到 RAM 段执行（或用双 bank 规避）；
 - **超时参数**：擦写最坏等待周期数（如 FlsMaxWriteNormalModeCycles）喂给超时监控，别拿默认值一把梭。
+
+> [!CAUTION]
+> **擦写程序区（P-Flash）防跑飞红线**：单 Bank Flash 控制器在擦除或编程某 P-Flash Bank 期间，CPU 绝对不能从同一 Bank 取指运行（否则立即触发总线异常或复位）。若工程需要在线擦写自身 P-Flash，必须将 `Fls` 擦写核心代码段通过 `MemMap` 重定位到 **RAM（PSPR/SRAM）** 中执行，或启用 TC377 双 Bank A/B 切换刷写。
+
 ## 代码示例
 
 ```c
-/* 上层视角：一次"擦+写"的异步序列（轮询风格伪代码） */
-Fls_Init(&Fls_ConfigSet_0);                        /* 上电一次 */
-
+/* 上层视角：一次"擦+写+校验"的异步状态机（轮询风格示意） */
 #define EE_SECTOR_ADDR   FLS_DF_SECTOR0_START      /* 数据 Flash 某扇区 */
 #define EE_SECTOR_SIZE   FLS_DF_SECTOR0_SIZE
 
 typedef enum { ST_IDLE, ST_ERASING, ST_WRITING, ST_COMPARING, ST_DONE, ST_FAULT } JobState_t;
 static JobState_t st = ST_IDLE;
+static const uint8 *gBuf = NULL_PTR;
+static Fls_LengthType gLen = 0u;
+
+void EeJob_Init(void)
+{
+    Fls_Init(&Fls_ConfigSet_0);                    /* 上电一次 */
+}
 
 void EeJob_Start(const uint8 *buf, Fls_LengthType len)
 {
@@ -65,6 +82,8 @@ void EeJob_Start(const uint8 *buf, Fls_LengthType len)
         ((len % FLS_PAGE_SIZE) != 0U)) {            /* 页对齐铁律 */
         st = ST_FAULT;  return;
     }
+    gBuf = buf;
+    gLen = len;
     /* 1) 先擦：整扇区、异步递交 */
     if (Fls_Erase(EE_SECTOR_ADDR, EE_SECTOR_SIZE) != E_OK) { st = ST_FAULT; return; }
     st = ST_ERASING;
@@ -108,6 +127,9 @@ void EeJob_Cyclic(void)                             /* 挂周期任务表 */
 /* 中断模式则没有上面的轮询：硬件完成中断里 Fls 直接调
    Fls_JobEndNotification()（配置指向 Fee_JobEndNotification），逐层上报 */
 ```
+
+> [!WARNING]
+> **长度对齐与非排队拒收陷阱**：`Fls` 内部不维护多工单排队——在 `MEMIF_BUSY` 期间再次下发 `Fls_Erase` / `Fls_Write` 会直接返回 `E_NOT_OK`；同时写入起始地址与长度必须按目标页/Phrase 粒度对齐（TC377 DFlash `8 B` / PFlash `32 B`，S32K `8 B`），未对齐会直接触发 DET 参数错误。
 ## 易错点与陷阱
 
 1. **现象**：Fls_Write 返回 E_OK，校验或读回失败/还是擦除态（S32K 为 `0xFF`、TC377 为 `0x00`）。**原因**：没先擦，或"擦后写过又原地覆写"违背单向写入规则（TC377 直接 CPU 指针读未写 PFlash 还会因 ECC 全 0 触发 Bus Error Trap）。**对策**：写前先 `Fls_Erase`（并用 `Fls_BlankCheck` / `Fls_Compare` 异步确认）。
@@ -119,14 +141,41 @@ void EeJob_Cyclic(void)                             /* 挂周期任务表 */
 
 ## 面试高频题
 
-1. **为什么 Flash 必须先擦后写？擦和写的单位与极性有什么区别？**
-   答：Flash 编程是单向物理改写（传统 NOR/S32K 只能 `1→0`，擦除态 `0xFF`；AURIX TC3xx 物理擦除态为 `0x00` 且按带 ECC 空白页写入，均不能在非空白区直接原地覆写），回退空白只能整扇区重擦；擦以扇区为单位（TC377 PFlash 16KB/DFlash 4KB、S32K14x P-Flash 4KB/FlexNVM 2KB），写以页/phrase 为单位（TC377 32B/8B、S32K 8B）。
-2. **Fls_Erase 返回 E_OK 时擦完了吗？怎么知道真完成？**
-   答：没有，只表示工单受理；完成靠 Fls_JobEndNotification 回调或 Fls_GetJobResult 轮询，状态由 MEMIF_BUSY 回 IDLE。
-3. **Fls 哪些 API 异步、哪些同步？为什么这么设计？**
-   答：Erase/Write/Read/Compare/BlankCheck 均为异步作业（硬件 Flash 控制器的读取校验/擦写可能跨毫秒或需与后台状态机协同，返回 `E_OK` 仅代表工单受理）；仅 `GetStatus`/`GetJobResult`/`Cancel`/`SetMode` 等状态控制 API 为同步。
-4. **TC377 与 S32K 在"给 Fee 供数据 Flash"上最大的差异？**
-   答：TC377 全靠软件 Fee 在 DFlash 上自建磨损均衡；S32K1xx 可用硬件 EEE（FlexRAM+FlexNVM 备份，芯片管磨损），也可把 FlexNVM 当传统 D-Flash 跑软件 Fee。
+**Q1：为什么 Flash 必须先擦后写？擦和写的单位与极性有什么区别？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+答：Flash 编程是单向物理改写（传统 NOR/S32K 只能 `1→0`，擦除态 `0xFF`；AURIX TC3xx 物理擦除态为 `0x00` 且按带 ECC 空白页写入，均不能在非空白区直接原地覆写），回退空白只能整扇区重擦；擦以扇区为单位（TC377 PFlash 16KB/DFlash 4KB、S32K14x P-Flash 4KB/FlexNVM 2KB），写以页/phrase 为单位（TC377 32B/8B、S32K 8B）。
+
+</details>
+
+**Q2：Fls_Erase 返回 E_OK 时擦完了吗？怎么知道真完成？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+答：没有，只表示工单受理；完成靠 Fls_JobEndNotification 回调或 Fls_GetJobResult 轮询，状态由 MEMIF_BUSY 回 IDLE。
+
+</details>
+
+**Q3：Fls 哪些 API 异步、哪些同步？为什么这么设计？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+答：Erase/Write/Read/Compare/BlankCheck 均为异步作业（硬件 Flash 控制器的读取校验/擦写可能跨毫秒或需与后台状态机协同，返回 `E_OK` 仅代表工单受理）；仅 `GetStatus`/`GetJobResult`/`Cancel`/`SetMode` 等状态控制 API 为同步。
+
+</details>
+
+**Q4：TC377 与 S32K 在"给 Fee 供数据 Flash"上最大的差异？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+答：TC377 全靠软件 Fee 在 DFlash 上自建磨损均衡；S32K1xx 可用硬件 EEE（FlexRAM+FlexNVM 备份，芯片管磨损），也可把 FlexNVM 当传统 D-Flash 跑软件 Fee。
+
+</details>
 
 ## 延伸
 

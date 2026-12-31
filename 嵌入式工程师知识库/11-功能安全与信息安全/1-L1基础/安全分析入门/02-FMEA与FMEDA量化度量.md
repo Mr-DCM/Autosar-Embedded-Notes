@@ -39,6 +39,7 @@ FMEDA 的核心工作，是把 ECU 中每个电子元件（MCU、内存、电源
    - 双点故障中，被第二检测机制（开机 BIST / 周期巡检，覆盖率 $\text{DC}_{\text{MPF}}$）暴露或被驾驶员感知的部分 → $\lambda_{\text{MPF,DP}}$；
    - 未被检出而静默潜伏等待第二故障的部分 → $\lambda_{\text{MPF,L}} = \lambda_{\text{DPF}} \cdot (1 - \text{DC}_{\text{MPF}})$。
 
+> [!NOTE]
 > **ISO 26262-5:2018 Annex C & Part 10 Clause 8 严谨口径说明**：在标准严格推导中，PMHF 双点项里的潜伏失效率 $\lambda_{\text{SM,lat}}$ **严格来自安全机制（Safety Mechanism）自身的潜伏失效率**（与被保护功能单元 $\lambda_{\text{IF}}$ 构成独立失效对，按 Part 10 Clause 8 Pattern 1～4 展开），而不是“功能单元失效率 × 自身 $\lambda_{\text{MPF,L}}$”。下文 5 模块单行教学表及 C11 核算骨架为便于快速手算，将每个模块所配套安全机制的潜伏失效率折叠计入该行的 $\lambda_{\text{MPF,L}}$ 作为简化工程近似；实际在 Medini/APIS/Isograph 做正式量产 FMEDA 时，须将功能单元（IF）与安全机制（SM）拆行独立建模并按 Pattern 1～4 配对计算。
 
 #### 三大核心公式与 ISO 26262-5:2018 ASIL B / C / D 目标值
@@ -79,7 +80,8 @@ $$\text{PMHF} \approx \sum \lambda_{\text{SPF}} + \sum \lambda_{\text{RF}} + \su
 - $\text{LFM} = 1 - \dfrac{10.652}{120.0 - 0.40 - 1.196} = 1 - \dfrac{10.652}{118.404} =$ **`91.00%`** → PASS（≥ 90.0%）
 - $\text{PMHF} = 0.400 + 1.196 + \underbrace{0.00241}_{\sum \lambda_{\text{prot}}\lambda_{\text{MPF,L}}\cdot 10^{-9}\cdot 8000\text{（单行折叠近似）}} =$ **`1.598 FIT`** → PASS（< 10 FIT）
 
-> **血泪工程教训**：初版 PMHF 只有 1.60 FIT（远优于 10 FIT 红线），但仅仅因为 Gate Driver 漏掉了一颗 `0.40 FIT` 的无覆盖使能电阻，就把整板 SPFM 拖到 `98.67%` 导致 ASIL D 审核不通过！**三项指标必须同时过关，一票否决。**
+> [!CAUTION]
+> **三项指标一票否决教训**：初版 PMHF 只有 1.60 FIT（远优于 10 FIT 红线），但仅仅因为 Gate Driver 漏掉了一颗 `0.40 FIT` 的无覆盖使能电阻，就把整板 SPFM 拖到 `98.67%` 导致 ASIL D 审核不通过！**SPFM、LFM、PMHF 必须同时达标**，任何一项不达标都要打回重改。
 
 #### ② 整改优化后复算
 
@@ -105,6 +107,9 @@ ISO 26262-5 附录 D 将诊断覆盖率分为 **Low（60%）/ Medium（90%）/ H
 | **供电电源（Power）** | 简易欠压复位（POR） | 内部带隙电压监测 | **外部独立监控 SBC（如 TLF35584 独立参考源 OV/UV 窗口监控 + FSP/SS1/SS2）** |
 | **ADC 模拟采集** | 量程上下限检查 | 内部参考电压点周期采样验证 | **双独立 ADC 通道交叉比对 + 多路复用器参考点自检** |
 | **通信总线（CAN/Eth）** | 硬件 CAN CRC-15（仅防物理层误码） | 超时监控 + 帧计数 | **端到端保护 AUTOSAR E2E（CRC + Counter + DataID + 超时状态机）** |
+
+> [!WARNING]
+> **DC = 99% 不是白拿的免费午餐**：芯片 Safety Manual 中给出的 High（99%）诊断覆盖率，全部绑定了严格的使用假设（AoU）——例如开启硬件 Lockstep/ECC、配置 SMU 告警通道并联动外部 SBC 关断、按规定周期运行 LBIST/MBIST。如果软件为了省资源或抢启动时间关掉其中任一环节，FMEDA 中对应机制的 DC 必须降档重算。
 
 ---
 
@@ -229,16 +234,40 @@ FmedaSummary_t Fmeda_ComputeMetrics(const FmedaBlock_t *blocks,
 ## 面试高频题
 
 **Q1：请背出 ISO 26262-5 中 ASIL B / C / D 对 SPFM、LFM、PMHF 的目标值，并解释三者含义。**
-答：ASIL B：`SPFM ≥ 90%`、`LFM ≥ 60%`、`PMHF < 100 FIT`；ASIL C：`SPFM ≥ 97%`、`LFM ≥ 80%`、`PMHF < 100 FIT`；ASIL D：`SPFM ≥ 99%`、`LFM ≥ 90%`、`PMHF < 10 FIT`（$1\text{ FIT} = 10^{-9}\text{ /h}$）。SPFM 衡量抵御单点与残余故障的能力，LFM 衡量通过自检暴露双点潜伏故障的能力，PMHF 是整机随机硬件失效导致违背安全目标的平均每小时概率。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+ASIL B：`SPFM ≥ 90%`、`LFM ≥ 60%`、`PMHF < 100 FIT`；ASIL C：`SPFM ≥ 97%`、`LFM ≥ 80%`、`PMHF < 100 FIT`；ASIL D：`SPFM ≥ 99%`、`LFM ≥ 90%`、`PMHF < 10 FIT`（$1\text{ FIT} = 10^{-9}\text{ /h}$）。SPFM 衡量抵御单点与残余故障的能力，LFM 衡量通过自检暴露双点潜伏故障的能力，PMHF 是整机随机硬件失效导致违背安全目标的平均每小时概率。
+
+</details>
 
 **Q2：为什么一台 ECU 可能 PMHF 只有 2 FIT（远小于 10 FIT），但 ASIL D 还是过不了？**
-答：因为 ISO 26262-5 要求 **PMHF、SPFM、LFM 三项同时达标**。如果 ECU 总安全相关失效率本身较低（如 120 FIT），即便存在 1.5 FIT 的未保护单点/残余故障，PMHF 仍只有 ～1.5 FIT（远小于 10 FIT），但 SPFM = `1 - 1.5/120 = 98.75% < 99%`，单点故障度量不达标一样无法通过 ASIL D。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+因为 ISO 26262-5 要求 **PMHF、SPFM、LFM 三项同时达标**。如果 ECU 总安全相关失效率本身较低（如 120 FIT），即便存在 1.5 FIT 的未保护单点/残余故障，PMHF 仍只有 ～1.5 FIT（远小于 10 FIT），但 SPFM = `1 - 1.5/120 = 98.75% < 99%`，单点故障度量不达标一样无法通过 ASIL D。
+
+</details>
 
 **Q3：AIAG-VDA 2019 版 FMEA 为什么要取消 RPN 改用 AP？**
-答：因为旧版 `RPN = S × O × D` 把三个维度线性相乘，会导致高严重度（如 S=9、致命）乘以低 O/D 后得分低于"低严重度高频次"故障，造成严重安全隐患被忽略；新版 AP（H/M/L）按 `S > O > D` 的分层优先级查表，强制优先处理高严重度风险。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+因为旧版 `RPN = S × O × D` 把三个维度线性相乘，会导致高严重度（如 S=9、致命）乘以低 O/D 后得分低于"低严重度高频次"故障，造成严重安全隐患被忽略；新版 AP（H/M/L）按 `S > O > D` 的分层优先级查表，强制优先处理高严重度风险。
+
+</details>
 
 **Q4：DFA 里共因失效（CCF）和级联失效（CF）有什么区别？嵌入式软件怎么防 CF？**
-答：CCF 是"一因多果"——同一个外部或内部根因（如电源芯片过压、晶振停振）同时击穿两个本应独立的冗余通道；CF 是"多米诺骨牌"——A 模块失效后通过共享资源传导导致 B 模块失效（如 QM 任务写穿 ASIL 内存、高负载饿死看门狗）。嵌入式软件防 CF 的核心三板斧是：**MPU 内存隔离（防空间干扰）+ OS 时间保护/优先级隔离（防时间干扰）+ E2E 校验（防通信干扰）**。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+CCF 是"一因多果"——同一个外部或内部根因（如电源芯片过压、晶振停振）同时击穿两个本应独立的冗余通道；CF 是"多米诺骨牌"——A 模块失效后通过共享资源传导导致 B 模块失效（如 QM 任务写穿 ASIL 内存、高负载饿死看门狗）。嵌入式软件防 CF 的核心三板斧是：**MPU 内存隔离（防空间干扰）+ OS 时间保护/优先级隔离（防时间干扰）+ E2E 校验（防通信干扰）**。
+
+</details>
 
 ---
 

@@ -32,6 +32,9 @@
 - 更新/派生由专用 Job（KEY_SET/KEY_EXCHANGE/KEY_DERIVE）完成，全程密文搬运。
 信息安全全貌（SHE/HSM 体系、攻击面）见 [功能安全与信息安全](../../../11-功能安全与信息安全/README.md)。
 
+> [!TIP]
+> **密钥只传 `KeyId` 句柄**：真实密钥永不离开硬件 KeyStore 或受保护密钥区，Csm 也刻意不提供导出明文密钥的 API；调试期切勿试图打印密钥，应使用专用测试密钥与仿真通道。
+
 ### 典型操作与配置直觉
 
 | 操作 | CryptoService 算法族 | 典型用户 | 耗时量级 |
@@ -49,6 +52,9 @@
 ### Job/Channel/Queue/Key 四个概念一条线
 
 Channel（通道）是队列容器，配队列深度与优先级；Job 挂在某 Channel 上，定义用哪把 KeyId 干哪种活；调用 `Csm_MacGenerate(jobId, ...)` 等服务 API 时 Job 进所属通道的队列（入队成功返 `E_OK`，队列满返 `CRYPTO_E_BUSY`）。**排队的公平性由通道划分决定**——把 SecOC 的 MAC 计算和 Dcm 的慢签名放同一通道，SecOC 会被签名堵住（实时性事故）；按用户分通道是默认纪律。
+
+> [!WARNING]
+> **按业务隔离 `CsmChannel`**：切勿让高频短耗时的 SecOC MAC 认证与低频高耗时的 Dcm 非对称验签共享同一 `CsmChannel` 队列，否则单次慢运算就会把整条实时通信认证队列堵死。
 
 ### 硬件与软件实现的选择直觉
 
@@ -76,16 +82,46 @@ Job 生命周期：`IDLE → (排队) QUEUED → ACTIVE → (成功) IDLE / (失
 5. **以为能读出密钥调问题**：Csm 不提供导出明文密钥的 API（设计如此）；调试用专用测试密钥+仿真模式，别想着"打印密钥看看"。
 6. **忽略错误回调注册**：只注册了成功回调，失败静默——上层永远以为认证通过/失败毫无感知。
 
+> [!CAUTION]
+> **`E_OK` 只代表入队成功，不代表算完**：`Csm_MacGenerate` / `Csm_Encrypt` 等异步服务返回 `E_OK` 后立即读取输出缓冲会拿到旧数据或未定义字节；必须等待 `CsmCallback` 回调或轮询 Job 完成状态后再取结果。
+
 ## 面试高频题
 
-1. Csm/CryIf/Crypto 三层各自职责？为什么要中间加一层 CryIf？
-   答：Csm 是全 ECU 统一服务门面（统一 API、Channel/Job 队列管理），CryIf 是薄路由层（按 ChannelId 把 Job 转发到对应驱动实例），Crypto 是真正执行者（HSM/SHE 硬件驱动或软件密码库）。加 CryIf 是为了隔离实现：上层不关心算法在 HSM 还是软件里跑，换实现（软→硬）只改 CryIf 路由映射，Csm 与应用零改动——经典门面+策略分层。
-2. 描述一次 Csm 加密请求的完整异步流程；为什么设计成异步？
-   答：应用调具体服务 API 如 `Csm_MacGenerate(jobId, ...)` → Job 进所属 Channel 队列（成功入队返 `E_OK`，队列满返 `CRYPTO_E_BUSY`）→ 宿主 Task 到点跑 `Csm_MainFunction` 取队首 Job 转 ACTIVE → 经 `CryIf_ProcessJob` / `Crypto_ProcessJob` 交给 Crypto 驱动（硬件启动异步运算/软件同步算完）→ 驱动经 `Csm_CallbackNotification(job, result)` 上报，再由 Csm 调应用注册的 `CsmCallback` 回调通知结果。异步是刻意的：非对称等运算耗时长，同步等待会把调用方 Task 卡死——排队+回调让耗时运算与调度解耦。
-3. 密钥在 AUTOSAR 加密栈里如何被保护？应用如何引用密钥？
-   答：真实密钥存放在 SHE/HSM 硬件 KeyStore（或 Crypto 驱动管理的密钥区），永远不出信任锚、不落地明文；应用与各模块只拿 KeyId 句柄引用，Csm 不提供导出明文密钥的 API（设计如此）。产线经安全通道注入（如 SHE LOAD_KEY），更新/派生走专用 Job（KEY_SET/EXCHANGE/DERIVE）全程密文搬运。
-4. SecOC 的 MAC 计算如何用到 Csm？（衔接下篇）
-   答：SecOC 发送侧对 PDU 调 `Csm_MacGenerate` 算 CMAC、接收侧调 `Csm_MacVerify` 验 MAC，均通过绑定专用 Channel+KeyId 的 `CsmJob` 提交；Csm_MainFunction 周期（常配 5～10ms）决定认证延迟下限。工程要点：SecOC 高频 MAC 必须独占通道，避免与 Dcm 低频大计算共通道被堵；密钥存储在对应的 `CsmKey` 槽位中，经产线注入。
+**Q1：Csm/CryIf/Crypto 三层各自职责？为什么要中间加一层 CryIf？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+Csm 是全 ECU 统一服务门面（统一 API、Channel/Job 队列管理），CryIf 是薄路由层（按 ChannelId 把 Job 转发到对应驱动实例），Crypto 是真正执行者（HSM/SHE 硬件驱动或软件密码库）。加 CryIf 是为了隔离实现：上层不关心算法在 HSM 还是软件里跑，换实现（软→硬）只改 CryIf 路由映射，Csm 与应用零改动——经典门面+策略分层。
+
+</details>
+
+**Q2：描述一次 Csm 加密请求的完整异步流程；为什么设计成异步？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+应用调具体服务 API 如 `Csm_MacGenerate(jobId, ...)` → Job 进所属 Channel 队列（成功入队返 `E_OK`，队列满返 `CRYPTO_E_BUSY`）→ 宿主 Task 到点跑 `Csm_MainFunction` 取队首 Job 转 ACTIVE → 经 `CryIf_ProcessJob` / `Crypto_ProcessJob` 交给 Crypto 驱动（硬件启动异步运算/软件同步算完）→ 驱动经 `Csm_CallbackNotification(job, result)` 上报，再由 Csm 调应用注册的 `CsmCallback` 回调通知结果。异步是刻意的：非对称等运算耗时长，同步等待会把调用方 Task 卡死——排队+回调让耗时运算与调度解耦。
+
+</details>
+
+**Q3：密钥在 AUTOSAR 加密栈里如何被保护？应用如何引用密钥？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+真实密钥存放在 SHE/HSM 硬件 KeyStore（或 Crypto 驱动管理的密钥区），永远不出信任锚、不落地明文；应用与各模块只拿 KeyId 句柄引用，Csm 不提供导出明文密钥的 API（设计如此）。产线经安全通道注入（如 SHE LOAD_KEY），更新/派生走专用 Job（KEY_SET/EXCHANGE/DERIVE）全程密文搬运。
+
+</details>
+
+**Q4：SecOC 的 MAC 计算如何用到 Csm？（衔接下篇）**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+SecOC 发送侧对 PDU 调 `Csm_MacGenerate` 算 CMAC、接收侧调 `Csm_MacVerify` 验 MAC，均通过绑定专用 Channel+KeyId 的 `CsmJob` 提交；Csm_MainFunction 周期（常配 5～10ms）决定认证延迟下限。工程要点：SecOC 高频 MAC 必须独占通道，避免与 Dcm 低频大计算共通道被堵；密钥存储在对应的 `CsmKey` 槽位中，经产线注入。
+
+</details>
 
 ## 延伸
 

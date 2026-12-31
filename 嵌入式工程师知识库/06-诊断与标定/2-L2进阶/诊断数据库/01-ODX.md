@@ -42,6 +42,9 @@ ODX 标准内部按"车辆 → 连接 → ECU 数据 → 闪刷 → 复用库"�
 
 看出门道没有：ODX 的 PARAM+DOP 结构，和 A2L 的 MEASUREMENT+COMPU_METHOD 结构是同一个思想——**报文字段/变量 = 位置 + 类型 + 换算 + 单位**，两套生态各自实现了一遍。
 
+> [!TIP]
+> **`DIAG-LAYER` 继承链与无 `DIAG-DID` 陷阱**：ODX 的 `DIAG-LAYER` 常见继承序为 `PROTOCOL → FUNCTIONAL-GROUP → BASE-VARIANT → ECU-VARIANT`（辅以 `ECU-SHARED-DATA` 共享库）；且 ODX Schema 中**没有名为 `DIAG-DID` 的独立标签**，DID 编号与数据字节全靠 `REQUEST`/`RESPONSE` 下的 `CODED-CONST` 或 `TABLE-ROW` `PARAM` + `DOP` 描述。
+
 ### 与 DBC/LDF/A2L 家族对比
 
 | 格式 | 描述对象 | 典型工具 | 所在环节 |
@@ -53,6 +56,9 @@ ODX 标准内部按"车辆 → 连接 → ECU 数据 → 闪刷 → 复用库"�
 | CDD | 同上（Vector 私有形态） | CANdela Studio | 同上，见下一篇 |
 
 记忆口诀：**DBC 管周期、A2L 管内存、ODX 管问答**——三种"ECU 对外语言"各有一本字典，谁也不能替谁。
+
+> [!WARNING]
+> **散装 ODX 引用断裂与版本陷阱**：`ODX-D` 常跨文件引用 `ODX-C`（通信参数）或 `ODX-L`（共享 DOP/单位库），单独移交一份 `.odx-d` 给产线/第三方诊断仪几乎必然因找不到外部引用报错；同时 ODX 2.0.1 与 2.2.0 Schema 存在语法差异，交付前务必锁定目标标准版本并整包归档为 `.pdx`。
 
 ## 配置层/工程关联
 
@@ -68,19 +74,46 @@ ODX 标准内部按"车辆 → 连接 → ECU 数据 → 闪刷 → 复用库"�
 4. **现象：变体继承后丢了服务。原因：DIAG-LAYER 继承链上某层覆盖/屏蔽了父层服务。对策：检查变体层的差异清单，导出全量清单核对。**
 5. **现象：ODX 导入自研工具报 schema 错。原因：版本混用（ODX 2.0/2.2 语法差异）或文件含编辑器私有扩展。对策：统一按交付要求的 ODX 版本导出。**
 
+> [!CAUTION]
+> **同源发布红线**：`ODX-D` 的字节偏移/换算公式、ECU 的 `Dcm` 实现、产线 EOL 脚本三者必须绑定同一发布基线。绝对禁止只改了 ECU 侧 DID 布局而不重发 `PDX`——诊断仪不会报格式错误，只会静默按旧偏移解析出错误物理值。
+
 ## 面试高频题
 
 **Q1：ODX 是什么？解决什么问题？**
-A：ISO 22901 定义的诊断数据交换统一格式（XML 系）。解决 OEM、供应商、产线售后工具之间诊断描述格式不统一的问题——定义一次，各工具都能消费。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+ISO 22901 定义的诊断数据交换统一格式（XML 系）。解决 OEM、供应商、产线售后工具之间诊断描述格式不统一的问题——定义一次，各工具都能消费。
+
+</details>
 
 **Q2：ODX 有哪几类文件？**
-A：V（车辆拓扑）、C（通信连接参数）、D（ECU 诊断数据：服务/DID/DTC/状态机）、F（闪刷数据）、L（复用数据字典）。项目交付是一个数据库目录而非单文件。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+V（车辆拓扑）、C（通信连接参数）、D（ECU 诊断数据：服务/DID/DTC/状态机）、F（闪刷数据）、L（复用数据字典）。项目交付通常打包成 `.pdx` 容器（或完整目录）而非孤立单文件。
+
+</details>
 
 **Q3：ODX 和 A2L/DBC 的区别？**
-A：描述对象不同——DBC 描述周期通讯报文信号，A2L 描述 ECU 内部测量标定变量（配 XCP），ODX 描述诊断问答接口（配 UDS：服务、DID、刷写流程）。三者是三条语言线各自的字典。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+描述对象不同——DBC 描述周期通讯报文信号，A2L 描述 ECU 内部测量标定变量（配 XCP），ODX 描述诊断问答接口（配 UDS：服务、DID、刷写流程）。三者是三条语言线各自的字典。
+
+</details>
 
 **Q4：ODX 里 DID 在哪定义？**
-A：ISO 22901-1 不设独立的 `DIAG-DID` 元素——DID 号与数据字段在 `REQUEST`/`RESPONSE` 中通过 `CODED-CONST` 或 `TABLE`/`TABLE-ROW` 类型的 `PARAM` 定义，并由 `DOP`（类型+换算+单位）描述其编码属性。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+ISO 22901-1 不设独立的 `DIAG-DID` 元素——DID 号与数据字段在 `REQUEST`/`RESPONSE` 中通过 `CODED-CONST` 或 `TABLE`/`TABLE-ROW` 类型的 `PARAM` 定义，并由 `DOP`（类型+换算+单位）描述其编码属性。
+
+</details>
 
 ## 延伸
 

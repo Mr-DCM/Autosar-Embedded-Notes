@@ -35,9 +35,12 @@ SPI 硬件的自然节奏是"**一次片选周期 = 一段连续字节流**"，�
 
 `Spi_EndFunctionalCall` 在**中断上下文**执行：只做"置事件/计数/翻标志"，解析数据、日志、再发 SPI 一律回任务层做。
 
+> [!CAUTION]
+> **EB 缓冲生存期与 `Spi_AsyncTransmit` 返回值红线**：`Spi_AsyncTransmit()` 返回 `E_OK` 仅仅表示序列进入 `SPI_SEQ_PENDING` 队列，**绝不代表总线发送已完成**！若通过 `Spi_SetupEB()` 传入函数栈上的局部数组，或未等 `Spi_GetSequenceResult() == SPI_SEQ_OK` / 完成回调就覆盖缓冲，总线会直接发出乱码甚至踩坏内存。
+
 ## 双平台硬件单元对照
 
-| 对照项 | TC377（MCAL `Spi` 跑在 `QSPI0~4`） | S32K（`LPSPI`） |
+| 对照项 | TC377（MCAL `Spi` 跑在 `QSPI0～4`） | S32K（`LPSPI`） |
 |---|---|---|
 | Job 承载 | `QSPI` `BACON` 控制字 + 发送队列 | `LPSPI` 命令字序列 |
 | Channel 切换 | 队列/DMA 边界自动衔接 | 按命令字/中断逐段喂数 |
@@ -58,6 +61,9 @@ SPI 硬件的自然节奏是"**一次片选周期 = 一段连续字节流**"，�
 | SpiJobPriority | Job | 同 HW 并发时顺序 | 常态默认 | 改了优先级又依赖先后顺序，时序反了 |
 | SpiSeqAllowedHwUnit | Sequence | 允许跑在哪个 HW | 单一 HW | 配了两个 HW 又无调度逻辑，结果不确定 |
 | SpiTransmitMode | Sequence | 同步/异步 | 异步 | 同步序列被运行期任务调用，长阻塞 |
+
+> [!WARNING]
+> **多 Job 断片选与 `SpiDefaultData` 隐形踩坑**：① 像“读 Flash 一页（发命令/地址 Job1 + 收数据 Job2）”这类跨 Job 序列，若未配置 CS 连续保持（TC377 `BACON.LAST` / S32K `CONT`），Job1 结束会拉高片选导致从机直接复位当前命令；② 调用 `Spi_WriteIB()` 时若实际有效数据短于 `SpiBufferLength`，不足部分会自动填充 `SpiDefaultData`（常见 `0xFF`）发出。
 
 ## 代码示例
 
@@ -93,6 +99,9 @@ void Spi_EndFunctionalCall(void)
 }
 ```
 
+> [!TIP]
+> **同步 vs 异步工程选型口诀**：**启动早期用同步，进 OS 后全异步**——`Spi_SyncTransmit` 不依赖中断，适合上电读 Flash/SBC ID；进周期任务后若滥用同步传输会直接拉爆任务 WCET 与看门狗；提交异步传输必须检查返回值是否为 `E_NOT_OK`（HW Unit 忙时按排队/重试策略处理）。
+
 ## 易错点与陷阱
 
 1. **Sequence 忙时返回 E_NOT_OK 被忽略**：现象是"偶发丢一次发送"；原因是上一个序列还没传完又提交；对策：检查返回值+忙则重试/排队，别盲调。
@@ -104,14 +113,43 @@ void Spi_EndFunctionalCall(void)
 
 ## 面试高频题
 
-- **Q：为什么 MCAL Spi 要分 Channel/Job/Sequence 三级？**
-  A：对齐两个世界：Channel 对齐"喂数据的缓冲单位"，Job 对齐"一个片选周期的硬件单位"，Sequence 对齐"一次业务命令的调度单位"——让"读一页 Flash=发命令+收数据（同一 CS）"这类需求能被配置表达。
-- **Q：IB 和 EB 怎么选？**
-  A：小而频繁、想省事选 IB（驱动管缓冲，代价是拷贝）；大块数据、追求吞吐选 EB（零拷贝，代价是上层负责生存期）；混合系统常见"小命令 IB、大数据 EB"。
-- **Q：Spi_AsyncTransmit 返回 E_OK 代表发送完成了吗？**
-  A：不代表。只代表序列已受理；完成信号是 Spi_GetSequenceResult==SPI_SEQ_OK 或 Spi_EndFunctionalCall 回调。
-- **Q：Spi_EndFunctionalCall 里能干什么不能干什么？**
-  A：中断上下文——能：置事件/标志、计数；不能：阻塞等待、日志、再提交 SPI 传输（重入）。
+**Q1：为什么 MCAL Spi 要分 Channel / Job / Sequence 三级？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+为了把上层软件的业务命令精准对齐 SPI 硬件片选节奏：`SpiChannel` 对齐“喂数/收数的数据缓冲段（IB/EB）”；`SpiJob` 对齐“一次 CS 片选有效周期及对应 `SpiDevice` 波特率/极性相位”；`SpiSequence` 对齐“一次完整业务命令的异步调度单元”（如把发命令+收数据的多个 Job 编排在同一条 Sequence 下并保持 CS 连续）。
+
+</details>
+
+**Q2：IB（Internal Buffer）和 EB（External Buffer）怎么选？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+- **IB**：驱动内部管理静态数组，通过 `Spi_WriteIB`/`Spi_ReadIB` 拷贝数据，省心安全但受限于拷贝开销与静态长度，适合短命令与状态寄存器读写；
+- **EB**：通过 `Spi_SetupEB` 直接传递上层数组指针，零拷贝且支持大块吞吐（如整页 Flash 烧写或大批传感器读取），但上层必须保证缓冲静态分配且在整条 Sequence 完成前不被覆盖；
+- **混合常见配法**：命令头用 IB、大块 Payload 用 EB。
+
+</details>
+
+**Q3：`Spi_AsyncTransmit` 返回 `E_OK` 代表发送完成了吗？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+**不代表。** 返回 `E_OK` 仅代表 `HW Unit` 空闲且已受理本次调度请求（序列状态置为 `SPI_SEQ_PENDING`）；真正完成必须等待 `Spi_GetSequenceResult(Seq) == SPI_SEQ_OK` 或配置的完成回调 `SpiSeqEndNotification` 被触发。
+
+</details>
+
+**Q4：完成回调 `SpiSeqEndNotification` 里能干什么、不能干什么？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+该回调在硬件中断（或底层传输完成轮询）上下文执行：**能做**的只有置完成标志、递增统计计数、激活 OS 任务或发送事件；**严禁**阻塞等待、跑长耗时协议解析/日志打印，或在未确认重入安全与状态机切换时直接在回调内部死等/递归发起下一次 SPI 传输。
+
+</details>
 
 ## 延伸
 

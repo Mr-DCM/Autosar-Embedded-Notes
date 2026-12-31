@@ -14,7 +14,13 @@
 ![WdgM 分层：打卡-判定-喂狗](../../../_assets/svg/系统服务栈-WdgM-01-监督实体与checkpoint-01.svg)
 
 - **监督实体（Supervised Entity, SE）**：一个被监督的执行流单元（一个任务、一个初始化流程、一个状态机）；
-- **checkpoint**：SE 内的打卡点，`WdgM_CheckpointReached(SE, CP)` 上报"我到了这里"；checkpoint 是三种监督共同的数据源——**没有打卡，一切监督都是空谈**。
+- **checkpoint**：SE 内的打卡点，调用 `Std_ReturnType WdgM_CheckpointReached(WdgM_SupervisedEntityIdType SEID, WdgM_CheckpointIdType CheckpointID)` 上报"我到了这里"；checkpoint 是三种监督共同的数据源——**没有打卡，一切监督都是空谈**。
+
+> [!TIP]
+> **三种监督的打卡放置铁律**：
+> - **Alive 监督**：打卡点必须放在**周期任务的循环末尾（业务完成之后）**——放开头只能证明“任务进过一次”，万一里面死循环照样打过卡；
+> - **Deadline 监督**：在起点 CP 与终点 CP 处读取 OS Counter / 硬件自由运行计时器求时间差（若终点迟迟不到，也会在 `WdgM_MainFunction` 轮询超限检查时被捕获）；
+> - **Logical 监督**：状态机或模式分支的每条合法入口都必须配 CP 并画进转移图，漏画一条合法分支就会在实车切态时当场触发程序流违规。
 
 ### 三种监督方式
 
@@ -44,6 +50,9 @@ WdgM 是**决策层**（判"值不值得续命"），Wdg（MCAL）是**执行层
 
 **喂狗链路全景**：CP 打卡 → WdgM 记账 → WdgM_MainFunction 判定 → 健康：Wdg_SetTriggerCondition(剩余时间) → Wdg 寄存器操作 → 硬件 WDT 不咬；异常：不喂/切模式 → WDT 到期 → 复位。任何一环断（任务卡/引擎没跑/驱动错）最终都由硬件狗兜底。
 
+> [!WARNING]
+> **别把 `(void)WdgM_CheckpointReached(...)` 当成永远成功的黑盒**：如果当前激活的 `WdgMMode` 里未启用该 SE，或者传入的 `SEID` / `CheckpointID` 与 ARXML 配置不一致，该函数会直接返回 `E_NOT_OK` 且不计入监督统计——联调期至少应在测试/日志分支断言其返回值，避免“代码看似打了一万次卡，WdgM 里计数始终是 0”。
+
 ## 配置层
 
 | 配置项 | 含义 | 典型值 | 易错点 |
@@ -67,14 +76,41 @@ WdgM 是**决策层**（判"值不值得续命"），Wdg（MCAL）是**执行层
 
 ## 面试高频题
 
-- **Q：有了硬件看门狗为什么还要 WdgM？**
-  A：硬件狗只防 CPU 死机，卡死任务照样能喂狗；WdgM 用 SE+checkpoint 检查程序流的次数/间隔/顺序，"活对了"才允许喂——把监督从"活着"升级到"逻辑正确"，对应 ISO 26262 的程序流监控。
-- **Q：三种监督分别检查什么、适合什么对象？**
-  A：Alive 查周期内打卡次数（周期任务）、Deadline 查两 CP 间时长（初始化/阶段流程）、Logical 查 CP 顺序合法性（有分支模式的状态机）；三者覆盖频率/时长/路径。
-- **Q：WdgM 和 Wdg 驱动怎么分工？**
-  A：WdgM 是决策层（汇总 SE 状态决定喂不喂），Wdg 是执行层（寄存器级喂狗）；WdgM 健康→调 Wdg_SetTriggerCondition，违规→停止喂由硬件狗复位兜底。
-- **Q：checkpoint 应该埋在哪里？**
-  A：证明"工作完成"的位置——周期任务放循环末、流程放阶段完成点、状态机放模式入口；埋开头只能证明被调度，不能证明干完。
+**Q1：有了硬件看门狗（MCAL Wdg）为什么还需要 AUTOSAR WdgM？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+硬件看门狗只管“定时摸狗头”，无法分辨软件逻辑是否跑偏——即使某个低优先级关键任务死锁，只要喂狗任务还能在 `while(1)` 里按时刷寄存器，硬件狗就不会复位。WdgM 通过 SE + Checkpoint 对程序流的**频率（Alive）、耗时（Deadline）和路径（Logical）**进行检查，只有全部健康才通过 `WdgIf` 调用 `Wdg_SetTriggerCondition()` 续命，把监督从“CPU 活着”升级为“关键程序流活对了”，对应 ISO 26262 的程序流监控要求。
+
+</details>
+
+**Q2：Alive、Deadline、Logical 三种监督分别检查什么、各自适用什么对象？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+① **Alive（活监督）**：检查一个参考监督周期内某 Checkpoint 的到达次数是否落在 `[min, max]` 区间，适合周期性任务/Runnable（同时防停转和重复激活风暴）；② **Deadline（期限监督）**：检查起止两个 Checkpoint 之间的实际耗时是否在时限范围内，适合启动初始化、通信握手等关键阶段流程；③ **Logical（逻辑监督）**：检查 Checkpoint 的到达先后顺序是否符合预设的合法状态转移图，适合带分支、模式切换的核心控制状态机。
+
+</details>
+
+**Q3：WdgM 和 MCAL Wdg 驱动怎么分工协作？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+**WdgM 是软件决策层**（汇总各 SE 状态并决定“当前健康与否、给多长的触发窗口”），**MCAL Wdg 是硬件执行层**（真正向微控制器 WDT/SWT 寄存器写喂狗序列与切换 `SLOW`/`FAST`/`OFF` 模式）。正常运行时 `WdgM_MainFunction` 判定全局健康后经 `WdgIf_SetTriggerCondition` 下发有效超时值；一旦判定全局 `STOPPED`，WdgM 停止续命触发（或执行立即复位），由硬件狗到期强制复位兜底。
+
+</details>
+
+**Q4：Checkpoint 应该埋在代码的什么位置？为什么不能随便放？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+必须埋在**能证明“本段有效工作已经真正完成”**的位置：周期任务的 Alive 打卡应放在循环体**末尾**（业务函数执行完之后）；Deadline 监督的起点与终点应分别紧贴关键业务段的**真实入口与出口**；Logical 监督的打卡应落在状态机的**各个合法转移节点入口**。若把 Alive 打卡放在循环开头，任务内部发生死循环或阻塞前就已经完成了打卡，监督就会彻底失效。
+
+</details>
 
 ## 延伸
 

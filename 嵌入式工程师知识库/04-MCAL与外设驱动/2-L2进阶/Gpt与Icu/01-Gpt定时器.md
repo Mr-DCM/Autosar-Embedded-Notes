@@ -23,7 +23,10 @@ Gpt（General Purpose Timer，通用定时器抽象）= **纯时间相关的定�
 例：tick=1MHz，Period=1000 → 1ms 周期
 ```
 
-tick 频率来自 Mcu 的时钟参考点经预分频（见 [Mcu/01-时钟初始化](../Mcu模块/01-时钟初始化.md)）。**周期上限 GptChannelTickPeriodMax** 由计数器位数（8/16/32bit）决定——同一个周期，tick 频率越高分辨率越好、但可表达的最大周期越小，这是一对天生矛盾。
+tick 频率来自 Mcu 的时钟参考点经预分频（见 [Mcu/01-时钟初始化](../Mcu模块/01-时钟初始化.md)）。**周期上限 `GptChannelTickValueMax`**（常简称为 `TickPeriodMax`）由计数器位宽（16/24/32 bit）决定——同一个周期，tick 频率越高分辨率越好、但可表达的最大周期越小，这是一对天生矛盾。
+
+> [!TIP]
+> **分辨率与最大周期的数学折中**：`最长可定时 = GptChannelTickValueMax ÷ GptChannelTickFrequency`。例如 16 位计数器（上限 `65535`）配 `1 MHz` tick，单次最长仅 `65.535 ms`；需要秒级长定时时应降低 `GptChannelTickFrequency` 或在 `GptNotification` 中软件二次计数。对于极短的 `ONE_SHOT` 延时，建议**先调用 `Gpt_EnableNotification()` 再调用 `Gpt_StartTimer()`**，防止定时器瞬间到期时中断尚处于关闭窗口。
 
 ### 一次周期通知的时序
 
@@ -50,7 +53,7 @@ tick 频率来自 Mcu 的时钟参考点经预分频（见 [Mcu/01-时钟初始�
 | 配置项 | 含义 | 典型值 | 易错点 |
 |---|---|---|---|
 | GptChannelTickFrequency | 通道 tick 频率 | 1MHz（1µs 分辨率） | 频率太高导致最大周期不够用；太低则周期不准 |
-| GptChannelTickPeriodMax | 该通道可设最大周期 | 65535（16bit） | 大周期需求没核对位数，StartTimer 参数被截断 |
+| GptChannelTickValueMax | 该通道可设最大 tick 数 | 65535（16bit） | 大周期需求没核对位宽，StartTimer 参数超限被 DET 拦截或截断 |
 | GptChannelClkSrc | tick 时钟源选择（预分频/直接） | 与 tick 频率配套 | 源与频率不匹配，实际周期偏 N 倍 |
 | GptChannelMode | 连续/单次 | 1ms 节拍=连续；延时=单次 | 单次模式忘了"只响一次"，逻辑漏触发 |
 | GptNotification | 到点回调函数 | 置标志/发事件 | 回调里跑长任务，阻塞所有低优先级中断 |
@@ -93,6 +96,9 @@ int main(void)   /* 主循环消费节拍 */
 }
 ```
 
+> [!WARNING]
+> **通知回调运行在硬件中断（ISR）上下文**：`GptNotification` 回调里严禁执行长循环、阻塞等待或耗时通信，只需置标志或驱动 OS `IncrementCounter()`/`SetEvent()`，否则会直接拉高系统中断延迟并引发低优先级 ISR 丢帧。
+
 ## 易错点与陷阱
 
 1. **通知永远不来**——现象：`Gpt_EnableNotification` 配了回调却一次不进。原因：忘了 `Gpt_StartTimer`——通知使能只是"开门"，定时器没启动就没有到点事件（或通道从未进入运行态）。对策：成对检查 Start+Enable；反过来只 Start 不 Enable 同样静默。
@@ -102,16 +108,46 @@ int main(void)   /* 主循环消费节拍 */
 5. **回调里干重活**——现象：系统偶发抖动、低优先级中断丢失。原因：Gpt 通知在中断上下文执行，里面做了长循环/阻塞调用。对策：回调只置标志/发 Os 事件，任务体回调度层。
 6. **通道资源撞车**——现象：Gpt 加通道后 Pwm 不出波形。原因：双平台底层同源（GTM/eMIOS 通道），Gpt 占掉了 Pwm 的硬件通道。对策：资源规划表统一分配，配置工具的资源检查别忽略告警。
 
+> [!CAUTION]
+> **硬件通道互斥与 `GPT_CH_MODE_ONESHOT` 复用陷阱**：① TC377 的 GTM `TOM/ATOM` 与 S32K 的 `eMIOS/FTM` 均在 Gpt 与 Pwm 间共享通道池，配置分配冲突会互相踩踏输出；② `GPT_CH_MODE_ONESHOT` 到期后自动停止且停止触发后续通知，再次使用前必须重新调用 `Gpt_StartTimer()`。
+
 ## 面试高频题
 
-1. **Gpt/Pwm/Icu 三个定时器模块怎么分工？**
-   答：Gpt 出"时间服务"（节拍/超时），Pwm 出波形，Icu 测输入；底层可能是同一批硬件通道，标准接口按"用途"切开。
-2. **Gpt 通知和 Os 的 Counter/Alarm 什么关系？**
-   答：常见实现里 Os Alarm 挂在 Counter 上，Counter 由 Gpt/STM 周期中断驱动；Gpt 是"时间源"，Os 是"基于时间的调度"。
-3. **tick 频率怎么选？**
-   答：分辨率（最小可表达时间）与最大周期（位数限制）之间的折中；给出需求周期范围后反推。
-4. **为什么 EnableNotification 和 StartTimer 是两个 API？**
-   答：支持"先跑起来再开通知"（如同步启动多通道后再统一开门）与"暂停通知但保持计数"等用法；也解释了为什么只 Enable 不 Start 是静默失败。
+**Q1：Gpt/Pwm/Icu 三个定时器模块怎么分工？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+`Gpt` 提供纯时间服务（周期节拍/超时通知，不直接连引脚）；`Pwm` 面向执行器输出可调周期/占空比波形；`Icu` 面向传感器输入做边沿检测、脉冲计数与脉宽/占空比捕获。三者在底层可能共用同一批硬件定时器通道，AUTOSAR 按用途拆分为独立标准驱动。
+
+</details>
+
+**Q2：Gpt 通知和 Os 的 Counter/Alarm 什么关系？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+`Gpt`（或专用 `STM` 硬件定时器）是底层周期节拍的**时间源**，其中断周期性触发 `Os` 的硬件/软件 `Counter` 递增；`Os` 的 `Alarm` 或 `ScheduleTable` 挂在该 `Counter` 上实现任务的周期激活与事件调度。
+
+</details>
+
+**Q3：tick 频率怎么选？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+这是**时间分辨率**（`1 / TickFrequency`）与**最大可定时周期**（`GptChannelTickValueMax / TickFrequency`）之间的折中。应先确认最长单次定时需求与硬件计数器位宽（16/24/32 bit），再在满足精度要求的前提下选定不溢出的分频档位。
+
+</details>
+
+**Q4：为什么 EnableNotification 和 StartTimer 是两个 API？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+分离设计支持“先开中断门控再同步启动计数”、“静默计时仅用 `Gpt_GetTimeElapsed()` 轮询读取而无需中断开销”以及“运行时按需关停通知但保持后台计数”等场景；同时也提醒开发者：**只开 `EnableNotification` 不 `StartTimer` 不会有任何超时事件产生**。
+
+</details>
 
 ## 延伸
 

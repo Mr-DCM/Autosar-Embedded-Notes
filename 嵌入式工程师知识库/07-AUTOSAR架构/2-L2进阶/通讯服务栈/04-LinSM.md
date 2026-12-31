@@ -14,6 +14,9 @@
 - 对 `RUN_CONTINUOUS`（连续运行）调度表，`LinIf` 对挂起但未生效的新请求采用**直接覆盖**语义（不存在可配深度队列满就拒收）；对 `RUN_ONCE`（单次运行）调度表，`LinIf` 内部队列深度由该通道配置的 `RUN_ONCE` 表数量隐式决定；
 - **`LinSM_ScheduleRequest` 返回 `E_NOT_OK`** 的条件是：通道当前不处于 `LINSM_FULL_COM`，或上一条请求的确认超时定时器（`LinSMConfirmationTimeout`）尚未结束（`LinSM` 自身同时只允许存在 1 个待确认的请求）。
 
+> [!TIP]
+> **单在途确认铁律**：`LinSM` 同时只守一个待确认请求窗口。连续调用 `LinSM_ScheduleRequest` 时，务必等上一条触发 `BswM_LinSM_CurrentSchedule` 回调后再发下一条，否则新请求直接返回 `E_NOT_OK`。
+
 ### LinSM 状态机（每 LIN 通道一份）
 
 ![LinSM 通道状态机（AUTOSAR SWS_LinSM 标准口径）](../../_assets/svg/通讯服务栈-04-LinSM-02.svg)
@@ -27,6 +30,9 @@
 ![LIN 休眠双触发源完整调用链](../../../12-项目实战/2-L2进阶/AUTOSAR-CP项目手册/assets/ch07-21.svg)
 
 > 图：休眠指令（NAD=0x00）与 bus idle（如 4s）超时两条路径汇入 `LinSM_GotoSleepIndication` 后经 `Lin_GoToSleepInternal` 进 Sleep（来源：[《AutoSAR CP开发学习资料》第7章](../../../../AutoSAR%20CP开发学习资料_2026_12_04.html#第-7-章-LIN-通信)）
+
+> [!WARNING]
+> **唤醒默认 `NULL_SCHEDULE`**：不论是冷启动初始化还是睡眠唤醒，进入 `LINSM_FULL_COM` 后 `LinIf` 必定停在 `0` 号 `NULL_SCHEDULE`（不发任何帧头）。若不在 BswM 配置“收到 `LINSM_FULL_COM` 即调用 `LinSM_ScheduleRequest`”的规则，总线将保持静默。
 
 ### 与 ComM / BswM 的接口分工
 
@@ -69,16 +75,46 @@
 5. **主机从机角色配置反了**：现象是总线上没人发帧头（双从机）或帧头无人应答（双主机）；原因是 `LinIf` 的 master/slave 角色与实际节点不符；对策：按 LDF 逐节点核对角色，LDF 是唯一事实源（见 [LinDrv 接口契约](../../../04-MCAL与外设驱动/2-L2进阶/CanDrv与LinDrv/02-LinDrv接口契约.md)）。
 6. **把 LIN 的帧超时当 BusOff 排**：现象是某从机应答丢失、应用以为是网络状态机问题；原因 LIN 无 BusOff 概念，错误处理在 `LinIf`/`LinDrv` 的帧超时与校验和层；对策：走 [LIN 帧超时](../../../05-汽车网络通讯/1-L1基础/LIN/排障/01-帧超时.md) 的排障路径。
 
+> [!CAUTION]
+> **下电断电红线**：调用 `ComM_RequestComMode(COMM_NO_COMMUNICATION)` 后绝不能立即切断 MCU 或 LIN 收发器供电，必须等待 `BswM_LinSM_CurrentState == LINSM_NO_COM`（收到 `LinSM_GotoSleepConfirmation`）再推进下电；否则 `0x3C` goto-sleep 帧未发完即被掐电，从机全部滞留唤醒态导致整机休眠电流超标。
+
 ## 面试高频题
 
-- **Q：`LinSM_ScheduleRequest` 的完整流程是什么？如何得知切换完成？**
-  A：BswM/应用调 `LinSM_ScheduleRequest(network, schedule)` → 若当前处于 `LINSM_FULL_COM` 且无在途待确认请求，`LinSM` 转发 `LinIf_ScheduleRequest` 并启动 `LinSMConfirmationTimeout` → `LinIf` 在安全边界（当前帧/槽位结束）切表后回调 `LinSM_ScheduleRequestConfirmation` → `LinSM` 通过 `BswM_LinSM_CurrentSchedule` 通知上层切换完成（非同步生效，也无 `LinSM_GetState` 轮询）。
-- **Q：LIN 网络怎么进睡眠和唤醒？唤醒后会自动跑 LDF 第一张表吗？**
-  A：睡眠：`ComM_RequestComMode(NOCOM)` → `LinSM_RequestComMode(COMM_NO_COMMUNICATION)` → `LinSM` 进入 `LINSM_GOTOSLEEP` 并调 `LinIf_GotoSleep`，主机广播 `0x3C` goto-sleep 帧（`0x00` + `0xFF`×7），待 `LinSM_GotoSleepConfirmation` 后转入 `LINSM_NO_COM`。唤醒：`LinSM_RequestComMode(COMM_FULL_COMMUNICATION)` → `LinIf_Wakeup` 发唤醒脉冲，待 `LinSM_WakeupConfirmation` 后进入 `LINSM_FULL_COM`。**不会**自动跑业务表：初始化和唤醒后 `LinIf` 默认处于 **`NULL_SCHEDULE`（0 号空表）**，必须由 BswM 显式调用 `LinSM_ScheduleRequest` 才开始发帧头。
-- **Q：LinSM 和 CanSM 的核心差异？**
-  A：三点——LinSM 有调度表切换（单主轮询网络的固有需求）、无 `SILENT_COMMUNICATION` 模式与 BusOff 恢复（单主无仲裁冲突）、睡眠靠 `0x3C` goto-sleep 命令帧显式广播（CAN 靠 NM 报文停发后各自休眠）。
-- **Q：为什么调度表切换不能立即生效？**
-  A：LIN 主机按表逐槽发帧头，从机按帧头应答；若帧中间硬切表会打断从机应答造成帧超时。`LinIf` 必须等到当前帧/槽位边界才切换新表，因此请求与 `Confirmation` 之间必然存在延迟。
+**Q1：`LinSM_ScheduleRequest` 的完整流程是什么？如何得知切换完成？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+BswM/应用调 `LinSM_ScheduleRequest(network, schedule)` → 若当前处于 `LINSM_FULL_COM` 且无在途待确认请求，`LinSM` 转发 `LinIf_ScheduleRequest` 并启动 `LinSMConfirmationTimeout` → `LinIf` 在安全边界（当前帧/槽位结束）切表后回调 `LinSM_ScheduleRequestConfirmation` → `LinSM` 通过 `BswM_LinSM_CurrentSchedule` 通知上层切换完成（非同步生效，也无 `LinSM_GetState` 轮询）。
+
+</details>
+
+**Q2：LIN 网络怎么进睡眠和唤醒？唤醒后会自动跑 LDF 第一张表吗？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+睡眠：`ComM_RequestComMode(NOCOM)` → `LinSM_RequestComMode(COMM_NO_COMMUNICATION)` → `LinSM` 进入 `LINSM_GOTOSLEEP` 并调 `LinIf_GotoSleep`，主机广播 `0x3C` goto-sleep 帧（`0x00` + `0xFF`×7），待 `LinSM_GotoSleepConfirmation` 后转入 `LINSM_NO_COM`。唤醒：`LinSM_RequestComMode(COMM_FULL_COMMUNICATION)` → `LinIf_Wakeup` 发唤醒脉冲，待 `LinSM_WakeupConfirmation` 后进入 `LINSM_FULL_COM`。**不会**自动跑业务表：初始化和唤醒后 `LinIf` 默认处于 **`NULL_SCHEDULE`（0 号空表）**，必须由 BswM 显式调用 `LinSM_ScheduleRequest` 才开始发帧头。
+
+</details>
+
+**Q3：LinSM 和 CanSM 的核心差异？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+三点——LinSM 有调度表切换（单主轮询网络的固有需求）、无 `SILENT_COMMUNICATION` 模式与 BusOff 恢复（单主无仲裁冲突）、睡眠靠 `0x3C` goto-sleep 命令帧显式广播（CAN 靠 NM 报文停发后各自休眠）。
+
+</details>
+
+**Q4：为什么调度表切换不能立即生效？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+LIN 主机按表逐槽发帧头，从机按帧头应答；若帧中间硬切表会打断从机应答造成帧超时。`LinIf` 必须等到当前帧/槽位边界才切换新表，因此请求与 `Confirmation` 之间必然存在延迟。
+
+</details>
 
 ## 延伸
 

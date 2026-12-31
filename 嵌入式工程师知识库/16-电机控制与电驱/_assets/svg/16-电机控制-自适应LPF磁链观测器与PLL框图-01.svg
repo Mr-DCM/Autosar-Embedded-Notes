@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="500" viewBox="0 0 1160 500">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-yellow { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #8A6100; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+    </style>
+    <filter id="card-shadow" x="-5%" y="-8%" width="112%" height="122%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#1F3A5F" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+    <marker id="arr-yellow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#BF9000"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1160" height="500" fill="#FFFFFF"/>
+  <text x="580" y="32" text-anchor="middle" class="title">自适应截止频率 LPF 磁链观测器与前馈 PLL 信号流</text>
+  <text x="580" y="52" text-anchor="middle" class="subtitle">用追踪电角速度的自适应 LPF 替代纯积分消除直流漂移 · 动态电感与相移同步补偿后经 PLL 平滑输出</text>
+
+  <rect x="24" y="68" width="1112" height="354" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 1. 左侧输入块 (x=40~176) -->
+  <g filter="url(#card-shadow)">
+    <rect x="40" y="102" width="136" height="74" rx="10" fill="#FFFFFF" stroke="#E07B39" stroke-width="1.4"/>
+    <text x="108" y="126" text-anchor="middle" class="label-orange">调制电压还原</text>
+    <text x="108" y="146" text-anchor="middle" class="body">u<tspan baseline-shift="sub" font-size="8.5">αβ</tspan> × V<tspan baseline-shift="sub" font-size="8.5">bus</tspan> / √3</text>
+    <text x="108" y="164" text-anchor="middle" class="muted">单位换算至 mV</text>
+  </g>
+  <g filter="url(#card-shadow)">
+    <rect x="40" y="216" width="136" height="74" rx="10" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.4"/>
+    <text x="108" y="240" text-anchor="middle" class="label-blue">静止系电流</text>
+    <text x="108" y="260" text-anchor="middle" class="body">i<tspan baseline-shift="sub" font-size="8.5">αβ</tspan>（Clarke 变换）</text>
+    <text x="108" y="278" text-anchor="middle" class="muted">单位换算至 mA</text>
+  </g>
+
+  <!-- 2. 反电势计算 (x=206~392, w=186) -->
+  <path d="M 176 139 L 204 139" fill="none" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <path d="M 176 244 L 204 244" fill="none" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <g filter="url(#card-shadow)">
+    <rect x="206" y="114" width="186" height="156" rx="10" fill="#FFFFFF" stroke="#7A96BC" stroke-width="1.4"/>
+    <rect x="207" y="115" width="184" height="26" rx="9" fill="#EDF3FA"/>
+    <text x="299" y="133" text-anchor="middle" class="label-blue">1. 反电势积分增量</text>
+    <text x="299" y="162" text-anchor="middle" class="body">e<tspan baseline-shift="sub" font-size="8.5">αβ</tspan> = u<tspan baseline-shift="sub" font-size="8.5">αβ</tspan> − R<tspan baseline-shift="sub" font-size="8.5">s</tspan> · i<tspan baseline-shift="sub" font-size="8.5">αβ</tspan></text>
+    <text x="299" y="186" text-anchor="middle" class="body">Δψ = e<tspan baseline-shift="sub" font-size="8.5">αβ</tspan> · T<tspan baseline-shift="sub" font-size="8.5">s</tspan></text>
+    <text x="299" y="210" text-anchor="middle" class="muted">（64-bit 乘积防溢出）</text>
+    <text x="299" y="242" text-anchor="middle" class="muted">1 mV × 100 µs = 100 nWb</text>
+  </g>
+
+  <!-- 3. 自适应截止频率 LPF (x=422~628, w=206) -->
+  <path d="M 392 192 L 420 192" fill="none" stroke="#5A6B84" stroke-width="1.6" marker-end="url(#arr-slate)"/>
+  <g filter="url(#card-shadow)">
+    <rect x="422" y="114" width="206" height="156" rx="10" fill="#FFFFFF" stroke="#7B5FB5" stroke-width="1.4"/>
+    <rect x="423" y="115" width="204" height="26" rx="9" fill="#F0EBFA"/>
+    <text x="525" y="133" text-anchor="middle" class="label-purple">2. 自适应 LPF 定子磁链</text>
+    <text x="525" y="162" text-anchor="middle" class="body">ω<tspan baseline-shift="sub" font-size="8.5">c</tspan> = clamp(k·|ω<tspan baseline-shift="sub" font-size="8.5">e</tspan>|)</text>
+    <text x="525" y="186" text-anchor="middle" class="body">ψ<tspan baseline-shift="sub" font-size="8.5">s</tspan>[k] = (1−λ)·ψ<tspan baseline-shift="sub" font-size="8.5">s</tspan>[k−1] + Δψ</text>
+    <text x="525" y="210" text-anchor="middle" class="muted">λ = ω<tspan baseline-shift="sub" font-size="8.5">c</tspan> · T<tspan baseline-shift="sub" font-size="8.5">s</tspan></text>
+    <text x="525" y="242" text-anchor="middle" class="muted">消除 ADC 偏置积分发散</text>
+  </g>
+
+  <!-- i_ab 下方绕行至 3. 转子磁链补偿 -->
+  <path d="M 108 290 L 108 320 L 766 320 L 766 272" fill="none" stroke="#7A96BC" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-slate)"/>
+  <text x="440" y="336" text-anchor="middle" class="muted">减去动态缩放电感压降：L<tspan baseline-shift="sub" font-size="8.5">eff</tspan>(ω<tspan baseline-shift="sub" font-size="8.5">c</tspan>) · i<tspan baseline-shift="sub" font-size="8.5">αβ</tspan></text>
+
+  <!-- 4. 转子磁链 + 相位补偿 + atan2 (x=658~874, w=216) -->
+  <path d="M 628 192 L 656 192" fill="none" stroke="#7B5FB5" stroke-width="1.6" marker-end="url(#arr-purple)"/>
+  <g filter="url(#card-shadow)">
+    <rect x="658" y="114" width="216" height="156" rx="10" fill="#FFFFFF" stroke="#BF9000" stroke-width="1.4"/>
+    <rect x="659" y="115" width="214" height="26" rx="9" fill="#FFF2CC"/>
+    <text x="766" y="133" text-anchor="middle" class="label-yellow">3. 转子磁链与相移补偿</text>
+    <text x="766" y="162" text-anchor="middle" class="body">ψ<tspan baseline-shift="sub" font-size="8.5">r</tspan> = ψ<tspan baseline-shift="sub" font-size="8.5">s</tspan> − L<tspan baseline-shift="sub" font-size="8.5">eff</tspan> · i<tspan baseline-shift="sub" font-size="8.5">αβ</tspan></text>
+    <text x="766" y="186" text-anchor="middle" class="body">θ<tspan baseline-shift="sub" font-size="8.5">0</tspan> = atan2(ψ<tspan baseline-shift="sub" font-size="8.5">rβ</tspan>, ψ<tspan baseline-shift="sub" font-size="8.5">rα</tspan>)</text>
+    <text x="766" y="210" text-anchor="middle" class="body">θ<tspan baseline-shift="sub" font-size="8.5">raw</tspan> = θ<tspan baseline-shift="sub" font-size="8.5">0</tspan> ∓ atan(ω<tspan baseline-shift="sub" font-size="8.5">c</tspan>/|ω<tspan baseline-shift="sub" font-size="8.5">e</tspan>|)</text>
+    <text x="766" y="242" text-anchor="middle" class="muted">消除 LPF 引起的相位超前</text>
+  </g>
+
+  <!-- 5. 右侧上下双出口：环形缓冲测速 + 前馈 PLL (x=904~1118) -->
+  <path d="M 874 150 L 902 150" fill="none" stroke="#BF9000" stroke-width="1.6" marker-end="url(#arr-yellow)"/>
+  <path d="M 874 238 L 902 238" fill="none" stroke="#5B9A4D" stroke-width="1.6" marker-end="url(#arr-green)"/>
+
+  <g filter="url(#card-shadow)">
+    <rect x="904" y="96" width="214" height="106" rx="10" fill="#FFFFFF" stroke="#BF9000" stroke-width="1.4"/>
+    <text x="1011" y="120" text-anchor="middle" class="label-yellow">4A. 16 点环形差分测速</text>
+    <text x="1011" y="142" text-anchor="middle" class="body">Δθ = θ<tspan baseline-shift="sub" font-size="8.5">raw</tspan>[k] − θ<tspan baseline-shift="sub" font-size="8.5">raw</tspan>[k−N]</text>
+    <text x="1011" y="164" text-anchor="middle" class="body">LPF 滤波 → 电转速 ω<tspan baseline-shift="sub" font-size="8.5">e</tspan></text>
+    <text x="1011" y="186" text-anchor="middle" class="muted">输出前馈步长 ω<tspan baseline-shift="sub" font-size="8.5">ff</tspan> = Δθ / N</text>
+  </g>
+
+  <!-- 前馈箭头向下喂给 PLL -->
+  <path d="M 1011 202 L 1011 224" fill="none" stroke="#BF9000" stroke-width="1.5" marker-end="url(#arr-yellow)"/>
+
+  <g filter="url(#card-shadow)">
+    <rect x="904" y="226" width="214" height="106" rx="10" fill="#FFFFFF" stroke="#5B9A4D" stroke-width="1.5"/>
+    <text x="1011" y="250" text-anchor="middle" class="label-green">4B. 带前馈一阶 PLL</text>
+    <text x="1011" y="272" text-anchor="middle" class="body">err = wrap(θ<tspan baseline-shift="sub" font-size="8.5">raw</tspan> − θ<tspan baseline-shift="sub" font-size="8.5">est</tspan>)</text>
+    <text x="1011" y="294" text-anchor="middle" class="body">θ<tspan baseline-shift="sub" font-size="8.5">est</tspan> += (err · K<tspan baseline-shift="sub" font-size="8.5">p</tspan>) ≫ 15 + ω<tspan baseline-shift="sub" font-size="8.5">ff</tspan></text>
+    <text x="1011" y="316" text-anchor="middle" class="muted">动态零稳态滞后平滑跟踪</text>
+  </g>
+
+  <!-- ω_e 回馈自适应 LPF 顶部走廊 -->
+  <path d="M 1011 96 L 1011 82 L 525 82 L 525 112" fill="none" stroke="#BF9000" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-yellow)"/>
+  <text x="768" y="77" text-anchor="middle" class="muted">估算电角速度 |ω<tspan baseline-shift="sub" font-size="8.5">e</tspan>| 实时反馈调整截止频率 ω<tspan baseline-shift="sub" font-size="8.5">c</tspan></text>
+
+  <!-- 底部总结栏 -->
+  <rect x="24" y="434" width="1112" height="48" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="580" y="454" text-anchor="middle" class="label-blue">无感观测核心平衡：ω<tspan baseline-shift="sub" font-size="8.5">c</tspan> 取 0.15～0.25 |ω<tspan baseline-shift="sub" font-size="8.5">e</tspan>| 时既能快速衰减直流积分漂移，又只带来约 8°～14° 固定可控超前相角</text>
+  <text x="580" y="472" text-anchor="middle" class="muted">工程要点：nWb 定点积分须使用 64 位中间乘积防止高反电势下 int32 溢出；无符号 16-bit 角度差分自动跨越 ±π 零跳变</text>
+</svg>

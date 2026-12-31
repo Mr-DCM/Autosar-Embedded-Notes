@@ -9,7 +9,8 @@
 
 S32K1xx 的 WDOG（32 位看门狗模块）围绕 4 个核心寄存器工作：**`WDOG->CS`**（控制/状态）、**`WDOG->CNT`**（计数器 / 解锁与喂狗入口）、**`WDOG->TOVAL`**（16 位超时阈值）和 **`WDOG->WIN`**（16 位可编程窗口阈值）。
 
-> **关键时钟纠偏**：当 `WDOG_CS[CLK] = 0b01`（默认独立低功耗时钟）时，输入时钟是 **`LPO_CLK = 128 kHz`**（1 tick = **7.8125 µs**），**绝非 1 kHz**！开启预分频 **`WDOG_CS[PRES] = 1`** 时执行固定 **`÷256`** 分频，得到 `128 kHz / 256 = 500 Hz`（即 **2 ms/tick**，16 位 `TOVAL` 最大可配约 131 s；若未开 `PRES`，`TOVAL = 1000` 仅 **7.81 ms**，极易瞬间循环复位）。
+> [!WARNING]
+> **关键时钟纠偏（`LPO_CLK = 128 kHz`，绝非 `1 kHz`）**：当 `WDOG_CS[CLK] = 0b01`（默认独立低功耗时钟）时，输入时钟是 **`LPO_CLK = 128 kHz`**（1 tick = **7.8125 µs**），**绝非 1 kHz**！开启预分频 **`WDOG_CS[PRES] = 1`** 时执行固定 **`÷256`** 分频，得到 `128 kHz / 256 = 500 Hz`（即 **2 ms/tick**，16 位 `TOVAL` 最大可配约 131 s；若未开 `PRES`，`TOVAL = 1000` 仅 **7.81 ms**，极易瞬间循环复位）。
 
 `WDOG_CS` 关键位域：
 
@@ -37,6 +38,9 @@ S32K3xx 上的看门狗模块名为 **`SWT`（Software Watchdog Timer**，`SWT_0
 - **窗口与双级超时**：
   - 窗口模式（`SWT_CR[WND] = 1`）：32 位向下计数器在低于可编程窗口寄存器 **`SWT->WN`** 时才允许喂狗；
   - **`SWT_CR[ITR]`（Interrupt Then Reset）**：首次超时仅触发中断（并重装载计数器），若在**第二次连续超时**前仍未喂狗才触发硬件复位——它是"首次超时中断 + 二次超时复位"机制，并非"窗口前预警中断"。
+
+> [!TIP]
+> **S32K1xx vs S32K3xx 跨代速记**：K1 用 **`WDOG`**（`128 kHz LPO_CLK`，对 `WDOG->CNT` 写 32 位魔数）；K3 用 **`SWT`**（`32 kHz SIRC` / `FIRC`，对 `SWT->SR` 连写两个 16 位魔数，无 `WWDT` 与 `LPO`）。上层 AUTOSAR MCAL `Wdg_SetTriggerCondition(timeout)` 统一以 **毫秒（ms）** 为单位封装差异。
 
 ### S32K1xx 重配解锁序列：128 个总线时钟窗口
 
@@ -109,16 +113,46 @@ void Wdog_Feed(void)
 4. **把 S32K3xx `SWT` 当成 `WWDT` 或直接套用 S32K1xx 代码**：S32K3xx `SWT` 用 `SWT->SR` 分两步写 16 位魔数解锁（`0xC520`→`0xD928`）和喂狗（`0xA602`→`0xB480`），时钟来自 `SIRC`/`FIRC`；对策：分平台封装或使用 RTD `Wdg` 驱动。
 5. **开了 `WIN` 却未配置 `WDOG->WIN` 或在任务开头喂狗**：喂狗早于窗口阈值立即触发复位；对策：合理设置 `WIN < 喂狗时间 < TOVAL`，并把喂狗点放在任务周期末端。
 
+> [!CAUTION]
+> **S32K1xx 重配 `WDOG->CS` 与 `INT` 位两条硬红线**：① 构造 `WDOG->CS` 时必须显式置位 **`CMD32EN(1)`**（否则 32 位喂狗 `0xB480A602` 失效）与 **`CLK(1)`**（否则切回高速 Bus Clock 瞬间超时复位）；② S32K1xx `WDOG_CS[INT]=1` 仅留 **128 个总线时钟**抢存现场，之后**硬件必然强制复位**，绝不可企图在 ISR 中喂狗续命。
+
 ## 面试高频题
 
-- **Q：S32K1xx `WDOG_CS[INT]` 位和 S32K3xx `SWT_CR[ITR]` 有什么本质区别？**
-  A：S32K1xx 的 `INT=1` 是"超时先发中断，但 **128 个总线时钟后硬件依然强制复位**"，ISR 只能抢存现场；S32K3xx 的 `SWT_CR[ITR]=1` 是"**首次超时只发中断**，若到**第二次连续超时**仍未喂狗才触发复位"。
-- **Q：S32K1xx 重配 `WDOG` 为什么强调关中断、等 `ULK`/`RCS`，并保留 `CMD32EN` 与 `CLK`？**
-  A：解锁后仅 128 个总线时钟窗口，需关中断并等 `ULK==1` 后写完再等 `RCS==1` 生效；写 `CS` 若漏置 `CMD32EN=1` 会导致 32 位喂狗命令失效，漏置 `CLK=1` 会切到高速 Bus Clock 导致瞬间复位。
-- **Q：S32K1xx WDOG 使用 128 kHz `LPO_CLK` 时，如何算出 1 秒超时？**
-  A：开启 `WDOG_CS[PRES] = 1`（÷256）后计数频率为 `128 kHz / 256 = 500 Hz`（2 ms/tick），1 秒对应 `TOVAL = 500`；若未开 `PRES`（7.8125 µs/tick），16 位 `TOVAL` 最大仅约 `512 ms`，根本设不到 1 秒。
-- **Q：S32K3xx 的看门狗模块叫什么？怎么解锁和喂狗？**
-  A：模块名为 `SWT`（Software Watchdog Timer，时钟为 `SIRC` 32 kHz / `FIRC`），无独立 `UNLOCK` 寄存器——解锁向 `SWT->SR` 依次写 `0xC520`、`0xD928`，喂狗依次写 `0xA602`、`0xB480`。
+1. **S32K1xx `WDOG_CS[INT]` 位和 S32K3xx `SWT_CR[ITR]` 有什么本质区别？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+S32K1xx 的 `INT=1` 是"超时先发中断，但 **128 个总线时钟后硬件依然强制复位**"，ISR 只能把故障快照抢存到保留 RAM；S32K3xx 的 `SWT_CR[ITR]=1` 是"**首次超时只发中断**并重装载计数器，若到**第二次连续超时**仍未喂狗才触发硬件复位"。
+
+</details>
+
+2. **S32K1xx 重配 `WDOG` 为什么强调关中断、等 `ULK`/`RCS`，并保留 `CMD32EN` 与 `CLK`？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+解锁后硬件仅开放 `128` 个总线时钟的写配置窗口，必须关中断防止被打断并轮询 `ULK==1` 解锁、写完后再轮询 `RCS==1` 生效；写 `CS` 若漏置 `CMD32EN=1` 会使 32 位喂狗命令失效，漏置 `CLK=1` 会切到几十 MHz 的 Bus Clock 导致微秒级循环复位。
+
+</details>
+
+3. **S32K1xx WDOG 使用 128 kHz `LPO_CLK` 时，如何算出 1 秒超时？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+开启 `WDOG_CS[PRES] = 1`（÷256）后计数频率为 `128 kHz / 256 = 500 Hz`（2 ms/tick），1 秒对应 `TOVAL = 500`；若未开 `PRES`（7.8125 µs/tick），16 位 `TOVAL` 最大仅约 `512 ms`，根本设不到 1 秒。
+
+</details>
+
+4. **S32K3xx 的看门狗模块叫什么？怎么解锁和喂狗？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+模块名为 `SWT`（Software Watchdog Timer，时钟为 `SIRC` 32 kHz / `FIRC`），无独立 `UNLOCK` 寄存器——解除软锁向 `SWT->SR` 依次写 `0xC520`、`0xD928`，固定序列喂狗依次写 `0xA602`、`0xB480`。
+
+</details>
 
 ## 延伸
 

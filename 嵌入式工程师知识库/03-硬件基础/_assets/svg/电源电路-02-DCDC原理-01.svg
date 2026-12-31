@@ -132,7 +132,7 @@
   <!-- PWM Controller & Feedback Loop Box -->
   <rect x="148" y="374" width="268" height="66" rx="10" ry="10" fill="#F0EBFA" stroke="#7B5FB5" stroke-width="1.5"/>
   <text x="282" y="396" text-anchor="middle" class="label-purple">PWM 控制器 + 互补死区驱动</text>
-  <text x="282" y="414" text-anchor="middle" class="small">调节占空比 D = t_on / T 稳压 V_out</text>
+  <text x="282" y="414" text-anchor="middle" class="small">调节占空比 D = t<tspan baseline-shift="sub" font-size="8.5">on</tspan> / T 稳压 V_out</text>
   <text x="282" y="430" text-anchor="middle" class="small-muted" style="font-size:9.5px;">死区时间防 S1/S2 上下管直通短路</text>
 
   <!-- Gate drive dashed arrows to S1 and S2 -->
@@ -149,13 +149,13 @@
 
   <!-- Phase 1 Card -->
   <rect x="658" y="120" width="382" height="72" rx="10" ry="10" fill="#FDF0E3" stroke="#E07B39" stroke-width="1.4"/>
-  <text x="672" y="140" class="label-orange">阶段 1：导通储能期 t_on（S1 闭合 · S2 断开）</text>
+  <text x="672" y="140" class="label-orange">阶段 1：导通储能期 t<tspan baseline-shift="sub" font-size="8.5">on</tspan>（S1 闭合 · S2 断开）</text>
   <text x="672" y="159" class="small">回路：V_in → S1 → 电感 L → 负载/C_out → GND</text>
   <text x="672" y="177" class="small-muted">电感两端压差 (V_in − V_out) &gt; 0，I_L 线性上升储能</text>
 
   <!-- Phase 2 Card -->
   <rect x="658" y="202" width="382" height="72" rx="10" ry="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.4"/>
-  <text x="672" y="222" class="label-green">阶段 2：关断续流期 t_off（S1 断开 · S2/二极管导通）</text>
+  <text x="672" y="222" class="label-green">阶段 2：关断续流期 t<tspan baseline-shift="sub" font-size="8.5">off</tspan>（S1 断开 · S2/二极管导通）</text>
   <text x="672" y="241" class="small">回路：GND → S2 (或肖特基) → 电感 L → 负载 → GND</text>
   <text x="672" y="259" class="small-muted">电感电流不能突变，经下管续流释能，I_L 线性下降</text>
 
@@ -182,8 +182,8 @@
   <!-- t_on / t_off labels -->
   <line x1="772" y1="334" x2="772" y2="398" stroke="#CBD5E1" stroke-width="1.0" stroke-dasharray="2,2"/>
   <line x1="852" y1="380" x2="852" y2="398" stroke="#CBD5E1" stroke-width="1.0" stroke-dasharray="2,2"/>
-  <text x="742" y="412" text-anchor="middle" class="label-orange" style="font-size:10px;">t_on (D·T)</text>
-  <text x="812" y="412" text-anchor="middle" class="label-green" style="font-size:10px;">t_off</text>
+  <text x="742" y="412" text-anchor="middle" class="label-orange" style="font-size:10px;">t<tspan baseline-shift="sub" font-size="8.5">on</tspan> (D·T)</text>
+  <text x="812" y="412" text-anchor="middle" class="label-green" style="font-size:10px;">t<tspan baseline-shift="sub" font-size="8.5">off</tspan></text>
   <text x="952" y="325" text-anchor="middle" font-size="10" class="label-red">峰峰纹波 ΔI_L</text>
 
   <!-- Formula Strip inside Waveform Box -->
@@ -192,6 +192,6 @@
 
   <!-- Bottom Summary Bar -->
   <rect x="24" y="484" width="1032" height="50" rx="10" ry="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="1.3"/>
-  <text x="540" y="505" text-anchor="middle" class="label-yellow">汽车 EMC 要点：开关频率 f_sw 须避开 AM 广播频段（150 kHz ~ 1.8 MHz），常选 400 kHz（低敏）或 2~2.2 MHz + 扩频（Spread Spectrum）</text>
-  <text x="540" y="523" text-anchor="middle" class="small">布局铁律：C_in → S1 → S2 → PGND 构成高频热回路（Hot Loop），面积必须压到最小；电感饱和电流须大于 I_out + ΔI_L/2 并留 20~30% 裕量</text>
+  <text x="540" y="505" text-anchor="middle" class="label-yellow">汽车 EMC 要点：开关频率 f_sw 须避开 AM 广播频段（150 kHz～1.8 MHz），常选 400 kHz（低敏）或 2～2.2 MHz + 扩频（Spread Spectrum）</text>
+  <text x="540" y="523" text-anchor="middle" class="small">布局铁律：C_in → S1 → S2 → PGND 构成高频热回路（Hot Loop），面积必须压到最小；电感饱和电流须大于 I_out + ΔI_L/2 并留 20～30% 裕量</text>
 </svg>

@@ -33,6 +33,9 @@ Fixed 的状态机把"什么时候 RUN、什么时候睡"焊死在 EcuM 里；�
 
 交接面：EcuM 在启动完成后通知 BswM（经模式指示接口），由 BswM 接管运行与下电策略。注意 API 归属：`EcuM_RequestRUN` / `EcuM_RequestPOST_RUN` 是 **Fixed EcuM** 的传统请求计数接口（R4.3+ 亦可选用于 Flex RUN Request 协议）；而在典型 Flexible EcuM 工程中，应用/ComM 通过模式请求端口向 **BswM** 表达运行意愿，BswM 裁决后直接调用 **`EcuM_SelectShutdownTarget` + `EcuM_GoDown` / `EcuM_GoHalt` / `EcuM_GoPoll`**（或 R4.3+ `EcuM_GoDownHaltPoll`），最终由 EcuM 调终位 Callout **`EcuM_AL_SwitchOff()`** / **`EcuM_AL_Reset()`** 驱动 ECU 走向目标态。
 
+> [!TIP]
+> **分清 `GoDown` / `GoHalt` / `GoPoll` 三条执行路径**：选定 `OFF` 或 `RESET` 目标后，BswM 触发 **`EcuM_GoDown`**（依次通知 BswM/NvM 落盘并最终执行 `SwitchOff`/`Reset`）；选定 `SLEEP` 目标后，若芯片支持中断唤醒停核（主流做法），调 **`EcuM_GoHalt`**（关闭核时钟等待唤醒中断，功耗最低）；若睡眠期间必须周期性轮询特定唤醒源或喂外部独立狗，则调 **`EcuM_GoPoll`**（周期调用 `EcuM_SleepActivity` 轮询，功耗高于 Halt）。
+
 ## 详解
 
 **Fixed 的内建状态机速览**（细节见 [02-上下电时序](02-上下电时序.md)）：`STARTUP → WAKEUP → UP（包含 RUN / POST_RUN）→ SHUTDOWN（GO_OFF_ONE / GO_OFF_TWO → RESET / OFF）` 或从 `POST_RUN → SLEEP（GO_SLEEP → SLEEP → WAKEUP）`（注：AUTOSAR SWS EcuM 中**不存在 `HIBERNATE`** 下电目标）。用户可挂的钩子少，换来开箱即用，适合"标准上下电"的小节点（传感器、简单执行器）。
@@ -50,6 +53,9 @@ Fixed 的状态机把"什么时候 RUN、什么时候睡"焊死在 EcuM 里；�
 ![EcuM_ModuleState 与 ESH State](../../../../12-项目实战/2-L2进阶/AUTOSAR-CP项目手册/assets/ch06-10.svg)
 
 > 图：Flexible EcuM 下 `EcuM_ModuleState` 在 ESH 五态均显示 `RUN` 的假象与三步定位槽位对照（来源：[《AutoSAR CP开发学习资料》第6章](../../../../../AutoSAR%20CP开发学习资料_2026_12_04.html#第-6-章-休眠唤醒与下电时序)）
+
+> [!WARNING]
+> **排障别被 `EcuM_ModuleState == RUN` 误导**：在 Flexible EcuM + BswM ESH 工程里，从唤醒校验、运行到下电写 NvM 的整个窗口内，`EcuM_ModuleState` 始终停在 `RUN`——如果只看它，会误以为“下电命令根本没发出去”。同时迁移工程时切忌在 ARXML 中残留 `EcuMFixedConfiguration` 参数，以免两套配置容器并存导致工具生成逻辑静默失效。
 
 ## 配置层
 
@@ -72,14 +78,41 @@ Fixed 的状态机把"什么时候 RUN、什么时候睡"焊死在 EcuM 里；�
 
 ## 面试高频题
 
-- **Q：Fixed 和 Flexible EcuM 的本质区别？**
-  A：睡眠/唤醒流程的主导权——Fixed 由 EcuM 内建状态机走完（配置少、不灵活），Flexible 由用户代码实现（自由度高、配 BswM 常见）；初始化阶段两者基本一致。
-- **Q：为什么现代项目主流是 Flexible？**
-  A：整车低功耗策略越来越复杂（部分网络、快唤醒、多睡眠档位），是"策略问题"应交给 BswM 规则引擎裁决，EcuM 只做机制执行——Flexible 恰好提供这种分工。
-- **Q：EcuM 和 BswM 怎么分工？**
-  A：BswM=何时（模式仲裁、规则），EcuM=怎么执行（初始化编排、睡眠/Halt、唤醒管理）；交接靠模式请求/指示接口。
-- **Q：两种形态下唤醒校验分别谁做？**
-  A：Fixed=EcuM 内建校验流程（按 `EcuMWakeupSource` 配置的 `EcuMValidationTimeout` 自动推进）；Flexible=用户代码与 Callout（`EcuM_CheckWakeup`、`EcuM_CheckValidation` 等）全权实现（何时验、失败回睡自己写）。
+**Q1：Fixed 和 Flexible EcuM 的本质区别是什么？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+核心差异在**运行期与睡眠/唤醒流程的主导权**：Fixed EcuM 内建了完整状态机（`STARTUP / WAKEUP / UP(RUN, POST_RUN) / SLEEP / SHUTDOWN`），配置少但流程固化；Flexible EcuM 仅保留启动骨架与休眠/关机执行原语（`GoDown`/`GoHalt`/`GoPoll`），把“何时运行、何时验证唤醒、何时睡眠”的策略主导权完全交还给 BswM 与用户 Callout。两者的初始化前半段（阶段一/二）基本一致。
+
+</details>
+
+**Q2：为什么现代车规项目九成以上选择 Flexible EcuM？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+现代整车低功耗需求（多睡眠档位、CAN Partial Networking 部分网络、KL15 断开后延时陪跑、诊断/OTA 激活阻止下电、快唤醒直通等）本质上是**复杂策略仲裁问题**，必须交给规则引擎 BswM 处理；Flexible EcuM 恰好实现了“BswM 管策略决策 + EcuM 管底层执行”的干净解耦。
+
+</details>
+
+**Q3：Flexible 架构下，EcuM 和 BswM 之间是如何分工与交接的？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+**BswM 管“何时”**（收集 ComM、KL15、诊断等模式请求并按规则表仲裁）；**EcuM 管“怎么执行”**（分阶段起栈、调用 `EcuM_GoDown`/`EcuM_GoHalt`/`EcuM_GoPoll` 落盘停核并切掉电/复位 Callout）。启动完成时 EcuM 通过模式指示通知 BswM 接管运行仲裁，下电时 BswM 裁决后调用 `EcuM_SelectShutdownTarget` 与 `EcuM_GoDown*` 交回 EcuM 收尾。
+
+</details>
+
+**Q4：Fixed 与 Flexible 两种形态下，唤醒校验（Wakeup Validation）分别由谁驱动？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+Fixed 形态下由 **EcuM 内建校验流程**自动推进：按 `EcuMWakeupSource` 中配好的 `EcuMValidationTimeout` 启动计时，超时前未收齐合法证据便自动回睡；Flexible 形态下则由**用户代码 / BswM 规则 + EcuM Callout**（如 `EcuM_CheckWakeup`、`EcuM_StartWakeupSources`、`EcuM_CheckValidation`、`EcuM_StopWakeupSources`）全权编排验证窗口与假醒回睡路径。
+
+</details>
 
 ## 延伸
 

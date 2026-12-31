@@ -3,6 +3,9 @@
 > 一句话定位：Lauterbach 的硬件调试器——经 JTAG/DAP 直连 MCU，断点、变量、内存、脚本一把抓，ECU 软件调试的"引擎盖扳手"。
 > 等级：L1→L2 ｜ 前置：[从一个坏掉的ECU说起-调试全景](../../00-入门导读/01-从一个坏掉的ECU说起-调试全景.md)
 
+> [!TIP]
+> **现场速查口诀**：已运行死机现场优先用 `SYStem.Mode Attach` + `Data.LOAD.Elf xxx.elf /NoCODE` 只挂符号不写 Flash，保住第一现场后再看调用栈与观察点；`hex/elf + map + cmm` 必须同一次构建严格三件套配套。
+
 ## 原理
 
 TRACE32 = PC 端 PowerView 软件 + Lauterbach 硬件探针（PowerDebug / PowerTrace / µTrace）+ 目标板调试口。探针经 JTAG（传统）/DAP（AURIX 家族）把 PC 的命令翻译成对 MCU 的在线访问：**停核、读写寄存器/内存、设断点**。它看到的是"芯片此刻的真实状态"，不是软件仿真。
@@ -82,6 +85,9 @@ TC377 是三核（CPU0/1/2）：SMP 模式下命令栏用 `CORE.select <n>`（�
 
 ## 易错点与陷阱
 
+> [!CAUTION]
+> **Flash 硬件断点与 Attach 红线**：Flash 代码段不能打软件断点，可用硬件断点受片上调试比较器数量限制（AURIX OCDS / Cortex-M FPB-DWT），设不上先跑 `Break.List` 清旧断点；Attach 挂接运行中 ECU 务必加 `/NoCODE`，避免重写目标内存破坏死机现场。
+
 1. **现象：变量值"明显不对"或地址飘。原因：ELF 与板上固件版本不匹配。对策：重新烧写+重载同一版本 ELF，map 文件核对地址。**
 2. **现象：断点设不上或运行就丢。原因：Flash 里只能设硬件断点（数量有限），软件断点不可用。对策：删旧断点释放片上调试比较器资源（OCDS Trigger / FPB），并用 `Break.List` 查当前断点占用。**
 3. **现象：停核后总线类问题反而"好了"。原因：停核改变了时序（报文超时、喂狗暂停）。对策：用观察点/条件断点代替频繁停核；跑飞类问题用 Trace 功能记录而非反复停。**
@@ -92,16 +98,40 @@ TC377 是三核（CPU0/1/2）：SMP 模式下命令栏用 `CORE.select <n>`（�
 ## 面试高频题
 
 **Q1：TRACE32 和 IDE 调试器怎么选？**
-A：看三个维度——侵入性（硬件断点/观察点能力）、现场保留（停核即现场，配合 Trap）、脚本化（cmm 自动化、产线复用）。开发迭代用 IDE，疑难/量产问题用 TRACE32。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+看三个维度——侵入性（硬件断点/观察点能力）、现场保留（停核即现场，配合 Trap）、脚本化（cmm 自动化、产线复用）。开发迭代用 IDE，疑难/量产问题用 TRACE32。
+
+</details>
 
 **Q2：软件断点和硬件断点的区别？**
-A：软件断点替换指令（RAM 代码可用，数量不限，Flash 不可写所以不可用）；硬件断点占用片上调试比较器资源（AURIX TC3xx 为 OCDS / CPU Trigger Unit；Cortex-M/S32K 为 FPB/DWT，数量有限但不改代码）。Flash 里的代码只能硬件断点。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+软件断点替换指令（RAM 代码可用，数量不限，Flash 不可写所以不可用）；硬件断点占用片上调试比较器资源（AURIX TC3xx 为 OCDS / CPU Trigger Unit；Cortex-M/S32K 为 FPB/DWT，数量有限但不改代码）。Flash 里的代码只能硬件断点。
+
+</details>
 
 **Q3：怎么用 TRACE32 抓偶发内存被改写？**
-A：`Break.Set 变量 /Write`（或 `/ReadWrite`）设数据写观察点，谁写谁停核，调用栈直接给出凶手；高频场景配合 `Data.SAVE` 批量导内存 + 脚本 diff。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+`Break.Set 变量 /Write`（或 `/ReadWrite`）设数据写观察点，谁写谁停核，调用栈直接给出凶手；高频场景配合 `Data.SAVE` 批量导内存 + 脚本 diff。
+
+</details>
 
 **Q4：连不上目标板，你的排查顺序？**
-A：一驱动（探针认不认）、二线序（JTAG/DAP 接对没）、三供电（目标板独立供电）、四复位脚（被拉住/策略）、五时钟与速率（降速连接）。由物理层往芯片层排。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+一驱动（探针认不认）、二线序（JTAG/DAP 接对没）、三供电（目标板独立供电）、四复位脚（被拉住/策略）、五时钟与速率（降速连接）。由物理层往芯片层排。
+
+</details>
 
 ## 延伸
 

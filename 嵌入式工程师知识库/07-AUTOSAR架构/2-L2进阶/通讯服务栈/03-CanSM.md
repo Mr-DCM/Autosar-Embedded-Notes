@@ -13,6 +13,17 @@
 
 ![ComM→CanSM→CanIf/CanTrcv 请求链与指示回传](../../_assets/svg/通讯服务栈-03-CanSM-02.svg)
 
+| ComM 请求模式 | CanTrcv 目标模式 | CanIf 控制器模式 | CanIf PDU 模式 | 通信行为 |
+|---|---|---|---|---|
+| `COMM_NO_COMMUNICATION` | `CANTRCV_TRCVMODE_STANDBY`（若有 Trcv） | `CAN_CS_STOPPED` | `CANIF_OFFLINE` | 收发全关，待低功耗/休眠 |
+| `COMM_SILENT_COMMUNICATION` | 保持 `CANTRCV_TRCVMODE_NORMAL` | 保持 `CAN_CS_STARTED` | `CANIF_TX_OFFLINE` | **只收不发**（Rx 在线，Tx 拦截） |
+| `COMM_FULL_COMMUNICATION` | `CANTRCV_TRCVMODE_NORMAL` | `CAN_CS_STARTED` | `CANIF_ONLINE` | 正常全双工收发 |
+
+> [!IMPORTANT]
+> **两个最常被问晕的底层边界**：
+> 1. **`CanIf_Transmit` 在 BusOff 期间绝不返回 `CAN_BUSY`**：依据 **`[SWS_CANIF_00005]`**，CanSM 在 BusOff 或 `SILENT` 下把通道切为 `CANIF_TX_OFFLINE` 后，所有上层发送请求均被 `CanIf_Transmit` 拒收并统一返回 **`E_NOT_OK`**（`CAN_BUSY` 只属于底层 MCAL `Can_Write` 硬件邮箱满的返回码）；
+> 2. **`CanSM` 转 `NO_COM` 只切收发器到 `STANDBY`**：撤回通信模式时 CanSM 通过 `CanIf_SetTrcvMode` 将收发器切至 `CANTRCV_TRCVMODE_STANDBY`，真正的系统级 `SLEEP`（如断掉 `INH` 供电保持）通常由 EcuM 下电序列或 PN 关断流程统筹。
+
 ### BusOff 恢复序列（与协议侧对照）
 
 协议侧发生了什么（详见 [busoff 恢复策略](../../../05-汽车网络通讯/1-L1基础/CAN/总线错误与恢复/02-busoff恢复策略.md)）：`TEC > 255`（即达到 256）→ 控制器进 BusOff（总线关闭，不再收发）。
@@ -42,6 +53,9 @@ AUTOSAR 侧 CanSM 的恢复序列：
 
 **多通道独立性**：每个 CAN 控制器一份状态机，A 路 BusOff 不影响 B 路；ComM 的用户-通道映射决定"哪些通道跟着哪个用户起停"。
 
+> [!WARNING]
+> **BusOff 恢复会重置控制器并清空纯事件帧**：CanSM 执行 `STOPPED → STARTED` 重启会清除硬件错误计数器及尚未发出的硬件 Tx 邮箱；重启期间及 `CANIF_TX_OFFLINE` 阶段，Com 的纯事件触发 PDU（`TRIGGERED`）只要耗尽重发次数就会直接丢弃。关键信号（如档位、故障状态）务必配置为 **`MIXED`**（事件 + 周期重传），确保总线恢复后能自动重同步。
+
 ## 配置层
 
 | 配置项 | 含义 | 典型值 | 易错点 |
@@ -69,14 +83,41 @@ AUTOSAR 侧 CanSM 的恢复序列：
 
 ## 面试高频题
 
-- **Q：完整描述一次 BusOff 的检测与恢复。**
-  A：CanDrv 检测控制器 BusOff → CanIf 回调 `CanSM_ControllerBusOff` 通知 CanSM（状态转 BUSOFF）→ CanSM 按 L1（快恢复）/ L2（慢恢复）间隔执行恢复重启（STOPPED→STARTED，清计数重新上线）→ 在 `CanSMBorTimeTxEnsured` 观察窗内（或开启 `CanSMBorTxConfirmationPolling` 收到成功发送确认）无新 BusOff 则回 FULLCOM 并清恢复计数；若持续 BusOff 则上报 Dem/BswM（`CANSM_BSWM_BUS_OFF`），由策略层决定降级或继续慢恢复。
-- **Q：CanSM 和 CanIf 的分工？**
-  A：CanSM 是策略层——管理通道通信模式（FULL/SILENT/NOCOM）、编排 BusOff 恢复；CanIf 是执行层——把控制器启停/PDU 上下线/收发器切态翻译成对 CanDrv/CanTrcv 的调用并回传指示。CanSM 不知道硬件对象，CanIf 不知道通信策略。
-- **Q：ComM 请求 FULL_COMMUNICATION 后发生了什么？**
-  A：ComM→`CanSM_RequestComMode(FULL)` → CanSM 依次调用 `CanIf_SetTrcvMode(CANTRCV_TRCVMODE_NORMAL)`、`CanIf_SetControllerMode(CAN_CS_STARTED)`、`CanIf_SetPduMode(CANIF_ONLINE)` → 收到 `CanSM_TransceiverModeIndication`/`CanSM_ControllerModeIndication` 后向 ComM/BswM 报模式达成，Com 报文开始收发。
-- **Q：SILENT 模式有什么用？**
-  A：只收不发——产线 EOL 监听、部分网络场景保持监听、故障注入观察；实现上控制器仍 STARTED 但 PDU 处于 `CANIF_TX_OFFLINE`。
+**Q1：完整描述一次 CAN BusOff 从硬件检测到 CanSM 恢复的全链路。**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+底层 CAN 控制器发送错误计数器 `TEC > 255`（达到 256）进入 BusOff 并停发 → CanDrv 中断/轮询检出后经 `CanIf_ControllerBusOff` 回调通知 `CanSM_ControllerBusOff` → CanSM 切入 BusOff 恢复分支，令 CanIf 将通道 PDU 置为 `CANIF_TX_OFFLINE` 并通知 ComM/BswM（`CANSM_BSWM_BUS_OFF`）→ CanSM 按快恢复间隔 `CanSMBorTimeL1`（连续失败达 `CanSMBorCounterL1ToL2` 次后降频至慢恢复间隔 `CanSMBorTimeL2`）执行控制器 `CAN_CS_STOPPED → CAN_CS_STARTED` 重启清零错误计数并重新开放发包 → 在 `CanSMBorTimeTxEnsured` 观察窗内（或开启 `CanSMBorTxConfirmationPolling` 收到成功发送确认）无新 BusOff，则切回 `FULL_COMMUNICATION` 并清零恢复计数器；若故障持续则保持慢恢复并上报 Dem/BswM 裁决降级。
+
+</details>
+
+**Q2：CanSM 和 CanIf 的职责边界怎么划分？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+**CanSM 是模式与恢复策略层**（维护单通道 `NO_COM` / `SILENT_COM` / `FULL_COM` 状态机、编排收发器/控制器/PDU 切换顺序以及 L1/L2 BusOff 恢复计时）；**CanIf 是统一硬件执行抽象层**（不知道通信模式策略和 BusOff 恢复计数器，只按 CanSM 指令调用底层 `Can_SetControllerMode` / `CanTrcv_SetOpMode`、维护软件发送缓冲区与 `CANIF_ONLINE`/`OFFLINE` 开关，并把模式变更指示回调回 CanSM）。
+
+</details>
+
+**Q3：ComM 请求 `COMM_FULL_COMMUNICATION` 后，CanSM 底层依次做了哪些动作？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+ComM 调用 `CanSM_RequestComMode(NetworkHandle, COMM_FULL_COMMUNICATION)` → 若配置了收发器，CanSM 先调 `CanIf_SetTrcvMode(CANTRCV_TRCVMODE_NORMAL)` 并等待 `CanSM_TransceiverModeIndication` → 再调 `CanIf_SetControllerMode(CAN_CS_STARTED)` 并等待 `CanSM_ControllerModeIndication` → 然后调 `CanIf_SetPduMode(CANIF_ONLINE)` 打通收发数据路径 → 最后经 `ComM_BusSM_ModeIndication` 与 `BswM_CanSM_CurrentState` 通知上层建网完成，Com 开始正常收发报文。
+
+</details>
+
+**Q4：`SILENT_COMMUNICATION` 静默模式到底“静”在哪里？工程上有什么实际用途？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+`SILENT` 模式下控制器依然保持 `CAN_CS_STARTED`、收发器保持 `NORMAL`，仅通过 `CanIf_SetPduMode(CANIF_TX_OFFLINE)` 把**发送通路关闭、接收通路保持打开**（即“只收不发”）。常见用途包括：部分网络或 Nm 进入 `PrepareBusSleep` 阶段停止发送应用报文但持续监听总线唤醒/NM 帧、产线 EOL 静默抓包分析，以及故障隔离期禁止节点向总线注入干扰帧。
+
+</details>
 
 ## 延伸
 

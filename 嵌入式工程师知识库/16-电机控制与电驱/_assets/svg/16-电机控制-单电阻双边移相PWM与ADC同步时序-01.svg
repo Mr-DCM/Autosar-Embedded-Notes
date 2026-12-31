@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="560" viewBox="0 0 1120 560">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12px; fill: #5A6B84; }
+      .label-blue { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #2F4B6E; }
+      .label-green { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #3F6F35; }
+      .label-orange { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #B3541E; }
+      .label-purple { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #5B3E96; }
+      .label-red { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 700; fill: #A12F2B; }
+      .body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 11px; fill: #3D4E66; }
+      .muted { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif; font-size: 10.5px; fill: #5A6B84; }
+      .mono { font-family: Consolas, "JetBrains Mono", Menlo, monospace; font-size: 10.5px; font-weight: 700; fill: #2F4B6E; }
+    </style>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5A6B84"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5B9A4D"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#7B5FB5"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1120" height="560" fill="#FFFFFF"/>
+  <text x="560" y="32" text-anchor="middle" class="title">单电阻双边非对称移相 PWM 与链表式 ADC 同步时序对比</text>
+  <text x="560" y="52" text-anchor="middle" class="subtitle">共享同一横向 PWM 周期基准线 · 上方展示扇区边界采样盲区，下方展示 H1/H2 双向互补移相无畸变扩窗</text>
+
+  <!-- ==================== 共享横向时间轴背景 ==================== -->
+  <!-- 周期中点线 x=580 (Ts/2)，起点 x=160 (0)，终点 x=1000 (Ts=100us) -->
+  <rect x="24" y="68" width="1072" height="416" rx="14" fill="#F7F9FC" stroke="#AAB8CC" stroke-width="1.4"/>
+
+  <!-- 上半部容器：未移相（采样盲区） -->
+  <rect x="40" y="82" width="1040" height="172" rx="10" fill="#FFFDFD" stroke="#E29A97" stroke-width="1.2"/>
+  <rect x="52" y="92" width="142" height="24" rx="12" fill="#FCEAEA" stroke="#D9534F" stroke-width="1"/>
+  <text x="123" y="108" text-anchor="middle" class="label-red">未移相：扇区边界盲区</text>
+  <text x="208" y="108" class="muted">当 U 相与 V 相占空比接近（|d<tspan baseline-shift="sub" font-size="8.5">max</tspan> − d<tspan baseline-shift="sub" font-size="8.5">mid</tspan>| &lt; T<tspan baseline-shift="sub" font-size="8.5">min</tspan>），死区与振铃吞没采样窗口</text>
+
+  <!-- 未移相波形 U / V / W (y=142, 180, 218) -->
+  <text x="86" y="146" class="mono">PWM_U (max)</text>
+  <path d="M 180 154 L 300 154 L 300 128 L 860 128 L 860 154 L 980 154" fill="none" stroke="#E07B39" stroke-width="2"/>
+
+  <text x="86" y="184" class="mono">PWM_V (mid)</text>
+  <path d="M 180 192 L 316 192 L 316 166 L 844 166 L 844 192 L 980 192" fill="none" stroke="#7A96BC" stroke-width="2"/>
+
+  <text x="86" y="222" class="mono">PWM_W (min)</text>
+  <path d="M 180 230 L 440 230 L 440 204 L 720 204 L 720 230 L 980 230" fill="none" stroke="#5B9A4D" stroke-width="2"/>
+
+  <!-- 窄盲区高亮 -->
+  <rect x="300" y="122" width="16" height="114" fill="#FCEAEA" fill-opacity="0.7" stroke="#D9534F" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="292" y="246" text-anchor="end" class="label-red">ΔT &lt; T<tspan baseline-shift="sub" font-size="8">min</tspan> 盲区</text>
+  <rect x="316" y="122" width="124" height="114" fill="#EAF4E4" fill-opacity="0.35"/>
+  <text x="380" y="246" text-anchor="middle" class="muted">第二窗 −I<tspan baseline-shift="sub" font-size="8">W</tspan> 足够</text>
+
+  <!-- 共享纵向参考线 (t=0, t=Ts/2, t=Ts)，中点标签处留白打断 -->
+  <line x1="180" y1="120" x2="180" y2="466" stroke="#AAB8CC" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <line x1="580" y1="120" x2="580" y2="254" stroke="#7A96BC" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <line x1="580" y1="276" x2="580" y2="466" stroke="#7A96BC" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <line x1="980" y1="120" x2="980" y2="466" stroke="#AAB8CC" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="580" y="269" text-anchor="middle" class="mono">中心对称点 T<tspan baseline-shift="sub" font-size="8">s</tspan> / 2（左侧 H1 · 右侧 H2）</text>
+
+  <!-- ==================== 下半部容器：双边非对称移相 + ADC 同步 (y=276~472) ==================== -->
+  <rect x="40" y="276" width="1040" height="196" rx="10" fill="#FFFFFF" stroke="#8EBE82" stroke-width="1.3"/>
+  <rect x="52" y="286" width="166" height="24" rx="12" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1"/>
+  <text x="135" y="302" text-anchor="middle" class="label-green">双边非对称移相：扩窗保真</text>
+  <text x="232" y="302" class="muted">H1 将 U 前移 −Δ、H2 将 U 后移 −Δ 补偿；总高电平脉宽与平均相电压 100% 守恒</text>
+
+  <!-- 移相后波形 U / V / W (y=334, 372, 410) -->
+  <text x="86" y="338" class="mono">PWM_U (移)</text>
+  <path d="M 180 346 L 232 346 L 232 320 L 792 320 L 792 346 L 980 346" fill="none" stroke="#E07B39" stroke-width="2.2"/>
+  <text x="268" y="314" text-anchor="middle" class="label-orange">H1 左移 Δ</text>
+  <text x="822" y="314" text-anchor="middle" class="label-orange">H2 等量回补 Δ</text>
+
+  <text x="86" y="376" class="mono">PWM_V (mid)</text>
+  <path d="M 180 384 L 316 384 L 316 358 L 844 358 L 844 384 L 980 384" fill="none" stroke="#7A96BC" stroke-width="2"/>
+
+  <text x="86" y="414" class="mono">PWM_W (min)</text>
+  <path d="M 180 422 L 440 422 L 440 396 L 720 396 L 720 422 L 980 422" fill="none" stroke="#5B9A4D" stroke-width="2"/>
+
+  <!-- 扩出的有效采样窗口与 ADC 链表触发脉冲 -->
+  <rect x="232" y="320" width="84" height="102" fill="#EAF4E4" fill-opacity="0.55" stroke="#5B9A4D" stroke-width="1"/>
+  <rect x="316" y="320" width="124" height="102" fill="#EDF3FA" fill-opacity="0.55" stroke="#7A96BC" stroke-width="1"/>
+
+  <text x="86" y="454" class="mono">ADC 链表触发</text>
+  <path d="M 180 458 L 268 458 L 268 438 L 280 438 L 280 458 L 382 458 L 382 438 L 394 438 L 394 458 L 620 458 L 620 438 L 760 438 L 760 458 L 980 458" fill="none" stroke="#7B5FB5" stroke-width="2"/>
+
+  <text x="274" y="432" text-anchor="middle" class="label-purple">Samp0 (+I<tspan baseline-shift="sub" font-size="8">U</tspan>)</text>
+  <text x="388" y="432" text-anchor="middle" class="label-purple">Samp1 (−I<tspan baseline-shift="sub" font-size="8">W</tspan>)</text>
+  <text x="690" y="432" text-anchor="middle" class="label-purple">List1 慢速通道顺采：V<tspan baseline-shift="sub" font-size="8">bus</tspan> · 温度 · V<tspan baseline-shift="sub" font-size="8">5V</tspan> · 桥臂中点</text>
+
+  <!-- 底部总结栏 -->
+  <rect x="24" y="494" width="1072" height="50" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.2"/>
+  <text x="560" y="514" text-anchor="middle" class="label-blue">采样窗口物理底线：T<tspan baseline-shift="sub" font-size="8.5">min</tspan> = T<tspan baseline-shift="sub" font-size="8.5">dead</tspan> (660 ns) + T<tspan baseline-shift="sub" font-size="8.5">ring</tspan> (1.0 µs) + T<tspan baseline-shift="sub" font-size="8.5">samp</tspan> (0.5 µs) ≈ 2.16 µs（仅在 H1 保证 T<tspan baseline-shift="sub" font-size="8.5">min</tspan> 即可在单周期完成双相抓取）</text>
+  <text x="560" y="534" text-anchor="middle" class="muted">极端边界兜底：当全调制比近 100% 导致边沿贴顶/贴底无法移出 T<tspan baseline-shift="sub" font-size="8.5">min</tspan> 时，自动标记该相为 OLD 并沿用上周期稳态值，杜绝振铃误采样</text>
+</svg>

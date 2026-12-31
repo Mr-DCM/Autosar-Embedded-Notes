@@ -40,6 +40,9 @@
 - 顺序来源：显式顺序约束（工具里 position/sequence）或映射顺序（工具默认，不可依赖——要确定就显式配）；
 - 数据依赖靠顺序保证：生产者在前消费者在后，一个周期内闭环；顺序错了不是错误（编译器不报），是**悄悄晚一个周期**——最阴的性能 bug。
 
+> [!WARNING]
+> **最隐蔽的“晚一拍”Bug**：同 Task 内生产者与消费者 Runnable 若未显式配置顺序约束，编译器与运行期均不会报错，但消费者会拿到上一周期的旧值（整整滞后一个周期）。执行顺序永远显式配置，绝不依赖工具默认顺序。
+
 ## 详解
 
 ### 一个 Runnable 只能有一个主触发事件吗
@@ -49,6 +52,9 @@
 ### InitEvent 与 EcuM/启动序列的关系
 
 InitEvent runnable 并非在“OS 调度器放开前”执行，而是在 `StartOS()` 开启 OS 调度、`EcuM_StartupTwo` 完成 BSW 初始化（含 `SchM_Init`/`Com_Init`/`NvM_ReadAll` 入队）并调用 `Rte_Start()` 时触发执行（在 `Rte_Start()` 内部或由其激活的一次性 Init Task 中运行）。它晚于 PortInitValue 生效、早于任何周期性 TimingEvent。典型用途：SWC 内部状态机复位、一次性自检、把内部状态同步到端口初值。**别在 InitEvent 里依赖异步服务结果或跨 ECU 外部输入**（NvM 读是异步的、外部报文可能尚未到达）——需要 NvM 数据的初始化应挂 NvM 回调或模式切换事件。
+
+> [!TIP]
+> **InitEvent 时机速记**：`StartOS()` 已跑起 → `EcuM_StartupTwo` 完成 BSW 同步初始化 → `Rte_Start()` 触发 `InitEvent`（早于任何 `TimingEvent`）。把这里当成“SWC 内部自检与初值同步窗口”，依赖异步 `NvM_ReadAll` 结果的逻辑应挂 NvM 回调或 `ModeSwitchEvent`。
 
 ### 映射错误的三种典型症状
 
@@ -76,16 +82,46 @@ InitEvent runnable 并非在“OS 调度器放开前”执行，而是在 `Start
 5. **一个 Runnable 多事件混挂**：激活路径分析复杂度爆炸，抖动不可控；拆分是正解。
 6. **改映射忘重新生成**：配置生效全靠生成，忘生成=白改（与 L2 篇同款陷阱，多核下更隐蔽——核间代码没更新，两核各跑旧版语义）。
 
+> [!CAUTION]
+> **跨核映射改动的连锁反应**：将 Runnable 迁移到另一核的 Task，不仅改调度归属，还会自动把跨核 S/R 端口变成 **IOC 通道**（引入核间锁与通信延迟），并可能跨越 ASIL 安全分区边界。任何跨核迁移都必须重新生成 RTE、评审 `Rte.c` diff 并用 trace 复测端到端延迟。
+
 ## 面试高频题
 
-1. RteEvent 有哪几类？InitEvent 在什么时机执行、能做什么不能做什么？
-   答：四类：TimingEvent（周期）、DataReceivedEvent（数据到达）、ModeSwitchEvent（模式切换，含 ON-ENTRY/ON-EXIT/ON-TRANSITION，同步/异步语义由请求端 `Rte_Switch` 与 `ModeSwitchAckEvent` 决定）、InitEvent（初始化）。InitEvent 并非在 OS 调度前执行，而是在 `EcuM_Init → StartOS()（调度已启动）→ EcuM_StartupTwo（完成 BSW 初始化与 SchM_Init）→ Rte_Start()` 时触发执行一次，晚于端口 InitValue 生效、早于任何周期事件——适合做内部状态复位、一次性自检、状态同步到初值；不能依赖尚未完成异步结果的外部服务（NvM 异步读未完成、外部通信未收全），需要 NvM 数据的初始化应挂 NvM 回调或模式切换事件。
-2. 描述一个 DataReceivedEvent 从信号到达总线到 Runnable 执行的完整链路。
-   答：CAN 帧到达 → Can 驱动 ISR 收报文 → CanIf 递给 Com → Com 在 RxIndication 里按信号定义拆包、更新信号缓冲并触发通知 → 经 RTE 生成的回调（`Rte_COMCbk_*`）/ 事件置位唤醒挂有该 DataReceivedEvent 的宿主 Task → Task 体内 RTE 生成代码调用对应 Runnable → Runnable 里 Rte_Read 取数执行。宿主 Task 必须在触发回调可达的路径上，乱挂则事件永远不来。
-3. 同一 Task 内两个 Runnable 有数据依赖，怎么保证一个周期内闭环？
-   答：利用同 Task 串行语义：显式配置顺序约束，把生产者 Runnable 排在消费者前——同一次激活内严格按生成顺序串行执行，先写后读一个周期内闭环。顺序错误编译器不报，症状是"数据旧一拍"，最阴的性能 bug；工具默认顺序不可依赖，永远显式配。
-4. 映射到另一个核的 Task 会发生什么？（提示：IOC）
-   答：Runnable 跑在宿主 Task 所在核，跨核端口数据由 RTE 自动生成 IOC 通道（核间通信+SpinLock）承载：读写在共享内存上做，配锁保护与核间通知；代价是访问延迟与锁占用，高频小数据被放大，极端时锁竞争反噬调度。评审跨核映射要单独列出跨核端口清单并用 trace 量化延迟。
+**Q1：RteEvent 有哪几类？InitEvent 在什么时机执行、能做什么不能做什么？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+四类：TimingEvent（周期）、DataReceivedEvent（数据到达）、ModeSwitchEvent（模式切换，含 ON-ENTRY/ON-EXIT/ON-TRANSITION，同步/异步语义由请求端 `Rte_Switch` 与 `ModeSwitchAckEvent` 决定）、InitEvent（初始化）。InitEvent 并非在 OS 调度前执行，而是在 `EcuM_Init → StartOS()（调度已启动）→ EcuM_StartupTwo（完成 BSW 初始化与 SchM_Init）→ Rte_Start()` 时触发执行一次，晚于端口 InitValue 生效、早于任何周期事件——适合做内部状态复位、一次性自检、状态同步到初值；不能依赖尚未完成异步结果的外部服务（NvM 异步读未完成、外部通信未收全），需要 NvM 数据的初始化应挂 NvM 回调或模式切换事件。
+
+</details>
+
+**Q2：描述一个 DataReceivedEvent 从信号到达总线到 Runnable 执行的完整链路。**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+CAN 帧到达 → Can 驱动 ISR 收报文 → CanIf 递给 Com → Com 在 RxIndication 里按信号定义拆包、更新信号缓冲并触发通知 → 经 RTE 生成的回调（`Rte_COMCbk_*`）/ 事件置位唤醒挂有该 DataReceivedEvent 的宿主 Task → Task 体内 RTE 生成代码调用对应 Runnable → Runnable 里 Rte_Read 取数执行。宿主 Task 必须在触发回调可达的路径上，乱挂则事件永远不来。
+
+</details>
+
+**Q3：同一 Task 内两个 Runnable 有数据依赖，怎么保证一个周期内闭环？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+利用同 Task 串行语义：显式配置顺序约束，把生产者 Runnable 排在消费者前——同一次激活内严格按生成顺序串行执行，先写后读一个周期内闭环。顺序错误编译器不报，症状是"数据旧一拍"，最阴的性能 bug；工具默认顺序不可依赖，永远显式配。
+
+</details>
+
+**Q4：映射到另一个核的 Task 会发生什么？（提示：IOC）**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+Runnable 跑在宿主 Task 所在核，跨核端口数据由 RTE 自动生成 IOC 通道（核间通信+SpinLock）承载：读写在共享内存上做，配锁保护与核间通知；代价是访问延迟与锁占用，高频小数据被放大，极端时锁竞争反噬调度。评审跨核映射要单独列出跨核端口清单并用 trace 量化延迟。
+
+</details>
 
 ## 延伸
 

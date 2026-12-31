@@ -44,9 +44,9 @@
     <rect x="44" y="114" width="220" height="102" rx="10" fill="#FFFFFF" stroke="#BF9000" stroke-width="1.5"/>
     <rect x="44" y="114" width="220" height="28" rx="10" fill="#FFF2CC"/>
     <rect x="44" y="132" width="220" height="10" fill="#FFF2CC"/>
-    <text x="154" y="133" text-anchor="middle" font-size="12.5" class="label-yellow">① 引脚电压 Vin</text>
+    <text x="154" y="133" text-anchor="middle" font-size="12.5" class="label-yellow">① 引脚电压 V<tspan baseline-shift="sub" font-size="8.5">in</tspan></text>
     <text x="154" y="159" text-anchor="middle" font-size="11.5" class="body">经前端调理：分压 / 抗混叠滤波</text>
-    <text x="154" y="179" text-anchor="middle" font-size="11.5" class="body">输入电压约束在 0 ~ Vref 范围</text>
+    <text x="154" y="179" text-anchor="middle" font-size="11.5" class="body">输入电压约束在 0～Vref 范围</text>
     <text x="154" y="199" text-anchor="middle" font-size="11" class="muted">物理参考：03区 ADC 采样原理</text>
   </g>
 
@@ -79,7 +79,7 @@
     <rect x="824" y="132" width="232" height="10" fill="#EDF3FA"/>
     <text x="940" y="133" text-anchor="middle" font-size="12.5" class="label-blue">④ SAR 逐位量化</text>
     <text x="940" y="159" text-anchor="middle" font-size="11.5" class="body">比较器与内部 DAC 逐位逼近比较</text>
-    <text x="940" y="179" text-anchor="middle" font-size="11.5" class="body">输出 12bit 原始数字码（0 ~ 4095）</text>
+    <text x="940" y="179" text-anchor="middle" font-size="11.5" class="body">输出 12bit 原始数字码（0～4095）</text>
     <text x="940" y="199" text-anchor="middle" font-size="11" class="muted">可配置 12 / 10 / 8 bit 分辨率</text>
   </g>
 

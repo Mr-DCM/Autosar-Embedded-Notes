@@ -30,6 +30,9 @@
 
 同一个你，两副肌肉记忆会打架——**记住共性：GNU 选项体系 + ld 脚本 + ELF 产物是同一套**，换目标架构需切换对应前缀的交叉编译器二进制（如 `arm-none-eabi-gcc` vs `tricore-elf-gcc`；GCC 不像 Clang 支持运行时 `--target=` 切后端）。
 
+> [!IMPORTANT]
+> **TriCore GCC 选型与合规边界**：用于 S32K 的 `arm-none-eabi-gcc` 可免费开源用于量产，但 **TriCore 后端并不在 GNU 官方主线树内**，车规量产使用的 HighTec TriCore GCC（含 ASIL-D Safety Kit）属商业授权工具链；早年受限的 Free Entry 评估版不可用于车规量产交付。
+
 ### 3. GCC 常用选项族（S32K 视角）
 
 | 选项族 | 典型值 | 干什么 |
@@ -41,6 +44,9 @@
 | 调试 | `-g3` | 带宏定义的调试信息 |
 | 依赖 | `-MMD -MP` | 生成头文件依赖，增量编译的燃料（详见 [01-Makefile](../构建系统/01-Makefile.md)） |
 | 链接 | `-T xxx.ld -Wl,--gc-sections` + 源码侧 `-ffunction-sections/-fdata-sections` | 指定链接脚本、裁掉没用的函数/数据 |
+
+> [!CAUTION]
+> **开启 `-Wl,--gc-sections` 裁剪时警惕“隐式回调被误删”**：链接器开启死代码裁剪后，若中断向量表、函数指针表或特定调试段没有显式符号引用，链接器会认为该段“不可达”而静默删掉。链接脚本（`.ld`）中必须对中断向量表、启动段等使用 `KEEP(*(.isr_vector))` 显式保活。
 
 ### 4. "可换性"清单：换编译器前先对一遍
 
@@ -61,13 +67,31 @@
 ## 面试高频题
 
 **Q：编译器方言怎么管理，才能让工程在多家编译器间可移植？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
 答：三层收口——业务代码只写标准 C；编译器差异（pragma、内联汇编、关键字）收进编译器抽象头，用预定义宏（`__TASKING__`/`__GNUC__`/`__ghs__`）条件展开；AUTOSAR 侧依赖 MemMap 与编译器抽象层（`Compiler.h` / `Compiler_Cfg.h`，即 AUTOSAR Compiler Abstraction，提供 `FUNC`/`P2VAR`/`AUTOMATIC` 等宏）适配。链接脚本单独维护各自一份。CI 上有条件就双编译器各编一遍，方言早暴露。
 
+</details>
+
 **Q：GCC 的 `-Os` 和 `-O2` 有什么区别，嵌入式怎么选？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
 答：`-O2` 优先速度（展开、内联更激进），`-Os` 在优化同时以代码尺寸为目标、避免膨胀类优化。Flash 紧张的量产工程常选 `-Os`；对时序敏感的个别模块可以按文件单独提优化等级。决策依据是 map 的体积对比与实测性能，不是感觉。
 
+</details>
+
 **Q：为什么功能安全项目选编译器很谨慎？换编译器要重做什么？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
 答：编译器是"开发工具链上的置信度对象"，ISO 26262 要求对其误编译风险有置信度证据——商用编译器（TASKING/GHS）提供认证包/鉴定报告。换编译器意味着：重做工具置信度评估、重跑代码尺寸/性能/回归验证、重写链接脚本与构建脚本，成本高，所以量产项目一旦锁定不轻易换。
+
+</details>
 
 ## 延伸
 

@@ -14,6 +14,9 @@ RTX（当前主流为 RTX5）由 ARM 维护、随 Keil MDK 发行、源码开源
 
 ![RTX 在 ARM 生态里的位置](../../_assets/svg/RTX-01-RTX概览-01.svg)
 
+> [!TIP]
+> **先分清标准层与参考实现**：**CMSIS-RTOS2** 对标 AUTOSAR OS 规范文本，定义 `osThreadNew`/`osMutexNew` 等统一接口；**RTX5** 则是 ARM 官方给出的参考实现内核。应用代码只依赖 CMSIS-RTOS2 头文件时，理论上可无痛切换底层 RTOS。
+
 ## 详解
 
 ### 1. 内核特性速览
@@ -31,9 +34,12 @@ RTX（当前主流为 RTX5）由 ARM 维护、随 Keil MDK 发行、源码开源
 | 出身 | ARM 官方参考实现 | 开源社区事实标准 | 车规工业标准 |
 | API | CMSIS-RTOS2（标准层） | 自有 API（生态最大） | 标准系统服务 |
 | 对象创建 | 静态/动态双模 | 动态为主可全静态 | 仅静态 |
-| 互斥 | 互斥量带优先级继承 | 互斥量带优先级继承 | 资源天花板（防反转+防死锁） |
+| 互斥 | 互斥量（需显式配 `osMutexPrioInherit`） | 互斥量（默认带优先级继承） | 资源天花板（防反转+防死锁） |
 | 生态圈 | MDK/CMSIS 体系 | 芯片厂 SDK 移植最广 | 车规认证与工具链生态 |
 | 学习价值 | 认识 ARM 官方姿势 | 就业通用面最广 | 汽车主业本体 |
+
+> [!WARNING]
+> **默认属性与车规边界**：CMSIS-RTOS2 调用 `osMutexNew(NULL)` 时默认**不启用**优先级继承，必须显式传入带 `osMutexPrioInherit` 标志的 `osMutexAttr_t`；此外 RTX5 虽支持全静态分配并关闭堆，但无 OSEK 资源天花板防死锁协议，"静态姿势像"不等于车规认证等价。
 
 ### 3. S32K 生态圈的外围角色
 
@@ -45,6 +51,9 @@ S32K 的官方世界（S32 Design Studio + SDK/RTD）里，RTOS 默认位是 **F
 
 一句话：**知道门牌、认识分层、源码可当教材；别指望它在 S32K 车规项目里当主角。**
 
+> [!CAUTION]
+> **架构与生态边界**：RTX5 与 ARM Cortex-M（及 Armv8-M TrustZone / Cortex-A/R）体系深度绑定，在 NXP S32K（官方 SDK 默认 FreeRTOS）与 Infineon TC377（TriCore 架构，不支持 RTX）量产体系中均非主力，跨架构或车规认证项目应回到 FreeRTOS 或 OSEK/AUTOSAR OS 阵营。
+
 ## 易错点与陷阱
 
 1. **现象：以为 CMSIS-RTOS2 是一个 RTOS。原因：把 API 标准当内核**——对策：CMSIS-RTOS2 是 API 层标准，RTX 是其参考实现；别的内核理论上也能适配这层 API。
@@ -55,13 +64,31 @@ S32K 的官方世界（S32 Design Studio + SDK/RTD）里，RTOS 默认位是 **F
 ## 面试高频题
 
 **Q：RTX 和 CMSIS-RTOS 是什么关系？**
-答：CMSIS-RTOS（现为主流的 CMSIS-RTOS2）是 ARM 定义的 RTOS API 标准，规范线程/定时器/IPC 的函数名与语义；RTX 是 ARM 随 Keil MDK 发行、开源的参考实现内核。类比 AUTOSAR：CMSIS-RTOS2 像"标准规范文本"，RTX 像"官方示范实现"——应用层只依赖 API 层时，理论上可换底层内核。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+CMSIS-RTOS（现为主流的 CMSIS-RTOS2）是 ARM 定义的 RTOS API 标准，规范线程/定时器/IPC 的函数名与语义；RTX 是 ARM 随 Keil MDK 发行、开源的参考实现内核。类比 AUTOSAR：CMSIS-RTOS2 像"标准规范文本"，RTX 像"官方示范实现"——应用层只依赖 API 层时，理论上可换底层内核。
+
+</details>
 
 **Q：RTX 和 FreeRTOS 之间怎么选？**
-答：开发环境绑定 Keil MDK、目标就是 Cortex-M、想要官方参考实现级的短小源码可读性、或团队要用 CMSIS-RTOS2 标准层保持内核可替换性时，选 RTX；要最广社区生态、最多芯片移植面、就业通用性，FreeRTOS 更优；要车规认证与静态哲学，走 OSEK/AUTOSAR OS。S32K/TC377 的量产项目里两者都属工具与学习属性。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+开发环境绑定 Keil MDK、目标就是 Cortex-M、想要官方参考实现级的短小源码可读性、或团队要用 CMSIS-RTOS2 标准层保持内核可替换性时，选 RTX；要最广社区生态、最多芯片移植面、就业通用性，FreeRTOS 更优；要车规认证与静态哲学，走 OSEK/AUTOSAR OS。S32K/TC377 的量产项目里两者都属工具与学习属性。
+
+</details>
 
 **Q：为什么说 RTX 的静态模式"车规友好"？**
-答：车规实时系统的核心诉求是可预测：对象编译期定死意味着无堆、无碎片风险、栈与控制块内存精确规划、最坏情况行为可分析——这正是 OSEK 的立身哲学。RTX5 支持全静态创建并允许关闭动态分配，是 ARM 生态里最接近这种姿势的内核；但它不提供天花板协议这类 OSEK 机制，"姿势像"不等于"认证等价"。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+车规实时系统的核心诉求是可预测：对象编译期定死意味着无堆、无碎片风险、栈与控制块内存精确规划、最坏情况行为可分析——这正是 OSEK 的立身哲学。RTX5 支持全静态创建并允许关闭动态分配，是 ARM 生态里最接近这种姿势的内核；但它不提供天花板协议这类 OSEK 机制，"姿势像"不等于"认证等价"。
+
+</details>
 
 ## 延伸
 

@@ -3,6 +3,9 @@
 > 一句话定位：CANoe 里 C 风格的事件驱动脚本语言——on message / on timer / on key 一把梭，仿真节点与测试激励都靠它写。
 > 等级：L2 ｜ 前置：[CANoe](01-CANoe.md)
 
+> [!TIP]
+> **CAPL 编码第一直觉**：把 CAPL 当作“PC 端单线程事件回调表”——不写 `main` 死循环，周期发帧必须在 `on timer` 末尾调 `setTimer` 续命，所有全局变量必须在 `on start` 里显式清零初始化。
+
 ## 原理
 
 CAPL（Vector Communication Access Programming Language）的执行模型是**事件驱动**：脚本不写 main 循环，你只注册"某事件发生时干什么"。事件源包括总线报文到达、定时器到期、按键、系统变量变化、测量启停等。CANoe 内核收到事件后回调你的 handler——本质和单片机中断向量表一个思路，写过裸机驱式的工程师秒懂。
@@ -119,6 +122,9 @@ on errorFrame {
 
 ## 易错点与陷阱
 
+> [!WARNING]
+> **两类高频编译与运行坑**：① `testStepPass/Fail` 仅限 **Test Node / Test Module** 调用，普通仿真 `Network Node` 调用会报错；② 台架接入真实 ECU 前必须停用同 ID 仿真节点，避免总线双发冲突，且带符号信号判断优先用 `.raw` 避开符号扩展陷阱。
+
 1. **现象：定时器只触发一次。原因：`on timer` 里忘了 `setTimer` 续命。对策：循环逻辑必须在 handler 尾部重排；一次性触发则不续。**
 2. **现象：信号值比较永远不成立/负数溢出。原因：DBC 信号定义有符号，CAPL 比较时符号扩展。对策：用 `.raw` 明确原始值再自行符号处理，或修 DBC 属性。**
 3. **现象：on message 不进回调。原因：DBC 未加载/通道不匹配，或节点被设为"不仿真"（真实模式）。对策：Trace 确认报文确实到达该通道；Simulation Setup 里节点图标为灰色=未激活。**
@@ -129,16 +135,40 @@ on errorFrame {
 ## 面试高频题
 
 **Q1：CAPL 的事件驱动模型和单片机中断有什么异同？**
-答：同：都是注册回调、事件到达时执行，不写主循环。异：CAPL 回调跑在 PC 端单线程调度器里（回调间不抢占，长回调会阻塞其他事件），单片机中断有优先级可抢占。所以 CAPL 里长耗时逻辑要拆成定时器分片，否则丢事件。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+同：都是注册回调、事件到达时执行，不写主循环。异：CAPL 回调跑在 PC 端单线程调度器里（回调间不抢占，长回调会阻塞其他事件），单片机中断有优先级可抢占。所以 CAPL 里长耗时逻辑要拆成定时器分片，否则丢事件。
+
+</details>
 
 **Q2：怎么用 CAPL 检测周期报文丢失？**
-答：收到报文时 `cancelTimer` + `setTimer` 重置一个超时窗（N 倍标称周期），`on timer` 触发即判定丢失，write 告警/测试判失败。比单纯比对计数更实时，且能带时间戳记录丢失瞬间。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+收到报文时 `cancelTimer` + `setTimer` 重置一个超时窗（N 倍标称周期），`on timer` 触发即判定丢失，write 告警/测试判失败。比单纯比对计数更实时，且能带时间戳记录丢失瞬间。
+
+</details>
 
 **Q3：CAPL 和 vTESTstudio 怎么选？**
-答：简单激励/监控用 CAPL（Test Function 形式也可挂 Test Configuration）；正式自动化回归用 vTESTstudio——表格驱动测试用例、CAPL/ C# 混编、版本管理和报告更完善。很多团队是 vTESTstudio 编排 + 底层函数仍是 CAPL 实现。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+简单激励/监控用 CAPL（Test Function 形式也可挂 Test Configuration）；正式自动化回归用 vTESTstudio——表格驱动测试用例、CAPL/ C# 混编、版本管理和报告更完善。很多团队是 vTESTstudio 编排 + 底层函数仍是 CAPL 实现。
+
+</details>
 
 **Q4：CAPL 里怎么做诊断测试？**
-答：工程加载 CDD/ODX 后，CAPL 用 `diagRequest <Service> req;` 构造请求，`req.SendRequest()` 发送，在 `on diagResponse` 或返回值里断言 NRC/正响应；配合 [CANdela与ODX](04-CANdela与ODX.md) 里维护的诊断描述即可覆盖 27/2E/31 等服务的自动化验证。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+工程加载 CDD/ODX 后，CAPL 用 `diagRequest <Service> req;` 构造请求，`req.SendRequest()` 发送，在 `on diagResponse` 或返回值里断言 NRC/正响应；配合 [CANdela与ODX](04-CANdela与ODX.md) 里维护的诊断描述即可覆盖 27/2E/31 等服务的自动化验证。
+
+</details>
 
 ## 延伸
 

@@ -30,6 +30,9 @@ ISR 没有自己的任务身份：它借被打断者的现场执行、借（任�
 2. **`pxHigherPriorityTaskWoken`**：本次递交若解锁了比"被打断任务"更高优的任务则置 pdTRUE——内核借它告诉 ISR "外面有人比你当前更急"；
 3. **`portYIELD_FROM_ISR(x)`**：ISR 退出前请求 PendSV 立即切换。不调用它也能工作，但唤醒会推迟到下一个调度点（最坏一个 tick），实时指标直接劣化。
 
+> [!CAUTION]
+> **NVIC 优先级数值红线**：在 Cortex-M 下，只有优先级数值 `>= configMAX_SYSCALL_INTERRUPT_PRIORITY`（即逻辑优先级更低或等于阈值）的 ISR 才允许调用 `FromISR` API；若比阈值更紧急（数值更小），内核 `BASEPRI` 临界区无法屏蔽该中断，调用 `FromISR` 会直接破坏内核链表。
+
 ### 3. 三条递货通道怎么选
 
 | 通道 | 携带数据 | 开销 | 适用 |
@@ -46,6 +49,9 @@ ISR 没有自己的任务身份：它借被打断者的现场执行、借（任�
 ### 4. 共享裸变量：能不碰就不碰
 
 ISR 与任务共享一个 `volatile uint32_t` 仍不够——`volatile` 只保证"每次都真读内存"，不保证读-改-写原子。任务侧要改它时必须进短临界区（`taskENTER_CRITICAL` / `SuspendAllInterrupts`），或干脆用原子操作；更彻底的做法是"ISR 只写、任务只读"的单向数据 + 序号校验（详见 [02-竞态排查](../死锁与竞态分析/02-竞态排查.md)）。
+
+> [!WARNING]
+> **`volatile` 不等于原子性**：`volatile` 只能阻止编译器将变量缓存在寄存器里，不能把“读-改-写”合并为单条不可打断指令；若共享多字节结构体或双端都写，仍必须配对短临界区。
 
 ### 5. 一段标准骨架（FreeRTOS 版）
 
@@ -83,6 +89,9 @@ void Task_CanProc(void *arg)               /* 处理侧：所有重活在这 */
 
 > 图：结合 TriCore CSA 与 Os_IsrRun/Os_TaskReturnToTaskLevel 展示“借 CPU”原路 rfe 返回与高优先级就绪顺路切换的分叉（来源：[《AutoSAR CP开发学习资料》第15章](../../../../../AutoSAR%20CP开发学习资料_2026_12_04.html#第-15-章-OS-调度)）
 
+> [!TIP]
+> **多路递交末尾只切一次**：若同一 ISR 内对多个队列或信号量连续调用 `FromISR` API，只需将同一个 `BaseType_t woken = pdFALSE` 依次传入，并在 ISR 结尾统一调用一次 `portYIELD_FROM_ISR(woken)`，避免无效重复触发切换请求。
+
 ## 易错点与陷阱
 1. **现象：偶发 HardFault，栈里指向队列函数**——原因：ISR 里调了任务版 `xQueueSend`，其内部可能阻塞——对策：换 FromISR 版本；打开 `configASSERT` 让它在开发期就炸出来。
 2. **现象：任务唤醒总是慢约 1ms（一个 tick）**——原因：ISR 尾部没调 `portYIELD_FROM_ISR`，唤醒被推迟到下个调度点——对策：检查 `xHigherPriorityTaskWoken` 是否被消费。
@@ -93,17 +102,41 @@ void Task_CanProc(void *arg)               /* 处理侧：所有重活在这 */
 
 ## 面试高频题
 
-**Q：为什么 FreeRTOS 把 ISR 版 API 单独做成 FromISR 系列？**
-答：任务版 API 假设"调用者是个任务、可以阻塞、可被调度走"；ISR 里这些假设全不成立——阻塞会让所有优先级一起停摆。FromISR 版本实现上保证不阻塞、临界区极短，并通过 `pxHigherPriorityTaskWoken` 把"该不该立刻切换"的判断交回 ISR 尾部统一处理。
+**Q1：为什么 FreeRTOS 把 ISR 版 API 单独做成 FromISR 系列？**
 
-**Q：`pxHigherPriorityTaskWoken` 不置位/不消费各有什么后果？**
-答：不置位（内核自动置，但你不传变量）：等同于丢失"有人更急"的信息；不消费（不调 `portYIELD_FROM_ISR`）：功能仍正确，但刚解锁的高优任务要等到下一个调度点才上 CPU，实时性劣化最多一个 tick。正确姿势：初值 pdFALSE，传入 API，退出前 `portYIELD_FROM_ISR(x)`。
+<details>
+<summary>点击展开参考答案与解析</summary>
 
-**Q：ISR 到任务传数据，何时用队列、何时用共享变量？**
-答：数据小且"每次事件独立成包"用队列（自带互斥与排队语义，代价是拷贝）；数据大/速率高用共享缓冲+信号量报信（避免拷贝，但缓冲管理要自己做：环形队列、双缓冲）；点对点单值用任务通知最省。判断标准是"拷贝成本 vs 自己管同步的出错风险"。
+任务版 API 假设"调用者是个任务、可以阻塞、可被调度走"；ISR 里这些假设全不成立——阻塞会让所有优先级一起停摆。FromISR 版本实现上保证不阻塞、临界区极短，并通过 `pxHigherPriorityTaskWoken` 把"该不该立刻切换"的判断交回 ISR 尾部统一处理。
 
-**Q：AUTOSAR 类别 2 ISR 里把数据给任务的合法途径有哪些？**
-答：①`SetEvent` 唤醒扩展任务（任务自己去取数据）；②`ActivateTask` 激活基本任务；③Ioc（IOC）发送——OS 配置工具生成的 ISR 安全、可跨核的数据通道；④写全局缓冲 + 事件报信（缓冲访问须自行保证互斥）。直接在 ISR 里等待任务结果或调用任务级服务都非法。
+</details>
+
+**Q2：`pxHigherPriorityTaskWoken` 不置位/不消费各有什么后果？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+不置位（内核自动置，但你不传变量）：等同于丢失"有人更急"的信息；不消费（不调 `portYIELD_FROM_ISR`）：功能仍正确，但刚解锁的高优任务要等到下一个调度点才上 CPU，实时性劣化最多一个 tick。正确姿势：初值 `pdFALSE`，传入 API，退出前 `portYIELD_FROM_ISR(x)`。
+
+</details>
+
+**Q3：ISR 到任务传数据，何时用队列、何时用共享变量？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+数据小且"每次事件独立成包"用队列（自带互斥与排队语义，代价是拷贝）；数据大/速率高用共享缓冲+信号量报信（避免拷贝，但缓冲管理要自己做：环形队列、双缓冲）；点对点单值用任务通知最省。判断标准是"拷贝成本 vs 自己管同步的出错风险"。
+
+</details>
+
+**Q4：AUTOSAR 类别 2 ISR 里把数据给任务的合法途径有哪些？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+① `SetEvent` 唤醒扩展任务（任务自己去取数据）；② `ActivateTask` 激活基本任务；③ Ioc（IOC）发送——OS 配置工具生成的 ISR 安全、可跨核的数据通道；④ 写全局缓冲 + 事件报信（缓冲访问须自行保证互斥）。直接在 ISR 里等待任务结果或调用任务级服务都非法。
+
+</details>
 
 ## 延伸
 

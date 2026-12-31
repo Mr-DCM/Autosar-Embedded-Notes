@@ -30,6 +30,9 @@
 2. **中断优先级体系冲突**：AUTOSAR OS 管理中断优先级与 ISR 类别（Cat1/Cat2），iLLD 例程直接写 SRC 优先级、用裸 ISR 写法，两套约定打架会造成中断丢失或 OS 断言；
 3. **引脚归属不清**：Port MCAL 与 iLLD `IfxPort`/驱动 init 各配一遍复用，后写的赢，先配的模块无声。
 
+> [!CAUTION]
+> **严禁在 CDD 中调用 iLLD 模块级全局初始化**：诸如 `IfxGtm_enable()`、`IfxGtm_Cmu_setClkFrequency()` 或 `IfxEvadc_Adc_initModule()` 等全局函数会复位外设或覆盖时钟配置，直接冲毁 `Mcu`/`Pwm`/`Adc` MCAL 已建立好的全部通道；CDD 只能对其**独占分配的通道**执行通道级 init。
+
 ## 寄存器与位表
 
 本篇的"位表"是**资源归属表**——共存工程里每类资源只能有一个 owner：
@@ -41,6 +44,9 @@
 | EVADC 组/通道 | Adc 配置 | `IfxEvadc_Adc_*` | 扫描互相打断 | 组级划分归属 |
 | 引脚复用 | Port 配置 | `IfxPort`/驱动 init | 复用被覆盖，模块无声 | 每个引脚唯一 owner，文档化 |
 | SRC 中断节点 | OS/MCAL 中断配置 | `IfxSrc`/Config 优先级 | 优先级失配、ISR 不被调 | 统一走 OS 中断体系登记 |
+
+> [!WARNING]
+> **中断必须统一归口 AUTOSAR OS**：在 MCAL + OS 共存工程里，CDD 绝不能用裸机 `IFX_INTERRUPT` 宏抢占向量槽或让 iLLD 自行覆写 `SRC` 的 `SRPN`；所有中断号、TOS 与 Cat1/Cat2 分类必须纳入 Tresos OS 配置与团队优先级总表统一管控。
 
 ## 双平台对照
 
@@ -86,6 +92,9 @@ void MyCdd_Init(void)
 | 无 AUTOSAR 的原型/工具类工程 | 直接 iLLD 裸驱 |
 | 时序不确定时 | 先按 MCAL 评估，配置面确实不够再上 CDD |
 
+> [!TIP]
+> **集成铁律**：把上文的“共享资源归属表”冻结为版本库资产（覆盖 GTM 通道、EVADC 组、Port 引脚、DMA 通道与 `SRPN`），并严格执行 `EcuM → Mcu/Port/MCAL → CDD` 启动顺序，即可将双栈共存风险降至最低。
+
 ## 易错点与陷阱
 
 - **两边都初始化同一外设**：不是编译错误，是运行期互相冲掉的"时好时坏"——资源 owner 表要落到文档。
@@ -99,15 +108,49 @@ void MyCdd_Init(void)
 ## 面试高频题
 
 1. **MCAL 与 iLLD 的本质区别？**
-   答：MCAL 是 AUTOSAR 标准接口层（可移植、EB tresos 生成配置）；iLLD 是厂商私有底层库（能力完整、不可移植）。一个面向标准化，一个面向硬件直达。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+MCAL 是 AUTOSAR 标准接口层（可移植、EB tresos 生成配置）；iLLD 是厂商私有底层库（能力完整、不可移植）。一个面向标准化，一个面向硬件直达。
+
+</details>
+
 2. **CDD 为什么可以直接用 iLLD？**
-   答：CDD 是 AUTOSAR 分层里预留的扩展点，位于 BSW 中直通硬件；RTE 只看 CDD 对外暴露的接口，内部用 iLLD 还是寄存器是它的自由。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+CDD 是 AUTOSAR 分层里预留的扩展点，位于 BSW 中直通硬件；RTE 只看 CDD 对外暴露的接口，内部用 iLLD 还是寄存器是它的自由。
+
+</details>
+
 3. **两者共存最容易踩的三个坑？**
-   答：重复初始化外设/时钟（后者冲掉前者）、中断优先级体系冲突（OS 体系 vs 裸 SRC 写法）、引脚复用双写覆盖。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+重复初始化外设/时钟（后者冲掉前者）、中断优先级体系冲突（OS 体系 vs 裸 SRC 写法）、引脚复用双写覆盖。
+
+</details>
+
 4. **什么时候选择 CDD + iLLD 而不是扩展 MCAL 配置？**
-   答：MCAL 配置面覆盖不了的高级特性（如 GTM 的 ARU/DPLL 联动复杂波形）、未支持的外设或特殊时序要求；否则优先 MCAL 保可移植性。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+MCAL 配置面覆盖不了的高级特性（如 GTM 的 ARU/DPLL 联动复杂波形）、未支持的外设或特殊时序要求；否则优先 MCAL 保可移植性。
+
+</details>
+
 5. **如何防止 CDD 破坏 MCAL 的配置？**
-   答：资源 owner 表（外设/通道/引脚/中断逐一归属）+ 初始化次序约定（CDD 后于 MCAL 且不做全局动作）+ 运行期只碰自己的句柄。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+资源 owner 表（外设/通道/引脚/中断逐一归属）+ 初始化次序约定（CDD 后于 MCAL 且不做全局动作）+ 运行期只碰自己的句柄。
+
+</details>
 
 ## 延伸
 

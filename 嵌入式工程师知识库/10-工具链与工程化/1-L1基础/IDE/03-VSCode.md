@@ -33,6 +33,9 @@ VSCode 的设计是"编辑器 + 语言服务器（LSP）+ 任务"：本体不编
 
 判断标准很简单：**跳转错了 = 喂的参数和真实编译不一致**——去修配置，别怀疑扩展，更别去改能编译的代码。
 
+> [!TIP]
+> **Makefile 老工程零侵入接入跳转**：已有 Make 工程不想手写几十条 `includePath` 时，在 Linux/WSL 下用 `bear -- make clean all` 旁路拦截真实编译命令即可一键生成 `compile_commands.json`；VSCode `C/C++` 或 `clangd` 插件直接吃它，跳转精度与编译器 100% 一致。
+
 ### 3. 嵌入式常用扩展
 
 | 扩展 | 干什么 |
@@ -77,6 +80,9 @@ VSCode 的设计是"编辑器 + 语言服务器（LSP）+ 任务"：本体不编
 
 原则：团队约定的 tasks/settings 入库，个人偏好（主题、快捷键）放用户级——与 Git 篇的忽略原则一致。
 
+> [!CAUTION]
+> **切勿让 `clangd` 与微软 `C/C++` 同时开启语言服务**：两个插件同时跑代码补全和诊断会抢占内存、互相覆盖波浪线提示，甚至导致高 CPU 占用。用 `clangd` 时应在工程 `.vscode/settings.json` 中显式设置 `"C_Cpp.intelliSenseEngine": "disabled"`。
+
 ## 易错点与陷阱
 
 1. **现象：满屏飘红但命令行能编译。原因：IntelliSense 的编译参数与真实构建不一致（没喂 compile_commands 或路径错）。对策：修 compile_commands 的来源与路径，别动能跑的代码。**
@@ -89,16 +95,40 @@ VSCode 的设计是"编辑器 + 语言服务器（LSP）+ 任务"：本体不编
 ## 面试高频题
 
 **Q1：compile_commands.json 是什么、怎么来？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
 答：compile database——每个 .c 一条真实编译命令（编译器、宏、include 路径）。CMake 加 `-DCMAKE_EXPORT_COMPILE_COMMANDS=ON` 生成，Makefile 工程用 Bear 旁路录制；clangd/VSCode 靠它提供准确跳转补全。
 
+</details>
+
 **Q2：VSCode 能替代嵌入式 IDE 吗？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
 答：分环节。编辑/读代码/脚本/远程场景它更好；工程向导、图形化外设配置、一键烧录调试链是 IDE 独有。成熟团队常是"IDE 管配置与调试 + VSCode 管阅读与脚本"，或规范的纯命令行工作流。
 
+</details>
+
 **Q3：无 IDE 工作流的利与弊？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
 答：利——构建命令即 CI 命令、可复现、不挑机器；弊——前期要自建 make/烧录脚本、调试链要自己搭（Cortex-Debug 等）。适合已有规范构建系统的团队。
 
+</details>
+
 **Q4：团队里推 VSCode，你先统一什么？**
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
 答：统一"看代码的口径"：.editorconfig 管格式、compile_commands 管 IntelliSense 数据来源、tasks/settings 入库而个人偏好隔离；构建口径仍归构建系统与 CI 管。
+
+</details>
 
 ## 延伸
 
