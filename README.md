@@ -1,82 +1,146 @@
-# 汽车嵌入式工程师知识库
+<p align="center">
+  <a href="嵌入式工程师知识库/README.md">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset=".github/assets/hero-dark.png">
+      <source media="(prefers-color-scheme: light)" srcset=".github/assets/hero-light.png">
+      <img alt="Autosar-Embedded-Notes — Automotive Embedded & AUTOSAR CP Knowledge Base" src=".github/assets/hero-light.png" width="100%">
+    </picture>
+  </a>
+</p>
 
-> 面向 AUTOSAR 汽车软件工程师（英飞凌 TC377 + NXP S32K，BSW/CDD 方向）的个人知识资产，
-> 以软件工程方式治理：五段号段横向分层、三层目录纵向封顶、设计规范、自动化门禁与 CI 回归全链路齐备。
-> 日常主线：CAN/LIN 通讯配置与诊断；补强线：硬件基础与 MCAL；实战增量：22 区《AUTOSAR-CP项目手册》16 章实战 + 09 区功能安全深度体系 + 10 区无感 FOC 与 C11 仿真库。
+<p align="center">
+  面向汽车电子与嵌入式软件工程师的系统化工程知识库 · <strong>Infineon AURIX TC377 &amp; NXP S32K 双平台对照</strong>
+</p>
 
-## 速览（2026-12 架构重构版）
+<p align="center">
+  <a href="https://github.com/Mr-DCM/Autosar-Embedded-Notes/actions/workflows/check.yml"><img alt="KB Check" src="https://github.com/Mr-DCM/Autosar-Embedded-Notes/actions/workflows/check.yml/badge.svg"></a>
+  <a href="https://github.com/Mr-DCM/Autosar-Embedded-Notes/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/stars/Mr-DCM/Autosar-Embedded-Notes?style=flat&amp;label=Stars&amp;color=21262d&amp;labelColor=161b22"><img alt="GitHub Stars" src="https://img.shields.io/github/stars/Mr-DCM/Autosar-Embedded-Notes?style=flat&amp;label=Stars&amp;color=18181b&amp;labelColor=09090b"></picture></a>
+  <a href="嵌入式工程师知识库/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/475%20Notes-995%20Diagrams-21262d?style=flat&amp;labelColor=161b22"><img alt="475 Notes and 995 Diagrams" src="https://img.shields.io/badge/475%20Notes-995%20Diagrams-18181b?style=flat&amp;labelColor=09090b"></picture></a>
+  <a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/License-MIT-21262d?style=flat&amp;labelColor=161b22"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-18181b?style=flat&amp;labelColor=09090b"></picture></a>
+</p>
 
-| 维度 | 现状 |
-|---|---|
-| 横向五段架构 | `00-总览` + `01～10` 底层与车规核心/应用域 + `20～22` 工程与实战 + `30～32` 标准资料与成长 + `99-归档`（共 18 个一级目录，含 16 个专业域） |
-| 纵向结构规范 | **严格三层封顶**：`<一级知识域>/<两位专题>/<序号-笔记.md>`（取消物理 L1/L2/L3 分带文件夹，采用各域 README「专题导航 + L1～L3 爬坡路线」双视图） |
-| 规模 | **456 篇正文 + 19 篇入门导读（475 域笔记）** + 5 篇总览 + 119 README = **599 md** |
-| 教学与门禁 | 累计 **`1,110+` 个 GFM Alert**、**`1,332+` 张结构化表格**、**`1,946+` 个 `<details>` 折叠块** · 头部行 100% · UTF-8 无 BOM · 互链 `7,825` 死链 `0` |
-| 可视化 | **641 张静态 SVG**（`525` `_assets` + `116` 手册原图）+ **354 张 PNG**（`338` 手册 + `16` 路线 D 3D 剖面 2× PNG）= **995 张零插件静态图**（`525/525` Tier A、0 交叉、0 孤儿 SVG/PNG） |
+<p align="center">
+  <strong><a href="嵌入式工程师知识库/README.md">进入知识库首页</a></strong> ·
+  <a href="嵌入式工程师知识库/00-总览/知识地图.md">知识地图</a> ·
+  <a href="嵌入式工程师知识库/00-总览/学习路线图.md">学习路线</a> ·
+  <a href="嵌入式工程师知识库/22-项目实战/03-AUTOSAR-CP项目手册/README.md">AUTOSAR-CP 项目手册</a> ·
+  <a href="嵌入式工程师知识库/31-面试与成长/02-汽车电子面试题库/README.md">面试题库 (128 题)</a>
+</p>
+
+---
+
+- **全栈体系化**：覆盖 16 个专业知识域、475 篇结构化笔记（含导读），采用五段号段横向分层与严格三层目录封顶，每域配备「专题导航 + L1～L3 难度爬坡」双视图。
+- **双平台硬核对照**：以量产主流 **Infineon TC377（TriCore 多核）** 与 **NXP S32K（ARM Cortex-M）** 双线对照展开硬件原理、寄存器位域、MCAL 配置与量产排障链路。
+- **零插件静态图解**：内置 995 张工程可视化图（641 张矢量 SVG + 354 张实战原图与 3D 剖面概念图），GitHub 网页端及任意 Markdown 阅读器开箱即看。
+- **可运行、可验证**：附带纯 C11 无感 FOC 闭环仿真库（GCC 实编单测）与 GitHub Actions 自动化门禁，持续保证 0 死链、UTF-8 编码规范与零孤儿图。
+
+## 图解一览
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/showcase-dark.gif">
+    <source media="(prefers-color-scheme: light)" srcset=".github/assets/showcase-light.gif">
+    <img src=".github/assets/showcase-light.gif" alt="3D 工程图解预览：TC377 多核锁步、CAN 拓扑、OTA 双分区回滚、同步 Buck DCDC" width="92%">
+  </picture>
+</p>
+
+<p align="center">
+  直达图解对应专题：
+  <a href="嵌入式工程师知识库/02-芯片与体系结构/04-TriCore与多核架构/10-多核-Lockstep.md">TC377 多核锁步与 SMU</a> ·
+  <a href="嵌入式工程师知识库/06-汽车网络通讯/01-CAN与CAN-FD/13-终端电阻与拓扑.md">CAN 双绞线与终端拓扑</a> ·
+  <a href="嵌入式工程师知识库/07-诊断与标定/06-Bootloader/03-双分区与回滚.md">OTA 双分区与原子回滚</a> ·
+  <a href="嵌入式工程师知识库/01-硬件基础/03-功率器件与电源/06-DCDC原理.md">同步 Buck DC-DC 功率级</a>
+</p>
+
+## 知识体系导航
+
+| 分层 | 知识域 | 核心主题 |
+| :--- | :--- | :--- |
+| **总览** | [00-总览](嵌入式工程师知识库/00-总览/README.md) | 知识地图、L0～L3 学习路线、工程术语表与图表规范 |
+| **底层基础** | [01-硬件基础](嵌入式工程师知识库/01-硬件基础/README.md) | 电路与上下拉、原理图与最小系统、功率器件与电源、模拟电路、PCB 常识 |
+| **底层基础** | [02-芯片与体系结构](嵌入式工程师知识库/02-芯片与体系结构/README.md) | 体系结构与启动、ARM Cortex-M、NXP S32K、TriCore 多核与 TC377 |
+| **底层基础** | [03-编程语言](嵌入式工程师知识库/03-编程语言/README.md) | C 语言位操作与指针、寄存器编程、数据结构、MISRA-C、嵌入式 C++ 与汇编 |
+| **底层基础** | [04-操作系统](嵌入式工程师知识库/04-操作系统/README.md) | 裸机状态机、RTOS 调度与同步内存、FreeRTOS、OSEK 与嵌入式 Linux |
+| **车规核心** | [05-MCAL与外设驱动](嵌入式工程师知识库/05-MCAL与外设驱动/README.md) | MCAL 分层架构与九大外设模块（双平台对照）、DMA 与 CDD 设计方法论 |
+| **车规核心** | [06-汽车网络通讯](嵌入式工程师知识库/06-汽车网络通讯/README.md) | CAN/CAN-FD、LIN、DBC/ARXML 数据库、CanTp 传输层、网络管理与车载以太网 |
+| **车规核心** | [07-诊断与标定](嵌入式工程师知识库/07-诊断与标定/README.md) | UDS 全服务分档与 OBD、Dcm/Dem、DID/ODX、XCP 标定与 Bootloader |
+| **车规核心** | [08-AUTOSAR架构](嵌入式工程师知识库/08-AUTOSAR架构/README.md) | 分层架构与 ARXML、OS/SchM、模式与监控、通讯/内存栈、RTE 与多核加密 |
+| **车规核心** | [09-功能安全与信息安全](嵌入式工程师知识库/09-功能安全与信息安全/README.md) | ISO 26262、FTA/FMEDA/FFI、TC377 SMU、E2E/WdgM、ISO 21434 与 HSM/SHE |
+| **专业应用** | [10-电机控制与电驱](嵌入式工程师知识库/10-电机控制与电驱/README.md) | 无感 FOC、单电阻 SVPWM、磁链观测器、弱磁与保护、纯 C11 闭环仿真库 |
+| **工程实战** | [20-工具链与工程化](嵌入式工程师知识库/20-工具链与工程化/README.md) | IDE/Git、编译器与链接脚本、AUTOSAR 配置质量与 Python ARXML 提效脚本 |
+| **工程实战** | [21-调试与测试](嵌入式工程师知识库/21-调试与测试/README.md) | 调试器、CANoe/CAPL 工具、单元测试自动化、排障方法论与踩坑案例库 |
+| **工程实战** | [22-项目实战](嵌入式工程师知识库/22-项目实战/README.md) | 练手项目、双平台模板、AUTOSAR-CP 项目手册（16 章/454 原图）与水泵 FOC 实战 |
+| **参考成长** | [30-标准与书籍笔记](嵌入式工程师知识库/30-标准与书籍笔记/README.md) | AUTOSAR SWS / ISO 规范笔记、TC377/S32K 手册阅读地图与本地原件台账 |
+| **参考成长** | [31-面试与成长](嵌入式工程师知识库/31-面试与成长/README.md) | 手写高频代码题、128 题汽车电子面试题库（全带出处回链）与成长路线 |
+| **参考成长** | [32-资源收藏](嵌入式工程师知识库/32-资源收藏/README.md) | 芯片与标准官方下载门户、文献获取渠道、开源项目与精选视频课程 |
+
+## 快速上手
+
+- **底层与驱动补强**：[01-硬件基础](嵌入式工程师知识库/01-硬件基础/README.md) → [05-MCAL与外设驱动](嵌入式工程师知识库/05-MCAL与外设驱动/README.md) → [02-芯片与体系结构](嵌入式工程师知识库/02-芯片与体系结构/README.md)
+- **车规通讯与 AUTOSAR 主线**：[06-汽车网络通讯](嵌入式工程师知识库/06-汽车网络通讯/README.md) → [07-诊断与标定](嵌入式工程师知识库/07-诊断与标定/README.md) → [08-AUTOSAR架构](嵌入式工程师知识库/08-AUTOSAR架构/README.md) → [AUTOSAR-CP 项目手册](嵌入式工程师知识库/22-项目实战/03-AUTOSAR-CP项目手册/README.md)
+- **面试冲刺与排障速查**：[128 题面试题库](嵌入式工程师知识库/31-面试与成长/02-汽车电子面试题库/README.md) · [踩坑案例库](嵌入式工程师知识库/21-调试与测试/05-踩坑案例库/README.md) · [工程术语表](嵌入式工程师知识库/00-总览/术语表.md)
+
+```console
+git clone https://github.com/Mr-DCM/Autosar-Embedded-Notes.git
+cd Autosar-Embedded-Notes
+
+# 运行纯 C11 无感 FOC 闭环仿真单元测试（Linux / macOS / WSL / MinGW；Windows 亦可用 build_and_test.ps1）
+make -C 嵌入式工程师知识库/10-电机控制与电驱/examples/foc_ref_c11 test
+
+# 本地运行全库健康体检与 SVG/PNG 孤儿资产检查
+pwsh ./tools/check.ps1 -SkipLocalHtml
+python3 ./tools/verify_svg.py --quiet --check-orphans "嵌入式工程师知识库"
+```
+
+---
 
 ## 仓库结构
 
 ```text
 .
-├── 嵌入式工程师知识库/                  # 知识库唯一内容根目录（入口见其 README）
-│   ├── 00-总览/                         # 知识地图、学习路线（L0～L3 视图）、术语表、图表规范、质量审核报告
-│   ├── 01-硬件基础/                     # [底层基础] 电路、原理图与最小系统、功率与电源、模拟电路、时钟/ECU、PCB常识
-│   ├── 02-芯片与体系结构/               # [底层基础] 体系结构通用与启动、Cortex-M、S32K、TriCore与多核、TC377、行业版图
-│   ├── 03-编程语言/                     # [底层基础] C语言基础与位操作、指针与内存、寄存器、数据结构、MISRA-C、C++、汇编
-│   ├── 04-操作系统/                     # [底层基础] 裸机状态机、RTOS调度/中断/同步/内存、FreeRTOS、OSEK、嵌入式Linux
-│   ├── 05-MCAL与外设驱动/               # [车规核心] MCAL总览、Mcu/Port/Dio/Gpt/Pwm/Adc/Spi/Can/Lin/Fls/Wdg/DMA、CDD
-│   ├── 06-汽车网络通讯/                 # [车规核心] CAN/CAN-FD、LIN、通讯数据库、传输层、网络管理、车载以太网与FlexRay
-│   ├── 07-诊断与标定/                   # [车规核心] UDS每服务一档与OBD、Dcm、Dem、DID/RID与ODX、XCP标定、Bootloader
-│   ├── 08-AUTOSAR架构/                  # [车规核心] 分层架构与ARXML、OS/SchM、模式监控服务、通讯栈、内存IO栈、RTE、多核加密
-│   ├── 09-功能安全与信息安全/           # [车规核心] ISO 26262、FTA/FMEDA/FFI、TC377 SMU、E2E、WdgM、SecOC、21434、HSM/SHE
-│   ├── 10-电机控制与电驱/               # [专业应用] 无感FOC、单电阻SVPWM、磁链PLL、高阶保护与纯C11闭环仿真库（11～19预留）
-│   ├── 20-工具链与工程化/               # [工程实战] IDE/Git、编译器与构建、AUTOSAR配置与质量、工程提效脚本（含Python ARXML）
-│   ├── 21-调试与测试/                   # [工程实战] 调试器、总线工具、单元测试、调试方法论、踩坑案例库
-│   ├── 22-项目实战/                     # [工程实战] 练手项目、双平台模板、AUTOSAR-CP项目手册（16章/454原图）、水泵FOC与复盘（23～29预留）
-│   ├── 30-标准与书籍笔记/               # [参考成长] 规范与标准笔记、芯片手册与书籍笔记、本地参考原件台账（原件存于根目录 references/）
-│   ├── 31-面试与成长/                   # [参考成长] 手写代码题、面试题库 128 题（全带出处回链）、职业发展
-│   ├── 32-资源收藏/                     # [参考成长] 官方文档入口、标准与文献获取渠道、社区课程与开源项目（33～39预留）
-│   └── 99-归档/                         # 草稿与过时笔记暂存区
-├── references/                          # 本地参考资料库（标准PDF/75MB源HTML/参考工程；当前已 .gitignore，不随默认提交上传）
-├── tools/                               # 工程门禁与渲染工具（check.ps1 / verify_svg.py / audit_svg_aesthetics.py / skills）
-├── .github/workflows/check.yml          # GitHub Actions 自动体检（死链/BOM/编码/SVG&PNG孤儿门禁/C11仿真单测）
+├── 嵌入式工程师知识库/                  # 知识库唯一内容根目录（599 md，三层目录封顶）
+│   ├── 00-总览/                         # 知识地图、学习路线、术语表、图表规范与质量审核报告
+│   ├── 01-硬件基础/                     # 电路、原理图与最小系统、功率器件与电源、模拟电路、PCB
+│   ├── 02-芯片与体系结构/               # 体系结构与启动、Cortex-M、S32K、TriCore 多核、TC377、行业版图
+│   ├── 03-编程语言/                     # C 位操作/指针/寄存器、数据结构、MISRA-C、C++ 与汇编
+│   ├── 04-操作系统/                     # 裸机状态机、RTOS 调度与同步内存、FreeRTOS、OSEK、Linux
+│   ├── 05-MCAL与外设驱动/               # MCAL 分层、九大外设双平台实现、DMA 与 CDD 设计方法论
+│   ├── 06-汽车网络通讯/                 # CAN/CAN-FD、LIN、DBC/ARXML、传输层、网络管理与以太网
+│   ├── 07-诊断与标定/                   # UDS 全服务与 OBD、Dcm/Dem、DID/ODX、XCP 标定与 Bootloader
+│   ├── 08-AUTOSAR架构/                  # 分层与 ARXML、OS/SchM、模式监控、通讯/内存栈、RTE、多核加密
+│   ├── 09-功能安全与信息安全/           # ISO 26262、FTA/FMEDA/FFI、TC377 SMU、E2E/WdgM、ISO 21434 与 HSM
+│   ├── 10-电机控制与电驱/               # 无感 FOC、单电阻 SVPWM、磁链 PLL、弱磁保护与 foc_ref_c11 仿真库
+│   ├── 20-工具链与工程化/               # IDE/Git、编译器与构建、AUTOSAR 配置质量与 ARXML 提效脚本
+│   ├── 21-调试与测试/                   # 调试器、CANoe/CAPL、单元测试自动化、调试方法论与踩坑案例库
+│   ├── 22-项目实战/                     # 练手项目、双平台模板、AUTOSAR-CP 项目手册（16 章/454 原图）与复盘
+│   ├── 30-标准与书籍笔记/               # AUTOSAR SWS / ISO 规范笔记、芯片手册阅读地图与本地原件台账
+│   ├── 31-面试与成长/                   # 手写代码题、128 题汽车电子面试题库（附出处回链）与成长路线
+│   ├── 32-资源收藏/                     # 芯片与标准官方门户、文献获取渠道、开源项目与精选课程
+│   ├── 99-归档/                         # 草稿与过时笔记暂存区
+│   └── README.md                        # 知识库总导航与维护约定
+├── references/                          # 本地参考资料库（标准 PDF、源 HTML 与参考工程；当前已 .gitignore）
+├── tools/                               # 工程门禁与渲染工具集
+│   ├── check.ps1                        # 全库体检脚本（死链、UTF-8 无 BOM、头部等级行、GFM 防误删线）
+│   ├── verify_svg.py                    # 641 张 SVG 合法性及全库 SVG/PNG/PUML 孤儿资产门禁
+│   ├── audit_svg_aesthetics.py          # SVG 几何线段零交叉与美学审计工具
+│   ├── render_svg_gallery.py            # SVG 批量渲染画廊工具
+│   ├── render_wavedrom_svg.py           # WaveDrom 波形渲染脚本
+│   ├── puml-theme-kb.iuml               # PlantUML 统一工程主题
+│   └── skills/                          # 本地工程化技能插件目录
+├── .github/
+│   ├── assets/                          # README 深/浅主题 Hero 海报与 25 FPS 3D 图解动图
+│   └── workflows/check.yml              # GitHub Actions 自动门禁（文本体检 + SVG 孤儿 + C11 单测）
 ├── .gitignore
+├── LICENSE
 └── README.md
 ```
 
-## 如何使用
+## 工程治理与门禁
 
-- 入口：[知识库 README](嵌入式工程师知识库/README.md) · [知识地图](嵌入式工程师知识库/00-总览/知识地图.md) · [学习路线图](嵌入式工程师知识库/00-总览/学习路线图.md) · [术语表](嵌入式工程师知识库/00-总览/术语表.md) · [质量审核报告](嵌入式工程师知识库/00-总览/质量审核报告.md)
-- 学习优先级：**P0 补短板** `01 硬件` → `05 MCAL` → `02 芯片`；**P1 深主业** `06 网络` → `07 诊断` → `08 AUTOSAR`；**P2 长线** `04 OS`、`09 安全`、`10 电驱`；日常沉淀 `21 踩坑案例` + `22 项目实战与复盘`
-- 笔记自带 `> 等级：Lx ｜ 前置：链接` 头部行，各域 README 同时提供「专题目录导航」与「L1～L3 难度爬坡」双视图；全库图表均为零插件静态 SVG/PNG，任意 Markdown 阅读器开箱即看
+- **目录与骨架约定**：所有笔记严格遵循 `<一级知识域>/<两位专题>/<序号-主题.md>` 三层目录上限；篇首自带 `> 等级：Lx ｜ 前置：...`，图文资源统一托管于各域 `_assets/{svg,png,puml,wavedrom}/`。
+- **自动化检查链路**：每次推送至 `main` 自动触发 [check.yml](.github/workflows/check.yml)，依次执行 [check.ps1](tools/check.ps1)、[verify_svg.py](tools/verify_svg.py) 与 `foc_ref_c11` C11 闭环仿真单测；另配有 [audit_svg_aesthetics.py](tools/audit_svg_aesthetics.py) 做几何交叉线审计。
+- **原件隔离策略**：大型 PDF/ZIP 标准包、芯片手册与离线参考工程存放于本地 `references/`（当前已由 [.gitignore](.gitignore) 排除），仓库内 [30-标准与书籍笔记/03-本地资料归档索引](嵌入式工程师知识库/30-标准与书籍笔记/03-本地资料归档索引/README.md) 仅维护轻量 Markdown 台账。
 
-## 治理方式（像软件项目一样维护）
+## License
 
-- **设计规范**：三层封顶目录；笔记骨架"首尾固定 + 中段菜单"；命名 `序号-主题.md`；架构/流程/电路/波形图统一以静态 SVG 存于本区 `_assets/svg/`，路线 D 3D 剖面概念图存 `_assets/png/`（干净短时序源码存 `_assets/puml/`、波形源码存 `_assets/wavedrom/`，见[图表规范与模板](嵌入式工程师知识库/00-总览/图表规范与模板.md)）
-- **自动化门禁**：
-  - `tools/check.ps1`（死链、UTF-8 无 BOM、头部等级行、编码卫生、GFM 单 `~` 防误删线）
-  - `tools/verify_svg.py --check-orphans`（641 张 SVG XML/越界/隐形白条/活动图反模式 + SVG/PNG/PUML 全量孤儿检查）
-  - `tools/audit_svg_aesthetics.py`（525 张 `_assets` SVG 几何线段零交叉与 Tier A 构图评级）
-  - `tools/skills/svg-diagram-pro/scripts/verify_svg.py`（11 项硬门禁含公式量纲、下标与 `--strict-math`）
-- **CI 守护**：每次 push 到 `main` 自动执行 `.github/workflows/check.yml`（文本体检 + SVG/PNG 孤儿与语义门禁 + `foc_ref_c11` C11 闭环仿真单测）
-
-## 版本控制约定
-
-- **入库**：Markdown 笔记与双视图 README 索引、`_assets/{svg,png,puml,wavedrom}/` 静态图与源码、22 区项目手册 454 张原图资产、10 区 `examples/foc_ref_c11/` 仿真代码、`tools/` 门禁与技能包
-- **暂不入库（本地参考资料库）**：大型 PDF/ZIP 标准包、75 MB 源 HTML 手册原件、本地参考固件工程等重型原件，统一集中存放在项目根目录 `references/` 下（当前已通过 `.gitignore` 排除，是否上传远程后续按需决策）；仓库内 `30-标准与书籍笔记/03-本地资料归档索引/` 维护对应轻量 Markdown 台账（见 `.gitignore`）
-
-## Roadmap
-
-- [x] v1 全库建成：16 区基础骨架与 `tools/check.ps1` + GitHub Actions 接入（2026-08）
-- [x] 13 区资源架重组与 02 区「芯片行业版图」专题增补（2026-09）
-- [x] v2～v4 融入 77 MB《AUTOSAR-CP项目手册》（16 章 / 454 原图）+ 全库图表零插件静态 SVG 化（2026-12）
-- [x] v5 功能安全深度重构（17 篇 / 17 份 GCC 实编 C11 代码）+ 全盘独立审计（2026-12）
-- [x] v6 93 处确认 P0 归零 + 85 处内容 ASCII 升原生 SVG + 35 张不达标 SVG 重绘零交叉（2026-12）
-- [x] v7 全库视觉精装：升级 269 张与新增 10 张原生 7 色 SVG + 增配 5 张路线 D 3D 剖面 PNG + 清理 223 个旧 PUML + 升级 `svg-diagram-pro`（`v1.4.0`）（2026-12）
-- [x] v8 全库教学级精装修与电驱拓展：完成 9 批精装与 11 张新 3D 剖面 PNG，新增电驱控制 12 篇 + 纯 C11 闭环仿真库 `foc_ref_c11/`（2026-12-31）
-- [x] 横纵架构专业化重构：五段号段重排（`01～10 / 20～22 / 30～32 / 99`）、移除物理 L1～L3 分带严格三层封顶、生成双视图 README、全量重定向 HTML 锚点至 22 区项目手册、将重型参考资料收拢至项目内 `references/`（暂 `.gitignore`）并新增 PNG 孤儿门禁（2026-12-31）
-- [ ] Stage C 持续增厚：补厚 `04-操作系统` 短篇、为 `06/07/20` 补齐 CAPL/Python/链接脚本与 BSW 回调代码
-
----
-
-维护约定详情见[知识库 README](嵌入式工程师知识库/README.md)。
+本项目基于 [MIT License](LICENSE) 开源。如果这份知识库对你的汽车嵌入式开发或面试准备有所帮助，欢迎点亮右上角 **Star** 支持，或通过 Issue 提出勘误与补充建议。
