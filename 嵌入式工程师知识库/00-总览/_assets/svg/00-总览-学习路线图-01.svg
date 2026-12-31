@@ -88,10 +88,10 @@
   <rect x="734" y="294" width="306" height="92" rx="10" fill="#EAF4E4" stroke="#5B9A4D" stroke-width="1.6"/>
   <text x="887" y="319" text-anchor="middle" class="card-title" fill="#3F6F35">⑦ 持续沉淀 · 周维护闭环</text>
   <text x="887" y="342" text-anchor="middle" class="card-body">09 踩坑案例库 + 12 项目实战与复盘</text>
-  <text x="887" y="363" text-anchor="middle" class="card-muted">一坑一档、周末归类，反哺 L1~L3 知识体系</text>
+  <text x="887" y="363" text-anchor="middle" class="card-muted">一坑一档、周末归类，反哺 L1～L3 知识体系</text>
 
   <!-- Bottom Rule Strip -->
   <rect x="24" y="416" width="1032" height="44" rx="10" fill="#EDF3FA" stroke="#7A96BC" stroke-width="1.3"/>
   <text x="540" y="435" text-anchor="middle" class="card-body" style="font-weight:700; fill:#1F3A5F;">跳读原则：不必修完一个难度带再进下一个，同一知识域内允许按「等级 + 前置」直接 L1 → L3 跃迁</text>
-  <text x="540" y="452" text-anchor="middle" class="card-muted">日常节奏：临时笔记先落 99-归档，周末归位至 01~15 正式目录并同步 README 索引与双向关联</text>
+  <text x="540" y="452" text-anchor="middle" class="card-muted">日常节奏：临时笔记先落 99-归档，周末归位至 01～16 正式目录并同步 README 索引与双向关联</text>
 </svg>
