@@ -253,7 +253,7 @@ def main() -> int:
     for r in sorted(by_tier["B"], key=lambda x: (-x["crossings"], -x["h"])):
         print(f"  [B] {r['rel']} ({r['w']}x{r['h']}, x={r['crossings']}, edges={r['edges']}) -> {', '.join(r['flags'])}")
 
-    out_path = Path(".trae/specs/kb-v6-zero-p0-and-svg-excellence/svg_aesthetics_scan.json")
+    out_path = Path("_ai_staging/svg_audit/svg_aesthetics_scan.json")
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8")
     return 0

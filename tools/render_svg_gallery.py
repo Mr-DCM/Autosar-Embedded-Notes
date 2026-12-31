@@ -5,7 +5,7 @@ render_svg_gallery.py — 基于无头 Edge/Chrome 1:1 复刻 VS Code 渲染引�
 将全库 _assets/svg/*.svg 渲染为按分区编排的高清带编号缩略图拼图册（Contact Sheets）或单图 PNG。
 
 用法：
-  # 生成全库 16 分卷拼图册（默认输出到 .trae/specs/kb-v5-polish-and-fusa/gallery/）
+  # 生成全库分卷拼图册（默认输出到 _ai_staging/gallery/）
   python tools/render_svg_gallery.py --gallery "嵌入式工程师知识库"
 
   # 仅生成指定分区的拼图册（例如 01-编程语言 11-功能安全与信息安全）
@@ -180,7 +180,7 @@ def main() -> int:
     ap.add_argument("--zones", nargs="*", help="Optional zone directory names to filter")
     ap.add_argument("--per-page", type=int, default=12, help="SVGs per contact sheet (default 12)")
     ap.add_argument("--single", action="store_true", help="Render individual SVG files to PNG")
-    ap.add_argument("--out-dir", default=".trae/specs/kb-v5-polish-and-fusa/gallery", help="Output directory")
+    ap.add_argument("--out-dir", default="_ai_staging/gallery", help="Output directory")
     ap.add_argument("files", nargs="*", help="SVG files when using --single")
     args = ap.parse_args()
 

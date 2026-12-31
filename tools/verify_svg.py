@@ -203,6 +203,7 @@ def check_svg(svg_path: Path, quiet: bool = False) -> tuple[bool, list[str], lis
 
 def check_orphans_and_fences(kb_root: Path) -> bool:
     ref_svgs: set[Path] = set()
+    ref_pngs: set[Path] = set()
     rem_puml = 0
     rem_wd = 0
 
@@ -224,12 +225,19 @@ def check_orphans_and_fences(kb_root: Path) -> bool:
                     continue
                 for m in re.finditer(r"\]\(([^)]+\.svg)\)", ln, re.I):
                     ref_svgs.add((md.parent / m.group(1)).resolve())
+                for m in re.finditer(r"\]\(([^)]+\.png)\)", ln, re.I):
+                    ref_pngs.add((md.parent / m.group(1)).resolve())
         else:
             for m in re.finditer(r"\]\(([^)]+\.svg)\)", txt, re.I):
                 ref_svgs.add((md.parent / m.group(1)).resolve())
+            for m in re.finditer(r"\]\(([^)]+\.png)\)", txt, re.I):
+                ref_pngs.add((md.parent / m.group(1)).resolve())
 
     all_svgs = sorted(kb_root.rglob("*.svg"))
     orphan_svgs = [s.relative_to(kb_root).as_posix() for s in all_svgs if s.resolve() not in ref_svgs]
+
+    all_asset_pngs = sorted(kb_root.rglob("_assets/png/*.png"))
+    orphan_pngs = [p.relative_to(kb_root).as_posix() for p in all_asset_pngs if p.resolve() not in ref_pngs]
 
     # v2: Check companion .puml anti-patterns (detach/kill, empty then/else branches) and orphan .puml
     puml_antipatterns: list[str] = []
@@ -248,17 +256,27 @@ def check_orphans_and_fences(kb_root: Path) -> bool:
 
     print(
         f"Orphan check: total SVGs={len(all_svgs)} | orphan SVGs={len(orphan_svgs)} | "
+        f"total _assets PNGs={len(all_asset_pngs)} | orphan PNGs={len(orphan_pngs)} | "
         f"orphan PUMLs={len(orphan_pumls)} | remaining non-template PlantUML={rem_puml} | "
         f"WaveDrom={rem_wd} | puml_antipatterns={len(puml_antipatterns)}"
     )
     for o in orphan_svgs[:30]:
         print(f"  ORPHAN SVG: {o}")
+    for o in orphan_pngs[:30]:
+        print(f"  ORPHAN PNG: {o}")
     for o in orphan_pumls[:30]:
         print(f"  ORPHAN PUML: {o}")
     for a in puml_antipatterns[:30]:
         print(f"  PUML ANTIPATTERN: {a}")
 
-    return len(orphan_svgs) == 0 and len(orphan_pumls) == 0 and rem_puml == 0 and rem_wd == 0 and len(puml_antipatterns) == 0
+    return (
+        len(orphan_svgs) == 0
+        and len(orphan_pngs) == 0
+        and len(orphan_pumls) == 0
+        and rem_puml == 0
+        and rem_wd == 0
+        and len(puml_antipatterns) == 0
+    )
 
 
 def main() -> int:
