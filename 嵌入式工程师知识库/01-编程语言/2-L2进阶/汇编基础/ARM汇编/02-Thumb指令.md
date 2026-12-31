@@ -3,6 +3,9 @@
 > 一句话定位：Cortex-M 只有 Thumb/Thumb-2 一种指令集——这篇把工程反汇编里最常撞见的指令一次认全，并给一段"C 代码 → 反汇编逐行注释"的实操，练出看懂 objdump 和调试器反汇编窗口的手感。
 > 等级：L2 ｜ 前置：[01-寄存器与模式](01-寄存器与模式.md)
 
+> [!TIP]
+> **30 秒反汇编快速认脸法**：Cortex-M（ARMv7-M）运行在 16/32 位混合的 Thumb-2 状态（`.n`/`.w` 仅代表编码宽度，不是不同语义）；看 `.lst` 反汇编时先抓四个锚点：**函数开头 `push {r4-r11, lr}`、末尾 `pop {r4-r11, pc}` / `bx lr`、取全局地址必走 `ldr rX, [pc, #imm]`（literal pool）、32 位常量加载必是先 `movw` 再 `movt`**。
+
 ## 原理
 
 **Thumb-2（Cortex-M4/M7，ARMv7-M）是 16/32 位混合编码**：
@@ -15,6 +18,21 @@
 为什么要混合？纯 16 位 Thumb-1 功能残缺（无条件执行、立即数小、不能桶形移位访存），纯 32 位太费空间——Thumb-2 兼得密度与能力。
 
 ![ARM 32-bit vs Thumb 16-bit vs Thumb-2 混合编码与 Cortex-M 执行规则](../../../_assets/svg/汇编基础-ARM汇编-02-Thumb指令-01.svg)
+
+### ARM / Thumb / Thumb-2 与核心指令速查表
+
+| 分类 / 维度 | 核心指令 / 特性 | 关键工程语义与注意点 |
+| :--- | :--- | :--- |
+| **指令集状态（M 核）** | 仅 Thumb / Thumb-2（16/32 位混编） | `EPSR.T` 恒为 1；跳转目标地址 bit[0] 为 0 会立刻触发 `INVSTATE UsageFault` |
+| **32 位常数加载** | `movw` + `movt` / `ldr r0, =imm` | **`movw` 会把高 16 位清零**，必须先 `movw` 再 `movt`；`ldr =` 依赖 `±4 KB` literal pool |
+| **访存与序言尾声** | `ldr`/`str`、`[r0], #4`、`push`/`pop` | `[r0, r3, lsl #2]` 对应 C 数组索引；`pop {..., pc}` 兼做恢复现场与函数返回 |
+| **条件与短分支** | `cbz`/`cbnz`、`it`/`ite`/`itte` | `cbz` 仅限低寄存器且只前跳；`it` 块最多管后续 4 条且后缀需严格配对 `T/E` |
+| **系统与屏障** | `cpsid i`、`mrs`/`msr`、`dsb`/`isb`、`wfi` | `dsb` 等写排空、`isb` 刷流水线；**`wfi` 可被 `PRIMASK` 屏蔽的中断唤醒出休眠** |
+
+> [!WARNING]
+> **`movw` 与 `movt` 顺序颠倒 + `wfi` 假醒盲区**：
+> - 先写 `movt` 再写 `movw` 会导致刚写入的高 16 位直接被 `movw` 零扩展清光；
+> - 在 `PRIMASK = 1` 时执行 `wfi`，外设中断依然能唤醒 MCU 往下继续执行（只是不跳转进 ISR！），常让人误以为“中断没使能却意外醒了”。
 
 ## 代码示例/解读
 
@@ -153,19 +171,49 @@ int sum10(const int *p)      /* 求和 10 个 int */
 ## 面试高频题
 
 1. **为什么 Cortex-M 上没有 `bx` 切换到 ARM 状态？**
-   答：ARMv7-M 只实现 Thumb/Thumb-2 执行状态，EPSR 的 T 位恒为 1；`bx` 到 bit[0]=0 的地址不是切状态，而是触发 INVSTATE UsageFault。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+ARMv7-M 只实现 Thumb/Thumb-2 执行状态，`EPSR` 的 `T` 位恒为 1；`bx` 到 `bit[0]=0` 的地址不是切状态，而是触发 `INVSTATE UsageFault`。
+
+</details>
 
 2. **装 32 位立即数有哪些办法？各适合什么场景？**
-   答：movw+movt（两条指令、无数据依赖，适合参与运算的常数）；`ldr =`（一条指令 + literal pool，适合取地址/大常量）；带移位的 mov/mvn 只能装位重复型立即数。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+`movw+movt`（两条指令、无数据依赖，适合参与运算的常数）；`ldr =`（一条指令 + literal pool，适合取地址/大常量）；带移位的 `mov/mvn` 只能装位重复型立即数。
+
+</details>
 
 3. **IT 块解决什么问题？使用规则？**
-   答：Thumb-1 时代条件执行只能靠分支，短小 if-else 开销大；IT 块让最多 4 条指令带条件执行、免跳转。规则：itxyz 的 T/E 排列须与指令条件后缀一一对应，块内限制放跳转等指令。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+Thumb-1 时代条件执行只能靠分支，短小 if-else 开销大；IT 块让最多 4 条指令带条件执行、免跳转。规则：`itxyz` 的 T/E 排列须与指令条件后缀一一对应，块内限制放跳转等指令。
+
+</details>
 
 4. **cpsid i 与 msr basepri 的区别？**
-   答：cpsid i 置 PRIMASK，屏蔽全部可配置优先级异常；basepri 按优先级阈值屏蔽，可保留高优先级中断响应——RTOS 内核常用后者缩短关中断对时敏中断的影响。M0+ 无 BASEPRI。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+`cpsid i` 置 `PRIMASK`，屏蔽全部可配置优先级异常；`basepri` 按优先级阈值屏蔽，可保留高优先级中断响应——RTOS 内核常用后者缩短关中断对时敏中断的影响。M0+ 无 `BASEPRI`。
+
+</details>
 
 5. **bkpt 和 wfi 各用于什么场景？**
-   答：bkpt 是软件断点，正常由调试器接管，无调试器时进入异常（可用于 assert 兜底）；wfi 是低功耗等中断，idle 任务/低功耗状态的标配，任何中断（含被掩的）都能唤醒。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+`bkpt` 是软件断点，正常由调试器接管，无调试器时进入异常（可用于 assert 兜底）；`wfi` 是低功耗等中断，idle 任务/低功耗状态的标配，任何中断（含被掩的）都能唤醒。
+
+</details>
 
 ## 延伸
 

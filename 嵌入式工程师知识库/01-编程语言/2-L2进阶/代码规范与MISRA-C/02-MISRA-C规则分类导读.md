@@ -3,6 +3,9 @@
 > 一句话定位：MISRA-C:2012 原版有 16 条指令（Directive）+ 143 条规则（Rule）共 159 条——不背条目，先建地图：三级分类决定你的偏差权限，编号分区决定去哪查，工具链决定谁替你盯着。
 > 等级：L2 ｜ 前置：[01-命名与排版规范](01-命名与排版规范.md)
 
+> [!TIP]
+> **30 秒核心直觉**：MISRA 审查核心不在于“死背 159 条编号”，而是分清三件事——① **Mandatory 绝不能偏差**（只能改设计），② **Required / Advisory 偏离必须写全五要素记录进台账**（Advisory 漏记照样算审计缺陷），③ **工具 0 告警 ≠ MISRA 合规**，大量 `Directive`（需求追溯、文档化）要靠流程与评审补齐！
+
 ## 原理
 
 ### 1. 标准与版本演进
@@ -39,6 +42,11 @@ MISRA Compliance:2020 定义了三层偏差机制：
 偏差记录五要素：**条目号、触发场景、技术理由、风险与缓解措施、批准人与日期**。有记录、有批准才叫偏差；没有就叫违规（violation）。
 
 ![静态分析报出违规后的处置决策](../../_assets/svg/代码规范与MISRA-C-02-MISRA-C规则分类导读-01.svg)
+
+> [!WARNING]
+> **功能安全审核最常被开 Finding 的两件事**：
+> 1. **拿 `Advisory` 当“可跳过”**：在 ISO 26262 审计中，Advisory 若既未改写又没有合规偏差记录，照样判定不通过；
+> 2. **只有代码注释、没有批准人台账**：合规的 Deviation 必须凑齐 **条目号 + 触发场景 + 技术理由 + 风险缓解 + 批准人与日期** 五要素，缺一条即叫违规（Violation）。
 
 ### 4. 规则编号分区地图
 
@@ -141,16 +149,40 @@ if (ret != E_OK)
 ## 面试高频题
 
 **Q1：MISRA-C 的 Mandatory / Required / Advisory 三级分类分别是什么？哪些可以偏差？**
-答：Mandatory（强制）不能偏差，偏离即不合规只能重新设计（如 Rule 9.1 未初始化不读）；Required（必须）可经正式偏差流程偏离（理由+风险+缓解+批准），如 Rule 10.3；Advisory（建议）也可偏差且建议记录在案。注意 Advisory 不等于可忽略——ISO 26262 审计时未处理又无偏差记录照样算 finding。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+Mandatory（强制）不能偏差，偏离即不合规只能重新设计（如 Rule 9.1 未初始化不读）；Required（必须）可经正式偏差流程偏离（理由+风险+缓解+批准），如 Rule 10.3；Advisory（建议）也可偏差且建议记录在案。注意 Advisory 不等于可忽略——ISO 26262 审计时未处理又无偏差记录照样算 finding。
+
+</details>
 
 **Q2：什么是偏差（Deviation）？合规的偏差要满足什么条件？**
-答：偏差是对某条规则在特定场景下经论证的有据豁免，分三层：逐条 Deviation（单点）、Project Deviation（项目内同类统一）、Deviation Permit（权威方预颁跨项目复用）。合规偏差必须记录五要素——条目号、触发场景、技术理由、风险与缓解措施、批准人与日期；有记录有批准才叫偏差，否则就是违规。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+偏差是对某条规则在特定场景下经论证的有据豁免，分三层：逐条 Deviation（单点）、Project Deviation（项目内同类统一）、Deviation Permit（权威方预颁跨项目复用）。合规偏差必须记录五要素——条目号、触发场景、技术理由、风险与缓解措施、批准人与日期；有记录有批准才叫偏差，否则就是违规。
+
+</details>
 
 **Q3：为什么"静态分析工具零告警"不等于 MISRA 合规？**
-答：①指令区（Directives）大多无法由工具自动判定，靠流程/评审/文档保证；②部分规则标记为 Undecidable，工具只能部分覆盖；③被抑制的告警与偏差登记需要台账证据。合规是流程结论，不是工具截图——审计要的是 Guideline Compliance Summary 与偏差记录链。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+① 指令区（Directives）大多无法由工具自动判定，靠流程/评审/文档保证；② 部分规则标记为 Undecidable，工具只能部分覆盖；③ 被抑制的告警与偏差登记需要台账证据。合规是流程结论，不是工具截图——审计要的是 Guideline Compliance Summary 与偏差记录链。
+
+</details>
 
 **Q4：Rule 与 Directive 两套编号有什么区别？举例各自管什么。**
-答：Directive 管流程/设计/构建类要求（Dir 4.6 定长 typedef、Dir 4.10 include guard、Dir 4.12 禁动态内存），多数不可自动检查；Rule 是可静态检查的代码级规则，按区号分主题（Rule 10.x 隐式转换、Rule 11.x 指针转换、Rule 16.x switch 良构、Rule 21.x 标准库）。工具报告里两套编号分别标注，别混为一谈。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+Directive 管流程/设计/构建类要求（Dir 4.6 定长 typedef、Dir 4.10 include guard、Dir 4.12 禁动态内存），多数不可自动检查；Rule 是可静态检查的代码级规则，按区号分主题（Rule 10.x 隐式转换、Rule 11.x 指针转换、Rule 16.x switch 良构、Rule 21.x 标准库）。工具报告里两套编号分别标注，别混为一谈。
+
+</details>
 
 ## 延伸
 

@@ -3,6 +3,9 @@
 > 一句话定位：const 是"给人和编译器的只读契约"，volatile 是"告诉编译器这块内存会自己变"——寄存器编程与 ISR 共享数据的安全带，TC377/S32K 上写错必见 Trap 或死循环。
 > 等级：L1→L2 ｜ 前置：[01-指针与数组](01-指针与数组.md)
 
+> [!TIP]
+> **30 秒记牢 `*` 左右法则**：`const`/`volatile` 在 **`*` 左边锁住“指向的内容”**（最常见：`const uint8 *` 只读输入、`volatile uint32 *` 外设寄存器），在 **`*` 右边锁住“指针变量本身”**（如 `* const` 固定基址）。只读状态寄存器二者叠加就是 `const volatile uint32 *`。
+
 ## 原理
 
 ### 1. const 修饰读法：右左法则
@@ -42,6 +45,11 @@ volatile 告诉编译器：每次访问都必须真的读写内存，不许缓�
 volatile **不保证原子性**（读-改-写仍是多指令）、**不是互斥锁**、**不是内存屏障**（多核/DMA 场景还需 DMB/缓存维护）。它只管"每次都真的访问内存"。
 
 ![这份数据该不该加 volatile](../../_assets/svg/指针专题-04-const与volatile指针-01.svg)
+
+> [!CAUTION]
+> **千万别通过强转剥离 `const` / `volatile` 限定符（MISRA C:2012 Rule 11.8）**：
+> - `char *p = "UDS"; p[0] = 'X';` 试图写 Flash `.rodata` 字面量，TC377 直接写保护 Trap，S32K 触发 BusFault/HardFault；
+> - 把 `volatile uint32 *` 强转成 `uint32 *` 再访问，优化器会把访问直接合并消除，造成外设控制丢帧！
 
 ## 代码示例
 
@@ -156,22 +164,58 @@ void Demo(void)
 ## 面试高频题
 
 **Q1：`const char *p`、`char const *p`、`char * const p` 各是什么？**
-答：前两个完全等价——指向 const char 的指针，可改指向不可改内容；第三个是 const 指针，可改内容不可改指向。判断口诀：const 在 `*` 左修饰内容，在 `*` 右修饰指针。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+前两个完全等价——指向 `const char` 的指针，可改指向不可改内容；第三个是 `const` 指针，可改内容不可改指向。判断口诀：`const` 在 `*` 左修饰内容，在 `*` 右修饰指针。
+
+</details>
 
 **Q2：volatile 的三个典型使用场景？**
-答：MMIO 外设寄存器访问；ISR 与任务共享的标志变量；会被 DMA/信号处理器等"编译器视野外"修改的内存。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+MMIO 外设寄存器访问；ISR 与任务共享的标志变量；会被 DMA/信号处理器等"编译器视野外"修改的内存。
+
+</details>
 
 **Q3：const 和 volatile 能同时修饰一个对象吗？举一例。**
-答：能，且很常用：`const volatile uint32 *statusReg`——只读状态寄存器。const 表示软件不许写，volatile 表示值会被硬件改、每次读都必须真读。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+能，且很常用：`const volatile uint32 *statusReg`——只读状态寄存器。`const` 表示软件不许写，`volatile` 表示值会被硬件改、每次读都必须真读。
+
+</details>
 
 **Q4：volatile 保证原子性吗？**
-答：不。它只保证"每次访问都真的发生"，不保证访问不可分割。多字节读、读-改-写都需要关中断/原子指令/互锁指令保护。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+不。它只保证"每次访问都真的发生"，不保证访问不可分割。多字节读、读-改-写都需要关中断/原子指令/互锁指令保护。
+
+</details>
 
 **Q5：const 修饰函数指针参数有什么用？和 MISRA 什么关系？**
-答：它是只读契约，防止函数内误改输入缓冲，也让调用方放心传唯一副本；MISRA C:2012 规则 8.13（Advisory 建议级：指针形参若不修改指向对象，应指向 const 限定类型）就是为此而设。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+它是只读契约，防止函数内误改输入缓冲，也让调用方放心传唯一副本；MISRA C:2012 规则 8.13（Advisory 建议级：指针形参若不修改指向对象，应指向 `const` 限定类型）就是为此而设。
+
+</details>
 
 **Q6：为什么 `char *p = "hello"; p[0]='H';` 会崩溃？怎么改？**
-答：字符串字面量存于只读段（rodata/Flash），通过非 const 指针去写属于未定义行为，在 TC377 上会触发写保护 Trap，在 S32K 上即使未启用 MPU 写 Flash 也会触发 BusFault/HardFault。要可修改就用数组：`char p[] = "hello";`（拷贝到栈/可写内存）。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+字符串字面量存于只读段（rodata/Flash），通过非 `const` 指针去写属于未定义行为，在 TC377 上会触发写保护 Trap，在 S32K 上即使未启用 MPU 写 Flash 也会触发 BusFault/HardFault。要可修改就用数组：`char p[] = "hello";`（拷贝到栈/可写内存）。
+
+</details>
 
 ## 延伸
 

@@ -3,6 +3,9 @@
 > 一句话定位：把 DaVinci Developer / EB tresos 导出的 ARXML 当数据库查——用标准库 `xml.etree.ElementTree` 递归遍历 ECUC 容器树，批量导出 NvM / CanIf / Dcm 配置清单到 CSV，做配置评审与跨版本比对。
 > 等级：L2 ｜ 前置：无
 
+> [!TIP]
+> **实战速查口诀**：脚本处理 ARXML **只做只读盘点与评审导出**；解析一律用 `local(tag)` 剥除 `xmlns` 命名空间并用 `DEFINITION-REF` 尾段过滤，完全免疫 AUTOSAR R4.0/R4.2 版本差异。
+
 ## 原理
 
 **ARXML（AUTOSAR XML）本质是 XML + ECUC 配置模型**。配置工具导出的 arxml 里，核心结构是层层嵌套的容器（Container）：
@@ -48,6 +51,17 @@
 ## 代码示例/解读
 
 ### 1. 通用工具函数（四个函数吃遍所有场景）
+
+| 实用函数 | 提取目标 | 真实场景用途 |
+| :--- | :--- | :--- |
+| `local(tag)` | 剥离 `{http://...}` XML 命名空间前缀 | 兼容不同版本 DaVinci / EB tresos Schema |
+| `short_name(elem)` | 读取 `SHORT-NAME`（人起的配置实例名） | 输出报表展示名称、拼装唯一容器路径 |
+| `def_name(elem)` | 提取 `DEFINITION-REF` 末段类型名 | 按标准 ECUC 容器类型跨深度稳定检索 |
+| `get_param` / `get_ref` | 抽取参数 `VALUE` 或引用 `VALUE-REF` 尾段 | 导出 NvM 块长度、CanId、Did 映射清单 |
+
+> [!CAUTION]
+> **工程红线：严禁用 Python 脚本原地修改后直接覆写配置工具原工程 ARXML（除非有严谨的 Schema 验证与版本控制比对）！**
+> ARXML 内常隐含工具专有 UUID 与内部 AdminData 扩展块，手写或脚本原地重排极易破坏工具加载兼容；且导出 CSV 给 Excel 时务必使用 `encoding="utf-8-sig"` 防中文列头乱码。
 
 ```python
 import xml.etree.ElementTree as ET

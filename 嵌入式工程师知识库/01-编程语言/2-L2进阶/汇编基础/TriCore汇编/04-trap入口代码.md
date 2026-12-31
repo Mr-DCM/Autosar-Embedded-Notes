@@ -3,6 +3,9 @@
 > 一句话定位：trap 机制全景——BTV 向量基址、Class 0～7 典型分类、每类里的 TIN，trap 处理骨架怎么写，以及崩溃后怎么顺着 CSA 挖出"死时 PC"完成定位。
 > 等级：L2→L3 ｜ 前置：[03-读startup汇编](03-读startup汇编.md)
 
+> [!TIP]
+> **30 秒记牢 Trap 急救三要素**：**Class（哪个向量槽进来）+ TIN（进门先从 `D15` 抢救存下来！）+ 故障 `PC`（在 Trap 入口硬件放进实时 `A11`，若调用过 `svlcx` 则在 Lower CSA `+0x04`）**；向量槽里必须写 **`j`**（别写 `jl` 破坏 `A11`），可恢复异常返回必须写 **`rslcx; rfe`**（别写 `ret`！）。
+
 ## 太长不看
 
 > - 人话直觉：trap 是"某条具体指令出了错"（越权访问、非法指令、syscall……），硬件按 BTV 向量表按 Class（0～7）跳进对应入口，细分号 TIN 放在 D15 里；中断则是"外面来了事件"，异步、走 BIV、带优先级——一句话：trap 错在哪条指令，中断什么时候来事件。
@@ -42,6 +45,11 @@
 | 7 | 不可屏蔽中断（NMI） | SMU 报警（时钟/电压/ECC/lockstep 失配）或外部 NMI 引脚 |
 
 ![TriCore trap 从发生到返回的全流程](../../../_assets/svg/汇编基础-TriCore汇编-04-trap入口代码-01.svg)
+
+> [!CAUTION]
+> **Trap Handler 中断层两大直接翻车命令**：
+> 1. **在向量表里误写 `jl trap_c4` 或在 Handler 开头不立即备份 `D15`**：`jl` 会当场把硬件刚写入实时 `A11` 的故障指令地址覆写成向量表地址，而任何后继函数调用或指令都可能破坏 `D15` 中的 `TIN` 细分号；
+> 2. **把 `rfe` 写错成 `ret`，或在 `Class 7 NMI` 发生后指望靠 `disable` 关掉**：`ret` 直接触发二次 Trap，而 NMI 只能从 SMU 报警源/硬件上找原因！
 
 ## 代码示例/解读
 
@@ -143,22 +151,58 @@ void crash_dump(void)
 ## 面试高频题
 
 1. **trap 和中断的区别？**
-   答：trap 同步、由具体指令触发、经 BTV 向量、TIN 进 D15；中断异步、由外设事件触发、经 BIV 向量、带优先级仲裁。一句话：trap "错在哪条指令"，中断"什么时候来事件"。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+trap 同步、由具体指令触发、经 `BTV` 向量、TIN 进 `D15`；中断异步、由外设事件触发、经 `BIV` 向量、带优先级仲裁。一句话：trap "错在哪条指令"，中断"什么时候来事件"。
+
+</details>
 
 2. **trap 发生时硬件自动做了什么？**
-   答：先将被中断前的 Upper Context（`PCXI`/`PSW`/`A10~A15`/`D8~D15`，其中保存的 `A11` 为原函数的调用者返回地址）存入空闲 CSA 并链入 `PCXI`；再将**本次 Trap 的故障/返回 PC 装入实时 `A11`**、将 TIN 写入 `D15`，并将 PC 装载为 `BTV + Class × 32`。软件 handler 若执行 `svlcx` 保存 Lower Context（含实时 `A11`），可恢复返回前必须成对执行 `rslcx` 再 `rfe`。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+先将被中断前的 Upper Context（`PCXI`/`PSW`/`A10～A15`/`D8～D15`，其中保存的 `A11` 为原函数的调用者返回地址）存入空闲 CSA 并链入 `PCXI`；再将**本次 Trap 的故障/返回 PC 装入实时 `A11`**、将 TIN 写入 `D15`，并将 `PC` 装载为 `BTV + Class × 32`。软件 handler 若执行 `svlcx` 保存 Lower Context（含实时 `A11`），可恢复返回前必须成对执行 `rslcx` 再 `rfe`。
+
+</details>
 
 3. **崩溃后怎么找到出错的那条指令？**
-   答：Trap 入口的**实时 `A11`**（执行 `svlcx` 后落入 Lower Context CSA 偏移 `+0x04`）即为故障/返回 PC；再沿 `PCXI` 链向下读 Upper Context CSA（`+0x04` 为 `PSW`、`+0x0C` 为调用者 `A11`），结合总线错误地址寄存器（如 `DEADD`）对照 map 文件即可定位故障指令并还原完整调用链。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+Trap 入口的**实时 `A11`**（执行 `svlcx` 后落入 Lower Context CSA 偏移 `+0x04`）即为故障/返回 PC；再沿 `PCXI` 链向下读 Upper Context CSA（`+0x04` 为 `PSW`、`+0x0C` 为调用者 `A11`），结合总线错误地址寄存器（如 `DEADD`）对照 map 文件即可定位故障指令并还原完整调用链。
+
+</details>
 
 4. **Class 3 里最常见的两种现场崩溃是什么？**
-   答：CSA 空闲链耗尽（`FCD`，深调用/递归/CSA 池太小）与调用深度计数超限（`CDO`，`PSW.CDC` 超限抓失控递归）。症状都是"看似栈溢出，其实是上下文耗尽"，扩 CSA 池或减深调用解决。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+CSA 空闲链耗尽（`FCD`，深调用/递归/CSA 池太小）与调用深度计数超限（`CDO`，`PSW.CDC` 超限抓失控递归）。症状都是"看似栈溢出，其实是上下文耗尽"，扩 CSA 池或减深调用解决。
+
+</details>
 
 5. **syscall 走哪条向量？OS 怎么区分服务？**
-   答：**Class 6 (`SYS`)**，经 BTV 向量进 OS 的系统调用分发入口；`syscall #const9` 由硬件把 9 位立即数写入 D15 作为 TIN（进入 handler 后第一时间保存），其余业务参数按常规 ABI 寄存器传。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+**Class 6 (`SYS`)**，经 `BTV` 向量进 OS 的系统调用分发入口；`syscall #const9` 由硬件把 9 位立即数写入 `D15` 作为 TIN（进入 handler 后第一时间保存），其余业务参数按常规 ABI 寄存器传。
+
+</details>
 
 6. **为什么 trap 返回用 rfe 而不是 ret？**
-   答：rfe 从 CSA 恢复被中断的完整上下文（含 PC/PSW）并返回被中断处；ret 只做普通函数级的上下文恢复。trap 是异常流，语义上必须整场还原。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+`rfe` 从 CSA 恢复被中断的完整上下文（含 PC/PSW）并返回被中断处；`ret` 只做普通函数级的上下文恢复。trap 是异常流，语义上必须整场还原。
+
+</details>
 
 ## 延伸
 

@@ -3,6 +3,9 @@
 > 一句话定位：从上电到 `main` 之间那几百行汇编——向量表前两项、Reset_Handler 骨架、weak/alias 兜底机制，以及它们与链接脚本 `.isr_vector`、`LOADADDR` 的配合（以 S32 SDK 的 GCC 版 startup 为骨架，IAR/ARM Compiler 思路相同）。
 > 等级：L2 ｜ 前置：[02-Thumb指令](02-Thumb指令.md)
 
+> [!TIP]
+> **30 秒核心直觉**：Cortex-M 向量表前两项是全芯片启动的绝对锚点——**第 `[0]` 项必须是 `MSP` 栈顶地址，第 `[1]` 项才是 `Reset_Handler`**；程序莫名卡死在 `Default_Handler` 死循环时，多半是使能了某中断却拼错了 `IRQHandler` 函数名导致没盖过 `weak` 别名——看 `SCB->ICSR.VECTACTIVE - 16` 秒定元凶！
+
 ## 原理
 
 ### 1. 上电第一件事：硬件取向量表
@@ -26,6 +29,11 @@ Cortex-M 复位后硬件自己完成两步（软件不参与）：
 把 `.data` 从 flash 搬到 RAM、清 `.bss`、可选的 `SystemInit`（时钟等板级初始化）、`__libc_init_array`（C 运行库/C++ 全局构造）、`bl main`、兜底死循环。
 
 ![Cortex-M 上电到 main 的启动流程](../../../_assets/svg/汇编基础-ARM汇编-03-启动文件startup解读-01.svg)
+
+> [!CAUTION]
+> **Bootloader 跳转 App 与 `.data` LMA 两大常见变砖坑**：
+> 1. Bootloader 切向 App 时必须严格按 **取 App 向量表 `[0]` 设 `MSP` → 重设 `SCB->VTOR` → 取 `[1]` 跳转** 三步走，缺一步立即跑飞；
+> 2. 链接脚本 `.ld` 中 `.data` 漏写 `AT > FLASH` 或向量表漏写 `KEEP(*(.isr_vector))`（被 `--gc-sections` 裁光），芯片上电直接起不来或全局变量全为随机数。
 
 ### 3. weak + alias：未实现中断的兜底
 
@@ -188,19 +196,49 @@ void Default_Handler(void)
 ## 面试高频题
 
 1. **上电到 main 之间发生了什么？**
-   答：硬件取向量表[0]/[1]装 MSP、跳 Reset_Handler → 拷 .data、清 .bss → SystemInit（时钟等）→ __libc_init_array → main；main 返回则死循环兜底。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+硬件取向量表 `[0]/[1]` 装 MSP、跳 `Reset_Handler` → 拷 `.data`、清 `.bss` → `SystemInit`（时钟等）→ `__libc_init_array` → `main`；`main` 返回则死循环兜底。
+
+</details>
 
 2. **向量表前两项是什么？为什么 SP 放在第 0 项？**
-   答：MSP 初值与 Reset_Handler 入口。硬件取表时自动装 MSP，保证进入任何异常（包括最早的 HardFault）都有栈可压，软件无需先设栈。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+MSP 初值与 `Reset_Handler` 入口。硬件取表时自动装 MSP，保证进入任何异常（包括最早的 HardFault）都有栈可压，软件无需先设栈。
+
+</details>
 
 3. **.data/.bss 各是什么？谁在什么时候初始化？**
-   答：.data = 有初值的全局/静态变量，占 RAM、初值存 flash，Reset_Handler 搬运（源=LOADADDR）；.bss = 未初始化（或初值为 0）的全局/静态，Reset_Handler 清零。栈和堆不在这两段里，见 [五大内存区](../../内存管理/01-五大内存区.md)。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+`.data` = 有初值的全局/静态变量，占 RAM、初值存 flash，`Reset_Handler` 搬运（源=`LOADADDR`）；`.bss` = 未初始化（或初值为 0）的全局/静态，`Reset_Handler` 清零。栈和堆不在这两段里，见 [五大内存区](../../内存管理/01-五大内存区.md)。
+
+</details>
 
 4. **weak/alias 机制怎么工作？进 Default_Handler 说明什么、怎么定位？**
-   答：链接器优先选强符号，弱符号兜底到 Default_Handler。进 Default_Handler = 某中断使能但没写 handler 或表填错；调试器读 IPSR/ICSR.VECTACTIVE 得异常号，减 16 反查 IRQn 枚举定位外设。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+链接器优先选强符号，弱符号兜底到 `Default_Handler`。进 `Default_Handler` = 某中断使能但没写 handler 或表填错；调试器读 `IPSR`/`ICSR.VECTACTIVE` 得异常号，减 16 反查 `IRQn` 枚举定位外设。
+
+</details>
 
 5. **LOADADDR、_sidata、_sdata 分别是什么？**
-   答：_sdata 是 .data 的 VMA（RAM 起点），LOADADDR(.data) 是 LMA（flash 中副本地址），汇编里取该值赋给 _sidata 作搬运源；VMA/LMA 分离让"初值存 flash、变量住 RAM"同时成立。
+
+<details>
+<summary>点击展开参考答案与解析</summary>
+
+`_sdata` 是 `.data` 的 VMA（RAM 起点），`LOADADDR(.data)` 是 LMA（flash 中副本地址），汇编里取该值赋给 `_sidata` 作搬运源；VMA/LMA 分离让"初值存 flash、变量住 RAM"同时成立。
+
+</details>
 
 ## 延伸
 
