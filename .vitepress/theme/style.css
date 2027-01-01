@@ -1,0 +1,291 @@
+/* ==========================================================================
+   Autosar-Embedded-Notes · 工业级车规嵌入式知识库主题
+   原则：零外部 CDN 字体、高可读性、精密克制、深浅模式双优、SVG 暗黑护眼
+   ========================================================================== */
+
+:root {
+  /* 纯系统无衬线与等宽字体栈（中国大陆 0 外链依赖，秒渲染） */
+  --vp-font-family-base: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', 'Noto Sans SC', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --vp-font-family-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'SFMono-Regular',
+    Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+
+  /* 工业钴蓝品牌色板（浅色模式） */
+  --vp-c-brand-1: #1d4ed8;
+  --vp-c-brand-2: #2563eb;
+  --vp-c-brand-3: #1e40af;
+  --vp-c-brand-soft: rgba(37, 99, 235, 0.1);
+
+  /* 精细中性灰层次 */
+  --vp-c-bg: #ffffff;
+  --vp-c-bg-alt: #f8fafc;
+  --vp-c-bg-elv: #ffffff;
+  --vp-c-bg-soft: #f1f5f9;
+  --vp-c-border: #e2e8f0;
+  --vp-c-divider: #e2e8f0;
+  --vp-c-text-1: #0f172a;
+  --vp-c-text-2: #475569;
+  --vp-c-text-3: #64748b;
+
+  /* 自定义扩展令牌 */
+  --kb-surface: #ffffff;
+  --kb-surface-subtle: #f8fafc;
+  --kb-border: #e2e8f0;
+  --kb-border-hover: #93c5fd;
+  --kb-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --kb-shadow-md: 0 8px 24px -6px rgba(15, 23, 42, 0.08);
+  --kb-accent-bg: #eff6ff;
+  --kb-accent-text: #1d4ed8;
+  --kb-nav-glass: rgba(255, 255, 255, 0.86);
+}
+
+.dark {
+  /* 工业钴蓝品牌色板（深色模式） */
+  --vp-c-brand-1: #60a5fa;
+  --vp-c-brand-2: #93c5fd;
+  --vp-c-brand-3: #3b82f6;
+  --vp-c-brand-soft: rgba(96, 165, 250, 0.14);
+
+  /* 午夜石板灰背景（护眼且富有层次，非死黑） */
+  --vp-c-bg: #0b1120;
+  --vp-c-bg-alt: #0f172a;
+  --vp-c-bg-elv: #111827;
+  --vp-c-bg-soft: #162033;
+  --vp-c-border: rgba(148, 163, 184, 0.16);
+  --vp-c-divider: rgba(148, 163, 184, 0.14);
+  --vp-c-text-1: #f1f5f9;
+  --vp-c-text-2: #94a3b8;
+  --vp-c-text-3: #64748b;
+
+  --kb-surface: #111a2e;
+  --kb-surface-subtle: #0f172a;
+  --kb-border: rgba(148, 163, 184, 0.16);
+  --kb-border-hover: rgba(96, 165, 250, 0.45);
+  --kb-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --kb-shadow-md: 0 12px 28px -8px rgba(0, 0, 0, 0.45);
+  --kb-accent-bg: rgba(59, 130, 246, 0.15);
+  --kb-accent-text: #93c5fd;
+  --kb-nav-glass: rgba(11, 17, 32, 0.84);
+}
+
+/* ---------- 顶部导航栏玻璃拟态与克制质感 ---------- */
+.VPNavBar {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.VPNavBar:not(.home.top) .content-body,
+.VPNavBar.has-sidebar .content-body {
+  background-color: var(--kb-nav-glass) !important;
+}
+
+.VPNavBarTitle .title {
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+/* ---------- 正文排版舒适度（中文长文深度优化） ---------- */
+.vp-doc {
+  font-feature-settings: 'kern' 1;
+}
+
+.vp-doc p,
+.vp-doc li {
+  line-height: 1.78;
+}
+
+.vp-doc h1 {
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.vp-doc h2 {
+  letter-spacing: -0.015em;
+  border-top: 1px solid var(--vp-c-divider);
+  padding-top: 1.5rem;
+  margin-top: 2.4rem;
+}
+
+/* 笔记头部元数据引用块（> 一句话定位 / > 等级：Lx ｜ 前置：...）美化 */
+.vp-doc blockquote {
+  border-left: 3px solid var(--vp-c-brand-1);
+  background-color: var(--vp-c-bg-soft);
+  padding: 0.75rem 1.1rem;
+  border-radius: 0 8px 8px 0;
+  color: var(--vp-c-text-2);
+}
+
+.vp-doc blockquote p {
+  margin: 0.25rem 0;
+}
+
+/* ---------- 表格精密排版与移动端防溢出 ---------- */
+.vp-doc table {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  border-radius: 8px;
+  font-size: 0.92rem;
+}
+
+.vp-doc th {
+  background-color: var(--vp-c-bg-soft);
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+  white-space: nowrap;
+}
+
+.vp-doc td,
+.vp-doc th {
+  border-color: var(--vp-c-border);
+  padding: 0.6rem 0.9rem;
+}
+
+/* ---------- 1,946 处 <details>/<summary> 折叠解析卡片美化 ---------- */
+.vp-doc details {
+  margin: 1rem 0;
+  padding: 0.8rem 1.1rem;
+  border: 1px solid var(--kb-border);
+  border-radius: 10px;
+  background-color: var(--kb-surface-subtle);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.vp-doc details:hover {
+  border-color: var(--kb-border-hover);
+}
+
+.vp-doc details[open] {
+  background-color: var(--kb-surface);
+  box-shadow: var(--kb-shadow-sm);
+}
+
+.vp-doc details > summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.94rem;
+  color: var(--vp-c-brand-1);
+  user-select: none;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.vp-doc details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.vp-doc details > summary::before {
+  content: '▸';
+  display: inline-block;
+  font-size: 0.85rem;
+  transition: transform 0.2s ease;
+  color: var(--vp-c-brand-1);
+}
+
+.vp-doc details[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+.vp-doc details[open] > summary {
+  padding-bottom: 0.65rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px dashed var(--vp-c-divider);
+}
+
+/* ---------- 工程图解（641 SVG + 354 PNG）与暗黑模式护眼画布 ---------- */
+.vp-doc img {
+  display: block;
+  margin: 1.25rem auto;
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid var(--kb-border);
+  box-shadow: var(--kb-shadow-sm);
+  cursor: zoom-in;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vp-doc img:hover {
+  border-color: var(--kb-border-hover);
+  box-shadow: var(--kb-shadow-md);
+}
+
+/* 关键护眼适配：所有工程 SVG 统一使用浅色画布衬底，防止暗黑模式黑字隐身 */
+.vp-doc img[src$='.svg'],
+.vp-doc img[src*='.svg?'] {
+  background-color: #ffffff;
+  padding: 12px;
+}
+
+.dark .vp-doc img[src$='.svg'],
+.dark .vp-doc img[src*='.svg?'] {
+  background-color: #f1f5f9;
+  border-color: rgba(148, 163, 184, 0.35);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+/* MathJax SVG 数学公式行内与块级对齐优化 */
+.vp-doc mjx-container {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+}
+
+.vp-doc mjx-container[display='true'] {
+  padding: 0.6rem 0;
+}
+
+.vp-doc mjx-container svg {
+  display: inline-block;
+  margin: 0;
+  border: none;
+  box-shadow: none;
+  background: transparent !important;
+  padding: 0 !important;
+  cursor: default;
+}
+
+/* ---------- medium-zoom 图片灯箱样式 ---------- */
+.medium-zoom-overlay {
+  z-index: 999 !important;
+  backdrop-filter: blur(6px);
+}
+
+.medium-zoom-image--opened {
+  z-index: 1000 !important;
+  border-radius: 8px;
+}
+
+.dark .medium-zoom-image--opened[src$='.svg'],
+.dark .medium-zoom-image--opened[src*='.svg?'] {
+  background-color: #f8fafc !important;
+  padding: 16px !important;
+}
+
+/* ---------- 首页去除 VitePress 默认容器多余留白 ---------- */
+.VPHome {
+  padding-bottom: 48px !important;
+}
+
+.VPHome .vp-doc {
+  padding: 0 !important;
+}
+
+.VPHome .vp-doc > div {
+  max-width: none !important;
+}
+
+/* ---------- 侧边栏精微调优 ---------- */
+.VPSidebarItem.level-0 > .item > .text {
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+
+.VPSidebarItem .text {
+  line-height: 1.45;
+}

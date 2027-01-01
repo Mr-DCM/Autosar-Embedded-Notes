@@ -67,3 +67,9 @@ __pycache__/
 *.pyc
 *.pyo
 *.log
+
+# ---- VitePress 知识库站点依赖与构建产物 ----
+node_modules/
+.vitepress/cache/
+.vitepress/dist/
+

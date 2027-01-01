@@ -1,0 +1,20 @@
+{
+  "name": "autosar-embedded-notes-docs",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "面向汽车电子与嵌入式软件工程师的 VitePress 系统化知识库站点",
+  "scripts": {
+    "docs:dev": "vitepress dev",
+    "docs:build": "vitepress build && pagefind --site .vitepress/dist --root-selector \".vp-doc\" --force-language zh",
+    "docs:build:root": "VITEPRESS_BASE=/ vitepress build && pagefind --site .vitepress/dist --root-selector \".vp-doc\" --force-language zh",
+    "docs:preview": "vitepress preview --host 127.0.0.1 --port 4173"
+  },
+  "devDependencies": {
+    "markdown-it-cjk-friendly": "^3.0.0",
+    "markdown-it-mathjax3": "^4.3.2",
+    "medium-zoom": "^1.1.0",
+    "pagefind": "^1.6.0",
+    "vitepress": "^1.6.3"
+  }
+}
